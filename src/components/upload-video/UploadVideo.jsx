@@ -45,28 +45,30 @@ const UploadVideo = () => {
   };
 
   const uploadVideo = (selectedVideo) => {
-    if (selectedVideo) {
-      if (
-        selectedVideo.type === "video/mp4" ||
-        selectedVideo.type === "video/quicktime"
-      ) {
-        const videoObject = URL.createObjectURL(selectedVideo);
-        const videoElement = document.createElement("video");
-        videoElement.src = videoObject;
-        videoElement.onloadedmetadata = () => {
-          if (videoElement.duration <= 120) {
-            console.log(videoObject);
-            setVideo(videoObject);
-            sessionStorage.setItem("video", videoObject);
-            setOpen(true);
-            setOpenPercentage(true);
-            setOpenProgress(true);
-          } else {
-            alert("Video length should be 2 minutes or less.");
-          }
-        };
-      } else {
-        alert("Please select a video in MP4 or MOV format.");
+    if (typeof window !== 'undefined') {
+      if (selectedVideo) {
+        if (
+          selectedVideo.type === "video/mp4" ||
+          selectedVideo.type === "video/quicktime"
+        ) {
+          const videoObject = URL.createObjectURL(selectedVideo);
+          const videoElement = document.createElement("video");
+          videoElement.src = videoObject;
+          videoElement.onloadedmetadata = () => {
+            if (videoElement.duration <= 120) {
+              console.log(videoObject);
+              setVideo(videoObject);
+              sessionStorage.setItem("video", videoObject);
+              setOpen(true);
+              setOpenPercentage(true);
+              setOpenProgress(true);
+            } else {
+              alert("Video length should be 2 minutes or less.");
+            }
+          };
+        } else {
+          alert("Please select a video in MP4 or MOV format.");
+        }
       }
     }
   };

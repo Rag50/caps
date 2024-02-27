@@ -1,17 +1,4 @@
 {
-  "/_not-found": "app/_not-found.js",
-  "/favicon.ico/route": "app/favicon.ico/route.js",
   "/page": "app/page.js",
-  "/edit/page": "app/edit/page.js",
-  "/forgot-password/page": "app/forgot-password/page.js",
-  "/pricing/page": "app/pricing/page.js",
-  "/auth/[...nextauth]/route": "app/auth/[...nextauth]/route.js",
-  "/projects/page": "app/projects/page.js",
-  "/privacy-and-policy/page": "app/privacy-and-policy/page.js",
-  "/login/page": "app/login/page.js",
-  "/terms-and-conditions/page": "app/terms-and-conditions/page.js",
-  "/update-password/page": "app/update-password/page.js",
-  "/register/page": "app/register/page.js",
-  "/verify-email/page": "app/verify-email/page.js",
-  "/upload-video/page": "app/upload-video/page.js"
+  "/pricing/page": "app/pricing/page.js"
 }

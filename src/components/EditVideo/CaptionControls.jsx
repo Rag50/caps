@@ -1,7 +1,7 @@
 import { GetSampleVideoOnDownload, MergeCaptionsToVideo } from "../../apis/processApis";
 import { useIsMobile, useIsTablet } from "../../hooks/useMediaQuery";
 import useAppStore from "../../store";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router"; // Corrected import path
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import LoadingModal from "../LoadingModal/LoadingModal";
@@ -16,12 +16,8 @@ import {
   IconTextCaption,
   IconTypography,
 } from "@tabler/icons";
-// import { SampleLinks } from "@/constants/sampleTranscript";
 import { getCookie } from "../../utils/cookieUtil";
 import SubscribeModal from "../SubscribeModal/SubscribeModal";
-// import { Button } from "@nextui-org/react";
-
-
 
 const CustomButton = styled.button`
   display: flex;
@@ -37,7 +33,7 @@ const CustomButton = styled.button`
   align-items: center;
   gap: ${(props) =>
     props.isMobile ? "5px" : props.isTablet ? "10px" : "10px"};
-  flex-shrink: 0;
+  flex-shrink:  0;
   font-size: ${(props) =>
     props.isMobile ? "12px" : props.isTablet ? "16px" : "16px"};
   color: white;
@@ -45,41 +41,32 @@ const CustomButton = styled.button`
     props.isMobile ? "50px" : props.isTablet ? "20px" : "20px"};
   background: ${(props) =>
     props.isSelected ? "#756dff" : "#e1e0fa"};
-    color:${(props) =>
+  color:${(props) =>
     props.isSelected ? "#ffffff" : "#0b0b0b"};
- border: 2px solid transparent;
-;
-/* lg */
-  /* &:hover {
-    box-shadow: 0px 8px 11px -4px rgba(45, 54, 67, 0.1),
-      0px 20px 24px -4px rgba(45, 54, 67, 0.1);
-  } */
+  border:  2px solid transparent;
   cursor: pointer;
-  transition: border-color 0.3s ease;
-  transition: box-shadow 0.3s ease;
+  transition: border-color  0.3s ease;
+  transition: box-shadow  0.3s ease;
   &:hover {
-    border: 2px solid #756dff;
+    border:  2px solid #756dff;
   }
 `;
 
-
-
 const ControlsContainer = styled.div`
-position:${(props) => props.isMobile ? 'fixed' : 'auto'};
-bottom:${(props) => (props.isMobile ? '15px' : 'auto')};
-display:flex;
-flex-direction: ${(props) => props.isMobile ? "row" : props.isTablet ? "column" : "column"};
-gap: 5px;
-background-color: white;
-justify-content: center;
-padding:${(props) => props.isMobile ? "5px" : props.isTablet ? "20px" : "20px"};
-width:${(props) => props.isMobile ? "95%" : props.isTablet ? "auto" : "auto"};
-overflow-x: scroll;
+  position:${(props) => props.isMobile ? 'fixed' : 'auto'};
+  bottom:${(props) => (props.isMobile ? '15px' : 'auto')};
+  display:flex;
+  flex-direction: ${(props) => props.isMobile ? "row" : props.isTablet ? "column" : "column"};
+  gap:  5px;
+  background-color: white;
+  justify-content: center;
+  padding:${(props) => props.isMobile ? "5px" : props.isTablet ? "20px" : "20px"};
+  width:${(props) => props.isMobile ? "95%" : props.isTablet ? "auto" : "auto"};
+  overflow-x: scroll;
   &::-webkit-scrollbar {
     display: none; /* For Chrome, Safari and Opera */
   };
-        //border:1px solid black
-`
+`;
 
 const CaptionControls = () => {
   const inputVideoData = useAppStore((state) => state.inputVideo);
@@ -89,7 +76,7 @@ const CaptionControls = () => {
   const setInputVideo = useAppStore((state) => state.setInputVideo)
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
-  const [downloadurl, setUrl] = useState("");
+  const [downloadUrl, setDownloadUrl] = useState(null); // Use a separate state variable for the download URL
   const [loading, setLoading] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [subscriptionMessage, setSubscriptionMessage] = useState({})
@@ -97,13 +84,11 @@ const CaptionControls = () => {
   const accessToken = getCookie("accessToken");
   const router = useRouter();
 
-
   const downloadHandlerfn = async () => {
     console.log('downloading...');
     let outputUrl;
     setEditControls('downloadVideo')
     setLoading(true);
-    //  @ts-ignore
     const existingVideo = JSON.parse(localStorage.getItem('inputVideo'));
     const inputVideo = existingVideo ? existingVideo : inputVideoData
     console.log('from localstorage:', inputVideo);
@@ -137,26 +122,13 @@ const CaptionControls = () => {
       setLoading(false);
       localStorage.removeItem("inputVideo");
     }
-    //@ts-ignore
-    setUrl(outputUrl?.data?.url);
-    //@ts-ignore
-    console.log(outputUrl?.data?.url)
+    setDownloadUrl(outputUrl?.data?.url); // Set the URL to the state variable
     setProgress(100);
-    const link = document.createElement("a");
-    //@ts-ignore
-    link.href = outputUrl?.data?.url;
-    link.download = "output.mp4";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    // router.push(outputUrl.data.url)
   };
 
   const sendDownloadRequest = async () => {
-
     if (!accessToken) {
       localStorage.setItem("inputVideo", JSON.stringify(inputVideoData));
-
       setLoginState({ loginModalVisible: true });
     } else {
       downloadHandlerfn()
@@ -167,26 +139,30 @@ const CaptionControls = () => {
     setEditControls(value)
   }
 
-
   useEffect(() => {
-
-    //  @ts-ignore
     const existingVideo = JSON.parse(localStorage.getItem('inputVideo'));
-
     if (existingVideo != undefined) {
       console.log('from localstorage:', existingVideo);
       setInputVideo(existingVideo)
-      accessToken ? downloadHandlerfn() : setTimeout(downloadHandlerfn, 1000);
+      accessToken ? downloadHandlerfn() : setTimeout(downloadHandlerfn,   1000);
     } else {
-
-      //@ts-ignore
       const previousPayload = JSON.parse(localStorage.getItem('previousVideo'))
-
       setInputVideo(previousPayload)
     }
-
   }, [accessToken])
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && downloadUrl) { // Check if window is defined
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = "output.mp4";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setDownloadUrl(null); // Reset the URL after the download
+    }
+  }, [downloadUrl]); // Add downloadUrl as a dependency
+  
 
   return (
     <ControlsContainer

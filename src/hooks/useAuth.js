@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState, useEffect } from "react";
 import Routes from "../../routes";
 import useAppStore from "../store";
 import { deleteCookie, getCookie, setCookie } from "../utils/cookieUtil";
@@ -9,6 +9,20 @@ export default function useAuth() {
   const router = useRouter();
   const userData = useAppStore(({ userData }) => userData);
   const setUserData = useAppStore(({ setUserData }) => setUserData);
+  const [oneTapData, setOneTapData] = useState(null);
+
+  useEffect(() => {
+    if (oneTapData) {
+      const { id, name, email, picture } = oneTapData;
+      const role = document.getElementById("userrole")?.value;
+      const context = document.getElementById("usercontext")?.value;
+      getExpoTokensUsingGoogleOneTap(oneTapData, role, context)
+        .then(({ result }) => {
+          storeBasicInfo({ ...result, id, name, email, picture });
+        });
+    }
+  }, [oneTapData]);
+
   // private methods
   const storeBasicInfo = (data) => {
     const {
@@ -65,26 +79,11 @@ export default function useAuth() {
   };
 
   // Used by google login to get expo tokens
-  const storeUserData = async (oneTapData) => {
-    console.log({ parsedData: oneTapData });
-    const { id, name, email, picture } = oneTapData;
-    const role = document.getElementById("userrole").value;
-    const context = document.getElementById("usercontext").value;
-    const { result } = await getExpoTokensUsingGoogleOneTap(
-      oneTapData,
-      role,
-      context
-    );
-    storeBasicInfo({ ...result, id, name, email, picture });
-
-    // if (result?.roles.includes('PRODUCER')) {
-    //   router.pathname === Routes.homePage.path &&
-    //     router.push(Routes.apiUsage.path);
-    // } else {
-    //   router.pathname === Routes.homePage.path &&
-    //     router.push(Routes.apis.path);
-    // }
+  const storeUserData = async (data) => {
+    console.log({ parsedData: data });
+    setOneTapData(data);
   };
+
   const showLoginModal = useAppStore(({ showLoginModal }) => showLoginModal);
   const hideLoginModal = useAppStore(({ hideLoginModal }) => hideLoginModal);
 
@@ -98,7 +97,7 @@ export default function useAuth() {
     setUserData(null); // also sets isLogged to false
     // window.google?.accounts.id.disableAutoSelect();
     router.push(Routes.homePage.path);
-  }, [userData]);
+  }, [router, setUserData]);
 
   const userDetails = useMemo(() => {
     return userData.data ? userData.data : {};
