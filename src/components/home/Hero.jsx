@@ -2,7 +2,7 @@ import Link from "next/link";
 import Button from "../common/Button";
 import videoIcon from "../../assets/video/video-icon.png";
 import Image from "next/image";
-import UploadVideoButton from "../UploadVideoButton";
+// import UploadVideoButton from "../UploadVideoButton";
 
 export default function Hero() {
   return (

@@ -10,7 +10,7 @@ import ImageList from "../components/home/ImageList";
 import { useSession } from "next-auth/react";
 import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
-import UploadVideoButton from "../components/UploadVideoButton";
+// import UploadVideoButton from "../components/UploadVideoButton";
 
 export default function Home() {
   const { data: session } = useSession();
@@ -53,7 +53,7 @@ export default function Home() {
       <div className="md:mx-24 lg:mx-32 mb-16">
         <header className="mt-20 flex flex-col justify-center items-center">
           <Hero />
-          <UploadVideoButton />
+          {/* <UploadVideoButton /> */}
           <ImageList />
         </header>
         <div className="mt-10 flex flex-col lg:gap-16 gap-8" id="features">

@@ -1,5 +1,5 @@
 import React from 'react';
-import UploadVideoButton from './UploadVideoButton';
+// import UploadVideoButton from './UploadVideoButton';
 import SampleVideos from './SampleVideos';
 import { useIsMobile, useIsTablet } from "../../hooks/useMediaQuery";
 
@@ -13,7 +13,7 @@ const CTASection = () => {
 
             display: 'flex',flexDirection:'column',justifyContent: 'center',alignItems:'center',
         }}>
-            <UploadVideoButton/>
+            {/* <UploadVideoButton/> */}
             <div style={{marginTop:isMobile?'10px':'20px',fontSize:isMobile?'14px':'16px'}}>Don&apos;t have a video?
                 Try one of these:</div>
                 <SampleVideos/>
