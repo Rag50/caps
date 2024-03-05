@@ -43,9 +43,9 @@ export default function Footer() {
         >
           Privacy Policy
         </Link>
-        <button className="hover:text-secondary duration-300">
-          Contact Us
-        </button>
+        <a href="mailto:support@capsai.co" className="hover:text-secondary duration-300">
+        Contact Us
+      </a>
       </div>
     </div>
   );
