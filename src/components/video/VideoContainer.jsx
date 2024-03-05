@@ -340,9 +340,23 @@ const VideoContainer = ({
                       textAlign: "center",
                     }}
                   >
+                    {/* <input
+                      type="color"
+                      className="h-14 w-full rounded-md bg-transparent"
+                    /> */}
                     <input
                       type="color"
                       className="h-14 w-full rounded-md bg-transparent"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet)",
+                        border: "none",
+                        backgroundColor: "transparent",
+                        outline: "none",
+                        width: "100%",
+                        height: "100%",
+                        appearance: "none",
+                      }}
                     />
                   </div>
 
