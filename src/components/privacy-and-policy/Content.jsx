@@ -303,9 +303,8 @@ export default function Content() {
             contact us using the following details:
           </p>
           <p>Support Team</p>
-          <p>support@capsai.co</p>
+          <a href="mailto:support@capsai.co">support@capsai.co</a>
         </div>
-
         {/*  */}
       </div>
     </div>
