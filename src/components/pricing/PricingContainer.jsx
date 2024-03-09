@@ -5,10 +5,10 @@ import planData from "../../data/planData";
 import Plan from "./PricingPlan.jsx";
 
 const PricingContainer = () => {
-    const [isMonthlyPlan, setIsMonthlyPlan] = useState(true);
+  const [isMonthlyPlan, setIsMonthlyPlan] = useState(true);
   return (
     <>
-    <div className="flex flex-col h-full mt-7 gap-7 justify-between items-center">
+      <div className="flex flex-col h-full mt-7 gap-7 justify-between items-center">
         <div className="flex">
           <span className=" text-2xl sm:text-4xl font-semibold text-center">
             Achieve tasks{" "}
@@ -91,8 +91,8 @@ const PricingContainer = () => {
           Privacy Policy
         </Link>
       </div>
-      </>
-  )
-}
+    </>
+  );
+};
 
-export default PricingContainer
+export default PricingContainer;

@@ -58,7 +58,7 @@ const LanguagePopup = ({ formData, setFormData, open, handleClose }) => {
             disabled={!selectedLanguage}
           />
           <div className="mb-2 text-sm sm:text-base">
-            <span className="text-black font-medium">Select Language: </span>
+            <span className="text-black font-medium"> </span>
             <span className="text-stone-700"></span>
           </div>
           <div className="mb-2 text-sm sm:text-base">
