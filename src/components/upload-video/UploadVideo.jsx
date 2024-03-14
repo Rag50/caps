@@ -45,7 +45,7 @@ const UploadVideo = () => {
   };
 
   const uploadVideo = (selectedVideo) => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       if (selectedVideo) {
         if (
           selectedVideo.type === "video/mp4" ||

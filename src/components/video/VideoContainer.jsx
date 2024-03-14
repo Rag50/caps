@@ -11,6 +11,18 @@ import fontClashD from "../../assets/video/font_clashD.png";
 import fontClashG from "../../assets/video/font_clashG.png";
 import fontWorksans from "../../assets/video/font_worksans.png";
 import fontThiccboi from "../../assets/video/font_thiccboi.png";
+// import rgbImage from "../../assets/uploadvideo/rgb.png";
+
+function hexToRgb(hex) {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result
+    ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16),
+      }
+    : null;
+}
 
 const VideoContainer = ({
   percentage,
@@ -170,7 +182,7 @@ const VideoContainer = ({
         <div className="flex items-center justify-center">
           <div className={`  relative w-fit `}>
             <video
-              className="mx-auto h-[450px] sm:h-[564px] w-[317px] object-cover rounded-3xl"
+              className="mx-auto h-[320px] sm:h-[564px] w-[200px] sm:w-[317px] w-full px-1 sm:px-0 object-cover rounded-3xl"
               controls
             >
               <source src={video} type="video/mp4" />
@@ -265,6 +277,7 @@ const VideoContainer = ({
                 />
                 <p>-Y</p>
               </div> */}
+
                   <div className=" grid grid-cols-2 gap-5">
                     <div
                       className={` cursor-pointer border-4 p-0.5 rounded-md ${
@@ -333,29 +346,20 @@ const VideoContainer = ({
                   <div
                     className="h-14 w-full rounded-md bg-white flex items-center justify-center"
                     style={{
-                      backgroundImage:
-                        "linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet)",
+                      backgroundImage: "",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       textAlign: "center",
                     }}
                   >
-                    {/* <input
-                      type="color"
-                      className="h-14 w-full rounded-md bg-transparent"
-                    /> */}
                     <input
                       type="color"
-                      className="h-14 w-full rounded-md bg-transparent"
+                      color="#000000"
+                      className="h-14 w-full rounded-xl bg-white flex items-center justify-center"
+                      onChange={(e) => setColor(e.target.value)}
+                      value={color}
                       style={{
-                        backgroundImage:
-                          "linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet)",
-                        border: "none",
-                        backgroundColor: "transparent",
-                        outline: "none",
-                        width: "100%",
-                        height: "100%",
-                        appearance: "none",
+                        backgroundImage: "",
                       }}
                     />
                   </div>
