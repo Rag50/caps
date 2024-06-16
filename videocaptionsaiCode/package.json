@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "aws-amplify": "^6.0.5",
+    "react-player": "^2.14.1"
+  }
+}

@@ -1,0 +1,6 @@
+#!/bin/bash
+npm i
+cd ..
+pm2 stop backend
+pm2 delete backend
+VIDEOCAPTIONSPORT=3200 AWS_ACCESS_ID=$AWS_ACCESS_ID AWS_ACCESS_KEY=$AWS_ACCESS_KEY AWS_BUCKET_NAME=$AWS_BUCKET_NAME DB_URL=$DB_URL REDIS_URL=$REDIS_URL CRPYT_SECRET=$CRPYT_SECRET pm2 start --name backend backend/index.js
