@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const nonAuth = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_HOST,
+  baseURL: process.env.NEXTAUTH_BACKEND_URL,
 });
 
 nonAuth.interceptors.response.use(

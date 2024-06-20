@@ -27,6 +27,7 @@ const ProcessingModal = () => {
             console.error("Error checking video status:", error);
         }
     }
+    
 
     useEffect(() => {
 

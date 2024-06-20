@@ -43,7 +43,7 @@ const templateThemes = {
 };
 
 async function getSampleVideo(req,res){
-  const { userId, email } = req.context;
+  const { userId, email } = req.context || { userId: 'testUser', email: 'test@example.com' };
   console.log('userId:', userId);
   const dirPath = path.join(__dirname, "../");
   console.log("function invoked");

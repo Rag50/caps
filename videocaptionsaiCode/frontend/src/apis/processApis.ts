@@ -28,6 +28,8 @@ export const GetSampleVideoOnDownload = async (
   sampleNo: number | null,
   templateNo: number | null,
 ) => {
+  console.log(body);
+  console.log("tempalteNo:", templateNo);
    const config = {
      headers: { "content-type": "multipart/form-data" },
    };

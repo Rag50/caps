@@ -43,7 +43,7 @@ app.use(helmet());
 app.use(bodyParser.json());
 
 app.use(
-  status({
+  status({  
     url: "/status",
     version: true,
     uptime: true,

@@ -1,33 +1,51 @@
-import React, { useEffect, useState } from "react";
-import videoIcon from "../../assets/video/video-icon-black.png";
+"use client";
+import { CONSTS } from "@/constants";
+
+import { useRouter } from "next/navigation";
+import React, { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
+import { GetVideoStatus, MergeCaptionsToVideo } from "@/apis/processApis";
 import Image from "next/image";
+import useAppStore from "@/store";
+import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
+import videoIcon from "../../assets/video/video-icon-black.png";
 import LanguagePopup from "../../layout/video/LanguagePopup";
-import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
 import VideoContainer from "../video/VideoContainer";
-import useAppStore from "../../store";
-
 const UploadVideo = () => {
-  const [percentage, setPercentage] = useState(0); // Initialize percentage state to 0
-  const [progress, setProgress] = useState(0);
-  const [openProgress, setOpenProgress] = useState(true);
-  const inputVideo = useAppStore(({ inputVideo }) => inputVideo);
-  const setInputVideo = useAppStore((state) => state.setInputVideo);
+  const sampleNumber = useAppStore((state) => state.sampleNumber);
+  const visible = useAppStore(({ isModalVisible }) => isModalVisible);
+  const setVisible = useAppStore((state) => state.setIsModalVisible);
+  const startProcessing = useAppStore((state) => state.isProcessing);
+  const templateNumber = useAppStore((state) => state.templateNumber);
+  const isSelectOpen = useAppStore((state) => state.isSelectOpen);
+  const isMobile = useIsMobile();
+  const isTablet = useIsTablet();
+  const inputVideo = useAppStore((state) => state.inputVideo);
+  const [videoURL, setVideoURL] = useState("");
+  const [selectedFile, setSelectedFile] = useState(null);
   const [open, setOpen] = useState(false);
-  const setInputFile = useAppStore((state) => state.setInputFile);
-  const [openPercentage, setOpenPercentage] = useState(false);
-  const [video, setVideo] = useState("");
-
+  const [loading, setLoading] = useState(false);
+  const [videoStatus, setVideoStatus] = useState("Ai is Creating Video");
+  const [openPercentage, setopenPercentage] = useState(0);
   const [formData, setFormData] = useState({
     language: "",
   });
+  const [displayedVideoStatus, setDisplayedVideoStatus] = useState("");
+  const router = useRouter();
+  const session = useSession();
+  const [percentage, setPercentage] = useState(0); // Initialize percentage state to 0
+  const [progress, setProgress] = useState(0);
+  const [openProgress, setOpenProgress] = useState(true);
+  const [video, setVideo] = useState("");
+  
 
   const handleClose = () => {
     setOpen(false);
   };
 
-  const handleClosePercentage = () => {
-    setOpenPercentage(false);
-  };
+  // const handleClosePercentage = () => {
+  //   setOpenPercentage(false);
+  // };
 
   const handleCloseProgress = () => {
     setOpenProgress(false);
@@ -35,6 +53,8 @@ const UploadVideo = () => {
 
   const handleVideoChange = (event) => {
     const selectedVideo = event.target.files[0];
+    setSelectedFile(selectedVideo)
+    DownloadVideo()
     uploadVideo(selectedVideo);
   };
 
@@ -60,7 +80,6 @@ const UploadVideo = () => {
               setVideo(videoObject);
               sessionStorage.setItem("video", videoObject);
               setOpen(true);
-              setOpenPercentage(true);
               setOpenProgress(true);
             } else {
               alert("Video length should be 2 minutes or less.");
@@ -72,7 +91,44 @@ const UploadVideo = () => {
       }
     }
   };
+  async function DownloadVideo() {
+    try {
+      console.log("in download function")
+      setLoading(true);
+      const formData = new FormData();
+      //@ts-ignore
+      formData.append("video", selectedFile);
+      try {
 
+        const response = await MergeCaptionsToVideo(formData, templateNumber,inputVideo.captionColor);
+        console.log("response",response)
+        //@ts-ignore
+        if (response) {
+          //@ts-ignore
+          console.log(response.url);
+          const link = document.createElement("a");
+          //@ts-ignore
+          link.href = response.url;
+          link.download = "output.mp4";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setLoading(false);
+          setVisible(false);
+        } else {
+          throw new Error("Invalid response format");
+        }
+      } catch (error) {
+        console.error("Error in API response:", error);
+        // Handle error
+        setLoading(false);
+      }
+    } catch (error) {
+      // Handle error
+      setLoading(false);
+      console.error("Error generating video:", error);
+    }
+  }
   const handleDragOver = (event) => {
     event.preventDefault();
   };
@@ -87,7 +143,7 @@ const UploadVideo = () => {
 
       if (percentage === 100) {
         setTimeout(() => {
-          handleClosePercentage();
+        
         }, 100);
       }
 
@@ -111,6 +167,7 @@ const UploadVideo = () => {
     return () => clearInterval(interval);
   }, [progress]);
 
+ 
   return (
     <>
       {video ? (
@@ -124,9 +181,7 @@ const UploadVideo = () => {
         />
       ) : (
         <div
-          className={`${
-            video ? "py-12" : "py-14"
-          } flex flex-col gap-6 items-center justify-center w-80 sm:w-[500px]`}
+          className={`${"py-14"} flex flex-col gap-6 items-center justify-center w-80 sm:w-[500px]`}
         >
           <div className="text-center space-y-2 ">
             <h1 className="font-semibold text-3xl">Upload your video</h1>
@@ -138,9 +193,7 @@ const UploadVideo = () => {
           <div className="mt-2 w-full">
             <label htmlFor="video" className="w-full cursor-pointer">
               <div
-                className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 ${
-                  video ? "py-10" : "py-20"
-                } bg-slate-50 w-full`}
+                className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 ${"py-20"} bg-slate-50 w-full`}
                 onDrop={handleDrop}
                 onDragOver={handleDragOver}
               >
@@ -158,6 +211,16 @@ const UploadVideo = () => {
                       className="sr-only"
                       onChange={handleVideoChange}
                       required
+                      // onChange={(e) => {
+                      //                           // const file = e.target.files[0];
+                      //   // console.log("Selected File:", file);
+                      //   // if (file) {
+                      //   //   const videoURL = URL.createObjectURL(file);
+                      //   //   console.log("Video URL:", videoURL);
+                      //   //   setVideoURL(videoURL);
+                      //   //   setSelectedFile(file);
+                      //   // }
+                      // }
                     />
                     <span className="relative cursor-pointer rounded-md bg-white font-semibold text-[#FF371E] focus-within:outline-none hover:text-[#ff5640]">
                       <span> browse</span>

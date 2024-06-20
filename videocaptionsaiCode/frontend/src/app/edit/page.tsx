@@ -10,7 +10,7 @@ const page = () => {
     
     return (
         <div >
-            <EditVideo />
+            {/* <EditVideo /> */}
         </div>
     );
 };

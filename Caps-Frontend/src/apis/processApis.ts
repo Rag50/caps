@@ -17,7 +17,7 @@ export const MergeCaptionsToVideo = async (
         1
       )}`,
       body,
-      config
+      config  
     );
   } catch (e) {
     console.log(e);
@@ -42,15 +42,14 @@ export const GetSampleVideoOnDownload = async (
 };
 
 export const GetVideoStatus = async () => {
-  return await nonAuth.get(`/api/process/getVideoStatus`);
+  return await nonAuth.get('/api/process/getVideoStatus');
 };
 
 export const GenerateCaptionsFromVideoInput = async (body: any) => {
   const config = {
     headers: { "content-type": "multipart/form-data" },
   };
-  // console.log(body);
-  // console.log(config);
-  console.log("get transcriptions");
+  console.log(body);
+  console.log(config);
   return await nonAuth.post(`/api/process/getTranscribe`, body, config);
 };

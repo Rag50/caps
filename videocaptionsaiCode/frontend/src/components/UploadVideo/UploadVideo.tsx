@@ -79,7 +79,7 @@ const UploadVideo = () => {
     console.log("closed");
   };
 
-
+  console.log("closed");
 
   async function checkVideoStatus() {
     try {
