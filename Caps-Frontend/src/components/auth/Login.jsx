@@ -32,7 +32,7 @@ export default function Login({ type, api }) {
   const path = usePathname();
   console.log("path ", path);
   const handleSignIn = (provider) => {
-    signIn(provider, { callbackUrl: `/` });
+    signIn(provider, { callbackUrl: `/upload-video` });
   };
 
   return (
