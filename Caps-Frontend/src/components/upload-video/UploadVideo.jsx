@@ -1,6 +1,6 @@
 "use client";
 import { CONSTS } from "@/constants";
-
+import LottieAnimation from "../common/LottieAnimation";
 import { useRouter } from "next/navigation";
 import React, { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
@@ -26,10 +26,11 @@ const UploadVideo = () => {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [videoStatus, setVideoStatus] = useState("Ai is Creating Video");
-  const [openPercentage, setopenPercentage] = useState(0);
+  
   const [formData, setFormData] = useState({
     language: "",
   });
+  const [isUploaded, setIsUploaded] = useState(false);
   const [displayedVideoStatus, setDisplayedVideoStatus] = useState("");
   const router = useRouter();
   const session = useSession();
@@ -37,15 +38,14 @@ const UploadVideo = () => {
   const [progress, setProgress] = useState(0);
   const [openProgress, setOpenProgress] = useState(true);
   const [video, setVideo] = useState("");
-  
-
+  const [openPercentage, setOpenPercentage] = useState(false);
   const handleClose = () => {
     setOpen(false);
   };
 
-  // const handleClosePercentage = () => {
-  //   setOpenPercentage(false);
-  // };
+  const handleClosePercentage = () => {
+    setOpenPercentage(false);
+  };
 
   const handleCloseProgress = () => {
     setOpenProgress(false);
@@ -53,8 +53,9 @@ const UploadVideo = () => {
 
   const handleVideoChange = (event) => {
     const selectedVideo = event.target.files[0];
-    setSelectedFile(selectedVideo)
-    DownloadVideo()
+
+    setSelectedFile(selectedVideo);
+    DownloadVideo();
     uploadVideo(selectedVideo);
   };
 
@@ -80,6 +81,7 @@ const UploadVideo = () => {
               setVideo(videoObject);
               sessionStorage.setItem("video", videoObject);
               setOpen(true);
+              setOpenPercentage(true);
               setOpenProgress(true);
             } else {
               alert("Video length should be 2 minutes or less.");
@@ -93,15 +95,18 @@ const UploadVideo = () => {
   };
   async function DownloadVideo() {
     try {
-      console.log("in download function")
+      console.log("in download function");
       setLoading(true);
       const formData = new FormData();
       //@ts-ignore
       formData.append("video", selectedFile);
       try {
-
-        const response = await MergeCaptionsToVideo(formData, templateNumber,inputVideo.captionColor);
-        console.log("response",response)
+        const response = await MergeCaptionsToVideo(
+          formData,
+          templateNumber,
+          inputVideo.captionColor
+        );
+        console.log("response", response);
         //@ts-ignore
         if (response) {
           //@ts-ignore
@@ -143,7 +148,7 @@ const UploadVideo = () => {
 
       if (percentage === 100) {
         setTimeout(() => {
-        
+          handleClosePercentage()
         }, 100);
       }
 
@@ -167,9 +172,9 @@ const UploadVideo = () => {
     return () => clearInterval(interval);
   }, [progress]);
 
- 
   return (
     <>
+     
       {video ? (
         <VideoContainer
           progress={progress}
@@ -180,9 +185,10 @@ const UploadVideo = () => {
           formData={formData}
         />
       ) : (
+        
         <div
           className={`${"py-14"} flex flex-col gap-6 items-center justify-center w-80 sm:w-[500px]`}
-        >
+        >  {isUploaded && <LottieAnimation />}
           <div className="text-center space-y-2 ">
             <h1 className="font-semibold text-3xl">Upload your video</h1>
             <p className="text-secondary">

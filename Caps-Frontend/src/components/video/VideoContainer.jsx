@@ -11,8 +11,9 @@ import fontClashD from "../../assets/video/font_clashD.png";
 import fontClashG from "../../assets/video/font_clashG.png";
 import fontWorksans from "../../assets/video/font_worksans.png";
 import fontThiccboi from "../../assets/video/font_thiccboi.png";
-// import rgbImage from "../../assets/uploadvideo/rgb.png";
-
+import rgbImage from "../../assets/video/rgb.png";
+import LottieAnimation from "../common/LottieAnimation";
+import animationData from "../../assets/animation.json";
 function hexToRgb(hex) {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   return result
@@ -33,7 +34,10 @@ const VideoContainer = ({
   formData,
 }) => {
   const [currentCaption, setCurrentCaption] = useState(0);
-  const videoOptionSession = sessionStorage.getItem("videoOption");
+
+  const [videoOptionSession, setVideoOptionSession] = useState(
+    sessionStorage.getItem("videoOption") || addOptions[0]
+  );
   const [captioncount, setCaptioncount] = useState([
     {
       id: 1,
@@ -122,6 +126,7 @@ const VideoContainer = ({
   };
 
   const handleOptionClick = (item) => {
+    setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
 
@@ -129,6 +134,18 @@ const VideoContainer = ({
 
   const handleSelectFont = (item) => {
     setSelectedFont(item);
+  };
+  const handleClick = () => {
+    const colorInput = document.createElement("input");
+    colorInput.type = "color";
+    colorInput.style.display = "none"; // Hide the input visually
+    colorInput.addEventListener("input", handleColorChange);
+    document.body.appendChild(colorInput);
+    colorInput.click(); // Trigger click on the hidden color input
+  };
+  const handleColorChange = (event) => {
+    const newColor = event.target.value;
+    setColor(newColor); // Update state with the selected color
   };
 
   return (
@@ -145,11 +162,11 @@ const VideoContainer = ({
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={` py-1.5 px-4 ${
+                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
                     item === videoOptionSession
-                      ? "bg-white shadow rounded-full font-semibold text-stone-900"
-                      : " font-medium text-stone-800"
-                  }  cursor-pointer`}
+                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                      : "font-medium text-stone-800"
+                  } `}
                 >
                   {item}
                 </div>
@@ -179,10 +196,11 @@ const VideoContainer = ({
           formData.language && " md:grid-cols-2 "
         } gap-4 justify-center items-center`}
       >
+        <hr className="md:hidden bg-gray-500 w-full h-px" />
         <div className="flex items-center justify-center">
           <div className={`  relative w-fit `}>
             <video
-              className="mx-auto h-[320px] sm:h-[564px] w-[200px] sm:w-[317px] w-full px-1 sm:px-0 object-cover rounded-3xl"
+              className="mx-auto h-[320px] sm:h-[564px] w-full sm:w-[317px] px-1 sm:px-0 object-cover rounded-3xl"
               controls
             >
               <source src={video} type="video/mp4" />
@@ -191,24 +209,16 @@ const VideoContainer = ({
 
             <div
               className={` ${
-                openPercentage ? " flex " : "hidden"
+                openPercentage ? "flex" : "hidden"
               } absolute top-1/3 left-4 right-4 justify-center items-center h-48 w-72 bg-white rounded-2xl`}
             >
               <div className="relative w-40 h-40">
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-full h-full rounded-full border-2 border-gray-200"></div>
+                  <div className="w-full h-full rounded-full border-2"></div>
                 </div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90">
-                    <circle
-                      className="fill-transparent stroke-current text-[#FF371E] stroke-2"
-                      cx="18"
-                      cy="18"
-                      r="17"
-                      strokeWidth="2"
-                      strokeDasharray={`${percentage}, 100`}
-                    />
-                  </svg>
+                <div className="absolute inset-0 flex items-center justify-center h-46">
+                  <LottieAnimation />
+                  {/* Ensure this component has appropriate height and width */}
                 </div>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                   <span className="text-lg font-semibold">{percentage}%</span>
@@ -249,11 +259,16 @@ const VideoContainer = ({
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`${
+                  className={`w-28 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
                     item === videoOptionSession
                       ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                      : " font-medium text-stone-800"
-                  }  cursor-pointer`}
+                      : "font-medium text-stone-800"
+                  }`}
+                  // className={`${
+                  //   item === videoOptionSession
+                  //     ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                  //     : " font-medium text-stone-800"
+                  // }  cursor-pointer`}
                 >
                   {item}
                 </div>
@@ -343,27 +358,40 @@ const VideoContainer = ({
                 </>
               ) : videoOptionSession === "Shade" ? (
                 <div className=" space-y-3">
-                  <div
+                  {/* <div
                     className="h-14 w-full rounded-md bg-white flex items-center justify-center"
                     style={{
-                      backgroundImage: "",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                      textAlign: "center",
+                      backgroundImage: `url(${rgbImage})`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                      cursor: "pointer",
+                      position: "relative",
                     }}
                   >
                     <input
                       type="color"
-                      color="#000000"
+                      id="colorInput"
                       className="h-14 w-full rounded-xl bg-white flex items-center justify-center"
                       onChange={(e) => setColor(e.target.value)}
-                      value={color}
-                      style={{
-                        backgroundImage: "",
-                      }}
+                    />
+                  </div> */}
+                  <div
+                    className="h-14 w-full rounded-md bg-white flex items-center justify-center"
+                    style={{
+                      position: "relative",
+                      cursor: "pointer",
+                      backgroundColor: color,
+                    }}
+                    onClick={handleClick}
+                  >
+                    <Image
+                      src={rgbImage}
+                      alt="rgbImage"
+                      width={300} // Adjust width as per your design
+                      height={200} // Adjust height as per your design
+                      layout="responsive"
                     />
                   </div>
-
                   <div className=" pt-2 grid grid-cols-2 gap-5">
                     <div
                       className={` bg-[#267825] w-full h-14 rounded-md cursor-pointer ${
