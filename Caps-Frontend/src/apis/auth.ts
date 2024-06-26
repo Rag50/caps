@@ -12,7 +12,7 @@ auth.interceptors.request.use((config) => {
 
 auth.interceptors.response.use(
   function (response) {
-    return response.data;
+    return response.data; 
   },
   function (err) {
     return Promise.reject(err.response.data);
