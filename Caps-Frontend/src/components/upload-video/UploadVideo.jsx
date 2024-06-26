@@ -10,6 +10,7 @@ import useAppStore from "@/store";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import videoIcon from "../../assets/video/video-icon-black.png";
 import LanguagePopup from "../../layout/video/LanguagePopup";
+import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
 import VideoContainer from "../video/VideoContainer";
 const UploadVideo = () => {
   const sampleNumber = useAppStore((state) => state.sampleNumber);
@@ -26,7 +27,7 @@ const UploadVideo = () => {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [videoStatus, setVideoStatus] = useState("Ai is Creating Video");
-  
+
   const [formData, setFormData] = useState({
     language: "",
   });
@@ -148,7 +149,7 @@ const UploadVideo = () => {
 
       if (percentage === 100) {
         setTimeout(() => {
-          handleClosePercentage()
+          handleClosePercentage();
         }, 100);
       }
 
@@ -174,7 +175,6 @@ const UploadVideo = () => {
 
   return (
     <>
-     
       {video ? (
         <VideoContainer
           progress={progress}
@@ -185,10 +185,9 @@ const UploadVideo = () => {
           formData={formData}
         />
       ) : (
-        
         <div
           className={`${"py-14"} flex flex-col gap-6 items-center justify-center w-80 sm:w-[500px]`}
-        >  {isUploaded && <LottieAnimation />}
+        >
           <div className="text-center space-y-2 ">
             <h1 className="font-semibold text-3xl">Upload your video</h1>
             <p className="text-secondary">
@@ -241,11 +240,11 @@ const UploadVideo = () => {
           </div>
         </div>
       )}
-      {/* <VideoPercentagePopup
+      <VideoPercentagePopup
         openPercentage={openPercentage}
         handleClosePercentage={handleClosePercentage}
         percentage={percentage}
-      /> */}
+      />
       <LanguagePopup
         formData={formData}
         setFormData={setFormData}

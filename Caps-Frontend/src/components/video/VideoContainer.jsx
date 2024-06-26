@@ -25,14 +25,7 @@ function hexToRgb(hex) {
     : null;
 }
 
-const VideoContainer = ({
-  percentage,
-  openPercentage,
-  progress,
-  video,
-  openProgress,
-  formData,
-}) => {
+const VideoContainer = ({ video, formData, percentage }) => {
   const [currentCaption, setCurrentCaption] = useState(0);
 
   const [videoOptionSession, setVideoOptionSession] = useState(
@@ -151,13 +144,14 @@ const VideoContainer = ({
   return (
     <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
       <div
-        className={` pb-5 ${
+        className={` pb-0 md:pb-5 ${
           video ? "flex" : "hidden"
-        } items-center justify-center gap-10 text-sm sm:text-base`}
+        } items-center justify-center md:gap-10 text-sm sm:text-base`}
       >
+      
         {formData.language && (
           <>
-            <div className=" hidden md:flex justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 sm:px-2 sm:min-w-72">
+            <div className=" hidden md:flex justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
                 <div
                   key={index}
@@ -190,112 +184,48 @@ const VideoContainer = ({
           </>
         )}
       </div>
+      
 
       <div
-        className={` grid ${
-          formData.language && " md:grid-cols-2 "
-        } gap-4 justify-center items-center`}
+        className={`grid ${
+          formData.language && " md:grid-cols-2"
+        } gap-3 items-center`}
       >
-        <hr className="md:hidden bg-gray-500 w-full h-px" />
-        <div className="flex items-center justify-center">
-          <div className={`  relative w-fit `}>
+        <div className="inline-flex justify-center md:justify-center">
+          <div className={`relative w-fit `}>
             <video
-              className="mx-auto h-[320px] sm:h-[564px] w-full sm:w-[317px] px-1 sm:px-0 object-cover rounded-3xl"
-              controls
+              className=" h-[320px]  px-1 object-cover rounded-3xl"
+              style={{ maxWidth: "100%", height: "363px", width: "204px" }}
             >
               <source src={video} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
-
-            <div
-              className={` ${
-                openPercentage ? "flex" : "hidden"
-              } absolute top-1/3 left-4 right-4 justify-center items-center h-48 w-72 bg-white rounded-2xl`}
-            >
-              <div className="relative w-40 h-40">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-full h-full rounded-full border-2"></div>
-                </div>
-                <div className="absolute inset-0 flex items-center justify-center h-46">
-                  <LottieAnimation />
-                  {/* Ensure this component has appropriate height and width */}
-                </div>
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-lg font-semibold">{percentage}%</span>
-                  <span className="text-xs text-stone-600">
-                    {percentage < 90
-                      ? "Generating Captions..."
-                      : "Almost done..."}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* <div
-              className={` ${
-                openProgress ? " flex" : "hidden"
-              } absolute top-1/2 left-4 right-4`}
-            >
-              <div className=" flex items-center justify-center flex-col w-full">
-                <div className=" w-full rounded-full bg-red-400 bg-opacity-70">
-                  <div
-                    className={`bg-red-500 text-xs font-semibold text-white text-center p-1 leading-none rounded-full transition-all duration-300`}
-                    style={{ width: `${progress}%` }}
-                  >
-                    {progress}%
-                  </div>
-                </div>
-                <span className=" text-center text-white font-bold">
-                  Uploading...
-                </span>
-              </div>
-            </div> */}
           </div>
         </div>
         {formData.language && (
           <>
-            <div className=" flex md:hidden justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 sm:px-0 sm:min-w-72">
+            <div className="flex md:hidden justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2">
               {addOptions?.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`w-28 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
+                  className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
                     item === videoOptionSession
-                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                      ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
                       : "font-medium text-stone-800"
                   }`}
-                  // className={`${
-                  //   item === videoOptionSession
-                  //     ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                  //     : " font-medium text-stone-800"
-                  // }  cursor-pointer`}
                 >
                   {item}
                 </div>
               ))}
             </div>
-            <div className=" flex flex-col gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] w-full p-5">
+
+            <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px]  p-5">
               {videoOptionSession === "Style" ? (
                 <>
-                  {/* <div className=" bg-stone-200 flex items-center gap-4 rounded-full py-1 pr-4 pl-1 w-fit">
-                <div className=" bg-white px-4 py-1.5 font-semibold rounded-full cursor-pointer">
-                  Position
-                </div>
-                <div className=" font-medium cursor-pointer">Size</div>
-              </div>
-              <div className=" text-stone-700 font-medium flex items-center gap-1 pb-2">
-                <p>Y</p>
-                <Slider
-                  defaultValue={50}
-                  aria-label="Default"
-                  valueLabelDisplay="auto"
-                />
-                <p>-Y</p>
-              </div> */}
-
-                  <div className=" grid grid-cols-2 gap-5">
+                  <div className="grid grid-cols-2 gap-5">
                     <div
-                      className={` cursor-pointer border-4 p-0.5 rounded-md ${
+                      className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
                         selectedFont === 0
                           ? " border-stone-900 "
                           : " border-white "

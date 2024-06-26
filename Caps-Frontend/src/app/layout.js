@@ -85,33 +85,33 @@ export default function RootLayout({ children, pageProps }) {
                 </Link>
               )}
 
-              {loggedIn ? (
-                <div className=" space-y-2 h-full flex flex-col justify-end py-8">
-                  <div className=" border border-stone-300 rounded-full p-2 flex items-center justify-between">
-                    <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
-                      C
-                    </div>
-                    <div className=" space-x-1 flex items-center gap-1">
-                      <p className=" text-stone-700 font-medium">Logout</p>
-                      <Image src={logoutArrow} alt="Logout" />
-                    </div>
+              {/* {loggedIn ? ( */}
+              <div className=" space-y-2 h-full flex flex-col justify-end py-8">
+                <div className=" border border-stone-300 rounded-full p-2 flex items-center justify-between">
+                  <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
+                    C
                   </div>
-                  <div className=" space-x-3">
-                    <Link
-                      href="/terms-conditions"
-                      className=" text-[#72727] font-medium text-sm"
-                    >
-                      Terms & Conditions
-                    </Link>
-                    <Link
-                      href="/privacy-policy"
-                      className=" text-[#72727] font-medium text-sm"
-                    >
-                      Privacy policy
-                    </Link>
+                  <div className=" space-x-1 flex items-center gap-1">
+                    <p className=" text-stone-700 font-medium">Logout</p>
+                    <Image src={logoutArrow} alt="Logout" />
                   </div>
                 </div>
-              ) : (
+                <div className=" space-x-3">
+                  <Link
+                    href="/terms-conditions"
+                    className=" text-[#72727] font-medium text-sm"
+                  >
+                    Terms & Conditions
+                  </Link>
+                  <Link
+                    href="/privacy-policy"
+                    className=" text-[#72727] font-medium text-sm"
+                  >
+                    Privacy policy
+                  </Link>
+                </div>
+              </div>
+              {/* ) : (
                 <>
                   <Button
                     name={"Login"}
@@ -123,11 +123,14 @@ export default function RootLayout({ children, pageProps }) {
                     onClick={() => router.push("/register")}
                   />
                 </>
-              )}
+              )} */}
               {/* <UploadVideoButton /> */}
             </div>
             <Navbar />
-
+            <div className="md:hidden px-4">
+              {/* Line added below, visible only on mobile */}
+              <div className="w-full h-px bg-gray-300 my-2"></div>
+            </div>
             {children}
           </sidebarContext.Provider>
         </SessionProvider>

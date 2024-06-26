@@ -65,7 +65,8 @@ export default function Navbar() {
   const id = open ? "simple-popup" : undefined;
 
   return (
-    <div className="relative flex justify-between items-center py-5 px-5 lg:px-0 lg:mx-32">
+    
+    <div className="relative flex justify-between items-center pt-5 px-5 lg:px-0 lg:mx-32">
       {video ? (
         <>
           <Link href="/" className=" hidden md:flex">
@@ -171,7 +172,7 @@ export default function Navbar() {
           </div>
         </>
       )}
-
+      
       <div className="md:hidden">
         <button
           onClick={() => setOpen((prev) => !prev)}
@@ -198,13 +199,14 @@ export default function Navbar() {
           </Link>
         </div>
       )}
-
+      
       {/* Just for testing -- remove this one later */}
       {/* {loggedIn && <button onClick={handleLogout}>Logout</button>} */}
 
       {/* Pending */}
-      {/* <div className="absolute bg-white border-r-2 min-h-screen"></div> */}
+      
     </div>
+    
   );
 }
 

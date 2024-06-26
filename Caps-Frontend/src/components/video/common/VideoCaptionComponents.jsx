@@ -39,7 +39,7 @@ const VideoCaptionComponents = ({
   return (
     <div
       onClick={handleChangeCurrent}
-      className={`flex flex-col justify-between gap-3 border border-stone-200 rounded-md py-2 px-3 w-full cursor-pointer hover:bg-stone-100 duration-300 ${
+      className={`flex flex-col justify-between gap-2 border border-stone-200 rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
         current === indexValue ? "bg-grey" : "bg-white"
       }`}
     >
@@ -47,7 +47,7 @@ const VideoCaptionComponents = ({
         <div
           className={`px-3 pt-1.5 pb-0.5 font-semibold hover:bg-stone-900 hover:text-stone-50 duration-300 ${
             current === indexValue
-              ? "bg-stone-900 text-stone-50"
+              ? "bg-stone-900 text-stone-500"
               : "bg-stone-100 text-stone-800"
           } rounded-full`}
         >
