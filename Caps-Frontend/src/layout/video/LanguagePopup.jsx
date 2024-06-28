@@ -55,6 +55,7 @@ const LanguagePopup = ({ formData, setFormData, open, handleClose }) => {
             name={"Proceed"}
             onClick={onSubmit}
             wfull={true}
+            buttonType={1}
             disabled={!selectedLanguage}
           />
           <div className="mb-2 text-sm sm:text-base">

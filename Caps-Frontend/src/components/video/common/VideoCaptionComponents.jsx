@@ -41,7 +41,7 @@ const VideoCaptionComponents = ({
       onClick={handleChangeCurrent}
       className={`flex flex-col justify-between gap-2 border border-stone-200 rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
         current === indexValue ? "bg-grey" : "bg-white"
-      }`}
+      } mb-4`}
     >
       <div className="flex items-center justify-between">
         <div

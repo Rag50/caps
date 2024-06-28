@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SessionProvider, useSession } from "next-auth/react";
 import Navbar from "../components/common/Navbar";
+import Adpopup from "../components/common/adpopup"
 import { createContext, useEffect, useState } from "react";
 import Button from "../components/common/Button";
 import { RxCross1 } from "../components/common/Icons";
@@ -126,9 +127,9 @@ export default function RootLayout({ children, pageProps }) {
               )} */}
               {/* <UploadVideoButton /> */}
             </div>
+            <Adpopup/>
             <Navbar />
-            <div className="md:hidden px-4">
-              {/* Line added below, visible only on mobile */}
+            <div className="md:hidden ">
               <div className="w-full h-px bg-gray-300 my-2"></div>
             </div>
             {children}

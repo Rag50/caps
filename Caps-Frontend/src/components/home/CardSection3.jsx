@@ -21,7 +21,8 @@ export default function CardSection3() {
             </span>
           }
           buttonName="Explore Now"
-          buttonClass="colored-button"
+         buttonClass="bg-[#240C56]"
+         buttonColor="bg-blue-500"
         />
       </div>
     </section>

@@ -12,7 +12,7 @@ const LottieAnimation = () => {
     },
   };
 
-  return <Lottie options={defaultOptions} height={190} width={200} />;
+  return <Lottie options={defaultOptions} height={150} width={150} />;
 };
 
 export default LottieAnimation;

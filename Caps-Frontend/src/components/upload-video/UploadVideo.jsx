@@ -12,6 +12,7 @@ import videoIcon from "../../assets/video/video-icon-black.png";
 import LanguagePopup from "../../layout/video/LanguagePopup";
 import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
 import VideoContainer from "../video/VideoContainer";
+
 const UploadVideo = () => {
   const sampleNumber = useAppStore((state) => state.sampleNumber);
   const visible = useAppStore(({ isModalVisible }) => isModalVisible);
@@ -245,6 +246,7 @@ const UploadVideo = () => {
         handleClosePercentage={handleClosePercentage}
         percentage={percentage}
       />
+      
       <LanguagePopup
         formData={formData}
         setFormData={setFormData}

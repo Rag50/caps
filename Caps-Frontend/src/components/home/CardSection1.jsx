@@ -30,6 +30,7 @@ export default function CardSection1() {
             </span>
           }
           buttonName="Explore Now"
+          buttonColor="bg-blue-500"
           buttonClass="bg-blue-600 text-white"
         />
       </div>

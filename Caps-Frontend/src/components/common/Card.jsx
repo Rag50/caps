@@ -1,5 +1,5 @@
 import Button from "./Button";
-
+import Link from "next/link";
 export default function Card({
   title = "",
   text1 = "",
@@ -8,6 +8,7 @@ export default function Card({
   buttonOnClick,
   children,
   buttonClass,
+  buttonColor,
 }) {
   if (!children)
     return (
@@ -22,9 +23,15 @@ export default function Card({
         {text2 && <p className="text-sm md:text-lg text-secondary">{text2}</p>}
 
         {buttonName && (
-          <Button onClick={buttonOnClick} className={buttonClass}>
-            {buttonName}
-          </Button>
+          <Link className=" w-fit h-fit" href="/upload-video">
+            <Button
+              onClick={buttonOnClick}
+              className={buttonClass}
+              buttonColor={buttonColor}
+            >
+              {buttonName}
+            </Button>{" "}
+          </Link>
         )}
       </div>
     );

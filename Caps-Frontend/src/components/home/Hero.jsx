@@ -42,7 +42,7 @@ export default function Hero() {
           <Button buttonType={1} name={"View Tutorial"} />
         </div>
         <Link className=" w-fit h-fit" href="/upload-video">
-          <Button name={"Create video for free"}>
+          <Button name={"Create video for free"} buttonColor={'bg-primary'}>
             <Image src={videoIcon} alt="Video Icon" className=" w-6 py-0.5" />
           </Button>
         </Link>
