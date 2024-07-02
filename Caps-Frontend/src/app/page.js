@@ -10,8 +10,7 @@ import ImageList from "../components/home/ImageList";
 import { useSession } from "next-auth/react";
 import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
-// import UploadVideoButton from "../components/UploadVideoButton";
-
+import LogoListOfCompanys from "../components/home/CustoemrLogosSection";
 export default function Home() {
   const { data: session } = useSession();
   // console.log("session", session);
@@ -56,6 +55,20 @@ export default function Home() {
           {/* <UploadVideoButton /> */}
           <ImageList />
         </header>
+        <div className="mt-10 flex flex-col items-center justify-center py-16">
+          <h1
+            style={{
+              fontFamily: "Gilroy",
+              fontSize: "24px",
+              fontWeight: 600,
+              lineHeight: "29.4px",
+              textAlign: "center",
+            }}
+          >
+            Trusted by top teams & creators at
+          </h1>
+          <LogoListOfCompanys />
+        </div>
         <div className="mt-10 flex flex-col lg:gap-16 gap-8" id="features">
           <CardSection1 />
           <CardSection2 />

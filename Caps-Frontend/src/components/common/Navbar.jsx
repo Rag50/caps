@@ -65,149 +65,150 @@ export default function Navbar() {
   const id = open ? "simple-popup" : undefined;
 
   return (
-    <div className="">
-      <div className="flex justify-between items-center pt-3 pb-2 px-3">
-        {video ? (
-          <>
-            <Link href="/" className=" hidden md:flex">
-              <Image width={100} height={100} src={logo} alt="Image" />
+    <div className=" relative flex justify-between items-center py-5 px-5 pt-3 pb-2 px-3">
+      {video ? (
+        <>
+          <Link href="/" className=" hidden md:flex">
+            <Image width={100} height={100} src={logo} alt="Image" />
+          </Link>
+          <div className="hidden md:flex md:gap-12 md:items-center">
+            <Link href="/pricing" className=" text-secondary">
+              Pricing
             </Link>
-            <div className="hidden md:flex md:gap-12 md:items-center">
-              <Link href="/pricing" className=" text-secondary">
-                Pricing
-              </Link>
-              {loggedIn ? (
-                <>
-                  <Link href="/projects" className="text-secondary ">
-                    My Projects
-                  </Link>
-                  <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
-                    <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
-                      C
-                    </div>
-                    <IoIosArrowDown className=" text-stone-600" />
+            {loggedIn ? (
+              <>
+                <Link href="/projects" className="text-secondary ">
+                  My Projects
+                </Link>
+                <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
+                  <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
+                    C
                   </div>
-                </>
-              ) : (
-                <>
-                  {" "}
-                  <Link href="/#features" className="text-secondary ">
-                    Features
-                  </Link>
-                  <div className="flex gap-5">
-                    <Button
-                      name={"Get Started"}
-                      onClick={() => router.push("/login")}
-                    />
-                  </div>
-                </>
-              )}
-            </div>
-          </>
-        ) : (
-          <>
-            <Link href="/">
-              <Image width={100} height={100} src={logo} alt="Image" />
-            </Link>
-            <div className="hidden md:flex md:gap-12 md:items-center">
-              <Link href="/pricing" className=" text-secondary">
-                Pricing
-              </Link>
-              {loggedIn ? (
-                <>
-                  <Link href="/projects" className="text-secondary ">
-                    My Projects
-                  </Link>
-                  <div
-                    className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
-                    onClick={handleClickLogoutBtn}
+                  <IoIosArrowDown className=" text-stone-600" />
+                </div>
+              </>
+            ) : (
+              <>
+                {" "}
+                <Link href="/#features" className="text-secondary ">
+                  Features
+                </Link>
+                <div className="flex gap-5">
+                  <Button
+                    buttonColor={"bg-primary"}
+                    name={"Get Started"}
+                    onClick={() => router.push("/login")}
                   >
-                    <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
-                      C
-                    </div>
-                    <IoIosArrowDown className=" text-stone-600" />
-                  </div>
-                  <BasePopup id={id} open={open} anchor={anchor}>
-                    <div className=" flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
-                      <div className=" border-b border-b-stone-300 py-3">
-                        <div>
-                          <span className=" font-semibold mr-2 text-stone-800">
-                            3
-                          </span>
-                          <span className=" text-stone-600">
-                            videos remaining
-                          </span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                          <div
-                            className="bg-[#00BE13] h-2 rounded-full"
-                            style={{ width: `70%` }}
-                          ></div>
-                        </div>
-                      </div>
-                      <button
-                        className=" flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700 "
-                        onClick={handleLogout}
-                      >
-                        <p>Logout</p>
-                        <Image src={arrow} alt="logout" />
-                      </button>
-                    </div>
-                  </BasePopup>
-                </>
-              ) : (
-                <>
-                  {" "}
-                  <Link href="/#features" className="text-secondary ">
-                    Features
-                  </Link>
-                  <div className="flex gap-5">
-                    <Button
-                      name={"Get Started"}
-                      onClick={() => router.push("/login")}
-                    />
-                  </div>
-                </>
-              )}
-            </div>
-          </>
-        )}
-
-        <div className="md:hidden">
-          <button
-            onClick={() => setOpen((prev) => !prev)}
-            className="p-2 border border-slate-400 rounded-full text-2xl"
-          >
-            <IoMenu />
-          </button>
-        </div>
-
-        {video && (
-          <div className="flex md:hidden items-center gap-2">
-            <Link
-              href=""
-              className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
-            >
-              Upload new
-            </Link>
-            <Link
-              href=""
-              className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
-            >
-              <Image src={videoIcon} alt="video" className=" w-4" />
-              <span>Export</span>
-            </Link>
+                    {" "}
+                  </Button>
+                </div>
+              </>
+            )}
           </div>
-        )}
+        </>
+      ) : (
+        <>
+          <Link href="/">
+            <Image width={100} height={100} src={logo} alt="Image" />
+          </Link>
+          <div className="hidden md:flex md:gap-12 md:items-center">
+            <Link href="/pricing" className=" text-secondary">
+              Pricing
+            </Link>
+            {loggedIn ? (
+              <>
+                <Link href="/projects" className="text-secondary ">
+                  My Projects
+                </Link>
+                <div
+                  className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
+                  onClick={handleClickLogoutBtn}
+                >
+                  <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
+                    C
+                  </div>
+                  <IoIosArrowDown className=" text-stone-600" />
+                </div>
+                <BasePopup id={id} open={open} anchor={anchor}>
+                  <div className=" flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
+                    <div className=" border-b border-b-stone-300 py-3">
+                      <div>
+                        <span className=" font-semibold mr-2 text-stone-800">
+                          3
+                        </span>
+                        <span className=" text-stone-600">
+                          videos remaining
+                        </span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div
+                          className="bg-[#00BE13] h-2 rounded-full"
+                          style={{ width: `70%` }}
+                        ></div>
+                      </div>
+                    </div>
+                    <button
+                      className=" flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700 "
+                      onClick={handleLogout}
+                    >
+                      <p>Logout</p>
+                      <Image src={arrow} alt="logout" />
+                    </button>
+                  </div>
+                </BasePopup>
+              </>
+            ) : (
+              <>
+                {" "}
+                <Link href="/#features" className="text-secondary ">
+                  Features
+                </Link>
+                <div className="flex gap-5">
+                  <Button
+                    name={"Get Started"}
+                    buttonColor={"bg-primary"}
+                    onClick={() => router.push("/login")}
+                  >
+                    {" "}
+                  </Button>
+                </div>
+              </>
+            )}
+          </div>
+        </>
+      )}
 
-        {/* Just for testing -- remove this one later */}
-        {/* {loggedIn && <button onClick={handleLogout}>Logout</button>} */}
-
-        {/* Pending */}
+      <div className="md:hidden">
+        <button
+          onClick={() => setOpen((prev) => !prev)}
+          className="p-2 border border-slate-400 rounded-full text-2xl"
+        >
+          <IoMenu />
+        </button>
       </div>
-      <div>
 
-      </div>
+      {video && (
+        <div className="flex md:hidden items-center gap-2">
+          <Link
+            href=""
+            className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
+          >
+            Upload new
+          </Link>
+          <Link
+            href=""
+            className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
+          >
+            <Image src={videoIcon} alt="video" className=" w-4" />
+            <span>Export</span>
+          </Link>
+        </div>
+      )}
+
+      {/* Just for testing -- remove this one later */}
+      {/* {loggedIn && <button onClick={handleLogout}>Logout</button>} */}
+
+      {/* Pending */}
     </div>
   );
 }

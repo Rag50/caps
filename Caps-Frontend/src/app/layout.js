@@ -62,7 +62,7 @@ export default function RootLayout({ children, pageProps }) {
               <Link href="/pricing" className="text-secondary w-fit">
                 Pricing
               </Link>
-              {/* <div
+               <div
                 onClick={() => router.push("/")}
                 className="text-secondary w-fit"
               >
@@ -74,8 +74,8 @@ export default function RootLayout({ children, pageProps }) {
                     <RxCross1 className="font-bold text-xl" />
                   </button>
                 </div>
-              </div> */}
-              {/* <button className="w-fit">Pricing</button> */}
+              </div> 
+              <button className="w-fit">Pricing</button> 
               {loggedIn ? (
                 <Link href="/projects" className="text-secondary w-fit">
                   Projects
@@ -86,7 +86,7 @@ export default function RootLayout({ children, pageProps }) {
                 </Link>
               )}
 
-              {/* {loggedIn ? ( */}
+              {loggedIn ? ( 
               <div className=" space-y-2 h-full flex flex-col justify-end py-8">
                 <div className=" border border-stone-300 rounded-full p-2 flex items-center justify-between">
                   <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
@@ -112,7 +112,7 @@ export default function RootLayout({ children, pageProps }) {
                   </Link>
                 </div>
               </div>
-              {/* ) : (
+              ) : (
                 <>
                   <Button
                     name={"Login"}
@@ -124,7 +124,7 @@ export default function RootLayout({ children, pageProps }) {
                     onClick={() => router.push("/register")}
                   />
                 </>
-              )} */}
+              )} 
               {/* <UploadVideoButton /> */}
             </div>
             <Adpopup/>

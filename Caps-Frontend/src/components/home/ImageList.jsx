@@ -8,6 +8,7 @@ import heroImage7 from "../../assets/home/heroImage4.png";
 import heroImage8 from "../../assets/home/heroImage3.png";
 import Image from "next/image";
 import React, { useRef, useEffect, useState } from "react";
+import Marquee from "react-fast-marquee";
 
 export default function ImageList() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -40,10 +41,9 @@ export default function ImageList() {
 
   return (
     <div className="mt-16 flex justify-center gap-2 sm:gap-5 sm:w-[100%] md:w-[130%] lg:w-[80%] px-2 md:px-0">
-      <div className="hidden lg:block  bg-white w-20 blur-xl translate-x-16 -translate-y-0 h-[28rem]"></div>
       <div className="mt-10">
         <div className="relative overflow-hidden w-full">
-          <div
+          {/* <div
             className="flex transition-transform duration-500 ease-in-out"
             style={{
               transform: `translateX(-${
@@ -67,7 +67,35 @@ export default function ImageList() {
                 />
               </div>
             ))}
-          </div>
+          </div> */}
+          <Marquee>
+            {/* {slides.map((slide, index) => (
+              <div key={index} style={{ margin: "0 10px" }}>
+                <Image
+                  src={slide}
+                  alt={`Logo ${index + 1}`}
+                  width={200}
+                  height={150}
+                />
+              </div>
+            ))} */}
+            {slides.map((slide, index) => (
+              <div
+                key={index}
+                style={{
+                  margin: "0 10px",
+                  marginTop: index % 2 === 1 ? "90px" : "0",
+                }}
+              >
+                <Image
+                  src={slide}
+                  alt={`Logo ${index + 1}`}
+                  width={200}
+                  height={150}
+                />
+              </div>
+            ))}
+          </Marquee>
         </div>
       </div>
     </div>
