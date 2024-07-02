@@ -4,6 +4,7 @@ import downloadImage from "../../assets/projects/download-img.png";
 import deleteImage from "../../assets/projects/delete-img.png";
 import Image from "next/image";
 
+
 const Project = ({ heroImage, title, onDelete }) => {
   return (
     <div className="flex gap-2 pb-3">
