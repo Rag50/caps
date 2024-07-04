@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import UploadVideo from "./UploadVideo";
 import Link from "next/link";
+import UploadSimple from "./UploadSimple";
 
 const UploadVideoContainer = () => {
   const [showWelcome, setShowWelcome] = useState(true);
@@ -26,7 +27,8 @@ const UploadVideoContainer = () => {
         )}
       </div>
       <div className="flex justify-center items-center w-full">
-        <UploadVideo />
+        {/* <UploadVideo /> */}
+        <UploadSimple />
       </div>
       <div className="h-full flex items-end justify-center gap-3 font-medium text-stone-600 pt-10 sm:pt-14 ">
         <Link href="/terms-and-conditions">Terms & Conditions</Link>
