@@ -217,16 +217,6 @@ const UploadVideo = () => {
                       className="sr-only"
                       onChange={handleVideoChange}
                       required
-                      // onChange={(e) => {
-                      //                           // const file = e.target.files[0];
-                      //   // console.log("Selected File:", file);
-                      //   // if (file) {
-                      //   //   const videoURL = URL.createObjectURL(file);
-                      //   //   console.log("Video URL:", videoURL);
-                      //   //   setVideoURL(videoURL);
-                      //   //   setSelectedFile(file);
-                      //   // }
-                      // }
                     />
                     <span className="relative cursor-pointer rounded-md bg-white font-semibold text-[#FF371E] focus-within:outline-none hover:text-[#ff5640]">
                       <span> browse</span>
@@ -246,7 +236,7 @@ const UploadVideo = () => {
         handleClosePercentage={handleClosePercentage}
         percentage={percentage}
       />
-      
+
       <LanguagePopup
         formData={formData}
         setFormData={setFormData}

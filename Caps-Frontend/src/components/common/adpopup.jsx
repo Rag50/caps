@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import logo from "../../assets/Union.png";
+import Image from "next/image";
 export default function Adpopup() {
   const [isClosed, setisClosed] = useState(false);
 
@@ -12,10 +14,11 @@ export default function Adpopup() {
   return (
     <div className="flex flex-col justify-center  bg-pink-100 ">
       <div className="flex justify-center items-center px-9 py-3 max-md:px-5 gap-4 ">
-        <img
+        {/* <img
           src={require("../../assets/Union.png")}
           className="shrink-0 my-auto aspect-[1.09] w-[26px]"
-        />
+        /> */}
+        <Image width={20} height={20} src={logo} alt="Image" />
         <div className="font-medium leading-4 text-blue-800">
           Watermark alert! 🚨Upgrade now to banish it forever.
         </div>

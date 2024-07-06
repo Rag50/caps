@@ -437,7 +437,7 @@ const VideoContainer = ({ video, formData, openPercentage }) => {
           )}
         </div>
       </div>
-      {formData.language && !openPercentage && (
+      {/* {formData.language && !openPercentage && (
         <>
           <div className="absolute bottom-5 left-0 right-0 flex justify-center pointer-events-none">
             <div
@@ -449,7 +449,7 @@ const VideoContainer = ({ video, formData, openPercentage }) => {
             </div>
           </div>
         </>
-      )}
+      )} */}
     </div>
   );
 };

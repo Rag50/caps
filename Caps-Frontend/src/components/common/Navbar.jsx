@@ -65,7 +65,7 @@ export default function Navbar() {
   const id = open ? "simple-popup" : undefined;
 
   return (
-    <div className=" relative flex justify-between items-center py-5 px-5 pt-3 pb-2 px-3">
+    <div className="relative flex justify-between items-center py-5 px-10 pt-3 pb-2">
       {video ? (
         <>
           <Link href="/" className=" hidden md:flex">
