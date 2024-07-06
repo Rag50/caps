@@ -1,6 +1,16 @@
-import React, { useState } from "react";
-import VideoCaptionComponents from "../video/common/VideoCaptionComponents";
-// ./common/VideoCaptionComponents
+"use client";
+import Link from "next/link";
+import React, { useEffect, useState } from "react";
+import videoIcon from "../../assets/video/video-icon.png";
+import Image from "next/image";
+import VideoCaptionComponents from "../../components/video/common/VideoCaptionComponents";
+import fontDella from "../../assets/video/font_della.png";
+import fontGilroy from "../../assets/video/font_gilroy.png";
+import fontClashD from "../../assets/video/font_clashD.png";
+import fontClashG from "../../assets/video/font_clashG.png";
+import fontWorksans from "../../assets/video/font_worksans.png";
+import fontThiccboi from "../../assets/video/font_thiccboi.png";
+import rgbImage from "../../assets/video/rgb.png";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -10,9 +20,21 @@ const captionsData = [
   { start: "1.20", end: "1.35", value: "Success is everywhere" },
 ];
 
-const Player = ({ transcriptions, video,formData,openPercentage }) => {
+const Player = ({ transcriptions, video, formData, openPercentage }) => {
   const [captions, setCaptions] = useState(transcriptions || captionsData);
-
+  const [currentCaption, setCurrentCaption] = useState(0);
+  const videoStyle = {
+    maxWidth: "100%",
+    height: "363px",
+    width: "204px",
+  };
+  const videoStyleDesktop = {
+    height: "564px",
+    width: "317px",
+  };
+  const [videoOptionSession, setVideoOptionSession] = useState(
+    sessionStorage.getItem("videoOption") || addOptions[0]
+  );
   const handleEdit = (index) => {
     const newvalue = prompt("Edit caption value:", captions[index].value);
     if (newvalue !== null) {
@@ -22,7 +44,10 @@ const Player = ({ transcriptions, video,formData,openPercentage }) => {
       setCaptions(updatedCaptions);
     }
   };
-
+  const [selectedFont, setSelectedFont] = useState("della");
+  const handleSelectFont = (item) => {
+    setSelectedFont(item);
+  };
   const handleDelete = (index) => {
     const updatedCaptions = captions.filter((_, i) => i !== index);
     setCaptions(updatedCaptions);
@@ -37,7 +62,23 @@ const Player = ({ transcriptions, video,formData,openPercentage }) => {
       setCaptions([...captions, newCaption]);
     }
   };
-  
+  const handleOptionClick = (item) => {
+    setVideoOptionSession(item);
+    sessionStorage.setItem("videoOption", item);
+  };
+  const handleClick = () => {
+    const colorInput = document.createElement("input");
+    colorInput.type = "color";
+    colorInput.style.display = "none"; // Hide the input visually
+    colorInput.addEventListener("input", handleColorChange);
+    document.body.appendChild(colorInput);
+    colorInput.click(); // Trigger click on the hidden color input
+  };
+  const handleColorChange = (event) => {
+    const newColor = event.target.value;
+    setColor(newColor); // Update state with the selected color
+  };
+  const [color, setColor] = useState("");
   return (
     <div className="flex relative w-full h-full justify-center  items-center">
       <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
@@ -46,48 +87,43 @@ const Player = ({ transcriptions, video,formData,openPercentage }) => {
             video ? "flex" : "hidden"
           } items-center justify-center md:gap-10 text-sm sm:text-base`}
         >
-          {formData.language && !openPercentage && (
-            <>
-              <div className=" hidden md:flex justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 md:min-w-52">
-                {addOptions?.map((item, index) => (
-                  <div
-                    key={index}
-                    onClick={() => handleOptionClick(item)}
-                    className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
-                      item === videoOptionSession
-                        ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                        : "font-medium text-stone-800"
-                    } `}
-                  >
-                    {item}
-                  </div>
-                ))}
+          {/* { (
+            <> */}
+          <div className=" hidden md:flex justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 md:min-w-52">
+            {addOptions?.map((item, index) => (
+              <div
+                key={index}
+                onClick={() => handleOptionClick(item)}
+                className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
+                  item === videoOptionSession
+                    ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                    : "font-medium text-stone-800"
+                } `}
+              >
+                {item}
               </div>
-              <div className=" hidden md:flex items-center gap-2">
-                <Link
-                  href=""
-                  className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
-                >
-                  Upload new
-                </Link>
-                <Link
-                  href=""
-                  className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
-                >
-                  <Image src={videoIcon} alt="video" className=" w-4" />
-                  <span>Export</span>
-                </Link>
-              </div>
-            </>
-          )}
+            ))}
+          </div>
+          <div className=" hidden md:flex items-center gap-2">
+            <Link
+              href=""
+              className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
+            >
+              Upload new
+            </Link>
+            <Link
+              href=""
+              className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
+            >
+              <Image src={videoIcon} alt="video" className=" w-4" />
+              <span>Export</span>
+            </Link>
+          </div>
+          {/* </>
+          )} */}
         </div>
-
-        <div
-          className={`grid ${
-            formData.language && !openPercentage && 
-            " md:grid-cols-2"
-          } gap-3 items-center`}
-        >
+        {/* made */}
+        <div className={`grid ${" md:grid-cols-2"} gap-3 items-center`}>
           <div className="inline-flex justify-center md:justify-center">
             {/* <div className={`relative w-fit `}> */}
             <video
@@ -103,7 +139,7 @@ const Player = ({ transcriptions, video,formData,openPercentage }) => {
             </video>
             {/* </div> */}
           </div>
-          {formData.language && !openPercentage && (
+          {
             <>
               <div className="flex md:hidden justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2">
                 {addOptions?.map((item, index) => (
@@ -300,13 +336,13 @@ const Player = ({ transcriptions, video,formData,openPercentage }) => {
                   </div>
                 ) : (
                   <>
-                    {captioncount?.map((item, index) => (
+                    {captions?.map((caption, index) => (
                       <VideoCaptionComponents
                         key={index}
                         indexValue={index}
                         setCurrentCaption={setCurrentCaption}
                         current={currentCaption}
-                        item={item}
+                        item={caption}
                         handleEdit={(newValue) => handleEdit(index, newValue)}
                         addCaption={() => handleAdd(index)}
                         deleteCaption={() => handleDelete(index)} // Pass the deleteCaption function
@@ -316,7 +352,7 @@ const Player = ({ transcriptions, video,formData,openPercentage }) => {
                 )}
               </div>
             </>
-          )}
+          }
           {/* <div className="video-player">
           <video controls width="400">
             <source src={video} type="video/mp4" />

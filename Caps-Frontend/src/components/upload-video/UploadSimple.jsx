@@ -38,7 +38,7 @@ const UploadSimple = () => {
 
     try {
       const response = await axios.post(
-        "http://13.201.54.88:3000/api/process-video",
+        "https://prod.capsaibackend.top/api/process-video",
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
@@ -47,7 +47,10 @@ const UploadSimple = () => {
       console.log(response);
       setTranscription(response.data.transcription);
       let vid = response.data.videoUrl;
-      let playvid = vid.replace("localhost", "13.201.54.88");
+      let playvid = vid.replace(
+        "http://localhost:3000",
+        "https://prod.capsaibackend.top"
+      );
       setVideo(playvid);
     } catch (error) {
       console.error("Error uploading file:", error);
@@ -61,7 +64,12 @@ const UploadSimple = () => {
   return (
     <div>
       {video ? (
-        <Player transcriptions={transcription} video={video} formData={"hindi"} openPercentage = {false}/>
+        <Player
+          transcriptions={transcription}
+          video={video}
+          formData={"hindi"}
+          openPercentage={false}
+        />
       ) : (
         <UploadUi
           handleFileChange={handleFileChange}
