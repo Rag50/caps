@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SessionProvider, useSession } from "next-auth/react";
 import Navbar from "../components/common/Navbar";
-import Adpopup from "../components/common/adpopup"
+import Adpopup from "../components/common/adpopup";
 import { createContext, useEffect, useState } from "react";
 import Button from "../components/common/Button";
 import { RxCross1 } from "../components/common/Icons";
@@ -62,7 +62,7 @@ export default function RootLayout({ children, pageProps }) {
               <Link href="/pricing" className="text-secondary w-fit">
                 Pricing
               </Link>
-               <div
+              <div
                 onClick={() => router.push("/")}
                 className="text-secondary w-fit"
               >
@@ -74,8 +74,8 @@ export default function RootLayout({ children, pageProps }) {
                     <RxCross1 className="font-bold text-xl" />
                   </button>
                 </div>
-              </div> 
-              <button className="w-fit">Pricing</button> 
+              </div>
+              <button className="w-fit">Pricing</button>
               {loggedIn ? (
                 <Link href="/projects" className="text-secondary w-fit">
                   Projects
@@ -86,32 +86,32 @@ export default function RootLayout({ children, pageProps }) {
                 </Link>
               )}
 
-              {loggedIn ? ( 
-              <div className=" space-y-2 h-full flex flex-col justify-end py-8">
-                <div className=" border border-stone-300 rounded-full p-2 flex items-center justify-between">
-                  <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
-                    C
+              {loggedIn ? (
+                <div className=" space-y-2 h-full flex flex-col justify-end py-8">
+                  <div className=" border border-stone-300 rounded-full p-2 flex items-center justify-between">
+                    <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
+                      C
+                    </div>
+                    <div className=" space-x-1 flex items-center gap-1">
+                      <p className=" text-stone-700 font-medium">Logout</p>
+                      <Image src={logoutArrow} alt="Logout" />
+                    </div>
                   </div>
-                  <div className=" space-x-1 flex items-center gap-1">
-                    <p className=" text-stone-700 font-medium">Logout</p>
-                    <Image src={logoutArrow} alt="Logout" />
+                  <div className=" space-x-3">
+                    <Link
+                      href="/terms-conditions"
+                      className=" text-[#72727] font-medium text-sm"
+                    >
+                      Terms & Conditions
+                    </Link>
+                    <Link
+                      href="/privacy-policy"
+                      className=" text-[#72727] font-medium text-sm"
+                    >
+                      Privacy policy
+                    </Link>
                   </div>
                 </div>
-                <div className=" space-x-3">
-                  <Link
-                    href="/terms-conditions"
-                    className=" text-[#72727] font-medium text-sm"
-                  >
-                    Terms & Conditions
-                  </Link>
-                  <Link
-                    href="/privacy-policy"
-                    className=" text-[#72727] font-medium text-sm"
-                  >
-                    Privacy policy
-                  </Link>
-                </div>
-              </div>
               ) : (
                 <>
                   <Button
@@ -124,10 +124,10 @@ export default function RootLayout({ children, pageProps }) {
                     onClick={() => router.push("/register")}
                   />
                 </>
-              )} 
+              )}
               {/* <UploadVideoButton /> */}
             </div>
-            <Adpopup/>
+            {loggedIn ? <Adpopup /> : <div></div>}
             <Navbar />
             <div className="md:hidden ">
               <div className="w-full h-px bg-gray-300 my-2"></div>

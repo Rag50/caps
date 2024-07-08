@@ -45,7 +45,7 @@ const VideoCaptionComponents = ({
     >
       <div className="flex items-center justify-between">
         <div
-          className={`px-3 pt-1.5 pb-0.5 font-semibold hover:bg-stone-900 hover:text-stone-50 duration-300 ${
+          className={`px-3 pt-1.5 pb-0.5 font-semibold hover:text-stone-50 duration-300 ${
             current === indexValue
               ? "bg-stone-900 text-stone-500"
               : "bg-stone-100 text-stone-800"

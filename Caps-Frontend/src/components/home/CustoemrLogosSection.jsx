@@ -27,11 +27,11 @@ export default function LogoListOfCompanys() {
   ];
 
   return (
-    <div className="mt-10 relative flex justify-center gap-2 sm:gap-5 sm:w-[100%] md:w-[130%] lg:w-[80%] px-2 md:px-0">
+    <div className="relative flex justify-center gap-2 sm:gap-5 sm:w-[100%] md:w-[130%] lg:w-[80%] px-2 md:px-0">
       {/* <div className="absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-grey-200 to-transparent" /> */}
-      <Marquee className="mt-10">
+      <Marquee className="">
         {slides.map((slide, index) => (
-          <div key={index} style={{ margin: "0 10px" }}>
+          <div key={index} style={{ margin: "0 15px" }}>
             <Image
               src={slide}
               alt={`Logo ${index + 1}`}

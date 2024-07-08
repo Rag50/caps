@@ -63,6 +63,7 @@ export default function Home() {
               fontWeight: 600,
               lineHeight: "29.4px",
               textAlign: "center",
+              marginBottom: "42px",
             }}
           >
             Trusted by top teams & creators at
