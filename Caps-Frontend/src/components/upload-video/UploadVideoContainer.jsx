@@ -10,7 +10,7 @@ const UploadVideoContainer = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowWelcome(false);
-    }, 2000);
+    }, 3400);
 
     return () => clearTimeout(timer);
   }, []);

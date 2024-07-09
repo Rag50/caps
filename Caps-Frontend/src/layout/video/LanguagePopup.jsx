@@ -91,7 +91,7 @@ import ListItem from "@mui/joy/ListItem";
 import ListItemDecorator from "@mui/joy/ListItemDecorator";
 import Radio from "@mui/joy/Radio";
 import RadioGroup from "@mui/joy/RadioGroup";
-
+import videoIcon from "../../assets/Group1.png";
 import Image from "next/image";
 export default function RadioPositionEnd() {
   return (
@@ -110,10 +110,20 @@ export default function RadioPositionEnd() {
         }}
       >
         {["Autodetect Eng", "English", "Hindi"].map((item, index) => (
-          <ListItem variant="" key={item} sx={{}}>
-            {/* <ListItemDecorator>
-              {[  <Image src={videoIcon} className=" w-16" alt="video" /> ,   <Image src={videoIcon} className=" w-16" alt="video" />,   <Image src={videoIcon} className=" w-16" alt="video" />][index]}
-            </ListItemDecorator> */}
+          <ListItem
+            variant=""
+            key={item}
+            sx={{ boxShadow: "sm", backgroundColor: "#F4F4F4" }}
+          >
+            <ListItemDecorator>
+              {
+                [
+                  <Image src={videoIcon} className="w-5" alt="video" />,
+                  <Image src={videoIcon} className=" w-5" alt="video" />,
+                  <Image src={videoIcon} className=" w-5" alt="video" />,
+                ][index]
+              }
+            </ListItemDecorator>
             <Radio
               overlay
               value={item}
@@ -124,8 +134,8 @@ export default function RadioPositionEnd() {
                   sx: (theme) => ({
                     ...(checked && {
                       inset: -1,
-
-                      borderColor: theme.vars.palette.primary[500],
+                      borderColor: theme.vars.palette.primary[200],
+                      backgroundColor: theme.vars.palette.background,
                     }),
                   }),
                 }),

@@ -16,29 +16,21 @@ const UploadSimple = () => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
     setVideoPreview(URL.createObjectURL(uploadedFile));
+    handleUpload(uploadedFile);
   };
+
   const [formData, setFormData] = useState({
     language: "fsdfs",
   });
   const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
   const [showProgressDialog, setShowProgressDialog] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
-  const handleUpload = async () => {
+  const handleUpload = async (file) => {
+    console.log(file);
     if (!file) return;
     setShowVideo(true);
     setShowConfirmationDialog(true);
   };
-  // const handleClose = () => {
-  //   setOpen(false);
-  // };
-
-  // const handleClosePercentage = () => {
-  //   setOpenPercentage(false);
-  // };
-
-  // const handleCloseProgress = () => {
-  //   setOpenProgress(false);
-  // };
 
   const confirmUpload = async () => {
     if (!file) return;

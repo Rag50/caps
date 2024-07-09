@@ -4,7 +4,7 @@ import animationData from '../../assets/animation.json'; // Update with your JSO
 
 const LottieAnimation = () => {
   const defaultOptions = {
-    loop: false,
+    loop: true,
     autoplay: true,
     animationData: animationData,
     rendererSettings: {
@@ -12,7 +12,7 @@ const LottieAnimation = () => {
     },
   };
 
-  return <Lottie options={defaultOptions} height={150} width={150} />;
+  return <Lottie options={defaultOptions} height={250} width={250} />;
 };
 
 export default LottieAnimation;

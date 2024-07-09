@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import videoIcon from "../../assets/video/video-icon-black.png";
 import GroupIma from "../../assets/groupw.png";
 import Image from "next/image";
@@ -18,42 +18,8 @@ const UplooadUi = ({
   showConfirmationDialog,
   setShowConfirmationDialog,
 }) => {
-  const [open, setOpen] = useState(false);
-  const [openPercentage, setOpenPercentage] = useState(false);
-  const [percentage, setPercentage] = useState(0); // Initialize percentage state to 0
-  const [progress, setProgress] = useState(0);
-  const [formData, setFormData] = useState({
-    language: "",
-  });
-  const [selectedLanguage, setSelectedLanguage] = useState(null);
-  const handleChangeOption = (selectedOption) => {
-    setSelectedLanguage(selectedOption);
-  };
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  const handleClosePercentage = () => {
-    setOpenPercentage(false);
-  };
-
-  const handleCloseProgress = () => {
-    setOpenProgress(false);
-  };
-
   const [selectedOption, setSelectedOption] = useState("");
 
-  const handleOptionChange = (event) => {
-    setSelectedOption(event.target.value);
-  };
-
-  // const confirmUpload = (event) => {
-  //   event.preventDefault();
-  //   if (selectedOption) {
-  //     // Handle the form submission or proceed with the selected option
-  //     console.log("Selected Option: ", selectedOption);
-  //   }
-  // };
   const videoStyle = {
     maxWidth: "100%",
     height: "363px",
@@ -64,6 +30,31 @@ const UplooadUi = ({
     height: "564px",
     width: "317px",
   };
+  const [count, setCount] = useState(1);
+  const [isCounting, setIsCounting] = useState(true);
+
+  useEffect(() => {
+    if (showProgressDialog) {
+      if (count <= 90) {
+        const interval = setInterval(() => {
+          setCount((prevCount) => {
+            if (prevCount < 90) {
+              return prevCount + 1;
+            } else {
+              setIsCounting(false); // Stop counting after 90
+              clearInterval(interval);
+              return prevCount;
+            }
+          });
+        }, 100); // Adjust the interval as needed
+
+        return () => clearInterval(interval);
+      }
+    } else {
+      setIsCounting(true); // Reset counting when dialog is hidden
+      setCount(1); // Reset count
+    }
+  }, [showProgressDialog, count]);
   return (
     // <div
     //   className={`${"py-14"} flex flex-col gap-6 items-center justify-center w-80 sm:w-[500px]`}
@@ -202,22 +193,16 @@ const UplooadUi = ({
     //     }
     //   `}</style>
     // </div>
-    <div className="py-14 flex flex-col gap-6 items-center justify-center w-80 sm:w-[500px]">
+    <div className="py-14 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
       {showVideo ? (
-        <div className="video-container relative w-full">
-          {/* <video
-            controls
-            src={videoPreview}
-            className="w-full rounded-lg border border-gray-900/25"
-          ></video> */}
-          <div className="justify-center item-center md:justify-center">
-            {/* <div className={`relative w-fit `}> */}
+        <div className="video-container relative">
+          <div className="flex justify-center w-full md:w-auto">
             <video
               style={{
                 ...videoStyle,
                 ...(window.innerWidth >= 768 ? videoStyleDesktop : {}),
               }}
-              className="px-1 object-cover rounded-3xl"
+              className="object-cover rounded-3xl"
               controls
             >
               <source src={videoPreview} type="video/mp4" />
@@ -228,10 +213,10 @@ const UplooadUi = ({
           {showConfirmationDialog && (
             <>
               <div className="overlay"></div>
-              <div className="confirmation-dialog absolute top-20  w-full h-full flex items-center justify-center">
+              <div className="confirmation-dialog absolute top-20 p-20">
                 <form
                   onSubmit={confirmUpload}
-                  className="flex flex-col gap-3 bg-white rounded-xl py-2 px-2"
+                  className="flex flex-col gap-2 bg-white rounded-xl py-1 px-1"
                 >
                   <div className="w-full">
                     <h1 className="text-stone-800 font-bold mb-1">
@@ -243,9 +228,7 @@ const UplooadUi = ({
                     name={"Proceed"}
                     onClick={confirmUpload}
                     wfull={true}
-                    buttonType={1}
-                    disabled={!selectedOption}
-                    buttonColor="bg-primary"
+                    buttonColor="bg-black"
                   />
                 </form>
               </div>
@@ -254,12 +237,68 @@ const UplooadUi = ({
           {showProgressDialog && (
             <>
               <div className="overlay"></div>
-              <div className="confirmation-dialog  absolute top-20 left-0 w-full h-full flex items-center justify-center">
-                <div className="flex flex-col items-center">
-                  <LottieAnimation />
-                  <p className="bg-white p-4 rounded-lg shadow-lg mt-4">
-                    Uploading... Please wait.
-                  </p>
+              <div className="loader-dialog  absolute top-20  w-full h-full flex items-center justify-center">
+                <div className=" flex flex-col items-center">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <LottieAnimation />
+                  </div>
+                  {isCounting ? (
+                    <p
+                      className="relative bg-white p-4 rounded-lg shadow-lg z-10"
+                      style={{
+                        fontFamily: "Gilroy",
+                        fontSize: "32px",
+                        fontWeight: 600,
+                        lineHeight: "58.08px",
+                        textAlign: "center",
+                      }}
+                    >
+                      {count}
+                    </p>
+                  ) : (
+                    <>
+                      <p
+                        className="relative bg-white p-4 rounded-lg shadow-lg z-10"
+                        style={{
+                          fontFamily: "Gilroy",
+                          fontSize: "32px",
+                          fontWeight: 600,
+                          lineHeight: "58.08px",
+                          textAlign: "center",
+                        }}
+                      >
+                        {" "}
+                        90 %
+                      </p>
+                      <p
+                        className="relative bg-white p-4 rounded-lg shadow-lg z-10"
+                        style={{
+                          fontFamily: "Gilroy",
+                          fontSize: "14px",
+                          fontWeight: 500,
+                          lineHeight: "58.08px",
+                          textAlign: "center",
+                        }}
+                      >
+                        Almost there...
+                      </p>
+                    </>
+                  )}
+                  {isCounting && (
+                    <p
+                      c
+                      className="relative bg-white p-4 rounded-lg shadow-lg z-10"
+                      style={{
+                        fontFamily: "Gilroy",
+                        fontSize: "14px",
+                        fontWeight: 500,
+                        lineHeight: "58.08px",
+                        textAlign: "center",
+                      }}
+                    >
+                      Uploading... Please wait.
+                    </p>
+                  )}
                 </div>
               </div>
             </>
@@ -301,18 +340,17 @@ const UplooadUi = ({
                   <p className="text-sm mt-1 text-gray-600">
                     MP4, MOV formats accepted.
                   </p>
-                  {file && <p className="">{file.name}</p>}
                 </div>
               </div>
             </label>
           </div>
-          <Button
+          {/* <Button
             onClick={handleUpload}
             className="upload-button"
             buttonColor="bg-[#0D0E0E]"
           >
             Upload
-          </Button>
+          </Button> */}
         </>
       )}
       <style jsx>{`
@@ -322,6 +360,7 @@ const UplooadUi = ({
           font-size: 16px;
           cursor: pointer;
         }
+
         .browse {
           color: #0a7bff;
         }
@@ -334,7 +373,14 @@ const UplooadUi = ({
           box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
           z-index: 1000;
         }
-
+        .loader-dialog {
+          width: 360px;
+          height: 350px;
+          border-radius: 18px;
+          background-color: white;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          z-index: 1000;
+        }
         .overlay {
           position: fixed;
           top: 0;
