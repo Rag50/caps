@@ -113,7 +113,7 @@ export default function RadioPositionEnd() {
           <ListItem
             variant=""
             key={item}
-            sx={{ boxShadow: "sm", backgroundColor: "#F4F4F4" }}
+            sx={{ boxShadow: "sm", backgroundColor: "#F9F9F9" }}
           >
             <ListItemDecorator>
               {
@@ -134,7 +134,7 @@ export default function RadioPositionEnd() {
                   sx: (theme) => ({
                     ...(checked && {
                       inset: -1,
-                      borderColor: theme.vars.palette.primary[200],
+                      borderColor: "#F4F4F4",
                       backgroundColor: theme.vars.palette.background,
                     }),
                   }),

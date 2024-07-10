@@ -22,8 +22,8 @@ const UplooadUi = ({
 
   const videoStyle = {
     maxWidth: "100%",
-    height: "363px",
-    width: "204px",
+    height: "564",
+    width: "317px",
   };
 
   const videoStyleDesktop = {
@@ -195,8 +195,8 @@ const UplooadUi = ({
     // </div>
     <div className="py-14 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
       {showVideo ? (
-        <div className="video-container relative">
-          <div className="flex justify-center w-full md:w-auto">
+        <div className="">
+          <div className="flex justify-center md:w-auto">
             <video
               style={{
                 ...videoStyle,
@@ -213,7 +213,7 @@ const UplooadUi = ({
           {showConfirmationDialog && (
             <>
               <div className="overlay"></div>
-              <div className="confirmation-dialog absolute top-20 p-20">
+              <div className="confirmation-dialog absolute ">
                 <form
                   onSubmit={confirmUpload}
                   className="flex flex-col gap-2 bg-white rounded-xl py-1 px-1"
@@ -244,7 +244,7 @@ const UplooadUi = ({
                   </div>
                   {isCounting ? (
                     <p
-                      className="relative bg-white p-4 rounded-lg shadow-lg z-10"
+                      className="relative bg-white"
                       style={{
                         fontFamily: "Gilroy",
                         fontSize: "32px",
@@ -258,7 +258,7 @@ const UplooadUi = ({
                   ) : (
                     <>
                       <p
-                        className="relative bg-white p-4 rounded-lg shadow-lg z-10"
+                        className="relative bg-white"
                         style={{
                           fontFamily: "Gilroy",
                           fontSize: "32px",
@@ -271,7 +271,7 @@ const UplooadUi = ({
                         90 %
                       </p>
                       <p
-                        className="relative bg-white p-4 rounded-lg shadow-lg z-10"
+                        className="relative bg-white"
                         style={{
                           fontFamily: "Gilroy",
                           fontSize: "14px",
@@ -286,8 +286,7 @@ const UplooadUi = ({
                   )}
                   {isCounting && (
                     <p
-                      c
-                      className="relative bg-white p-4 rounded-lg shadow-lg z-10"
+                      className="relative bg-white"
                       style={{
                         fontFamily: "Gilroy",
                         fontSize: "14px",
@@ -372,14 +371,37 @@ const UplooadUi = ({
           background-color: white;
           box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
           z-index: 1000;
+          top: 280px;
+          left: 580px;
+        }
+        @media (max-width: 768px) {
+          .confirmation-dialog {
+            width: 346px; /* Adjust width for mobile */
+            height: 334px; /* Adjust height for mobile */
+            top: 260px;
+            left: 30px;
+          }
         }
         .loader-dialog {
-          width: 360px;
-          height: 350px;
+          width: 278px;
+          height: 278px;
           border-radius: 18px;
           background-color: white;
           box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          padding: 20px;
           z-index: 1000;
+          top: 300px;
+          left: 617px;
+        }
+        @media (max-width: 768px) {
+          .loader-dialog {
+            width: 278px;
+            height: 278px;
+            gap: 0px;
+            opacity: 0px;
+            top: 300px;
+            left:55px 
+          }
         }
         .overlay {
           position: fixed;
@@ -389,6 +411,10 @@ const UplooadUi = ({
           height: 100%;
           background: rgba(0, 0, 0, 0.5);
           z-index: 999;
+        }
+        .video-container {
+          margin-right: 20px;
+          padding: 20px;
         }
       `}</style>
     </div>
