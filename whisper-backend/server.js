@@ -13,7 +13,7 @@ var slug = require('slug');
 // const upload = multer({ dest: 'uploads/' })
 const OpenAI = require('openai');
 const openai = new OpenAI({
-  apiKey: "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",
+  apiKey: "key",
 });
 
 app.use(cors());
