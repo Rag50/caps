@@ -12,6 +12,7 @@ const UploadSimple = () => {
   const [video, setVideo] = useState("");
   const [loading, setLoading] = useState(false);
   const [videoPreview, setVideoPreview] = useState(null);
+  const [ videodata, setvideodata]=useState(null);
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
@@ -42,6 +43,7 @@ const UploadSimple = () => {
     console.log("function invoked");
     try {
       const response = await axios.post(
+        //"http://localhost:3000/api/process-video",
         "https://prod.capsaibackend.top/api/process-video",
         formData,
         {
@@ -50,6 +52,8 @@ const UploadSimple = () => {
       );
       console.log(response.status);
       setTranscription(response.data.transcription);
+      let videodata=response.data;
+      setvideodata(videodata);
       let vid = response.data.videoUrl;
 
       let playvid = vid.replace(
@@ -81,7 +85,8 @@ const UploadSimple = () => {
       {video ? (
         <Player
           transcriptions={transcription}
-          video={video}
+          video={videoPreview}
+          inputVideo={videodata}
           formData={"hindi"}
           openPercentage={false}
         />

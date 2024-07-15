@@ -11,6 +11,8 @@ import fontClashG from "../../assets/video/font_clashG.png";
 import fontWorksans from "../../assets/video/font_worksans.png";
 import fontThiccboi from "../../assets/video/font_thiccboi.png";
 import rgbImage from "../../assets/video/rgb.png";
+import VideoPreview from "../video/videoPreview";
+import useAppStore from "@/store";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -20,7 +22,7 @@ const captionsData = [
   { start: "1.20", end: "1.35", value: "Success is everywhere" },
 ];
 
-const Player = ({ transcriptions, video, formData, openPercentage }) => {
+const Player = ({ transcriptions, video }) => {
   const [captions, setCaptions] = useState(transcriptions || captionsData);
   const [currentCaption, setCurrentCaption] = useState(0);
   const videoStyle = {
@@ -35,6 +37,27 @@ const Player = ({ transcriptions, video, formData, openPercentage }) => {
   const [videoOptionSession, setVideoOptionSession] = useState(
     sessionStorage.getItem("videoOption") || addOptions[0]
   );
+
+  const [selectedFont, setSelectedFont] = useState(null);
+  const [color, setColor] = useState("#ffffff");
+  const [selectedStyle, setSelectedStyle] = useState({});
+
+  const handleFontClick = (index) => {
+    const style = captionStyles.find(
+      (style) => style.tempNo === index + 1
+    )?.style;
+    console.log("Selected Style:", style); 
+    setSelectedStyle(style);
+  };
+  console.log("Selected Style State:", JSON.stringify(selectedStyle, null, 2));
+  const handleColorChange = (color) => {
+    setColor(color);
+  };
+
+  const handleDelete = (index) => {
+    const updatedCaptions = captions.filter((_, i) => i !== index);
+    setCaptions(updatedCaptions);
+  };
   const handleEdit = (index) => {
     const newvalue = prompt("Edit caption value:", captions[index].value);
     if (newvalue !== null) {
@@ -44,15 +67,6 @@ const Player = ({ transcriptions, video, formData, openPercentage }) => {
       setCaptions(updatedCaptions);
     }
   };
-  const [selectedFont, setSelectedFont] = useState("della");
-  const handleSelectFont = (item) => {
-    setSelectedFont(item);
-  };
-  const handleDelete = (index) => {
-    const updatedCaptions = captions.filter((_, i) => i !== index);
-    setCaptions(updatedCaptions);
-  };
-
   const handleAdd = () => {
     const start = prompt("Enter start time (e.g., 1.36):");
     const end = prompt("Enter end time (e.g., 1.51):");
@@ -74,11 +88,116 @@ const Player = ({ transcriptions, video, formData, openPercentage }) => {
     document.body.appendChild(colorInput);
     colorInput.click(); // Trigger click on the hidden color input
   };
-  const handleColorChange = (event) => {
-    const newColor = event.target.value;
-    setColor(newColor); // Update state with the selected color
-  };
-  const [color, setColor] = useState("");
+  const fonts = [
+    fontDella,
+    fontGilroy,
+    fontClashD,
+    fontClashG,
+    fontWorksans,
+    fontThiccboi,
+  ];
+  const captionColors = [
+    { color: "#ffffff" },
+    { color: "#f44336" },
+    { color: "#e91e62" },
+    { color: "#9b27b0" },
+    { color: "#683ab7" },
+    { color: "#3f51b5" },
+    { color: "#2194f3" },
+    { color: "#03A9F4" },
+    { color: "#00BCD4" },
+    { color: "#009688" },
+    { color: "#4CAF50" },
+    { color: "#8BC34A" },
+    { color: "#FFEB3B" },
+    { color: "#FFC107" },
+    { color: "#FF9800" },
+    { color: "#FF5722" },
+    { color: "#795548" },
+    { color: "#9E9E9E" },
+    { color: "#607D8B" },
+    { color: "#000000" },
+  ];
+  const captionStyles = [
+    {
+      tempNo: 1,
+      style: {
+        fontFamily: "var(--robotoblack)",
+        fontSize: "25px",
+        color: "#ffff00",
+        transform: "translate(-50%, -50%) scale(1.2)",
+        textShadow: "2px 2px 0px rgba(0,0,0)",
+        WebkitTextStrokeWidth: "0.03em",
+        WebkitTextStrokeColor: "black",
+      },
+    },
+    {
+      tempNo: 2,
+      style: {
+        fontFamily: "var(--robotoblack)",
+        fontSize: "18px",
+        color: "#FFFFFF",
+        borderRadius: "2px",
+        transform: "translate(-50%, -50%) scale(1)",
+        opacity: 1,
+        letterSpacing: "1px",
+        textShadow: "0px 0px 2px rgba(0, 0, 0, 0)",
+        WebkitTextStrokeWidth: "0px",
+        WebkitTextStrokeColor: "rgba(0, 0, 0, 0)",
+      },
+    },
+    {
+      tempNo: 3,
+      style: {
+        fontFamily: "var(--komika)",
+        fontSize: "24px",
+        color: "#FFFFFF",
+        textShadow:
+          "-0.06em 0 black, 0 0.06em black, 1px 0 black, 0 -0.06em black",
+        WebkitTextStrokeWidth: "1px",
+        WebkitTextStrokeColor: "black",
+      },
+    },
+    {
+      tempNo: 4,
+      style: {
+        fontFamily: "var(--robotoblack)",
+        fontSize: "18px",
+        color: "#000000",
+        backgroundColor: "#FFD100",
+        paddingTop: "10px",
+        paddingBottom: "10px",
+        borderRadius: "1px",
+        transform: "translate(-50%, -50%) scale(1.2)",
+        opacity: 1,
+        letterSpacing: "1px",
+        WebkitTextStrokeWidth: "0px",
+      },
+    },
+    {
+      tempNo: 5,
+      style: {
+        fontFamily: "var(--thebold)",
+        fontSize: "18px",
+        color: "#ffffff",
+        transform: "translate(-50%, -50%) scale(1.8)",
+        opacity: 1,
+        WebkitTextStroke: "0.02em black ",
+        textShadow:
+          "-0.05em -0.05em 0 black, 0.05em -0.05em 0 black, -0.05em 0.05em 0 black, 0.05em 0.05em 0 black",
+      },
+    },
+    {
+      tempNo: 6,
+      style: {
+        fontFamily: "var(--theopinionpro)",
+        fontSize: "24px",
+        textShadow: " 0.09em 0.09em 0 #000",
+        transform: "translate(-50%, -50%) scale(1.5)",
+        WebkitTextStroke: "0.01em black ",
+      },
+    },
+  ];
   return (
     <div className="flex relative w-full h-full justify-center  items-center">
       <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
@@ -126,7 +245,7 @@ const Player = ({ transcriptions, video, formData, openPercentage }) => {
         <div className={`grid ${" md:grid-cols-2"} gap-3 items-center`}>
           <div className="inline-flex justify-center md:justify-center">
             {/* <div className={`relative w-fit `}> */}
-            <video
+            {/* <video
               style={{
                 ...videoStyle,
                 ...(window.innerWidth >= 768 ? videoStyleDesktop : {}),
@@ -136,7 +255,13 @@ const Player = ({ transcriptions, video, formData, openPercentage }) => {
             >
               <source src={video} type="video/mp4" />
               Your browser does not support the video tag.
-            </video>
+            </video> */}
+            <VideoPreview
+              caption={transcriptions}
+              video={video}
+              style={selectedStyle}
+              color={color}
+            />
             {/* </div> */}
           </div>
           {
@@ -161,93 +286,29 @@ const Player = ({ transcriptions, video, formData, openPercentage }) => {
                 {videoOptionSession === "Style" ? (
                   <>
                     <div className="grid grid-cols-2 gap-5">
-                      <div
-                        className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
-                          selectedFont === 0
-                            ? " border-stone-900 "
-                            : " border-white "
-                        }`}
-                        onClick={() => handleSelectFont(0)}
-                      >
-                        <Image src={fontDella} alt="fontDella" />
-                      </div>
-                      <div
-                        className={` cursor-pointer border-4 p-0.5 rounded-md ${
-                          selectedFont === 1
-                            ? " border-stone-900 "
-                            : " border-white "
-                        }`}
-                        onClick={() => handleSelectFont(1)}
-                      >
-                        <Image src={fontGilroy} alt="fontGilroy" />
-                      </div>
-                      <div
-                        className={` cursor-pointer border-4 p-0.5 rounded-md ${
-                          selectedFont === 2
-                            ? " border-stone-900 "
-                            : " border-white "
-                        }`}
-                        onClick={() => handleSelectFont(2)}
-                      >
-                        <Image src={fontClashD} alt="fontClashD" />
-                      </div>
-                      <div
-                        className={` cursor-pointer border-4 p-0.5 rounded-md ${
-                          selectedFont === 3
-                            ? " border-stone-900 "
-                            : " border-white "
-                        }`}
-                        onClick={() => handleSelectFont(3)}
-                      >
-                        <Image src={fontClashG} alt="fontClashG" />
-                      </div>
-                      <div
-                        className={` cursor-pointer border-4 p-0.5 rounded-md ${
-                          selectedFont === 4
-                            ? " border-stone-900 "
-                            : " border-white "
-                        }`}
-                        onClick={() => handleSelectFont(4)}
-                      >
-                        <Image src={fontWorksans} alt="fontWorksans" />
-                      </div>
-                      <div
-                        className={` cursor-pointer border-4 p-0.5 rounded-md ${
-                          selectedFont === 5
-                            ? " border-stone-900 "
-                            : " border-white "
-                        }`}
-                        onClick={() => handleSelectFont(5)}
-                      >
-                        <Image src={fontThiccboi} alt="fontThiccboi" />
-                      </div>
+                      {fonts.map((font, index) => (
+                        <div
+                          key={index}
+                          className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
+                            selectedFont === index
+                              ? "border-stone-900"
+                              : "border-white"
+                          }`}
+                          onClick={() => handleFontClick(index)}
+                        >
+                          <Image src={font} alt={`font${index}`} />
+                        </div>
+                      ))}
                     </div>
                   </>
                 ) : videoOptionSession === "Shade" ? (
                   <div className=" space-y-3">
-                    {/* <div
-                    className="h-14 w-full rounded-md bg-white flex items-center justify-center"
-                    style={{
-                      backgroundImage: `url(${rgbImage})`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                      cursor: "pointer",
-                      position: "relative",
-                    }}
-                  >
-                    <input
-                      type="color"
-                      id="colorInput"
-                      className="h-14 w-full rounded-xl bg-white flex items-center justify-center"
-                      onChange={(e) => setColor(e.target.value)}
-                    />
-                  </div> */}
                     <div
                       className="h-14 w-full rounded-md bg-white flex items-center justify-center"
                       style={{
                         position: "relative",
                         cursor: "pointer",
-                        backgroundColor: color,
+                        backgroundColor: "#ffffff",
                       }}
                       onClick={handleClick}
                     >
@@ -259,79 +320,17 @@ const Player = ({ transcriptions, video, formData, openPercentage }) => {
                         layout="responsive"
                       />
                     </div>
-                    <div className=" pt-2 grid grid-cols-2 gap-5">
-                      <div
-                        className={` bg-[#267825] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#267825" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#267825")}
-                      ></div>
-                      <div
-                        className={` bg-[#FFD02B] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#FFD02B" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#FFD02B")}
-                      ></div>
-                      <div
-                        className={` bg-[#683AB7] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#683AB7" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#683AB7")}
-                      ></div>
-                      <div
-                        className={` bg-[#2094F3] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#2094F3" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#2094F3")}
-                      ></div>
-                      <div
-                        className={` bg-[#FF5722] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#FF5722" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#FF5722")}
-                      ></div>
-                      <div
-                        className={` bg-[#00BCD4] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#00BCD4" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#00BCD4")}
-                      ></div>
-                      <div
-                        className={` bg-[#000000] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#000000" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#000000")}
-                      ></div>
-                      <div
-                        className={` bg-[#795648] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#795648" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#795648")}
-                      ></div>
-                      <div
-                        className={` bg-[#DC372A] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#DC372A" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#DC372A")}
-                      ></div>
-                      <div
-                        className={` bg-[#4050B5] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#4050B5" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#4050B5")}
-                      ></div>
-                      <div
-                        className={` bg-[#607D8B] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#607D8B" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#607D8B")}
-                      ></div>
-                      <div
-                        className={` bg-[#FF9800] w-full h-14 rounded-md cursor-pointer ${
-                          color === "#FF9800" && " border-4 border-stone-400 "
-                        } `}
-                        onClick={() => setColor("#FF9800")}
-                      ></div>
+                    <div className="pt-2 grid grid-cols-2 gap-5">
+                      {captionColors.map(({ color }, index) => (
+                        <div
+                          key={color}
+                          className={`w-full h-14 rounded-md cursor-pointer ${
+                            color === color ? "border-4 border-stone-400" : ""
+                          }`}
+                          style={{ backgroundColor: color }}
+                          onClick={() => handleColorChange(color)}
+                        ></div>
+                      ))}
                     </div>
                   </div>
                 ) : (
@@ -353,64 +352,8 @@ const Player = ({ transcriptions, video, formData, openPercentage }) => {
               </div>
             </>
           }
-          {/* <div className="video-player">
-          <video controls width="400">
-            <source src={video} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        </div>
-        <div className="captions-list">
-          {captions.map((caption, index) => (
-            <div key={index} className="caption-item">
-              <div className="caption-time">
-                {caption.start} - {caption.end}
-              </div>
-              <div className="caption-value">{caption.value}</div>
-              <div className="caption-actions">
-                <button onClick={() => handleEdit(index)}>✏️</button>
-                <button onClick={() => handleDelete(index)}>🗑️</button>
-                <button onClick={handleAdd}>➕</button>
-              </div>
-            </div>
-          ))}
-        </div> */}
         </div>
       </div>
-      {/* <style jsx>{`
-        .video-player-with-captions {
-          display: flex;
-        }
-        .video-player {
-          flex: 1;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-        .captions-list {
-          flex: 1;
-          padding: 20px;
-          overflow-y: auto;
-        }
-        .caption-item {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 10px;
-          margin-bottom: 10px;
-          border: 1px solid #ccc;
-          border-radius: 5px;
-        }
-        .caption-time {
-          font-weight: bold;
-        }
-        .caption-value {
-          flex: 1;
-          margin-left: 10px;
-        }
-        .caption-actions button {
-          margin-left: 5px;
-        }
-      `}</style> */}
     </div>
   );
 };

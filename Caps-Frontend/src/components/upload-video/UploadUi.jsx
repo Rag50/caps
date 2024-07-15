@@ -305,17 +305,17 @@ const UplooadUi = ({
         </div>
       ) : (
         <>
-          <div className="text-center space-y-2">
+          <div className="text-center space-y-2 ">
             <h1 className="font-semibold text-3xl">Upload your video</h1>
             <p className="text-secondary">
               Upload size limit 2 min or less, ensure that video you upload
               shall match the selected language{" "}
             </p>
           </div>
-          <div className="mt-2 w-full">
+          <div className="mt-2 w-full ">
             <label htmlFor="video" className="w-full cursor-pointer">
               <div
-                className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full`}
+                className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
               >
                 <div className="text-center">
                   <div className="mt-4 flex leading-6 text-gray-800 font-semibold text-lg sm:text-xl">
@@ -343,13 +343,6 @@ const UplooadUi = ({
               </div>
             </label>
           </div>
-          {/* <Button
-            onClick={handleUpload}
-            className="upload-button"
-            buttonColor="bg-[#0D0E0E]"
-          >
-            Upload
-          </Button> */}
         </>
       )}
       <style jsx>{`
@@ -382,6 +375,15 @@ const UplooadUi = ({
             left: 30px;
           }
         }
+        @media (max-width:768px) {
+          .mobile-only-styles {
+            width: 333.47px;
+            height: 427.11px;
+            top: 112px;
+            left: 0.76px;
+           
+          }
+        }
         .loader-dialog {
           width: 278px;
           height: 278px;
@@ -391,7 +393,7 @@ const UplooadUi = ({
           padding: 20px;
           z-index: 1000;
           top: 300px;
-          left: 617px;
+          left: 619px;
         }
         @media (max-width: 768px) {
           .loader-dialog {
@@ -400,7 +402,7 @@ const UplooadUi = ({
             gap: 0px;
             opacity: 0px;
             top: 300px;
-            left:55px 
+            left: 55px;
           }
         }
         .overlay {
