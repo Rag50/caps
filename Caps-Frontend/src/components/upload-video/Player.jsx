@@ -266,7 +266,7 @@ const Player = ({ transcriptions, video }) => {
           </div>
           {
             <>
-              <div className="flex md:hidden justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2">
+              {/* <div className="flex md:hidden justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2">
                 {addOptions?.map((item, index) => (
                   <div
                     key={index}
@@ -280,7 +280,7 @@ const Player = ({ transcriptions, video }) => {
                     {item}
                   </div>
                 ))}
-              </div>
+              </div> */}
 
               <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
                 {videoOptionSession === "Style" ? (

@@ -6,13 +6,18 @@ import LottieAnimation from "../common/LottieAnimation";
 // ../../components/common/LottieAnimation
 import LanguagePopup from "../../layout/video/LanguagePopup";
 import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
+import SubtitleCustomizer from './ SubtitleCustomizer';
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
   const [video, setVideo] = useState("");
   const [loading, setLoading] = useState(false);
   const [videoPreview, setVideoPreview] = useState(null);
-  const [ videodata, setvideodata]=useState(null);
+  const [videodata, setvideodata] = useState(null);
+  const [raw, setraw] = useState();
+  const [inputfile, setinputfile] = useState();
+  const [lang , setlang] = useState();
+
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
@@ -43,7 +48,7 @@ const UploadSimple = () => {
     console.log("function invoked");
     try {
       const response = await axios.post(
-        //"http://localhost:3000/api/process-video",
+        // "http://localhost:3000/api/process-video",
         "https://prod.capsaibackend.top/api/process-video",
         formData,
         {
@@ -52,9 +57,16 @@ const UploadSimple = () => {
       );
       console.log(response.status);
       setTranscription(response.data.transcription);
-      let videodata=response.data;
+      let videodata = response.data;
       setvideodata(videodata);
+
+
+      setraw(response.data.rawData)
+      setinputfile(response.data.inputFile)
+      setlang(response.data.lang);
       let vid = response.data.videoUrl;
+
+
 
       let playvid = vid.replace(
         "http://localhost:3000",
@@ -83,13 +95,14 @@ const UploadSimple = () => {
     <div>
       {/* {loading && <VideoPercentagePopup/>} */}
       {video ? (
-        <Player
-          transcriptions={transcription}
-          video={videoPreview}
-          inputVideo={videodata}
-          formData={"hindi"}
-          openPercentage={false}
-        />
+        // <Player
+        //   transcriptions={transcription}
+        //   video={videoPreview}
+        //   inputVideo={videodata}
+        //   formData={"hindi"}
+        //   openPercentage={false}
+        // />
+        <SubtitleCustomizer videoUrl={inputfile} raw={raw} transcription={transcription} video={video} setVideo={setVideo} lang={lang}/>
       ) : (
         <UploadUi
           handleFileChange={handleFileChange}
