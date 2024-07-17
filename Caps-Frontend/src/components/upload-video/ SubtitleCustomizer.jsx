@@ -36,7 +36,15 @@ export default function SubtitleCustomizer({ videoUrl, raw, transcription, video
                 xPosition,
                 yPosition
             });
-            setVideo(response.data.videoUrl);
+            let vid = response.data.videoUrl;
+
+
+
+            let playvid = vid.replace(
+                "http://localhost:3000",
+                "https://prod.capsaibackend.top"
+            );
+            setVideo(playvid);
             console.log(response, "style");
             alert('Subtitles customized successfully!');
         } catch (error) {
