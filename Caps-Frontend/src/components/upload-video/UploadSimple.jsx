@@ -16,7 +16,7 @@ const UploadSimple = () => {
   const [videodata, setvideodata] = useState(null);
   const [raw, setraw] = useState();
   const [inputfile, setinputfile] = useState();
-  const [lang , setlang] = useState();
+  const [lang, setlang] = useState();
 
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
@@ -95,14 +95,14 @@ const UploadSimple = () => {
     <div>
       {/* {loading && <VideoPercentagePopup/>} */}
       {video ? (
-        // <Player
-        //   transcriptions={transcription}
-        //   video={videoPreview}
-        //   inputVideo={videodata}
-        //   formData={"hindi"}
-        //   openPercentage={false}
-        // />
-        <SubtitleCustomizer videoUrl={inputfile} raw={raw} transcription={transcription} video={video} setVideo={setVideo} lang={lang}/>
+        <Player
+          transcriptions={transcription}
+          video={video}
+          inputVideo={videodata}
+          formData={"hindi"}
+          openPercentage={false}
+        />
+
       ) : (
         <UploadUi
           handleFileChange={handleFileChange}

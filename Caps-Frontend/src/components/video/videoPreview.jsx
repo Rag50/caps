@@ -6,8 +6,7 @@ import { Hidden } from "@mui/material";
 import { green } from "@nextui-org/react";
 
 const StyledVideo = styled.video`
-  ${
-    "" /* border: none;
+  ${"" /* border: none;
   border-radius: 20px;
   height: ${(props) =>
     props.isMobile ? "480px" : props.isTablet ? "500px" : "600px"};
@@ -130,8 +129,8 @@ const array = [
   },
 ];
 
-const VideoPreview = (inputVideo, style, color) => {
-  console.log("Received Style in VideoPreview:", style);
+const VideoPreview = ({ inputVideo, caption, style, color , video }) => {
+  console.log("Received Style in VideoPreview:", style, color);
   style = {
     fontFamily: "var(--theopinionpro)",
     fontSize: "24px",
@@ -144,7 +143,7 @@ const VideoPreview = (inputVideo, style, color) => {
   const isTablet = useIsTablet();
   const videoRef = useRef(null);
   const [currentText, setCurrentText] = useState(null);
-  const textItems = inputVideo?.caption;
+  const textItems = caption;
   const [showControls, setShowControls] = useState(false);
   const editControls = useAppStore((state) => state?.editControls);
   const captionColors = useAppStore((state) => state?.captionColors);
@@ -352,7 +351,7 @@ const VideoPreview = (inputVideo, style, color) => {
         loop
         disablePictureInPicture
         controlsList="nodownload noplaybackrate"
-        src={inputVideo?.video}
+        src={video}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       />

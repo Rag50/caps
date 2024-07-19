@@ -27,7 +27,7 @@ export default function SubtitleCustomizer({ videoUrl, raw, transcription, video
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post('https://prod.capsaibackend.top/api/change-style', {
+            const response = await axios.post('http://localhost:3000/api/change-style', {
                 videoUrl,
                 lang,
                 raw,
@@ -44,7 +44,7 @@ export default function SubtitleCustomizer({ videoUrl, raw, transcription, video
                 "http://localhost:3000",
                 "https://prod.capsaibackend.top"
             );
-            setVideo(playvid);
+            setVideo(vid);
             console.log(response, "style");
             alert('Subtitles customized successfully!');
         } catch (error) {

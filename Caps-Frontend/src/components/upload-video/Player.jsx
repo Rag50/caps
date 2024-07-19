@@ -48,9 +48,11 @@ const Player = ({ transcriptions, video }) => {
     )?.style;
     console.log("Selected Style:", style); 
     setSelectedStyle(style);
+    console.log(style)
   };
   console.log("Selected Style State:", JSON.stringify(selectedStyle, null, 2));
   const handleColorChange = (color) => {
+    console.log(color, "sel color")
     setColor(color);
   };
 
@@ -83,10 +85,10 @@ const Player = ({ transcriptions, video }) => {
   const handleClick = () => {
     const colorInput = document.createElement("input");
     colorInput.type = "color";
-    colorInput.style.display = "none"; // Hide the input visually
+    colorInput.style.display = "none"; 
     colorInput.addEventListener("input", handleColorChange);
     document.body.appendChild(colorInput);
-    colorInput.click(); // Trigger click on the hidden color input
+    colorInput.click(); 
   };
   const fonts = [
     fontDella,
@@ -310,7 +312,7 @@ const Player = ({ transcriptions, video }) => {
                         cursor: "pointer",
                         backgroundColor: "#ffffff",
                       }}
-                      onClick={handleClick}
+                      // onClick={handleClick}
                     >
                       <Image
                         src={rgbImage}
@@ -387,3 +389,5 @@ const templateThemes = {
       "Style: Default,ThiccBoi,120,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0.5,5.5,2,28,28,400,0",
   },
 };
+
+
