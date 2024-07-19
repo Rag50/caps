@@ -3,10 +3,10 @@ import styled from "styled-components";
 import useAppStore from "@/store";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import { Hidden } from "@mui/material";
-import { green } from "@nextui-org/react";
 
 const StyledVideo = styled.video`
-  ${"" /* border: none;
+  ${
+    "" /* border: none;
   border-radius: 20px;
   height: ${(props) =>
     props.isMobile ? "480px" : props.isTablet ? "500px" : "600px"};
@@ -38,10 +38,16 @@ const OverlayText = styled.span`
   top: 70%;
   left: 50%;
   margin: 0px;
+  /* border:1px solid black; */
   width: ${(props) =>
     props.isMobile ? "150px" : props.isTablet ? "170px" : "170px"};
+  text-align: center;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 24px;
+  box-sizing: border-box;
+  color: ${(props) => props.color || "white"};
 `;
-
 const array = [
   {
     number: 1,
@@ -129,15 +135,16 @@ const array = [
   },
 ];
 
-const VideoPreview = ({ inputVideo, caption, style, color , video }) => {
-  console.log("Received Style in VideoPreview:", style, color);
-  style = {
-    fontFamily: "var(--theopinionpro)",
-    fontSize: "24px",
-    textShadow: " 0.09em 0.09em 0 #000",
-    transform: "translate(-50%, -50%) scale(1.5)",
-    WebkitTextStroke: "0.01em black ",
-  };
+const VideoPreview = ({
+  inputVideo,
+  caption,
+  style,
+  color,
+  video,
+  position,
+}) => {
+  console.log("Received Style in VideoPreview:", position);
+
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -153,22 +160,43 @@ const VideoPreview = ({ inputVideo, caption, style, color , video }) => {
     //   const [minutes, seconds] = timeString.split(".").map(parseFloat);
     //   return minutes * 60 + seconds;
     // };
+    // const parseTime = (timeString) => {
+    //   return parseFloat(timeString);
+    // };
+    // const handleTimeUpdate = () => {
+    //   const currentTime = videoRef?.current?.currentTime;
+    //   if (currentTime !== undefined && currentTime !== null) {
+    //     const activeText = textItems.find((item) => {
+    //       const startTimeInSeconds = parseTime(item.timeStart);
+    //       const endTimeInSeconds = parseTime(item.timeEnd);
+    //       return (
+    //         currentTime >= startTimeInSeconds && currentTime <= endTimeInSeconds
+    //       );
+    //     });
+
+    //     //console.log("Active text found:", activeText);
+
+    //     if (activeText) {
+    //       setCurrentText(activeText?.value || null);
+    //     } else {
+    //       setCurrentText("");
+    //     }
+    //   }
+    // };
+    // Function to parse time in the format 'HH:MM:SS,mmm' to seconds
     const parseTime = (timeString) => {
-      return parseFloat(timeString);
+      const [hours, minutes, secondsMillis] = timeString.split(":");
+      const [seconds, millis] = secondsMillis.split(",");
+      return (
+        parseInt(hours, 10) * 3600 +
+        parseInt(minutes, 10) * 60 +
+        parseInt(seconds, 10) +
+        parseInt(millis, 10) / 1000
+      );
     };
+
     const handleTimeUpdate = () => {
       const currentTime = videoRef?.current?.currentTime;
-      //console.log("Current video time:", currentTime);
-      // if (currentTime ) {
-      //   const activeText = textItems?.find(
-      //     (item) =>
-      //       parseTime(item.timeStart) <= currentTime &&
-      //       parseTime(item.timeEnd) >= currentTime
-      //   );
-      //   console.log("activeText",activeText)
-      //   setCurrentText(activeText?.text || null);
-      // }
-
       if (currentTime !== undefined && currentTime !== null) {
         const activeText = textItems.find((item) => {
           const startTimeInSeconds = parseTime(item.timeStart);
@@ -178,7 +206,7 @@ const VideoPreview = ({ inputVideo, caption, style, color , video }) => {
           );
         });
 
-        //console.log("Active text found:", activeText);
+        console.log("Active text found:", activeText);
 
         if (activeText) {
           setCurrentText(activeText?.value || null);
@@ -187,7 +215,6 @@ const VideoPreview = ({ inputVideo, caption, style, color , video }) => {
         }
       }
     };
-
     // videoElement?.addEventListener("timeupdate", handleTimeUpdate);
 
     // return () => {
@@ -319,6 +346,24 @@ const VideoPreview = ({ inputVideo, caption, style, color , video }) => {
     { fontFamily: "WorkSans" },
     { fontFamily: "ThiccBoi" },
   ];
+
+  const [videoDimensions, setVideoDimensions] = useState({
+    width: 0,
+    height: 0,
+  });
+
+  useEffect(() => {
+    if (videoRef.current) {
+      const { clientWidth, clientHeight } = videoRef.current;
+      setVideoDimensions({ width: clientWidth, height: clientHeight });
+    }
+  }, [video]);
+
+  const textWidth = 100; // Approximate width of the text; adjust as needed
+  const textHeight = 50; // Approximate height of the text; adjust as needed
+
+  const centerX = (videoDimensions.width - textWidth) / 2; // Center the text horizontally
+  const maxY = videoDimensions.height - textHeight; // Maximum Y position to keep text inside the video bounds
   return (
     <div
       style={{
@@ -359,8 +404,12 @@ const VideoPreview = ({ inputVideo, caption, style, color , video }) => {
         <OverlayText
           isMobile={isMobile}
           isTablet={isTablet}
-          style={style}
-          color="#ffffff"
+          style={{
+            ...style,
+            color,
+            left: `155px`, // Center horizontally
+            top: `${Math.min(Math.max(position.y, 0), maxY)}px`, // Adjust vertically with constraints
+          }}
         >
           {currentText}
         </OverlayText>

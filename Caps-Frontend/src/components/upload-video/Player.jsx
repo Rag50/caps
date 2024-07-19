@@ -13,6 +13,7 @@ import fontThiccboi from "../../assets/video/font_thiccboi.png";
 import rgbImage from "../../assets/video/rgb.png";
 import VideoPreview from "../video/videoPreview";
 import useAppStore from "@/store";
+import styled from "styled-components";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -21,8 +22,11 @@ const captionsData = [
   { start: "1.04", end: "1.19", value: "Success is everywhere" },
   { start: "1.20", end: "1.35", value: "Success is everywhere" },
 ];
+const Slider = styled.input`
+  width: 100%;
+`;
 
-const Player = ({ transcriptions, video }) => {
+const Player = ({ transcriptions, video, inputVideo }) => {
   const [captions, setCaptions] = useState(transcriptions || captionsData);
   const [currentCaption, setCurrentCaption] = useState(0);
   const videoStyle = {
@@ -46,13 +50,13 @@ const Player = ({ transcriptions, video }) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
     )?.style;
-    console.log("Selected Style:", style); 
+    console.log("Selected Style:", style);
     setSelectedStyle(style);
-    console.log(style)
+    console.log(style);
   };
   console.log("Selected Style State:", JSON.stringify(selectedStyle, null, 2));
   const handleColorChange = (color) => {
-    console.log(color, "sel color")
+    console.log(color, "sel color");
     setColor(color);
   };
 
@@ -85,10 +89,10 @@ const Player = ({ transcriptions, video }) => {
   const handleClick = () => {
     const colorInput = document.createElement("input");
     colorInput.type = "color";
-    colorInput.style.display = "none"; 
+    colorInput.style.display = "none";
     colorInput.addEventListener("input", handleColorChange);
     document.body.appendChild(colorInput);
-    colorInput.click(); 
+    colorInput.click();
   };
   const fonts = [
     fontDella,
@@ -200,6 +204,20 @@ const Player = ({ transcriptions, video }) => {
       },
     },
   ];
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+
+  const handleSliderChange = (axis, event) => {
+    // const value = parseInt(event.target.value, 10);
+    // setPosition((prevPosition) => ({
+    //   ...prevPosition,
+    //   [axis]: value,
+    // }));
+    const sliderValue = parseInt(event.target.value, 10);
+    const scaledValue = (sliderValue / 100) * 550; // Scale from 0-100 to 0-550
+    setPosition({ ...position, y: scaledValue });
+  };
+ 
+  const sliderValue = (position.y / 550) * 100;
   return (
     <div className="flex relative w-full h-full justify-center  items-center">
       <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
@@ -261,8 +279,10 @@ const Player = ({ transcriptions, video }) => {
             <VideoPreview
               caption={transcriptions}
               video={video}
+              inputVideo={inputVideo}
               style={selectedStyle}
               color={color}
+              position={position}
             />
             {/* </div> */}
           </div>
@@ -287,6 +307,17 @@ const Player = ({ transcriptions, video }) => {
               <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
                 {videoOptionSession === "Style" ? (
                   <>
+                    <label>
+                      Y Position:
+                      <Slider
+                        type="range"
+                        min="10"
+                        max="100"
+                        value={sliderValue}
+                        onChange={(e) => handleSliderChange("y", e)}
+                      />
+                      {position.y}
+                    </label>
                     <div className="grid grid-cols-2 gap-5">
                       {fonts.map((font, index) => (
                         <div
@@ -389,5 +420,3 @@ const templateThemes = {
       "Style: Default,ThiccBoi,120,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0.5,5.5,2,28,28,400,0",
   },
 };
-
-
