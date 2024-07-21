@@ -31,6 +31,7 @@ const UploadSimple = () => {
   const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
   const [showProgressDialog, setShowProgressDialog] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
+  const [srt , setsrt] = useState(); 
   const handleUpload = async (file) => {
     console.log(file);
     if (!file) return;
@@ -62,14 +63,15 @@ const UploadSimple = () => {
 
       setraw(response.data.rawData);
       setinputfile(response.data.inputFile);
+      setsrt(response.data.srt);
       setlang(response.data.lang);
-      let vid = response.data.videoUrl;
+      // let vid = response.data.videoUrl;
 
-      let playvid = vid.replace(
-        "http://localhost:3000",
-        "https://prod.capsaibackend.top"
-      );
-      setVideo(playvid);
+      // let playvid = vid.replace(
+      //   "http://localhost:3000",
+      //   "https://prod.capsaibackend.top"
+      // );
+      // setVideo(vid);
     } catch (error) {
       console.error("Error uploading file:", error);
     } finally {
@@ -80,7 +82,7 @@ const UploadSimple = () => {
 
   useEffect(() => {
     console.log(transcription);
-  }, [transcription, video]);
+  }, [transcription]);
   // useEffect(() => {
   //   if (showConfirmationDialog || showProgressDialog) {
   //     document.body.style.overflow = "hidden";
@@ -91,13 +93,14 @@ const UploadSimple = () => {
   return (
     <div>
       {/* {loading && <VideoPercentagePopup/>} */}
-      {video ? (
+      {inputfile ? (
         <Player
           transcriptions={transcription}
-          video={video}
-          inputVideo={videodata}
+          inputVideo={inputfile}
           formData={"hindi"}
           openPercentage={false}
+          srt={srt}
+          raw={raw}
         />
       ) : (
         <UploadUi
