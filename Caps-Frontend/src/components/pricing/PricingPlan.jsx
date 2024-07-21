@@ -1,5 +1,5 @@
 import Image from "next/image";
-
+import Slider from "@mui/material/Slider";
 const PricingPlan = ({
   plan,
   price,
@@ -8,6 +8,7 @@ const PricingPlan = ({
   isMonthly,
   isCreator,
   isMonthlyPlan,
+  isbuissness,
 }) => {
   if (isMonthlyPlan && !isMonthly) {
     return;
@@ -47,7 +48,7 @@ const PricingPlan = ({
                   <span className="text-3xl  text-black font-extrabold">
                     {price}
                   </span>
-                  /{isMonthly ? "Month" : "Year"}
+                  / Month
                 </span>
                 <span className="text-sm font-medium">
                   {delay} Sec or less each
@@ -58,15 +59,39 @@ const PricingPlan = ({
               <hr />
             </div>
           </div>
+          {/* =change */}
+          {isCreator && (
+            <Slider
+              aria-label="Temperature"
+              defaultValue={49}
+              valueLabelDisplay="auto"
+              step={50}
+              color="#000000"
+              min={29}
+              max={249}
+            />
+          )}
           <div className="w-full">
             <button
-              className={`w-full border-2 border-black ${
-                isCreator ? " text-white bg-black" : "text-black"
-              } font-semibold rounded-full py-1`}
+              className={`w-[224px] h-[40px] p-[10px]  border-2  ${
+                isCreator
+                  ? "border-[#16B639] text-white bg-[#16B639]"
+                  : "border-black text-black"
+              } font-semibold  rounded-full py-1`}
+              style={{
+                fontFamily: "Gilroy",
+                fontSize: "16px",
+                fontWeight: 600,
+              }}
             >
-              Go {plan !== "Trial" ? plan : "Free"}
+              {isCreator
+                ? "Get Credits"
+                : isbuissness
+                ? "Contact us"
+                : "Go Free"}
             </button>
           </div>
+
           <div className="">
             {features.map(({ feature, typeImage, type }, index) => {
               return (

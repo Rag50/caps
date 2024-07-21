@@ -19,7 +19,7 @@ const PricingContainer = () => {
             streamlined process.
           </span>
         </div>
-        <div
+        {/* <div
           className={`bg-stone-200 flex items-center justify-between w-72 rounded-full py-2 ${
             isMonthlyPlan ? "pl-2 pr-4" : "pl-4 pr-2"
           }`}
@@ -55,9 +55,9 @@ const PricingContainer = () => {
               </span>
             </button>
           </div>
-        </div>
+        </div> */}
         <div className="flex justify-center flex-wrap gap-5 px-5">
-          {planData.map(
+          {/* {planData.map(
             ({ plan, price, delay, features, isMonthly, isCreator }, i) => {
               return (
                 <Plan
@@ -72,7 +72,38 @@ const PricingContainer = () => {
                 />
               );
             }
-          )}
+          )}*/}
+          <Plan
+            plan={planData[0].plan}
+            price={planData[0].price}
+            delay={planData[0].delay}
+            features={planData[0].features}
+            isMonthly={planData[0].isMonthly}
+            isCreator={planData[0].isCreator}
+            isMonthlyPlan={planData[0].isMonthly}
+            isbuissness={false}
+          />
+
+          <Plan
+            plan={planData[3].plan}
+            price={planData[3].price}
+            delay={planData[3].delay}
+            features={planData[3].features}
+            isMonthly={planData[3].isMonthly}
+            isCreator={planData[3].isCreator}
+            isMonthlyPlan={planData[3].isMonthly}
+            isbuissness={false}
+          />
+          <Plan
+            plan={planData[1].plan}
+            price={planData[1].price}
+            delay={planData[1].delay}
+            features={planData[1].features}
+            isMonthly={planData[1].isMonthly}
+            isCreator={planData[1].isCreator}
+            isMonthlyPlan={planData[1].isMonthly}
+            isbuissness={true}
+          />
         </div>
       </div>
 

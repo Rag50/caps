@@ -6,7 +6,7 @@ import LottieAnimation from "../common/LottieAnimation";
 // ../../components/common/LottieAnimation
 import LanguagePopup from "../../layout/video/LanguagePopup";
 import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
-import SubtitleCustomizer from './ SubtitleCustomizer';
+import SubtitleCustomizer from "./ SubtitleCustomizer";
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
@@ -60,13 +60,10 @@ const UploadSimple = () => {
       let videodata = response.data;
       setvideodata(videodata);
 
-
-      setraw(response.data.rawData)
-      setinputfile(response.data.inputFile)
+      setraw(response.data.rawData);
+      setinputfile(response.data.inputFile);
       setlang(response.data.lang);
       let vid = response.data.videoUrl;
-
-
 
       let playvid = vid.replace(
         "http://localhost:3000",
@@ -102,7 +99,6 @@ const UploadSimple = () => {
           formData={"hindi"}
           openPercentage={false}
         />
-
       ) : (
         <UploadUi
           handleFileChange={handleFileChange}

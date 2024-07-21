@@ -92,6 +92,8 @@ import ListItemDecorator from "@mui/joy/ListItemDecorator";
 import Radio from "@mui/joy/Radio";
 import RadioGroup from "@mui/joy/RadioGroup";
 import videoIcon from "../../assets/Group1.png";
+import Inflag from "../../assets/Ind.png";
+import Usflag from "../../assets/Usflag.png";
 import Image from "next/image";
 export default function RadioPositionEnd() {
   return (
@@ -109,18 +111,14 @@ export default function RadioPositionEnd() {
           "--ListItemDecorator-size": "20px",
         }}
       >
-        {["Autodetect Eng", "English", "Hindi"].map((item, index) => (
-          <ListItem
-            variant=""
-            key={item}
-            sx={{ boxShadow: "sm", backgroundColor: "#F9F9F9" }}
-          >
-            <ListItemDecorator>
+        {["Autodetect Eng", "English", " Hindi"].map((item, index) => (
+          <ListItem variant="" key={item} sx={{ backgroundColor: "#F9F9F9" }}>
+            <ListItemDecorator sx={{ marginRight: "0.5rem" }}>
               {
                 [
                   <Image src={videoIcon} className="w-5" alt="video" />,
-                  <Image src={videoIcon} className=" w-5" alt="video" />,
-                  <Image src={videoIcon} className=" w-5" alt="video" />,
+                  <Image src={Usflag} className="w-5" alt="video" />,
+                  <Image src={Inflag} className="w-5" alt="video" />,
                 ][index]
               }
             </ListItemDecorator>

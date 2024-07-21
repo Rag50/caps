@@ -216,7 +216,40 @@ const Player = ({ transcriptions, video, inputVideo }) => {
     const scaledValue = (sliderValue / 100) * 550; // Scale from 0-100 to 0-550
     setPosition({ ...position, y: scaledValue });
   };
- 
+  const handleExportClick = async (event) => {
+    e.preventDefault();
+    try {
+      const response = await axios.post(
+        "http://localhost:3000/api/change-style",
+        {
+          videoUrl,
+          selectedStyle,
+          raw,
+          color,
+          position,
+        }
+      );
+      let vid = response.data.videoUrl;
+
+      let playvid = vid.replace(
+        "http://localhost:3000",
+        "https://prod.capsaibackend.top"
+      );
+      setVideo(vid);
+      console.log(response, "style");
+      alert("Subtitles customized successfully!");
+      // Create a download link and trigger the download
+      const link = document.createElement("a");
+      link.href = playvid;
+      link.download = "customized_video.mp4"; // The desired name for the downloaded file
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch {
+      console.error("Error customizing subtitles:", error);
+      alert("Failed to customize subtitles");
+    }
+  };
   const sliderValue = (position.y / 550) * 100;
   return (
     <div className="flex relative w-full h-full justify-center  items-center">
@@ -252,6 +285,7 @@ const Player = ({ transcriptions, video, inputVideo }) => {
             </Link>
             <Link
               href=""
+              onClick={handleExportClick}
               className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
             >
               <Image src={videoIcon} alt="video" className=" w-4" />

@@ -212,51 +212,40 @@ const UplooadUi = ({
           </div>
           {showConfirmationDialog && (
             <>
-              <div className="overlay"></div>
-              <div className="confirmation-dialog absolute ">
-                <form
-                  onSubmit={confirmUpload}
-                  className="flex flex-col gap-2 bg-white rounded-xl py-1 px-1"
-                >
-                  <div className="w-full">
-                    <h1 className="text-stone-800 font-bold mb-1">
-                      Select Language
-                    </h1>
-                  </div>
-                  <RadioPositionEnd />
-                  <Button
-                    name={"Proceed"}
-                    onClick={confirmUpload}
-                    wfull={true}
-                    buttonColor="bg-black"
-                  />
-                </form>
+              <div className="overlay-container">
+                <div className="overlay"></div>
+                <div className="confirmation-dialog absolute ">
+                  <form
+                    onSubmit={confirmUpload}
+                    className="flex flex-col gap-2 bg-white rounded-xl py-1 px-1"
+                  >
+                    <div className="w-full">
+                      <h1 className="text-stone-800 font-bold mb-1">
+                        Select Language
+                      </h1>
+                    </div>
+                    <RadioPositionEnd />
+                    <Button
+                      name={"Proceed"}
+                      onClick={confirmUpload}
+                      wfull={true}
+                      buttonColor="bg-black"
+                    />
+                  </form>
+                </div>
               </div>
             </>
           )}
           {showProgressDialog && (
             <>
-              <div className="overlay"></div>
-              <div className="loader-dialog  absolute top-20  w-full h-full flex items-center justify-center">
-                <div className=" flex flex-col items-center">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <LottieAnimation />
-                  </div>
-                  {isCounting ? (
-                    <p
-                      className="relative bg-white"
-                      style={{
-                        fontFamily: "Gilroy",
-                        fontSize: "32px",
-                        fontWeight: 600,
-                        lineHeight: "58.08px",
-                        textAlign: "center",
-                      }}
-                    >
-                      {count}
-                    </p>
-                  ) : (
-                    <>
+              <div className="overlay-container">
+                <div className="overlay"></div>
+                <div className="loader-dialog absolute top-20  w-full h-full flex items-center justify-center">
+                  <div className=" flex flex-col items-center">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <LottieAnimation />
+                    </div>
+                    {isCounting ? (
                       <p
                         className="relative bg-white"
                         style={{
@@ -267,9 +256,38 @@ const UplooadUi = ({
                           textAlign: "center",
                         }}
                       >
-                        {" "}
-                        90 %
+                        {count}
                       </p>
+                    ) : (
+                      <>
+                        <p
+                          className="relative bg-white"
+                          style={{
+                            fontFamily: "Gilroy",
+                            fontSize: "32px",
+                            fontWeight: 600,
+                            lineHeight: "58.08px",
+                            textAlign: "center",
+                          }}
+                        >
+                          {" "}
+                          90 %
+                        </p>
+                        <p
+                          className="relative bg-white"
+                          style={{
+                            fontFamily: "Gilroy",
+                            fontSize: "14px",
+                            fontWeight: 500,
+                            lineHeight: "58.08px",
+                            textAlign: "center",
+                          }}
+                        >
+                          Almost there...
+                        </p>
+                      </>
+                    )}
+                    {isCounting && (
                       <p
                         className="relative bg-white"
                         style={{
@@ -280,24 +298,10 @@ const UplooadUi = ({
                           textAlign: "center",
                         }}
                       >
-                        Almost there...
+                        Uploading... Please wait.
                       </p>
-                    </>
-                  )}
-                  {isCounting && (
-                    <p
-                      className="relative bg-white"
-                      style={{
-                        fontFamily: "Gilroy",
-                        fontSize: "14px",
-                        fontWeight: 500,
-                        lineHeight: "58.08px",
-                        textAlign: "center",
-                      }}
-                    >
-                      Uploading... Please wait.
-                    </p>
-                  )}
+                    )}
+                  </div>
                 </div>
               </div>
             </>
@@ -357,6 +361,7 @@ const UplooadUi = ({
           color: #0a7bff;
         }
         .confirmation-dialog {
+          top: 300px;
           width: 360px;
           height: 350px;
           border-radius: 18px;
@@ -364,24 +369,21 @@ const UplooadUi = ({
           background-color: white;
           box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
           z-index: 1000;
-          top: 280px;
-          left: 580px;
         }
+
         @media (max-width: 768px) {
           .confirmation-dialog {
-            width: 346px; /* Adjust width for mobile */
-            height: 334px; /* Adjust height for mobile */
-            top: 260px;
-            left: 30px;
+            width: 346px;
+            height: 334px;
           }
         }
-        @media (max-width:768px) {
+
+        @media (max-width: 768px) {
           .mobile-only-styles {
             width: 333.47px;
             height: 427.11px;
             top: 112px;
             left: 0.76px;
-           
           }
         }
         .loader-dialog {
@@ -393,17 +395,19 @@ const UplooadUi = ({
           padding: 20px;
           z-index: 1000;
           top: 300px;
-          left: 619px;
+          
         }
-        @media (max-width: 768px) {
-          .loader-dialog {
-            width: 278px;
-            height: 278px;
-            gap: 0px;
-            opacity: 0px;
-            top: 300px;
-            left: 55px;
-          }
+        
+        .overlay-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          top: 0;
+          left: 0;
+          z-index: 1000;
         }
         .overlay {
           position: fixed;
