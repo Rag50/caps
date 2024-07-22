@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import UploadUi from "./UploadUi";
 import Player from "./Player";
+import { useSession } from "next-auth/react";
 import LottieAnimation from "../common/LottieAnimation";
 // ../../components/common/LottieAnimation
 import LanguagePopup from "../../layout/video/LanguagePopup";
@@ -21,13 +22,12 @@ const UploadSimple = () => {
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
-    setVideoPreview(URL.createObjectURL(uploadedFile));
+    const videoObject = URL.createObjectURL(uploadedFile);
+    setVideoPreview(videoObject);
+    sessionStorage.setItem("video", videoObject);
     handleUpload(uploadedFile);
   };
 
-  const [formData, setFormData] = useState({
-    language: "fsdfs",
-  });
   const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
   const [showProgressDialog, setShowProgressDialog] = useState(false);
   const [showVideo, setShowVideo] = useState(false);

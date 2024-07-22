@@ -45,7 +45,7 @@ export default function SubtitleCustomizer({ videoUrl, raw, transcription, video
                 "https://prod.capsaibackend.top"
             );
             setVideo(vid);
-            console.log(response, "style");
+            //console.log(response, "style");
             alert('Subtitles customized successfully!');
         } catch (error) {
             console.error('Error customizing subtitles:', error);

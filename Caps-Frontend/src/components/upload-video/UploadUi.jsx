@@ -56,144 +56,7 @@ const UplooadUi = ({
     }
   }, [showProgressDialog, count]);
   return (
-    // <div
-    //   className={`${"py-14"} flex flex-col gap-6 items-center justify-center w-80 sm:w-[500px]`}
-    // >
-    //   <div className="text-center space-y-2 ">
-    //     <h1 className="font-semibold text-3xl">Upload your video</h1>
-    //     <p className="text-secondary">
-    //       Upload size limit 2 min or less, ensure that video you upload shall
-    //       match the selected language{" "}
-    //     </p>
-    //   </div>
-    //   <div className="mt-2 w-full">
-    //     <label htmlFor="video" className="w-full cursor-pointer">
-    //       <div
-    //         className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 ${"py-20"} bg-slate-50 w-full`}
-    //       >
-    //         <div className="text-center">
-    //           <div className="mt-4 flex leading-6 text-gray-800 font-semibold text-lg sm:text-xl">
-    //             <input
-    //               type="file"
-    //               accept="video/mp4,video/mov"
-    //               onChange={handleFileChange}
-    //               style={{ display: "none" }}
-    //               id="video-upload"
-    //             />
-    //             <label htmlFor="video-upload">
-    //               <div className="flex items-center justify-center">
-    //                 <Image src={videoIcon} className=" w-16" alt="video" />
-    //               </div>
-    //               <p className="mt-3">
-    //                 Drag and drop video or{" "}
-    //                 <span className="browse">browse</span>
-    //               </p>
-    //             </label>
-    //           </div>
-    //           <p className="text-sm mt-1 text-gray-600">
-    //             MP4, MOV formats accepted.
-    //           </p>
-    //           {file && <p className="">{file.name}</p>}
-    //         </div>
-    //       </div>
-    //     </label>
-    //   </div>
-    //   {/* oxlichjFuccti */}
-    //   <Button
-    //     onClick={handleUpload}
-    //     className="upload-button"
-    //     buttonColor="bg-[#0D0E0E]"
-    //   >
-    //     Upload
-    //   </Button>{" "}
-    //   {showConfirmationDialog && (
-    //     <>
-    //       <div className="overlay"></div>
-    //       <div className="confirmation-dialog ">
-    //         <form
-    //           onSubmit={confirmUpload}
-    //           className="flex flex-col gap-3 bg-white rounded-xl py-2 px-2"
-    //         >
-    //           <div className="w-full">
-    //             <h1 className="text-stone-800 font-bold mb-1">
-    //               Select Language
-    //             </h1>
-    //           </div>
-    //           <RadioPositionEnd />
-    //           <Button
-    //             name={"Proceed"}
-    //             onClick={confirmUpload}
-    //             wfull={true}
-    //             buttonType={1}
-    //             disabled={!selectedOption}
-    //           />
-    //         </form>
-    //       </div>
-    //     </>
-    //   )}
-    //   {showProgressDialog && (
-    //     <>
-    //       <div className="overlay"></div>
-    //       <div className="progress-dialog">
-    //         <p>Uploading... Please wait.</p>
-    //       </div>
-    //     </>
-    //   )}
-    //   <style jsx>{`
-    //     .upload-button {
-    //       margin-top: 20px;
-    //       padding: 10px 20px;
-    //       font-size: 16px;
-    //       cursor: pointer;
-    //     }
-    //     .upload-icon {
-    //       font-size: 50px;
-    //     }
-    //     .browse {
-    //       color: #0a7bff;
-    //     }
-    //     .confirmation-dialog {
-    //       position: fixed;
-    //       top: 50%;
-    //       left: 50%;
-    //       width: 360px;
-    //       height: 350px;
-    //       border-radius: 18px;
-    //       transform: translate(-50%, -50%);
-    //       padding: 20px;
-    //       background-color: white;
-    //       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    //       z-index: 1000;
-    //     }
-
-    //     .dialog button {
-    //       margin: 5px;
-    //     }
-    //     .overlay {
-    //       position: fixed;
-    //       top: 0;
-    //       left: 0;
-    //       width: 100%;
-    //       height: 100%;
-    //       background: rgba(0, 0, 0, 0.5);
-    //       z-index: 999;
-    //     }
-    //     .dialog {
-    //       position: fixed;
-    //       top: 50%;
-    //       left: 50%;
-    //       transform: translate(-50%, -50%);
-    //       width: 400px; /* Set the width of the dialog */
-    //       height: 200px; /* Set the height of the dialog */
-    //       padding: 20px;
-    //       background-color: white;
-    //       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    //       border-radius: 10px; /* Add rounded corners */
-    //       z-index: 1000;
-    //     }
-    //   `}</style>
-    // </div>
-    <div className="py-14 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
+    <div className="py-5 sm:py-15 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
       {showVideo ? (
         <div className="">
           <div className="flex justify-center md:w-auto">
@@ -309,14 +172,14 @@ const UplooadUi = ({
         </div>
       ) : (
         <>
-          <div className="text-center space-y-2 ">
+          <div className="text-center space-y-1 px-3 ">
             <h1 className="font-semibold text-3xl">Upload your video</h1>
             <p className="text-secondary">
               Upload size limit 2 min or less, ensure that video you upload
               shall match the selected language{" "}
             </p>
           </div>
-          <div className="mt-2 w-full ">
+          <div className="mt-1.5 w-full px-3 ">
             <label htmlFor="video" className="w-full cursor-pointer">
               <div
                 className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
@@ -361,7 +224,7 @@ const UplooadUi = ({
           color: #0a7bff;
         }
         .confirmation-dialog {
-          top: 300px;
+          top: 250px;
           width: 360px;
           height: 350px;
           border-radius: 18px;
@@ -395,9 +258,8 @@ const UplooadUi = ({
           padding: 20px;
           z-index: 1000;
           top: 300px;
-          
         }
-        
+
         .overlay-container {
           display: flex;
           justify-content: center;

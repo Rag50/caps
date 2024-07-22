@@ -28,6 +28,9 @@
     "next-auth": "^4.24.6",
     "npm": "^10.8.2",
     "react": "^18",
+    "react-chartjs-2": "^5.2.0",
+    "react-circular-progressbar": "^2.1.0",
+    "react-color": "^2.19.3",
     "react-dom": "^18",
     "react-fast-marquee": "^1.6.4",
     "react-hot-toast": "^2.4.1",
@@ -44,6 +47,7 @@
   },
   "devDependencies": {
     "@types/node": "20.11.20",
+    "@types/react-color": "^3.0.12",
     "@types/react-lottie": "^1.2.10",
     "autoprefixer": "^10.0.1",
     "eslint": "^8",

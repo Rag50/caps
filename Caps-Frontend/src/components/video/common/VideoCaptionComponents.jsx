@@ -1,11 +1,13 @@
-import React, { useState } from "react";
+import React, { useState,useRef } from "react";
 import { BiPencil } from "react-icons/bi";
 import { RiDeleteBin5Fill } from "react-icons/ri";
 import { IoMdAdd } from "react-icons/io";
 import addIcon from "../../../assets/icon/add.png";
-import editIcon from "../../../assets/icon/edit.png";
-import deleteIcon from "../../../assets/icon/delete.png";
+import editIcon from "../../../assets/icon/edit2.png";
+import emojiicon from "../../../assets/icon/emoji1.png";
 import Image from "next/image";
+
+
 
 const VideoCaptionComponents = ({
   indexValue,
@@ -18,23 +20,36 @@ const VideoCaptionComponents = ({
 }) => {
   const [editMode, setEditMode] = useState(false);
   const [editedValue, setEditedValue] = useState(item.value);
-
+  const inputRef = useRef(null);
   const handleEditClick = () => {
     setEditMode(true);
   };
 
   const handleSaveClick = () => {
-    updateCaptionValue(editedValue);
+    // updateCaptionValue(editedValue);
     setEditMode(false);
   };
 
-  const handleDeleteClick = () => {
-    deleteCaption();
+  const handleClick = () => {
+    // Focus the hidden input to open the emoji keypad
+    inputRef.current.focus();
+    setEditMode(true);
   };
 
   const handleChangeCurrent = () => {
     setCurrentCaption(indexValue);
   };
+  function convertTimeFormat(time) {
+    const [hours, minutes, seconds] = time.split(":");
+    const [sec] = seconds.split(",");
+    const totalMinutes = parseInt(hours) * 60 + parseInt(minutes);
+    const formattedSeconds = parseInt(sec);
+    return `${String(totalMinutes).padStart(2, "0")}:${String(
+      formattedSeconds
+    ).padStart(2, "0")}`;
+  }
+  const timeStartFormatted = convertTimeFormat(item.timeStart);
+  const timeEndFormatted = convertTimeFormat(item.timeEnd);
 
   return (
     <div
@@ -51,7 +66,7 @@ const VideoCaptionComponents = ({
               : "bg-stone-100 text-stone-800"
           } rounded-full`}
         >
-          {item.timeStart} - {item.timeEnd}
+          {timeStartFormatted} - {timeEndFormatted}
         </div>
         <div className="flex items-center gap-1">
           <span
@@ -61,26 +76,28 @@ const VideoCaptionComponents = ({
             onClick={editMode ? handleSaveClick : handleEditClick}
           >
             {/* <BiPencil /> */}
-            <Image className=" w-4" src={editIcon} alt="edit" />
+            <Image className="w-5" src={editIcon} alt="edit" />
           </span>
           <span
             className={` hover:bg-white duration-300 ${
               current === indexValue ? "bg-white" : "bg-stone-100"
             } p-1.5 rounded text-stone-800 cursor-pointer`}
-            onClick={handleDeleteClick}
+            onClick={editMode ? handleSaveClick : handleClick}
           >
-            <Image className=" w-4" src={deleteIcon} alt="delete" />
+            <Image className="w-5" src={emojiicon} alt="delete" />
             {/* <RiDeleteBin5Fill /> */}
           </span>
-          <span
-            className={` hover:bg-white duration-300 ${
-              current === indexValue ? "bg-white" : "bg-stone-100"
-            } p-1.5 rounded text-stone-800 cursor-pointer`}
-            onClick={addCaption}
-          >
-            <Image className=" w-4" src={addIcon} alt="add" />
-            {/* <IoMdAdd /> */}
-          </span>
+          <input
+            ref={inputRef}
+            type="text"
+            style={{
+              position: "absolute",
+              opacity: 0,
+              height: 0,
+              width: 0,
+              zIndex: -1,
+            }}
+          />
         </div>
       </div>
       <div className="w-full">

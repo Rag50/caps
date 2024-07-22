@@ -15,6 +15,7 @@ import VideoPreview from "../video/videoPreview";
 import useAppStore from "@/store";
 import VideoWithSubtitles from "./VideoWithSubtitles";
 import styled from "styled-components";
+import { ChromePicker } from "react-color";
 import axios from "axios";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
@@ -31,37 +32,39 @@ const Slider = styled.input`
 const Player = ({ transcriptions, inputVideo, srt, raw }) => {
   const [captions, setCaptions] = useState(transcriptions || captionsData);
   const [currentCaption, setCurrentCaption] = useState(0);
-  const videoStyle = {
-    maxWidth: "100%",
-    height: "363px",
-    width: "204px",
-  };
-  const videoStyleDesktop = {
-    height: "564px",
-    width: "317px",
-  };
   const [videoOptionSession, setVideoOptionSession] = useState(
     sessionStorage.getItem("videoOption") || addOptions[0]
+  );
+  const [styleoption, setstyleoption] = useState(
+    sessionStorage.getItem("styleoption") || adoptionsStyle[0]
   );
 
   const [selectedFont, setSelectedFont] = useState(null);
   const [color, setColor] = useState("#ffffff");
   const [selectedStyle, setSelectedStyle] = useState({});
-
+  const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const handleFontClick = (index) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
     )?.style;
-    console.log("Selected Style:", style);
+    // console.log("Selected Style:", style);
     setSelectedStyle(style);
-    console.log(style);
+    // console.log(style);
   };
-  console.log("Selected Style State:", JSON.stringify(selectedStyle, null, 2));
+  //console.log("Selected Style State:", JSON.stringify(selectedStyle, null, 2));
   const handleColorChange = (color) => {
-    console.log(color, "sel color");
+    // console.log(color, "set color");
     setColor(color);
   };
-
+  const handleClickd = () => {
+    setDisplayColorPicker(!displayColorPicker);
+  };
+  const handleChangeComplete = (color) => {
+    handleColorChange(color.hex);
+  };
+  const handleClose = () => {
+    setDisplayColorPicker(false);
+  };
   const handleDelete = (index) => {
     const updatedCaptions = captions.filter((_, i) => i !== index);
     setCaptions(updatedCaptions);
@@ -88,13 +91,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
-  const handleClick = () => {
-    const colorInput = document.createElement("input");
-    colorInput.type = "color";
-    colorInput.style.display = "none";
-    colorInput.addEventListener("input", handleColorChange);
-    document.body.appendChild(colorInput);
-    colorInput.click();
+  const handleOptionchangeforstyle = (item) => {
+    setstyleoption(item);
+    sessionStorage.setItem("styleoption", item);
   };
   const fonts = [
     fontDella,
@@ -159,7 +158,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       style: {
         fontFamily: "var(--komika)",
         fontSize: "24px",
-        color: "#FFFFFF",
+        color: "#FEFEFE",
         textShadow:
           "-0.06em 0 black, 0 0.06em black, 1px 0 black, 0 -0.06em black",
         WebkitTextStrokeWidth: "1px",
@@ -209,38 +208,36 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
   const handleSliderChange = (axis, event) => {
-    // const value = parseInt(event.target.value, 10);
-    // setPosition((prevPosition) => ({
-    //   ...prevPosition,
-    //   [axis]: value,
-    // }));
     const sliderValue = parseInt(event.target.value, 10);
-    const scaledValue = (sliderValue / 100) * 550; // Scale from 0-100 to 0-550
+    const scaledValue = (sliderValue / 100) * 500; // Scale from 0-100 to 0-550
     setPosition({ ...position, y: scaledValue });
   };
   const handleExportClick = async (event) => {
     event.preventDefault();
-    const xPosition = '45.6';
+    const xPosition = "45.6";
     const yPosition = position.y;
     const font = "Arial";
     try {
-      const response = await axios.post('https://prod.capsaibackend.top/api/change-style', {
-        inputVideo,
-        raw,
-        font,
-        color,
-        xPosition,
-        yPosition
-      });
-      console.log(response, "HIT HUI")
+      const response = await axios.post(
+        "https://prod.capsaibackend.top/api/change-style",
+        {
+          inputVideo,
+          raw,
+          font,
+          color,
+          xPosition,
+          yPosition,
+        }
+      );
+      //console.log(response, "HIT HUI");
       let vid = response.data.videoUrl;
 
       let playvid = vid.replace(
         "http://localhost:3000",
         "https://prod.capsaibackend.top"
       );
-      inputVideo = playvid
-      console.log(response, "style");
+      inputVideo = playvid;
+      // console.log(response, "style");
       alert("Subtitles customized successfully!");
       // Create a download link and trigger the download
       const link = document.createElement("a");
@@ -270,8 +267,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
   //     });
   //     let vid = response.data.videoUrl;
 
-
-
   //     let playvid = vid.replace(
   //       "http://localhost:3000",
   //       "https://prod.capsaibackend.top"
@@ -284,13 +279,29 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
   //     alert('Failed to customize subtitles');
   //   }
   // };
-  const sliderValue = (position.y / 550) * 100;
+  const sliderValue = (position.y / 500) * 100;
   return (
     <div className="flex relative w-full h-full justify-center  items-center">
+      {displayColorPicker ? (
+        <div style={{ position: "absolute", zIndex: "2" }}>
+          <div
+            style={{
+              position: "fixed",
+              top: "0px",
+              right: "0px",
+              bottom: "0px",
+              left: "0px",
+            }}
+            onClick={handleClose}
+          />
+          <ChromePicker color={color} onChange={handleChangeComplete} />
+        </div>
+      ) : null}
       <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
         <div
-          className={`md:pb-5 ${inputVideo ? "flex" : "hidden"
-            } items-center justify-center md:gap-10 text-sm sm:text-base`}
+          className={`md:pb-5 ${
+            inputVideo ? "flex" : "hidden"
+          } items-center justify-center md:gap-10 text-sm sm:text-base`}
         >
           {/* { (
             <> */}
@@ -299,10 +310,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
               <div
                 key={index}
                 onClick={() => handleOptionClick(item)}
-                className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
-                  ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                  : "font-medium text-stone-800"
-                  } `}
+                className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
+                  item === videoOptionSession
+                    ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                    : "font-medium text-stone-800"
+                } `}
               >
                 {item}
               </div>
@@ -327,32 +339,18 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
           {/* </>
           )} */}
         </div>
+
         {/* made */}
+
         <div className={`grid ${" md:grid-cols-2"} gap-3 items-center`}>
           <div className="inline-flex justify-center md:justify-center">
-            {/* <div className={`relative w-fit `}> */}
-            {/* <video
-              style={{
-                ...videoStyle,
-                ...(window.innerWidth >= 768 ? videoStyleDesktop : {}),
-              }}
-              className="px-1 object-cover rounded-3xl"
-              controls
-            >
-              <source src={video} type="video/mp4" />
-              Your browser does not support the video tag.
-            </video> */}
-            {/* <VideoPreview
-              caption={transcriptions}
-              video={video}
-              inputVideo={inputVideo}
+            <VideoWithSubtitles
+              videoUrl={inputVideo}
+              srtUrl={srt}
               style={selectedStyle}
               color={color}
               position={position}
-            /> */}
-            <VideoWithSubtitles videoUrl={inputVideo} srtUrl={srt} style={selectedStyle}
-              color={color}
-              position={position} />
+            />
             {/* </div> */}
           </div>
           {
@@ -362,10 +360,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                   <div
                     key={index}
                     onClick={() => handleOptionClick(item)}
-                    className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
-                      ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
-                      : "font-medium text-stone-800"
-                      }`}
+                    className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
+                      item === videoOptionSession
+                        ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
+                        : "font-medium text-stone-800"
+                    }`}
                   >
                     {item}
                   </div>
@@ -375,25 +374,75 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
               <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
                 {videoOptionSession === "Style" ? (
                   <>
-                    <label>
-                      Y Position:
-                      <Slider
-                        type="range"
-                        min="10"
-                        max="100"
-                        value={sliderValue}
-                        onChange={(e) => handleSliderChange("y", e)}
-                      />
-                      {position.y}
-                    </label>
+                    {/* for desktopview */}
+                    <div className="flex gap-2 bg-[#F6F6F6] rounded-full py-2 px-2 w-42 item-center">
+                      {adoptionsStyle.map((item, index) => (
+                        <div
+                          key={index}
+                          onClick={() => handleOptionchangeforstyle(item)}
+                          className={`rounded-full justify-center font-semibold cursor-pointer ${
+                            item === styleoption
+                              ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
+                              : "font-medium text-stone-800"
+                          }`}
+                        >
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* for mobileview */}
+
+                    <div className="hidden md:flex items-center gap-2 bg-[#F6F6F6] rounded-full py-2 px-2 min-w-32">
+                      {adoptionsStyle.map((item, index) => (
+                        <div
+                          key={index}
+                          onClick={() => handleOptionchangeforstyle(item)}
+                          className={`flex items-center justify-center cursor-pointer rounded-full font-semibold${
+                            item === styleoption
+                              ? "bg-white shadow  font-semibold text-stone-900"
+                              : "font-medium text-stone-800"
+                          }`}
+                        >
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                    {styleoption === "Position" ? (
+                      <label>
+                        Y Position:
+                        <Slider
+                          type="range"
+                          min="10"
+                          max="100"
+                          value={sliderValue}
+                          onChange={(e) => handleSliderChange("y", e)}
+                        />
+                      </label>
+                    ) : (
+                      <div>
+                        <label>
+                          Font Size:
+                          <Slider
+                            type="range"
+                            min="10"
+                            max="100"
+                            value={sliderValue}
+                            onChange={(e) => handleSliderChange("y", e)}
+                          />
+                        </label>
+                      </div>
+                    )}
+
                     <div className="grid grid-cols-2 gap-5">
                       {fonts.map((font, index) => (
                         <div
                           key={index}
-                          className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${selectedFont === index
-                            ? "border-stone-900"
-                            : "border-white"
-                            }`}
+                          className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
+                            selectedFont === index
+                              ? "border-stone-900"
+                              : "border-white"
+                          }`}
                           onClick={() => handleFontClick(index)}
                         >
                           <Image src={font} alt={`font${index}`} />
@@ -410,7 +459,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                         cursor: "pointer",
                         backgroundColor: "#ffffff",
                       }}
-                    // onClick={handleClick}
+                      onClick={handleClickd}
                     >
                       <Image
                         src={rgbImage}
@@ -424,8 +473,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                       {captionColors.map(({ color }, index) => (
                         <div
                           key={color}
-                          className={`w-full h-14 rounded-md cursor-pointer ${color === color ? "border-4 border-stone-400" : ""
-                            }`}
+                          className={`w-full h-14 rounded-md cursor-pointer ${
+                            color === color ? "border-4 border-stone-400" : ""
+                          }`}
                           style={{ backgroundColor: color }}
                           onClick={() => handleColorChange(color)}
                         ></div>
@@ -460,29 +510,4 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
 export default Player;
 
 const addOptions = ["Captions", "Style", "Shade"];
-const templateThemes = {
-  0: {
-    Theme:
-      "Style: Default,Della,18,&H0000ffff,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,1,1.5,2,10,10,60,0",
-  },
-  1: {
-    Theme:
-      "Style: Default,Gilroy,18,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,10,10,60,0",
-  },
-  2: {
-    Theme:
-      "Style: Default,ClashD,20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,10,10,60,0",
-  },
-  3: {
-    Theme:
-      "Style: Default,ClashG,18,&H00000000,&H00000000,&H0001DBFF,&H00A805A7,0,0,0,0,100,100,0,0,3,4,0,2,10,10,60,128",
-  },
-  4: {
-    Theme:
-      "Style: Default,WorkSans,25,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,28,28,67,0",
-  },
-  5: {
-    Theme:
-      "Style: Default,ThiccBoi,120,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0.5,5.5,2,28,28,400,0",
-  },
-};
+const adoptionsStyle = ["Position", "Font Size"];

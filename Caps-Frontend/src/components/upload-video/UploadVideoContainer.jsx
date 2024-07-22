@@ -17,7 +17,16 @@ const UploadVideoContainer = () => {
 
   return (
     <div>
-      <div className=" min-h-8 sm:min-h-12">
+      {showWelcome && (
+        <div className="min-h-8 sm:min-h-12">
+          <div className="flex items-center justify-center px-3">
+            <div className="text-stone-900 font-bold py-3 px-4 rounded-lg shadow-xl">
+              🎉 welcome to Caps<span className="text-[#FF371E]">AI</span>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* <div className="min-h-8 sm:min-h-12">
         {showWelcome && (
           <div className="flex items-center justify-center px-3">
             <div className="text-stone-900 font-bold py-3 px-4 rounded-lg shadow-xl">
@@ -25,8 +34,9 @@ const UploadVideoContainer = () => {
             </div>
           </div>
         )}
-      </div>
-      <div className="flex justify-center items-center w-full">
+      </div> */}
+
+      <div className="flex justify-center pt-3.5 items-center w-full">
         {/* <UploadVideo /> */}
         <UploadSimple />
       </div>

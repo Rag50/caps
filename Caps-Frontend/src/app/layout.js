@@ -130,7 +130,7 @@ export default function RootLayout({ children, pageProps }) {
             {loggedIn ? <Adpopup /> : <div></div>}
             <Navbar />
             <div className="md:hidden ">
-              <div className="w-full h-px bg-gray-300 my-2"></div>
+              <div className="w-full h-px bg-gray-300"></div>
             </div>
             {children}
           </sidebarContext.Provider>

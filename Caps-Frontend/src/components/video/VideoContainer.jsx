@@ -105,7 +105,7 @@ const VideoContainer = ({ video, formData, openPercentage }) => {
       newCaption,
       ...updatedCaptions.slice(index + 1),
     ]);
-    console.log(captioncount);
+    // console.log(captioncount);
   };
 
   const deleteCaption = (index) => {

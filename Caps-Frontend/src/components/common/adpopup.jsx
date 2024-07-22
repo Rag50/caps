@@ -6,7 +6,7 @@ export default function Adpopup() {
 
   const handleClick = () => {
     setisClosed(true);
-    console.log(isClosed);
+   // console.log(isClosed);
   };
   if (isClosed) {
     return null; // Render nothing if closed

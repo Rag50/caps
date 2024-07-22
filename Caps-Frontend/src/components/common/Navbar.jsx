@@ -65,7 +65,7 @@ export default function Navbar() {
   const id = open ? "simple-popup" : undefined;
 
   return (
-    <div className="relative flex justify-between items-center py-5 md:px-20  px-10 md:pt-8 pt-3 pb-2  ">
+    <div className="relative flex justify-between items-center py-3 md:px-20  px-4 md:pt-8 pt-3 pb-3">
       {video ? (
         <>
           <Link href="/" className=" hidden md:flex">
@@ -77,8 +77,11 @@ export default function Navbar() {
             </Link>
             {loggedIn ? (
               <>
-                <Link href="/projects" className="text-secondary ">
+                {/* <Link href="/projects" className="text-secondary ">
                   My Projects
+                </Link> */}
+                <Link href="/dashboard" className="text-secondary ">
+                  Dashboard
                 </Link>
                 <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
                   <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
@@ -117,8 +120,11 @@ export default function Navbar() {
             </Link>
             {loggedIn ? (
               <>
-                <Link href="/projects" className="text-secondary ">
+                {/* <Link href="/projects" className="text-secondary ">
                   My Projects
+                </Link> */}
+                <Link href="/dashboard" className="text-secondary ">
+                  Dashboard
                 </Link>
                 <div
                   className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
