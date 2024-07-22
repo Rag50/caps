@@ -88,6 +88,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     }
   };
   const handleOptionClick = (item) => {
+    
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
