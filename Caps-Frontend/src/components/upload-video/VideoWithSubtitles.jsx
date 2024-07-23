@@ -4,7 +4,9 @@ import srtParser2 from "srt-parser-2";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import styled from "styled-components";
 import { Container, Hidden } from "@mui/material";
-const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position }) => {
+const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position , fontsize}) => {
+
+  console.log(fontsize)
   videoUrl = `https://prod.capsaibackend.top/${videoUrl}`;
   srtUrl = srtUrl.replace(
     "/home/ubuntu/aws-deploy/whisper-backend",
@@ -77,6 +79,7 @@ const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position }) => {
           position: "absolute",
           bottom: position.y,
           color: color,
+          fontSize:fontsize,
           left: "50%",
           transform: "translateX(-50%)",
           color: color,

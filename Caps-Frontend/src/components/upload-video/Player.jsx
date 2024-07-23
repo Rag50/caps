@@ -17,6 +17,7 @@ import VideoWithSubtitles from "./VideoWithSubtitles";
 import styled from "styled-components";
 import { ChromePicker } from "react-color";
 import axios from "axios";
+import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -43,6 +44,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
   const [color, setColor] = useState("#ffffff");
   const [selectedStyle, setSelectedStyle] = useState({});
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
+  const isMobile = useIsMobile();
+  const isTablet = useIsTablet();
   const handleFontClick = (index) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
@@ -207,12 +210,18 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     },
   ];
   const [position, setPosition] = useState({ x: 0, y: 0 });
-
+ const [ Fontsize, setFontsize]=useState(16);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
-    const scaledValue = (sliderValue / 100) * 500; // Scale from 0-100 to 0-550
-    setPosition({ ...position, y: scaledValue });
+    const scaleMax = isMobile ? 280 : 480; // 280 for mobile, 500 for desktop and tablet
+    const scaledValue = (sliderValue / 100) * scaleMax;
+    setPosition({ ...position, [axis]: scaledValue });
   };
+ const handleFontSizeSliderChange =(event)=>{
+  const fontsizeslidervalue=parseInt(event.target.value, 10);
+  const SizeValue=(fontsizeslidervalue/100)*42;
+  setFontsize(SizeValue)
+ }
   const handleExportClick = async (event) => {
     event.preventDefault();
     const xPosition = "45.6";
@@ -280,7 +289,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
   //     alert('Failed to customize subtitles');
   //   }
   // };
-  const sliderValue = (position.y / 500) * 100;
+  const PositionsliderValue = isMobile ? (position.y / 280) * 100 : (position.y / 480) * 100;
+  const FontSizesliderValue= (Fontsize/42)*100;
   return (
     <div className="flex relative w-full h-full justify-center  items-center">
       {displayColorPicker ? (
@@ -351,6 +361,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
               style={selectedStyle}
               color={color}
               position={position}
+              fontsize={Fontsize}
             />
             {/* </div> */}
           </div>
@@ -392,44 +403,26 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                       ))}
                     </div>
 
-                    {/* for mobileview */}
-
-                    <div className="hidden md:flex items-center gap-2 bg-[#F6F6F6] rounded-full py-2 px-2 min-w-32">
-                      {adoptionsStyle.map((item, index) => (
-                        <div
-                          key={index}
-                          onClick={() => handleOptionchangeforstyle(item)}
-                          className={`flex items-center justify-center cursor-pointer rounded-full font-semibold${
-                            item === styleoption
-                              ? "bg-white shadow  font-semibold text-stone-900"
-                              : "font-medium text-stone-800"
-                          }`}
-                        >
-                          {item}
-                        </div>
-                      ))}
-                    </div>
                     {styleoption === "Position" ? (
                       <label>
-                        Y Position:
+                      
                         <Slider
                           type="range"
                           min="10"
                           max="100"
-                          value={sliderValue}
+                          value={PositionsliderValue}
                           onChange={(e) => handleSliderChange("y", e)}
                         />
                       </label>
                     ) : (
                       <div>
                         <label>
-                          Font Size:
                           <Slider
                             type="range"
-                            min="10"
+                            min="40"
                             max="100"
-                            value={sliderValue}
-                            onChange={(e) => handleSliderChange("y", e)}
+                            value={FontSizesliderValue}
+                            onChange={(e) => handleFontSizeSliderChange(e)}
                           />
                         </label>
                       </div>
