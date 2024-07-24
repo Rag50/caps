@@ -91,7 +91,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     }
   };
   const handleOptionClick = (item) => {
-    
+
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
@@ -210,36 +210,41 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     },
   ];
   const [position, setPosition] = useState({ x: 0, y: 0 });
- const [ Fontsize, setFontsize]=useState(16);
+  const [Fontsize, setFontsize] = useState(16);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
     const scaleMax = isMobile ? 280 : 480; // 280 for mobile, 500 for desktop and tablet
     const scaledValue = (sliderValue / 100) * scaleMax;
     setPosition({ ...position, [axis]: scaledValue });
   };
- const handleFontSizeSliderChange =(event)=>{
-  const fontsizeslidervalue=parseInt(event.target.value, 10);
-  const SizeValue=(fontsizeslidervalue/100)*42;
-  setFontsize(SizeValue)
- }
+  const handleFontSizeSliderChange = (event) => {
+    const fontsizeslidervalue = parseInt(event.target.value, 10);
+    const SizeValue = (fontsizeslidervalue / 100) * 42;
+    setFontsize(SizeValue)
+  }
   const handleExportClick = async (event) => {
     event.preventDefault();
     const xPosition = "45.6";
     const yPosition = position.y;
     const font = "Arial";
+    let srtUrl = srt.replace(
+      "/home/ubuntu/aws-deploy/whisper-backend/",
+      ""
+    );
     try {
       const response = await axios.post(
         "https://prod.capsaibackend.top/api/change-style",
         {
           inputVideo,
-          raw,
+          Fontsize,
+          srtUrl,
           font,
           color,
           xPosition,
           yPosition,
         }
       );
-      //console.log(response, "HIT HUI");
+      
       let vid = response.data.videoUrl;
 
       let playvid = vid.replace(
@@ -247,18 +252,31 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
         "https://prod.capsaibackend.top"
       );
       inputVideo = playvid;
-      // console.log(response, "style");
+      downloadMp4FileFromUrl(inputVideo);
+
       alert("Subtitles customized successfully!");
-      // Create a download link and trigger the download
-      const link = document.createElement("a");
-      link.href = inputVideo;
-      link.download = "customized_video.mp4"; // The desired name for the downloaded file
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+
     } catch {
       console.error("Error customizing subtitles:");
       alert("Failed to customize subtitles");
+    }
+  };
+
+  const downloadMp4FileFromUrl = async (url) => {
+    try {
+      const response = await fetch(url);
+      const mp4Data = await response.arrayBuffer();
+      const file = new Blob([mp4Data], { type: 'video/mp4' });
+
+      const element = document.createElement("a");
+      element.href = URL.createObjectURL(file);
+      element.download = "video-" + Date.now() + ".mp4";
+
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    } catch (error) {
+      console.error('Error downloading the MP4 file:', error);
     }
   };
   // const handleSubmit = async (e) => {
@@ -290,7 +308,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
   //   }
   // };
   const PositionsliderValue = isMobile ? (position.y / 280) * 100 : (position.y / 480) * 100;
-  const FontSizesliderValue= (Fontsize/42)*100;
+  const FontSizesliderValue = (Fontsize / 42) * 100;
   return (
     <div className="flex relative w-full h-full justify-center  items-center">
       {displayColorPicker ? (
@@ -310,9 +328,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       ) : null}
       <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
         <div
-          className={`md:pb-5 ${
-            inputVideo ? "flex" : "hidden"
-          } items-center justify-center md:gap-10 text-sm sm:text-base`}
+          className={`md:pb-5 ${inputVideo ? "flex" : "hidden"
+            } items-center justify-center md:gap-10 text-sm sm:text-base`}
         >
           {/* { (
             <> */}
@@ -321,11 +338,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
               <div
                 key={index}
                 onClick={() => handleOptionClick(item)}
-                className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
-                  item === videoOptionSession
-                    ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                    : "font-medium text-stone-800"
-                } `}
+                className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
+                  ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                  : "font-medium text-stone-800"
+                  } `}
               >
                 {item}
               </div>
@@ -372,11 +388,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                   <div
                     key={index}
                     onClick={() => handleOptionClick(item)}
-                    className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
-                      item === videoOptionSession
-                        ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
-                        : "font-medium text-stone-800"
-                    }`}
+                    className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
+                      ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
+                      : "font-medium text-stone-800"
+                      }`}
                   >
                     {item}
                   </div>
@@ -392,11 +407,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                         <div
                           key={index}
                           onClick={() => handleOptionchangeforstyle(item)}
-                          className={`rounded-full justify-center font-semibold cursor-pointer ${
-                            item === styleoption
-                              ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
-                              : "font-medium text-stone-800"
-                          }`}
+                          className={`rounded-full justify-center font-semibold cursor-pointer ${item === styleoption
+                            ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
+                            : "font-medium text-stone-800"
+                            }`}
                         >
                           {item}
                         </div>
@@ -405,7 +419,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
 
                     {styleoption === "Position" ? (
                       <label>
-                      
+
                         <Slider
                           type="range"
                           min="10"
@@ -432,11 +446,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                       {fonts.map((font, index) => (
                         <div
                           key={index}
-                          className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
-                            selectedFont === index
-                              ? "border-stone-900"
-                              : "border-white"
-                          }`}
+                          className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${selectedFont === index
+                            ? "border-stone-900"
+                            : "border-white"
+                            }`}
                           onClick={() => handleFontClick(index)}
                         >
                           <Image src={font} alt={`font${index}`} />
@@ -467,9 +480,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                       {captionColors.map(({ color }, index) => (
                         <div
                           key={color}
-                          className={`w-full h-14 rounded-md cursor-pointer ${
-                            color === color ? "border-4 border-stone-400" : ""
-                          }`}
+                          className={`w-full h-14 rounded-md cursor-pointer ${color === color ? "border-4 border-stone-400" : ""
+                            }`}
                           style={{ backgroundColor: color }}
                           onClick={() => handleColorChange(color)}
                         ></div>
