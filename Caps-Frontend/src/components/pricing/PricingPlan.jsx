@@ -1,57 +1,48 @@
+import React, { useEffect, useState } from "react";
+import CustomizedSlider from "../common/sliderComp";
 import Image from "next/image";
-import Slider from "@mui/material/Slider";
-const PricingPlan = ({
-  plan,
-  price,
-  delay,
-  features,
-  isMonthly,
-  isCreator,
-  isMonthlyPlan,
-  isbuissness,
-}) => {
-  if (isMonthlyPlan && !isMonthly) {
-    return;
-  } else if (!isMonthlyPlan && isMonthly) {
-    return;
-  }
+const PricingPlan = ({ plandata }) => {
+  const marks = [
+    { value: 29 },
+    { value: 49 },
+    { value: 99 },
+    { value: 149 },
+    { value: 199 },
+    { value: 299 },
+    { value: 499 },
+    { value: 999 },
+    { value: 1299 },
+  ];
+  const [selectedPrice, setSelectedPrice] = useState(49);
+  const onslideChange = (newValue) => {
+    // console.log("to parent", newValue);
+    setSelectedPrice(newValue);
+  };
+
+  const currentPlan =
+    plandata.find((planload) => planload.price === selectedPrice) || {};
+  // console.log("selectedPrice", selectedPrice);
+  // console.log("currentPlan", currentPlan);
   return (
     <div className=" relative w-fit ">
       <div
-        className={`${
-          isCreator
-            ? "bg-gradient-to-r  from-[#D100D5] via-[#FF9820] to-[#FF371E]"
-            : "border-2"
-        } rounded-xl px-[3px] py-[2px] flex relative `}
+        className={` bg-gradient-to-r  from-[#D100D5] via-[#FF9820] to-[#FF371E]
+            rounded-xl px-[3px] py-[2px] flex relative `}
       >
-        {/* {isCreator && (
-        <>
-          <div className="absolute bg-gradient-to-r  from-[#D100D5] via-[#FF9820] to-[#FF371E] opacity-10">
-            <span className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]">For Creators</span>
-          </div>
-          <div className="absolute left-0 right-0 ">
-            <div className="bg-gradient-to-r from-[#D100D5] via-[#FF9820] to-[#FF371E] ">
-              <span className="text-transparent bg-gradient-to-r bg-clip-text from-[#D100D5] via-[#FF9820] to-[#FF371E] ">
-                For Creators
-              </span>
-            </div>
-          </div>
-        </>
-      )} */}
         <div className="rounded-xl py-10 px-10 bg-white flex flex-col gap-3">
           <div className="flex flex-col gap-3">
             <div className=" flex flex-col gap-3">
-              <div className="text-xl font-bold ">{plan}</div>
+              <div className="text-xl font-bold ">{currentPlan.plan}</div>
               <div className="flex flex-col text-[#6B6B6B]">
                 <span className=" font-semibold text-[14px]">
                   Rs{" "}
                   <span className="text-3xl  text-black font-extrabold">
-                    {price}
+                    {currentPlan.price}
                   </span>
                   / Month
                 </span>
                 <span className="text-sm font-medium">
-                  {delay} Sec or less each
+                  {currentPlan.delay} Sec or less each
                 </span>
               </div>
             </div>
@@ -60,40 +51,24 @@ const PricingPlan = ({
             </div>
           </div>
           {/* =change */}
-          {isCreator && (
-            <Slider
-              aria-label="Temperature"
-              defaultValue={49}
-              valueLabelDisplay="auto"
-              step={50}
-              color="#000000"
-              min={29}
-              max={249}
-            />
-          )}
+
+          <CustomizedSlider marks={marks} onChange={onslideChange} />
           <div className="w-full">
             <button
-              className={`w-[224px] h-[40px] p-[10px]  border-2  ${
-                isCreator
-                  ? "border-[#16B639] text-white bg-[#16B639]"
-                  : "border-black text-black"
-              } font-semibold  rounded-full py-1`}
+              className={`w-[224px] h-[40px] p-[10px]  border-2 border-[#16B639] text-white bg-[#16B639]
+             font-semibold  rounded-full py-1`}
               style={{
                 fontFamily: "Gilroy",
                 fontSize: "16px",
                 fontWeight: 600,
               }}
             >
-              {isCreator
-                ? "Get Credits"
-                : isbuissness
-                ? "Contact us"
-                : "Go Free"}
+              Get Credits
             </button>
           </div>
 
           <div className="">
-            {features.map(({ feature, typeImage, type }, index) => {
+            {currentPlan.features.map(({ feature, typeImage, type }, index) => {
               return (
                 <div key={index} className="flex items-center gap-[10px] ">
                   <div>
@@ -116,15 +91,32 @@ const PricingPlan = ({
           </div>
         </div>
       </div>
-      {isCreator && (
-        <div className=" absolute -top-3 w-full flex items-center justify-center left-0 right-0 ">
-          <div className=" rounded-full w-fit text-center px-6 py-1 bg-[#FFEBE8] font-bold text-sm ">
-            <div className="bg-gradient-to-r from-[#D100D5] via-[#FF9820] to-[#FF371E]  bg-clip-text text-transparent">
-              For Creators
-            </div>
+
+      <div className=" absolute -top-3 w-full flex items-center justify-center left-0 right-0 ">
+        <div className=" rounded-full w-fit text-center px-6 py-1 bg-[#FFEBE8] font-bold text-sm ">
+          <div className="bg-gradient-to-r from-[#D100D5] via-[#FF9820] to-[#FF371E]  bg-clip-text text-transparent">
+            {currentPlan.Creator}
           </div>
         </div>
-      )}
+      </div>
+
+      <style jsx>{`
+        .div {
+          border-radius: 14.802px;
+          background-color: #000;
+          width: 79px;
+          height: 20px;
+        }
+        .div-2 {
+          border-radius: 50%;
+          box-shadow: 0px 5px 27px -5px rgba(0, 0, 0, 0.34);
+          background-color: #000;
+          align: right;
+          width: 21px;
+          height: 21px;
+          border: 4px solid rgba(255, 255, 255, 1);
+        }
+      `}</style>
     </div>
   );
 };

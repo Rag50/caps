@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+
 import planData from "../../data/planData";
 import Plan from "./PricingPlan.jsx";
+import PricingPlanTrialBussiness from "./common/pricingPlanTrial";
 
 const PricingContainer = () => {
-  const [isMonthlyPlan, setIsMonthlyPlan] = useState(true);
   return (
     <>
       <div className="flex flex-col h-full mt-7 gap-7 justify-between items-center">
@@ -19,82 +19,17 @@ const PricingContainer = () => {
             streamlined process.
           </span>
         </div>
-        {/* <div
-          className={`bg-stone-200 flex items-center justify-between w-72 rounded-full py-2 ${
-            isMonthlyPlan ? "pl-2 pr-4" : "pl-4 pr-2"
-          }`}
-        >
-          <div className="flex items-center">
-            <button
-              onClick={() => {
-                setIsMonthlyPlan(true);
-              }}
-              className={`px-8 ${
-                isMonthlyPlan
-                  ? "bg-white  py-1.5 font-semibold rounded-full"
-                  : "font-semibold pl-6"
-              }`}
-            >
-              Monthly
-            </button>
-          </div>
-          <div className="flex items-center">
-            <button
-              onClick={() => {
-                setIsMonthlyPlan(false);
-              }}
-              className={`${
-                isMonthlyPlan
-                  ? "font-semibold"
-                  : " bg-white pl-4 pr-2 py-1.5 font-semibold rounded-full "
-              } flex items-center `}
-            >
-              <p>Yearly</p>
-              <span className="ml-1 px-3 py-1 rounded-full bg-[#34BD42] text-white text-xs">
-                20% off
-              </span>
-            </button>
-          </div>
-        </div> */}
-        <div className="flex justify-center flex-wrap gap-5 px-5">
-          {/* {planData.map(
-            ({ plan, price, delay, features, isMonthly, isCreator }, i) => {
-              return (
-                <Plan
-                  plan={plan}
-                  price={price}
-                  delay={delay}
-                  features={features}
-                  isMonthly={isMonthly}
-                  isCreator={isCreator}
-                  isMonthlyPlan={isMonthlyPlan}
-                  key={i}
-                />
-              );
-            }
-          )}*/}
-          <Plan
+        <div className="flex justify-center item-center flex-wrap gap-5 px-5">
+          <PricingPlanTrialBussiness
             plan={planData[0].plan}
             price={planData[0].price}
             delay={planData[0].delay}
             features={planData[0].features}
-            isMonthly={planData[0].isMonthly}
             isCreator={planData[0].isCreator}
-            isMonthlyPlan={planData[0].isMonthly}
             isbuissness={false}
           />
-
-          <Plan
-            plan={planData[3].plan}
-            price={planData[3].price}
-            delay={planData[3].delay}
-            features={planData[3].features}
-            isMonthly={planData[3].isMonthly}
-            isCreator={planData[3].isCreator}
-            isMonthlyPlan={planData[3].isMonthly}
-            isbuissness={false}
-          />
-          <Plan
+          <Plan plandata={planData} />
+          <PricingPlanTrialBussiness
             plan={planData[1].plan}
             price={planData[1].price}
             delay={planData[1].delay}

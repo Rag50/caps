@@ -83,8 +83,8 @@ const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position , fontsiz
           left: "50%",
           transform: "translateX(-50%)",
           color: color,
-          textAlign: "center", // Center text horizontally
-          padding: "0 10px", // Optional: add padding if needed
+          textAlign: "center", 
+          padding: "0 10px", 
         }}
       >
         {currentSubtitle}
