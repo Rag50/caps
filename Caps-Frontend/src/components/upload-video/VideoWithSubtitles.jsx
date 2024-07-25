@@ -4,14 +4,19 @@ import srtParser2 from "srt-parser-2";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import styled from "styled-components";
 import { Container, Hidden } from "@mui/material";
-const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position , fontsize}) => {
+const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position, fontsize }) => {
 
   console.log(fontsize)
   videoUrl = `https://prod.capsaibackend.top/${videoUrl}`;
+  // videoUrl = `http://localhost:3000/${videoUrl}`;
   srtUrl = srtUrl.replace(
     "/home/ubuntu/aws-deploy/whisper-backend",
     "https://prod.capsaibackend.top"
   );
+  // srtUrl = srtUrl.replace(
+  //   "/home/saksham/Caps/aws-dep/whisper-backend",
+  //   "http://localhost:3000"
+  // );
   //console.log(srtUrl, "srttttttttttttt", videoUrl, "vid");
   const [subtitles, setSubtitles] = useState([]);
   const [currentSubtitle, setCurrentSubtitle] = useState("");
@@ -79,7 +84,7 @@ const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position , fontsiz
           position: "absolute",
           bottom: position.y,
           color: color,
-          fontSize:fontsize,
+          fontSize: fontsize,
           left: "50%",
           transform: "translateX(-50%)",
           color: color,
