@@ -5,7 +5,7 @@ import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import styled from "styled-components";
 import { Container, Hidden } from "@mui/material";
 const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position, fontsize }) => {
-
+  
   console.log(fontsize)
   videoUrl = `https://prod.capsaibackend.top/${videoUrl}`;
   // videoUrl = `http://localhost:3000/${videoUrl}`;
