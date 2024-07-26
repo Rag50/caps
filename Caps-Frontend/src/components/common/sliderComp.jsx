@@ -2,17 +2,18 @@ import * as React from "react";
 import Slider, { SliderThumb } from "@mui/material/Slider";
 import { styled } from "@mui/material/styles";
 
-const PrettoSlider = styled(Slider)({
+const PrettoSlider = styled(Slider)(({ theme, SliderIndex }) => ({
   color: "#000000",
   height: 20,
   "& .MuiSlider-track": {
     border: "none",
+    backgroundColor: SliderIndex ? "#E8E8E8" : "#000000",
   },
   "& .MuiSlider-thumb": {
     height: 24,
     width: 24,
-    backgroundColor: "#000000",
-    border: "4px solid white",
+    backgroundColor: SliderIndex ? "#FFFFFF" : "#000000",
+    border: SliderIndex ? "4px solid black" : "4px solid white",
     "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
       boxShadow: "inherit",
     },
@@ -48,11 +49,12 @@ const PrettoSlider = styled(Slider)({
   "& .MuiSlider-rail": {
     backgroundColor: "#d3d3d3", // Change the background color of the unselected track
   },
-});
+}));
 
-const CustomizedSlider = ({ marks, onChange }) => {
+const CustomizedSlider = ({ marks, onChange, SliderIndex }) => {
   return (
     <PrettoSlider
+      SliderIndex={SliderIndex}
       valueLabelDisplay="off"
       aria-label="pretto slider"
       defaultValue={49}

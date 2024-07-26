@@ -52,7 +52,7 @@ const PricingPlan = ({ plandata }) => {
           </div>
           {/* =change */}
 
-          <CustomizedSlider marks={marks} onChange={onslideChange} />
+          <CustomizedSlider marks={marks} onChange={onslideChange} SliderIndex={false} />
           <div className="w-full">
             <button
               className={`w-[224px] h-[40px] p-[10px]  border-2 border-[#16B639] text-white bg-[#16B639]

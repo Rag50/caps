@@ -10,6 +10,20 @@ import fontClashD from "../../assets/video/font_clashD.png";
 import fontClashG from "../../assets/video/font_clashG.png";
 import fontWorksans from "../../assets/video/font_worksans.png";
 import fontThiccboi from "../../assets/video/font_thiccboi.png";
+
+import flexi from "../../assets/video/fontsImages/1.jpg";
+import solar from "../../assets/video/fontsImages/2.jpg";
+import glitz from "../../assets/video/fontsImages/3.jpg";
+import glow from "../../assets/video/fontsImages/4.jpg";
+import frost from "../../assets/video/fontsImages/5.jpg";
+import aqua from "../../assets/video/fontsImages/6.jpg";
+import italic from "../../assets/video/fontsImages/7.jpg";
+import lush from "../../assets/video/fontsImages/8.jpg";
+import drips from "../../assets/video/fontsImages/9.jpg";
+import sunny from "../../assets/video/fontsImages/10.jpg";
+import anime from "../../assets/video/fontsImages/11.jpg";
+import rgal from "../../assets/video/fontsImages/12.jpg";
+
 import rgbImage from "../../assets/video/rgb.png";
 import VideoPreview from "../video/videoPreview";
 import useAppStore from "@/store";
@@ -108,13 +122,20 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     sessionStorage.setItem("styleoption", item);
   };
   const fonts = [
-    fontDella,
-    fontGilroy,
-    fontClashD,
-    fontClashG,
-    fontWorksans,
-    fontThiccboi,
+    flexi,
+    solar,
+    glitz,
+    glow,
+    frost,
+    aqua,
+    italic,
+    lush,
+    drips,
+    sunny,
+    anime,
+    rgal,
   ];
+
   const captionColors = [
     { color: "#ffffff" },
     { color: "#f44336" },
@@ -161,7 +182,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
         fontSize: "36px",
         fontStyle: "normal",
         fontWeight: 900,
-        lineHeight: "normal",
+        lineHeight: " normal",
       },
     },
     {
@@ -181,7 +202,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     {
       tempNo: 4,
       style: {
-        color: "#FFE305",
+        color: " #FFE305",
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
         fontFamily: "THICCCBOI",
@@ -206,9 +227,113 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
         letterSpacing: "0.72px",
       },
     },
+    {
+      tempNo: 6,
+      style: {
+        color: "#FFFFFF",
+        fontFamily: "SF Pro Display",
+        fontSize: "32px",
+        fontStyle: "normal",
+        fontWeight: 500,
+        lineHeight: "normal",
+      },
+    },
+    {
+      tempNo: 7,
+      style: {
+        color: "#FFF",
+        textShadow:
+          "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
+        fontFamily: "SF Pro Display",
+        fontSize: "32px",
+        fontStyle: "normal",
+        fontWeight: 700,
+        lineHeight: "normal",
+      },
+    },
+    {
+      tempNo: 8,
+      style: {
+        color: "#FFF",
+        textShadow:
+          " 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70), 0px 5.968px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), -2.984px -2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70)",
+        //WebkitTextStrokeWidth: 6px,
+        WebkitTextStrokeColor: "#000",
+        fontFamily: "Luckiest Guy",
+        fontSize: "53.714px",
+        fontStyle: "normal",
+        fontWeight: 400,
+        lineHeight: "normal",
+        letterSpacing: "3.223px",
+      },
+    },
+    {
+      tempNo: 9,
+      style: {
+        textShadow:
+          " 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 22.982px rgba(23, 18, 3, 0.70), 0px 4.596px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), -2.298px -2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 22.982px rgba(23, 18, 3, 0.70)",
+        fontFamily: "Nosifer Caps",
+        fontSize: " 41.367px",
+        fontStyle: "normal",
+        fontWeight: 800,
+        lineHeight: "normal",
+        letterSpacing: "-1.655px",
+        background: "linear-gradient(96deg, #9AFF9A 5.17%, #04FF04 91.99%)",
+        backgroundClip: "text",
+        webkitBackgroundClip: "text",
+        webkitTextFillColor: "transparent",
+      },
+    },
+    {
+      tempNo: 10,
+      style: {
+        color: "#FFE23B",
+        textShadow:
+          "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
+        fontFamily: "Zilla Slab Highlight",
+        fontSize: "36px",
+        fontStyle: "normal",
+        fontWeight: 400,
+        lineHeight: "normal",
+        backdropFilter: "blur(50px)",
+      },
+    },
+    {
+      tempNo: 11,
+      style: {
+        color: "#FFF",
+        textShadow: "0px 6px 0px #28F4FF",
+        // WebkitTextStrokeWidth: 6,
+        WebkitTextStrokeColor: " #000",
+        fontFamily: "Sugar Bomb",
+        fontSize: "37.415px",
+        fontStyle: "normal",
+        fontWeight: 400,
+        lineHeight: "normal",
+        letterSpacing: "2.245px",
+      },
+    },
+    {
+      tempNo: 12,
+      style: {
+        color: "#FFF",
+
+        /* terabyte shadow */
+        textShadow:
+          "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
+        fontFamily: "Gerbil",
+        fontSize: "32px",
+        fontStyle: "normal",
+        fontWeight: 400,
+        lineHeight: "normal",
+
+        /* terabyte shadow */
+        backdropFilter: "blur(7px)",
+      },
+    },
   ];
 
-  const [position, setPosition] = useState({ x: 0, y: isMobile ?166:110 });
+  const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 110 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 20);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
@@ -398,7 +523,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                 ))}
               </div>
 
-              <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
+              <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[436px] p-3">
                 {videoOptionSession === "Style" ? (
                   <>
                     {/* for desktopview */}
