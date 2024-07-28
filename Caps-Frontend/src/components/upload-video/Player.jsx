@@ -158,180 +158,339 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     { color: "#607D8B" },
     { color: "#000000" },
   ];
+  // const captionStyles = [
+  //   {
+  //     tempNo: 1,
+  //     style: {
+  //       color: "#FFF",
+  //       textShadow:
+  //         "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+  //       fontFamily: "Dela Gothic One",
+  //       fontSize: "36px",
+  //       fontStyle: "normal",
+  //       fontWeight: 400,
+  //       lineHeight: "normal",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 2,
+  //     style: {
+  //       color: "#FFE305",
+  //       textShadow:
+  //         "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+  //       fontFamily: "Poppins Black",
+  //       fontSize: "36px",
+  //       fontStyle: "normal",
+  //       fontWeight: 900,
+  //       lineHeight: " normal",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 3,
+  //     style: {
+  //       color: "#FFF",
+  //       textShadow:
+  //         "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+  //       fontFamily: "Son Of A Glitch",
+  //       fontSize: "36px",
+  //       fontStyle: "normal",
+  //       fontWeight: 400,
+  //       lineHeight: "normal",
+  //       letterSpacing: "0.72px",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 4,
+  //     style: {
+  //       color: " #FFE305",
+  //       textShadow:
+  //         "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+  //       fontFamily: "THICCCBOI",
+  //       fontSize: "36px",
+  //       fontStyle: "normal",
+  //       fontWeight: 900,
+  //       lineHeight: "normal",
+  //       letterSpacing: "0.72px",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 5,
+  //     style: {
+  //       color: "#FFF",
+  //       textShadow:
+  //         "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+  //       fontFamily: "The Bold Font",
+  //       fontSize: "36px",
+  //       fontStyle: "normal",
+  //       fontWeight: 700,
+  //       lineHeight: "normal",
+  //       letterSpacing: "0.72px",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 6,
+  //     style: {
+  //       color: "#FFFFFF",
+  //       fontFamily: "SF Pro Display",
+  //       fontSize: "32px",
+  //       fontStyle: "normal",
+  //       fontWeight: 500,
+  //       lineHeight: "normal",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 7,
+  //     style: {
+  //       color: "#FFF",
+  //       textShadow:
+  //         "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
+  //       fontFamily: "SF Pro Display",
+  //       fontSize: "32px",
+  //       fontStyle: "normal",
+  //       fontWeight: 700,
+  //       lineHeight: "normal",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 8,
+  //     style: {
+  //       color: "#FFF",
+  //       textShadow:
+  //         " 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70), 0px 5.968px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), -2.984px -2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70)",
+  //       //WebkitTextStrokeWidth: 6px,
+  //       WebkitTextStrokeColor: "#000",
+  //       fontFamily: "Luckiest Guy",
+  //       fontSize: "53.714px",
+  //       fontStyle: "normal",
+  //       fontWeight: 400,
+  //       lineHeight: "normal",
+  //       letterSpacing: "3.223px",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 9,
+  //     style: {
+  //       textShadow:
+  //         " 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 22.982px rgba(23, 18, 3, 0.70), 0px 4.596px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), -2.298px -2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 22.982px rgba(23, 18, 3, 0.70)",
+  //       fontFamily: "Nosifer Caps",
+  //       fontSize: " 41.367px",
+  //       fontStyle: "normal",
+  //       fontWeight: 800,
+  //       lineHeight: "normal",
+  //       letterSpacing: "-1.655px",
+  //       background: "linear-gradient(96deg, #9AFF9A 5.17%, #04FF04 91.99%)",
+  //       backgroundClip: "text",
+  //       webkitBackgroundClip: "text",
+  //       webkitTextFillColor: "transparent",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 10,
+  //     style: {
+  //       color: "#FFE23B",
+  //       textShadow:
+  //         "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
+  //       fontFamily: "Zilla Slab Highlight",
+  //       fontSize: "36px",
+  //       fontStyle: "normal",
+  //       fontWeight: 400,
+  //       lineHeight: "normal",
+  //       backdropFilter: "blur(50px)",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 11,
+  //     style: {
+  //       color: "#FFF",
+  //       textShadow: "0px 6px 0px #28F4FF",
+  //       // WebkitTextStrokeWidth: 6,
+  //       WebkitTextStrokeColor: " #000",
+  //       fontFamily: "Sugar Bomb",
+  //       fontSize: "37.415px",
+  //       fontStyle: "normal",
+  //       fontWeight: 400,
+  //       lineHeight: "normal",
+  //       letterSpacing: "2.245px",
+  //     },
+  //   },
+  //   {
+  //     tempNo: 12,
+  //     style: {
+  //       color: "#FFF",
+
+  //       /* terabyte shadow */
+  //       textShadow:
+  //         "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
+  //       fontFamily: "Gerbil",
+  //       fontSize: "32px",
+  //       fontStyle: "normal",
+  //       fontWeight: 400,
+  //       lineHeight: "normal",
+
+  //       /* terabyte shadow */
+  //       backdropFilter: "blur(7px)",
+  //     },
+  //   },
+  // ];
+
   const captionStyles = [
     {
       tempNo: 1,
       style: {
-        color: "#FFF",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Dela Gothic One",
-        fontSize: "36px",
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: "normal",
+        color: '#FFF',
+        textShadow: '2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)',
+        fontFamily: '"Dela Gothic One"',
+        fontSize: '36px',
+        fontStyle: 'normal',
+        fontWeight: '400',
+        lineHeight: 'normal',
       },
     },
     {
       tempNo: 2,
       style: {
-        color: "#FFE305",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Poppins Black",
-        fontSize: "36px",
-        fontStyle: "normal",
-        fontWeight: 900,
-        lineHeight: " normal",
+        color: '#FFE305',
+        textShadow: '2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)',
+        fontFamily: '"Poppins Black"',
+        fontSize: '36px',
+        fontStyle: 'normal',
+        fontWeight: '900',
+        lineHeight: 'normal',
       },
     },
     {
       tempNo: 3,
       style: {
-        color: "#FFF",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Son Of A Glitch",
-        fontSize: "36px",
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: "normal",
-        letterSpacing: "0.72px",
+        color: '#FFF',
+        textShadow: '2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)',
+        fontFamily: '"Son Of A Glitch"',
+        fontSize: '36px',
+        fontStyle: 'normal',
+        fontWeight: '400',
+        lineHeight: 'normal',
+        letterSpacing: '0.72px',
       },
     },
     {
       tempNo: 4,
       style: {
-        color: " #FFE305",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "THICCCBOI",
-        fontSize: "36px",
-        fontStyle: "normal",
-        fontWeight: 900,
-        lineHeight: "normal",
-        letterSpacing: "0.72px",
+        color: '#FFE305',
+        textShadow: '2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)',
+        fontFamily: 'THICCCBOI',
+        fontSize: '36px',
+        fontStyle: 'normal',
+        fontWeight: '900',
+        lineHeight: 'normal',
+        letterSpacing: '0.72px',
       },
     },
     {
       tempNo: 5,
       style: {
-        color: "#FFF",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "The Bold Font",
-        fontSize: "36px",
-        fontStyle: "normal",
-        fontWeight: 700,
-        lineHeight: "normal",
-        letterSpacing: "0.72px",
+        color: '#FFF',
+        textShadow: '2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)',
+        fontFamily: '"The Bold Font"',
+        fontSize: '36px',
+        fontStyle: 'normal',
+        fontWeight: '700',
+        lineHeight: 'normal',
+        letterSpacing: '0.72px',
       },
     },
     {
       tempNo: 6,
       style: {
-        color: "#FFFFFF",
-        fontFamily: "SF Pro Display",
-        fontSize: "32px",
-        fontStyle: "normal",
-        fontWeight: 500,
-        lineHeight: "normal",
+        color: '#FFFFFF',
+        fontFamily: '"SF Pro Display"',
+        fontSize: '32px',
+        fontStyle: 'normal',
+        fontWeight: '500',
+        lineHeight: 'normal',
       },
     },
     {
       tempNo: 7,
       style: {
-        color: "#FFF",
-        textShadow:
-          "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
-        fontFamily: "SF Pro Display",
-        fontSize: "32px",
-        fontStyle: "normal",
-        fontWeight: 700,
-        lineHeight: "normal",
+        color: '#FFF',
+        textShadow: '0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)',
+        fontFamily: '"SF Pro Display"',
+        fontSize: '32px',
+        fontStyle: 'normal',
+        fontWeight: '700',
+        lineHeight: 'normal',
       },
     },
     {
       tempNo: 8,
       style: {
-        color: "#FFF",
-        textShadow:
-          " 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70), 0px 5.968px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), -2.984px -2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70)",
-        //WebkitTextStrokeWidth: 6px,
-        WebkitTextStrokeColor: "#000",
-        fontFamily: "Luckiest Guy",
-        fontSize: "53.714px",
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: "normal",
-        letterSpacing: "3.223px",
+        color: '#FFFFFF',
+        textShadow: '2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70), 0px 5.968px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), -2.984px -2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70)',
+        WebkitTextStrokeWidth: '6',
+        WebkitTextStrokeColor: '#000000',
+        fontFamily: '"Luckiest Guy"',
+        fontSize: '53.714px',
+        fontStyle: 'normal',
+        fontWeight: '400',
+        lineHeight: 'normal',
+        letterSpacing: '4.297px',
       },
     },
     {
       tempNo: 9,
       style: {
-        textShadow:
-          " 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 22.982px rgba(23, 18, 3, 0.70), 0px 4.596px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), -2.298px -2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 22.982px rgba(23, 18, 3, 0.70)",
-        fontFamily: "Nosifer Caps",
-        fontSize: " 41.367px",
-        fontStyle: "normal",
-        fontWeight: 800,
-        lineHeight: "normal",
-        letterSpacing: "-1.655px",
-        background: "linear-gradient(96deg, #9AFF9A 5.17%, #04FF04 91.99%)",
-        backgroundClip: "text",
-        webkitBackgroundClip: "text",
-        webkitTextFillColor: "transparent",
+        color: '#00FB00',
+        textShadow: '2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 22.982px rgba(23, 18, 3, 0.70), 0px 4.596px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), -2.298px -2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 22.982px rgba(23, 18, 3, 0.70)',
+        fontFamily: '"Nosifer Caps"',
+        fontSize: '41.367px',
+        fontStyle: 'normal',
+        fontWeight: '800',
+        lineHeight: 'normal',
+        letterSpacing: '-1.655px',
       },
     },
     {
       tempNo: 10,
       style: {
-        color: "#FFE23B",
-        textShadow:
-          "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
-        fontFamily: "Zilla Slab Highlight",
-        fontSize: "36px",
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: "normal",
-        backdropFilter: "blur(50px)",
+        color: '#FFE23B',
+        textShadow: '1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000',
+        fontFamily: '"Zilla Slab Highlight"',
+        fontSize: '36px',
+        fontStyle: 'normal',
+        fontWeight: '400',
+        lineHeight: 'normal',
+        backdropFilter: 'blur(50px)',
       },
     },
     {
       tempNo: 11,
       style: {
-        color: "#FFF",
-        textShadow: "0px 6px 0px #28F4FF",
-        // WebkitTextStrokeWidth: 6,
-        WebkitTextStrokeColor: " #000",
-        fontFamily: "Sugar Bomb",
-        fontSize: "37.415px",
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: "normal",
-        letterSpacing: "2.245px",
+        color: '#FFFFFF',
+        textShadow: '0px 6px 0px #28F4FF',
+        WebkitTextStrokeWidth: '6',
+        WebkitTextStrokeColor: '#000000',
+        fontFamily: '"Sugar Bomb"',
+        fontSize: '37.415px',
+        fontStyle: 'normal',
+        fontWeight: '400',
+        lineHeight: 'normal',
+        letterSpacing: '2.245px',
       },
     },
     {
       tempNo: 12,
       style: {
-        color: "#FFF",
-
-        /* terabyte shadow */
-        textShadow:
-          "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
-        fontFamily: "Gerbil",
-        fontSize: "32px",
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: "normal",
-
-        /* terabyte shadow */
-        backdropFilter: "blur(7px)",
+        color: '#FFF',
+        textShadow: '0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)',
+        fontFamily: 'Gerbil',
+        fontSize: '32px',
+        fontStyle: 'normal',
+        fontWeight: '400',
+        lineHeight: 'normal',
+        backdropFilter: 'blur(7px)',
       },
     },
   ];
+
 
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 110 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 20);
@@ -450,9 +609,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       ) : null}
       <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
         <div
-          className={`md:pb-5 ${
-            inputVideo ? "flex" : "hidden"
-          } items-center justify-center md:gap-10 text-sm sm:text-base`}
+          className={`md:pb-5 ${inputVideo ? "flex" : "hidden"
+            } items-center justify-center md:gap-10 text-sm sm:text-base`}
         >
           {/* { (
             <> */}
@@ -461,11 +619,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
               <div
                 key={index}
                 onClick={() => handleOptionClick(item)}
-                className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
-                  item === videoOptionSession
+                className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
                     ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
                     : "font-medium text-stone-800"
-                } `}
+                  } `}
               >
                 {item}
               </div>
@@ -512,11 +669,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                   <div
                     key={index}
                     onClick={() => handleOptionClick(item)}
-                    className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
-                      item === videoOptionSession
+                    className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
                         ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
                         : "font-medium text-stone-800"
-                    }`}
+                      }`}
                   >
                     {item}
                   </div>
@@ -532,11 +688,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                         <div
                           key={index}
                           onClick={() => handleOptionchangeforstyle(item)}
-                          className={`rounded-full justify-center font-semibold cursor-pointer ${
-                            item === styleoption
+                          className={`rounded-full justify-center font-semibold cursor-pointer ${item === styleoption
                               ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
                               : "font-medium text-stone-800"
-                          }`}
+                            }`}
                         >
                           {item}
                         </div>
@@ -571,11 +726,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                       {fonts.map((font, index) => (
                         <div
                           key={index}
-                          className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
-                            selectedFont === index
+                          className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${selectedFont === index
                               ? "border-stone-900"
                               : "border-white"
-                          }`}
+                            }`}
                           onClick={() => handleFontClick(index)}
                         >
                           <Image src={font} alt={`font${index}`} />
@@ -606,9 +760,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                       {captionColors.map(({ color }, index) => (
                         <div
                           key={color}
-                          className={`w-full h-14 rounded-md cursor-pointer ${
-                            color === color ? "border-4 border-stone-400" : ""
-                          }`}
+                          className={`w-full h-14 rounded-md cursor-pointer ${color === color ? "border-4 border-stone-400" : ""
+                            }`}
                           style={{ backgroundColor: color }}
                           onClick={() => handleColorChange(color)}
                         ></div>
