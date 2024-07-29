@@ -77,9 +77,14 @@ export default function RootLayout({ children, pageProps }) {
               </div>
               <button className="w-fit">Pricing</button>
               {loggedIn ? (
-                <Link href="/projects" className="text-secondary w-fit">
-                  Projects
-                </Link>
+                <>
+                  <Link href="/projects" className="text-secondary w-fit">
+                    Projects
+                  </Link>
+                  <Link href="/dashboard" className="text-secondary w-fit">
+                    dashboard
+                  </Link>
+                </>
               ) : (
                 <Link href="/#features" className="text-secondary w-fit">
                   Features

@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import BarChart from "../analyticsDashboard/barchart";
 import PieChart from "../analyticsDashboard/piaChart";
-
+import Link from "next/link";
 const AnalyticsDashboaerd = () => {
   const [OptionSession, setoOptionSession] = useState(
     sessionStorage.getItem("Option") || addOptions[0]
@@ -112,11 +112,11 @@ const AnalyticsDashboaerd = () => {
                   <div className="flex flex-col w-[63%] max-md:ml-0 max-md:w-full">
                     {/*Bar chart */}
                     <div className="flex flex-col grow p-8 rounded-3xl border border-gray-200 border-solid max-md:px-5 max-md:mt-8 max-md:max-w-full">
-                      {/* <div className="flex gap-5 justify-center w-full max-md:flex-wrap max-md:max-w-full">
+                      <div className="flex gap-5 justify-right w-full max-md:flex-wrap max-md:max-w-full">
                         <div className="my-auto text-lg font-bold text-black">
                           Monthly Spend
                         </div>
-                        <div className="flex gap-5 justify-between px-2 py-1.5 text-sm font-medium text-right whitespace-nowrap rounded bg-stone-50 text-zinc-800">
+                        {/* <div className="flex gap-5 justify-between px-2 py-1.5 text-sm font-medium text-right whitespace-nowrap rounded bg-stone-50 text-zinc-800">
                           <div className="flex gap-2.5 justify-center">
                             <div className="shrink-0 self-start w-4 h-4 bg-blue-600 rounded" />
                             <div>Eng/Hin</div>
@@ -125,9 +125,9 @@ const AnalyticsDashboaerd = () => {
                             <div className="shrink-0 self-start w-4 h-4 bg-pink-400 rounded" />
                             <div>Hinglish</div>
                           </div>
-                        </div>
+                        </div> */}
                       </div>
-                      <div className="flex flex-col py-1 pl-3.5 mt-6 text-sm text-neutral-500 max-md:max-w-full">
+                     {/*  <div className="flex flex-col py-1 pl-3.5 mt-6 text-sm text-neutral-500 max-md:max-w-full">
                         <div className="flex gap-3 text-right max-md:flex-wrap max-md:max-w-full">
                           <div className="flex flex-col">
                             <div> Rs 200</div>

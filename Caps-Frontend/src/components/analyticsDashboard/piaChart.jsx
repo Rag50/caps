@@ -56,13 +56,12 @@ const PieChart = ({ current, limit }) => {
         text={`${Math.round(percentage)}%`}
         styles={buildStyles({
           pathColor: "#32cd32",
-          textColor: "#fff",
+          textColor: "#000000",
           trailColor: "#b0b0b0",
           backgroundColor: "#1d1d1d",
           textSize: "16px",
         })}
       />
-      
     </div>
   );
 };

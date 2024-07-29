@@ -80,9 +80,9 @@ export default function Navbar() {
                 <Link href="/projects" className="text-secondary ">
                   My Projects
                 </Link>
-                {/* <Link href="/dashboard" className="text-secondary ">
+                <Link href="/dashboard" className="text-secondary ">
                   Dashboard
-                </Link> */}
+                </Link>
                 <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
                   <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
                     C
@@ -123,9 +123,9 @@ export default function Navbar() {
                 <Link href="/projects" className="text-secondary ">
                   My Projects
                 </Link>
-                {/* <Link href="/dashboard" className="text-secondary ">
+                <Link href="/dashboard" className="text-secondary ">
                   Dashboard
-                </Link> */}
+                </Link>
                 <div
                   className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
                   onClick={handleClickLogoutBtn}
