@@ -4,9 +4,16 @@ import srtParser2 from "srt-parser-2";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import styled from "styled-components";
 import { Container, Hidden } from "@mui/material";
-const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position, fontsize }) => {
-  
-  console.log(fontsize)
+import { useVideoTime } from "./VideoTimeContext";
+const VideoWithSubtitles = ({
+  videoUrl,
+  srtUrl,
+  style,
+  color,
+  position,
+  fontsize,
+}) => {
+  console.log(fontsize);
   videoUrl = `https://prod.capsaibackend.top/${videoUrl}`;
   // videoUrl = `http://localhost:3000/${videoUrl}`;
   srtUrl = srtUrl.replace(
@@ -23,7 +30,7 @@ const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position, fontsize
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
-
+  const { setCurrentTime } = useVideoTime();
   useEffect(() => {
     const fetchSubtitles = async () => {
       try {
@@ -62,6 +69,7 @@ const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position, fontsize
     // Debugging: Log the current subtitle found
     //console.log("Current subtitle found:", current);
     setCurrentSubtitle(current ? current.text : "");
+    setCurrentTime(playedSeconds);
   };
 
   return (
@@ -88,8 +96,8 @@ const VideoWithSubtitles = ({ videoUrl, srtUrl, style, color, position, fontsize
           left: "50%",
           transform: "translateX(-50%)",
           color: color,
-          textAlign: "center", 
-          padding: "0 10px", 
+          textAlign: "center",
+          padding: "0 10px",
         }}
       >
         {currentSubtitle}

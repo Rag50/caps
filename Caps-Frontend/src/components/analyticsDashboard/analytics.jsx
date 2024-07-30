@@ -119,7 +119,7 @@ const AnalyticsDashboaerd = () => {
                           Monthly Spend
                         </div>
                       </div>
-                      <BarChart />
+                      <BarChart isCostTabel={true} />
                     </div>
                   </div>
                   <div className="flex flex-col ml-5 w-[37%] max-md:ml-0 max-md:w-full">
@@ -146,7 +146,7 @@ const AnalyticsDashboaerd = () => {
                           <div className="mt-3 text-lg text-neutral-500">
                             /120 limit
                           </div>
-                          <div className="justify-center px-8 py-2 mt-8 text-sm font-semibold text-white bg-black rounded-[39px] max-md:px-5">
+                          <div className="justify-center px-8 py-2 mt-8 text-sm font-semibold text-white bg-[#2CC46D] rounded-[39px] max-md:px-5">
                             Increase Limit
                           </div>
                         </div>
@@ -158,7 +158,51 @@ const AnalyticsDashboaerd = () => {
             </>
           ) : (
             <>
-              <h1>dfsfsfs</h1>
+              <div className="justify-center mt-11 max-md:mt-10 max-md:mr-1.5 max-md:max-w-full">
+                <div className="flex gap-5 max-md:flex-col max-md:gap-0">
+                  <div className="flex flex-col w-[63%] max-md:ml-0 max-md:w-full">
+                    <div className="flex flex-col grow p-8 rounded-3xl border border-gray-200 border-solid max-md:px-5 max-md:mt-8 max-md:max-w-full">
+                      <div className="flex gap-5 justify-right w-full max-md:flex-wrap max-md:max-w-full">
+                        <div className="my-auto text-lg font-bold text-black">
+                          Monthly Spend
+                        </div>
+                      </div>
+                      <BarChart  isCostTabel={false} />
+                    </div>
+                  </div>
+                  <div className="flex flex-col ml-5 w-[37%] max-md:ml-0 max-md:w-full">
+                    <div className="flex flex-col p-8 font-medium rounded-3xl border border-gray-200 border-solid max-md:px-5 max-md:mt-8 max-md:max-w-full">
+                      <div className="flex gap-5 justify-between">
+                        <div className="my-auto text-base text-black">
+                          Monthly Expense Summary
+                        </div>
+                        <div className="justify-center p-2 text-sm rounded-md bg-neutral-100 text-neutral-500">
+                          Jul 1- 31
+                        </div>
+                      </div>
+                      <div className="flex gap-5 justify-between mt-8">
+                        <PieChart
+                          current={60}
+                          limit={380}
+                          className="shrink-0 max-w-full aspect-square w-[164px] "
+                        />
+                        <div className="flex flex-col my-auto">
+                          <div className="text-3xl text-black">
+                            <span className="text-2xl">Rs</span>{" "}
+                            <span className="text-4xl font-semibold">10</span>
+                          </div>
+                          <div className="mt-3 text-lg text-neutral-500">
+                            /120 limit
+                          </div>
+                          <div className="justify-center px-8 py-2 mt-8 text-sm font-semibold text-white bg-[#2CC46D] rounded-[39px] max-md:px-5">
+                            Increase Limit
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </>
           )}
         </div>
