@@ -183,8 +183,9 @@ const UplooadUi = ({
             <label htmlFor="video" className="w-full cursor-pointer">
               <div
                 className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
+                style={{height:"355px"}}
               >
-                <div className="text-center">
+                <div className="text-center  flex flex-col items-center">
                   <div className="mt-4 flex leading-6 text-gray-800 font-semibold text-lg sm:text-xl">
                     <input
                       type="file"
@@ -206,6 +207,20 @@ const UplooadUi = ({
                   <p className="text-sm mt-1 text-gray-600">
                     MP4, MOV formats accepted.
                   </p>
+                  <div
+                    className="mt-2"
+                    style={{
+                      display: "inline",
+                      padding: "10px",
+                      justifyContent: "center",
+                      borderRadius: "6px",
+                      border: "1px solid #DCDFE5",
+                      width: "108px",
+                      marginInline: "10px",
+                    }}
+                  >
+                    Select
+                  </div>
                 </div>
               </div>
             </label>
@@ -279,10 +294,6 @@ const UplooadUi = ({
           height: 100%;
           background: rgba(0, 0, 0, 0.5);
           z-index: 999;
-        }
-        .video-container {
-          margin-right: 20px;
-          padding: 20px;
         }
       `}</style>
     </div>

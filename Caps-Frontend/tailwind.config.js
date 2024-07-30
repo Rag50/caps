@@ -12,6 +12,7 @@ module.exports = {
         "gradient-linear":
           "linear-gradient(to right, var(--tw-gradient-stops))",
       }),
+
       colors: {
         primary: "#000000",
         secondary: " #6B6B6B",
