@@ -1,4 +1,4 @@
-import React, { useState, useRef,useEffect } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { BiPencil } from "react-icons/bi";
 import { RiDeleteBin5Fill } from "react-icons/ri";
 import { IoMdAdd } from "react-icons/io";
@@ -6,7 +6,7 @@ import addIcon from "../../../assets/icon/add.png";
 import editIcon from "../../../assets/icon/edit2.png";
 import emojiicon from "../../../assets/icon/emoji1.png";
 import Image from "next/image";
-import { useVideoTime } from "../../upload-video/VideoTimeContext";
+
 
 const VideoCaptionComponents = ({
   indexValue,
@@ -20,7 +20,6 @@ const VideoCaptionComponents = ({
   const [editMode, setEditMode] = useState(false);
   const [editedValue, setEditedValue] = useState(item.value);
   const inputRef = useRef(null);
-  const { currentTime } = useVideoTime();
   const containerRef = useRef(null);
   const handleEditClick = () => {
     setEditMode(true);
@@ -52,27 +51,24 @@ const VideoCaptionComponents = ({
   const timeStartFormatted = convertTimeFormat(item.timeStart);
   const timeEndFormatted = convertTimeFormat(item.timeEnd);
   // currentTime >= timeStartFormatted && currentTime <= timeEndFormatted"
-  useEffect(() => {
-    if (containerRef.current) {
-      const container = containerRef.current;
-      if (
-        currentTime >= timeStartFormatted &&
-        currentTime <= timeEndFormatted
-      ) {
-        container.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }
-  }, [currentTime, timeStartFormatted, timeEndFormatted]);
-  
+  // useEffect(() => {
+  //   if (containerRef.current) {
+  //     const container = containerRef.current;
+  //     if (
+  //       currentTime >= timeStartFormatted &&
+  //       currentTime <= timeEndFormatted
+  //     ) {
+  //       container.scrollIntoView({ behavior: "smooth", block: "center" });
+  //     }
+  //   }
+  // }, [currentTime, timeStartFormatted, timeEndFormatted]);
+
   return (
     <div
       ref={containerRef} // Attach the ref here
       onClick={handleChangeCurrent}
       className={`flex flex-col justify-between gap-2 border border-stone-200 rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
-        current === indexValue ||
-        (currentTime >= timeStartFormatted && currentTime <= timeEndFormatted)
-          ? "bg-stone-300"
-          : "bg-white"
+        current === indexValue ? "bg-stone-300" : "bg-white"
       } mb-4`}
     >
       <div className="flex items-center justify-between">

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import CustomizedSlider from "../common/sliderComp";
 import Image from "next/image";
 const PricingPlan = ({ plandata }) => {
@@ -16,7 +16,12 @@ const PricingPlan = ({ plandata }) => {
   const [selectedPrice, setSelectedPrice] = useState(49);
   const onslideChange = (newValue) => {
     // console.log("to parent", newValue);
-    setSelectedPrice(newValue);
+    if (newValue >= 0 && newValue < marks.length) {
+      setSelectedPrice(marks[newValue].value);
+    } else {
+      console.error("Invalid index");
+    }
+    // setSelectedPrice();
   };
 
   const currentPlan =
@@ -40,19 +45,29 @@ const PricingPlan = ({ plandata }) => {
                     {currentPlan.price}
                   </span>
                   / Month
-                </span>
-                <span className="text-sm font-medium">
+                </span> 
+                {/* <span className="text-sm font-medium">
                   {currentPlan.delay} Sec or less each
-                </span>
+                </span> */}
               </div>
             </div>
-            <div>
-              <hr />
-            </div>
+            
           </div>
           {/* =change */}
 
-          <CustomizedSlider marks={marks} onChange={onslideChange} SliderIndex={false} />
+          <CustomizedSlider
+            marks={marks}
+            onChange={onslideChange}
+            SliderIndex={false}
+          />
+          <div className="flex gap-5 justify-between text-sm font-medium text-neutral-400" >
+            <div>
+            min Rs 29
+            </div>
+            <div className="text-center">
+            max Rs 1,299 
+            </div>
+          </div>
           <div className="w-full">
             <button
               className={`w-[224px] h-[40px] p-[10px]  border-2 border-[#16B639] text-white bg-[#16B639]

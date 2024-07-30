@@ -132,7 +132,7 @@ export default function RootLayout({ children, pageProps }) {
               )}
               {/* <UploadVideoButton /> */}
             </div>
-            {loggedIn ? <Adpopup /> : <div></div>}
+            {/* {loggedIn ? <Adpopup /> : <div></div>} */}
             <Navbar />
             <div className="md:hidden ">
               <div className="w-full h-px bg-gray-300"></div>

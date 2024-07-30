@@ -4,7 +4,7 @@ import srtParser2 from "srt-parser-2";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import styled from "styled-components";
 import { Container, Hidden } from "@mui/material";
-import { useVideoTime } from "./VideoTimeContext";
+
 const VideoWithSubtitles = ({
   videoUrl,
   srtUrl,
@@ -30,7 +30,6 @@ const VideoWithSubtitles = ({
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
-  const { setCurrentTime } = useVideoTime();
   useEffect(() => {
     const fetchSubtitles = async () => {
       try {
@@ -69,7 +68,7 @@ const VideoWithSubtitles = ({
     // Debugging: Log the current subtitle found
     //console.log("Current subtitle found:", current);
     setCurrentSubtitle(current ? current.text : "");
-    setCurrentTime(playedSeconds);
+    // setCurrentTime(playedSeconds);
   };
 
   return (

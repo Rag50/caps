@@ -33,7 +33,7 @@ import { ChromePicker } from "react-color";
 import axios from "axios";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 
-import { VideoTimeProvider } from './VideoTimeContext';
+import { VideoTimeProvider } from "./VideoTimeContext";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -505,6 +505,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
 
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 110 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 20);
+  const [showWelcome, setShowWelcome] = useState(false);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
     const scaleMax = isMobile ? 280 : 480;
@@ -537,17 +538,19 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       );
 
       let vid = response.data.videoUrl;
-
-      let playvid = vid.replace(
-        "http://localhost:3000",
-        "https://prod.capsaibackend.top"
-      );
-      inputVideo = playvid;
+      setShowWelcome(true);
+      console.log(" setShowWelcome(true)", showWelcome);
+      // let playvid = vid.replace(
+      //   "http://localhost:3000",
+      //   "https://prod.capsaibackend.top"
+      // );
+      // inputVideo = playvid;
       downloadMp4FileFromUrl(inputVideo);
 
       alert("Subtitles customized successfully!");
     } catch {
       console.error("Error customizing subtitles:");
+      setShowWelcome(false);
       alert("Failed to customize subtitles");
     }
   };
@@ -567,6 +570,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       document.body.removeChild(element);
     } catch (error) {
       console.error("Error downloading the MP4 file:", error);
+      setShowWelcome(false);
     }
   };
   // const handleSubmit = async (e) => {
@@ -601,214 +605,229 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     ? (position.y / 280) * 100
     : (position.y / 480) * 100;
   const FontSizesliderValue = (Fontsize / 42) * 100;
+
+  // useEffect(() => {
+  //   const timer = setTimeout(() => {
+  //     setShowWelcome(false);
+  //   }, 3400);
+
+  //   return () => clearTimeout(timer);
+  // }, []);
   return (
-    
-      <div className="flex relative w-full h-full justify-center  items-center">
-        {displayColorPicker ? (
-          <div style={{ position: "absolute", zIndex: "2" }}>
-            <div
-              style={{
-                position: "fixed",
-                top: "0px",
-                right: "0px",
-                bottom: "0px",
-                left: "0px",
-              }}
-              onClick={handleClose}
-            />
-            <ChromePicker color={color} onChange={handleChangeComplete} />
+    <div className="flex relative w-full h-full justify-center  items-center">
+      {showWelcome && (
+        <div className="min-h-8 sm:min-h-12">
+          <div className="flex items-center justify-center px-3">
+            <div className="text-stone-900 font-bold py-3 px-4 rounded-lg shadow-xl">
+              Generating Video Subtitles
+            </div>
           </div>
-        ) : null}
-        <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
+        </div>
+      )}
+      {displayColorPicker ? (
+        <div style={{ position: "absolute", zIndex: "2" }}>
           <div
-            className={`md:pb-5 ${
-              inputVideo ? "flex" : "hidden"
-            } items-center justify-center md:gap-10 text-sm sm:text-base`}
-          >
-            {/* { (
+            style={{
+              position: "fixed",
+              top: "0px",
+              right: "0px",
+              bottom: "0px",
+              left: "0px",
+            }}
+            onClick={handleClose}
+          />
+          <ChromePicker color={color} onChange={handleChangeComplete} />
+        </div>
+      ) : null}
+      <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
+        <div
+          className={`md:pb-5 ${
+            inputVideo ? "flex" : "hidden"
+          } items-center justify-center md:gap-10 text-sm sm:text-base`}
+        >
+          {/* { (
             <> */}
-            <div className=" hidden md:flex justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 md:min-w-52">
-              {addOptions?.map((item, index) => (
-                <div
-                  key={index}
-                  onClick={() => handleOptionClick(item)}
-                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
-                    item === videoOptionSession
-                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                      : "font-medium text-stone-800"
-                  } `}
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-            <div className=" hidden md:flex items-center gap-2">
-              <Link
-                href=""
-                className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
+          <div className=" hidden md:flex justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 md:min-w-52">
+            {addOptions?.map((item, index) => (
+              <div
+                key={index}
+                onClick={() => handleOptionClick(item)}
+                className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
+                  item === videoOptionSession
+                    ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                    : "font-medium text-stone-800"
+                } `}
               >
-                Upload new
-              </Link>
-              <Link
-                href=""
-                onClick={handleExportClick}
-                className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
-              >
-                <Image src={videoIcon} alt="video" className=" w-4" />
-                <span>Export</span>
-              </Link>
-            </div>
-            {/* </>
-          )} */}
+                {item}
+              </div>
+            ))}
           </div>
+          <div className=" hidden md:flex items-center gap-2">
+            <Link
+              href=""
+              className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
+            >
+              Upload new
+            </Link>
+            <Link
+              href=""
+              onClick={handleExportClick}
+              className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
+            >
+              <Image src={videoIcon} alt="video" className=" w-4" />
+              <span>Export</span>
+            </Link>
+          </div>
+          {/* </>
+          )} */}
+        </div>
 
-          {/* made */}
+        {/* made */}
 
-          <div className={`grid ${" md:grid-cols-2"} gap-3 items-center`}>
-            <div className="inline-flex justify-center md:justify-center">
-              <VideoWithSubtitles
-                videoUrl={inputVideo}
-                srtUrl={srt}
-                style={selectedStyle}
-                color={color}
-                position={position}
-                fontsize={Fontsize}
-              />
-              {/* </div> */}
-            </div>
-            {
-              <>
-                <div className="flex md:hidden justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2">
-                  {addOptions?.map((item, index) => (
-                    <div
-                      key={index}
-                      onClick={() => handleOptionClick(item)}
-                      className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
-                        item === videoOptionSession
-                          ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
-                          : "font-medium text-stone-800"
-                      }`}
-                    >
-                      {item}
+        <div className={`grid ${" md:grid-cols-2"} gap-3 items-center`}>
+          <div className="inline-flex justify-center md:justify-center">
+            <VideoWithSubtitles
+              videoUrl={inputVideo}
+              srtUrl={srt}
+              style={selectedStyle}
+              color={color}
+              position={position}
+              fontsize={Fontsize}
+            />
+            {/* </div> */}
+          </div>
+          {
+            <>
+              <div className="flex md:hidden justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2">
+                {addOptions?.map((item, index) => (
+                  <div
+                    key={index}
+                    onClick={() => handleOptionClick(item)}
+                    className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
+                      item === videoOptionSession
+                        ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
+                        : "font-medium text-stone-800"
+                    }`}
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
+
+              <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
+                {videoOptionSession === "Style" ? (
+                  <>
+                    {/* for desktopview */}
+                    <div className="flex gap-2 bg-[#F6F6F6] rounded-full py-2 px-2 w-42 item-center">
+                      {adoptionsStyle.map((item, index) => (
+                        <div
+                          key={index}
+                          onClick={() => handleOptionchangeforstyle(item)}
+                          className={`rounded-full justify-center font-semibold cursor-pointer ${
+                            item === styleoption
+                              ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
+                              : "font-medium text-stone-800"
+                          }`}
+                        >
+                          {item}
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
 
-                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
-                  {videoOptionSession === "Style" ? (
-                    <>
-                      {/* for desktopview */}
-                      <div className="flex gap-2 bg-[#F6F6F6] rounded-full py-2 px-2 w-42 item-center">
-                        {adoptionsStyle.map((item, index) => (
-                          <div
-                            key={index}
-                            onClick={() => handleOptionchangeforstyle(item)}
-                            className={`rounded-full justify-center font-semibold cursor-pointer ${
-                              item === styleoption
-                                ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
-                                : "font-medium text-stone-800"
-                            }`}
-                          >
-                            {item}
-                          </div>
-                        ))}
-                      </div>
-
-                      {styleoption === "Position" ? (
+                    {styleoption === "Position" ? (
+                      <label>
+                        <Slider
+                          type="range"
+                          min="10"
+                          max="100"
+                          value={PositionsliderValue}
+                          onChange={(e) => handleSliderChange("y", e)}
+                        />
+                      </label>
+                    ) : (
+                      <div>
                         <label>
                           <Slider
                             type="range"
-                            min="10"
+                            min="40"
                             max="100"
-                            value={PositionsliderValue}
-                            onChange={(e) => handleSliderChange("y", e)}
+                            value={FontSizesliderValue}
+                            onChange={(e) => handleFontSizeSliderChange(e)}
                           />
                         </label>
-                      ) : (
-                        <div>
-                          <label>
-                            <Slider
-                              type="range"
-                              min="40"
-                              max="100"
-                              value={FontSizesliderValue}
-                              onChange={(e) => handleFontSizeSliderChange(e)}
-                            />
-                          </label>
-                        </div>
-                      )}
+                      </div>
+                    )}
 
-                      <div className="grid grid-cols-2 gap-5">
-                        {fonts.map((font, index) => (
-                          <div
-                            key={index}
-                            className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
-                              selectedFont === index
-                                ? "border-stone-900"
-                                : "border-white"
-                            }`}
-                            onClick={() => handleFontClick(index)}
-                          >
-                            <Image src={font} alt={`font${index}`} />
-                          </div>
-                        ))}
-                      </div>
-                    </>
-                  ) : videoOptionSession === "Shade" ? (
-                    <div className=" space-y-3">
-                      <div
-                        className="h-14 w-full rounded-md bg-white flex items-center justify-center"
-                        style={{
-                          position: "relative",
-                          cursor: "pointer",
-                          backgroundColor: "#ffffff",
-                        }}
-                        onClick={handleClickd}
-                      >
-                        <Image
-                          src={rgbImage}
-                          alt="rgbImage"
-                          width={300} // Adjust width as per your design
-                          height={200} // Adjust height as per your design
-                          layout="responsive"
-                        />
-                      </div>
-                      <div className="pt-2 grid grid-cols-2 gap-5">
-                        {captionColors.map(({ color }, index) => (
-                          <div
-                            key={color}
-                            className={`w-full h-14 rounded-md cursor-pointer ${
-                              color === color ? "border-4 border-stone-400" : ""
-                            }`}
-                            style={{ backgroundColor: color }}
-                            onClick={() => handleColorChange(color)}
-                          ></div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <>
-                      {captions?.map((caption, index) => (
-                        <VideoCaptionComponents
+                    <div className="grid grid-cols-2 gap-5">
+                      {fonts.map((font, index) => (
+                        <div
                           key={index}
-                          indexValue={index}
-                          setCurrentCaption={setCurrentCaption}
-                          current={currentCaption}
-                          item={caption}
-                          handleEdit={(newValue) => handleEdit(index, newValue)}
-                          addCaption={() => handleAdd(index)}
-                          deleteCaption={() => handleDelete(index)} // Pass the deleteCaption function
-                        />
+                          className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
+                            selectedFont === index
+                              ? "border-stone-900"
+                              : "border-white"
+                          }`}
+                          onClick={() => handleFontClick(index)}
+                        >
+                          <Image src={font} alt={`font${index}`} />
+                        </div>
                       ))}
-                    </>
-                  )}
-                </div>
-              </>
-            }
-          </div>
+                    </div>
+                  </>
+                ) : videoOptionSession === "Shade" ? (
+                  <div className=" space-y-3">
+                    <div
+                      className="h-14 w-full rounded-md bg-white flex items-center justify-center"
+                      style={{
+                        position: "relative",
+                        cursor: "pointer",
+                        backgroundColor: "#ffffff",
+                      }}
+                      onClick={handleClickd}
+                    >
+                      <Image
+                        src={rgbImage}
+                        alt="rgbImage"
+                        width={300} // Adjust width as per your design
+                        height={200} // Adjust height as per your design
+                        layout="responsive"
+                      />
+                    </div>
+                    <div className="pt-2 grid grid-cols-2 gap-5">
+                      {captionColors.map(({ color }, index) => (
+                        <div
+                          key={color}
+                          className={`w-full h-14 rounded-md cursor-pointer ${
+                            color === color ? "border-4 border-stone-400" : ""
+                          }`}
+                          style={{ backgroundColor: color }}
+                          onClick={() => handleColorChange(color)}
+                        ></div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    {captions?.map((caption, index) => (
+                      <VideoCaptionComponents
+                        key={index}
+                        indexValue={index}
+                        setCurrentCaption={setCurrentCaption}
+                        current={currentCaption}
+                        item={caption}
+                        handleEdit={(newValue) => handleEdit(index, newValue)}
+                        addCaption={() => handleAdd(index)}
+                        deleteCaption={() => handleDelete(index)} // Pass the deleteCaption function
+                      />
+                    ))}
+                  </>
+                )}
+              </div>
+            </>
+          }
         </div>
       </div>
-    
+    </div>
   );
 };
 

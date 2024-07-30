@@ -57,14 +57,14 @@ const CustomizedSlider = ({ marks, onChange, SliderIndex }) => {
       SliderIndex={SliderIndex}
       valueLabelDisplay="off"
       aria-label="pretto slider"
-      defaultValue={49}
-      step={null}
-      marks={marks}
+      defaultValue={2}
       min={0}
-      max={1299}
+      max={9}
       onChange={(event, newValue) => {
-        // console.log(newValue);
-        onChange(newValue);
+        // Ensure the value is adjusted to be zero-based if necessary
+        if (newValue >= 1) {
+          onChange(newValue - 1); // Adjust value to be zero-based index
+        }
       }}
     />
   );
