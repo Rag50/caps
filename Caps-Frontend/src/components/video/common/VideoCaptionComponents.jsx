@@ -16,6 +16,7 @@ const VideoCaptionComponents = ({
   updateCaptionValue,
   addCaption,
   deleteCaption,
+  currentTime,
 }) => {
   const [editMode, setEditMode] = useState(false);
   const [editedValue, setEditedValue] = useState(item.value);
@@ -39,37 +40,30 @@ const VideoCaptionComponents = ({
   const handleChangeCurrent = () => {
     setCurrentCaption(indexValue);
   };
+
   function convertTimeFormat(time) {
     const [hours, minutes, seconds] = time.split(":");
-    const [sec] = seconds.split(",");
-    const totalMinutes = parseInt(hours) * 60 + parseInt(minutes);
-    const formattedSeconds = parseInt(sec);
-    return `${String(totalMinutes).padStart(2, "0")}:${String(
-      formattedSeconds
-    ).padStart(2, "0")}`;
+    const [sec, ms] = seconds.split(",");
+    return parseFloat(hours) * 3600 + parseFloat(minutes) * 60 + parseFloat(sec) + parseFloat(ms) / 1000;
   }
-  const timeStartFormatted = convertTimeFormat(item.timeStart);
-  const timeEndFormatted = convertTimeFormat(item.timeEnd);
-  // currentTime >= timeStartFormatted && currentTime <= timeEndFormatted"
-  // useEffect(() => {
-  //   if (containerRef.current) {
-  //     const container = containerRef.current;
-  //     if (
-  //       currentTime >= timeStartFormatted &&
-  //       currentTime <= timeEndFormatted
-  //     ) {
-  //       container.scrollIntoView({ behavior: "smooth", block: "center" });
-  //     }
-  //   }
-  // }, [currentTime, timeStartFormatted, timeEndFormatted]);
+
+  const timeStart = convertTimeFormat(item.timeStart);
+  const timeEnd = convertTimeFormat(item.timeEnd);
+
+  const isActive = currentTime >= timeStart && currentTime <= timeEnd;
+
+  useEffect(() => {
+    if (isActive && containerRef.current) {
+      containerRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [isActive]);
 
   return (
     <div
-      ref={containerRef} // Attach the ref here
+      ref={containerRef}
       onClick={handleChangeCurrent}
-      className={`flex flex-col justify-between gap-2 border border-stone-200 rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
-        current === indexValue ? "bg-stone-300" : "bg-white"
-      } mb-4`}
+      className={`flex flex-col justify-between gap-2 border border-stone-200 rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${isActive ? "bg-stone-300" : current === indexValue ? "bg-stone-200" : "bg-white"
+        } mb-4`}
     >
       <div className="flex items-center justify-between">
         <div
@@ -79,22 +73,20 @@ const VideoCaptionComponents = ({
               : "bg-stone-100 text-stone-800"
           } rounded-full`}
         >
-          {timeStartFormatted} - {timeEndFormatted}
+          {timeStart} - {timeEnd}
         </div>
         <div className="flex items-center gap-1">
           <span
-            className={` hover:bg-white duration-300 ${
-              current === indexValue ? "bg-white" : "bg-stone-100"
-            } p-1.5 rounded text-stone-800 cursor-pointer`}
+            className={` hover:bg-white duration-300 ${current === indexValue ? "bg-white" : "bg-stone-100"
+              } p-1.5 rounded text-stone-800 cursor-pointer`}
             onClick={editMode ? handleSaveClick : handleEditClick}
           >
             {/* <BiPencil /> */}
             <Image className="w-5" src={editIcon} alt="edit" />
           </span>
           <span
-            className={` hover:bg-white duration-300 ${
-              current === indexValue ? "bg-white" : "bg-stone-100"
-            } p-1.5 rounded text-stone-800 cursor-pointer`}
+            className={` hover:bg-white duration-300 ${current === indexValue ? "bg-white" : "bg-stone-100"
+              } p-1.5 rounded text-stone-800 cursor-pointer`}
             onClick={editMode ? handleSaveClick : handleClick}
           >
             <Image className="w-5" src={emojiicon} alt="delete" />
@@ -130,3 +122,4 @@ const VideoCaptionComponents = ({
 };
 
 export default VideoCaptionComponents;
+

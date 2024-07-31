@@ -12,6 +12,7 @@ const VideoWithSubtitles = ({
   color,
   position,
   fontsize,
+  onProgress,
 }) => {
   console.log(fontsize);
   videoUrl = `https://prod.capsaibackend.top/${videoUrl}`;
@@ -69,6 +70,8 @@ const VideoWithSubtitles = ({
     //console.log("Current subtitle found:", current);
     setCurrentSubtitle(current ? current.text : "");
     // setCurrentTime(playedSeconds);
+
+    onProgress({ playedSeconds });
   };
 
   return (
