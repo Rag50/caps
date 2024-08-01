@@ -38,6 +38,12 @@ export default function RootLayout({ children, pageProps }) {
 
   return (
     <html lang="en">
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Anton&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className={`${inter.className} min-h-screen`}>
         <SessionProvider session={pageProps?.session}>
           <sidebarContext.Provider

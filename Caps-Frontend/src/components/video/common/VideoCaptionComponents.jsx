@@ -50,6 +50,7 @@ const VideoCaptionComponents = ({
   const timeStart = convertTimeFormat(item.timeStart);
   const timeEnd = convertTimeFormat(item.timeEnd);
 
+
   const isActive = currentTime >= timeStart && currentTime <= timeEnd;
 
   useEffect(() => {
@@ -63,7 +64,7 @@ const VideoCaptionComponents = ({
       ref={containerRef}
       onClick={handleChangeCurrent}
       className={`flex flex-col justify-between gap-2 border border-stone-200 rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${isActive ? "bg-stone-300" : current === indexValue ? "bg-stone-200" : "bg-white"
-        } mb-4`}
+        } mb-3`}
     >
       <div className="flex items-center justify-between">
         <div
@@ -73,7 +74,8 @@ const VideoCaptionComponents = ({
               : "bg-stone-100 text-stone-800"
           } rounded-full`}
         >
-          {timeStart} - {timeEnd}
+        
+          {parseFloat(timeStart).toFixed(2)} - {parseFloat(timeEnd).toFixed(2)}
         </div>
         <div className="flex items-center gap-1">
           <span

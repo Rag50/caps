@@ -27,8 +27,7 @@ const UploadVideoContainer = () => {
         </div>
       )}
 
-      <div className="flex justify-center items-center w-full">
-       
+      <div className="flex justify-center pt-3.5 items-center w-full">
         <UploadSimple />
       </div>
       <div className="h-full flex items-end justify-center gap-3 font-medium text-stone-600 pt-10 sm:pt-14 ">

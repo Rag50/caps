@@ -5,12 +5,12 @@ import image3 from "../../assets/home/image3.png";
 export default function CardSection3() {
   return (
     <section className="flex justify-center flex-wrap lg:flex-nowrap gap-10 lg:gap-20 px-5 lg:px-0  ">
-      <div className="lg:w-1/2 bg-gradient-to-b from-gradient-start to-gradient-end rounded-3xl">
+      <div className="lg:w-1/2 bg-gradient-to-b from-gradient-start to-gradient-end rounded-2xl"  style={{height:"564px",width:"574px"}}>
         <Card>
           <Image width={500} height={500} src={image3} alt="Image" />
         </Card>
       </div>
-      <div className="lg:w-1/2 bg-gradient-to-b from-gradient-left to-gradient-right rounded-3xl text-[#240C56]">
+      <div className="lg:w-1/2 bg-gradient-to-b from-gradient-left to-gradient-right rounded-2xl text-[#240C56]"  style={{height:"564px",width:"574px"}}>
         <Card
           title="Increasing average viewer watch time"
           text1={

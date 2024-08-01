@@ -183,7 +183,7 @@ const UplooadUi = ({
             <label htmlFor="video" className="w-full cursor-pointer">
               <div
                 className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
-                style={{height:"355px"}}
+                style={{ height: "355px" }}
               >
                 <div className="text-center  flex flex-col items-center">
                   <div className="mt-4 flex leading-6 text-gray-800 font-semibold text-lg sm:text-xl">

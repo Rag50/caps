@@ -34,7 +34,8 @@ import axios from "axios";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
-import doneanimation from "../../assets/doneanimation.json"
+import doneanimation from "../../assets/doneanimation.json";
+import LottieAnimation from "../../components/common/successCaption";
 import { VideoTimeProvider } from "./VideoTimeContext";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
@@ -419,17 +420,17 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     : (position.y / 480) * 100;
   const FontSizesliderValue = (Fontsize / 42) * 100;
 
-
   const handleProgress = ({ playedSeconds }) => {
     setCurrentTime(playedSeconds);
     const currentIndex = captions.findIndex(
-      caption => playedSeconds >= caption.startSeconds && playedSeconds <= caption.endSeconds
+      (caption) =>
+        playedSeconds >= caption.startSeconds &&
+        playedSeconds <= caption.endSeconds
     );
     if (currentIndex !== -1) {
       setCurrentCaption(currentIndex);
     }
   };
-
 
   return (
     <div>
@@ -516,8 +517,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
         ) : null}
         <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
           <div
-            className={`md:pb-5 ${inputVideo ? "flex" : "hidden"
-              } items-center justify-center md:gap-10 text-sm sm:text-base`}
+            className={`md:pb-5 ${
+              inputVideo ? "flex" : "hidden"
+            } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
             {/* { (
             <> */}
@@ -526,10 +528,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
-                    ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                    : "font-medium text-stone-800"
-                    } `}
+                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
+                    item === videoOptionSession
+                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                      : "font-medium text-stone-800"
+                  } `}
                 >
                   {item}
                 </div>
@@ -558,6 +561,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
           {/* made */}
 
           <div className={`grid ${" md:grid-cols-2"} gap-3 items-center`}>
+            {/* <div className="absolute inset-0 flex items-center justify-center">
+              <LottieAnimation />
+            </div> */}
             <div className="inline-flex justify-center md:justify-center">
               <VideoWithSubtitles
                 videoUrl={inputVideo}
@@ -577,10 +583,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                     <div
                       key={index}
                       onClick={() => handleOptionClick(item)}
-                      className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
-                        ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
-                        : "font-medium text-stone-800"
-                        }`}
+                      className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
+                        item === videoOptionSession
+                          ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
+                          : "font-medium text-stone-800"
+                      }`}
                     >
                       {item}
                     </div>
@@ -596,10 +603,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                           <div
                             key={index}
                             onClick={() => handleOptionchangeforstyle(item)}
-                            className={`rounded-full justify-center font-semibold cursor-pointer ${item === styleoption
-                              ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
-                              : "font-medium text-stone-800"
-                              }`}
+                            className={`rounded-full justify-center font-semibold cursor-pointer ${
+                              item === styleoption
+                                ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
+                                : "font-medium text-stone-800"
+                            }`}
                           >
                             {item}
                           </div>
@@ -634,10 +642,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                         {fonts.map((font, index) => (
                           <div
                             key={index}
-                            className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${selectedFont === index
-                              ? "border-stone-900"
-                              : "border-white"
-                              }`}
+                            className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
+                              selectedFont === index
+                                ? "border-stone-900"
+                                : "border-white"
+                            }`}
                             onClick={() => handleFontClick(index)}
                           >
                             <Image src={font} alt={`font${index}`} />
@@ -668,8 +677,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                         {captionColors.map(({ color }, index) => (
                           <div
                             key={color}
-                            className={`w-full h-14 rounded-md cursor-pointer ${color === color ? "border-4 border-stone-400" : ""
-                              }`}
+                            className={`w-full h-14 rounded-md cursor-pointer ${
+                              color === color ? "border-4 border-stone-400" : ""
+                            }`}
                             style={{ backgroundColor: color }}
                             onClick={() => handleColorChange(color)}
                           ></div>

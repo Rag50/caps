@@ -14,26 +14,32 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="mt-5 font-anton font-semibold" >
-        <h1 className="text-3xl md:text-5xl lg:text-6xl text-slate-800 text-center">
+
+      <div className="mt-5 ">
+        <h1
+          className="text-3xl md:text-5xl lg:text-6xl text-slate-800 text-center"
+          style={{ fontFamily: "Anton, sans-serif" }}
+        >
           Instantly Craft Your Reels
         </h1>
-        <h1 className="lg:mt-5 text-3xl md:text-5xl lg:text-6xl text-slate-800 text-center">
+        <h1
+          className="lg:mt-5 text-3xl md:text-5xl lg:text-6xl text-slate-800 text-center"
+          style={{ fontFamily: "Anton, sans-serif" }}
+        >
           with{" "}
-          <span className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]">
-            AI Brilliance! <span className=" text-5xl mb-1"> ✨ </span>
-          </span>
+          <span
+            className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
+            style={{ fontFamily: "Anton, sans-serif" }}
+          >
+            AI Brilliance! 
+          </span><span className=" text-5xl mb-1"> ✨ </span>
         </h1>
       </div>
 
-      <div className="mt-5 lg:mt-10 flex justify-center">
+      <div className="mt-4 lg:mt-7 flex justify-center">
         <div className=" md:text-lg text-secondary text-center px-5">
-          <p>
-            Unleash the potential of your content and captivate your audience
-            like never
-          </p>{" "}
-          <p>before. CapsAI – where creativity meets enhancement, making</p>{" "}
-          <p> your videos unforgettable.</p>
+          <p>Capsai offers fast and accurate AI-powered subtitle</p>{" "}
+          <p>generation for your videos</p>{" "}
         </div>
       </div>
 

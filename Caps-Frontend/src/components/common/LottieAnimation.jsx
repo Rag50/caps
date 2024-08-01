@@ -1,6 +1,6 @@
 import React from 'react';
 import Lottie from 'react-lottie';
-import animationData from '../../assets/animation.json'; // Update with your JSON path
+import animationData from '../../assets/animation.json'; 
 
 const LottieAnimation = () => {
   const defaultOptions = {
