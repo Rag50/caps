@@ -19,16 +19,7 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { app } from '../utils/firebaseConfig';
 
 
-function App() {
-  return (
-    <div>
-      <Toaster />
-      <button onClick={() => toast('My first toast')}>
-        Give me a toast
-      </button>
-    </div>
-  )
-}
+
 const inter = Inter({ subsets: ["latin"] });
 
 // Removed Export For Using State
