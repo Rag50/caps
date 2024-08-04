@@ -15,12 +15,13 @@ const VideoWithSubtitles = ({
   onProgress,
 }) => {
   console.log(fontsize);
-  videoUrl = `https://prod.capsaibackend.top/${videoUrl}`;
+  console.log(videoUrl , srtUrl , "Srt oyeeeeeeee")
+  // videoUrl = `https://prod.capsaibackend.top/${videoUrl}`;
   // videoUrl = `http://localhost:3000/${videoUrl}`;
-  srtUrl = srtUrl.replace(
-    "/home/ubuntu/aws-deploy/whisper-backend",
-    "https://prod.capsaibackend.top"
-  );
+  // srtUrl = srtUrl.replace(
+  //   "/home/ubuntu/aws-deploy/whisper-backend",
+  //   "https://prod.capsaibackend.top"
+  // );
   // srtUrl = srtUrl.replace(
   //   "/home/saksham/Caps/aws-dep/whisper-backend",
   //   "http://localhost:3000"

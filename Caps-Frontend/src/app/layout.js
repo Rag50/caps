@@ -15,6 +15,8 @@ import logoMenu from "../assets/common/logo_menu.png";
 import Image from "next/image";
 import logoutArrow from "../assets/icon/logoutArrow.png";
 import { Toaster, toast } from 'sonner'
+import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { app } from '../utils/firebaseConfig';
 
 
 function App() {
@@ -40,9 +42,31 @@ export const sidebarContext = createContext();
 export default function RootLayout({ children, pageProps }) {
   const [open, setOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState();
+  const [user, setUser] = useState(null);
+  const [video, setVideo] = useState("");
 
   const pathname = usePathname();
   const router = useRouter();
+  const auth = getAuth(app);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setLoggedIn(true);
+        setUser(user);
+      } else {
+        setLoggedIn(false)
+        setUser(null);
+      }
+      setVideo(sessionStorage.getItem("video") || "");
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    setVideo(sessionStorage.getItem("video") || "");
+  }, [pathname]);
 
   useEffect(() => {
     setOpen(false);
@@ -59,13 +83,12 @@ export default function RootLayout({ children, pageProps }) {
       <body className={`${inter.className} min-h-screen`}>
         <SessionProvider session={pageProps?.session}>
           <sidebarContext.Provider
-            value={{ open, setOpen, loggedIn, setLoggedIn }}
+            value={{ open, setOpen, loggedIn, setLoggedIn, user, video , setVideo}}
           >
             <Toaster />
             <div
-              className={`md:hidden fixed top-0 ${
-                open ? " visible" : "-translate-x-[50rem] invisible"
-              } flex flex-col gap-7 h-full border-r-2 border w-[75%] z-50 bg-gray-100 duration-300 p-10 pl-7 sm:pl-20`}
+              className={`md:hidden fixed top-0 ${open ? " visible" : "-translate-x-[50rem] invisible"
+                } flex flex-col gap-7 h-full border-r-2 border w-[75%] z-50 bg-gray-100 duration-300 p-10 pl-7 sm:pl-20`}
             >
               <div className="text-black flex justify-end items-center">
                 <button
