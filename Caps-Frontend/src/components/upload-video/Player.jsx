@@ -180,11 +180,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     {
       tempNo: 1,
       style: {
-        color: "#FFF",
+        color: "#FFFFFF",
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: '"Dela Gothic One"',
-        fontSize: "36px",
+        fontFamily: "Rubik One",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "400",
         lineHeight: "normal",
@@ -196,21 +196,21 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
         color: "#FFE305",
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: '"Poppins Black"',
-        fontSize: "36px",
+        fontFamily: "Black Han Sans",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
-        fontWeight: "900",
+        fontWeight: "400",
         lineHeight: "normal",
       },
     },
     {
       tempNo: 3,
       style: {
-        color: "#FFF",
+        color: "#2BFF05",
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: '"Son Of A Glitch"',
-        fontSize: "36px",
+        fontFamily: "Rubik Glitch",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "400",
         lineHeight: "normal",
@@ -220,27 +220,26 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     {
       tempNo: 4,
       style: {
-        color: "#FFE305",
+        color: "#FFFFFF",
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "THICCCBOI",
-        fontSize: "36px",
+        fontFamily: "Montserrat",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "900",
         lineHeight: "normal",
-        letterSpacing: "0.72px",
       },
     },
     {
       tempNo: 5,
       style: {
-        color: "#FFF",
+        color: "#00FFFF",
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: '"The Bold Font"',
-        fontSize: "36px",
+        fontFamily: "Anton",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
-        fontWeight: "700",
+        fontWeight: "400",
         lineHeight: "normal",
         letterSpacing: "0.72px",
       },
@@ -249,21 +248,29 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       tempNo: 6,
       style: {
         color: "#FFFFFF",
-        fontFamily: '"SF Pro Display"',
-        fontSize: "32px",
+        fontFamily: "Work Sans",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "500",
         lineHeight: "normal",
+        display: "inline-flex",
+        padding: "10px 15px",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: "10px",
+        borderRadius: "10px",
+        background: "rgba(0, 0, 0, 0.30)",
+        backdropFilter: "blur(26px)",
       },
     },
     {
       tempNo: 7,
       style: {
-        color: "#FFF",
+        color: "#FFFFFF",
         textShadow:
           "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
-        fontFamily: '"SF Pro Display"',
-        fontSize: "32px",
+        fontFamily: "Sitara",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "700",
         lineHeight: "normal",
@@ -273,30 +280,36 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       tempNo: 8,
       style: {
         color: "#FFFFFF",
+        leadingTrim: "both",
+        textEdge: "cap",
         textShadow:
-          "2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70), 0px 5.968px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), -2.984px -2.984px 59.683px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70)",
-        WebkitTextStrokeWidth: "6",
-        WebkitTextStrokeColor: "#000000",
-        fontFamily: '"Luckiest Guy"',
-        fontSize: "53.714px",
+          "2.984px 2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70), 0px 5.968px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 20px rgba(141, 255, 150, 0.40), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), -2.984px -2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.83px rgba(141, 255, 150, 0.40)",
+        webkitTextStrokeWidth: "1px",
+        webkitTextStrokeColor: "#000000",
+        fontFamily: "Luckiest Guy",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "400",
         lineHeight: "normal",
-        letterSpacing: "4.297px",
+        letterSpacing: "0.537px",
       },
     },
     {
       tempNo: 9,
       style: {
-        color: "#00FB00",
+        color: "#FFFFFF",
         textShadow:
-          "2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 22.982px rgba(23, 18, 3, 0.70), 0px 4.596px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 45.964px rgba(23, 18, 3, 0.70), -2.298px -2.298px 45.964px rgba(23, 18, 3, 0.70), 2.298px 2.298px 22.982px rgba(23, 18, 3, 0.70)",
-        fontFamily: '"Nosifer Caps"',
-        fontSize: "41.367px",
+          "5px 5px 10px rgba(0, 0, 0, 0.25), 3px 4px 6.9px rgba(0, 0, 0, 0.25), 0.8px 0.8px 0px #000, 0.1px 0.1px 0px #000, 0.2px 0.2px 0px #000, 0.4px 0.4px 0px #000",
+        fontFamily: "Poppins Black",
+        fontSize: "16px",
         fontStyle: "normal",
-        fontWeight: "800",
+        fontWeight: "900",
         lineHeight: "normal",
-        letterSpacing: "-1.655px",
+        background:
+          "linear-gradient(92deg, #0FF 4.8%, #0F0 40.47%, #FF0 50.98%, #FF000D 97.54%)",
+        backgroundClip: "text",
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
       },
     },
     {
@@ -305,39 +318,42 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
         color: "#FFE23B",
         textShadow:
           "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
-        fontFamily: '"Zilla Slab Highlight"',
-        fontSize: "36px",
+        fontFamily: "Bangers",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "400",
         lineHeight: "normal",
-        backdropFilter: "blur(50px)",
       },
     },
     {
       tempNo: 11,
       style: {
-        color: "#FFFFFF",
-        textShadow: "0px 6px 0px #28F4FF",
-        WebkitTextStrokeWidth: "6",
-        WebkitTextStrokeColor: "#000000",
-        fontFamily: '"Sugar Bomb"',
+        display: "inline-flex",
+        padding: "10px 18px",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: "10px",
+        color: "#EBFF05",
+        fontFamily: "Varela",
         fontSize: "37.415px",
         fontStyle: "normal",
-        fontWeight: "400",
+        fontWeight: "500",
         lineHeight: "normal",
-        letterSpacing: "2.245px",
+        borderRadius: "10px",
+        background: "rgba(0, 0, 0, 0.30)",
+        backdropFilter: "blur(26px)",
       },
     },
     {
       tempNo: 12,
       style: {
-        color: "#FFF",
+        color: "#FFFFFF",
         textShadow:
           "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
-        fontFamily: "Gerbil",
-        fontSize: "32px",
+        fontFamily: "Cinzel",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
-        fontWeight: "400",
+        fontWeight: "700",
         lineHeight: "normal",
         backdropFilter: "blur(7px)",
       },
@@ -553,8 +569,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                   onClick={() => handleOptionClick(item)}
                   className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
                     item === videoOptionSession
-                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                      : "font-medium text-stone-800"
+                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
+                      : "font-semibold text-[#757575}"
                   } `}
                 >
                   {item}
@@ -606,25 +622,21 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
             {
               <>
                 {/* bottomappbar */}
-                {/* <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4  ">
-                  <div className="w-[350px] flex gap-4">
+                <div className="fixed flex md:hidden bottom-0 left-0 bg-white right-0 h-17  justify-center items-center shadow-lg py-4 ">
+                  <div className="w-[350px]  flex gap-4">
                     <div
-                      key={index}
-                      onClick={() => handleOptionClick(item)}
-                      className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
-                        ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
-                        : "font-medium text-stone-800"
-                        }`}
+                      className=" flex justify-center items-center gap-1 bg-[#F0F0F0] rounded-full py-2 px-2"
+                      style={{ width: "258px" }}
                     >
                       {addOptions?.map((item, index) => (
                         <div
                           key={index}
                           onClick={() => handleOptionClick(item)}
-                          className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
+                          className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
                             item === videoOptionSession
-                              ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
-                              : "font-medium text-stone-800"
-                          }`}
+                              ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
+                              : "font-normal text-[#757575]"
+                          } `}
                         >
                           {item}
                         </div>
@@ -632,31 +644,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                     </div>
                     <div className="flex  justify-center items-center self-stretch py-4 px-7 bg-[#F0F0F0]  rounded-[81px]">
                       <Image src={floderIcon} alt="video" className="w-5" />
-                    </div>
-                  </div>
-                </div> */}
-                <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4 ">
-                  <div className="w-[350px] flex gap-4">
-                    <div
-                      className=" flex justify-around items-center gap-1 bg-[#F0F0F0] rounded-full py-2 px-2"
-                      style={{ width: "258px" }}
-                    >
-                      {addOptions.map((item, index) => (
-                        <div
-                          key={index}
-                          onClick={() => handleOptionClick(item)}
-                          className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
-                            item === videoOptionSession
-                              ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
-                              : "font-medium text-stone-800"
-                          }`}
-                        >
-                          {item}
-                        </div>
-                      ))}
-                      <div className="flex  justify-center items-center self-stretch py-4 px-7 bg-[#F0F0F0]  rounded-[81px]">
-                        <Image src={floderIcon} alt="video" className="w-5" />
-                      </div>
                     </div>
                   </div>
                 </div>

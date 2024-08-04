@@ -20,6 +20,7 @@ import { sidebarContext } from "@/app/layout";
 import { collection, doc, getDocs, getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
+import Project from "./Projects";
 const db = getFirestore(app);
 const auth = getAuth(app);
 
@@ -45,6 +46,7 @@ const ProjectContainer = () => {
     const fetchVideos = async () => {
       try {
         const user = auth.currentUser;
+
         if (user) {
           const userRef = doc(db, "users", user.uid);
           const videosCollectionRef = collection(userRef, "videos");
@@ -53,8 +55,8 @@ const ProjectContainer = () => {
             id: doc.id,
             ...doc.data(),
           }));
+
           setVideos(videosList);
-          console.log(videos, "user vids");
         }
       } catch (error) {
         console.error("Error fetching videos: ", error);
@@ -63,6 +65,9 @@ const ProjectContainer = () => {
 
     fetchVideos();
   }, []);
+  useEffect(() => {
+    console.log(videos, "user vids");
+  }, [videos]);
 
   const deleteProject = (index) => {
     const updatedProjects = [...projects];
@@ -100,132 +105,28 @@ const ProjectContainer = () => {
               <Image className="w-12" src={filterIcons} alt="search" />
             </div>
           </div>
-          {/* <div className=" hidden sm:flex">
-            <Link className=" w-fit h-fit" href="/upload-video">
-              <Button customStyle={" text-sm "} name={"Create New"}>
-                <Image
-                  src={videoIcon}
-                  alt="Delete Icon"
-                  className=" w-4 py-0.5"
-                />
-              </Button>
-            </Link>
-          </div> */}
         </div>
         <div className="pt-[20px] ">
           <h1 className="font-semibold"> Latest Edits</h1>
         </div>
-        <div className="flex gap-4 mt-[20px]">
-          <div>
-            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
-            <div className="flex gap-12 mt-[8px]">
-              <h>Always at the...</h>
-              <Image
-                className="w-1"
-                src={settingIcon}
-                alt="search"
-                onClick={{}}
-              />
+        <div className="flex gap-4 mt-[20px] grid  grid-cols-2 rounded-full">
+          {videos.slice(0, 2).map((video) => (
+            <div key={video.id}>
+              <Project videoUrl={video.videoUrl} />
             </div>
-          </div>
-          <div>
-            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
-            <div className="flex gap-12 mt-[8px]">
-              <h>Always at the...</h>
-
-              <Image
-                className="w-1"
-                src={settingIcon}
-                alt="search"
-                onClick={{}}
-              />
-            </div>
-          </div>
+          ))}
         </div>
         <div className="pt-[20px] mb-[20px]">
           <h1 className="font-semibold">Previous Edits</h1>
         </div>
         <div className=" grid mt-[20px] grid-cols-2 pt-[14px]">
-          <div>
-            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
-            <div className="flex gap-12 mt-[8px]">
-              <h>Always at the...</h>
-
-              <Image
-                className="w-1"
-                src={settingIcon}
-                alt="search"
-                onClick={{}}
-              />
+          {videos.slice(2).map((video) => (
+            <div key={video.id}>
+              <Project videoUrl={video.videoUrl} />
             </div>
-          </div>
-          <div>
-            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
-            <div className="flex gap-12 mt-[8px]">
-              <h>Always at the...</h>
-
-              <Image
-                className="w-1"
-                src={settingIcon}
-                alt="search"
-                onClick={{}}
-              />
-            </div>
-          </div>
-          <div>
-            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
-            <div className="flex gap-12 mt-[8px]">
-              <h>Always at the...</h>
-
-              <Image
-                className="w-1"
-                src={settingIcon}
-                alt="search"
-                onClick={{}}
-              />
-            </div>
-          </div>
-          <div>
-            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
-            <div className="flex gap-12 mt-[8px]">
-              <h>Always at the...</h>
-
-              <Image
-                className="w-1"
-                src={settingIcon}
-                alt="search"
-                onClick={{}}
-              />
-            </div>
-          </div>
-          <div>
-            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
-            <div className="flex gap-12 mt-[8px]">
-              <h>Always at the...</h>
-
-              <Image
-                className="w-1"
-                src={settingIcon}
-                alt="search"
-                onClick={{}}
-              />
-            </div>
-          </div>
+          ))}
         </div>
-        <div>
-          {/* <div className="py-10">
-            {projects.map(({ heroImage, title }, i) => (
-              <React.Fragment key={i}>
-                {i !== 0 && <hr className="pt-3" />}
-                <Projects
-                  heroImage={heroImage}
-                  title={title}
-                  onDelete={() => deleteProject(i)}
-                />
-              </React.Fragment>
-            ))}
-          </div> */}
-        </div>
+
         <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4 ">
           <div className="flex">
             <div className="flex w-[313px] h-[51px] justify-center items-center  py-4 px-10 bg-[#1F1F1F]  rounded-[81px]">

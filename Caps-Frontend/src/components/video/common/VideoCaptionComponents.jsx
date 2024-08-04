@@ -137,7 +137,9 @@ const VideoCaptionComponents = ({
             className="w-full text-stone-800 font-semibold py-1 px-2 rounded"
           />
         ) : (
-          <span className="text-stone-800 font-semibold">{item.value}</span>
+          <span className="text-stone-800 px-3 font-semibold">
+            {item.value}
+          </span>
         )}
       </div>
     </div>
