@@ -18,8 +18,8 @@ import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
 import { sidebarContext } from "@/app/layout";
 import { collection, doc, getDocs, getFirestore } from "firebase/firestore";
-import { getAuth } from 'firebase/auth';
-import { app } from '../../utils/firebaseConfig';
+import { getAuth } from "firebase/auth";
+import { app } from "../../utils/firebaseConfig";
 const db = getFirestore(app);
 const auth = getAuth(app);
 
@@ -41,26 +41,23 @@ const ProjectContainer = () => {
   ]);
   const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
 
-
   useEffect(() => {
     const fetchVideos = async () => {
       try {
         const user = auth.currentUser;
         if (user) {
-          const userRef = doc(db, 'users', user.uid);
-          const videosCollectionRef = collection(userRef, 'videos');
+          const userRef = doc(db, "users", user.uid);
+          const videosCollectionRef = collection(userRef, "videos");
           const videosSnapshot = await getDocs(videosCollectionRef);
-          const videosList = videosSnapshot.docs.map(doc => ({
+          const videosList = videosSnapshot.docs.map((doc) => ({
             id: doc.id,
-            ...doc.data()
+            ...doc.data(),
           }));
           setVideos(videosList);
-          console.log(videos, "user vids")
+          console.log(videos, "user vids");
         }
-
-
       } catch (error) {
-        console.error('Error fetching videos: ', error);
+        console.error("Error fetching videos: ", error);
       }
     };
 

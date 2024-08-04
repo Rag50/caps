@@ -17,20 +17,25 @@ import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import { styled } from "@mui/system";
 import DownloadIcon from "@/icons/DownloadIcon";
 import useUserData from "@/hooks/useUserData";
-import { signInWithPopup, signOut, onAuthStateChanged, getAuth } from "firebase/auth";
-import { app } from '../../utils/firebaseConfig';
+import {
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
+  getAuth,
+} from "firebase/auth";
+import { app } from "../../utils/firebaseConfig";
 import { getFirestore, doc, getDoc } from "firebase/firestore";
-
 
 const auth = getAuth(app);
 
 export default function Navbar() {
-  const { data: session } = true
+  const { data: session } = true;
   const pathname = usePathname();
   const router = useRouter();
-  const { setOpen, loggedIn, setLoggedIn, user, video } = useContext(sidebarContext);
+  const { setOpen, loggedIn, setLoggedIn, user, video } =
+    useContext(sidebarContext);
   const { userData, loading, error } = useUserData(user?.uid);
-  console.log(userData)
+  console.log("userData", userData);
 
   // Initialize video state with a default value
   // const [video, setVideo] = useState("");
@@ -80,8 +85,6 @@ export default function Navbar() {
     };
   }, []);
 
-
-
   const handleLogout = useCallback(() => {
     deleteCookie("accessToken");
     signOut(auth);
@@ -89,9 +92,12 @@ export default function Navbar() {
 
   const [anchor, setAnchor] = useState(null);
 
-  const handleClickLogoutBtn = useCallback((event) => {
-    setAnchor(anchor ? null : event.currentTarget);
-  }, [anchor]);
+  const handleClickLogoutBtn = useCallback(
+    (event) => {
+      setAnchor(anchor ? null : event.currentTarget);
+    },
+    [anchor]
+  );
 
   const open = Boolean(anchor);
   const id = open ? "simple-popup" : undefined;
@@ -116,9 +122,7 @@ export default function Navbar() {
                   Dashboard
                 </Link>
                 <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
-                  <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
-                    C
-                  </div>
+                  <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]"> C</div>
                   <IoIosArrowDown className=" text-stone-600" />
                 </div>
               </>
@@ -162,21 +166,47 @@ export default function Navbar() {
                   className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
                   onClick={handleClickLogoutBtn}
                 >
-                  <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
-                    C
-                  </div>
+                  {userData ? (
+                    <>
+                      <div className="pt-1 px-2 rounded-full">
+                        <Image
+                          width={"20"}
+                          height={"20"}
+                          src={userData.image}
+                          alt="edit"
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <div className=" font-semibold py-1 px-2 text-white rounded-full ">
+                      <h1>C</h1>{" "}
+                    </div>
+                  )}
+                  {userData ? (
+                    userData.usertype === "free" ? (
+                      <div className="font-semibold px-2 text-[#3FB81B] rounded-full bg-[#E8FFE7] ">
+                        Free
+                      </div>
+                    ) : (
+                      " "
+                    )
+                  ) : (
+                    " "
+                  )}
                   <IoIosArrowDown className=" text-stone-600" />
                 </div>
+                {/*                   <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[##FB81B]">
+                    C
+                  </div>
+ */}
                 <BasePopup id={id} open={open} anchor={anchor}>
                   <div className=" flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
                     <div className=" border-b border-b-stone-300 py-3">
                       <div>
                         <span className=" font-semibold mr-2 text-stone-800">
-                          {userData ? userData.videomins : 3}
+                          {userData ? userData.videomins : 5}
                         </span>
-                        <span className=" text-stone-600">
-                          mins remaining
-                        </span>
+                        <span className=" text-stone-600">mins remaining</span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
                         <div
@@ -237,9 +267,8 @@ export default function Navbar() {
             href=""
             className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
           >
-          <span>Export</span>
-            <DownloadIcon/>
-            
+            <span>Export</span>
+            <DownloadIcon />
           </Link>
         </div>
       )}
@@ -282,10 +311,11 @@ const PopupBody = styled("div")(
   border-radius: 8px;
   border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
   background-color: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-  box-shadow: ${theme.palette.mode === "dark"
+  box-shadow: ${
+    theme.palette.mode === "dark"
       ? `0px 4px 8px rgb(0 0 0 / 0.7)`
       : `0px 4px 8px rgb(0 0 0 / 0.1)`
-    };
+  };
   font-family: 'IBM Plex Sans', sans-serif;
   font-weight: 500;
   font-size: 0.875rem;
@@ -306,10 +336,11 @@ const ButtonComponent = styled("button")(
   transition: all 150ms ease;
   cursor: pointer;
   border: 1px solid ${blue[500]};
-  box-shadow: 0 2px 4px ${theme.palette.mode === "dark"
+  box-shadow: 0 2px 4px ${
+    theme.palette.mode === "dark"
       ? "rgba(0, 0, 0, 0.5)"
       : "rgba(0, 127, 255, 0.5)"
-    }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
+  }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
 
   &:hover {
     background-color: ${blue[600]};
@@ -321,7 +352,8 @@ const ButtonComponent = styled("button")(
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 4px ${theme.palette.mode === "dark" ? blue[300] : blue[200]
+    box-shadow: 0 0 0 4px ${
+      theme.palette.mode === "dark" ? blue[300] : blue[200]
     };
     outline: none;
   }

@@ -59,8 +59,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const router = useRouter();
-  const { setOpen, loggedIn, setLoggedIn, user, video } = useContext(sidebarContext);
-  console.log(user)
+  const { setOpen, loggedIn, setLoggedIn, user, video } =
+    useContext(sidebarContext);
+  console.log(user);
   const { userData, loading, error } = useUserData(user?.uid);
   console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(
@@ -370,8 +371,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       userdata = userData;
     }
     if (userData.videomins <= 0) {
-      router.push('/');
-      return
+      router.push("/");
+      return;
     }
     let srtUrl = srt;
     try {
@@ -386,11 +387,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
           xPosition,
           yPosition,
           userdata,
-          uid
+          uid,
         }
       );
 
-      console.log(response, "naya ayaya")
+      console.log(response, "naya ayaya");
 
       let vid = response.data.videoUrl;
 
@@ -539,8 +540,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
         ) : null}
         <div className="w-[337px] sm:w-[337px] md:w-[337px] lg:w-[900px]">
           <div
-            className={`md:pb-5 ${inputVideo ? "flex" : "hidden"
-              } items-center justify-center md:gap-10 text-sm sm:text-base`}
+            className={`md:pb-5 ${
+              inputVideo ? "flex" : "hidden"
+            } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
             {/* { (
             <> */}
@@ -549,10 +551,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
-                    ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                    : "font-medium text-stone-800"
-                    } `}
+                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
+                    item === videoOptionSession
+                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                      : "font-medium text-stone-800"
+                  } `}
                 >
                   {item}
                 </div>
@@ -603,7 +606,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
             {
               <>
                 {/* bottomappbar */}
-                <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4  ">
+                {/* <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4  ">
                   <div className="w-[350px] flex gap-4">
                     <div
                       key={index}
@@ -631,6 +634,31 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                       <Image src={floderIcon} alt="video" className="w-5" />
                     </div>
                   </div>
+                </div> */}
+                <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4 ">
+                  <div className="w-[350px] flex gap-4">
+                    <div
+                      className=" flex justify-around items-center gap-1 bg-[#F0F0F0] rounded-full py-2 px-2"
+                      style={{ width: "258px" }}
+                    >
+                      {addOptions.map((item, index) => (
+                        <div
+                          key={index}
+                          onClick={() => handleOptionClick(item)}
+                          className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
+                            item === videoOptionSession
+                              ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
+                              : "font-medium text-stone-800"
+                          }`}
+                        >
+                          {item}
+                        </div>
+                      ))}
+                      <div className="flex  justify-center items-center self-stretch py-4 px-7 bg-[#F0F0F0]  rounded-[81px]">
+                        <Image src={floderIcon} alt="video" className="w-5" />
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
                   {videoOptionSession === "Style" ? (
@@ -641,10 +669,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                           <div
                             key={index}
                             onClick={() => handleOptionchangeforstyle(item)}
-                            className={`rounded-full justify-center font-semibold cursor-pointer ${item === styleoption
-                              ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
-                              : "font-medium text-stone-800"
-                              }`}
+                            className={`rounded-full justify-center font-semibold cursor-pointer ${
+                              item === styleoption
+                                ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
+                                : "font-medium text-stone-800"
+                            }`}
                           >
                             {item}
                           </div>
@@ -679,10 +708,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                         {fonts.map((font, index) => (
                           <div
                             key={index}
-                            className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${selectedFont === index
-                              ? "border-stone-900"
-                              : "border-white"
-                              }`}
+                            className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
+                              selectedFont === index
+                                ? "border-stone-900"
+                                : "border-white"
+                            }`}
                             onClick={() => handleFontClick(index)}
                           >
                             <Image src={font} alt={`font${index}`} />
@@ -713,8 +743,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                         {captionColors.map(({ color }, index) => (
                           <div
                             key={color}
-                            className={`w-full h-14 rounded-md cursor-pointer ${color === color ? "border-4 border-stone-400" : ""
-                              }`}
+                            className={`w-full h-14 rounded-md cursor-pointer ${
+                              color === color ? "border-4 border-stone-400" : ""
+                            }`}
                             style={{ backgroundColor: color }}
                             onClick={() => handleColorChange(color)}
                           ></div>

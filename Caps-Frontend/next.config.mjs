@@ -33,6 +33,9 @@ const nextConfig = {
       },
     ];
   },
+  images: {
+    domains: ['lh3.googleusercontent.com'], // Add this line to configure external image domains
+  },
 };
 
 export default nextConfig;
