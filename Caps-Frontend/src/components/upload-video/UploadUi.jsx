@@ -173,13 +173,25 @@ const UplooadUi = ({
       ) : (
         <>
           <div className="text-center space-y-1 px-3 ">
-            <h1 className="font-semibold text-3xl">Upload your video</h1>
+            <h1
+              className="font-semibold text-3xl"
+              style={{ fontFamily: "Anton, sans-serif" }}
+            >
+              Upload your video
+            </h1>
             <p className="text-secondary">
               Upload size limit 2 min or less, ensure that video you upload
               shall match the selected language{" "}
             </p>
           </div>
           <div className="mt-1.5 w-full px-3 ">
+            <input
+              type="file"
+              accept="video/mp4,video/mov"
+              onChange={handleFileChange}
+              style={{ display: "none" }}
+              id="video-upload"
+            />
             <label htmlFor="video" className="w-full cursor-pointer">
               <div
                 className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
@@ -187,13 +199,6 @@ const UplooadUi = ({
               >
                 <div className="text-center  flex flex-col items-center">
                   <div className="mt-4 flex leading-6 text-gray-800 font-semibold text-lg sm:text-xl">
-                    <input
-                      type="file"
-                      accept="video/mp4,video/mov"
-                      onChange={handleFileChange}
-                      style={{ display: "none" }}
-                      id="video-upload"
-                    />
                     <label htmlFor="video-upload">
                       <div className="flex items-center justify-center">
                         <Image src={videoIcon} className="w-16" alt="video" />

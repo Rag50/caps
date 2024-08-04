@@ -46,7 +46,7 @@
     "src/components/SubscribeModal/SubscribeModal.jsx",
     "src/components/UploadVideoButton.jsx",
     "src/hooks/useAuth.js"
-  ],
+, "src/hooks/toast.jsx", "src/hooks/search.js"  ],
   "exclude": [
     "node_modules"
   ]

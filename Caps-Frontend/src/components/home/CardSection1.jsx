@@ -6,7 +6,8 @@ export default function CardSection1() {
   return (
     <section className="flex justify-center flex-wrap lg:flex-nowrap gap-10 lg:gap-20 px-5 lg:px-0 ">
       <div
-        className="lg:w-1/2 bg-[#2E6BDA] rounded-2xl " style={{height:"564px",width:"574px"}}
+        className="lg:w-1/2 bg-[#2E6BDA] rounded-3xl " 
+        // style={{height:"564px",width:"574px"}}
       >
         <Card>
           <Image width={380} height={380} src={image1} alt="Image" />
@@ -14,7 +15,9 @@ export default function CardSection1() {
       </div>
    
 
-      <div className="lg:w-1/2 bg-[#F5F9FF] rounded-2xl text-blue-600	" style={{height:"564px",width:"574px"}}>
+      <div className="lg:w-1/2 bg-[#F5F9FF] rounded-3xl text-blue-600	" 
+      // style={{height:"564px",width:"574px"}}
+      >
         <Card
           title="Unlock Visibility and Boost Engagement"
           text1={

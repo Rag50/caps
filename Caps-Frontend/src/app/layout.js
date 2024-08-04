@@ -14,7 +14,19 @@ import Link from "next/link";
 import logoMenu from "../assets/common/logo_menu.png";
 import Image from "next/image";
 import logoutArrow from "../assets/icon/logoutArrow.png";
+import { Toaster, toast } from 'sonner'
 
+
+function App() {
+  return (
+    <div>
+      <Toaster />
+      <button onClick={() => toast('My first toast')}>
+        Give me a toast
+      </button>
+    </div>
+  )
+}
 const inter = Inter({ subsets: ["latin"] });
 
 // Removed Export For Using State
@@ -49,6 +61,7 @@ export default function RootLayout({ children, pageProps }) {
           <sidebarContext.Provider
             value={{ open, setOpen, loggedIn, setLoggedIn }}
           >
+            <Toaster />
             <div
               className={`md:hidden fixed top-0 ${
                 open ? " visible" : "-translate-x-[50rem] invisible"
@@ -65,10 +78,10 @@ export default function RootLayout({ children, pageProps }) {
               {loggedIn && (
                 <Image className=" py-10 px-6" src={logoMenu} alt="Logo" />
               )}
-              <Link href="/pricing" className="text-secondary w-fit">
+              {/* <Link href="/pricing" className="text-secondary w-fit">
                 Pricing
-              </Link>
-              <div
+              </Link> */}
+              {/* <div
                 onClick={() => router.push("/")}
                 className="text-secondary w-fit"
               >
@@ -80,7 +93,7 @@ export default function RootLayout({ children, pageProps }) {
                     <RxCross1 className="font-bold text-xl" />
                   </button>
                 </div>
-              </div>
+              </div> */}
               <button className="w-fit">Pricing</button>
               {loggedIn ? (
                 <>
@@ -140,8 +153,8 @@ export default function RootLayout({ children, pageProps }) {
             </div>
             {/* {loggedIn ? <Adpopup /> : <div></div>} */}
             <Navbar />
-            <div className="md:hidden ">
-              <div className="w-full h-px bg-gray-300"></div>
+            <div className="md:hidden">
+              <div className="w-full h-px bg-[##1B1818]"></div>
             </div>
             {children}
           </sidebarContext.Provider>

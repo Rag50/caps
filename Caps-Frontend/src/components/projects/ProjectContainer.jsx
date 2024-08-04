@@ -8,7 +8,14 @@ import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import videoIcon from "../../assets/video/video-icon.png";
 import deleteIcon from "../../assets/icon/deleteIcon.png";
 import heroImg from "../../assets/home/heroImage1.png";
-
+import UseInput from "@/hooks/search";
+import serachIcon from "../../assets/Search2.png";
+import filterIcons from "../../assets/filter.png";
+import imagebg from "../../assets/imagebg.png";
+import { Settings } from "@mui/icons-material";
+import settingIcon from "../../assets/SettingsButton.png";
+import Lottie from "react-lottie";
+import animationData from "../../assets/exportanimation.json";
 const ProjectContainer = () => {
   const [projects, setProjects] = useState([
     {
@@ -39,7 +46,7 @@ const ProjectContainer = () => {
 
   return (
     <div className="flex flex-col items-center min-h-full">
-      <div className=" min-h-20">
+      {/* <div className=" min-h-20">
         {showDeleteSuccess && (
           <div className="flex items-center justify-center px-3">
             <div className="text-stone-900 flex gap-4 items-center font-bold py-3 px-4 rounded-lg shadow-xl">
@@ -48,22 +55,21 @@ const ProjectContainer = () => {
             </div>
           </div>
         )}
-      </div>
+      </div> */}
       <div>
         <div className="flex justify-between pt-2">
-          <div className="flex justify-between sm:justify-start items-center gap-2 min-w-[280px]">
-            <div className="font-extrabold text-2xl w-full">My Projects</div>
-            <div className=" w-full min-w-[80px]">
-              <FormControl size="small" fullWidth>
-                <InputLabel id="demo-simple-select-label">Filter</InputLabel>
-                <Select label="filter">
-                  <MenuItem value={1}>Recent</MenuItem>
-                  <MenuItem value={2}>Old</MenuItem>
-                </Select>
-              </FormControl>
+          <div className="md:hidden flex justify-between sm:justify-start items-center gap-2 min-w-[280px]">
+            <div className="w-full h-[44px]">
+              <UseInput />
+            </div>
+            <div className="rounded bg-[#F0F0F0] py-2 px-2">
+              <Image className="w-8" src={serachIcon} alt="search" />
+            </div>
+            <div className="rounded bg-[#F0F0F0] ">
+              <Image className="w-12" src={filterIcons} alt="search" />
             </div>
           </div>
-          <div className=" hidden sm:flex">
+          {/* <div className=" hidden sm:flex">
             <Link className=" w-fit h-fit" href="/upload-video">
               <Button customStyle={" text-sm "} name={"Create New"}>
                 <Image
@@ -73,10 +79,110 @@ const ProjectContainer = () => {
                 />
               </Button>
             </Link>
+          </div> */}
+        </div>
+        <div className="pt-[20px] ">
+          <h1 className="font-semibold"> Latest Edits</h1>
+        </div>
+        <div className="flex gap-4 mt-[20px]">
+          <div>
+            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
+            <div className="flex gap-12 mt-[8px]">
+              <h>Always at the...</h>
+              <Image
+                className="w-1"
+                src={settingIcon}
+                alt="search"
+                onClick={{}}
+              />
+            </div>
+          </div>
+          <div>
+            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
+            <div className="flex gap-12 mt-[8px]">
+              <h>Always at the...</h>
+
+              <Image
+                className="w-1"
+                src={settingIcon}
+                alt="search"
+                onClick={{}}
+              />
+            </div>
+          </div>
+        </div>
+        <div className="pt-[20px] mb-[20px]">
+          <h1 className="font-semibold">Previous Edits</h1>
+        </div>
+        <div className=" grid mt-[20px] grid-cols-2 pt-[14px]">
+          <div>
+            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
+            <div className="flex gap-12 mt-[8px]">
+              <h>Always at the...</h>
+
+              <Image
+                className="w-1"
+                src={settingIcon}
+                alt="search"
+                onClick={{}}
+              />
+            </div>
+          </div>
+          <div>
+            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
+            <div className="flex gap-12 mt-[8px]">
+              <h>Always at the...</h>
+
+              <Image
+                className="w-1"
+                src={settingIcon}
+                alt="search"
+                onClick={{}}
+              />
+            </div>
+          </div>
+          <div>
+            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
+            <div className="flex gap-12 mt-[8px]">
+              <h>Always at the...</h>
+
+              <Image
+                className="w-1"
+                src={settingIcon}
+                alt="search"
+                onClick={{}}
+              />
+            </div>
+          </div>
+          <div>
+            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
+            <div className="flex gap-12 mt-[8px]">
+              <h>Always at the...</h>
+
+              <Image
+                className="w-1"
+                src={settingIcon}
+                alt="search"
+                onClick={{}}
+              />
+            </div>
+          </div>
+          <div>
+            <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
+            <div className="flex gap-12 mt-[8px]">
+              <h>Always at the...</h>
+
+              <Image
+                className="w-1"
+                src={settingIcon}
+                alt="search"
+                onClick={{}}
+              />
+            </div>
           </div>
         </div>
         <div>
-          <div className="py-10">
+          {/* <div className="py-10">
             {projects.map(({ heroImage, title }, i) => (
               <React.Fragment key={i}>
                 {i !== 0 && <hr className="pt-3" />}
@@ -87,6 +193,25 @@ const ProjectContainer = () => {
                 />
               </React.Fragment>
             ))}
+          </div> */}
+        </div>
+        <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4 ">
+          <div className="flex">
+            <div className="flex w-[313px] h-[51px] justify-center items-center  py-4 px-10 bg-[#1F1F1F]  rounded-[81px]">
+              <Lottie
+                options={{
+                  loop: true,
+                  autoplay: true,
+                  animationData: animationData,
+                  rendererSettings: {
+                    preserveAspectRatio: "xMidYMid slice",
+                  },
+                }}
+                height={24}
+                width={24}
+              />
+              <h1 style={{ color: "#FFFFFF" }}>Upload new video</h1>
+            </div>
           </div>
         </div>
       </div>

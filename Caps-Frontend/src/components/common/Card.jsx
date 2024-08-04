@@ -12,9 +12,13 @@ export default function Card({
 }) {
   if (!children)
     return (
-      <div className="flex flex-col gap-7 p-10 lg:p-20 bg-tertiary rounded-2xl lg:rounded-[2.5rem] h-full" style={{height:"564px",width:"574px"}}>
+      <div className="flex flex-col gap-10 p-10 lg:p-20 bg-tertiary rounded-2xl lg:rounded-[2.5rem] h-full" 
+      // style={{height:"564px",width:"574px"}}
+      >
         {title && (
-          <h1 className="text-2xl md:text-3xl lg:text-5xl font-semibold" style={{ fontFamily: "Anton, sans-serif" }}>
+          <h1 className="text-2xl md:text-3xl lg:text-5xl font-semibold" 
+          style={{ fontFamily: "Anton, sans-serif" }}
+          >
             {title}
           </h1>
         )}
@@ -37,7 +41,7 @@ export default function Card({
     );
 
   return (
-    <div className="flex flex-col gap-10 p-10 lg:p-20 shadow-xl shadow-gray-200 rounded-3xl rounded-3xl justify-center items-center h-full">
+    <div className="flex flex-col gap-10 p-10 lg:p-20 shadow-xl shadow-gray-200 rounded-3xl  justify-center items-center h-full">
       {children}
     </div>
   );

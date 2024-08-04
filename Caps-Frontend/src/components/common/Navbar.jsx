@@ -16,6 +16,7 @@ import { getSession, signIn, signOut } from "next-auth/react";
 import { deleteCookie } from "../../utils/cookieUtil";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import { styled } from "@mui/system";
+import DownloadIcon from "@/icons/DownloadIcon";
 
 export default function Navbar() {
   const { data: session } = useSession();
@@ -205,8 +206,9 @@ export default function Navbar() {
             href=""
             className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
           >
-            <Image src={videoIcon} alt="video" className=" w-4" />
-            <span>Export</span>
+          <span>Export</span>
+            <DownloadIcon/>
+            
           </Link>
         </div>
       )}

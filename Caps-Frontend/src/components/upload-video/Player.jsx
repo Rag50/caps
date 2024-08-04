@@ -2,6 +2,8 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import videoIcon from "../../assets/video/video-icon.png";
+import floderIcon from "../../assets/icon/floderIcon2.png";
+import DownloadIcon from "@/icons/DownloadIcon";
 import Image from "next/image";
 import VideoCaptionComponents from "../../components/video/common/VideoCaptionComponents";
 import fontDella from "../../assets/video/font_della.png";
@@ -378,17 +380,16 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       );
       inputVideo = playvid;
       downloadMp4FileFromUrl(inputVideo);
-
-      // alert("Subtitles customized successfully!");
+      setShowDone(true);
     } catch {
       console.error("Error customizing subtitles:");
       setShowWelcome(false);
       alert("Failed to customize subtitles");
     } finally {
       setShowWelcome(false);
-      setShowDone(true);
     }
   };
+  const hadleUploadNewClick = async (event) => toast("Here is your toast.");
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowDone(false);
@@ -515,7 +516,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
             <ChromePicker color={color} onChange={handleChangeComplete} />
           </div>
         ) : null}
-        <div className=" w-80 sm:w-[600px] md:w-[650px] lg:w-[900px]">
+        <div className="w-[337px] sm:w-[337px] md:w-[337px] lg:w-[900px]">
           <div
             className={`md:pb-5 ${
               inputVideo ? "flex" : "hidden"
@@ -541,10 +542,14 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
             <div className=" hidden md:flex items-center gap-2">
               <Link
                 href=""
+                onClick={() => toast("My first toast")}
                 className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
               >
                 Upload new
               </Link>
+              {/* <button onClick={() => toast('My first toast')}>
+        Give me a toast
+      </button> */}
               <Link
                 href=""
                 onClick={handleExportClick}
@@ -578,22 +583,32 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
             </div>
             {
               <>
-                <div className="flex md:hidden justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2">
-                  {addOptions?.map((item, index) => (
+                {/* bottomappbar */}
+                <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4  ">
+                  <div className="w-[350px] flex gap-4">
                     <div
-                      key={index}
-                      onClick={() => handleOptionClick(item)}
-                      className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
-                        item === videoOptionSession
-                          ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
-                          : "font-medium text-stone-800"
-                      }`}
+                      className=" flex justify-around items-center gap-1 bg-[#F0F0F0] rounded-full py-2 px-2"
+                      style={{ width: "258px" }}
                     >
-                      {item}
+                      {addOptions?.map((item, index) => (
+                        <div
+                          key={index}
+                          onClick={() => handleOptionClick(item)}
+                          className={`w-24 flex justify-center rounded-full font-semibold cursor-pointer ${
+                            item === videoOptionSession
+                              ? "bg-white shadow py-1.5 px-3 rounded-full font-semibold text-stone-900"
+                              : "font-medium text-stone-800"
+                          }`}
+                        >
+                          {item}
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                    <div className="flex  justify-center items-center self-stretch py-4 px-7 bg-[#F0F0F0]  rounded-[81px]">
+                      <Image src={floderIcon} alt="video" className="w-5" />
+                    </div>
+                  </div>
                 </div>
-
                 <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
                   {videoOptionSession === "Style" ? (
                     <>
@@ -638,7 +653,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                         </div>
                       )}
 
-                      <div className="grid grid-cols-2 gap-5">
+                      <div className="grid sm:grid-cols-2 gap-5 grid-cols-3">
                         {fonts.map((font, index) => (
                           <div
                             key={index}
@@ -673,7 +688,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                           layout="responsive"
                         />
                       </div>
-                      <div className="pt-2 grid grid-cols-2 gap-5">
+                      <div className="pt-2 grid sm:grid-cols-2 gap-5 grid-cols-3">
                         {captionColors.map(({ color }, index) => (
                           <div
                             key={color}
