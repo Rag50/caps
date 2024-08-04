@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Button from "../common/Button";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,8 +8,15 @@ import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import videoIcon from "../../assets/video/video-icon.png";
 import deleteIcon from "../../assets/icon/deleteIcon.png";
 import heroImg from "../../assets/home/heroImage1.png";
+import { sidebarContext } from "@/app/layout";
+import { collection, doc, getDocs, getFirestore } from "firebase/firestore";
+import { getAuth } from 'firebase/auth';
+import { app } from '../../utils/firebaseConfig';
+const db = getFirestore(app);
+const auth = getAuth(app);
 
 const ProjectContainer = () => {
+  const [videos, setVideos] = useState([]);
   const [projects, setProjects] = useState([
     {
       heroImage: heroImg,
@@ -25,6 +32,32 @@ const ProjectContainer = () => {
     },
   ]);
   const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
+
+
+  useEffect(() => {
+    const fetchVideos = async () => {
+      try {
+        const user = auth.currentUser;
+        if (user) {
+          const userRef = doc(db, 'users', user.uid);
+          const videosCollectionRef = collection(userRef, 'videos');
+          const videosSnapshot = await getDocs(videosCollectionRef);
+          const videosList = videosSnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+          }));
+          setVideos(videosList);
+          console.log(videos, "user vids")
+        }
+
+
+      } catch (error) {
+        console.error('Error fetching videos: ', error);
+      }
+    };
+
+    fetchVideos();
+  }, []);
 
   const deleteProject = (index) => {
     const updatedProjects = [...projects];

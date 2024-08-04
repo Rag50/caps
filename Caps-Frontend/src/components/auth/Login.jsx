@@ -10,9 +10,14 @@ import { useRouter } from "next/navigation";
 import LoginFooter from "./LoginFooter";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getAuth, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { getFirestore, doc, setDoc } from 'firebase/firestore';
+import { app } from '../../utils/firebaseConfig';
+
 export default function Login({ type, api }) {
   const router = useRouter();
-
+  const auth = getAuth(app);
+  const db = getFirestore(app);
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -35,6 +40,30 @@ export default function Login({ type, api }) {
     signIn(provider, { callbackUrl: `/upload-video` });
   };
 
+  const handleSignup = async () => {
+    const provider = new GoogleAuthProvider();
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+
+      const userDoc = await setDoc(doc(db, 'users', user.uid), {
+        name: user.displayName,
+        email: user.email,
+        username: user.email.split('@')[0],
+        image: user.photoURL,
+        usertype: 'free',
+        videomins: 3,
+      });
+
+      router.push('/upload-video')
+
+    } catch (error) {
+      console.error('Error signing up with Google: ', error);
+    }
+  };
+
+
+
   return (
     <div className="flex justify-center mt-44 mx-4">
       <div className="p-7 sm:p-10 border-2 border-tertiary shadow-md shadow-gray-300 rounded-lg sm:w-[450px] md:w-[60%] lg:w-[500px]">
@@ -48,7 +77,7 @@ export default function Login({ type, api }) {
         <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
           <div className="flex justify-center">
             <button
-              onClick={() => handleSignIn("google")}
+              onClick={handleSignup}
               className="border border-[#1F87FC] rounded-full flex gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
             >
               <Image
@@ -68,3 +97,4 @@ export default function Login({ type, api }) {
     </div>
   );
 }
+
