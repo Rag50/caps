@@ -17,7 +17,7 @@ const UploadSimple = () => {
   const [videodata, setvideodata] = useState(null);
   const [raw, setraw] = useState();
   const [inputfile, setinputfile] = useState();
-  const [lang, setlang] = useState();
+  const [lang, setlang] = useState("");
 
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
@@ -31,20 +31,25 @@ const UploadSimple = () => {
   const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
   const [showProgressDialog, setShowProgressDialog] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
-  const [srt , setsrt] = useState(); 
+  const [srt, setsrt] = useState();
+  const [selectedlan, setSelectedlan] = useState("Autodetect Eng");
   const handleUpload = async (file) => {
     console.log(file);
     if (!file) return;
     setShowVideo(true);
     setShowConfirmationDialog(true);
   };
-
+  const handleRadioChange = (value) => {
+    setSelectedlan(value);
+  };
+  console.log(selectedlan);
   const confirmUpload = async () => {
     if (!file) return;
     setShowConfirmationDialog(false);
     setShowProgressDialog(true);
     const formData = new FormData();
     formData.append("video", file);
+    formData.append("SelectedLang",selectedlan)
     setLoading(true);
     console.log("function invoked");
     try {
@@ -114,6 +119,7 @@ const UploadSimple = () => {
           setShowConfirmationDialog={setShowConfirmationDialog}
           showProgressDialog={showProgressDialog}
           setShowProgressDialog={setShowProgressDialog}
+          handleRadioChange={handleRadioChange}
         />
       )}
     </div>

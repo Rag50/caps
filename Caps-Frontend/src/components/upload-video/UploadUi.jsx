@@ -6,6 +6,7 @@ import Button from "../common/Button";
 import Select from "react-select";
 import RadioPositionEnd from "../../layout/video/LanguagePopup";
 import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
+import Lottie from "react-lottie";
 import LottieAnimation from "../common/LottieAnimation";
 const UplooadUi = ({
   handleFileChange,
@@ -17,9 +18,10 @@ const UplooadUi = ({
   showProgressDialog,
   showConfirmationDialog,
   setShowConfirmationDialog,
+  handleRadioChange
 }) => {
-  const [selectedOption, setSelectedOption] = useState("");
-
+ 
+ 
   const videoStyle = {
     maxWidth: "100%",
     height: "564",
@@ -30,6 +32,7 @@ const UplooadUi = ({
     height: "564px",
     width: "317px",
   };
+
   const [count, setCount] = useState(1);
   const [isCounting, setIsCounting] = useState(true);
 
@@ -55,6 +58,8 @@ const UplooadUi = ({
       setCount(1); // Reset count
     }
   }, [showProgressDialog, count]);
+
+  
   return (
     <div className="py-5 sm:py-15 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
       {showVideo ? (
@@ -87,7 +92,7 @@ const UplooadUi = ({
                         Select Language
                       </h1>
                     </div>
-                    <RadioPositionEnd />
+                    <RadioPositionEnd onRadioChange={handleRadioChange} />
                     <Button
                       name={"Proceed"}
                       onClick={confirmUpload}
@@ -172,7 +177,7 @@ const UplooadUi = ({
         </div>
       ) : (
         <>
-          <div className="text-center space-y-1 px-3 ">
+          <div className="text-center space-y-3 px-3 ">
             <h1
               className="font-semibold text-3xl"
               style={{ fontFamily: "Anton, sans-serif" }}

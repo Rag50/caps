@@ -8,11 +8,56 @@ export default function Hero() {
   return (
     <div>
       <div className="flex justify-center">
-        <div className="bg-pink-100 py-1 px-6 rounded-l-full rounded-r-full ">
-          <div className="w-fit bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]">
-            #made by GenZ for GenZ creators
+        <div
+          className="bg-pink-100 py-1 px-6 rounded-l-full rounded-r-full overflow-hidden relative"
+          style={{ width: "193px" }}
+        >
+          <div
+            className=" flex"
+            style={{
+              animation: "slide 5s linear infinite", // Adjusted duration to increase speed
+            }}
+          >
+            <div
+              className="w-fit bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
+              style={{
+                display: "inline-block",
+                whiteSpace: "nowrap",
+                fontFamily: "Anton, sans-serif",
+              }}
+            >
+              #made by GenZ for GenZ creators
+            </div>
+            <div
+              className="w-fit bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
+              style={{
+                display: "inline-block",
+                whiteSpace: "nowrap",
+                marginLeft: "50px", // Adjust spacing as needed
+                fontFamily: "Anton, sans-serif",
+              }}
+            >
+              #made by GenZ for GenZ creators
+            </div>
           </div>
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, white 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 40%, white 100%)",
+            }}
+          ></div>
         </div>
+        <style jsx>{`
+          @keyframes slide {
+            0% {
+              transform: translateX(0%);
+            }
+            100% {
+              transform: translateX(-50%);
+            }
+          }
+        `}</style>
       </div>
 
       <div className="mt-5 ">
@@ -31,8 +76,9 @@ export default function Hero() {
             className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
             style={{ fontFamily: "Anton, sans-serif" }}
           >
-            AI Brilliance! 
-          </span><span className=" text-5xl mb-1"> ✨ </span>
+            AI Brilliance!
+          </span>
+          <span className=" text-5xl mb-1"> ✨ </span>
         </h1>
       </div>
 
