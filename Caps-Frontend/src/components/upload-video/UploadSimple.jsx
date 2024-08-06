@@ -49,7 +49,7 @@ const UploadSimple = () => {
     setShowProgressDialog(true);
     const formData = new FormData();
     formData.append("video", file);
-    formData.append("SelectedLang",selectedlan)
+    formData.append("SelectedLang", selectedlan)
     setLoading(true);
     console.log("function invoked");
     try {
