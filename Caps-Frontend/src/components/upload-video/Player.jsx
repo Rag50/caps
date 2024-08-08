@@ -6,29 +6,22 @@ import floderIcon from "../../assets/icon/floderIcon2.png";
 import DownloadIcon from "@/icons/DownloadIcon";
 import Image from "next/image";
 import VideoCaptionComponents from "../../components/video/common/VideoCaptionComponents";
-import fontDella from "../../assets/video/font_della.png";
-import fontGilroy from "../../assets/video/font_gilroy.png";
-import fontClashD from "../../assets/video/font_clashD.png";
-import fontClashG from "../../assets/video/font_clashG.png";
-import fontWorksans from "../../assets/video/font_worksans.png";
-import fontThiccboi from "../../assets/video/font_thiccboi.png";
 
-import flexi from "../../assets/video/fontsImages/1.jpg";
-import solar from "../../assets/video/fontsImages/2.jpg";
-import glitz from "../../assets/video/fontsImages/3.jpg";
-import glow from "../../assets/video/fontsImages/4.jpg";
-import frost from "../../assets/video/fontsImages/5.jpg";
-import aqua from "../../assets/video/fontsImages/6.jpg";
-import italic from "../../assets/video/fontsImages/7.jpg";
-import lush from "../../assets/video/fontsImages/8.jpg";
-import drips from "../../assets/video/fontsImages/9.jpg";
-import sunny from "../../assets/video/fontsImages/10.jpg";
-import anime from "../../assets/video/fontsImages/11.jpg";
-import rgal from "../../assets/video/fontsImages/12.jpg";
+import flexi from "../../assets/video/fontsImages/1.png";
+import solar from "../../assets/video/fontsImages/2.png";
+import glitz from "../../assets/video/fontsImages/3.png";
+import glow from "../../assets/video/fontsImages/4.png";
+import frost from "../../assets/video/fontsImages/5.png";
+import aqua from "../../assets/video/fontsImages/6.png";
+import italic from "../../assets/video/fontsImages/7.png";
+import lush from "../../assets/video/fontsImages/8.png";
+import drips from "../../assets/video/fontsImages/9.png";
+import sunny from "../../assets/video/fontsImages/10.png";
+import anime from "../../assets/video/fontsImages/11.png";
+import rgal from "../../assets/video/fontsImages/12.png";
 
 import rgbImage from "../../assets/video/rgb.png";
-import VideoPreview from "../video/videoPreview";
-import useAppStore from "@/store";
+
 import VideoWithSubtitles from "./VideoWithSubtitles";
 import styled from "styled-components";
 import { ChromePicker } from "react-color";
@@ -37,11 +30,13 @@ import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
 import doneanimation from "../../assets/doneanimation.json";
-import LottieAnimation from "../../components/common/successCaption";
-import { VideoTimeProvider } from "./VideoTimeContext";
 import useUserData from "@/hooks/useUserData";
 import { sidebarContext } from "@/app/layout";
 import { useRouter } from "next/navigation";
+import useAppStore from "@/store";
+import FontStyleComponent from "../video/common/FontStyleComp";
+import freeuserPopupImg from "../../assets/Isolation_Mode.png";
+import LockClosedIcon from "../../assets/vectoe2.png";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -68,9 +63,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     sessionStorage.getItem("videoOption") || addOptions[0]
   );
   const [styleoption, setstyleoption] = useState(
-    sessionStorage.getItem("styleoption") || adoptionsStyle[0]
+    sessionStorage.getItem("styleoption") || addoptionsStyle[0]
   );
 
+  const captionStyles = useAppStore((state) => state?.captionStyles);
+  const captionColors = useAppStore((state) => state.captionColors);
   const [selectedFont, setSelectedFont] = useState(null);
   const [color, setColor] = useState("#ffffff");
   const [selectedStyle, setSelectedStyle] = useState({
@@ -152,218 +149,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     anime,
     rgal,
   ];
-
-  const captionColors = [
-    { color: "#ffffff" },
-    { color: "#f44336" },
-    { color: "#e91e62" },
-    { color: "#9b27b0" },
-    { color: "#683ab7" },
-    { color: "#3f51b5" },
-    { color: "#2194f3" },
-    { color: "#03A9F4" },
-    { color: "#00BCD4" },
-    { color: "#009688" },
-    { color: "#4CAF50" },
-    { color: "#8BC34A" },
-    { color: "#FFEB3B" },
-    { color: "#FFC107" },
-    { color: "#FF9800" },
-    { color: "#FF5722" },
-    { color: "#795548" },
-    { color: "#9E9E9E" },
-    { color: "#607D8B" },
-    { color: "#000000" },
-  ];
-
-  const captionStyles = [
-    {
-      tempNo: 1,
-      style: {
-        color: "#FFFFFF",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Rubik One",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "400",
-        lineHeight: "normal",
-      },
-    },
-    {
-      tempNo: 2,
-      style: {
-        color: "#FFE305",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Black Han Sans",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "400",
-        lineHeight: "normal",
-      },
-    },
-    {
-      tempNo: 3,
-      style: {
-        color: "#2BFF05",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Rubik Glitch",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "400",
-        lineHeight: "normal",
-        letterSpacing: "0.72px",
-      },
-    },
-    {
-      tempNo: 4,
-      style: {
-        color: "#FFFFFF",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Montserrat",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "900",
-        lineHeight: "normal",
-      },
-    },
-    {
-      tempNo: 5,
-      style: {
-        color: "#00FFFF",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Anton",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "400",
-        lineHeight: "normal",
-        letterSpacing: "0.72px",
-      },
-    },
-    {
-      tempNo: 6,
-      style: {
-        color: "#FFFFFF",
-        fontFamily: "Work Sans",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "500",
-        lineHeight: "normal",
-        display: "inline-flex",
-        padding: "10px 15px",
-        justifyContent: "center",
-        alignItems: "center",
-        gap: "10px",
-        borderRadius: "10px",
-        background: "rgba(0, 0, 0, 0.30)",
-        backdropFilter: "blur(26px)",
-      },
-    },
-    {
-      tempNo: 7,
-      style: {
-        color: "#FFFFFF",
-        textShadow:
-          "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
-        fontFamily: "Sitara",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "700",
-        lineHeight: "normal",
-      },
-    },
-    {
-      tempNo: 8,
-      style: {
-        color: "#FFFFFF",
-        leadingTrim: "both",
-        textEdge: "cap",
-        textShadow:
-          "2.984px 2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70), 0px 5.968px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 20px rgba(141, 255, 150, 0.40), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), -2.984px -2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.83px rgba(141, 255, 150, 0.40)",
-        webkitTextStrokeWidth: "1px",
-        webkitTextStrokeColor: "#000000",
-        fontFamily: "Luckiest Guy",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "400",
-        lineHeight: "normal",
-        letterSpacing: "0.537px",
-      },
-    },
-    {
-      tempNo: 9,
-      style: {
-        color: "#FFFFFF",
-        textShadow:
-          "5px 5px 10px rgba(0, 0, 0, 0.25), 3px 4px 6.9px rgba(0, 0, 0, 0.25), 0.8px 0.8px 0px #000, 0.1px 0.1px 0px #000, 0.2px 0.2px 0px #000, 0.4px 0.4px 0px #000",
-        fontFamily: "Poppins Black",
-        fontSize: "16px",
-        fontStyle: "normal",
-        fontWeight: "900",
-        lineHeight: "normal",
-        background:
-          "linear-gradient(92deg, #0FF 4.8%, #0F0 40.47%, #FF0 50.98%, #FF000D 97.54%)",
-        backgroundClip: "text",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-      },
-    },
-    {
-      tempNo: 10,
-      style: {
-        color: "#FFE23B",
-        textShadow:
-          "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
-        fontFamily: "Bangers",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "400",
-        lineHeight: "normal",
-      },
-    },
-    {
-      tempNo: 11,
-      style: {
-        display: "inline-flex",
-        padding: "10px 18px",
-        justifyContent: "center",
-        alignItems: "center",
-        gap: "10px",
-        color: "#EBFF05",
-        fontFamily: "Varela",
-        fontSize: "37.415px",
-        fontStyle: "normal",
-        fontWeight: "500",
-        lineHeight: "normal",
-        borderRadius: "10px",
-        background: "rgba(0, 0, 0, 0.30)",
-        backdropFilter: "blur(26px)",
-      },
-    },
-    {
-      tempNo: 12,
-      style: {
-        color: "#FFFFFF",
-        textShadow:
-          "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
-        fontFamily: "Cinzel",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "700",
-        lineHeight: "normal",
-        backdropFilter: "blur(7px)",
-      },
-    },
-  ];
-
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 110 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 20);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
+  const [showfreepopup, setshowfreepopup] = useState(true);
+  const [showExportpopup, setshowExportpopup] = useState(false);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
     const scaleMax = isMobile ? 280 : 480;
@@ -375,7 +166,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     const SizeValue = (fontsizeslidervalue / 100) * 42;
     setFontsize(SizeValue);
   };
+  console.log("userdata in player", userData);
+  const handleExportPopup = ({}) => {
+    setshowExportpopup(true);
+  };
   const handleExportClick = async (event) => {
+    setshowExportpopup(false);
     setShowWelcome(true);
     event.preventDefault();
     const xPosition = "45.6";
@@ -471,8 +267,105 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     }
   };
 
+  const handelePopupForFreeuser = ({}) => {
+    setshowfreepopup(false);
+  };
+  const handlwnavigationtoPricing = ({}) => {
+    setshowfreepopup(true);
+  };
+
   return (
     <div>
+      {showExportpopup && (
+        <div>
+          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+            <div class="w-[346px] h-[286px] rounded-[14px] bg-white shadow-md p-5 z-50">
+              <div className=" flex flex-col items-center">
+                <div className="flex gap-3.5 items-center mt-5 text-sm"></div>
+                <div className="flex flex-col items-center mt-5 w-full">
+                  <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
+                    Your video will be stored for 24 hours in your folders so
+                    you can make any edits later.
+                  </div>
+                </div>
+
+                <div className="flex gap-3.5 items-center mt-5 text-sm">
+                  <button onClick={handleExportClick}>
+                    <div className="self-stretch px-4 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
+                      Save & Export
+                    </div>
+                  </button>
+                  <button onClick={handleExportClick}>
+                    <div className="self-stretch px-4 py-3 my-auto font-semibold text-center text-white bg-black rounded-[32px] w-[135px]">
+                      Export Anyway
+                    </div>
+                  </button>
+                </div>
+                <div class="flex items-center justify-center bg-blue-100 text-blue-900 font-[12px] rounded-lg p-1 mt-1">
+                  <svg
+                    class="w-6 h-6 mr-3 text-blue-500"
+                    fill="currentColor"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M9 2a7 7 0 100 14A7 7 0 009 2zm1 10H8V8h2v4zm0 2H8v-2h2v2z" />
+                  </svg>
+                  <span>
+                    This video includes a watermark. To remove it, switch to{" "}
+                    <a
+                      href="#"
+                      class="text-blue-500 font-semibold hover:underline"
+                    >
+                      CapsAI Premium
+                    </a>
+                    .
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {showfreepopup && (
+        <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+          <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+          <div class="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
+            <div className=" flex flex-col items-center">
+              <Image src={freeuserPopupImg} width={100} height={90} />
+              <div className="flex flex-col items-center mt-5 w-full">
+                <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
+                  <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
+                    Unlock with CapsAI Premium
+                  </div>
+                  <div className="mt-3.5 text-sm text-center text-black">
+                    Plans starting at just Rs{" "}
+                    <span className="text-lg font-semibold text-black">
+                      29{" "}
+                    </span>
+                    no monthly <br />
+                    subscription burden Pay as you Go!
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex gap-3.5 items-center mt-5 text-sm">
+                <button onClick={handelePopupForFreeuser}>
+                  <div className="gap-1.5 self-stretch px-10 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
+                    Use free
+                  </div>
+                </button>
+                <button>
+                  <div className="gap-1.5 self-stretch px-6 py-3 my-auto font-semibold text-center text-white bg-black rounded-[32px] w-[135px]">
+                    Get Premium
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showWelcome && (
         <div className="min-h-8 sm:min-h-12 mb-5">
           <div className="flex justify-center rounded-full ">
@@ -585,12 +478,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
               >
                 Upload new
               </Link>
-              {/* <button onClick={() => toast('My first toast')}>
-        Give me a toast
-      </button> */}
               <Link
                 href=""
-                onClick={handleExportClick}
+                onClick={handleExportPopup}
                 className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
               >
                 <Image src={videoIcon} alt="video" className=" w-4" />
@@ -642,17 +532,19 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                         </div>
                       ))}
                     </div>
-                    <div className="flex  justify-center items-center self-stretch py-4 px-7 bg-[#F0F0F0]  rounded-[81px]">
-                      <Image src={floderIcon} alt="video" className="w-5" />
+                    <div className="flex  justify-center items-center m-1 py-2 px-7 bg-[#000000]  rounded-[22px]">
+                      <DownloadIcon />
                     </div>
                   </div>
                 </div>
                 <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
+                  {/* pop up for the free user  */}
+
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
                       <div className="flex gap-2 bg-[#F6F6F6] rounded-full py-2 px-2 w-42 item-center">
-                        {adoptionsStyle.map((item, index) => (
+                        {addoptionsStyle.map((item, index) => (
                           <div
                             key={index}
                             onClick={() => handleOptionchangeforstyle(item)}
@@ -691,18 +583,38 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                         </div>
                       )}
 
-                      <div className="grid sm:grid-cols-2 gap-5 grid-cols-3">
+                      <div className="grid sm:grid-cols-2 gap-1 grid-cols-3">
                         {fonts.map((font, index) => (
                           <div
                             key={index}
-                            className={`w-26 cursor-pointer border-4 p-0.5 rounded-md ${
+                            className={`cursor-pointer p-0.5 rounded-md ${
                               selectedFont === index
                                 ? "border-stone-900"
                                 : "border-white"
                             }`}
                             onClick={() => handleFontClick(index)}
                           >
-                            <Image src={font} alt={`font${index}`} />
+                            <Image
+                              src={font}
+                              alt={`font${index}`}
+                              className="w-28 h-12 sm:w-36 sm:h-16 object-cover"
+                            />
+
+                            {/* <div className="relative w-28 h-12 sm:w-36 sm:h-16">
+                              <Image
+                                src={font}
+                                alt={`font${index}`}
+                                className="w-28 h-12 sm:w-36 sm:h-16 object-cover"
+                              />
+                              {userData.usertype === "free" &&
+                                index >= fonts.length - 6 && (
+                                  <Image
+                                    src={LockClosedIcon}
+                                    alt={`font${index}`}
+                                    className="absolute "
+                                  />
+                                )}
+                            </div> */}
                           </div>
                         ))}
                       </div>
@@ -741,18 +653,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                     </div>
                   ) : (
                     <>
-                      {/* {captions?.map((caption, index) => (
-                        <VideoCaptionComponents
-                          key={index}
-                          indexValue={index}
-                          setCurrentCaption={setCurrentCaption}
-                          current={currentCaption}
-                          item={caption}
-                          handleEdit={(newValue) => handleEdit(index, newValue)}
-                          addCaption={() => handleAdd(index)}
-                          deleteCaption={() => handleDelete(index)} // Pass the deleteCaption function
-                        />
-                      ))} */}
                       <div className="overflow-y-auto max-h-[500px]"></div>
                       {captions?.map((caption, index) => (
                         <VideoCaptionComponents
@@ -781,6 +681,5 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
 };
 
 export default Player;
-
 const addOptions = ["Captions", "Style", "Shade"];
-const adoptionsStyle = ["Position", "Font Size"];
+const addoptionsStyle = ["Position", "Font Size"];

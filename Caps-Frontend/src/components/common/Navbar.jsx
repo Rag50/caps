@@ -121,8 +121,47 @@ export default function Navbar() {
                 <Link href="/dashboard" className="text-secondary ">
                   Dashboard
                 </Link>
-                <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
-                  <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]"> C</div>
+                {/* <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
+                  <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
+                    {" "}
+                    C
+                  </div>
+                  <IoIosArrowDown className=" text-stone-600" />
+                </div> */}
+                <div
+                  className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
+                  onClick={handleClickLogoutBtn}
+                >
+                  {userData ? (
+                    <>
+                      <div className="pt-1 px-2 rounded-full">
+                        <Image
+                          width={"32"}
+                          height={"32"}
+                          src={userData.image}
+                          objectFit="true"
+                          alt="edit"
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <div className=" font-semibold py-1 px-2 text-white rounded-full ">
+                      <h1> C </h1>{" "}
+                    </div>
+                  )}
+                  {userData ? (
+                    userData.usertype === "free" ? (
+                      <div className="font-semibold px-2 text-[#3FB81B] rounded-full bg-[#E8FFE7] ">
+                        Free
+                      </div>
+                    ) : (
+                      <div className="font-semibold px-2 py-1 text-[#FFFFFF] rounded-full bg-[#D100D5] ">
+                        Premium
+                      </div>
+                    )
+                  ) : (
+                    "erfs "
+                  )}
                   <IoIosArrowDown className=" text-stone-600" />
                 </div>
               </>
@@ -168,37 +207,37 @@ export default function Navbar() {
                 >
                   {userData ? (
                     <>
-                      <div className="pt-1 px-2 rounded-full">
+                      <div className="px-1">
                         <Image
-                          width={"20"}
-                          height={"20"}
+                          width={"25"}
+                          height={"25"}
                           src={userData.image}
                           alt="edit"
+                          className="rounded-full object-cover"
                         />
                       </div>
                     </>
                   ) : (
                     <div className=" font-semibold py-1 px-2 text-white rounded-full ">
-                      <h1>C</h1>{" "}
+                      <h1> C </h1>{" "}
                     </div>
                   )}
                   {userData ? (
                     userData.usertype === "free" ? (
-                      <div className="font-semibold px-2 text-[#3FB81B] rounded-full bg-[#E8FFE7] ">
+                      <div className="font-semibold px-2 text-[#3FB81B] rounded-full bg-[#E8FFE7] font-[12px] ">
                         Free
                       </div>
                     ) : (
-                      " "
+                      <div className="font-semibold px-2 font-[12px] text-[#D100D5] rounded-full bg-[#E8FFE7] ">
+                        Primium
+                      </div>
                     )
                   ) : (
-                    " "
+                    "erfs "
                   )}
                   <IoIosArrowDown className=" text-stone-600" />
                 </div>
-                {/*                   <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[##FB81B]">
-                    C
-                  </div>
- */}
+
                 <BasePopup id={id} open={open} anchor={anchor}>
                   <div className=" flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
                     <div className=" border-b border-b-stone-300 py-3">
@@ -263,13 +302,13 @@ export default function Navbar() {
           >
             Upload new
           </Link>
-          <Link
+          {/* <Link
             href=""
             className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
           >
             <span>Export</span>
             <DownloadIcon />
-          </Link>
+          </Link> */}
         </div>
       )}
 

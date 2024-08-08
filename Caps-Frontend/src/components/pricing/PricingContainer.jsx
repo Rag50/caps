@@ -29,7 +29,7 @@ const PricingContainer = () => {
             isbuissness={false}
           />
           <Plan plandata={planData} />
-          <PricingPlanTrialBussiness
+          {/* <PricingPlanTrialBussiness
             plan={planData[1].plan}
             price={planData[1].price}
             delay={planData[1].delay}
@@ -38,7 +38,7 @@ const PricingContainer = () => {
             isCreator={planData[1].isCreator}
             isMonthlyPlan={planData[1].isMonthly}
             isbuissness={true}
-          />
+          /> */}
         </div>
       </div>
 

@@ -1,11 +1,17 @@
-import React from "react";
+
 import editImage from "../../assets/projects/edit-img.png";
 import downloadImage from "../../assets/projects/download-img.png";
 import deleteImage from "../../assets/projects/delete-img.png";
 import Image from "next/image";
 import settingIcon from "../../assets/SettingsButton.png";
 import imagebg from "../../assets/imagebg.png";
-const Project = ({ heroImage, title, onDelete, videoUrl }) => {
+import React, { useContext, useEffect, useState } from "react";
+const Project = ({ heroImage, title, onclickbtn, videoUrl }) => {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const toggleDropdown = () => {
+    setDropdownOpen(!dropdownOpen);
+  };
   return (
     <div>
       <Image className="w-[165px] h-[136px]" src={imagebg} alt="search" />
@@ -14,11 +20,35 @@ const Project = ({ heroImage, title, onDelete, videoUrl }) => {
         <video src={`${videoUrl}"#t=5"`}></video>
       </div> */}
 
-      <div className="flex gap-12 mt-[8px]">
-        <h>Always at the...</h>
-        <Image className="w-1" src={settingIcon} alt="search" onClick={{}} />
+      <div className="flex p-1 mt-[8px] lex flex-col h-[32px]">
+        <div className="flex flex-row justify-between items-center">
+          <div className="text-gray-800  font-[14px]">Always at the...</div>
+          <Image
+            className="w-1"
+            src={settingIcon}
+            alt="search"
+            onClick={toggleDropdown}
+          />
+        </div>
+        <div className="text-gray-600 text-sm">07.08.2024</div>
       </div>
+      {dropdownOpen && (
+        <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
+          <ul>
+            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+              Option 1
+            </li>
+            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+              Option 2
+            </li>
+            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
+              Option 3
+            </li>
+          </ul>
+        </div>
+      )}
     </div>
+
     // <div className="flex gap-2 pb-3">
     //   <div className="flex justify-between items-center gap-6">
     //     <div>

@@ -2,12 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import UploadUi from "./UploadUi";
 import Player from "./Player";
-import { useSession } from "next-auth/react";
-import LottieAnimation from "../common/LottieAnimation";
-// ../../components/common/LottieAnimation
-import LanguagePopup from "../../layout/video/LanguagePopup";
-import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
-import SubtitleCustomizer from "./ SubtitleCustomizer";
+
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);

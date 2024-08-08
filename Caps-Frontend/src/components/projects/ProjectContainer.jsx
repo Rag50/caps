@@ -21,6 +21,8 @@ import { collection, doc, getDocs, getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
 import Project from "./Projects";
+import Skeleton from "react-loading-skeleton";
+import folderIcon from "../../assets/FolderIcon.png";
 const db = getFirestore(app);
 const auth = getAuth(app);
 
@@ -41,6 +43,8 @@ const ProjectContainer = () => {
     },
   ]);
   const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [showSkeleton, setShowSkeleton] = useState(true);
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -60,11 +64,21 @@ const ProjectContainer = () => {
         }
       } catch (error) {
         console.error("Error fetching videos: ", error);
+      } finally {
+        setLoading(false);
       }
     };
 
-    fetchVideos();
+    // Show skeleton loader for 2 seconds before starting API call
+    const timer = setTimeout(() => {
+      setShowSkeleton(false);
+      fetchVideos();
+    }, 2000);
+
+    // Clear the timer if the component is unmounted
+    return () => clearTimeout(timer);
   }, []);
+
   useEffect(() => {
     console.log(videos, "user vids");
   }, [videos]);
@@ -93,7 +107,7 @@ const ProjectContainer = () => {
         )}
       </div> */}
       <div>
-        <div className="flex justify-between pt-2">
+        <div className="flex justify-between pt-2 mt-[10px]">
           <div className="md:hidden flex justify-between sm:justify-start items-center gap-2 min-w-[280px]">
             <div className="w-full h-[44px]">
               <UseInput />
@@ -106,46 +120,136 @@ const ProjectContainer = () => {
             </div>
           </div>
         </div>
-        <div className="pt-[20px] ">
-          <h1 className="font-semibold"> Latest Edits</h1>
-        </div>
-        <div className="flex gap-4 mt-[20px] grid  grid-cols-2 rounded-full">
-          {videos.slice(0, 2).map((video) => (
-            <div key={video.id}>
-              <Project videoUrl={video.videoUrl} />
-            </div>
-          ))}
-        </div>
-        <div className="pt-[20px] mb-[20px]">
-          <h1 className="font-semibold">Previous Edits</h1>
-        </div>
-        <div className=" grid mt-[20px] grid-cols-2 pt-[14px]">
-          {videos.slice(2).map((video) => (
-            <div key={video.id}>
-              <Project videoUrl={video.videoUrl} />
-            </div>
-          ))}
-        </div>
 
-        <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4 ">
-          <div className="flex">
-            <div className="flex w-[313px] h-[51px] justify-center items-center  py-4 px-10 bg-[#1F1F1F]  rounded-[81px]">
-              <Lottie
-                options={{
-                  loop: true,
-                  autoplay: true,
-                  animationData: animationData,
-                  rendererSettings: {
-                    preserveAspectRatio: "xMidYMid slice",
-                  },
-                }}
-                height={24}
-                width={24}
-              />
-              <h1 style={{ color: "#FFFFFF" }}>Upload new video</h1>
+        {/* start */}
+
+        {videos === null ? (
+          <>
+            <div class="w-[332px] h-[308px] rounded-[14px] border-[1px] border-[#D5D5D5] bg-white shadow-md p-5 z-50 mt-[10px]">
+              <div className=" flex flex-col items-center">
+                <Image src={folderIcon} width={100} height={90} />
+                <div className="flex flex-col items-center mt-5 w-full">
+                  <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
+                    {/* <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
+                      Unlock with CapsAI Premium
+                    </div> */}
+                    <div className="mt-4 text-center text-[#6B6B6B] font-[20px]">
+                      Seems like you have no videos in your folder
+                      <br />
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 bg-[#1F1F1F] rounded-full"
+                  style={{
+                    background: "#1F1F1F",
+                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                  }}
+                >
+                  <div className="">
+                    <Lottie
+                      options={{
+                        loop: true,
+                        autoplay: true,
+                        animationData: animationData,
+                        rendererSettings: {
+                          preserveAspectRatio: "xMidYMid slice",
+                        },
+                      }}
+                      height={24}
+                      width={24}
+                    />
+                  </div>
+
+                  <h1 className="text-white ml-2">Upload New video</h1>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </>
+        ) : (
+          <>
+            {" "}
+            <div className="mt-[10px]">
+              <div className="pt-[20px]">
+                <h1 className="font-semibold"> Latest Edits</h1>
+              </div>
+
+              <div className="flex gap-4 mt-[20px] grid grid-cols-2 rounded-full">
+                {showSkeleton
+                  ? [1, 2].map((_, index) => (
+                      <div key={index} className="w-[165px] h-[136px]">
+                        <Skeleton
+                          height="100%"
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            background:
+                              "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                          }}
+                        />
+                      </div>
+                    ))
+                  : videos.slice(0, 2).map((video) => (
+                      <div key={video.id}>
+                        <Project videoUrl={video.videoUrl} />
+                      </div>
+                    ))}
+              </div>
+              <div className="pt-[20px] mb-[20px]">
+                <h1 className="font-semibold">Previous Edits</h1>
+              </div>
+              <div className="grid mt-[20px] grid-cols-2 pt-[14px]">
+                {showSkeleton
+                  ? [1, 2].map((_, index) => (
+                      <div key={index} className="w-[165px] h-[136px]">
+                        <Skeleton
+                          height="100%"
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            background:
+                              "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                          }}
+                        />
+                      </div>
+                    ))
+                  : videos.slice(2).map((video) => (
+                      <div key={video.id}>
+                        <Project videoUrl={video.videoUrl} />
+                      </div>
+                    ))}
+              </div>
+              <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4">
+                <div
+                  className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 bg-[#1F1F1F] rounded-full"
+                  style={{
+                    background: "#1F1F1F",
+                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                  }}
+                >
+                  <div className="">
+                    <Lottie
+                      options={{
+                        loop: true,
+                        autoplay: true,
+                        animationData: animationData,
+                        rendererSettings: {
+                          preserveAspectRatio: "xMidYMid slice",
+                        },
+                      }}
+                      height={24}
+                      width={24}
+                    />
+                  </div>
+
+                  <h1 className="text-white ml-2">Upload New video</h1>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* ENd */}
       </div>
       <div className="flex justify-center items-center place-items-end h-full mt-5 gap-5 text-sm font-light">
         <Link
