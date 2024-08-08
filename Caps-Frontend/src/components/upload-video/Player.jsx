@@ -176,7 +176,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     event.preventDefault();
     const xPosition = "45.6";
     const yPosition = position.y;
-    const font = "Arial";
+    const font = selectedStyle;
     const uid = user?.uid;
     let userdata;
     if (userData) {

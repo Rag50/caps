@@ -31,7 +31,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
           "--ListItemDecorator-size": "20px",
         }}
       >
-        {["Autodetect Eng", "English", " हिंदी"].map((item, index) => (
+        {["Autodetect", "English", "Hindi"].map((item, index) => (
           <ListItem
             variant=""
             key={item}
