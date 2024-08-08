@@ -1,8 +1,15 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import UploadUi from "./UploadUi";
 import Player from "./Player";
-
+import { useSession } from "next-auth/react";
+import LottieAnimation from "../common/LottieAnimation";
+// ../../components/common/LottieAnimation
+import LanguagePopup from "../../layout/video/LanguagePopup";
+import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
+import SubtitleCustomizer from "./ SubtitleCustomizer";
+import { sidebarContext } from "@/app/layout";
+import useUserData from "@/hooks/useUserData";
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
@@ -28,6 +35,11 @@ const UploadSimple = () => {
   const [showVideo, setShowVideo] = useState(false);
   const [srt, setsrt] = useState();
   const [selectedlan, setSelectedlan] = useState("Autodetect Eng");
+  const { setOpen, loggedIn, setLoggedIn, user } =
+    useContext(sidebarContext);
+  console.log(user, "upload simple");
+  const { userData, error } = useUserData(user?.uid);
+  console.log(userData, "upload simple");
   const handleUpload = async (file) => {
     console.log(file);
     if (!file) return;
@@ -45,6 +57,11 @@ const UploadSimple = () => {
     const formData = new FormData();
     formData.append("video", file);
     formData.append("SelectedLang", selectedlan)
+    if (userData) {
+      let userdata = JSON.stringify(userData);
+      formData.append("userdata", userdata)
+      formData.append("uid", user?.uid)
+    }
     setLoading(true);
     console.log("function invoked");
     try {
