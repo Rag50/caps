@@ -202,7 +202,7 @@ export default function Navbar() {
                   Dashboard
                 </Link>
                 <div
-                  className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
+                  className=" flex items-center gap-1 border border-stone-300 p-1 rounded-full cursor-pointer"
                   onClick={handleClickLogoutBtn}
                 >
                   {userData ? (
@@ -248,10 +248,106 @@ export default function Navbar() {
                         <span className=" text-stone-600">mins remaining</span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                        <div
-                          className="bg-[#00BE13] h-2 rounded-full"
-                          style={{ width: `70%` }}
-                        ></div>
+                        {userData ? (
+                          userData.videomins === 0 && (
+                            <>
+                              <div
+                                className="bg-[#00BE13] h-2 rounded-full"
+                                style={{ width: `0%` }}
+                              ></div>
+                            </>
+                          )
+                        ) : (
+                          <>
+                            <div
+                              className="bg-[#00BE13] h-2 rounded-full"
+                              style={{ width: `0%` }}
+                            ></div>
+                          </>
+                        )}
+                        {userData ? (
+                          userData.videomins === 1 && (
+                            <>
+                              <div
+                                className="bg-[#00BE13] h-2 rounded-full"
+                                style={{ width: `33%` }}
+                              ></div>
+                            </>
+                          )
+                        ) : (
+                          <>
+                            <div
+                              className="bg-[#00BE13] h-2 rounded-full"
+                              style={{ width: `0%` }}
+                            ></div>
+                          </>
+                        )}
+                        {userData ? (
+                          userData.videomins === 2 && (
+                            <>
+                              <div
+                                className="bg-[#00BE13] h-2 rounded-full"
+                                style={{ width: `67%` }}
+                              ></div>
+                            </>
+                          )
+                        ) : (
+                          <>
+                            <div
+                              className="bg-[#00BE13] h-2 rounded-full"
+                              style={{ width: `0%` }}
+                            ></div>
+                          </>
+                        )}
+                        {userData ? (
+                          userData.videomins === 3 && (
+                            <>
+                              <div
+                                className="bg-[#00BE13] h-2 rounded-full"
+                                style={{ width: `100%` }}
+                              ></div>
+                            </>
+                          )
+                        ) : (
+                          <>
+                            <div
+                              className="bg-[#00BE13] h-2 rounded-full"
+                              style={{ width: `0%` }}
+                            ></div>
+                          </>
+                        )}
+                        {/* {userData.videomins === 1 && (
+                          <>
+                            <div
+                              className="bg-[#00BE13] h-2 rounded-full"
+                              style={{ width: `33%` }}
+                            ></div>
+                          </>
+                        )}
+                        {userData.videomins === 2 && (
+                          <>
+                            <div
+                              className="bg-[#00BE13] h-2 rounded-full"
+                              style={{ width: `67%` }}
+                            ></div>
+                          </>
+                        )}
+                        {userData.videomins === 3 && (
+                          <>
+                            <div
+                              className="bg-[#00BE13] h-2 rounded-full"
+                              style={{ width: `100%` }}
+                            ></div>
+                          </>
+                        )}
+                        {userData.videomins === 0 && (
+                          <>
+                            <div
+                              className="bg-[#00BE13] h-2 rounded-full"
+                              style={{ width: `0%` }}
+                            ></div>
+                          </>
+                        )} */}
                       </div>
                     </div>
                     <button

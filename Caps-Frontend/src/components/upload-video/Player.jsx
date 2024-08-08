@@ -153,7 +153,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 20);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
-  const [showfreepopup, setshowfreepopup] = useState(true);
+  const [showfreepopup, setshowfreepopup] = useState(false);
   const [showExportpopup, setshowExportpopup] = useState(false);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
