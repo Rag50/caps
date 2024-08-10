@@ -170,14 +170,24 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
     const SizeValue = (fontsizeslidervalue / 100) * 42;
     setFontsize(SizeValue);
   };
+  const handelExportType = (condition) => {
+    console.log("IN IT")
+    console.log(condition, "COND");
+    if (condition) {
+      handleExportClick(true)
+    } else {
+      handleExportClick(false)
+    }
+  }
   console.log("userdata in player", userData);
   const handleExportPopup = ({}) => {
     setshowExportpopup(true);
   };
-  const handleExportClick = async (event) => {
+  const handleExportClick = async (saveCond) => {
     setshowExportpopup(false);
     setShowWelcome(true);
-    event.preventDefault();
+    let save = saveCond;
+    // event.preventDefault();
     const xPosition = "45.6";
     const yPosition = position.y;
     const font = selectedStyle;
@@ -206,6 +216,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
           yPosition,
           userdata,
           uid,
+          save
         }
       );
 
@@ -300,12 +311,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
                 </div>
 
                 <div className="flex gap-3.5 items-center mt-5 text-sm">
-                  <button onClick={handleExportClick}>
+                  <button onClick={() => handelExportType(true)}>
                     <div className="self-stretch px-4 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
                       Save & Export
                     </div>
                   </button>
-                  <button onClick={handleExportClick}>
+                  <button onClick={() => handelExportType(false)}>
                     <div className="self-stretch px-4 py-3 my-auto font-semibold text-center text-white bg-black rounded-[32px] w-[135px]">
                       Export Anyway
                     </div>
