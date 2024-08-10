@@ -37,6 +37,9 @@ import useAppStore from "@/store";
 import FontStyleComponent from "../video/common/FontStyleComp";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 import LockClosedIcon from "../../assets/vectoe2.png";
+import toast from "react-hot-toast";
+import CustomToast from "./common/toast";
+import SuccessToast from "./common/donetoast";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -50,6 +53,7 @@ const Slider = styled.input`
 `;
 
 const Player = ({ transcriptions, inputVideo, srt, raw }) => {
+  console.log("transcriptions",transcriptions);
   const [captions, setCaptions] = useState(transcriptions || captionsData);
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -187,6 +191,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       return;
     }
     let srtUrl = srt;
+    // Show a loading toast
+    const loadingToast = toast.custom(<CustomToast />);
     try {
       const response = await axios.post(
         "https://prod.capsaibackend.top/api/change-style",
@@ -214,13 +220,16 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
       );
       inputVideo = playvid;
       downloadMp4FileFromUrl(inputVideo);
+      toast.custom(<SuccessToast />);
       setShowDone(true);
     } catch {
       console.error("Error customizing subtitles:");
       setShowWelcome(false);
+      toast.error("Failed to customize subtitles");
       alert("Failed to customize subtitles");
     } finally {
       setShowWelcome(false);
+      toast.dismiss(loadingToast);
     }
   };
   const hadleUploadNewClick = async (event) => toast("Here is your toast.");
@@ -501,6 +510,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
               <VideoWithSubtitles
                 videoUrl={inputVideo}
                 srtUrl={srt}
+                captions={captions}
                 style={selectedStyle}
                 color={color}
                 position={position}

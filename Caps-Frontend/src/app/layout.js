@@ -14,10 +14,9 @@ import Link from "next/link";
 import logoMenu from "../assets/common/logo_menu.png";
 import Image from "next/image";
 import logoutArrow from "../assets/icon/logoutArrow.png";
-import { Toaster, toast } from "sonner";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { app } from "../utils/firebaseConfig";
-
+import { Toaster } from "react-hot-toast";
 const inter = Inter({ subsets: ["latin"] });
 
 // Removed Export For Using State
@@ -86,6 +85,8 @@ export default function RootLayout({ children, pageProps }) {
               setVideo,
             }}
           >
+            {" "}
+            <Toaster />
             <div
               className={`md:hidden fixed top-0 ${
                 open ? " visible" : "-translate-x-[50rem] invisible"

@@ -10,12 +10,14 @@ const VideoWithSubtitles = ({
   srtUrl,
   style,
   color,
+  captions,
   position,
   fontsize,
   onProgress,
 }) => {
-  console.log(fontsize);
-  console.log(videoUrl , srtUrl , "Srt oyeeeeeeee")
+  // console.log(fontsize);
+  // console.log(videoUrl, srtUrl, "Srt oyeeeeeeee");
+  console.log("srt for videoPlayer", captions);
   // videoUrl = `https://prod.capsaibackend.top/${videoUrl}`;
   // videoUrl = `http://localhost:3000/${videoUrl}`;
   // srtUrl = srtUrl.replace(

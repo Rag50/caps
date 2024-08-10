@@ -11,7 +11,7 @@ export default function Hero() {
       <div className="flex justify-center">
         <div
           className="bg-pink-100 py-1 px-6 rounded-l-full rounded-r-full overflow-hidden relative"
-          style={{ width: "300px",fontFamily: "Anton, sans-serif" }}
+          style={{ width: "300px", }}
         >
           <div
             className=" flex"
@@ -23,7 +23,7 @@ export default function Hero() {
             <div
               className="w-fit bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
               style={{
-                display: "inline-block", 
+                display: "inline-block", fontFamily: "Anton, sans-serif"
               }}
             >
               #made by GenZ for GenZ creators #made by GenZ for GenZ creators

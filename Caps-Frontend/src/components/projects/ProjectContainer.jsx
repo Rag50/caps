@@ -95,29 +95,44 @@ const ProjectContainer = () => {
   };
 
   return (
-    <div className="flex flex-col items-center min-h-full">
-      {/* <div className=" min-h-20">
-        {showDeleteSuccess && (
-          <div className="flex items-center justify-center px-3">
-            <div className="text-stone-900 flex gap-4 items-center font-bold py-3 px-4 rounded-lg shadow-xl">
-              <Image src={deleteIcon} className=" mb-1" alt="delete" />
-              <p>Project Deleted successfully</p>
-            </div>
-          </div>
-        )}
-      </div> */}
-      <div>
-        <div className="flex justify-between pt-2 mt-[10px]">
-          <div className="md:hidden flex justify-between sm:justify-start items-center gap-2 min-w-[280px]">
-            <div className="w-full h-[44px]">
-              <UseInput />
-            </div>
+    <div className="flex flex-col md:items-start  items-center min-h-full md:mt-[65px] sm:ml-[165px] sm:mr-[164px] ">
+      <div className="  justify-start items-center">
+        {/* search bar  */}
+        <div className="flex justify-between items-center min-w-[280px]">
+          <div className="flex justify-start sm:justify-start items-center gap-2 ">
+            <input
+              className="md:w-[457px] w-full h-[44px] bg-[#FFFFFF] border-2 border-[#D4D4D4] text-gray-700 p-2 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
+              placeholder="Search..."
+            />
+
             <div className="rounded bg-[#F0F0F0] py-2 px-2">
               <Image className="w-8" src={serachIcon} alt="search" />
             </div>
             <div className="rounded bg-[#F0F0F0] ">
               <Image className="w-12" src={filterIcons} alt="search" />
             </div>
+          </div>
+          <div
+            className="hidden md:flex w-[313px] h-[51px] justify-center items-center py-4 px-12 bg-[#1F1F1F] rounded-full "
+            style={{
+              background: "#1F1F1F",
+              boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+            }}
+          >
+            <Lottie
+              options={{
+                loop: true,
+                autoplay: true,
+                animationData: animationData,
+                rendererSettings: {
+                  preserveAspectRatio: "xMidYMid slice",
+                },
+              }}
+              height={24}
+              width={24}
+            />
+
+            <h1 className="text-white ml-2">Upload New video</h1>
           </div>
         </div>
 
@@ -170,11 +185,9 @@ const ProjectContainer = () => {
           <>
             {" "}
             <div className="mt-[10px]">
-              <div className="pt-[20px]">
-                <h1 className="font-semibold"> Latest Edits</h1>
-              </div>
+              <h1 className="font-semibold pt-[20px]"> Latest Edits</h1>
 
-              <div className="flex gap-4 mt-[20px] grid grid-cols-2 rounded-full">
+              <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
                 {showSkeleton
                   ? [1, 2].map((_, index) => (
                       <div key={index} className="w-[165px] h-[136px]">
@@ -195,10 +208,8 @@ const ProjectContainer = () => {
                       </div>
                     ))}
               </div>
-              <div className="pt-[20px] mb-[20px]">
-                <h1 className="font-semibold">Previous Edits</h1>
-              </div>
-              <div className="grid mt-[20px] grid-cols-2 pt-[14px]">
+              <h1 className="font-semibold pt-[40px]"> Previous Edits</h1>
+              <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
                 {showSkeleton
                   ? [1, 2].map((_, index) => (
                       <div key={index} className="w-[165px] h-[136px]">
@@ -213,8 +224,8 @@ const ProjectContainer = () => {
                         />
                       </div>
                     ))
-                  : videos.slice(2).map((video) => (
-                      <div key={video.id}>
+                  : videos.slice(0).map((video) => (
+                      <div key={video.id} className="mt-[20px]">
                         <Project videoUrl={video.videoUrl} />
                       </div>
                     ))}
@@ -248,10 +259,9 @@ const ProjectContainer = () => {
             </div>
           </>
         )}
-
-        {/* ENd */}
       </div>
-      <div className="flex justify-center items-center place-items-end h-full mt-5 gap-5 text-sm font-light">
+      {/* ENd */}
+      <div className="flex justify-center items-center place-items-end h-full mt-10 gap-5 text-sm font-light">
         <Link
           href={"/terms-and-conditions"}
           className="hover:text-secondary duration-300"
