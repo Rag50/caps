@@ -52,7 +52,7 @@ const Slider = styled.input`
   width: 100%;
 `;
 
-const Player = ({ transcriptions, inputVideo, srt, raw }) => {
+const Player = ({ transcriptions, inputVideo, srt, raw ,key }) => {
   console.log("transcriptions",transcriptions);
   const [captions, setCaptions] = useState(transcriptions || captionsData);
   const [currentCaption, setCurrentCaption] = useState(0);
@@ -216,7 +216,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw }) => {
           yPosition,
           userdata,
           uid,
-          save
+          save,
+          key
         }
       );
 

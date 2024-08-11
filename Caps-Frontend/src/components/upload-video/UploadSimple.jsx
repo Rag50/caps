@@ -35,6 +35,7 @@ const UploadSimple = () => {
   const [showVideo, setShowVideo] = useState(false);
   const [srt, setsrt] = useState();
   const [selectedlan, setSelectedlan] = useState("Autodetect Eng");
+  const [key , setkey] = useState();
   const { setOpen, loggedIn, setLoggedIn, user } =
     useContext(sidebarContext);
   console.log(user, "upload simple");
@@ -82,6 +83,7 @@ const UploadSimple = () => {
       setinputfile(response.data.inputFile);
       setsrt(response.data.srt);
       setlang(response.data.lang);
+      console.log(response.data.key);
       // let vid = response.data.videoUrl;
 
       // let playvid = vid.replace(
@@ -118,6 +120,7 @@ const UploadSimple = () => {
           openPercentage={false}
           srt={srt}
           raw={raw}
+          key={key}
         />
       ) : (
         <UploadUi
