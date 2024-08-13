@@ -2,10 +2,13 @@
 import React, { useEffect, useState } from "react";
 import BarChart from "../analyticsDashboard/barchart";
 import PieChart from "../analyticsDashboard/piaChart";
+import Illustration from "../../assets/Illustration.png";
 import Link from "next/link";
+import Image from "next/image";
 
 const AnalyticsDashboaerd = () => {
   const [OptionSession, setOptionSession] = useState(null);
+  const [underCons, setunderCons] = useState(true);
 
   useEffect(() => {
     const savedOption = sessionStorage.getItem("Option");
@@ -23,6 +26,30 @@ const AnalyticsDashboaerd = () => {
 
   return (
     <>
+      {underCons && (
+        <div>
+          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+            <div class="w-[346px] h-[286px] rounded-[14px] bg-white shadow-md  z-50">
+              <div className=" flex flex-col items-center space-y-2">
+                <div className="flex gap-3.5 items-center mt-5 text-sm"></div>
+                <Image src={Illustration} className="w-fit h-28 mx-auto mb-4" />
+                <div className="flex flex-col justify-center items-center text-gray-600">
+                  <p className="text-lg font-medium">
+                    Feature Under Development
+                  </p>
+                  <p className="text-lg font-medium">
+                    will introduce soon!
+                  </p>
+                </div>
+                <Link className="bg-black text-white rounded-full py-3 px-5 text-sm font-bold" href="/upload-video">
+                  ⭐ Meanwhile create video for free
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="flex flex-col items-center px-16 pb-20 bg-white max-md:px-5">
         <div className="flex flex-col w-full max-w-[1199px] max-md:max-w-full">
           <div className="flex gap-5 justify-between mt-14 w-full max-md:flex-wrap max-md:mt-10 max-md:mr-1.5 max-md:max-w-full">
@@ -71,11 +98,10 @@ const AnalyticsDashboaerd = () => {
                   <div
                     key={index}
                     onClick={() => handleOptionClick(item)}
-                    className={`flex justify-center my-auto items-center rounded-full font-semibold cursor-pointer ${
-                      item === OptionSession
-                        ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                        : "font-medium text-stone-800"
-                    } `}
+                    className={`flex justify-center my-auto items-center rounded-full font-semibold cursor-pointer ${item === OptionSession
+                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                      : "font-medium text-stone-800"
+                      } `}
                     style={{ height: "44px" }}
                   >
                     {item}
@@ -167,7 +193,7 @@ const AnalyticsDashboaerd = () => {
                           Monthly Spend
                         </div>
                       </div>
-                      <BarChart  isCostTabel={false} />
+                      <BarChart isCostTabel={false} />
                     </div>
                   </div>
                   <div className="flex flex-col ml-5 w-[37%] max-md:ml-0 max-md:w-full">
