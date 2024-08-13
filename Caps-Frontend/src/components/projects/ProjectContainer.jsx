@@ -100,8 +100,8 @@ const ProjectContainer = () => {
     <>
       {underCons && (
         <div>
-          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+          <div class="flex justify-center items-center  inset-0 w-full h-full z-50 mt-20 fixed">
+            <div class="inset-0 w-full h-full bg-slate-100 bg-opacity-50 backdrop-blur-lg z-40 mt-20 fixed"></div>
             <div class="w-[346px] h-[286px] rounded-[14px] bg-white shadow-md  z-50">
               <div className=" flex flex-col items-center space-y-2">
                 <div className="flex gap-3.5 items-center mt-5 text-sm"></div>

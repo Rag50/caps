@@ -5,7 +5,7 @@ import "./globals.css";
 import { SessionProvider, useSession } from "next-auth/react";
 import Navbar from "../components/common/Navbar";
 import Adpopup from "../components/common/adpopup";
-import { createContext, useEffect, useState } from "react";
+import { createContext, useCallback, useEffect, useState } from "react";
 import Button from "../components/common/Button";
 import { RxCross1 } from "../components/common/Icons";
 import { useRouter, usePathname } from "next/navigation";
@@ -14,9 +14,11 @@ import Link from "next/link";
 import logoMenu from "../assets/common/logo_menu.png";
 import Image from "next/image";
 import logoutArrow from "../assets/icon/logoutArrow.png";
-import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
+import logo from "../assets/logo1.png";
 import { app } from "../utils/firebaseConfig";
 import { Toaster } from "react-hot-toast";
+import { deleteCookie } from "../utils/cookieUtil";
 const inter = Inter({ subsets: ["latin"] });
 
 // Removed Export For Using State
@@ -26,6 +28,9 @@ const metadata = {
 };
 
 export const sidebarContext = createContext();
+
+const auth = getAuth(app);
+
 
 export default function RootLayout({ children, pageProps }) {
   const [open, setOpen] = useState(false);
@@ -59,6 +64,14 @@ export default function RootLayout({ children, pageProps }) {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+
+  const [anchor, setAnchor] = useState(null);
+
+  const handleLogout = useCallback(() => {
+    deleteCookie("accessToken");
+    signOut(auth);
+  }, []);
 
   return (
     <html lang="en">
@@ -100,9 +113,6 @@ export default function RootLayout({ children, pageProps }) {
                   <RxCross1 className="font-bold text-xl" />
                 </button>
               </div>
-              {loggedIn && (
-                <Image className=" py-10 px-6" src={logoMenu} alt="Logo" />
-              )}
               {/* <Link href="/pricing" className="text-secondary w-fit">
                 Pricing
               </Link> */}
@@ -141,7 +151,7 @@ export default function RootLayout({ children, pageProps }) {
                     <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
                       C
                     </div>
-                    <div className=" space-x-1 flex items-center gap-1">
+                    <div className=" space-x-1 flex items-center gap-1 cursor-pointer" onClick={handleLogout} >
                       <p className=" text-stone-700 font-medium">Logout</p>
                       <Image src={logoutArrow} alt="Logout" />
                     </div>

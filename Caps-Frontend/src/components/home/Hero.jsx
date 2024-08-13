@@ -5,7 +5,12 @@ import Image from "next/image";
 // import UploadVideoButton from "../UploadVideoButton";
 import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
+import { sidebarContext } from "@/app/layout";
+import { useContext } from "react";
 export default function Hero() {
+  const { setOpen, loggedIn, setLoggedIn, user, video } =
+    useContext(sidebarContext);
+  console.log(user, "hero");
   return (
     <div>
       <div className="flex justify-center">
@@ -82,36 +87,70 @@ export default function Hero() {
         <div className="hidden lg:block">
           <Button buttonType={1} name={"View Tutorial"} />
         </div>
-        <Link className=" w-fit h-fit" href="/upload-video">
-          {/* <Button name={"Create video for free"} buttonColor={"bg-primary"}>
+        {user ? (
+          <Link className=" w-fit h-fit" href="/upload-video">
+            {/* <Button name={"Create video for free"} buttonColor={"bg-primary"}>
             <Image src={videoIcon} alt="Video Icon" className=" w-6 py-0.5" />
           </Button> */}
 
-          <div
-            className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 bg-[#1F1F1F] rounded-full"
-            style={{
-              background: "#1F1F1F",
-              boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-            }}
-          >
-            <div className="">
-              <Lottie
-                options={{
-                  loop: true,
-                  autoplay: true,
-                  animationData: animationData,
-                  rendererSettings: {
-                    preserveAspectRatio: "xMidYMid slice",
-                  },
-                }}
-                height={24}
-                width={24}
-              />
+
+            <div
+              className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 bg-[#1F1F1F] rounded-full"
+              style={{
+                background: "#1F1F1F",
+                boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+              }}
+            >
+              <div className="">
+                <Lottie
+                  options={{
+                    loop: true,
+                    autoplay: true,
+                    animationData: animationData,
+                    rendererSettings: {
+                      preserveAspectRatio: "xMidYMid slice",
+                    },
+                  }}
+                  height={24}
+                  width={24}
+                />
+              </div>
+
+              <h1 className="text-white ml-2">Start Creating Now</h1>
             </div>
 
-            <h1 className="text-white ml-2">Start Creating Now</h1>
-          </div>
-        </Link>
+          </Link>
+        ) : (
+          <>
+            <Link className=" w-fit h-fit" href="/login">
+              <div
+                className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 bg-[#1F1F1F] rounded-full"
+                style={{
+                  background: "#1F1F1F",
+                  boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                }}
+              >
+                <div className="">
+                  <Lottie
+                    options={{
+                      loop: true,
+                      autoplay: true,
+                      animationData: animationData,
+                      rendererSettings: {
+                        preserveAspectRatio: "xMidYMid slice",
+                      },
+                    }}
+                    height={24}
+                    width={24}
+                  />
+                </div>
+
+                <h1 className="text-white ml-2">Login First</h1>
+              </div>
+
+            </Link>
+          </>
+        )}
       </div>
     </div>
   );
