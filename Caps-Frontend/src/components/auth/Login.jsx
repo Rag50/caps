@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import LoginFooter from "./LoginFooter";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { getAuth, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { getAuth, signInWithPopup, GoogleAuthProvider, getAdditionalUserInfo } from 'firebase/auth';
 import { getFirestore, doc, setDoc } from 'firebase/firestore';
 import { app } from '../../utils/firebaseConfig';
 
@@ -45,15 +45,18 @@ export default function Login({ type, api }) {
     try {
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
+      const additionalUserInfo = getAdditionalUserInfo(result);
 
-      const userDoc = await setDoc(doc(db, 'users', user.uid), {
-        name: user.displayName,
-        email: user.email,
-        username: user.email.split('@')[0],
-        image: user.photoURL,
-        usertype: 'free',
-        videomins: 3,
-      });
+      if (additionalUserInfo.isNewUser) {
+        const userDoc = await setDoc(doc(db, 'users', user.uid), {
+          name: user.displayName,
+          email: user.email,
+          username: user.email.split('@')[0],
+          image: user.photoURL,
+          usertype: 'free',
+          videomins: 3,
+        });
+      }
 
       router.push('/upload-video')
 
