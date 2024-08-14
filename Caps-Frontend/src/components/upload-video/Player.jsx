@@ -19,7 +19,8 @@ import drips from "../../assets/video/fontsImages/9.png";
 import sunny from "../../assets/video/fontsImages/10.png";
 import anime from "../../assets/video/fontsImages/11.png";
 import rgal from "../../assets/video/fontsImages/12.png";
-
+import foldericon from "../../assets/icon/folderImage.png";
+import iIcon from "../../assets/icon/iIcon.png";
 import rgbImage from "../../assets/video/rgb.png";
 
 import VideoWithSubtitles from "./VideoWithSubtitles";
@@ -40,6 +41,8 @@ import LockClosedIcon from "../../assets/vectoe2.png";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
+import { BiCloset } from "react-icons/bi";
+import { IoClose } from "react-icons/io5";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -52,8 +55,8 @@ const Slider = styled.input`
   width: 100%;
 `;
 
-const Player = ({ transcriptions, inputVideo, srt, raw ,key }) => {
-  console.log("transcriptions",transcriptions);
+const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
+  console.log("transcriptions", transcriptions);
   const [captions, setCaptions] = useState(transcriptions || captionsData);
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -171,14 +174,14 @@ const Player = ({ transcriptions, inputVideo, srt, raw ,key }) => {
     setFontsize(SizeValue);
   };
   const handelExportType = (condition) => {
-    console.log("IN IT")
+    console.log("IN IT");
     console.log(condition, "COND");
     if (condition) {
-      handleExportClick(true)
+      handleExportClick(true);
     } else {
-      handleExportClick(false)
+      handleExportClick(false);
     }
-  }
+  };
   console.log("userdata in player", userData);
   const handleExportPopup = ({}) => {
     setshowExportpopup(true);
@@ -217,7 +220,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw ,key }) => {
           userdata,
           uid,
           save,
-          key
+          key,
         }
       );
 
@@ -303,15 +306,23 @@ const Player = ({ transcriptions, inputVideo, srt, raw ,key }) => {
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
             <div class="w-[346px] h-[286px] rounded-[14px] bg-white shadow-md p-5 z-50">
               <div className=" flex flex-col items-center">
-                <div className="flex gap-3.5 items-center mt-5 text-sm"></div>
-                <div className="flex flex-col items-center mt-5 w-full">
-                  <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
+                <div className="flex items-center justify-center text-sm font-semibold ">
+                  <div className="flex items-center text-[20px]">
+                    <Image src={foldericon} width={22} height={22} />
+                    <h1 className="ml-[10px]">Save Your Video</h1>
+                  </div>
+                  <button onClick={() => setshowExportpopup(false)}>
+                    <IoClose className="ml-[70px] w-[33px] h-[33px]" />
+                  </button>
+                </div>
+                <div className="flex flex-col items-center text-[14px] mt-2 w-full">
+                  <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px] text-[#757575]">
                     Your video will be stored for 24 hours in your folders so
                     you can make any edits later.
                   </div>
                 </div>
-
-                <div className="flex gap-3.5 items-center mt-5 text-sm">
+                <div className="border-b-[2px] border-[#ECECEC] mx-[10px] w-full"></div>
+                <div className="flex gap-3.5 items-center mt-3 text-sm">
                   <button onClick={() => handelExportType(true)}>
                     <div className="self-stretch px-4 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
                       Save & Export
@@ -323,15 +334,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw ,key }) => {
                     </div>
                   </button>
                 </div>
-                <div class="flex items-center justify-center bg-blue-100 text-blue-900 font-[12px] rounded-lg p-1 mt-1">
-                  <svg
-                    class="w-6 h-6 mr-3 text-blue-500"
-                    fill="currentColor"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M9 2a7 7 0 100 14A7 7 0 009 2zm1 10H8V8h2v4zm0 2H8v-2h2v2z" />
-                  </svg>
+                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-blue-900 text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                  <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}
                     <a
@@ -387,7 +391,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw ,key }) => {
         </div>
       )}
 
-      {showWelcome && (
+      {/* {showWelcome && (
         <div className="min-h-8 sm:min-h-12 mb-5">
           <div className="flex justify-center rounded-full ">
             <div
@@ -418,8 +422,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw ,key }) => {
             </div>
           </div>
         </div>
-      )}
-      {showDone && (
+      )} */}
+      {/* {showDone && (
         <div className="min-h-8 sm:min-h-12 mb-5">
           <div className="flex justify-center rounded-full ">
             <div
@@ -450,7 +454,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw ,key }) => {
             </div>
           </div>
         </div>
-      )}
+      )} */}
 
       <div className="flex relative w-full h-full justify-center  items-center">
         {displayColorPicker ? (
@@ -554,9 +558,15 @@ const Player = ({ transcriptions, inputVideo, srt, raw ,key }) => {
                         </div>
                       ))}
                     </div>
-                    <div className="flex  justify-center items-center m-1 py-2 px-7 bg-[#000000]  rounded-[22px]">
-                      <DownloadIcon />
-                    </div>
+                    <Link
+                      href=""
+                      onClick={handleExportPopup}
+                      className=" flex items-center  rounded-full text-white"
+                    >
+                      <div className="flex  justify-center items-center m-1 py-2 px-5 bg-[#000000]  rounded-[22px]">
+                        <DownloadIcon />
+                      </div>
+                    </Link>
                   </div>
                 </div>
                 <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
