@@ -18,10 +18,8 @@ const UplooadUi = ({
   showProgressDialog,
   showConfirmationDialog,
   setShowConfirmationDialog,
-  handleRadioChange
+  handleRadioChange,
 }) => {
- 
- 
   const videoStyle = {
     maxWidth: "100%",
     height: "564",
@@ -59,7 +57,6 @@ const UplooadUi = ({
     }
   }, [showProgressDialog, count]);
 
-  
   return (
     <div className="py-5 sm:py-15 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
       {showVideo ? (
@@ -189,52 +186,54 @@ const UplooadUi = ({
               shall match the selected language{" "}
             </p>
           </div>
-          <div className="mt-1.5 w-full px-3 ">
-            <input
-              type="file"
-              accept="video/mp4,video/mov"
-              onChange={handleFileChange}
-              style={{ display: "none" }}
-              id="video-upload"
-            />
-            <label htmlFor="video" className="w-full cursor-pointer">
-              <div
-                className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
-                style={{ height: "355px" }}
-              >
-                <div className="text-center  flex flex-col items-center">
-                  <div className="mt-4 flex leading-6 text-gray-800 font-semibold text-lg sm:text-xl">
-                    <label htmlFor="video-upload">
-                      <div className="flex items-center justify-center">
-                        <Image src={videoIcon} className="w-16" alt="video" />
-                      </div>
-                      <p className="mt-3">
-                        Drag and drop video or{" "}
-                        <span className="browse">browse</span>
-                      </p>
-                    </label>
-                  </div>
-                  <p className="text-sm mt-1 text-gray-600">
-                    MP4, MOV formats accepted.
-                  </p>
-                  <div
-                    className="mt-2"
-                    style={{
-                      display: "inline",
-                      padding: "10px",
-                      justifyContent: "center",
-                      borderRadius: "6px",
-                      border: "1px solid #DCDFE5",
-                      width: "108px",
-                      marginInline: "10px",
-                    }}
-                  >
-                    Select
+         
+            <div className="mt-1.5 w-full px-3 ">
+              <input
+                type="file"
+                accept="video/mp4,video/mov"
+                onChange={handleFileChange}
+                style={{ display: "none" }}
+                id="video-upload"
+              />
+              <label htmlFor="video" className="w-full cursor-pointer">
+                <div
+                  className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
+                  style={{ height: "355px" }}
+                >
+                  <div className="text-center  flex flex-col items-center">
+                    <div className="mt-4 flex leading-6 text-gray-800 font-semibold text-lg sm:text-xl">
+                      <label htmlFor="video-upload">
+                        <div className="flex items-center justify-center">
+                          <Image src={videoIcon} className="w-16" alt="video" />
+                        </div>
+                        <p className="mt-3">
+                          Drag and drop video or{" "}
+                          <span className="browse">browse</span>
+                        </p>
+                      </label>
+                    </div>
+                    <p className="text-sm mt-1 text-gray-600">
+                      MP4, MOV formats accepted.
+                    </p>
+                    <div
+                      className="mt-2"
+                      style={{
+                        display: "inline",
+                        padding: "10px",
+                        justifyContent: "center",
+                        borderRadius: "6px",
+                        border: "1px solid #DCDFE5",
+                        width: "108px",
+                        marginInline: "10px",
+                      }}
+                    >
+                      Select
+                    </div>
                   </div>
                 </div>
-              </div>
-            </label>
-          </div>
+              </label>
+            </div>
+         
         </>
       )}
       <style jsx>{`

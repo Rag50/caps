@@ -14,8 +14,8 @@ import filterIcons from "../../assets/filter.png";
 import imagebg from "../../assets/imagebg.png";
 import { Settings } from "@mui/icons-material";
 import settingIcon from "../../assets/SettingsButton.png";
-import Lottie from "react-lottie";
-import animationData from "../../assets/exportanimation.json";
+
+
 import { sidebarContext } from "@/app/layout";
 import { collection, doc, getDocs, getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
@@ -24,6 +24,8 @@ import Project from "./Projects";
 import Skeleton from "react-loading-skeleton";
 import folderIcon from "../../assets/FolderIcon.png";
 import Illustration from "../../assets/Illustration.png";
+import animationData from "../../assets/exportanimation.json";
+import Lottie from "react-lottie";
 const db = getFirestore(app);
 const auth = getAuth(app);
 
@@ -96,13 +98,28 @@ const ProjectContainer = () => {
     }, 2000);
   };
 
+  useEffect(() => {
+    if (underCons) {
+      // Prevent body from scrolling
+      document.body.style.overflow = "hidden";
+    } else {
+      // Re-enable scrolling
+      document.body.style.overflow = "unset";
+    }
+
+    // Cleanup function to reset the overflow style when the component is unmounted
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [underCons]);
+
   return (
     <>
       {underCons && (
         <div>
-          <div class="flex justify-center items-center  inset-0 w-full h-full z-50 mt-20 fixed">
+          <div class="flex justify-center items-center  inset-0 w-full h-full z-50 mt-20 fixed ">
             <div class="inset-0 w-full h-full bg-slate-100 bg-opacity-50 backdrop-blur-lg z-40 mt-20 fixed"></div>
-            <div class="w-[346px] h-[286px] rounded-[14px] bg-white shadow-md  z-50">
+            <div class="w-[346px] h-[330px] rounded-[14px] bg-white shadow-md  z-50">
               <div className=" flex flex-col items-center space-y-2">
                 <div className="flex gap-3.5 items-center mt-5 text-sm"></div>
                 <Image src={Illustration} className="w-fit h-28 mx-auto mb-4" />
@@ -110,12 +127,39 @@ const ProjectContainer = () => {
                   <p className="text-lg font-medium">
                     Feature Under Development
                   </p>
-                  <p className="text-lg font-medium">
-                    will introduce soon!
-                  </p>
+                  <p className="text-lg font-medium">will introduce soon!</p>
                 </div>
-                <Link className="bg-black text-white rounded-full py-3 px-5 text-sm font-bold" href="/upload-video">
-                  ⭐ Meanwhile create video for free
+                <Link
+                  // className="bg-black text-white rounded-full py-3 px-5 text-sm font-bold"
+                  href="/upload-video"
+                >
+                  <div
+                    className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 bg-[#1F1F1F] rounded-full"
+                    style={{
+                      background: "#1F1F1F",
+                      boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                    }}
+                  >
+                    <div className="">
+                      <Lottie
+                        options={{
+                          loop: true,
+                          autoplay: true,
+                          animationData: animationData,
+                          rendererSettings: {
+                            preserveAspectRatio: "xMidYMid slice",
+                          },
+                        }}
+                        height={24}
+                        width={24}
+                      />
+                    </div>
+
+                    <h1 className="text-white ml-2">Start Creating Now</h1>
+                  </div>
+                </Link>
+                <Link href="/">
+                  <h1 className="text-[16px] font-semibold">Back to Home</h1>
                 </Link>
               </div>
             </div>
@@ -217,45 +261,45 @@ const ProjectContainer = () => {
                 <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
                   {showSkeleton
                     ? [1, 2].map((_, index) => (
-                      <div key={index} className="w-[165px] h-[136px]">
-                        <Skeleton
-                          height="100%"
-                          style={{
-                            width: "100%",
-                            height: "100%",
-                            background:
-                              "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-                          }}
-                        />
-                      </div>
-                    ))
+                        <div key={index} className="w-[165px] h-[136px]">
+                          <Skeleton
+                            height="100%"
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              background:
+                                "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                            }}
+                          />
+                        </div>
+                      ))
                     : videos.slice(0, 2).map((video) => (
-                      <div key={video.id}>
-                        <Project videoUrl={video.videoUrl} />
-                      </div>
-                    ))}
+                        <div key={video.id}>
+                          <Project videoUrl={video.videoUrl} />
+                        </div>
+                      ))}
                 </div>
                 <h1 className="font-semibold pt-[40px]"> Previous Edits</h1>
                 <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
                   {showSkeleton
                     ? [1, 2].map((_, index) => (
-                      <div key={index} className="w-[165px] h-[136px]">
-                        <Skeleton
-                          height="100%"
-                          style={{
-                            width: "100%",
-                            height: "100%",
-                            background:
-                              "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-                          }}
-                        />
-                      </div>
-                    ))
+                        <div key={index} className="w-[165px] h-[136px]">
+                          <Skeleton
+                            height="100%"
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              background:
+                                "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                            }}
+                          />
+                        </div>
+                      ))
                     : videos.slice(0).map((video) => (
-                      <div key={video.id} className="mt-[20px]">
-                        <Project videoUrl={video.videoUrl} />
-                      </div>
-                    ))}
+                        <div key={video.id} className="mt-[20px]">
+                          <Project videoUrl={video.videoUrl} />
+                        </div>
+                      ))}
                 </div>
                 <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4">
                   <div

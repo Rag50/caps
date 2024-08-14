@@ -31,7 +31,6 @@ export const sidebarContext = createContext();
 
 const auth = getAuth(app);
 
-
 export default function RootLayout({ children, pageProps }) {
   const [open, setOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState();
@@ -64,7 +63,6 @@ export default function RootLayout({ children, pageProps }) {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
-
 
   const [anchor, setAnchor] = useState(null);
 
@@ -151,7 +149,10 @@ export default function RootLayout({ children, pageProps }) {
                     <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
                       C
                     </div>
-                    <div className=" space-x-1 flex items-center gap-1 cursor-pointer" onClick={handleLogout} >
+                    <div
+                      className=" space-x-1 flex items-center gap-1 cursor-pointer"
+                      onClick={handleLogout}
+                    >
                       <p className=" text-stone-700 font-medium">Logout</p>
                       <Image src={logoutArrow} alt="Logout" />
                     </div>
