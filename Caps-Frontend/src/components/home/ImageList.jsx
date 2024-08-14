@@ -40,45 +40,10 @@ export default function ImageList() {
   }, []);
 
   return (
-    <div className="mt-16 flex justify-center gap-2 sm:gap-5 sm:w-[100%] md:w-[130%] lg:w-[80%] px-2 md:px-0">
+    <div className="mt-16 flex justify-center  sm:w-[100%] md:w-[130%] lg:w-[80%]  md:px-0">
       <div className="mt-10">
         <div className="relative overflow-hidden w-full">
-          {/* <div
-            className="flex transition-transform duration-500 ease-in-out"
-            style={{
-              transform: `translateX(-${
-                currentIndex * (100 / slidesPerPage)
-              }%)`,
-              width: `${(totalSlides / slidesPerPage) * 100}%`,
-            }}
-          >
-            {slides.map((slide, index) => (
-              <div
-                key={index}
-                className={`w-${
-                  100 / slidesPerPage
-                }% flex-shrink-0 mr-2 sm:mr-5`}
-              >
-                <Image
-                  src={slide}
-                  alt={`Slide ${index}`}
-                  layout="responsive"
-                  className="rounded-lg"
-                />
-              </div>
-            ))}
-          </div> */}
           <Marquee>
-            {/* {slides.map((slide, index) => (
-              <div key={index} style={{ margin: "0 10px" }}>
-                <Image
-                  src={slide}
-                  alt={`Logo ${index + 1}`}
-                  width={200}
-                  height={150}
-                />
-              </div>
-            ))} */}
             {slides.map((slide, index) => (
               <div
                 key={index}
@@ -90,8 +55,7 @@ export default function ImageList() {
                 <Image
                   src={slide}
                   alt={`Logo ${index + 1}`}
-                  width={200}
-                  height={150}
+                  className="h-[190px] w-[96px] md:h-[384px] md:w-[196px]"
                 />
               </div>
             ))}

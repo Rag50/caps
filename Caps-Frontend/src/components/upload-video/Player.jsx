@@ -43,6 +43,8 @@ import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
 import { BiCloset } from "react-icons/bi";
 import { IoClose } from "react-icons/io5";
+
+import downloadicon from "../../assets/icon/download.png";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -304,8 +306,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
         <div>
           <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div class="w-[346px] h-[286px] rounded-[14px] bg-white shadow-md p-5 z-50">
-              <div className=" flex flex-col items-center">
+            <div class="w-[346px] h-[250px] rounded-[14px] bg-white shadow-md p-5 z-50">
+              <div className=" flex flex-col ">
                 <div className="flex items-center justify-center text-sm font-semibold ">
                   <div className="flex items-center text-[20px]">
                     <Image src={foldericon} width={22} height={22} />
@@ -322,19 +324,19 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                   </div>
                 </div>
                 <div className="border-b-[2px] border-[#ECECEC] mx-[10px] w-full"></div>
-                <div className="flex gap-3.5 items-center mt-3 text-sm">
-                  <button onClick={() => handelExportType(true)}>
-                    <div className="self-stretch px-4 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
+                <div className="flex gap-8 items-center mt-8 text-sm">
+                  <button onClick={() => handelExportType(true)} className="">
+                    <div className="w-[139px] self-stretch px-4 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
                       Save & Export
                     </div>
                   </button>
                   <button onClick={() => handelExportType(false)}>
-                    <div className="self-stretch px-4 py-3 my-auto font-semibold text-center text-white bg-black rounded-[32px] w-[135px]">
+                    <div className="w-[139px] h-[41px] self-stretch px-4 py-3 my-auto font-semibold text-center text-white bg-black rounded-[32px] w-[135px]">
                       Export Anyway
                     </div>
                   </button>
                 </div>
-                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-blue-900 text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                {/* <div class="flex mt-[18px] h-[41px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-blue-900 text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}
@@ -346,7 +348,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                     </a>
                     .
                   </span>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -495,8 +497,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
             </div>
             <div className=" hidden md:flex items-center gap-2">
               <Link
-                href=""
-                onClick={() => toast("My first toast")}
+                href="/upload-video"
+                // onClick={() => toast("My first toast")}
                 className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
               >
                 Upload new
@@ -560,15 +562,31 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                             className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
                               ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
                               : "font-normal text-[#757575]"
+
+                          } `}
+                        >
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                    <Link
+                      href=""
+                      onClick={handleExportPopup}
+                      className=" w-[75px] h-[45px]"
+                    >
+                      <div className="flex justify-center items-center m-1 py-3 px-5 bg-[#000000]  rounded-full">
+                        <Image
+                          src={downloadicon}
+                          className="w-[24px] h-[24px]  object-cover"
+                        />
+
                               }`}
                           >
                             {item}
                           </div>
                         ))}
                       </div>
-                      <div className="flex justify-center items-center m-1 py-2 px-7 bg-[#000000] rounded-[22px]">
-                        <DownloadIcon />
-                      </div>
+                     
                     </div>
                   </div>
                 </div>
@@ -630,7 +648,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                             <Image
                               src={font}
                               alt={`font${index}`}
-                              className="w-28 h-12 sm:w-36 sm:h-16 object-cover"
+                              className="w-[107px] h-[48px] sm:w-[145px] sm:h-[65px] object-cover"
                             />
 
                             {/* <div className="relative w-28 h-12 sm:w-36 sm:h-16">

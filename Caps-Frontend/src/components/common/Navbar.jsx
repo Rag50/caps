@@ -121,49 +121,66 @@ export default function Navbar() {
                 <Link href="/dashboard" className="text-secondary ">
                   Dashboard
                 </Link>
-                {/* <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
-                  <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
-                    {" "}
-                    C
-                  </div>
-                  <IoIosArrowDown className=" text-stone-600" />
-                </div> */}
+
                 <div
-                  className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
+                  className="flex items-center gap-1 border border-stone-300 p-1 rounded-full cursor-pointer"
                   onClick={handleClickLogoutBtn}
                 >
                   {userData ? (
                     <>
-                      <div className="pt-1 px-2 rounded-full">
+                      <div className="px-1">
                         <Image
-                          width={"32"}
-                          height={"32"}
+                          width={25}
+                          height={25}
                           src={userData.image}
-                          objectFit="true"
-                          alt="edit"
+                          alt="user image"
+                          className="rounded-full"
                         />
+                      </div>
+                      <div
+                        className={`font-semibold px-2 text-[12px] rounded-full ${
+                          userData.usertype === "free"
+                            ? "text-[#3FB81B] bg-[#E8FFE7]"
+                            : "text-[#D100D5] bg-[#FEE7FF]"
+                        }`}
+                      >
+                        {userData.usertype === "free" ? "Free" : "Premium"}
                       </div>
                     </>
                   ) : (
-                    <div className=" font-semibold py-1 px-2 text-white rounded-full ">
-                      <h1> C </h1>{" "}
+                    <div className="font-semibold py-1 px-2 text-white rounded-full">
+                      <h1>C</h1>
                     </div>
                   )}
-                  {userData ? (
-                    userData.usertype === "free" ? (
-                      <div className="font-semibold px-2 text-[#3FB81B] rounded-full bg-[#E8FFE7] ">
-                        Free
-                      </div>
-                    ) : (
-                      <div className="font-semibold px-2 py-1 text-[#FFFFFF] rounded-full bg-[#D100D5] ">
-                        Premium
-                      </div>
-                    )
-                  ) : (
-                    "erfs "
-                  )}
-                  <IoIosArrowDown className=" text-stone-600" />
+                  <IoIosArrowDown rrowDown className="text-stone-600" />
                 </div>
+                <BasePopup id={id} open={open} anchor={anchor}>
+                  <div className="flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
+                    <div className="border-b border-b-stone-300 py-3">
+                      <div>
+                        <span className="font-semibold mr-2 text-stone-800">
+                          {userData?.videomins ?? 5}
+                        </span>
+                        <span className="text-stone-600">mins remaining</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div
+                          className="bg-[#00BE13] h-2 rounded-full"
+                          style={{
+                            width: `${userData ? userData.videomins * 50 : 0}%`,
+                          }}
+                        ></div>
+                      </div>
+                    </div>
+                    <button
+                      className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700"
+                      onClick={handleLogout}
+                    >
+                      <p>Logout</p>
+                      <Image src={arrow} alt="logout" />
+                    </button>
+                  </div>
+                </BasePopup>
               </>
             ) : (
               <>
@@ -202,156 +219,58 @@ export default function Navbar() {
                   Dashboard
                 </Link>
                 <div
-                  className=" flex items-center gap-1 border border-stone-300 p-1 rounded-full cursor-pointer"
+                  className="flex items-center gap-1 border border-stone-300 p-1 rounded-full cursor-pointer"
                   onClick={handleClickLogoutBtn}
                 >
                   {userData ? (
                     <>
                       <div className="px-1">
                         <Image
-                          width={"25"}
-                          height={"25"}
+                          width={25}
+                          height={25}
                           src={userData.image}
-                          alt="edit"
-                          className="rounded-full object-cover"
+                          alt="user image"
+                          className="rounded-full"
                         />
+                      </div>
+                      <div
+                        className={`font-semibold px-2 text-[12px] rounded-full ${
+                          userData.usertype === "free"
+                            ? "text-[#3FB81B] bg-[#E8FFE7]"
+                            : "text-[#D100D5] bg-[#FEE7FF]"
+                        }`}
+                      >
+                        {userData.usertype === "free" ? "Free" : "Premium"}
                       </div>
                     </>
                   ) : (
-                    <div className=" font-semibold py-1 px-2 text-white rounded-full ">
-                      <h1> C </h1>{" "}
+                    <div className="font-semibold py-1 px-2 text-white rounded-full">
+                      <h1>C</h1>
                     </div>
                   )}
-                  {userData ? (
-                    userData.usertype === "free" ? (
-                      <div className="font-semibold px-2 text-[#3FB81B] rounded-full bg-[#E8FFE7] font-[12px] ">
-                        Free
-                      </div>
-                    ) : (
-                      <div className="font-semibold px-2 font-[12px] text-[#D100D5] rounded-full bg-[#E8FFE7] ">
-                        Primium
-                      </div>
-                    )
-                  ) : (
-                    "erfs "
-                  )}
-                  <IoIosArrowDown className=" text-stone-600" />
+                  <IoIosArrowDown rrowDown className="text-stone-600" />
                 </div>
 
                 <BasePopup id={id} open={open} anchor={anchor}>
-                  <div className=" flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
-                    <div className=" border-b border-b-stone-300 py-3">
+                  <div className="flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
+                    <div className="border-b border-b-stone-300 py-3">
                       <div>
-                        <span className=" font-semibold mr-2 text-stone-800">
-                          {userData ? userData.videomins : 5}
+                        <span className="font-semibold mr-2 text-stone-800">
+                          {userData?.videomins ?? 5}
                         </span>
-                        <span className=" text-stone-600">mins remaining</span>
+                        <span className="text-stone-600">mins remaining</span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                        {userData ? (
-                          userData.videomins === 0 && (
-                            <>
-                              <div
-                                className="bg-[#00BE13] h-2 rounded-full"
-                                style={{ width: `0%` }}
-                              ></div>
-                            </>
-                          )
-                        ) : (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `0%` }}
-                            ></div>
-                          </>
-                        )}
-                        {userData ? (
-                          userData.videomins === 1 && (
-                            <>
-                              <div
-                                className="bg-[#00BE13] h-2 rounded-full"
-                                style={{ width: `33%` }}
-                              ></div>
-                            </>
-                          )
-                        ) : (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `0%` }}
-                            ></div>
-                          </>
-                        )}
-                        {userData ? (
-                          userData.videomins === 2 && (
-                            <>
-                              <div
-                                className="bg-[#00BE13] h-2 rounded-full"
-                                style={{ width: `67%` }}
-                              ></div>
-                            </>
-                          )
-                        ) : (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `0%` }}
-                            ></div>
-                          </>
-                        )}
-                        {userData ? (
-                          userData.videomins === 3 && (
-                            <>
-                              <div
-                                className="bg-[#00BE13] h-2 rounded-full"
-                                style={{ width: `100%` }}
-                              ></div>
-                            </>
-                          )
-                        ) : (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `0%` }}
-                            ></div>
-                          </>
-                        )}
-                        {/* {userData.videomins === 1 && (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `33%` }}
-                            ></div>
-                          </>
-                        )}
-                        {userData.videomins === 2 && (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `67%` }}
-                            ></div>
-                          </>
-                        )}
-                        {userData.videomins === 3 && (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `100%` }}
-                            ></div>
-                          </>
-                        )}
-                        {userData.videomins === 0 && (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `0%` }}
-                            ></div>
-                          </>
-                        )} */}
+                        <div
+                          className="bg-[#00BE13] h-2 rounded-full"
+                          style={{
+                            width: `${userData ? userData.videomins * 33 : 0}%`,
+                          }}
+                        ></div>
                       </div>
                     </div>
                     <button
-                      className=" flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700 "
+                      className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700"
                       onClick={handleLogout}
                     >
                       <p>Logout</p>
@@ -393,7 +312,7 @@ export default function Navbar() {
       {video && (
         <div className="flex md:hidden items-center gap-2">
           <Link
-            href=""
+            href="/upload-video"
             className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
           >
             Upload new

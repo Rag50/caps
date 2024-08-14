@@ -63,7 +63,7 @@ export default function Hero() {
           Instantly Craft Your Reels
         </h1>
         <h1
-          className="lg:mt-5 text-3xl md:text-5xl lg:text-6xl text-slate-800 text-center"
+          className="lg:mt-5 text-2xl md:text-5xl lg:text-6xl text-slate-800 text-center"
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           with{" "}
@@ -73,7 +73,7 @@ export default function Hero() {
           >
             AI Brilliance!
           </span>
-          <span className=" text-5xl mb-1"> ✨ </span>
+          <span className=" text-3xl mb-1"> ✨ </span>
         </h1>
       </div>
 

@@ -19,7 +19,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
     <RadioGroup
       aria-label="Your plan"
       name="people"
-      defaultValue="Autodetect Eng"
+      defaultValue="Autodetect"
       onChange={handleChange}
     >
       <List
