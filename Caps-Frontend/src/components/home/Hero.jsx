@@ -16,7 +16,7 @@ export default function Hero() {
       <div className="flex justify-center">
         <div
           className="bg-pink-100 py-1 px-6 rounded-l-full rounded-r-full overflow-hidden relative"
-          style={{ width: "300px", }}
+          style={{ width: "300px" }}
         >
           <div
             className=" flex"
@@ -28,7 +28,8 @@ export default function Hero() {
             <div
               className="w-fit bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
               style={{
-                display: "inline-block", fontFamily: "Anton, sans-serif"
+                display: "inline-block",
+                fontFamily: "Anton, sans-serif",
               }}
             >
               #made by GenZ for GenZ creators #made by GenZ for GenZ creators
@@ -87,70 +88,37 @@ export default function Hero() {
         <div className="hidden lg:block">
           <Button buttonType={1} name={"View Tutorial"} />
         </div>
-        {user ? (
-          <Link className=" w-fit h-fit" href="/upload-video">
-            {/* <Button name={"Create video for free"} buttonColor={"bg-primary"}>
+
+        <Link className=" w-fit h-fit" href="/upload-video">
+          {/* <Button name={"Create video for free"} buttonColor={"bg-primary"}>
             <Image src={videoIcon} alt="Video Icon" className=" w-6 py-0.5" />
           </Button> */}
 
-
-            <div
-              className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 bg-[#1F1F1F] rounded-full"
-              style={{
-                background: "#1F1F1F",
-                boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-              }}
-            >
-              <div className="">
-                <Lottie
-                  options={{
-                    loop: true,
-                    autoplay: true,
-                    animationData: animationData,
-                    rendererSettings: {
-                      preserveAspectRatio: "xMidYMid slice",
-                    },
-                  }}
-                  height={24}
-                  width={24}
-                />
-              </div>
-
-              <h1 className="text-white ml-2">Start Creating Now</h1>
+          <div
+            className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 bg-[#1F1F1F] rounded-full"
+            style={{
+              background: "#1F1F1F",
+              boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+            }}
+          >
+            <div className="">
+              <Lottie
+                options={{
+                  loop: true,
+                  autoplay: true,
+                  animationData: animationData,
+                  rendererSettings: {
+                    preserveAspectRatio: "xMidYMid slice",
+                  },
+                }}
+                height={24}
+                width={24}
+              />
             </div>
 
-          </Link>
-        ) : (
-          <>
-            <Link className=" w-fit h-fit" href="/login">
-              <div
-                className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 bg-[#1F1F1F] rounded-full"
-                style={{
-                  background: "#1F1F1F",
-                  boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                }}
-              >
-                <div className="">
-                  <Lottie
-                    options={{
-                      loop: true,
-                      autoplay: true,
-                      animationData: animationData,
-                      rendererSettings: {
-                        preserveAspectRatio: "xMidYMid slice",
-                      },
-                    }}
-                    height={24}
-                    width={24}
-                  />
-                </div>
-
-                <h1 className="text-white ml-2">Login First</h1>
-              </div>
-
-            </Link>
-          </>
-        )}
+            <h1 className="text-white ml-2">Start Creating Now</h1>
+          </div>
+        </Link>
       </div>
     </div>
   );
