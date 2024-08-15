@@ -207,7 +207,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
     }
     let srtUrl = srt;
     // Show a loading toast
-    const loadingToast = toast.custom(<CustomToast />);
+    const loadingToast = toast.custom(<CustomToast />, { duration: Infinity });
     try {
       const response = await axios.post(
         "https://prod.capsaibackend.top/api/change-style",
@@ -237,11 +237,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
       );
       inputVideo = playvid;
       downloadMp4FileFromUrl(inputVideo);
+      toast.dismiss(loadingToast);
       toast.custom(<SuccessToast />);
-      setShowDone(true);
+      // setShowDone(true);
     } catch {
       console.error("Error customizing subtitles:");
       setShowWelcome(false);
+      toast.dismiss(loadingToast);
       toast.error("Failed to customize subtitles");
       alert("Failed to customize subtitles");
     } finally {
@@ -573,7 +575,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                         ))}
                       </div>
                       <Link
-                      href=""
+                        href=""
                         className="w-[75px] h-[45px] "
                         onClick={handleExportPopup}
                       >
@@ -593,15 +595,15 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
-                      <div className="flex gap-2 bg-[#F6F6F6] rounded-full py-2 px-2 w-42 item-center">
+                      <div className="flex gap-2 bg-[#F0F0F0] rounded-full py-1 px-1 w-[152px]  text-[13px] item-center justify-center">
                         {addoptionsStyle.map((item, index) => (
                           <div
                             key={index}
                             onClick={() => handleOptionchangeforstyle(item)}
-                            className={`rounded-full justify-center font-semibold cursor-pointer ${
+                            className={`rounded-full justify-center item-center font-semibold cursor-pointer ${
                               item === styleoption
-                                ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
-                                : "font-medium text-stone-800"
+                                ? "bg-white shadow px-2 py-1 rounded-full font-semibold text-stone-900"
+                                : "font-medium text-stone-800 py-1 "
                             }`}
                           >
                             {item}
