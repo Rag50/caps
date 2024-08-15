@@ -238,6 +238,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
       inputVideo = playvid;
       downloadMp4FileFromUrl(inputVideo);
       toast.dismiss(loadingToast);
+      console.error(" subtitles success");
       toast.custom(<SuccessToast />);
       // setShowDone(true);
     } catch {
@@ -543,59 +544,61 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
               <>
                 {/* bottomappbar */}
                 <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
-                  {/* Gradient */}
-                  <div
-                    className="absolute top-0 left-0 right-0 h-4 opacity-30"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-                      filter: "blur(5px)",
-                      transform: "translateY(-50%)",
-                    }}
-                  />
-
-                  <div className="bg-white h-17 flex justify-center items-center shadow-lg py-4">
-                    <div className="w-[350px] flex gap-4">
-                      <div
-                        className="flex justify-center items-center gap-1 bg-[#F0F0F0] rounded-full py-2 px-2"
-                        style={{ width: "258px" }}
-                      >
-                        {addOptions?.map((item, index) => (
-                          <div
-                            key={index}
-                            onClick={() => handleOptionClick(item)}
-                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
-                              item === videoOptionSession
-                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
-                                : "font-normal text-[#757575]"
-                            } `}
-                          >
-                            {item}
-                          </div>
-                        ))}
-                      </div>
-                      <Link
-                        href=""
-                        className="w-[75px] h-[45px] "
-                        onClick={handleExportPopup}
-                      >
-                        <div className="flex justify-center items-center m-1 py-3 px-5 bg-[#000000]  rounded-full">
-                          <Image
-                            src={downloadicon}
-                            className="w-[24px] h-[24px]  object-cover"
-                          />
+                  <div className="relative ">
+                    {/* Gradient */}
+                    <div
+                      className="absolute top-0 bottom-0 left-0 right-0 h-3 opacity-30"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+                        filter: "blur(3px)",
+                        transform: "translateY(-50%)",
+                      }}
+                    />
+                    <div className="bg-[#ffffff]" />
+                    <div className="bg-white h-17 flex justify-center shadow-[ 0px 2px 2px 0px #00000052] items-center px-[20px] pt-[14px] pb-[14px]">
+                      <div className="w-[350px] flex gap-4">
+                        <div
+                          className="flex justify-center items-center gap-1 bg-[#F0F0F0]  rounded-full py-2 px-2"
+                          style={{ width: "258px" }}
+                        >
+                          {addOptions?.map((item, index) => (
+                            <div
+                              key={index}
+                              onClick={() => handleOptionClick(item)}
+                              className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
+                                item === videoOptionSession
+                                  ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
+                                  : "font-normal text-[#757575]"
+                              } `}
+                            >
+                              {item}
+                            </div>
+                          ))}
                         </div>
-                      </Link>
+                        <Link
+                          href=""
+                          className="w-[75px] h-[45px] "
+                          onClick={handleExportPopup}
+                        >
+                          <div className="flex justify-center items-center m-1 py-3 px-5 bg-[#000000]  rounded-full">
+                            <Image
+                              src={downloadicon}
+                              className="w-[24px] h-[24px]  object-cover"
+                            />
+                          </div>
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
+                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-5">
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
-                      <div className="flex gap-2 bg-[#F0F0F0] rounded-full py-1 px-1 w-[152px]  text-[13px] item-center justify-center">
+                      <div className="flex gap-2 bg-[#F0F0F0] rounded-full py-1 px-1 w-[152px] mb-[5px] text-[13px] item-center justify-center">
                         {addoptionsStyle.map((item, index) => (
                           <div
                             key={index}
@@ -635,11 +638,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                         </div>
                       )}
 
-                      <div className="grid sm:grid-cols-2 gap-1 grid-cols-3">
+                      <div className="grid sm:grid-cols-2 gap-2 grid-cols-3">
                         {fonts.map((font, index) => (
                           <div
                             key={index}
-                            className={`cursor-pointer p-0.5 rounded-md ${
+                            className={`cursor-pointer p-0.5 rounded-md${
                               selectedFont === index
                                 ? "border-stone-900"
                                 : "border-white"
@@ -649,24 +652,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                             <Image
                               src={font}
                               alt={`font${index}`}
-                              className="w-[107px] h-[48px] sm:w-[145px] sm:h-[65px] object-cover"
+                              className="w-[107px] h-[48px] sm:w-[145px] sm:h-[65px] "
                             />
-
-                            {/* <div className="relative w-28 h-12 sm:w-36 sm:h-16">
-                              <Image
-                                src={font}
-                                alt={`font${index}`}
-                                className="w-28 h-12 sm:w-36 sm:h-16 object-cover"
-                              />
-                              {userData.usertype === "free" &&
-                                index >= fonts.length - 6 && (
-                                  <Image
-                                    src={LockClosedIcon}
-                                    alt={`font${index}`}
-                                    className="absolute "
-                                  />
-                                )}
-                            </div> */}
                           </div>
                         ))}
                       </div>
