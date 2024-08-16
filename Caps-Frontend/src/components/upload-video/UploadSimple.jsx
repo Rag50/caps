@@ -32,10 +32,12 @@ const UploadSimple = () => {
 
   const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
   const [showProgressDialog, setShowProgressDialog] = useState(false);
+  const [getPremium, setgetPremium] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
   const [srt, setsrt] = useState();
   const [selectedlan, setSelectedlan] = useState("Autodetect Eng");
-  const [key , setkey] = useState();
+  const [key, setkey] = useState();
+  const [mins, setmins] = useState();
   const { setOpen, loggedIn, setLoggedIn, user } =
     useContext(sidebarContext);
   console.log(user, "upload simple");
@@ -135,6 +137,7 @@ const UploadSimple = () => {
           showProgressDialog={showProgressDialog}
           setShowProgressDialog={setShowProgressDialog}
           handleRadioChange={handleRadioChange}
+          userData={userData}
         />
       )}
     </div>

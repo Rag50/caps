@@ -99,7 +99,7 @@ const templateSlice = (set: any, get: any) => ({
         fontWeight: "500",
         lineHeight: "normal",
         display: "inline-flex",
-        padding: "14px 20px",
+        padding: "10px 15px",
         justifyContent: "center",
         alignItems: "center",
         gap: "10px",
@@ -129,7 +129,7 @@ const templateSlice = (set: any, get: any) => ({
         textEdge: "cap",
         textShadow:
           "2.984px 2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70), 0px 5.968px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 20px rgba(141, 255, 150, 0.40), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), -2.984px -2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.83px rgba(141, 255, 150, 0.40)",
-        webkitTextStrokeWidth: "1.5px",
+        webkitTextStrokeWidth: "1px",
         webkitTextStrokeColor: "#000000",
         fontFamily: "Luckiest Guy",
         fontSize: "24px", // Updated font size
@@ -179,7 +179,7 @@ const templateSlice = (set: any, get: any) => ({
         alignItems: "center",
         gap: "10px",
         color: "#EBFF05",
-        fontFamily: "Montserrat",
+        fontFamily: "Varela",
         fontSize: "37.415px",
         fontStyle: "normal",
         fontWeight: "500",

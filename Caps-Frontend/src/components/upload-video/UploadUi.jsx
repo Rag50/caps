@@ -8,6 +8,8 @@ import RadioPositionEnd from "../../layout/video/LanguagePopup";
 import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
 import Lottie from "react-lottie";
 import LottieAnimation from "../common/LottieAnimation";
+import loader from "../../assets/loader.gif";
+import Link from "next/link";
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -19,7 +21,10 @@ const UplooadUi = ({
   showConfirmationDialog,
   setShowConfirmationDialog,
   handleRadioChange,
+  userData
 }) => {
+
+
   const videoStyle = {
     maxWidth: "100%",
     height: "564",
@@ -33,6 +38,7 @@ const UplooadUi = ({
 
   const [count, setCount] = useState(1);
   const [isCounting, setIsCounting] = useState(true);
+  const [getPremium, setgetPremium] = useState(false);
 
   useEffect(() => {
     if (showProgressDialog) {
@@ -57,74 +63,93 @@ const UplooadUi = ({
     }
   }, [showProgressDialog, count]);
 
+  const checklimit = (e) => {
+    if (userData.videomins == 0) {
+      setgetPremium(true);
+    } else {
+      handleFileChange(e);
+    }
+  }
+
+
   return (
-    <div className="py-5 sm:py-15 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
-      {showVideo ? (
-        <div className="">
-          <div className="flex justify-center md:w-auto">
-            <video
-              style={{
-                ...videoStyle,
-                ...(window.innerWidth >= 768 ? videoStyleDesktop : {}),
-              }}
-              className="object-cover rounded-3xl"
-              controls
-            >
-              <source src={videoPreview} type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-            {/* </div> */}
-          </div>
-          {showConfirmationDialog && (
-            <>
-              <div className="overlay-container">
-                <div className="overlay"></div>
-                <div className="confirmation-dialog absolute ">
-                  <form
-                    onSubmit={confirmUpload}
-                    className="flex flex-col gap-2 bg-white rounded-xl py-1 px-1"
-                  >
-                    <div className="w-full">
-                      <h1 className="text-stone-800 font-bold mb-1">
-                        Select Language
-                      </h1>
-                    </div>
-                    <RadioPositionEnd onRadioChange={handleRadioChange} />
-                    <Button
-                      name={"Proceed"}
-                      onClick={confirmUpload}
-                      wfull={true}
-                      buttonColor="bg-black"
-                    />
-                  </form>
-                </div>
+    <>
+      {getPremium && (
+        <div>
+          <div class="flex justify-center items-center  inset-0 w-full h-full z-50 mt-20 fixed">
+            <div class="inset-0 w-full h-full bg-black bg-opacity-50 z-40 mt-20 fixed"></div>
+            <div className="w-80 p-5 border-2 border-gray-300 rounded-2xl text-center shadow-lg bg-white z-50">
+              <div className="mb-4 flex justify-center">
+                <Image src={loader} />
               </div>
-            </>
-          )}
-          {showProgressDialog && (
-            <>
-              <div className="overlay-container">
-                <div className="overlay"></div>
-                <div className="loader-dialog absolute top-20  w-full h-full flex items-center justify-center">
-                  <div className=" flex flex-col items-center">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <LottieAnimation />
-                    </div>
-                    {isCounting ? (
-                      <p
-                        className="relative bg-white"
-                        style={{
-                          fontFamily: "Gilroy",
-                          fontSize: "32px",
-                          fontWeight: 600,
-                          lineHeight: "58.08px",
-                          textAlign: "center",
-                        }}
-                      >
-                        {count}
-                      </p>
-                    ) : (
-                      <>
+              <h2 className="text-xl font-bold text-gray-800 mb-2">
+                Your Free Minutes Have Expired!
+              </h2>
+              <p className="text-sm text-gray-500 mb-4">
+                You’re out of free minutes, but no worries! 🌟 Unlock CapsAI Premium to
+                create unlimited amazing videos.
+              </p>
+              <Link className="bg-black text-white py-2 px-4 rounded-full text-base hover:bg-gray-800 transition duration-300" href={'/pricing'}>
+                Get Premium
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+      <div className="py-5 sm:py-15 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
+
+        {showVideo ? (
+          <div className="">
+            <div className="flex justify-center md:w-auto">
+              <video
+                style={{
+                  ...videoStyle,
+                  ...(window.innerWidth >= 768 ? videoStyleDesktop : {}),
+                }}
+                className="object-cover rounded-3xl"
+                controls
+              >
+                <source src={videoPreview} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              {/* </div> */}
+            </div>
+            {showConfirmationDialog && (
+              <>
+                <div className="overlay-container">
+                  <div className="overlay"></div>
+                  <div className="confirmation-dialog absolute ">
+                    <form
+                      onSubmit={confirmUpload}
+                      className="flex flex-col gap-2 bg-white rounded-xl py-1 px-1"
+                    >
+                      <div className="w-full">
+                        <h1 className="text-stone-800 font-bold mb-1">
+                          Select Language
+                        </h1>
+                      </div>
+                      <RadioPositionEnd onRadioChange={handleRadioChange} />
+                      <Button
+                        name={"Proceed"}
+                        onClick={confirmUpload}
+                        wfull={true}
+                        buttonColor="bg-black"
+                      />
+                    </form>
+                  </div>
+                </div>
+              </>
+            )}
+            {showProgressDialog && (
+              <>
+                <div className="overlay-container">
+                  <div className="overlay"></div>
+                  <div className="loader-dialog absolute top-20  w-full h-full flex items-center justify-center">
+                    <div className=" flex flex-col items-center">
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <LottieAnimation />
+                      </div>
+                      {isCounting ? (
                         <p
                           className="relative bg-white"
                           style={{
@@ -135,9 +160,38 @@ const UplooadUi = ({
                             textAlign: "center",
                           }}
                         >
-                          {" "}
-                          90 %
+                          {count}
                         </p>
+                      ) : (
+                        <>
+                          <p
+                            className="relative bg-white"
+                            style={{
+                              fontFamily: "Gilroy",
+                              fontSize: "32px",
+                              fontWeight: 600,
+                              lineHeight: "58.08px",
+                              textAlign: "center",
+                            }}
+                          >
+                            {" "}
+                            90 %
+                          </p>
+                          <p
+                            className="relative bg-white"
+                            style={{
+                              fontFamily: "Gilroy",
+                              fontSize: "14px",
+                              fontWeight: 500,
+                              lineHeight: "58.08px",
+                              textAlign: "center",
+                            }}
+                          >
+                            Almost there...
+                          </p>
+                        </>
+                      )}
+                      {isCounting && (
                         <p
                           className="relative bg-white"
                           style={{
@@ -148,94 +202,78 @@ const UplooadUi = ({
                             textAlign: "center",
                           }}
                         >
-                          Almost there...
+                          Uploading... Please wait.
                         </p>
-                      </>
-                    )}
-                    {isCounting && (
-                      <p
-                        className="relative bg-white"
-                        style={{
-                          fontFamily: "Gilroy",
-                          fontSize: "14px",
-                          fontWeight: 500,
-                          lineHeight: "58.08px",
-                          textAlign: "center",
-                        }}
-                      >
-                        Uploading... Please wait.
-                      </p>
-                    )}
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </>
-          )}
-        </div>
-      ) : (
-        <>
-          <div className="text-center space-y-3 px-3 ">
-            <h1
-              className="font-semibold text-3xl"
-              style={{ fontFamily: "Anton, sans-serif" }}
-            >
-              Upload your video
-            </h1>
-            <p className="text-secondary">
-              Upload size limit 2 min or less, ensure that video you upload
-              shall match the selected language{" "}
-            </p>
+              </>
+            )}
           </div>
-
-          <div className="mt-1.5 w-full px-3 ">
-            <input
-              type="file"
-              accept="video/mp4,video/mov"
-              onChange={handleFileChange}
-              style={{ display: "none" }}
-              id="video-upload"
-            />
-            <label htmlFor="video" className="w-full cursor-pointer">
-              <div
-                className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
-                style={{ height: "355px" }}
+        ) : (
+          <>
+            <div className="text-center space-y-3 px-3 ">
+              <h1
+                className="font-semibold text-3xl"
+                style={{ fontFamily: "Anton, sans-serif" }}
               >
-                <div className="text-center  flex flex-col items-center">
-                  <div className="mt-4 flex leading-6 text-gray-800 font-semibold text-lg sm:text-xl">
-                    <label htmlFor="video-upload">
-                      <div className="flex items-center justify-center">
-                        <Image src={videoIcon} className="w-16" alt="video" />
-                      </div>
-                      <p className="mt-3">
-                        Drag and drop video or{" "}
-                        <span className="browse">browse</span>
-                      </p>
-                    </label>
-                  </div>
-                  <p className="text-sm mt-1 text-gray-600">
-                    MP4, MOV formats accepted.
-                  </p>
-                  <div
-                    className="mt-2"
-                    style={{
-                      display: "inline",
-                      padding: "10px",
-                      justifyContent: "center",
-                      borderRadius: "6px",
-                      border: "1px solid #DCDFE5",
-                      width: "108px",
-                      marginInline: "10px",
-                    }}
-                  >
-                    Select
+                Upload your video
+              </h1>
+              <p className="text-secondary">
+                Upload size limit 2 min or less, ensure that video you upload
+                shall match the selected language{" "}
+              </p>
+            </div>
+            <div className="mt-1.5 w-full px-3 ">
+              <input
+                type="file"
+                accept="video/mp4,video/mov"
+                onChange={checklimit}
+                style={{ display: "none" }}
+                id="video-upload"
+              />
+              <label htmlFor="video" className="w-full cursor-pointer">
+                <div
+                  className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
+                  style={{ height: "355px" }}
+                >
+                  <div className="text-center  flex flex-col items-center">
+                    <div className="mt-4 flex leading-6 text-gray-800 font-semibold text-lg sm:text-xl">
+                      <label htmlFor="video-upload">
+                        <div className="flex items-center justify-center">
+                          <Image src={videoIcon} className="w-16" alt="video" />
+                        </div>
+                        <p className="mt-3">
+                          Drag and drop video or{" "}
+                          <span className="browse">browse</span>
+                        </p>
+                      </label>
+                    </div>
+                    <p className="text-sm mt-1 text-gray-600">
+                      MP4, MOV formats accepted.
+                    </p>
+                    <div
+                      className="mt-2"
+                      style={{
+                        display: "inline",
+                        padding: "10px",
+                        justifyContent: "center",
+                        borderRadius: "6px",
+                        border: "1px solid #DCDFE5",
+                        width: "108px",
+                        marginInline: "10px",
+                      }}
+                    >
+                      Select
+                    </div>
                   </div>
                 </div>
-              </div>
-            </label>
-          </div>
-        </>
-      )}
-      <style jsx>{`
+              </label>
+            </div>
+          </>
+        )}
+        <style jsx>{`
         .upload-button {
           margin-top: 20px;
           padding: 10px 20px;
@@ -304,7 +342,8 @@ const UplooadUi = ({
           z-index: 999;
         }
       `}</style>
-    </div>
+      </div>
+    </>
   );
 };
 

@@ -5,8 +5,7 @@ import PieChart from "../analyticsDashboard/piaChart";
 import Illustration from "../../assets/Illustration.png";
 import Link from "next/link";
 import Image from "next/image";
-import animationData from "../../assets/exportanimation.json";
-import Lottie from "react-lottie";
+
 const AnalyticsDashboaerd = () => {
   const [OptionSession, setOptionSession] = useState(null);
   const [underCons, setunderCons] = useState(true);
@@ -24,28 +23,14 @@ const AnalyticsDashboaerd = () => {
     setOptionSession(item);
     sessionStorage.setItem("Option", item);
   };
-  useEffect(() => {
-    if (underCons) {
-      // Prevent body from scrolling
-      document.body.style.overflow = "hidden";
-    } else {
-      // Re-enable scrolling
-      document.body.style.overflow = "unset";
-    }
-
-    // Cleanup function to reset the overflow style when the component is unmounted
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [underCons]);
 
   return (
     <>
       {underCons && (
         <div>
-          <div class="flex justify-center items-center  inset-0 w-full h-full z-50 mt-20 fixed ">
+          <div class="flex justify-center items-center  inset-0 w-full h-full z-50 mt-20 fixed">
             <div class="inset-0 w-full h-full bg-slate-100 bg-opacity-50 backdrop-blur-lg z-40 mt-20 fixed"></div>
-            <div class="w-[346px] h-[330px] rounded-[14px] bg-white shadow-md  z-50">
+            <div class="w-[346px] h-[286px] rounded-[14px] bg-white shadow-md  z-50">
               <div className=" flex flex-col items-center space-y-2">
                 <div className="flex gap-3.5 items-center mt-5 text-sm"></div>
                 <Image src={Illustration} className="w-fit h-28 mx-auto mb-4" />
@@ -53,39 +38,12 @@ const AnalyticsDashboaerd = () => {
                   <p className="text-lg font-medium">
                     Feature Under Development
                   </p>
-                  <p className="text-lg font-medium">will introduce soon!</p>
+                  <p className="text-lg font-medium">
+                    will introduce soon!
+                  </p>
                 </div>
-                <Link
-                  // className="bg-black text-white rounded-full py-3 px-5 text-sm font-bold"
-                  href="/upload-video"
-                >
-                  <div
-                    className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 bg-[#1F1F1F] rounded-full"
-                    style={{
-                      background: "#1F1F1F",
-                      boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                    }}
-                  >
-                    <div className="">
-                      <Lottie
-                        options={{
-                          loop: true,
-                          autoplay: true,
-                          animationData: animationData,
-                          rendererSettings: {
-                            preserveAspectRatio: "xMidYMid slice",
-                          },
-                        }}
-                        height={24}
-                        width={24}
-                      />
-                    </div>
-
-                    <h1 className="text-white ml-2">Start Creating Now</h1>
-                  </div>
-                </Link>
-                <Link href="/">
-                  <h1 className="text-[16px] font-semibold">Back to Home</h1>
+                <Link className="bg-black text-white rounded-full py-3 px-5 text-sm font-bold" href="/upload-video">
+                  ⭐ Meanwhile create video for free
                 </Link>
               </div>
             </div>
@@ -140,11 +98,10 @@ const AnalyticsDashboaerd = () => {
                   <div
                     key={index}
                     onClick={() => handleOptionClick(item)}
-                    className={`flex justify-center my-auto items-center rounded-full font-semibold cursor-pointer ${
-                      item === OptionSession
-                        ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
-                        : "font-medium text-stone-800"
-                    } `}
+                    className={`flex justify-center my-auto items-center rounded-full font-semibold cursor-pointer ${item === OptionSession
+                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-stone-900"
+                      : "font-medium text-stone-800"
+                      } `}
                     style={{ height: "44px" }}
                   >
                     {item}

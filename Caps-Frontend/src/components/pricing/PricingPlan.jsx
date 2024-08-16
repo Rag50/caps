@@ -24,6 +24,13 @@ const PricingPlan = ({ plandata }) => {
     // setSelectedPrice();
   };
 
+  const phoneNumber = '8468933178'; // Replace with the desired WhatsApp number
+
+  const handleWhatsAppClick = () => {
+    const whatsappUrl = `https://wa.me/${phoneNumber}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
   const currentPlan =
     plandata.find((planload) => planload.price === selectedPrice) || {};
   // console.log("selectedPrice", selectedPrice);
@@ -45,13 +52,13 @@ const PricingPlan = ({ plandata }) => {
                     {currentPlan.price}
                   </span>
                   / Month
-                </span> 
+                </span>
                 {/* <span className="text-sm font-medium">
                   {currentPlan.delay} Sec or less each
                 </span> */}
               </div>
             </div>
-            
+
           </div>
           {/* =change */}
 
@@ -62,14 +69,15 @@ const PricingPlan = ({ plandata }) => {
           />
           <div className="flex gap-5 justify-between text-sm font-medium text-neutral-400" >
             <div>
-            min Rs 29
+              min Rs 29
             </div>
             <div className="text-center">
-            max Rs 1,299 
+              max Rs 1,299
             </div>
           </div>
           <div className="w-full">
             <button
+              onClick={handleWhatsAppClick}
               className={`w-[224px] h-[40px] p-[10px]  border-2 border-[#16B639] text-white bg-[#16B639]
              font-semibold  rounded-full py-1`}
               style={{
@@ -91,11 +99,10 @@ const PricingPlan = ({ plandata }) => {
                   </div>
                   <div>
                     <span
-                      className={`font-semibold text-base ${
-                        type === "Information"
-                          ? "text-[#A8A8A8]"
-                          : "text-[#6B6B6B]"
-                      }`}
+                      className={`font-semibold text-base ${type === "Information"
+                        ? "text-[#A8A8A8]"
+                        : "text-[#6B6B6B]"
+                        }`}
                     >
                       {feature}
                     </span>

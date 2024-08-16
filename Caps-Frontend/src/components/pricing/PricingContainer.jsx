@@ -4,8 +4,14 @@ import Link from "next/link";
 import planData from "../../data/planData";
 import Plan from "./PricingPlan.jsx";
 import PricingPlanTrialBussiness from "./common/pricingPlanTrial";
+import { sidebarContext } from "@/app/layout";
+import useUserData from "@/hooks/useUserData";
+import { useContext } from "react";
 
 const PricingContainer = () => {
+  const { setOpen, loggedIn, setLoggedIn, user } =
+    useContext(sidebarContext);
+  const { userData, error } = useUserData(user?.uid);
   return (
     <>
       <div className="flex flex-col h-full mt-7 gap-7 justify-between items-center">
@@ -20,14 +26,16 @@ const PricingContainer = () => {
           </span>
         </div>
         <div className="flex justify-center item-center flex-wrap gap-5 px-5">
-          <PricingPlanTrialBussiness
-            plan={planData[0].plan}
-            price={planData[0].price}
-            delay={planData[0].delay}
-            features={planData[0].features}
-            isCreator={planData[0].isCreator}
-            isbuissness={false}
-          />
+          {!user && (
+            <PricingPlanTrialBussiness
+              plan={planData[0].plan}
+              price={planData[0].price}
+              delay={planData[0].delay}
+              features={planData[0].features}
+              isCreator={planData[0].isCreator}
+              isbuissness={false}
+            />
+          )}
           <Plan plandata={planData} />
           {/* <PricingPlanTrialBussiness
             plan={planData[1].plan}

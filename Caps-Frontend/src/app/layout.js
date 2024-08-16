@@ -31,6 +31,7 @@ export const sidebarContext = createContext();
 
 const auth = getAuth(app);
 
+
 export default function RootLayout({ children, pageProps }) {
   const [open, setOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState();
@@ -64,6 +65,7 @@ export default function RootLayout({ children, pageProps }) {
     setOpen(false);
   }, [pathname]);
 
+
   const [anchor, setAnchor] = useState(null);
 
   const handleLogout = useCallback(() => {
@@ -82,22 +84,18 @@ export default function RootLayout({ children, pageProps }) {
           href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel&family=Luckiest+Guy&family=Montserrat:wght@900&family=Rubik+One&family=Rubik+Glitch&family=SF+Pro+Display&family=Work+Sans:wght@500&family=Chewy&display=swap"
           rel="stylesheet"
         />
-        {/* <script type="text/javascript">
-          (function(c,l,a,r,i,t,y)
-          {
-            ((c[a] =
-              c[a] ||
-              function () {
-                (c[a].q = c[a].q || []).push(arguments);
-              }),
-            (t = l.createElement(r)),
-            (t.async = 1),
-            (t.src = "https://www.clarity.ms/tag/" + i),
-            (y = l.getElementsByTagName(r)[0]),
-            y.parentNode.insertBefore(t, y))
-          }
-          )(window, document, "clarity", "script", "nmzds8jd41");
-        </script> */}
+        <script
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html: `
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "nmzds8jd41");
+          `,
+          }}
+        ></script>
       </head>
       <body className={`${inter.className} min-h-screen`}>
         <SessionProvider session={pageProps?.session}>
@@ -115,9 +113,8 @@ export default function RootLayout({ children, pageProps }) {
             {" "}
             <Toaster />
             <div
-              className={`md:hidden fixed top-0 ${
-                open ? " visible" : "-translate-x-[50rem] invisible"
-              } flex flex-col gap-7 h-full border-r-2 border w-[75%] z-50 bg-gray-100 duration-300 p-10 pl-7 sm:pl-20`}
+              className={`md:hidden fixed top-0 ${open ? " visible" : "-translate-x-[50rem] invisible"
+                } flex flex-col gap-7 h-full border-r-2 border w-[75%] z-50 bg-gray-100 duration-300 p-10 pl-7 sm:pl-20`}
             >
               <div className="text-black flex justify-end items-center">
                 <button
@@ -165,10 +162,7 @@ export default function RootLayout({ children, pageProps }) {
                     <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
                       C
                     </div>
-                    <div
-                      className=" space-x-1 flex items-center gap-1 cursor-pointer"
-                      onClick={handleLogout}
-                    >
+                    <div className=" space-x-1 flex items-center gap-1 cursor-pointer" onClick={handleLogout} >
                       <p className=" text-stone-700 font-medium">Logout</p>
                       <Image src={logoutArrow} alt="Logout" />
                     </div>
