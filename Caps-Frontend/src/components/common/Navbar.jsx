@@ -104,87 +104,142 @@ export default function Navbar() {
 
   return (
     <div className="relative flex justify-between items-center py-3 md:px-20  px-4 md:pt-8 pt-3 pb-3">
-      {video ? (
-        <>
-          <Link href="/" className=" hidden md:flex">
-            <Image width={100} height={100} src={logo} alt="Image" />
+      {/* {video ? ( */}
+      <>
+        <Link href="/" className=" hidden md:flex">
+          <Image width={100} height={100} src={logo} alt="Image" />
+        </Link>
+        <div className="hidden md:flex md:gap-12 md:items-center">
+          <Link href="/pricing" className=" text-secondary">
+            Pricing
           </Link>
-          <div className="hidden md:flex md:gap-12 md:items-center">
-            <Link href="/pricing" className=" text-secondary">
-              Pricing
-            </Link>
-            {loggedIn ? (
-              <>
-                <Link href="/projects" className="text-secondary ">
-                  My Projects
-                </Link>
-                <Link href="/dashboard" className="text-secondary ">
-                  Dashboard
-                </Link>
-                {/* <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
+          {loggedIn ? (
+            <>
+              <Link href="/projects" className="text-secondary ">
+                My Projects
+              </Link>
+              {/* <Link href="/dashboard" className="text-secondary ">
+                Dashboard
+              </Link> */}
+              {/* <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
                   <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
                     {" "}
                     C
                   </div>
                   <IoIosArrowDown className=" text-stone-600" />
                 </div> */}
-                <div
-                  className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
-                  onClick={handleClickLogoutBtn}
-                >
-                  {userData ? (
-                    <>
-                      <div className="pt-1 px-2 rounded-full">
-                        <Image
-                          width={"32"}
-                          height={"32"}
-                          src={userData.image}
-                          objectFit="true"
-                          alt="edit"
-                        />
-                      </div>
-                    </>
-                  ) : (
-                    <div className=" font-semibold py-1 px-2 text-white rounded-full ">
-                      <h1> C </h1>{" "}
+              <div
+                className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
+                onClick={handleClickLogoutBtn}
+              >
+                {userData ? (
+                  <>
+                    <div className="px-1">
+                      <Image
+                        width={"25"}
+                        height={"25"}
+                        src={userData.image}
+                        alt="edit"
+                        className="rounded-full object-cover"
+                      />
                     </div>
-                  )}
-                  {userData ? (
-                    userData.usertype === "free" ? (
-                      <div className="font-semibold px-2 text-[#3FB81B] rounded-full bg-[#E8FFE7] ">
-                        Free
+                  </>
+                ) : (
+                  <div className=" font-semibold py-1 px-2 text-white rounded-full ">
+                    <h1> C </h1>{" "}
+                  </div>
+                )}
+                {userData &&
+                  (userData.usertype === "free" ? (
+                    <div className="font-semibold px-2 py-1 text-[#3FB81B] text-[14px] rounded-full bg-[#E8FFE7] " >
+                      Free
+                    </div>
+                  ) : (
+                    <div className="font-semibold px-2 py-1 text-[#FFFFFF] text-[14px] rounded-full bg-[#D100D5] "  >
+                      Premium
+                    </div>
+                  ))}
+                <IoIosArrowDown className=" text-stone-600" />
+              </div>
+              <BasePopup id={id} open={open} anchor={anchor}>
+                <div className="flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
+                  <div className="border-b border-b-stone-300 py-3">
+                    <div>
+                      <span className="font-semibold mr-2 text-stone-800">
+                        {userData ? userData.videomins : 5}
+                      </span>
+                      <span className="text-stone-600">mins remaining</span>
+                    </div>
+                    {userData?.usertype === "free" ? (
+                      <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div
+                          className={`h-2 rounded-full ${
+                            userData
+                              ? userData.videomins <= 2
+                                ? "bg-red-500"
+                                : "bg-[#00BE13]"
+                              : "bg-[#00BE13]"
+                          }`}
+                          style={{
+                            width: `${
+                              userData
+                                ? userData.videomins === 0
+                                  ? 0
+                                  : userData.videomins <= 1
+                                  ? 33 * userData.videomins
+                                  : userData.videomins <= 2
+                                  ? 33 + 33 * (userData.videomins - 1)
+                                  : 66 + 34 * (userData.videomins - 2)
+                                : 0
+                            }%`,
+                          }}
+                        ></div>
                       </div>
                     ) : (
-                      <div className="font-semibold px-2 py-1 text-[#FFFFFF] rounded-full bg-[#D100D5] ">
-                        Premium
-                      </div>
-                    )
-                  ) : (
-                    "erfs "
-                  )}
-                  <IoIosArrowDown className=" text-stone-600" />
-                </div>
-              </>
-            ) : (
-              <>
-                {" "}
-                <Link href="/#features" className="text-secondary ">
-                  Features
-                </Link>
-                <div className="flex gap-5">
-                  <Button
-                    buttonColor={"bg-primary"}
-                    name={"Get Started"}
-                    onClick={() => router.push("/login")}
+                      <>
+                        <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                          <div
+                            className={`h-2 rounded-full ${getBackgroundColor(
+                              userData?.videomins
+                            )}`}
+                            style={{
+                              width: `${getDynamicWidth(userData?.videomins)}%`,
+                            }}
+                          ></div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                  <button
+                    className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700"
+                    onClick={handleLogout}
                   >
-                    {" "}
-                  </Button>
+                    <p>Logout</p>
+                    <Image src={arrow} alt="logout" />
+                  </button>
                 </div>
-              </>
-            )}
-          </div>
-        </>
-      ) : (
+              </BasePopup>
+            </>
+          ) : (
+            <>
+              {" "}
+              <Link href="/#features" className="text-secondary ">
+                Features
+              </Link>
+              <div className="flex gap-5">
+                <Button
+                  buttonColor={"bg-primary"}
+                  name={"Get Started"}
+                  onClick={() => router.push("/login")}
+                >
+                  {" "}
+                </Button>
+              </div>
+            </>
+          )}
+        </div>
+      </>
+      {/* ) : (
         <>
           <Link href="/">
             <Image width={100} height={100} src={logo} alt="Image" />
@@ -228,7 +283,7 @@ export default function Navbar() {
                         Free
                       </div>
                     ) : (
-                      <div className="font-semibold px-2 font-[12px] text-[#D100D5] rounded-full bg-[#E8FFE7] ">
+                      <div className="font-semibold px-2 py-1 text-[#FFFFFF] rounded-full bg-[#D100D5] ">
                         Primium
                       </div>
                     )
@@ -238,96 +293,6 @@ export default function Navbar() {
                   <IoIosArrowDown className=" text-stone-600" />
                 </div>
 
-                {/* <BasePopup id={id} open={open} anchor={anchor}>
-                  <div className=" flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
-                    <div className=" border-b border-b-stone-300 py-3">
-                      <div>
-                        <span className=" font-semibold mr-2 text-stone-800">
-                          {userData ? userData.videomins : 5}
-                        </span>
-                        <span className=" text-stone-600">mins remaining</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                        {userData ? (
-                          userData.videomins === 0 && (
-                            <>
-                              <div
-                                className="bg-[#00BE13] h-2 rounded-full"
-                                style={{ width: `0%` }}
-                              ></div>
-                            </>
-                          )
-                        ) : (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `0%` }}
-                            ></div>
-                          </>
-                        )}
-                        {userData ? (
-                          userData.videomins === 1 && (
-                            <>
-                              <div
-                                className="bg-[#00BE13] h-2 rounded-full"
-                                style={{ width: `33%` }}
-                              ></div>
-                            </>
-                          )
-                        ) : (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `0%` }}
-                            ></div>
-                          </>
-                        )}
-                        {userData ? (
-                          userData.videomins === 2 && (
-                            <>
-                              <div
-                                className="bg-[#00BE13] h-2 rounded-full"
-                                style={{ width: `67%` }}
-                              ></div>
-                            </>
-                          )
-                        ) : (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `0%` }}
-                            ></div>
-                          </>
-                        )}
-                        {userData ? (
-                          userData.videomins === 3 && (
-                            <>
-                              <div
-                                className="bg-[#00BE13] h-2 rounded-full"
-                                style={{ width: `100%` }}
-                              ></div>
-                            </>
-                          )
-                        ) : (
-                          <>
-                            <div
-                              className="bg-[#00BE13] h-2 rounded-full"
-                              style={{ width: `0%` }}
-                            ></div>
-                          </>
-                        )}
-                      
-                      </div>
-                    </div>
-                    <button
-                      className=" flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700 "
-                      onClick={handleLogout}
-                    >
-                      <p>Logout</p>
-                      <Image src={arrow} alt="logout" />
-                    </button>
-                  </div>
-                </BasePopup> */}
                 <BasePopup id={id} open={open} anchor={anchor}>
                   <div className="flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
                     <div className="border-b border-b-stone-300 py-3">
@@ -340,32 +305,44 @@ export default function Navbar() {
                       {userData?.usertype === "free" ? (
                         <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
                           <div
-                            className={`h-2 rounded-full ${userData
-                              ? userData.videomins <= 2
-                                ? 'bg-red-500'
-                                : 'bg-[#00BE13]'
-                              : 'bg-[#00BE13]'
-                              }`}
+                            className={`h-2 rounded-full ${
+                              userData
+                                ? userData.videomins <= 2
+                                  ? "bg-red-500"
+                                  : "bg-[#00BE13]"
+                                : "bg-[#00BE13]"
+                            }`}
                             style={{
-                              width: `${userData
-                                ? userData.videomins === 0
-                                  ? 0
-                                  : userData.videomins <= 1
+                              width: `${
+                                userData
+                                  ? userData.videomins === 0
+                                    ? 0
+                                    : userData.videomins <= 1
                                     ? 33 * userData.videomins
                                     : userData.videomins <= 2
-                                      ? 33 + 33 * (userData.videomins - 1)
-                                      : 66 + 34 * (userData.videomins - 2)
-                                : 0
-                                }%`,
+                                    ? 33 + 33 * (userData.videomins - 1)
+                                    : 66 + 34 * (userData.videomins - 2)
+                                  : 0
+                              }%`,
                             }}
                           ></div>
                         </div>
                       ) : (
                         <>
-                          
+                          <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                            <div
+                              className={`h-2 rounded-full ${getBackgroundColor(
+                                userData?.videomins
+                              )}`}
+                              style={{
+                                width: `${getDynamicWidth(
+                                  userData?.videomins
+                                )}%`,
+                              }}
+                            ></div>
+                          </div>
                         </>
                       )}
-
                     </div>
                     <button
                       className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700"
@@ -376,7 +353,6 @@ export default function Navbar() {
                     </button>
                   </div>
                 </BasePopup>
-
               </>
             ) : (
               <>
@@ -397,7 +373,7 @@ export default function Navbar() {
             )}
           </div>
         </>
-      )}
+      )} */}
 
       <div className="md:hidden">
         <button
@@ -433,6 +409,22 @@ export default function Navbar() {
     </div>
   );
 }
+function getBackgroundColor(videomins) {
+  const width = getDynamicWidth(videomins);
+  if (width < 30) return "bg-red-500";
+  return "bg-[#00BE13]";
+}
+
+function getDynamicWidth(videomins) {
+  const maxMins = 10; // Set the max minutes
+  if (videomins === undefined || videomins <= 0) return 0;
+
+  // Cap the videomins at the maxMins
+  const cappedMins = Math.min(videomins, maxMins);
+
+  // Calculate the width percentage based on the capped videomins
+  return (cappedMins / maxMins) * 100;
+}
 
 const grey = {
   50: "#F3F6F9",
@@ -464,10 +456,11 @@ const PopupBody = styled("div")(
   border-radius: 8px;
   border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
   background-color: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-  box-shadow: ${theme.palette.mode === "dark"
+  box-shadow: ${
+    theme.palette.mode === "dark"
       ? `0px 4px 8px rgb(0 0 0 / 0.7)`
       : `0px 4px 8px rgb(0 0 0 / 0.1)`
-    };
+  };
   font-family: 'IBM Plex Sans', sans-serif;
   font-weight: 500;
   font-size: 0.875rem;
@@ -488,10 +481,11 @@ const ButtonComponent = styled("button")(
   transition: all 150ms ease;
   cursor: pointer;
   border: 1px solid ${blue[500]};
-  box-shadow: 0 2px 4px ${theme.palette.mode === "dark"
+  box-shadow: 0 2px 4px ${
+    theme.palette.mode === "dark"
       ? "rgba(0, 0, 0, 0.5)"
       : "rgba(0, 127, 255, 0.5)"
-    }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
+  }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
 
   &:hover {
     background-color: ${blue[600]};
@@ -503,7 +497,8 @@ const ButtonComponent = styled("button")(
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 4px ${theme.palette.mode === "dark" ? blue[300] : blue[200]
+    box-shadow: 0 0 0 4px ${
+      theme.palette.mode === "dark" ? blue[300] : blue[200]
     };
     outline: none;
   }

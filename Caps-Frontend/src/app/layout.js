@@ -146,9 +146,9 @@ export default function RootLayout({ children, pageProps }) {
                   <Link href="/projects" className="text-secondary w-fit">
                     Projects
                   </Link>
-                  <Link href="/dashboard" className="text-secondary w-fit">
+                  {/* <Link href="/dashboard" className="text-secondary w-fit">
                     dashboard
-                  </Link>
+                  </Link> */}
                 </>
               ) : (
                 <Link href="/#features" className="text-secondary w-fit">
