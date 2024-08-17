@@ -222,6 +222,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
           uid,
           save,
           key,
+          transcriptions
         }
       );
 

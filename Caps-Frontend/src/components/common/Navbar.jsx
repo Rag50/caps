@@ -337,28 +337,35 @@ export default function Navbar() {
                         </span>
                         <span className="text-stone-600">mins remaining</span>
                       </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                        <div
-                          className={`h-2 rounded-full ${userData
-                            ? userData.videomins <= 2
-                              ? 'bg-red-500'
+                      {userData?.usertype === "free" ? (
+                        <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                          <div
+                            className={`h-2 rounded-full ${userData
+                              ? userData.videomins <= 2
+                                ? 'bg-red-500'
+                                : 'bg-[#00BE13]'
                               : 'bg-[#00BE13]'
-                            : 'bg-[#00BE13]'
-                            }`}
-                          style={{
-                            width: `${userData
-                              ? userData.videomins === 0
-                                ? 0
-                                : userData.videomins <= 1
-                                  ? 33 * userData.videomins
-                                  : userData.videomins <= 2
-                                    ? 33 + 33 * (userData.videomins - 1)
-                                    : 66 + 34 * (userData.videomins - 2)
-                              : 0
-                              }%`,
-                          }}
-                        ></div>
-                      </div>
+                              }`}
+                            style={{
+                              width: `${userData
+                                ? userData.videomins === 0
+                                  ? 0
+                                  : userData.videomins <= 1
+                                    ? 33 * userData.videomins
+                                    : userData.videomins <= 2
+                                      ? 33 + 33 * (userData.videomins - 1)
+                                      : 66 + 34 * (userData.videomins - 2)
+                                : 0
+                                }%`,
+                            }}
+                          ></div>
+                        </div>
+                      ) : (
+                        <>
+                          
+                        </>
+                      )}
+
                     </div>
                     <button
                       className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700"
