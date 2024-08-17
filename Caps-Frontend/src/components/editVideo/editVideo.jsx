@@ -8,7 +8,8 @@ import { app } from "../../utils/firebaseConfig";
 import EditVideoPlayer from "./player"
 const db = getFirestore(app);
 const auth = getAuth(app);
-const EditVideo = () => {
+import { Suspense } from 'react';
+function EditVideo () {
   const searchParams = useSearchParams(); // Access search parameters
   const videoid = searchParams.get("id"); // Get the `id` parameter
 
@@ -73,4 +74,10 @@ const EditVideo = () => {
   );
 };
 
-export default EditVideo;
+export default function PageWrapper() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <EditVideo />
+    </Suspense>
+  );
+}
