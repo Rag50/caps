@@ -85,20 +85,11 @@ const ProjectContainer = () => {
     console.log(videos, "user vids");
   }, [videos]);
 
-  const deleteProject = (index) => {
-    const updatedProjects = [...projects];
-    updatedProjects.splice(index, 1);
-    setProjects(updatedProjects);
-
-    setShowDeleteSuccess(true);
-    setTimeout(() => {
-      setShowDeleteSuccess(false);
-    }, 2000);
-  };
+  
 
   return (
     <>
-      {underCons && (
+      {/* {underCons && (
         <div>
           <div class="flex justify-center items-center  inset-0 w-full h-full z-50 mt-20 fixed">
             <div class="inset-0 w-full h-full bg-slate-100 bg-opacity-50 backdrop-blur-lg z-40 mt-20 fixed"></div>
@@ -121,7 +112,7 @@ const ProjectContainer = () => {
             </div>
           </div>
         </div>
-      )}
+      )} */}
       <div className="flex flex-col md:items-start  items-center min-h-full md:mt-[65px] sm:ml-[165px] sm:mr-[164px] ">
         <div className="  justify-start items-center">
           {/* search bar  */}
@@ -217,45 +208,55 @@ const ProjectContainer = () => {
                 <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
                   {showSkeleton
                     ? [1, 2].map((_, index) => (
-                      <div key={index} className="w-[165px] h-[136px]">
-                        <Skeleton
-                          height="100%"
-                          style={{
-                            width: "100%",
-                            height: "100%",
-                            background:
-                              "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-                          }}
-                        />
-                      </div>
-                    ))
+                        <div key={index} className="w-[165px] h-[136px]">
+                          <Skeleton
+                            height="100%"
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              background:
+                                "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                            }}
+                          />
+                        </div>
+                      ))
                     : videos.slice(0, 2).map((video) => (
-                      <div key={video.id}>
-                        <Project videoUrl={video.videoUrl} />
-                      </div>
-                    ))}
+                        <div key={video.id}>
+                          {console.log("project id", video.id)}
+                          <Project
+                            videoUrl={video.videoUrl}
+                            createdAt={formatDate(video.createdAt)}
+                            projectid={video.id}
+                          />
+                        </div>
+                      ))}
                 </div>
                 <h1 className="font-semibold pt-[40px]"> Previous Edits</h1>
                 <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
                   {showSkeleton
                     ? [1, 2].map((_, index) => (
-                      <div key={index} className="w-[165px] h-[136px]">
-                        <Skeleton
-                          height="100%"
-                          style={{
-                            width: "100%",
-                            height: "100%",
-                            background:
-                              "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-                          }}
-                        />
-                      </div>
-                    ))
+                        <div key={index} className="w-[165px] h-[136px]">
+                          <Skeleton
+                            height="100%"
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              background:
+                                "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                            }}
+                          />
+                        </div>
+                      ))
                     : videos.slice(0).map((video) => (
-                      <div key={video.id} className="mt-[20px]">
-                        <Project videoUrl={video.videoUrl} />
-                      </div>
-                    ))}
+                        <div key={video.id} className="mt-[20px]">
+                          {console.log("project id", video.id)}
+                          <Project
+                            videoUrl={video.videoUrl}
+                            createdAt={formatDate(video.createdAt)}
+                            projectid={video.id}
+                          />
+                        </div>
+                      ))}
                 </div>
                 <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4">
                   <div
@@ -306,6 +307,20 @@ const ProjectContainer = () => {
       </div>
     </>
   );
+  function formatDate(timestamp) {
+    // Convert the seconds to milliseconds and create a new Date object
+    const date = new Date(
+      timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000
+    );
+
+    // Extract the day, month, and year
+    const day = date.getDate().toString().padStart(2, "0");
+    const month = (date.getMonth() + 1).toString().padStart(2, "0"); // Months are 0-indexed
+    const year = date.getFullYear().toString().slice(-2); // Get last two digits of year
+
+    // Return the formatted date as dd/mm/yy
+    return `${day}/${month}/${year}`;
+  }
 };
 
 export default ProjectContainer;
