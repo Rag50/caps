@@ -35,7 +35,7 @@ export default function Navbar() {
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   const { userData, loading, error } = useUserData(user?.uid);
-  console.log("userData", userData);
+  // console.log("userData", userData);
 
   // Initialize video state with a default value
   // const [video, setVideo] = useState("");
