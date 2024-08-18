@@ -222,7 +222,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
           uid,
           save,
           key,
-          transcriptions
+          transcriptions,
         }
       );
 
@@ -480,7 +480,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
               inputVideo ? "flex" : "hidden"
             } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
-            
             <div className=" hidden md:flex justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
                 <div
@@ -513,7 +512,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                 <span>Export</span>
               </Link>
             </div>
-           
           </div>
 
           {/* made */}
@@ -570,92 +568,80 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                           </div>
                         ))}
                       </div>
+                      
                       <div className="flex justify-center items-center m-1 py-2 px-7 bg-[#000000] rounded-[22px]">
+                        <button>
                         <DownloadIcon />
+                        </button>
+                        
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3">
+                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[360px] ">
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
-                      <div className="flex gap-2 bg-[#F6F6F6] rounded-full py-2 px-2 w-42 item-center">
-                        {addoptionsStyle.map((item, index) => (
-                          <div
-                            key={index}
-                            onClick={() => handleOptionchangeforstyle(item)}
-                            className={`rounded-full justify-center font-semibold cursor-pointer ${
-                              item === styleoption
-                                ? "bg-white shadow px-2 rounded-full font-semibold text-stone-900"
-                                : "font-medium text-stone-800"
-                            }`}
-                          >
-                            {item}
-                          </div>
-                        ))}
-                      </div>
-
-                      {styleoption === "Position" ? (
-                        <label>
-                          <Slider
-                            type="range"
-                            min="10"
-                            max="100"
-                            value={PositionsliderValue}
-                            onChange={(e) => handleSliderChange("y", e)}
-                          />
-                        </label>
-                      ) : (
-                        <div>
-                          <label>
-                            <Slider
-                              type="range"
-                              min="40"
-                              max="100"
-                              value={FontSizesliderValue}
-                              onChange={(e) => handleFontSizeSliderChange(e)}
-                            />
-                          </label>
+                      <div className="md:w-[352px] p-2 ">
+                        <div className="flex gap-2 bg-[#F0F0F0] mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
+                          {addoptionsStyle.map((item, index) => (
+                            <div
+                              key={index}
+                              onClick={() => handleOptionchangeforstyle(item)}
+                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
+                                item === styleoption
+                                  ? "bg-white shadow px-2 py-2 rounded-full font-semibold text-stone-900"
+                                  : "font-medium py-2 px-2 text-stone-800"
+                              }`}
+                            >
+                              {item}
+                            </div>
+                          ))}
                         </div>
-                      )}
+                        <div className="mr-2">
+                          {styleoption === "Position" ? (
+                            <label>
+                              <Slider
+                                type="range"
+                                min="10"
+                                max="100"
+                                value={PositionsliderValue}
+                                onChange={(e) => handleSliderChange("y", e)}
+                              />
+                            </label>
+                          ) : (
+                            <div>
+                              <label>
+                                <Slider
+                                  type="range"
+                                  min="40"
+                                  max="100"
+                                  value={FontSizesliderValue}
+                                  onChange={(e) =>
+                                    handleFontSizeSliderChange(e)
+                                  }
+                                />
+                              </label>
+                            </div>
+                          )}
+                        </div>
 
-                      <div className="grid sm:grid-cols-2 gap-1 grid-cols-3">
-                        {fonts.map((font, index) => (
-                          <div
-                            key={index}
-                            className={`cursor-pointer p-0.5 rounded-md ${
-                              selectedFont === index
-                                ? "border-stone-900"
-                                : "border-white"
-                            }`}
-                            onClick={() => handleFontClick(index)}
-                          >
-                            <Image
-                              src={font}
-                              alt={`font${index}`}
-                              className="w-28 h-12 sm:w-36 sm:h-16 object-cover"
-                            />
-
-                            {/* <div className="relative w-28 h-12 sm:w-36 sm:h-16">
+                        <div className="grid sm:grid-cols-2 gap-1 grid-cols-3 mt-2 ">
+                          {fonts.map((font, index) => (
+                            <div
+                              key={index}
+                              onClick={() => handleFontClick(index)}
+                            >
                               <Image
                                 src={font}
                                 alt={`font${index}`}
                                 className="w-28 h-12 sm:w-36 sm:h-16 object-cover"
                               />
-                              {userData.usertype === "free" &&
-                                index >= fonts.length - 6 && (
-                                  <Image
-                                    src={LockClosedIcon}
-                                    alt={`font${index}`}
-                                    className="absolute "
-                                  />
-                                )}
-                            </div> */}
-                          </div>
-                        ))}
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </>
                   ) : videoOptionSession === "Shade" ? (

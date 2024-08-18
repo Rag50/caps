@@ -73,17 +73,17 @@ export default function Navbar() {
   // const open = Boolean(anchor);
   // const id = open ? "simple-popup" : undefined;
 
-  useEffect(() => {
-    const handleStorageChange = () => {
-      setVideo(sessionStorage.getItem("video") || "");
-    };
+  // useEffect(() => {
+  //   const handleStorageChange = () => {
+  //     setVideo(sessionStorage.getItem("video") || "");
+  //   };
 
-    window.addEventListener("storage", handleStorageChange);
+  //   window.addEventListener("storage", handleStorageChange);
 
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener("storage", handleStorageChange);
+  //   };
+  // }, []);
 
   const handleLogout = useCallback(() => {
     deleteCookie("accessToken");
@@ -151,11 +151,11 @@ export default function Navbar() {
                 )}
                 {userData &&
                   (userData.usertype === "free" ? (
-                    <div className="font-semibold px-2 py-1 text-[#3FB81B] text-[14px] rounded-full bg-[#E8FFE7] " >
+                    <div className="font-semibold px-2 py-1 text-[#3FB81B] text-[14px] rounded-full bg-[#E8FFE7] ">
                       Free
                     </div>
                   ) : (
-                    <div className="font-semibold px-2 py-1 text-[#FFFFFF] text-[14px] rounded-full bg-[#D100D5] "  >
+                    <div className="font-semibold px-2 py-1 text-[#FFFFFF] text-[14px] rounded-full bg-[#D100D5] ">
                       Premium
                     </div>
                   ))}
