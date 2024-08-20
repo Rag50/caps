@@ -68,6 +68,7 @@ export default function RootLayout({ children, pageProps }) {
   const [anchor, setAnchor] = useState(null);
 
   const handleLogout = useCallback(() => {
+
     deleteCookie("accessToken");
     signOut(auth);
   }, []);
@@ -129,45 +130,46 @@ export default function RootLayout({ children, pageProps }) {
               </div>
 
               {loggedIn ? (
-                <>
+                <div className="mt-[50px] flex flex-col  gap-7">
                   <Link href="/projects" className=" w-fit">
                     My folder
                   </Link>
-                  <Link href="/projects" className=" w-fit">
+                  <Link href="/pricing" className=" w-fit">
                     Increase min
                   </Link>
-                  <Link href="/projects" className=" w-fit">
+                  <Link href="/" className=" w-fit">
                     Feedback
                   </Link>
-                </>
+                </div>
               ) : (
                 <>
-                  <Link href="/#features" className=" w-fit">
+                  <Link href="/pricing" className=" w-fit">
                     Pricing
                   </Link>
-                  <Link href="/#features" className=" w-fit">
+                  <Link href="/" className=" w-fit">
                     Blogs
                   </Link>
-                  <Link href="/#features" className=" w-fit">
+                  <Link href="/features" className=" w-fit">
                     How it Works
                   </Link>
                 </>
               )}
 
               {loggedIn ? (
-                <div className=" space-y-2 h-full flex flex-col justify-end py-8">
+                <div className="space-y-2 h-full flex flex-col justify-end py-8">
                   <div className=" border border-stone-300 rounded-full p-2 flex items-center justify-between">
                     <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
                       C
                     </div>
 
-                    <div
+                    <Link
+                    href={"/"}
                       className=" space-x-1 flex items-center gap-1 cursor-pointer"
                       onClick={handleLogout}
                     >
                       <p className=" text-stone-700 font-medium">Logout</p>
                       <Image src={logoutArrow} alt="Logout" />
-                    </div>
+                    </Link>
                   </div>
                   <div className=" space-x-3">
                     <Link

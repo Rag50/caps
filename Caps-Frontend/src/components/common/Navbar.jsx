@@ -376,12 +376,15 @@ export default function Navbar() {
           </div>
         </>
       )} */}
-
-      <div className="md:hidden">
-        <Link href="/" className="">
-          <Image width={100} src={logo} alt="Image" />
-        </Link>
-      </div>
+      {video === null ? (
+        <div className="md:hidden">
+          <Link href="/" className="">
+            <Image width={100} src={logo} alt="Image" />
+          </Link>
+        </div>
+      ) : (
+        <></>
+      )}
 
       <div className="md:hidden">
         <button

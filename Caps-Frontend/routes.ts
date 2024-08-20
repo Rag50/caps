@@ -17,8 +17,8 @@ export interface IRouteConfig {
     homePage: {
       path: "/",
       label: "Home",
-      isAuthProtected: false,
-      roles: [ROLES.CONSUMER],
+      // isAuthProtected: false,
+      // roles: [ROLES.CONSUMER],
     } as IRouteConfig,
 
     login: {

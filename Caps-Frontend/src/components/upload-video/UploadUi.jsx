@@ -10,6 +10,7 @@ import Lottie from "react-lottie";
 import LottieAnimation from "../common/LottieAnimation";
 import loader from "../../assets/loader.gif";
 import Link from "next/link";
+
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -21,10 +22,8 @@ const UplooadUi = ({
   showConfirmationDialog,
   setShowConfirmationDialog,
   handleRadioChange,
-  userData
+  userData,
 }) => {
-
-
   const videoStyle = {
     maxWidth: "100%",
     height: "564",
@@ -63,33 +62,60 @@ const UplooadUi = ({
     }
   }, [showProgressDialog, count]);
 
-  const checklimit = (e) => {
+  const checklimit = (event) => {
+    //const file = event.target.files[0];
+
+    // if (file) {
+    //   const videoElement = document.createElement("video");
+    //   const url = URL.createObjectURL(file);
+
+    //   videoElement.src = url;
+
+    //   videoElement.onloadedmetadata = function () {
+    //     const duration = videoElement.duration;
+    //     console.log("Video duration: " + duration + " seconds");
+
+    //     // Release the object URL
+    //     URL.revokeObjectURL(url);
+
+    //     // if (duration < userData.videomins) {
+    //     //   handleFileChange(e);
+    //     // } else {
+    //     //   setgetPremium(true);
+    //     // }
+
+        
+    //   };
+     
+    // }
     if (userData.videomins == 0) {
       setgetPremium(true);
     } else {
-      handleFileChange(e);
+      handleFileChange(event);
     }
-  }
-
+  };
 
   return (
     <>
       {getPremium && (
         <div>
-          <div class="flex justify-center items-center  inset-0 w-full h-full z-50 mt-20 fixed">
-            <div class="inset-0 w-full h-full bg-black bg-opacity-50 z-40 mt-20 fixed"></div>
+          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
             <div className="w-80 p-5 border-2 border-gray-300 rounded-2xl text-center shadow-lg bg-white z-50">
-              <div className="mb-4 flex justify-center">
-                <Image src={loader} />
+              <div className="mb-3 flex justify-center">
+                <Image src={loader} className="w-[135px] h-[112px]" />
               </div>
               <h2 className="text-xl font-bold text-gray-800 mb-2">
                 Your Free Minutes Have Expired!
               </h2>
               <p className="text-sm text-gray-500 mb-4">
-                You’re out of free minutes, but no worries! 🌟 Unlock CapsAI Premium to
-                create unlimited amazing videos.
+                You’re out of free minutes, but no worries! 🌟 Unlock CapsAI
+                Premium to create unlimited amazing videos.
               </p>
-              <Link className="bg-black text-white py-2 px-4 rounded-full text-base hover:bg-gray-800 transition duration-300" href={'/pricing'}>
+              <Link
+                className="bg-black text-white py-2 mb-2 px-4 rounded-full text-base hover:bg-gray-800 transition duration-300"
+                href={"/pricing"}
+              >
                 Get Premium
               </Link>
             </div>
@@ -97,7 +123,6 @@ const UplooadUi = ({
         </div>
       )}
       <div className="py-5 sm:py-15 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
-
         {showVideo ? (
           <div className="">
             <div className="flex justify-center md:w-auto">
@@ -225,6 +250,7 @@ const UplooadUi = ({
                 shall match the selected language{" "}
               </p>
             </div>
+
             <div className="mt-1.5 w-full px-3 ">
               <input
                 type="file"
@@ -274,74 +300,74 @@ const UplooadUi = ({
           </>
         )}
         <style jsx>{`
-        .upload-button {
-          margin-top: 20px;
-          padding: 10px 20px;
-          font-size: 16px;
-          cursor: pointer;
-        }
+          .upload-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+          }
 
-        .browse {
-          color: #0a7bff;
-        }
-        .confirmation-dialog {
-          top: 250px;
-          width: 360px;
-          height: 350px;
-          border-radius: 18px;
-          padding: 20px;
-          background-color: white;
-          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-          z-index: 1000;
-        }
-
-        @media (max-width: 768px) {
+          .browse {
+            color: #0a7bff;
+          }
           .confirmation-dialog {
-            width: 346px;
-            height: 334px;
+            top: 250px;
+            width: 360px;
+            height: 350px;
+            border-radius: 18px;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
           }
-        }
 
-        @media (max-width: 768px) {
-          .mobile-only-styles {
-            width: 333.47px;
-            height: 427.11px;
-            top: 112px;
-            left: 0.76px;
+          @media (max-width: 768px) {
+            .confirmation-dialog {
+              width: 346px;
+              height: 334px;
+            }
           }
-        }
-        .loader-dialog {
-          width: 278px;
-          height: 278px;
-          border-radius: 18px;
-          background-color: white;
-          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-          padding: 20px;
-          z-index: 1000;
-          top: 300px;
-        }
 
-        .overlay-container {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          position: absolute;
-          width: 100%;
-          height: 100%;
-          top: 0;
-          left: 0;
-          z-index: 1000;
-        }
-        .overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: rgba(0, 0, 0, 0.5);
-          z-index: 999;
-        }
-      `}</style>
+          @media (max-width: 768px) {
+            .mobile-only-styles {
+              width: 333.47px;
+              height: 427.11px;
+              top: 112px;
+              left: 0.76px;
+            }
+          }
+          .loader-dialog {
+            width: 278px;
+            height: 278px;
+            border-radius: 18px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            z-index: 1000;
+            top: 300px;
+          }
+
+          .overlay-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+          }
+          .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+          }
+        `}</style>
       </div>
     </>
   );

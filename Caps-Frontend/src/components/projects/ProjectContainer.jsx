@@ -21,7 +21,7 @@ import { collection, doc, getDocs, getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
 import Project from "./Projects";
-import Skeleton from "react-loading-skeleton";
+import Skeleton from '@mui/material/Skeleton';
 import folderIcon from "../../assets/FolderIcon.png";
 import Illustration from "../../assets/Illustration.png";
 const db = getFirestore(app);
@@ -63,11 +63,14 @@ const ProjectContainer = () => {
           }));
 
           setVideos(videosList);
+          console.log("Rendering skeleton: try ", showSkeleton);
         }
       } catch (error) {
         console.error("Error fetching videos: ", error);
+        console.log("Rendering skeleton: catc", showSkeleton);
       } finally {
         setLoading(false);
+        console.log("Rendering skeleton: final", showSkeleton);
       }
     };
 
@@ -84,7 +87,7 @@ const ProjectContainer = () => {
   useEffect(() => {
     console.log(videos, "user vids");
   }, [videos]);
-
+  console.log("Rendering skeleton: outside", showSkeleton);
   return (
     <>
       {/* {underCons && (
@@ -131,7 +134,7 @@ const ProjectContainer = () => {
 
             <Link className="w-fit h-fit" href="/upload-video">
               <div
-              className="hidden md:flex w-[313px] h-[51px] justify-center items-center py-4 px-12 bg-[#1F1F1F] rounded-full "
+                className="hidden md:flex w-[313px] h-[51px] justify-center items-center py-4 px-12 bg-[#1F1F1F] rounded-full "
                 style={{
                   background: "#1F1F1F",
                   boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
@@ -211,16 +214,8 @@ const ProjectContainer = () => {
                 <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
                   {showSkeleton
                     ? [1, 2].map((_, index) => (
-                        <div key={index} className="w-[165px] h-[136px]">
-                          <Skeleton
-                            height="100%"
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              background:
-                                "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-                            }}
-                          />
+                        <div key={index} className="w-[165px] h-[140px] " >
+                        <Skeleton width="100%" height="180%" />
                         </div>
                       ))
                     : videos.map((video) => (
@@ -267,7 +262,8 @@ const ProjectContainer = () => {
                       className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 bg-[#1F1F1F] rounded-full"
                       style={{
                         background: "#1F1F1F",
-                        boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                        boxShadow:
+                          "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
                       }}
                     >
                       <div className="">
