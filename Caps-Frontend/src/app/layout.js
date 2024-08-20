@@ -15,10 +15,11 @@ import logoMenu from "../assets/common/logo_menu.png";
 import Image from "next/image";
 import logoutArrow from "../assets/icon/logoutArrow.png";
 import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
-import logo from "../assets/logo1.png";
+import logo1 from "../assets/logo1.png";
 import { app } from "../utils/firebaseConfig";
 import { Toaster } from "react-hot-toast";
 import { deleteCookie } from "../utils/cookieUtil";
+import useUserData from "@/hooks/useUserData";
 const inter = Inter({ subsets: ["latin"] });
 
 // Removed Export For Using State
@@ -31,7 +32,6 @@ export const sidebarContext = createContext();
 
 const auth = getAuth(app);
 
-
 export default function RootLayout({ children, pageProps }) {
   const [open, setOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState();
@@ -41,7 +41,7 @@ export default function RootLayout({ children, pageProps }) {
   const pathname = usePathname();
   const router = useRouter();
   const auth = getAuth(app);
-
+  const { userData, loading, error } = useUserData(user?.uid);
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -64,7 +64,6 @@ export default function RootLayout({ children, pageProps }) {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
-
 
   const [anchor, setAnchor] = useState(null);
 
@@ -113,47 +112,46 @@ export default function RootLayout({ children, pageProps }) {
             {" "}
             <Toaster />
             <div
-              className={`md:hidden fixed top-0 ${open ? " visible" : "-translate-x-[50rem] invisible"
-                } flex flex-col gap-7 h-full border-r-2 border w-[75%] z-50 bg-gray-100 duration-300 p-10 pl-7 sm:pl-20`}
+              className={`md:hidden fixed top-0  ${
+                open ? " visible" : "-translate-x-[50rem] invisible"
+              } flex flex-col gap-7 h-full border-r-2 border w-[71%] z-50 bg-gray-100 duration-300 p-10 pl-10 sm:pl-15`}
             >
-              <div className="text-black flex justify-end items-center">
+              <div className="text-black flex justify-between items-center">
+                <Link href="/" className=" ">
+                  <Image width={100} height={60} src={logo1} alt="Image" />
+                </Link>
                 <button
                   onClick={() => setOpen(false)}
-                  className="p-2 bg-tertiary rounded"
+                  className="bg-tertiary rounded"
                 >
                   <RxCross1 className="font-bold text-xl" />
                 </button>
               </div>
-              {/* <Link href="/pricing" className="text-secondary w-fit">
-                Pricing
-              </Link> */}
-              {/* <div
-                onClick={() => router.push("/")}
-                className="text-secondary w-fit"
-              >
-                <div className="text-black flex justify-end items-center">
-                  <button
-                    onClick={() => setOpen(false)}
-                    className="p-2 bg-tertiary rounded"
-                  >
-                    <RxCross1 className="font-bold text-xl" />
-                  </button>
-                </div>
-              </div> */}
-              <button className="w-fit">Pricing</button>
+
               {loggedIn ? (
                 <>
-                  <Link href="/projects" className="text-secondary w-fit">
-                    Projects
+                  <Link href="/projects" className=" w-fit">
+                    My folder
                   </Link>
-                  {/* <Link href="/dashboard" className="text-secondary w-fit">
-                    dashboard
-                  </Link> */}
+                  <Link href="/projects" className=" w-fit">
+                    Increase min
+                  </Link>
+                  <Link href="/projects" className=" w-fit">
+                    Feedback
+                  </Link>
                 </>
               ) : (
-                <Link href="/#features" className="text-secondary w-fit">
-                  Features
-                </Link>
+                <>
+                  <Link href="/#features" className=" w-fit">
+                    Pricing
+                  </Link>
+                  <Link href="/#features" className=" w-fit">
+                    Blogs
+                  </Link>
+                  <Link href="/#features" className=" w-fit">
+                    How it Works
+                  </Link>
+                </>
               )}
 
               {loggedIn ? (
@@ -162,7 +160,11 @@ export default function RootLayout({ children, pageProps }) {
                     <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
                       C
                     </div>
-                    <div className=" space-x-1 flex items-center gap-1 cursor-pointer" onClick={handleLogout} >
+
+                    <div
+                      className=" space-x-1 flex items-center gap-1 cursor-pointer"
+                      onClick={handleLogout}
+                    >
                       <p className=" text-stone-700 font-medium">Logout</p>
                       <Image src={logoutArrow} alt="Logout" />
                     </div>
@@ -183,17 +185,11 @@ export default function RootLayout({ children, pageProps }) {
                   </div>
                 </div>
               ) : (
-                <>
-                  <Button
-                    name={"Login"}
-                    buttonType={1}
-                    onClick={() => router.push("/login")}
-                  />
-                  <Button
-                    name={"Sign Up"}
-                    onClick={() => router.push("/register")}
-                  />
-                </>
+                <Button
+                  buttonColor={"bg-primary"}
+                  name={"Get Started"}
+                  onClick={() => router.push("/login")}
+                />
               )}
               {/* <UploadVideoButton /> */}
             </div>

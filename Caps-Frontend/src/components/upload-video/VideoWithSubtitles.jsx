@@ -79,9 +79,9 @@ const VideoWithSubtitles = ({
 
   return (
     <div style={{ position: "relative" }}>
-      <div className="relative rounded-md">
+      <div className="rounded-md">
         <ReactPlayer
-          className="absolute top-0 left-0  rounded-[20px] overflow-hidden"
+          className="rounded-[18px] overflow-hidden"
           url={videoUrl}
           controls
           ref={playerRef}

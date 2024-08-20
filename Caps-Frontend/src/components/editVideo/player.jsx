@@ -24,11 +24,7 @@ import rgal from "../../assets/video/fontsImages/12.png";
 import rgbImage from "../../assets/video/rgb.png";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import toast from "react-hot-toast";
-import CustomToast from "./common/toast";
-import SuccessToast from "./common/donetoast";
-import useUserData from "@/hooks/useUserData";
-import { sidebarContext } from "@/app/layout";
-import { useRouter } from "next/navigation";
+import DownloadIconAsset from "../../assets/icon/Download.png";
 import useAppStore from "@/store";
 import VideoCaptionComponents from "./VideoCaptionComponents";
 const captionsData = [
@@ -172,14 +168,14 @@ const EditVideoPlayer = ({ videoData }) => {
   const FontSizesliderValue = (Fontsize / 42) * 100;
   return (
     <div>
-      {showExportpopup && (
+     {showExportpopup && (
         <div>
           <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div class="w-[346px] h-[286px] rounded-[14px] bg-white shadow-md p-5 z-50">
+            <div class="w-[346px] h-[287px] rounded-[14px] bg-white shadow-md p-5 z-50">
               <div className=" flex flex-col items-center">
-                <div className="flex items-center justify-center text-sm font-semibold ">
-                  <div className="flex items-center text-[20px]">
+                <div className="flex justify-between items-center  text-sm font-semibold ">
+                  <div className="flex items-center justify-between text-[20px]">
                     <Image src={foldericon} width={22} height={22} />
                     <h1 className="ml-[10px]">Save Your Video</h1>
                   </div>
@@ -187,26 +183,26 @@ const EditVideoPlayer = ({ videoData }) => {
                     <IoClose className="ml-[70px] w-[33px] h-[33px]" />
                   </button>
                 </div>
-                <div className="flex flex-col items-center text-[14px] mt-2 w-full">
+                <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
                   <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px] text-[#757575]">
                     Your video will be stored for 24 hours in your folders so
                     you can make any edits later.
                   </div>
                 </div>
                 <div className="border-b-[2px] border-[#ECECEC] mx-[10px] w-full"></div>
-                <div className="flex gap-3.5 items-center mt-3 text-sm">
+                <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
                   <button onClick={() => handelExportType(true)}>
-                    <div className="self-stretch px-4 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
+                    <div className="self-stretch px-4 py-2.5 font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
                       Save & Export
                     </div>
                   </button>
                   <button onClick={() => handelExportType(false)}>
-                    <div className="self-stretch px-4 py-3 my-auto font-semibold text-center text-white bg-black rounded-[32px] w-[135px]">
+                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white bg-black rounded-[32px] w-[140px]">
                       Export Anyway
                     </div>
                   </button>
                 </div>
-                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-blue-900 text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-[#276EF1] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}
@@ -368,7 +364,9 @@ const EditVideoPlayer = ({ videoData }) => {
                         ))}
                       </div>
                       <div className="flex justify-center items-center m-1 py-2 px-7 bg-[#000000] rounded-[22px]">
-                        <DownloadIcon />
+                        <button onClick={handleExportPopup}>
+                        <Image src={DownloadIconAsset} width={10} height={10} />
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -478,9 +476,7 @@ const EditVideoPlayer = ({ videoData }) => {
                         {captionColors.map(({ color }, index) => (
                           <div
                             key={color}
-                            className={`w-full h-14 rounded-md cursor-pointer ${
-                              color === color ? "border-4 border-stone-400" : ""
-                            }`}
+                            className={`w-[107px] md:w-[140px] h-[32px] md:h-[50px] rounded-md cursor-pointer `}
                             style={{ backgroundColor: color }}
                             onClick={() => handleColorChange(color)}
                           ></div>

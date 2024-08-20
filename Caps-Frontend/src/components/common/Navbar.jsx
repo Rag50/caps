@@ -132,33 +132,35 @@ export default function Navbar() {
                 className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
                 onClick={handleClickLogoutBtn}
               >
-                {userData ? (
-                  <>
+                <div className="flex items-center">
+                  {userData ? (
                     <div className="px-1">
                       <Image
-                        width={"25"}
-                        height={"25"}
+                        width={25}
+                        height={25}
                         src={userData.image}
                         alt="edit"
                         className="rounded-full object-cover"
                       />
                     </div>
-                  </>
-                ) : (
-                  <div className=" font-semibold py-1 px-2 text-white rounded-full ">
-                    <h1> C </h1>{" "}
-                  </div>
-                )}
-                {userData &&
-                  (userData.usertype === "free" ? (
-                    <div className="font-semibold px-2 py-1 text-[#3FB81B] text-[14px] rounded-full bg-[#E8FFE7] ">
-                      Free
-                    </div>
                   ) : (
-                    <div className="font-semibold px-2 py-1 text-[#FFFFFF] text-[14px] rounded-full bg-[#D100D5] ">
-                      Premium
+                    <div className="font-semibold py-1 px-2 text-white rounded-full">
+                      <h1>C</h1>
                     </div>
-                  ))}
+                  )}
+                  {userData && (
+                    <div
+                      className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
+                        userData.usertype === "free"
+                          ? "text-[#3FB81B] bg-[#E8FFE7]"
+                          : "text-[#FFFFFF] bg-[#D100D5]"
+                      }`}
+                    >
+                      {userData.usertype === "free" ? "Free" : "Premium"}
+                    </div>
+                  )}
+                </div>
+
                 <IoIosArrowDown className=" text-stone-600" />
               </div>
               <BasePopup id={id} open={open} anchor={anchor}>
@@ -374,6 +376,12 @@ export default function Navbar() {
           </div>
         </>
       )} */}
+
+      <div className="md:hidden">
+        <Link href="/" className="">
+          <Image width={100} src={logo} alt="Image" />
+        </Link>
+      </div>
 
       <div className="md:hidden">
         <button
