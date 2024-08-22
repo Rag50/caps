@@ -1,5 +1,5 @@
-import React from 'react';
-import Lottie from 'react-lottie';
+import React from "react";
+import Lottie from "react-lottie";
 import doneanimation from "../../../assets/doneanimation.json";
 
 const SuccessToast = () => {
@@ -13,7 +13,7 @@ const SuccessToast = () => {
         boxShadow: "0px 16px 32px -12px rgba(45, 54, 67, 0.07)",
         padding: "10px",
         borderRadius: "12px",
-        background: "white" ,
+        background: "white",
       }}
     >
       <Lottie

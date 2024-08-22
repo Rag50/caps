@@ -10,7 +10,6 @@ import { useContext } from "react";
 export default function Hero() {
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-  console.log(user, "hero");
   return (
     <div>
       <div className="flex justify-center">

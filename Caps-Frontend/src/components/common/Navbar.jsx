@@ -15,7 +15,6 @@ import arrow from "../../assets/icon/logoutArrow.png";
 import { deleteCookie } from "../../utils/cookieUtil";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import { styled } from "@mui/system";
-import DownloadIcon from "@/icons/DownloadIcon";
 import useUserData from "@/hooks/useUserData";
 import {
   signInWithPopup,
@@ -24,12 +23,10 @@ import {
   getAuth,
 } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
-import { getFirestore, doc, getDoc } from "firebase/firestore";
 
 const auth = getAuth(app);
 
 export default function Navbar() {
-  const { data: session } = true;
   const pathname = usePathname();
   const router = useRouter();
   const { setOpen, loggedIn, setLoggedIn, user, video } =
@@ -38,52 +35,26 @@ export default function Navbar() {
   // console.log("userData", userData);
 
   // Initialize video state with a default value
-  // const [video, setVideo] = useState("");
 
   // useEffect(() => {
   //   setVideo(sessionStorage.getItem("video") || "");
   //   console.log(video);
   // }, [video]);
 
-  // useEffect(() => {
-  //   const handleStorageChange = () => {
-  //     // Corrected sessionStorage syntax
-  //     setVideo(sessionStorage.getItem("video") || "");
-  //   };
+  const homepath = pathname === "/";
+  const UploadvideoPath = pathname === "/upload-video";
+  const editVideoPath = pathname === "edit-video";
+  useEffect(() => {
+    const handleStorageChange = () => {
+      setVideo(sessionStorage.getItem("video") || "");
+    };
 
-  //   window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("storage", handleStorageChange);
 
-  //   return () => {
-  //     window.removeEventListener("storage", handleStorageChange);
-  //   };
-  // }, []);
-
-  // const handleLogout = () => {
-  //   deleteCookie("accessToken");
-  //   console.log("cookie deleted");
-  //   signOut({ callbackUrl: "/" });
-  // };
-
-  // const [anchor, setAnchor] = useState(null);
-
-  // const handleClickLogoutBtn = (event) => {
-  //   setAnchor(anchor ? null : event.currentTarget);
-  // };
-
-  // const open = Boolean(anchor);
-  // const id = open ? "simple-popup" : undefined;
-
-  // useEffect(() => {
-  //   const handleStorageChange = () => {
-  //     setVideo(sessionStorage.getItem("video") || "");
-  //   };
-
-  //   window.addEventListener("storage", handleStorageChange);
-
-  //   return () => {
-  //     window.removeEventListener("storage", handleStorageChange);
-  //   };
-  // }, []);
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
+  }, []);
 
   const handleLogout = useCallback(() => {
     deleteCookie("accessToken");
@@ -104,7 +75,6 @@ export default function Navbar() {
 
   return (
     <div className="relative flex justify-between items-center py-3 md:px-20  px-4 md:pt-8 pt-3 pb-3">
-      {/* {video ? ( */}
       <>
         <Link href="/" className=" hidden md:flex">
           <Image width={100} height={100} src={logo} alt="Image" />
@@ -117,20 +87,11 @@ export default function Navbar() {
             <>
               <Link href="/projects" className="text-secondary ">
                 My Projects
-              </Link>                            
+              </Link>
               <Link href="/feedback" className="text-secondary ">
                 Feedback
               </Link>
-              {/* <Link href="/dashboard" className="text-secondary ">
-                Dashboard
-              </Link> */}
-              {/* <div className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full">
-                  <div className=" font-semibold pt-1 px-2 text-white rounded-full bg-[#AB47BC]">
-                    {" "}
-                    C
-                  </div>
-                  <IoIosArrowDown className=" text-stone-600" />
-                </div> */}
+
               <div
                 className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
                 onClick={handleClickLogoutBtn}
@@ -215,13 +176,14 @@ export default function Navbar() {
                       </>
                     )}
                   </div>
-                  <button
+                  <Link
+                    href="/"
                     className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700"
                     onClick={handleLogout}
                   >
                     <p>Logout</p>
                     <Image src={arrow} alt="logout" />
-                  </button>
+                  </Link>
                 </div>
               </BasePopup>
             </>
@@ -244,182 +206,34 @@ export default function Navbar() {
           )}
         </div>
       </>
-      {/* ) : (
-        <>
-          <Link href="/">
-            <Image width={100} height={100} src={logo} alt="Image" />
-          </Link>
-          <div className="hidden md:flex md:gap-12 md:items-center">
-            <Link href="/pricing" className=" text-secondary">
-              Pricing
-            </Link>
-            {loggedIn ? (
-              <>
-                <Link href="/projects" className="text-secondary ">
-                  My Projects
-                </Link>
-                <Link href="/dashboard" className="text-secondary ">
-                  Dashboard
-                </Link>
-                <div
-                  className=" flex items-center gap-1 border border-stone-300 p-1 rounded-full cursor-pointer"
-                  onClick={handleClickLogoutBtn}
-                >
-                  {userData ? (
-                    <>
-                      <div className="px-1">
-                        <Image
-                          width={"25"}
-                          height={"25"}
-                          src={userData.image}
-                          alt="edit"
-                          className="rounded-full object-cover"
-                        />
-                      </div>
-                    </>
-                  ) : (
-                    <div className=" font-semibold py-1 px-2 text-white rounded-full ">
-                      <h1> C </h1>{" "}
-                    </div>
-                  )}
-                  {userData ? (
-                    userData.usertype === "free" ? (
-                      <div className="font-semibold px-2 text-[#3FB81B] rounded-full bg-[#E8FFE7] font-[12px] ">
-                        Free
-                      </div>
-                    ) : (
-                      <div className="font-semibold px-2 py-1 text-[#FFFFFF] rounded-full bg-[#D100D5] ">
-                        Primium
-                      </div>
-                    )
-                  ) : (
-                    "erfs "
-                  )}
-                  <IoIosArrowDown className=" text-stone-600" />
-                </div>
-
-                <BasePopup id={id} open={open} anchor={anchor}>
-                  <div className="flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
-                    <div className="border-b border-b-stone-300 py-3">
-                      <div>
-                        <span className="font-semibold mr-2 text-stone-800">
-                          {userData ? userData.videomins : 5}
-                        </span>
-                        <span className="text-stone-600">mins remaining</span>
-                      </div>
-                      {userData?.usertype === "free" ? (
-                        <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                          <div
-                            className={`h-2 rounded-full ${
-                              userData
-                                ? userData.videomins <= 2
-                                  ? "bg-red-500"
-                                  : "bg-[#00BE13]"
-                                : "bg-[#00BE13]"
-                            }`}
-                            style={{
-                              width: `${
-                                userData
-                                  ? userData.videomins === 0
-                                    ? 0
-                                    : userData.videomins <= 1
-                                    ? 33 * userData.videomins
-                                    : userData.videomins <= 2
-                                    ? 33 + 33 * (userData.videomins - 1)
-                                    : 66 + 34 * (userData.videomins - 2)
-                                  : 0
-                              }%`,
-                            }}
-                          ></div>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                            <div
-                              className={`h-2 rounded-full ${getBackgroundColor(
-                                userData?.videomins
-                              )}`}
-                              style={{
-                                width: `${getDynamicWidth(
-                                  userData?.videomins
-                                )}%`,
-                              }}
-                            ></div>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                    <button
-                      className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700"
-                      onClick={handleLogout}
-                    >
-                      <p>Logout</p>
-                      <Image src={arrow} alt="logout" />
-                    </button>
-                  </div>
-                </BasePopup>
-              </>
-            ) : (
-              <>
-                {" "}
-                <Link href="/#features" className="text-secondary ">
-                  Features
-                </Link>
-                <div className="flex gap-5">
-                  <Button
-                    name={"Get Started"}
-                    buttonColor={"bg-primary"}
-                    onClick={() => router.push("/login")}
-                  >
-                    {" "}
-                  </Button>
-                </div>
-              </>
-            )}
-          </div>
-        </>
-      )} */}
-      {video === null ? (
+      {(homepath || UploadvideoPath) && (
         <div className="md:hidden">
           <Link href="/" className="">
             <Image width={100} src={logo} alt="Image" />
           </Link>
         </div>
-      ) : (
-        <></>
       )}
-
-      <div className="md:hidden">
-        <button
-          onClick={() => setOpen((prev) => !prev)}
-          className="p-2 border border-slate-400 rounded-full text-2xl"
-        >
-          <IoMenu />
-        </button>
-      </div>
-
-      {video && (
-        <div className="flex md:hidden items-center gap-2">
+      {/* {mobileNavbar} */}
+      {(homepath || UploadvideoPath) && (
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            onClick={() => setOpen((prev) => !prev)}
+            className="p-2 border border-slate-400 rounded-full text-2xl"
+          >
+            <IoMenu />
+          </button>
+        </div>
+      )}
+      {editVideoPath && (
+        <div className="flex md:hidden items-center gap-2 ml-auto">
           <Link
-            href=""
-            className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
+            href="/upload-video"
+            className="py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
           >
             Upload new
           </Link>
-          {/* <Link
-            href=""
-            className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
-          >
-            <span>Export</span>
-            <DownloadIcon />
-          </Link> */}
         </div>
       )}
-
-      {/* Just for testing -- remove this one later */}
-      {/* {loggedIn && <button onClick={handleLogout}>Logout</button>} */}
-
-      {/* Pending */}
     </div>
   );
 }

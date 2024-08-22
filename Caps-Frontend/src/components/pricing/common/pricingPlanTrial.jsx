@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { sidebarContext } from "@/app/layout";
+import { useContext } from "react";
 const PricingPlanTrialBussiness = ({
   plan,
   price,
@@ -21,6 +23,16 @@ const PricingPlanTrialBussiness = ({
     { value: 999 },
     { value: 1299 },
   ];
+  const { setOpen, loggedIn, setLoggedIn, user, video } =
+    useContext(sidebarContext);
+
+  const handleClick = () => {
+    if (loggedIn) {
+      window.location.href = "/upload-video";
+    } else {
+      window.location.href = "/login";
+    }
+  };
   return (
     <div className=" relative w-fit ">
       <div className={`border-2 rounded-xl px-[3px] py-[2px] flex relative `}>
@@ -48,6 +60,7 @@ const PricingPlanTrialBussiness = ({
 
           <div className="w-full">
             <button
+              onClick={handleClick}
               className={`w-[224px] h-[40px] p-[10px]  border-2   "border-black text-black"
                font-semibold  rounded-full py-1`}
               style={{
@@ -56,11 +69,7 @@ const PricingPlanTrialBussiness = ({
                 fontWeight: 600,
               }}
             >
-              {isCreator
-                ? "Get Credits"
-                : isbuissness
-                ? "Contact us"
-                : "Go Free"}
+              Go Free
             </button>
           </div>
 

@@ -23,7 +23,7 @@ import anime from "../../assets/video/fontsImages/11.png";
 import rgal from "../../assets/video/fontsImages/12.png";
 import rgbImage from "../../assets/video/rgb.png";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-import toast from "react-hot-toast";
+
 import DownloadIconAsset from "../../assets/icon/Download.png";
 import useAppStore from "@/store";
 import VideoCaptionComponents from "./VideoCaptionComponents";

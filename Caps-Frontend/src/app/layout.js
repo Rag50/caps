@@ -68,7 +68,6 @@ export default function RootLayout({ children, pageProps }) {
   const [anchor, setAnchor] = useState(null);
 
   const handleLogout = useCallback(() => {
-
     deleteCookie("accessToken");
     signOut(auth);
   }, []);
@@ -137,7 +136,7 @@ export default function RootLayout({ children, pageProps }) {
                   <Link href="/pricing" className=" w-fit">
                     Increase min
                   </Link>
-                  <Link href="/" className=" w-fit">
+                  <Link href="/feedback" className=" w-fit">
                     Feedback
                   </Link>
                 </div>
@@ -149,9 +148,9 @@ export default function RootLayout({ children, pageProps }) {
                   <Link href="/" className=" w-fit">
                     Blogs
                   </Link>
-                  <Link href="/features" className=" w-fit">
+                  {/* <Link href="/features" className=" w-fit">
                     How it Works
-                  </Link>
+                  </Link> */}
                 </>
               )}
 
@@ -163,7 +162,7 @@ export default function RootLayout({ children, pageProps }) {
                     </div>
 
                     <Link
-                    href={"/"}
+                      href="/"
                       className=" space-x-1 flex items-center gap-1 cursor-pointer"
                       onClick={handleLogout}
                     >

@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from "react";
 import videoIcon from "../../assets/video/video-icon-black.png";
-import GroupIma from "../../assets/groupw.png";
 import Image from "next/image";
 import Button from "../common/Button";
-import Select from "react-select";
+
 import RadioPositionEnd from "../../layout/video/LanguagePopup";
-import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
-import Lottie from "react-lottie";
 import LottieAnimation from "../common/LottieAnimation";
 import loader from "../../assets/loader.gif";
 import Link from "next/link";
-
+import { sidebarContext } from "@/app/layout";
+import { useContext } from "react";
+import toast from 'react-hot-toast';
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -38,7 +37,17 @@ const UplooadUi = ({
   const [count, setCount] = useState(1);
   const [isCounting, setIsCounting] = useState(true);
   const [getPremium, setgetPremium] = useState(false);
+  const { setOpen, loggedIn, setLoggedIn, user, video } =
+    useContext(sidebarContext);
 
+  const handleFileClick = () => {
+    if (!loggedIn) {
+    
+      window.location.href = "/login"; // Adjust the URL based on your routing setup
+      // toast.error('You must be logged in to upload a video.');
+      return;
+    }
+  };
   useEffect(() => {
     if (showProgressDialog) {
       if (count <= 90) {
@@ -63,34 +72,38 @@ const UplooadUi = ({
   }, [showProgressDialog, count]);
 
   const checklimit = (event) => {
-    //const file = event.target.files[0];
+    const file = event.target.files[0];
 
-    // if (file) {
-    //   const videoElement = document.createElement("video");
-    //   const url = URL.createObjectURL(file);
+    if (file) {
+      if (!loggedIn) {
+        // Redirect to the login page if not logged in
+        window.location.href = "/login"; // Adjust the URL based on your routing setup
+        return;
+      }
+      const videoElement = document.createElement("video");
+      const url = URL.createObjectURL(file);
 
-    //   videoElement.src = url;
+      videoElement.src = url;
 
-    //   videoElement.onloadedmetadata = function () {
-    //     const duration = videoElement.duration;
-    //     console.log("Video duration: " + duration + " seconds");
+      videoElement.onloadedmetadata = function () {
+        const duration = videoElement.duration;
+        console.log("Video duration: " + duration + " seconds");
 
-    //     // Release the object URL
-    //     URL.revokeObjectURL(url);
-
-    //     // if (duration < userData.videomins) {
-    //     //   handleFileChange(e);
-    //     // } else {
-    //     //   setgetPremium(true);
-    //     // }
-
-    //   };
-
-    // }
-    if (userData.videomins == 0) {
-      setgetPremium(true);
-    } else {
-      handleFileChange(event);
+        // Release the object URL
+        URL.revokeObjectURL(url);
+        if (loggedIn) {
+          console.log("minutes reamining", userData.videomins);
+          const allowedDurationInSeconds = userData.videomins * 60;
+          if (duration < allowedDurationInSeconds) {
+            handleFileChange(event);
+          } else {
+            setgetPremium(true);
+          }
+        } else {
+          alert("You must be logged in to upload a video.");
+          event.target.value = ""; // Clear the file input
+        }
+      };
     }
   };
 
@@ -257,8 +270,13 @@ const UplooadUi = ({
                 onChange={checklimit}
                 style={{ display: "none" }}
                 id="video-upload"
+                disabled={!loggedIn}
               />
-              <label htmlFor="video" className="w-full cursor-pointer">
+              <label
+                htmlFor="video-upload"
+                className="w-full cursor-pointer"
+                onClick={handleFileClick}
+              >
                 <div
                   className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
                   style={{ height: "355px" }}

@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import CustomizedSlider from "../common/sliderComp";
 import Image from "next/image";
+import { sidebarContext } from "@/app/layout";
+import { useContext } from "react";
 const PricingPlan = ({ plandata }) => {
   const marks = [
     { value: 29 },
@@ -14,6 +16,8 @@ const PricingPlan = ({ plandata }) => {
     { value: 1299 },
   ];
   const [selectedPrice, setSelectedPrice] = useState(49);
+  const { setOpen, loggedIn, setLoggedIn, user, video } =
+    useContext(sidebarContext);
   const onslideChange = (newValue) => {
     // console.log("to parent", newValue);
     if (newValue >= 0 && newValue < marks.length) {
@@ -24,11 +28,15 @@ const PricingPlan = ({ plandata }) => {
     // setSelectedPrice();
   };
 
-  const phoneNumber = '8468933178'; // Replace with the desired WhatsApp number
+  const phoneNumber = "8468933178"; // Replace with the desired WhatsApp number
 
   const handleWhatsAppClick = () => {
-    const whatsappUrl = `https://wa.me/${phoneNumber}`;
-    window.open(whatsappUrl, '_blank');
+    if (loggedIn) {
+      const whatsappUrl = `https://wa.me/${phoneNumber}`;
+      window.open(whatsappUrl, "_blank");
+    } else {
+      window.location.href = "/login";
+    }
   };
 
   const currentPlan =
@@ -58,7 +66,6 @@ const PricingPlan = ({ plandata }) => {
                 </span> */}
               </div>
             </div>
-
           </div>
           {/* =change */}
 
@@ -67,13 +74,9 @@ const PricingPlan = ({ plandata }) => {
             onChange={onslideChange}
             SliderIndex={false}
           />
-          <div className="flex gap-5 justify-between text-sm font-medium text-neutral-400" >
-            <div>
-              min Rs 29
-            </div>
-            <div className="text-center">
-              max Rs 1,299
-            </div>
+          <div className="flex gap-5 justify-between text-sm font-medium text-neutral-400">
+            <div>min Rs 29</div>
+            <div className="text-center">max Rs 1,299</div>
           </div>
           <div className="w-full">
             <button
@@ -99,10 +102,11 @@ const PricingPlan = ({ plandata }) => {
                   </div>
                   <div>
                     <span
-                      className={`font-semibold text-base ${type === "Information"
-                        ? "text-[#A8A8A8]"
-                        : "text-[#6B6B6B]"
-                        }`}
+                      className={`font-semibold text-base ${
+                        type === "Information"
+                          ? "text-[#A8A8A8]"
+                          : "text-[#6B6B6B]"
+                      }`}
                     >
                       {feature}
                     </span>
