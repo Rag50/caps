@@ -52,7 +52,7 @@ const captionsData = [
   { start: "1.20", end: "1.35", value: "Success is everywhere" },
 ];
 const Slider = styled.input`
-  width: 100%;
+  width: 90%;
 `;
 
 const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
@@ -564,8 +564,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
             </div>
             <div className=" hidden md:flex items-center gap-2">
               <Link
-                href=""
-                onClick={() => toast("My first toast")}
+                href="/upload-video"
                 className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
               >
                 Upload new
@@ -638,7 +637,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
 
                       <div className="flex justify-center items-center m-1 py-2 px-7 bg-[#000000] rounded-[22px]">
                         <button onClick={handleExportPopup}>
-                          <DownloadIcon />
+                          <Image
+                            src={DownloadIconAsset}
+                            width={10}
+                            height={10}
+                          />
                         </button>
                       </div>
                     </div>

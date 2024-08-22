@@ -1,10 +1,5 @@
-import editImage from "../../assets/projects/edit-img.png";
-import downloadImage from "../../assets/projects/download-img.png";
-import deleteImage from "../../assets/projects/delete-img.png";
 import Image from "next/image";
-import settingIcon from "../../assets/SettingsButton.png";
-import imagebg from "../../assets/imagebg.png";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useState } from "react";
 import doticon from "../../assets/icon/dots.png";
 import editicon from "../../assets/icon/edit1.png";
 import exporticon from "../../assets/icon/exporticon.png";

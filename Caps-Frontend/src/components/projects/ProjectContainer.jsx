@@ -21,7 +21,7 @@ import { collection, doc, getDocs, getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
 import Project from "./Projects";
-import Skeleton from '@mui/material/Skeleton';
+import Skeleton from "@mui/material/Skeleton";
 import folderIcon from "../../assets/FolderIcon.png";
 import Illustration from "../../assets/Illustration.png";
 const db = getFirestore(app);
@@ -214,8 +214,8 @@ const ProjectContainer = () => {
                 <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
                   {showSkeleton
                     ? [1, 2].map((_, index) => (
-                        <div key={index} className="w-[165px] h-[140px] " >
-                        <Skeleton width="100%" height="180%" />
+                        <div key={index} className="w-[165px] min-h-[140px]">
+                          <Skeleton width="100%" height="100%" />
                         </div>
                       ))
                     : videos.map((video) => (

@@ -84,9 +84,8 @@ const UplooadUi = ({
     //     //   setgetPremium(true);
     //     // }
 
-        
     //   };
-     
+
     // }
     if (userData.videomins == 0) {
       setgetPremium(true);
