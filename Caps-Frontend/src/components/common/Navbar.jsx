@@ -117,6 +117,9 @@ export default function Navbar() {
             <>
               <Link href="/projects" className="text-secondary ">
                 My Projects
+              </Link>                            
+              <Link href="/feedback" className="text-secondary ">
+                Feedback
               </Link>
               {/* <Link href="/dashboard" className="text-secondary ">
                 Dashboard
