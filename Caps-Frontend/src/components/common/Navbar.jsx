@@ -272,7 +272,7 @@ export default function Navbar() {
               <IoMenu />
             </button>
             <p className="text-2xl" style={{ fontFamily: "Anton" }}>{routeText}</p>
-            <Image src={require("./chat-icon.svg")} width={24} />
+            <Link href="/feedback"><Image src={require("./chat-icon.svg")} width={24} /></Link>
           </>
         )}
       </div>
