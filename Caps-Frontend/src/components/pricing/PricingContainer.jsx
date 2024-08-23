@@ -7,6 +7,7 @@ import PricingPlanTrialBussiness from "./common/pricingPlanTrial";
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
 import { useContext } from "react";
+import Image from "next/image";
 
 const PricingContainer = () => {
   const { setOpen, loggedIn, setLoggedIn, user } =
@@ -15,7 +16,11 @@ const PricingContainer = () => {
   return (
     <>
       <div className="flex flex-col h-full mt-7 gap-7 justify-between items-center">
-        <div className="flex">
+        {user && (<div className="flex items-center border rounded-lg p-2 text-[#9898A8] max-w-[90vw] mb-5">
+          <Image src={require("./fuel.svg")} width={40} height={40} />
+          <p className="px-2 text-center">Fuel your minutes anytime if you are about to finish your existing mins.</p>          
+        </div>)}
+        {!user && (<div className="flex">
           <span className=" text-2xl sm:text-4xl font-semibold text-center">
             Achieve tasks{" "}
             <span className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]">
@@ -24,8 +29,8 @@ const PricingContainer = () => {
             with our <br className=" hidden sm:flex " />
             streamlined process.
           </span>
-        </div>
-        <div className="flex justify-center item-center flex-wrap gap-5 px-5">
+        </div>)}
+        <div className="flex justify-center item-center flex-wrap gap-5 px-5 md:-mr-[180px]">
           {!user && (
             <PricingPlanTrialBussiness
               plan={planData[0].plan}
@@ -37,6 +42,9 @@ const PricingContainer = () => {
             />
           )}
           <Plan plandata={planData} />
+          <div className="hidden md:block mt-14 -ml-4">
+            <Image src={require("./pricing-text.png")} width={180} />
+          </div>
           {/* <PricingPlanTrialBussiness
             plan={planData[1].plan}
             price={planData[1].price}
@@ -50,7 +58,11 @@ const PricingContainer = () => {
         </div>
       </div>
 
-      <div className="flex justify-center items-center place-items-end h-full mt-24 gap-5 text-sm font-light">
+      {user && (<div className="flex justify-center items-center py-10">
+        <Image src={require("./payment-gateway.svg")} width={180} />
+      </div>)}
+
+      <div className="flex justify-center items-center place-items-end h-full mt-24 gap-5 text-sm font-light mb-5">
         <Link
           href={"/terms-and-conditions"}
           className="hover:text-secondary duration-300"

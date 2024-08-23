@@ -198,7 +198,7 @@ const PricingPlan = ({ plandata }) => {
           <div className="">
             {currentPlan.features.map(({ feature, typeImage, type }, index) => {
               return (
-                <div key={index} className="flex items-center gap-[10px] ">
+                <div key={index} className="flex items-center gap-[10px] px-2 rounded-md" style={{ background: (index === 0) ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)" : "" }}>
                   <div>
                     <Image src={typeImage} width={14} height={14} alt={type} />
                   </div>
