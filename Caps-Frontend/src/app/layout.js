@@ -71,7 +71,19 @@ export default function RootLayout({ children, pageProps }) {
     deleteCookie("accessToken");
     signOut(auth);
   }, []);
-
+  const calculateWidth = (videomins) => {
+    if (videomins === 0) return 0;
+    if (videomins <= 1) return 33 * videomins;
+    if (videomins <= 2) return 33 + 33 * (videomins - 1);
+    return 66 + 34 * (videomins - 2);
+  };
+  
+  const getBarStyle = (videomins) => {
+    const backgroundColor =
+      videomins <= 2 ? (videomins <= 1 ? "bg-red-500" : "bg-[#00BE13]") : "bg-[#00BE13]";
+    const width = calculateWidth(videomins);
+    return { backgroundColor, width: `${width}%` };
+  }
   return (
     <html lang="en">
       <head>
@@ -114,7 +126,7 @@ export default function RootLayout({ children, pageProps }) {
             <div
               className={`md:hidden fixed top-0  ${
                 open ? " visible" : "-translate-x-[50rem] invisible"
-              } flex flex-col gap-7 h-full border-r-2 border w-[71%] z-50 bg-gray-100 duration-300 p-10 pl-10 sm:pl-15`}
+              } flex flex-col gap-7 h-full border-r-2 border w-[60%] z-50 bg-gray-100 duration-300 p-5 pl-10 sm:pl-15`}
             >
               <div className="text-black flex justify-between items-center">
                 <Link href="/" className=" ">
@@ -155,12 +167,81 @@ export default function RootLayout({ children, pageProps }) {
               )}
 
               {loggedIn ? (
-                <div className="space-y-2 h-full flex flex-col justify-end py-8">
-                  <div className=" border border-stone-300 rounded-full p-2 flex items-center justify-between">
-                    <div className="bg-[#AB47BC] text-white font-bold pt-1 px-2 rounded-full">
-                      C
+                <div className="h-full flex flex-col justify-end item-center py-4">
+                  <div>
+                    <span className="font-semibold mr-2 text-stone-800">
+                      {userData ? userData.videomins : 5}
+                    </span>
+                    <span className="text-stone-600">mins remaining</span>
+                  </div>
+                  {userData?.usertype === "free" ? (
+                    <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
+                      <div
+                        className={`h-2 rounded-full${
+                          userData
+                            ? userData.videomins <= 2
+                              ? "bg-red-500"
+                              : "bg-[#00BE13]"
+                            : "bg-[#00BE13]"
+                        }`}
+                        style={{
+                          width: `${
+                            userData
+                              ? userData.videomins === 0
+                                ? 0
+                                : userData.videomins <= 1
+                                ? 33 * userData.videomins
+                                : userData.videomins <= 2
+                                ? 33 + 33 * (userData.videomins - 1)
+                                : 66 + 34 * (userData.videomins - 2)
+                              : 0
+                          }%`,
+                        }}
+                      ></div>
                     </div>
-
+                  ) : (
+                    <>
+                      <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div
+                          className={`h-2 rounded-full ${getBackgroundColor(
+                            userData?.videomins
+                          )}`}
+                          style={{
+                            width: `${getDynamicWidth(userData?.videomins)}%`,
+                          }}
+                        ></div>
+                      </div>
+                    </>
+                  )}
+                  <div className="border border-stone-300 mt-3 rounded-full p-2 flex items-center justify-between w-[208px]">
+                    <div className="flex">
+                      {userData ? (
+                        <div className="px-1">
+                          <Image
+                            width={25}
+                            height={25}
+                            src={userData.image}
+                            alt="edit"
+                            className="rounded-full object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="font-semibold py-1 px-2 text-white rounded-full">
+                          <h1>C</h1>
+                        </div>
+                      )}
+                      {userData && (
+                        <div
+                          className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
+                            userData.usertype === "free"
+                              ? "text-[#3FB81B] bg-[#E8FFE7]"
+                              : "text-[#FFFFFF] bg-[#D100D5]"
+                          }`}
+                        >
+                          {userData.usertype === "free" ? "Free" : "Premium"}
+                        </div>
+                      )}
+                    </div>
                     <Link
                       href="/"
                       className=" space-x-1 flex items-center gap-1 cursor-pointer"
@@ -170,17 +251,11 @@ export default function RootLayout({ children, pageProps }) {
                       <Image src={logoutArrow} alt="Logout" />
                     </Link>
                   </div>
-                  <div className=" space-x-3">
-                    <Link
-                      href="/terms-conditions"
-                      className=" text-[#72727] font-medium text-sm"
-                    >
+                  <div className=" space-x-3 text-[12px]">
+                    <Link href="/terms-conditions" className=" text-[#72727] ">
                       Terms & Conditions
                     </Link>
-                    <Link
-                      href="/privacy-policy"
-                      className=" text-[#72727] font-medium text-sm"
-                    >
+                    <Link href="/privacy-policy" className=" text-[#72727] ">
                       Privacy policy
                     </Link>
                   </div>
@@ -205,4 +280,20 @@ export default function RootLayout({ children, pageProps }) {
       </body>
     </html>
   );
+}
+function getBackgroundColor(videomins) {
+  const width = getDynamicWidth(videomins);
+  if (width < 30) return "bg-red-500";
+  return "bg-[#00BE13]";
+}
+
+function getDynamicWidth(videomins) {
+  const maxMins = 10; // Set the max minutes
+  if (videomins === undefined || videomins <= 0) return 0;
+
+  // Cap the videomins at the maxMins
+  const cappedMins = Math.min(videomins, maxMins);
+
+  // Calculate the width percentage based on the capped videomins
+  return (cappedMins / maxMins) * 100;
 }

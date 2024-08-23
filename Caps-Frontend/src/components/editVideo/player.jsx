@@ -23,10 +23,14 @@ import anime from "../../assets/video/fontsImages/11.png";
 import rgal from "../../assets/video/fontsImages/12.png";
 import rgbImage from "../../assets/video/rgb.png";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-
+import useUserData from "@/hooks/useUserData";
+import { sidebarContext } from "@/app/layout";
 import DownloadIconAsset from "../../assets/icon/Download.png";
 import useAppStore from "@/store";
 import VideoCaptionComponents from "./VideoCaptionComponents";
+import toast from "react-hot-toast";
+import CustomToast from "./common/toast";
+import SuccessToast from "./common/donetoast";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -39,7 +43,7 @@ const Slider = styled.input`
   width: 90%;
 `;
 const EditVideoPlayer = ({ videoData }) => {
-  console.log("videoData.transcriptions", videoData.transcriptions);
+  console.log("videoData.transcriptions", videoData.srt);
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
   const isMobile = useIsMobile();
@@ -49,10 +53,10 @@ const EditVideoPlayer = ({ videoData }) => {
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   //   const router = useRouter();
-  //   const { setOpen, loggedIn, setLoggedIn, user, video } =
-  //     useContext(sidebarContext);
+  const { setOpen, loggedIn, setLoggedIn, user, video } =
+    useContext(sidebarContext);
   //   console.log(user);
-  //   const { userData, loading, error } = useUserData(user?.uid);
+  const { userData, loading, error } = useUserData(user?.uid);
   //   console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(
     sessionStorage.getItem("videoOption") || addOptions[0]
@@ -76,16 +80,17 @@ const EditVideoPlayer = ({ videoData }) => {
     fontWeight: 400,
     lineHeight: "normal",
   });
+  const [showWelcome, setShowWelcome] = useState(false);
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
-  //   const handelExportType = (condition) => {
-  //     console.log("IN IT");
-  //     console.log(condition, "COND");
-  //     if (condition) {
-  //       handleExportClick(true);
-  //     } else {
-  //       handleExportClick(false);
-  //     }
-  //   };
+  const handelExportType = (condition) => {
+    console.log("IN IT");
+    console.log(condition, "COND");
+    if (condition) {
+      handleExportClick(true);
+    } else {
+      handleExportClick(false);
+    }
+  };
   const handelePopupForFreeuser = ({}) => {
     setshowfreepopup(false);
   };
@@ -122,6 +127,68 @@ const EditVideoPlayer = ({ videoData }) => {
     );
     if (currentIndex !== -1) {
       setCurrentCaption(currentIndex);
+    }
+  };
+  const handleExportClick = async (saveCond) => {
+    setshowExportpopup(false);
+    setShowWelcome(true);
+    let save = saveCond;
+    // event.preventDefault();
+    const xPosition = "45.6";
+    const yPosition = position.y;
+    const font = selectedStyle;
+    const uid = user?.uid;
+    let userdata;
+    if (userData) {
+      userdata = userData;
+    }
+    if (userData.videomins <= 0) {
+      router.push("/");
+      return;
+    }
+    let srtUrl =videoData.srt
+    // Show a loading toast
+    const loadingToast = toast.custom(<CustomToast />);
+    try {
+      const response = await axios.post(
+        "https://prod.capsaibackend.top/api/change-style",
+        {
+          inputVideo,
+          Fontsize,
+          srtUrl,
+          font,
+          color,
+          xPosition,
+          yPosition,
+          userdata,
+          uid,
+          save,
+          key,
+          transcriptions,
+        }
+      );
+
+      console.log(response, "naya ayaya");
+
+      let vid = response.data.videoUrl;
+
+      console.log(" setShowWelcome(true)", showWelcome);
+      let playvid = vid.replace(
+        "http://localhost:3000",
+        "https://prod.capsaibackend.top"
+      );
+      inputVideo = playvid;
+      downloadMp4FileFromUrl(inputVideo);
+      toast.custom(<SuccessToast />);
+      setShowDone(true);
+    } catch(e) {
+      console.error("Error customizing subtitles:",e );
+      setShowWelcome(false);
+      toast.error("Failed to customize subtitles");
+      alert("Failed to customize subtitles");
+    } finally {
+      setShowWelcome(false);
+      toast.dismiss(loadingToast);
     }
   };
   const PositionsliderValue = isMobile
@@ -168,58 +235,6 @@ const EditVideoPlayer = ({ videoData }) => {
   const FontSizesliderValue = (Fontsize / 42) * 100;
   return (
     <div>
-      {showExportpopup && (
-        <div>
-          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div class="w-[346px] h-[287px] rounded-[14px] bg-white shadow-md p-5 z-50">
-              <div className=" flex flex-col items-center">
-                <div className="flex justify-between items-center  text-sm font-semibold ">
-                  <div className="flex items-center justify-between text-[20px]">
-                    <Image src={foldericon} width={22} height={22} />
-                    <h1 className="ml-[10px]">Save Your Video</h1>
-                  </div>
-                  <button onClick={() => setshowExportpopup(false)}>
-                    <IoClose className="ml-[70px] w-[33px] h-[33px]" />
-                  </button>
-                </div>
-                <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
-                  <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px] text-[#757575]">
-                    Your video will be stored for 24 hours in your folders so
-                    you can make any edits later.
-                  </div>
-                </div>
-                <div className="border-b-[2px] border-[#ECECEC] mx-[10px] w-full"></div>
-                <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
-                  <button onClick={() => handelExportType(true)}>
-                    <div className="self-stretch px-4 py-2.5 font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
-                      Save & Export
-                    </div>
-                  </button>
-                  <button onClick={() => handelExportType(false)}>
-                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white bg-black rounded-[32px] w-[140px]">
-                      Export Anyway
-                    </div>
-                  </button>
-                </div>
-                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-[#276EF1] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
-                  <Image src={iIcon} width={30} height={30} />
-                  <span>
-                    This video includes a watermark. To remove it, switch to{" "}
-                    <a
-                      href="#"
-                      class="text-blue-500 font-semibold hover:underline"
-                    >
-                      CapsAI Premium
-                    </a>
-                    .
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
       {showfreepopup && (
         <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
           <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
@@ -306,7 +321,7 @@ const EditVideoPlayer = ({ videoData }) => {
               </Link>
               <Link
                 href=""
-                onClick={handleExportPopup}
+                onClick={() => handelExportType(false)}
                 className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
               >
                 <Image src={videoIcon} alt="video" className=" w-4" />
@@ -363,7 +378,7 @@ const EditVideoPlayer = ({ videoData }) => {
                         ))}
                       </div>
                       <div className="flex justify-center items-center m-1 py-2 px-7 bg-[#000000] rounded-[22px]">
-                        <button onClick={handleExportPopup}>
+                        <button onClick={() => handelExportType(false)}>
                           <Image
                             src={DownloadIconAsset}
                             width={10}
