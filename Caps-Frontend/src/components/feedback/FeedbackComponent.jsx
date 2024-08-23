@@ -13,11 +13,9 @@ const Star = ({ filled, onClick }) => (
     onClick={onClick}
     style={{
       cursor: 'pointer',
-      fontSize: '40px',
-      color: filled ? '#FFD700' : '#D7D7D7',
     }}
   >
-    ★
+    <Image src={filled ? require('./star-filled.svg') : require('./star-empty.svg')} alt="Star" width={30} height={30} />
   </div>
 );
 
@@ -56,7 +54,7 @@ const FeedbackComponent = () => {
         </div>
         <div className='w-[90vw] sm:w-[408px]'>
           <div className='my-3'>
-            <div className='flex justify-between'>
+            <div className='flex justify-between pt-3 pb-4'>
               {[...Array(5)].map((_, index) => (
                 <Star
                   key={index}
@@ -91,7 +89,7 @@ const FeedbackComponent = () => {
               </div>
               {/* <div className={styles.emoji} style={emojiPosition}>{getEmoji(rating)}</div> */}
             </div>
-            <div className='flex justify-between py-2'>
+            <div className='flex justify-between pt-3 pb-2'>
               <p className='text-sm text-[#919191]'>Not good</p>
               <p className='text-sm text-[#919191]'>Best so far</p>
             </div>
