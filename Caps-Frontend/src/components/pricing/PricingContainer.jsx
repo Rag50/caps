@@ -18,7 +18,7 @@ const PricingContainer = () => {
       <div className="flex flex-col h-full mt-7 gap-7 justify-between items-center">
         {user && (<div className="flex items-center border rounded-lg p-2 text-[#9898A8] max-w-[90vw] mb-5">
           <Image src={require("./fuel.svg")} width={40} height={40} />
-          <p className="px-2 text-center">Fuel your minutes anytime if you are about to finish your existing mins.</p>          
+          <p className="px-2 text-center">Fuel your minutes anytime if you are about to finish your existing mins.</p>
         </div>)}
         {!user && (<div className="flex">
           <span className=" text-2xl sm:text-4xl font-semibold text-center">
@@ -30,22 +30,25 @@ const PricingContainer = () => {
             streamlined process.
           </span>
         </div>)}
-        <div className="flex justify-center item-center flex-wrap gap-5 px-5 md:-mr-[180px]">
-          {!user && (
-            <PricingPlanTrialBussiness
-              plan={planData[0].plan}
-              price={planData[0].price}
-              delay={planData[0].delay}
-              features={planData[0].features}
-              isCreator={planData[0].isCreator}
-              isbuissness={false}
-            />
-          )}
-          <Plan plandata={planData} />
-          <div className="hidden md:block mt-10 -ml-4">
-            <Image src={require("./pricing-text.png")} width={180} />
+        <div className="flex flex-col-reverse md:flex-row justify-center item-center gap-5 px-5 md:-mr-[180px]">
+          <div>
+            {!user && (
+              <PricingPlanTrialBussiness
+                plan={planData[0].plan}
+                price={planData[0].price}
+                delay={planData[0].delay}
+                features={planData[0].features}
+                isCreator={planData[0].isCreator}
+                isbuissness={false}
+              />
+            )}
           </div>
-          {/* <PricingPlanTrialBussiness
+          <div className="flex gap-2">
+            <Plan plandata={planData} />
+            <div className="hidden md:block mt-10">
+              <Image src={require("./pricing-text.png")} width={180} />
+            </div>
+            {/* <PricingPlanTrialBussiness
             plan={planData[1].plan}
             price={planData[1].price}
             delay={planData[1].delay}
@@ -55,6 +58,7 @@ const PricingContainer = () => {
             isMonthlyPlan={planData[1].isMonthly}
             isbuissness={true}
           /> */}
+          </div>
         </div>
       </div>
 

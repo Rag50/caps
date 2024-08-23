@@ -34,7 +34,7 @@ const PricingPlanTrialBussiness = ({
     }
   };
   return (
-    <div className=" relative w-fit ">
+    <div className=" relative w-full md:w-fit ">
       <div className={`border-2 rounded-xl px-[3px] py-[2px] flex relative `}>
         <div className="rounded-xl py-10 px-10 bg-white flex flex-col gap-3">
           <div className="flex flex-col gap-3">
