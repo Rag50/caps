@@ -23,25 +23,14 @@
 .emojiContainer {
     position: absolute;
     top: -50%;
-    width: 100%;
-    font-size: 30px;
+    left: -2%;
+    width: 104%;
+    font-size: 35px;
     pointer-events: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* transform: translateX(-50%); */
-}
-
-/* .emojiContainer {
-    position: absolute;
-    top: -40px; /* Adjust this to position the emojis above the slider 
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    pointer-events: none;
-  } */
-  
+}  
 
 .slider::-webkit-slider-thumb::before {
     content: attr(data-emoji);

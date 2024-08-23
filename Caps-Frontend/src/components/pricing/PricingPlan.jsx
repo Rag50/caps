@@ -1,8 +1,12 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import CustomizedSlider from "../common/sliderComp";
+import { load } from "@cashfreepayments/cashfree-js";
+import axios from 'axios';
 import Image from "next/image";
 import { sidebarContext } from "@/app/layout";
-import { useContext } from "react";
+import useUserData from "@/hooks/useUserData";
+import { app } from '../../utils/firebaseConfig';
+import { addDoc, collection, doc, getFirestore, orderBy, updateDoc } from "firebase/firestore";
 const PricingPlan = ({ plandata }) => {
   const marks = [
     { value: 29 },
@@ -16,8 +20,27 @@ const PricingPlan = ({ plandata }) => {
     { value: 1299 },
   ];
   const [selectedPrice, setSelectedPrice] = useState(49);
+  const [success, setsuccess] = useState(false);
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
+  console.log(user);
+  const { userData, loading, error } = useUserData(user?.uid);
+  console.log(userData, 'price');
+  const [customer, setcustomer] = useState({
+    email: userData?.email,
+    name: userData?.name,
+    id: user?.id
+  })
+  console.log(customer);
+  let cashfree;
+  let initializeSDK = async function () {
+    cashfree = await load({
+      mode: "production",
+    });
+  };
+
+  initializeSDK();
+  const db = getFirestore(app);
   const onslideChange = (newValue) => {
     // console.log("to parent", newValue);
     if (newValue >= 0 && newValue < marks.length) {
@@ -28,14 +51,88 @@ const PricingPlan = ({ plandata }) => {
     // setSelectedPrice();
   };
 
-  const phoneNumber = "8468933178"; // Replace with the desired WhatsApp number
+  const phoneNumber = '8468933178'; // Replace with the desired WhatsApp number
 
   const handleWhatsAppClick = () => {
-    if (loggedIn) {
-      const whatsappUrl = `https://wa.me/${phoneNumber}`;
-      window.open(whatsappUrl, "_blank");
-    } else {
-      window.location.href = "/login";
+    const whatsappUrl = `https://wa.me/${phoneNumber}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
+
+  const verifyPayment = async (orderId) => {
+    try {
+      let res = await axios.post("https://prod.capsaibackend.top/api/verify", {
+        orderId: orderId,
+      });
+
+      if (res && res.data) {
+        return res;
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const getSessionId = async () => {
+    try {
+      console.log(selectedPrice);
+
+      let res = await axios.get("https://prod.capsaibackend.top/api/payment", {
+        params: {
+          order_amount: selectedPrice,
+          customer_name: userData?.name,
+          customer_email: userData.email,
+          customer_id: user?.uid,
+        },
+      });
+
+      if (res.data && res.data.payment_session_id) {
+        return [res.data.payment_session_id, res.data.order_id];
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const handleClick = async (e) => {
+    try {
+      let [sessionId, orderId] = await getSessionId();
+      console.log(sessionId, 'payemnt session');
+      let checkoutOptions = {
+        paymentSessionId: sessionId,
+        redirectTarget: "_modal",
+      };
+
+      cashfree.checkout(checkoutOptions).then(async (res) => {
+        console.log(res, 'checkout one');
+        console.log("payment initialized");
+
+        if (res.paymentDetails) {
+
+          const result = verifyPayment(orderId);
+
+          if (result != null) {
+            const transactionsRef = collection(doc(db, 'users', user?.uid), 'transactions');
+
+            await addDoc(transactionsRef, {
+              amountpaid: selectedPrice,
+              plan: currentPlan,
+              orderId: orderId,
+            });
+
+            const userDocRef = doc(db, 'users', user?.uid);
+
+            const updatedData = {
+              usertype: 'premium',
+              videomins: currentPlan.features[0].mins,
+            };
+
+            await updateDoc(userDocRef, updatedData);
+          }
+        }
+      });
+
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -49,39 +146,49 @@ const PricingPlan = ({ plandata }) => {
         className={` bg-gradient-to-r  from-[#D100D5] via-[#FF9820] to-[#FF371E]
             rounded-xl px-[3px] py-[2px] flex relative `}
       >
-        <div className="rounded-xl py-10 px-10 bg-white flex flex-col gap-3">
-          <div className="flex flex-col gap-3">
-            <div className=" flex flex-col gap-3">
-              <div className="text-xl font-bold ">{currentPlan.plan}</div>
-              <div className="flex flex-col text-[#6B6B6B]">
-                <span className=" font-semibold text-[14px]">
-                  Rs{" "}
-                  <span className="text-3xl  text-black font-extrabold">
-                    {currentPlan.price}
+        <div className="rounded-xl py-6 px-7 bg-white flex flex-col gap-5">
+          <div className="flex flex-col gap-[17px] pb-5 border-b">
+            <div className="flex flex-col gap-3">
+              <div className=" flex flex-col gap-5">
+                <div className="text-xl font-extrabold ">{currentPlan.plan}</div>
+                <div className="flex flex-col text-[#6B6B6B]">
+                  <span className=" font-semibold text-[14px]">
+                    Rs{" "}
+                    <span className="text-3xl  text-black font-extrabold">
+                      {currentPlan.price}
+                    </span>
+                    / Month
                   </span>
-                  / Month
-                </span>
-                {/* <span className="text-sm font-medium">
+                  {/* <span className="text-sm font-medium">
                   {currentPlan.delay} Sec or less each
                 </span> */}
+                </div>
+              </div>
+
+            </div>
+            {/* =change */}
+
+            <div className="flex flex-col gap-[11px] -mt-[13px]">
+              <CustomizedSlider
+                marks={marks}
+                onChange={onslideChange}
+                SliderIndex={false}
+              />
+              <div className="flex gap-5 -mt-[13px] justify-between text-sm font-medium text-neutral-400" >
+                <div>
+                  min Rs 29
+                </div>
+                <div className="text-center">
+                  max Rs 1,299
+                </div>
               </div>
             </div>
           </div>
-          {/* =change */}
 
-          <CustomizedSlider
-            marks={marks}
-            onChange={onslideChange}
-            SliderIndex={false}
-          />
-          <div className="flex gap-5 justify-between text-sm font-medium text-neutral-400">
-            <div>min Rs 29</div>
-            <div className="text-center">max Rs 1,299</div>
-          </div>
           <div className="w-full">
             <button
-              onClick={handleWhatsAppClick}
-              className={`w-[224px] h-[40px] p-[10px]  border-2 border-[#16B639] text-white bg-[#16B639]
+              onClick={handleClick}
+              className={`w-full h-[40px] p-[10px]  border-2 border-[#16B639] text-white bg-[#16B639]
              font-semibold  rounded-full py-1`}
               style={{
                 fontFamily: "Gilroy",
@@ -93,22 +200,25 @@ const PricingPlan = ({ plandata }) => {
             </button>
           </div>
 
+          <div className="w-full py-2">
+            <Image src={require("./plan-highlights.svg")} />
+          </div>
+
           <div className="">
             {currentPlan.features.map(({ feature, typeImage, type }, index) => {
               return (
-                <div key={index} className="flex items-center gap-[10px] ">
+                <div key={index} className="flex items-center gap-[10px] px-2 rounded-md" style={{ background: (index === 0) ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)" : "" }}>
                   <div>
                     <Image src={typeImage} width={14} height={14} alt={type} />
                   </div>
                   <div>
                     <span
-                      className={`font-semibold text-base ${
-                        type === "Information"
-                          ? "text-[#A8A8A8]"
-                          : "text-[#6B6B6B]"
-                      }`}
+                      className={`text-base ${type === "Information"
+                        ? "text-[#A8A8A8]"
+                        : "text-[#6B6B6B]"
+                        } ${index === 0 ? "text-black" : ""}`}
                     >
-                      {feature}
+                      {index === 0 ? <><span className="font-semibold">{feature.split(" ")[0]}</span> {feature.split(" ").slice(1).join(" ")}</> : feature}
                     </span>
                   </div>
                 </div>

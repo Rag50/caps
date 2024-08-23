@@ -2,22 +2,23 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import Button from '../common/Button'
 import { useRouter } from 'next/navigation';
 import styles from './Slider.module.css';
 import SubmittedComponent from './Submitted';
+import { sidebarContext } from '@/app/layout';
+import useUserData from '@/hooks/useUserData';
+import axios from 'axios';
 
 const Star = ({ filled, onClick }) => (
   <div
     onClick={onClick}
     style={{
       cursor: 'pointer',
-      fontSize: '40px',
-      color: filled ? '#FFD700' : '#D7D7D7',
     }}
   >
-    ★
+    <Image src={filled ? require('./star-filled.svg') : require('./star-empty.svg')} alt="Star" width={30} height={30} />
   </div>
 );
 
@@ -25,11 +26,18 @@ const FeedbackComponent = () => {
   const router = useRouter()
   const [feedback, setFeedback] = useState('')
   const [isFeedBackEmpty, setIsFeedBackEmpty] = useState(false)
+  const formData = new FormData();
   const [submitted, setSubmitted] = useState(false)
-
+  const { setOpen, loggedIn, setLoggedIn, user, video } =
+    useContext(sidebarContext);
+  const { userData, loading, error } = useUserData(user?.uid);
   const [rating, setRating] = useState(3);
 
   const emojis = ['😠', '😐', '🙂', '😊', '😍'];
+
+  formData.append("Name", userData?.name);
+  formData.append("Email", userData?.email);
+  formData.append("Message", feedback);
 
   const submitForm = () => {
     console.log('Form submitted')
@@ -37,7 +45,23 @@ const FeedbackComponent = () => {
       setIsFeedBackEmpty(true);
     } else {
       setIsFeedBackEmpty(false);
-      // API call to submit feedback
+      // API call to submit feedback 
+      axios.post(
+        "https://script.google.com/macros/s/AKfycbw_ZR1jzMLItHZr0blij-c2yd9aDZAAj-ZXLdJDjj1DEL3m2md28O6rU1oKNLPyT7YJqw/exec",
+        formData,
+        {
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          withCredentials: false
+        }
+      )
+        .then((res) => {
+          console.log(res.data);
+        })
+        .catch((error) => {
+          console.log("Axios error: ", error);
+        });
 
       setSubmitted(true);
     }
@@ -56,7 +80,7 @@ const FeedbackComponent = () => {
         </div>
         <div className='w-[90vw] sm:w-[408px]'>
           <div className='my-3'>
-            <div className='flex justify-between'>
+            <div className='flex justify-between pt-3 pb-4'>
               {[...Array(5)].map((_, index) => (
                 <Star
                   key={index}
@@ -91,7 +115,7 @@ const FeedbackComponent = () => {
               </div>
               {/* <div className={styles.emoji} style={emojiPosition}>{getEmoji(rating)}</div> */}
             </div>
-            <div className='flex justify-between py-2'>
+            <div className='flex justify-between pt-3 pb-2'>
               <p className='text-sm text-[#919191]'>Not good</p>
               <p className='text-sm text-[#919191]'>Best so far</p>
             </div>

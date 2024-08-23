@@ -34,9 +34,9 @@ const PricingPlanTrialBussiness = ({
     }
   };
   return (
-    <div className=" relative w-fit ">
-      <div className={`border-2 rounded-xl px-[3px] py-[2px] flex relative `}>
-        <div className="rounded-xl py-10 px-10 bg-white flex flex-col gap-3">
+    <div className=" relative w-full min-w-[300px] md:w-fit ">
+      <div className={`border-2 rounded-xl px-[3px] py-[2px] flex relative w-full`}>
+        <div className="rounded-xl py-6 px-6 bg-white flex flex-col gap-3 w-full">
           <div className="flex flex-col gap-3">
             <div className=" flex flex-col gap-3">
               <div className="text-xl font-bold ">{plan}</div>
@@ -53,7 +53,7 @@ const PricingPlanTrialBussiness = ({
                 </span>
               </div>
             </div>
-            <div>
+            <div className="py-2">
               <hr />
             </div>
           </div>
@@ -61,7 +61,7 @@ const PricingPlanTrialBussiness = ({
           <div className="w-full">
             <button
               onClick={handleClick}
-              className={`w-[224px] h-[40px] p-[10px]  border-2   "border-black text-black"
+              className={`w-full h-[40px] p-[10px]  border-2   "border-black text-black"
                font-semibold  rounded-full py-1`}
               style={{
                 fontFamily: "Gilroy",

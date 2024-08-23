@@ -8,18 +8,17 @@ const planData = [
     price: 0,
     delay: 60,
     features: [
-      { feature: "4 videos/month", typeImage: available, type: "Available" },
+      { feature: "3 Min only", typeImage: available, type: "Available" },
       {
-        feature: "No water mark included",
+        feature: "1080p Export",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "Watermark included",
         typeImage: info,
         type: "Information",
       },
-      {
-        feature: "No credit card require",
-        typeImage: info,
-        type: "Information",
-      },
-      {},
     ],
     isMonthly: true,
     isCreator: false,
@@ -47,23 +46,28 @@ const planData = [
     isCreator: false,
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 29,
     delay: 120,
     features: [
-      { feature: "20 min", typeImage: available, type: "Available" },
+      { feature: "20 Minute Uploads", typeImage: available, type: "Available" , mins: 20 },
       {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Premium fonts",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Track Usage",
+        feature: "Track Usage with a Dedicated Dashboard",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
       },
@@ -73,23 +77,28 @@ const planData = [
     Creator: "Good to Start",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 49,
     delay: 120,
     features: [
-      { feature: "40 min", typeImage: available, type: "Available" },
+      { feature: "40 Minute Uploads", typeImage: available, type: "Available", mins: 40 },
       {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Premium fonts",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Track Usage",
+        feature: "Track Usage with a Dedicated Dashboard",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
       },
@@ -99,23 +108,28 @@ const planData = [
     Creator: "Emerging Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 99,
     delay: 120,
     features: [
-      { feature: "60 min", typeImage: available, type: "Available" },
+      { feature: "60 Minute Uploads", typeImage: available, type: "Available" , mins: 60 },
       {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Premium fonts",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Track Usage",
+        feature: "Track Usage with a Dedicated Dashboard",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
       },
@@ -125,23 +139,28 @@ const planData = [
     Creator: "Emerging Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 149,
     delay: 120,
     features: [
-      { feature: "90 min", typeImage: available, type: "Available" },
+      { feature: "90 Minute Uploads", typeImage: available, type: "Available" , mins: 90 },
       {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Premium fonts",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Track Usage",
+        feature: "Track Usage with a Dedicated Dashboard",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
       },
@@ -151,23 +170,28 @@ const planData = [
     Creator: "Emerging Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 199,
     delay: 120,
     features: [
-      { feature: "120 min", typeImage: available, type: "Available" },
+      { feature: "120 Minute Uploads", typeImage: available, type: "Available" , mins: 120 },
       {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Premium fonts",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Track Usage",
+        feature: "Track Usage with a Dedicated Dashboard",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
       },
@@ -177,23 +201,28 @@ const planData = [
     Creator: "Emerging Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 299,
     delay: 120,
     features: [
-      { feature: "180 min", typeImage: available, type: "Available" },
+      { feature: "180 Minute Uploads", typeImage: available, type: "Available" , mins: 180 },
       {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Premium fonts",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Track Usage",
+        feature: "Track Usage with a Dedicated Dashboard",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
       },
@@ -203,23 +232,28 @@ const planData = [
     Creator: "Pro Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 499,
     delay: 120,
     features: [
-      { feature: "300 min", typeImage: available, type: "Available" },
+      { feature: "300 Minute Uploads", typeImage: available, type: "Available" , mins: 300 },
       {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Premium fonts",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Track Usage",
+        feature: "Track Usage with a Dedicated Dashboard",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
       },
@@ -229,23 +263,28 @@ const planData = [
     Creator: "Top Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 999,
     delay: 120,
     features: [
-      { feature: "600 min", typeImage: available, type: "Available" },
+      { feature: "600 Minute Uploads", typeImage: available, type: "Available" , mins: 600  },
       {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Premium fonts",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Track Usage",
+        feature: "Track Usage with a Dedicated Dashboard",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
       },
@@ -255,23 +294,28 @@ const planData = [
     Creator: "Top Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 1299,
     delay: 120,
     features: [
-      { feature: "900 min", typeImage: available, type: "Available" },
+      { feature: "900 Minute Uploads", typeImage: available, type: "Available", mins: 900  },
       {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Premium fonts",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Track Usage",
+        feature: "Track Usage with a Dedicated Dashboard",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
       },
