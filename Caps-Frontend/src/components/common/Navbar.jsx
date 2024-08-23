@@ -251,21 +251,30 @@ export default function Navbar() {
         </div>
       )} */}
       <div className="flex justify-between items-center md:hidden border-b w-full px-5 py-[10px]">
-        <button
-          onClick={() => setOpen((prev) => !prev)}
-          className="p-2 border border-slate-400 rounded-full text-2xl"
-        >
-          <IoMenu />
-        </button>
-
         {routeText === "" ? (
-          <Link href="/" className="">
-            <Image width={100} src={logo} alt="Image" />
-          </Link>
+          <>
+            <Link href="/" className="">
+              <Image width={100} src={logo} alt="Image" />
+            </Link>
+            <button
+              onClick={() => setOpen((prev) => !prev)}
+              className="p-2 border border-slate-400 rounded-full text-2xl"
+            >
+              <IoMenu />
+            </button>
+          </>
         ) : (
-          <p className="text-2xl" style={{ fontFamily: "Anton" }}>{routeText}</p>
+          <>
+            <button
+              onClick={() => setOpen((prev) => !prev)}
+              className="p-2 border border-slate-400 rounded-full text-2xl"
+            >
+              <IoMenu />
+            </button>
+            <p className="text-2xl" style={{ fontFamily: "Anton" }}>{routeText}</p>
+            <Image src={require("./chat-icon.svg")} width={24} />
+          </>
         )}
-        <Image src={require("./chat-icon.svg")} width={24} />
       </div>
       {/* {editVideoPath && (
         <div className="flex md:hidden items-center gap-2 ml-auto">

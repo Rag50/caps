@@ -114,7 +114,7 @@ const ProjectContainer = () => {
           </div>
         </div>
       )} */}
-      <div className="flex flex-col md:items-start  items-center min-h-full md:mt-[65px] sm:ml-[165px] sm:mr-[164px] ">
+      <div className="flex flex-col md:items-start  items-center min-h-full mt-5 md:mt-[65px] sm:ml-[165px] sm:mr-[164px] ">
         <div className="  justify-start items-center">
           {/* search bar  */}
           <div className="flex justify-between items-center min-w-[280px] md:gap-[330px]">

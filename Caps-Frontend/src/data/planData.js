@@ -19,7 +19,6 @@ const planData = [
         typeImage: info,
         type: "Information",
       },
-      {},
     ],
     isMonthly: true,
     isCreator: false,
