@@ -2,11 +2,14 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import Button from '../common/Button'
 import { useRouter } from 'next/navigation';
 import styles from './Slider.module.css';
 import SubmittedComponent from './Submitted';
+import { sidebarContext } from '@/app/layout';
+import useUserData from '@/hooks/useUserData';
+import axios from 'axios';
 
 const Star = ({ filled, onClick }) => (
   <div
@@ -23,11 +26,18 @@ const FeedbackComponent = () => {
   const router = useRouter()
   const [feedback, setFeedback] = useState('')
   const [isFeedBackEmpty, setIsFeedBackEmpty] = useState(false)
+  const formData = new FormData();
   const [submitted, setSubmitted] = useState(false)
-
+  const { setOpen, loggedIn, setLoggedIn, user, video } =
+    useContext(sidebarContext);
+  const { userData, loading, error } = useUserData(user?.uid);
   const [rating, setRating] = useState(3);
 
   const emojis = ['😠', '😐', '🙂', '😊', '😍'];
+
+  formData.append("Name", userData?.name);
+  formData.append("Email", userData?.email);
+  formData.append("Message", feedback);
 
   const submitForm = () => {
     console.log('Form submitted')
@@ -35,7 +45,23 @@ const FeedbackComponent = () => {
       setIsFeedBackEmpty(true);
     } else {
       setIsFeedBackEmpty(false);
-      // API call to submit feedback
+      // API call to submit feedback 
+      axios.post(
+        "https://script.google.com/macros/s/AKfycbw_ZR1jzMLItHZr0blij-c2yd9aDZAAj-ZXLdJDjj1DEL3m2md28O6rU1oKNLPyT7YJqw/exec",
+        formData,
+        {
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          withCredentials: false
+        }
+      )
+        .then((res) => {
+          console.log(res.data);
+        })
+        .catch((error) => {
+          console.log("Axios error: ", error);
+        });
 
       setSubmitted(true);
     }
