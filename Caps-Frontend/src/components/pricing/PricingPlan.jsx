@@ -146,40 +146,45 @@ const PricingPlan = ({ plandata }) => {
         className={` bg-gradient-to-r  from-[#D100D5] via-[#FF9820] to-[#FF371E]
             rounded-xl px-[3px] py-[2px] flex relative `}
       >
-        <div className="rounded-xl py-6 px-7 bg-white flex flex-col gap-3">
-          <div className="flex flex-col gap-3">
-            <div className=" flex flex-col gap-3">
-              <div className="text-xl font-extrabold ">{currentPlan.plan}</div>
-              <div className="flex flex-col text-[#6B6B6B]">
-                <span className=" font-semibold text-[14px]">
-                  Rs{" "}
-                  <span className="text-3xl  text-black font-extrabold">
-                    {currentPlan.price}
+        <div className="rounded-xl py-6 px-7 bg-white flex flex-col gap-5">
+          <div className="flex flex-col gap-[17px] pb-5 border-b">
+            <div className="flex flex-col gap-3">
+              <div className=" flex flex-col gap-5">
+                <div className="text-xl font-extrabold ">{currentPlan.plan}</div>
+                <div className="flex flex-col text-[#6B6B6B]">
+                  <span className=" font-semibold text-[14px]">
+                    Rs{" "}
+                    <span className="text-3xl  text-black font-extrabold">
+                      {currentPlan.price}
+                    </span>
+                    / Month
                   </span>
-                  / Month
-                </span>
-                {/* <span className="text-sm font-medium">
+                  {/* <span className="text-sm font-medium">
                   {currentPlan.delay} Sec or less each
                 </span> */}
+                </div>
+              </div>
+
+            </div>
+            {/* =change */}
+
+            <div className="flex flex-col gap-[11px] -mt-[13px]">
+              <CustomizedSlider
+                marks={marks}
+                onChange={onslideChange}
+                SliderIndex={false}
+              />
+              <div className="flex gap-5 -mt-[13px] justify-between text-sm font-medium text-neutral-400" >
+                <div>
+                  min Rs 29
+                </div>
+                <div className="text-center">
+                  max Rs 1,299
+                </div>
               </div>
             </div>
-
           </div>
-          {/* =change */}
 
-          <CustomizedSlider
-            marks={marks}
-            onChange={onslideChange}
-            SliderIndex={false}
-          />
-          <div className="flex gap-5 justify-between text-sm font-medium text-neutral-400" >
-            <div>
-              min Rs 29
-            </div>
-            <div className="text-center">
-              max Rs 1,299
-            </div>
-          </div>
           <div className="w-full">
             <button
               onClick={handleClick}
