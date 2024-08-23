@@ -149,7 +149,7 @@ const PricingPlan = ({ plandata }) => {
         <div className="rounded-xl py-6 px-7 bg-white flex flex-col gap-3">
           <div className="flex flex-col gap-3">
             <div className=" flex flex-col gap-3">
-              <div className="text-xl font-bold ">{currentPlan.plan}</div>
+              <div className="text-xl font-extrabold ">{currentPlan.plan}</div>
               <div className="flex flex-col text-[#6B6B6B]">
                 <span className=" font-semibold text-[14px]">
                   Rs{" "}
@@ -211,9 +211,9 @@ const PricingPlan = ({ plandata }) => {
                       className={`text-base ${type === "Information"
                         ? "text-[#A8A8A8]"
                         : "text-[#6B6B6B]"
-                        } ${index === 0 ? "font-semibold text-black" : ""}`}
+                        } ${index === 0 ? "text-black" : ""}`}
                     >
-                      {feature}
+                      {index === 0 ? <><span className="font-semibold">{feature.split(" ")[0]}</span> {feature.split(" ").slice(1).join(" ")}</> : feature}
                     </span>
                   </div>
                 </div>

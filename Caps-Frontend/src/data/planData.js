@@ -47,7 +47,7 @@ const planData = [
     isCreator: false,
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 29,
     delay: 120,
     features: [
@@ -78,7 +78,7 @@ const planData = [
     Creator: "Good to Start",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 49,
     delay: 120,
     features: [
@@ -109,7 +109,7 @@ const planData = [
     Creator: "Emerging Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 99,
     delay: 120,
     features: [
@@ -140,7 +140,7 @@ const planData = [
     Creator: "Emerging Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 149,
     delay: 120,
     features: [
@@ -171,7 +171,7 @@ const planData = [
     Creator: "Emerging Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 199,
     delay: 120,
     features: [
@@ -202,7 +202,7 @@ const planData = [
     Creator: "Emerging Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 299,
     delay: 120,
     features: [
@@ -233,7 +233,7 @@ const planData = [
     Creator: "Pro Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 499,
     delay: 120,
     features: [
@@ -264,7 +264,7 @@ const planData = [
     Creator: "Top Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 999,
     delay: 120,
     features: [
@@ -295,7 +295,7 @@ const planData = [
     Creator: "Top Creators",
   },
   {
-    plan: "Pay as you Go",
+    plan: "Pay As You Go",
     price: 1299,
     delay: 120,
     features: [
