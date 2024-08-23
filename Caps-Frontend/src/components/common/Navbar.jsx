@@ -41,6 +41,35 @@ export default function Navbar() {
   //   console.log(video);
   // }, [video]);
 
+  const [routeText, setRouteText] = useState("");
+  useEffect(() => {
+    switch (pathname) {
+      case "/pricing":
+        setRouteText("Pricing");
+        break;
+      case "/projects":
+        setRouteText("My Projects");
+        break;
+      case "/feedback":
+        setRouteText("Rate Us");
+        break;
+      case "/login":
+        setRouteText("Login");
+        break;
+      case "/signup":
+        setRouteText("Signup");
+        break;
+      case "/upload-video":
+        setRouteText("Upload Video");
+        break;
+      case "/edit-video":
+        setRouteText("Edit Video");
+        break;
+      default:
+        setRouteText("");
+    }
+  }, [pathname]);
+
   const homepath = pathname === "/";
   const UploadvideoPath = pathname === "/upload-video";
   const editVideoPath = pathname === "edit-video";
@@ -74,7 +103,7 @@ export default function Navbar() {
   const id = open ? "simple-popup" : undefined;
 
   return (
-    <div className="relative flex justify-between items-center py-3 md:px-20  px-4 md:pt-8 pt-3 pb-3">
+    <div className="relative flex justify-between items-center md:py-3 md:px-20 md:pt-8">
       <>
         <Link href="/" className=" hidden md:flex">
           <Image width={100} height={100} src={logo} alt="Image" />
@@ -114,11 +143,10 @@ export default function Navbar() {
                   )}
                   {userData && (
                     <div
-                      className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
-                        userData.usertype === "free"
-                          ? "text-[#3FB81B] bg-[#E8FFE7]"
-                          : "text-[#FFFFFF] bg-[#D100D5]"
-                      }`}
+                      className={`font-semibold px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
+                        ? "text-[#3FB81B] bg-[#E8FFE7]"
+                        : "text-[#FFFFFF] bg-[#D100D5]"
+                        }`}
                     >
                       {userData.usertype === "free" ? "Free" : "Premium"}
                     </div>
@@ -139,25 +167,23 @@ export default function Navbar() {
                     {userData?.usertype === "free" ? (
                       <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
                         <div
-                          className={`h-2 rounded-full ${
-                            userData
-                              ? userData.videomins <= 2
-                                ? "bg-red-500"
-                                : "bg-[#00BE13]"
+                          className={`h-2 rounded-full ${userData
+                            ? userData.videomins <= 2
+                              ? "bg-red-500"
                               : "bg-[#00BE13]"
-                          }`}
+                            : "bg-[#00BE13]"
+                            }`}
                           style={{
-                            width: `${
-                              userData
-                                ? userData.videomins === 0
-                                  ? 0
-                                  : userData.videomins <= 1
+                            width: `${userData
+                              ? userData.videomins === 0
+                                ? 0
+                                : userData.videomins <= 1
                                   ? 33 * userData.videomins
                                   : userData.videomins <= 2
-                                  ? 33 + 33 * (userData.videomins - 1)
-                                  : 66 + 34 * (userData.videomins - 2)
-                                : 0
-                            }%`,
+                                    ? 33 + 33 * (userData.videomins - 1)
+                                    : 66 + 34 * (userData.videomins - 2)
+                              : 0
+                              }%`,
                           }}
                         ></div>
                       </div>
@@ -206,14 +232,14 @@ export default function Navbar() {
           )}
         </div>
       </>
-      {(homepath || UploadvideoPath) && (
+      {/* {(homepath || UploadvideoPath) && (
         <div className="md:hidden">
           <Link href="/" className="">
             <Image width={100} src={logo} alt="Image" />
           </Link>
         </div>
       )}
-      {/* {mobileNavbar} */}
+      {/* {mobileNavbar} *
       {(homepath || UploadvideoPath) && (
         <div className="md:hidden flex items-center gap-2">
           <button
@@ -223,8 +249,25 @@ export default function Navbar() {
             <IoMenu />
           </button>
         </div>
-      )}
-      {editVideoPath && (
+      )} */}
+      <div className="flex justify-between items-center md:hidden border-b w-full px-5 py-[10px]">
+        <button
+          onClick={() => setOpen((prev) => !prev)}
+          className="p-2 border border-slate-400 rounded-full text-2xl"
+        >
+          <IoMenu />
+        </button>
+
+        {routeText === "" ? (
+          <Link href="/" className="">
+            <Image width={100} src={logo} alt="Image" />
+          </Link>
+        ) : (
+          <p className="text-2xl" style={{ fontFamily: "Anton" }}>{routeText}</p>
+        )}
+        <Image src={require("./chat-icon.svg")} width={24} />
+      </div>
+      {/* {editVideoPath && (
         <div className="flex md:hidden items-center gap-2 ml-auto">
           <Link
             href="/upload-video"
@@ -233,7 +276,7 @@ export default function Navbar() {
             Upload new
           </Link>
         </div>
-      )}
+      )} */}
     </div>
   );
 }
@@ -284,11 +327,10 @@ const PopupBody = styled("div")(
   border-radius: 8px;
   border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
   background-color: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-  box-shadow: ${
-    theme.palette.mode === "dark"
+  box-shadow: ${theme.palette.mode === "dark"
       ? `0px 4px 8px rgb(0 0 0 / 0.7)`
       : `0px 4px 8px rgb(0 0 0 / 0.1)`
-  };
+    };
   font-family: 'IBM Plex Sans', sans-serif;
   font-weight: 500;
   font-size: 0.875rem;
@@ -309,11 +351,10 @@ const ButtonComponent = styled("button")(
   transition: all 150ms ease;
   cursor: pointer;
   border: 1px solid ${blue[500]};
-  box-shadow: 0 2px 4px ${
-    theme.palette.mode === "dark"
+  box-shadow: 0 2px 4px ${theme.palette.mode === "dark"
       ? "rgba(0, 0, 0, 0.5)"
       : "rgba(0, 127, 255, 0.5)"
-  }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
+    }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
 
   &:hover {
     background-color: ${blue[600]};
@@ -325,8 +366,7 @@ const ButtonComponent = styled("button")(
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 4px ${
-      theme.palette.mode === "dark" ? blue[300] : blue[200]
+    box-shadow: 0 0 0 4px ${theme.palette.mode === "dark" ? blue[300] : blue[200]
     };
     outline: none;
   }
