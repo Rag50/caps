@@ -42,7 +42,7 @@ const PricingContainer = () => {
             />
           )}
           <Plan plandata={planData} />
-          <div className="hidden md:block mt-14 -ml-4">
+          <div className="hidden md:block mt-10 -ml-4">
             <Image src={require("./pricing-text.png")} width={180} />
           </div>
           {/* <PricingPlanTrialBussiness

@@ -146,7 +146,7 @@ const PricingPlan = ({ plandata }) => {
         className={` bg-gradient-to-r  from-[#D100D5] via-[#FF9820] to-[#FF371E]
             rounded-xl px-[3px] py-[2px] flex relative `}
       >
-        <div className="rounded-xl py-10 px-10 bg-white flex flex-col gap-3">
+        <div className="rounded-xl py-6 px-7 bg-white flex flex-col gap-3">
           <div className="flex flex-col gap-3">
             <div className=" flex flex-col gap-3">
               <div className="text-xl font-bold ">{currentPlan.plan}</div>
@@ -183,7 +183,7 @@ const PricingPlan = ({ plandata }) => {
           <div className="w-full">
             <button
               onClick={handleClick}
-              className={`w-[224px] h-[40px] p-[10px]  border-2 border-[#16B639] text-white bg-[#16B639]
+              className={`w-full h-[40px] p-[10px]  border-2 border-[#16B639] text-white bg-[#16B639]
              font-semibold  rounded-full py-1`}
               style={{
                 fontFamily: "Gilroy",
@@ -195,6 +195,10 @@ const PricingPlan = ({ plandata }) => {
             </button>
           </div>
 
+          <div className="w-full py-2">
+            <Image src={require("./plan-highlights.svg")} />
+          </div>
+
           <div className="">
             {currentPlan.features.map(({ feature, typeImage, type }, index) => {
               return (
@@ -204,10 +208,10 @@ const PricingPlan = ({ plandata }) => {
                   </div>
                   <div>
                     <span
-                      className={`font-semibold text-base ${type === "Information"
+                      className={`text-base ${type === "Information"
                         ? "text-[#A8A8A8]"
                         : "text-[#6B6B6B]"
-                        }`}
+                        } ${index === 0 ? "font-semibold text-black" : ""}`}
                     >
                       {feature}
                     </span>
