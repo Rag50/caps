@@ -64,6 +64,11 @@ const FeedbackComponent = () => {
         });
 
       setSubmitted(true);
+
+      // route to projects after 3 seconds
+      setTimeout(() => {
+        router.push('/projects');
+      }, 3000);
     }
   }
 
