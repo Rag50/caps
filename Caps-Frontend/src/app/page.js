@@ -11,6 +11,7 @@ import { useSession } from "next-auth/react";
 import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
 import LogoListOfCompanys from "../components/home/CustoemrLogosSection";
+
 export default function Home() {
   const { data: session } = useSession();
   // console.log("session", session);

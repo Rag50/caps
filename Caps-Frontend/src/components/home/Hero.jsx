@@ -83,12 +83,12 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="mt-10 flex justify-center items-center gap-6">
-        <div className="hidden lg:block">
+      <div className="mt-10 flex  flex flex-col lg:flex-row justify-center items-center md:gap-6 gap-2">
+        <div className="order-2 md:order-1">
           <Button buttonType={1} name={"View Tutorial"} />
         </div>
 
-        <Link className=" w-fit h-fit" href="/upload-video">
+        <Link className="order-1 md:order-2 w-fit h-fit" href="/upload-video">
           {/* <Button name={"Create video for free"} buttonColor={"bg-primary"}>
             <Image src={videoIcon} alt="Video Icon" className=" w-6 py-0.5" />
           </Button> */}
