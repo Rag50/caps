@@ -211,23 +211,23 @@ const ProjectContainer = () => {
               <div className="mt-[10px]">
                 <h1 className="font-semibold pt-[20px]"> Latest Edits</h1>
 
-                <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
+                <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-6 md:flex-wrap">
                   {showSkeleton
-                    ? [1, 2].map((_, index) => (
-                        <div key={index} className="w-[165px] min-h-[140px]">
-                          <Skeleton width="100%" height="100%" />
-                        </div>
-                      ))
+                    ? [...Array(12)].map((_, index) => (
+                      <div key={index} className="w-[165px] h-[169px]">
+                        <Skeleton variant="rounded" width={165} height={169} sx={{ background: "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
+                      </div>
+                    ))
                     : videos.map((video) => (
-                        <div key={video.id}>
-                          {console.log("project id", video.id)}
-                          <Project
-                            videoUrl={video.videoUrl}
-                            createdAt={formatDate(video.createdAt)}
-                            projectid={video.id}
-                          />
-                        </div>
-                      ))}
+                      <div key={video.id}>
+                        {console.log("project id", video.id)}
+                        <Project
+                          videoUrl={video.videoUrl}
+                          createdAt={formatDate(video.createdAt)}
+                          projectid={video.id}
+                        />
+                      </div>
+                    ))}
                 </div>
                 {/* <h1 className="font-semibold pt-[40px]"> Previous Edits</h1>
                 <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
