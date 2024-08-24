@@ -13,15 +13,13 @@ import Marquee from "react-fast-marquee";
 export default function ImageList() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const slides = [
-    heroImage1,
-    heroImage2,
-    heroImage3,
-    heroImage4,
-    heroImage5,
-    heroImage6,
-    heroImage7,
-    heroImage8,
-  ]; // Array of image URLs
+    "https://res.cloudinary.com/dczcbvfux/video/upload/v1724504952/MAin_mp4_cca52o.mp4",
+    "https://res.cloudinary.com/dczcbvfux/video/upload/v1724504955/MAin_mp4_4_wbj7uf.mp4",
+    "https://res.cloudinary.com/dczcbvfux/video/upload/v1724504950/MAin_mp4_3_lgho4a.mp4",
+    "https://res.cloudinary.com/dczcbvfux/video/upload/v1724505481/MAin_mp4_1_c8chsq.mp4",
+    "https://res.cloudinary.com/dczcbvfux/video/upload/v1724505482/MAin_mp4_2_lavexk.mp4",
+    "https://res.cloudinary.com/dczcbvfux/video/upload/v1724504950/MAin_mp4_3_lgho4a.mp4",
+  ]; // Array of video URLs
   const totalSlides = slides.length;
   const slidesPerPage = 4; // Number of slides to show at a time
   const intervalRef = useRef(null);
@@ -40,45 +38,10 @@ export default function ImageList() {
   }, []);
 
   return (
-    <div className="mt-16 flex justify-center gap-2 sm:gap-5 sm:w-[100%] md:w-[130%] lg:w-[80%] px-2 md:px-0">
-      <div className="mt-10">
+    <div className=" flex justify-center gap-1 sm:gap-3 sm:w-[100%] md:w-[130%] lg:w-[80%] px-1 md:px-0">
+      <div className="md:mt-[82px] mt-[40px]">
         <div className="relative overflow-hidden w-full">
-          {/* <div
-            className="flex transition-transform duration-500 ease-in-out"
-            style={{
-              transform: `translateX(-${
-                currentIndex * (100 / slidesPerPage)
-              }%)`,
-              width: `${(totalSlides / slidesPerPage) * 100}%`,
-            }}
-          >
-            {slides.map((slide, index) => (
-              <div
-                key={index}
-                className={`w-${
-                  100 / slidesPerPage
-                }% flex-shrink-0 mr-2 sm:mr-5`}
-              >
-                <Image
-                  src={slide}
-                  alt={`Slide ${index}`}
-                  layout="responsive"
-                  className="rounded-lg"
-                />
-              </div>
-            ))}
-          </div> */}
           <Marquee>
-            {/* {slides.map((slide, index) => (
-              <div key={index} style={{ margin: "0 10px" }}>
-                <Image
-                  src={slide}
-                  alt={`Logo ${index + 1}`}
-                  width={200}
-                  height={150}
-                />
-              </div>
-            ))} */}
             {slides.map((slide, index) => (
               <div
                 key={index}
@@ -87,12 +50,21 @@ export default function ImageList() {
                   marginTop: index % 2 === 1 ? "90px" : "0",
                 }}
               >
-                <Image
+                {/* <Image
                   src={slide}
                   alt={`Logo ${index + 1}`}
                   width={200}
                   height={150}
-                />
+                /> */}
+                <video
+                  className="md:w-[170px] md:h-[303px]  w-[105px] h-[186px] object-cover rounded-lg"
+                  autoPlay
+                  loop
+                  muted
+                >
+                  <source src={slide} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
               </div>
             ))}
           </Marquee>

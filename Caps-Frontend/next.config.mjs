@@ -36,6 +36,23 @@ const nextConfig = {
   images: {
     domains: ['lh3.googleusercontent.com'], // Add this line to configure external image domains
   },
+  webpack(config, { isServer }) {
+    if (!isServer) {
+      config.module.rules.push({
+        test: /\.(mp4|webm|ogg|mp3|wav|flac|aac)$/,
+        use: [
+          {
+            loader: 'file-loader',
+            options: {
+              outputPath: 'static/videos/',
+              publicPath: '/_next/static/videos/',
+            },
+          },
+        ],
+      });
+    }
+    return config;
+  },
 };
 
 export default nextConfig;
