@@ -7,7 +7,10 @@ import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
 import { sidebarContext } from "@/app/layout";
 import { useContext } from "react";
+import { useTheme } from "next-themes";
+
 export default function Hero() {
+  const { theme } = useTheme();
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   return (
@@ -56,13 +59,13 @@ export default function Hero() {
 
       <div className="mt-5 ">
         <h1
-          className="text-3xl md:text-5xl lg:text-6xl text-slate-800 text-center"
+          className="text-3xl md:text-5xl lg:text-6xl text-slate-800 dark:text-[#EDEDED] text-center"
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           Instantly Craft Your Reels
         </h1>
         <h1
-          className="lg:mt-5 text-3xl md:text-5xl lg:text-6xl text-slate-800 text-center"
+          className="lg:mt-5 text-3xl md:text-5xl lg:text-6xl text-slate-800 dark:text-[#EDEDED] text-center"
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           with{" "}
@@ -77,7 +80,7 @@ export default function Hero() {
       </div>
 
       <div className="mt-4 lg:mt-7 flex justify-center">
-        <div className=" md:text-lg text-secondary text-center px-5">
+        <div className=" md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
           <p>Capsai offers fast and accurate AI-powered </p>
           <p>subtitle generation for your videos</p>{" "}
         </div>
@@ -94,8 +97,12 @@ export default function Hero() {
           </Button> */}
 
           <div
-            className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 bg-[#1F1F1F] rounded-full"
-            style={{
+            className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 rounded-full"
+            style={(theme === "dark") ? {
+              background: "#FFFFFF08",
+              boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+              border: "1px solid #373739"
+            } : {
               background: "#1F1F1F",
               boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
             }}

@@ -8,10 +8,13 @@ import Moon from "../../assets/Frame-3.svg";
 import SunF from "../../assets/Frame-1-fade.svg";
 import DeskF from "../../assets/Frame-2-fade.svg";
 import MoonF from "../../assets/Frame-3-fade.svg";
-import { useState } from "react";
+import { useTheme } from "next-themes";
+// import { useState } from "react";
 
 export default function Footer() {
-  const [theme, setTheme] = useState('light');
+  // const [theme, setTheme] = useState('light');  
+  const { systemTheme, theme, setTheme } = useTheme();
+
   return (
     <div className="flex flex-col gap-8 bg-[#1D1C20] text-white py-20">
       <button className="flex justify-center">
@@ -42,8 +45,8 @@ export default function Footer() {
             <Image src={theme == "light" ? SunF : Sun} className="h-7 w-7" />
           </button>
           <button
-            className={`p-2 rounded-full ${theme === 'auto' ? 'bg-gray-600' : ''}`}
-            onClick={() => setTheme('auto')}
+            className={`p-2 rounded-full ${theme === 'system' ? 'bg-gray-600' : ''}`}
+            onClick={() => setTheme('system')}
           >
             <Image src={theme == "light" ? DeskF : Desk} className="h-7 w-7" />
           </button>

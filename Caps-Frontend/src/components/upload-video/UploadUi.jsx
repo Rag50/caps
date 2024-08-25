@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import videoIcon from "../../assets/video/video-icon-black.png";
+import videoIconDark from "./video-icon-dark.svg";
 import Image from "next/image";
 import Button from "../common/Button";
 
@@ -10,6 +11,7 @@ import Link from "next/link";
 import { sidebarContext } from "@/app/layout";
 import { useContext } from "react";
 import toast from 'react-hot-toast';
+import { useTheme } from "next-themes";
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -23,6 +25,8 @@ const UplooadUi = ({
   handleRadioChange,
   userData,
 }) => {
+  const { theme } = useTheme();
+
   const videoStyle = {
     maxWidth: "100%",
     height: "564",
@@ -42,7 +46,7 @@ const UplooadUi = ({
 
   const handleFileClick = () => {
     if (!loggedIn) {
-    
+
       window.location.href = "/login"; // Adjust the URL based on your routing setup
       // toast.error('You must be logged in to upload a video.');
       return;
@@ -155,13 +159,13 @@ const UplooadUi = ({
               <>
                 <div className="overlay-container">
                   <div className="overlay"></div>
-                  <div className="confirmation-dialog absolute ">
+                  <div className="confirmation-dialog absolute bg-white dark:!bg-[#1D1C20] ">
                     <form
                       onSubmit={confirmUpload}
-                      className="flex flex-col gap-2 bg-white rounded-xl py-1 px-1"
+                      className="flex flex-col gap-2 rounded-xl py-1 px-1"
                     >
                       <div className="w-full">
-                        <h1 className="text-stone-800 font-bold mb-1">
+                        <h1 className="text-stone-800 dark:text-[#9898A8] font-bold mb-1">
                           Select Language
                         </h1>
                       </div>
@@ -170,7 +174,7 @@ const UplooadUi = ({
                         name={"Proceed"}
                         onClick={confirmUpload}
                         wfull={true}
-                        buttonColor="bg-black"
+                        buttonColor={(theme === "dark") ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]" : "bg-black"}
                       />
                     </form>
                   </div>
@@ -181,14 +185,14 @@ const UplooadUi = ({
               <>
                 <div className="overlay-container">
                   <div className="overlay"></div>
-                  <div className="loader-dialog absolute top-20  w-full h-full flex items-center justify-center">
+                  <div className="loader-dialog absolute top-20 w-full h-full flex items-center justify-center">
                     <div className=" flex flex-col items-center">
-                      <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="absolute inset-0 dark:bg-[#1D1C20] flex items-center justify-center">
                         <LottieAnimation />
                       </div>
                       {isCounting ? (
                         <p
-                          className="relative bg-white"
+                          className="relative"
                           style={{
                             fontFamily: "Gilroy",
                             fontSize: "32px",
@@ -202,7 +206,7 @@ const UplooadUi = ({
                       ) : (
                         <>
                           <p
-                            className="relative bg-white"
+                            className="relative"
                             style={{
                               fontFamily: "Gilroy",
                               fontSize: "32px",
@@ -215,7 +219,7 @@ const UplooadUi = ({
                             90 %
                           </p>
                           <p
-                            className="relative bg-white"
+                            className="relative"
                             style={{
                               fontFamily: "Gilroy",
                               fontSize: "14px",
@@ -230,7 +234,7 @@ const UplooadUi = ({
                       )}
                       {isCounting && (
                         <p
-                          className="relative bg-white"
+                          className="relative"
                           style={{
                             fontFamily: "Gilroy",
                             fontSize: "14px",
@@ -257,7 +261,7 @@ const UplooadUi = ({
               >
                 Upload your video
               </h1>
-              <p className="text-secondary">
+              <p className="text-secondary dark:text-[#9898A8]">
                 Upload size limit 2 min or less, ensure that video you upload
                 shall match the selected language{" "}
               </p>
@@ -278,14 +282,14 @@ const UplooadUi = ({
                 onClick={handleFileClick}
               >
                 <div
-                  className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 w-full sm:m-0 m-5 mobile-only-styles`}
-                  style={{ height: "355px" }}
+                  className={`flex justify-center rounded-lg h-[355px] border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] w-full sm:m-0 m-5 mobile-only-styles`}
+                  // style={(theme === "dark") ? { border: "3.06px solid", borderImageSource: "linear-gradient(180deg, #343236 0%, #38343F 100%)" } : {}}
                 >
                   <div className="text-center  flex flex-col items-center">
-                    <div className="mt-4 flex leading-6 text-gray-800 font-semibold text-lg sm:text-xl">
+                    <div className="mt-4 flex leading-6 text-gray-800 dark:text-white font-semibold text-lg sm:text-xl">
                       <label htmlFor="video-upload">
                         <div className="flex items-center justify-center">
-                          <Image src={videoIcon} className="w-16" alt="video" />
+                          <Image src={theme === "dark" ? videoIconDark : videoIcon} className="w-16" alt="video" />
                         </div>
                         <p className="mt-3">
                           Drag and drop video or{" "}
@@ -293,17 +297,17 @@ const UplooadUi = ({
                         </p>
                       </label>
                     </div>
-                    <p className="text-sm mt-1 text-gray-600">
+                    <p className="text-sm mt-1 text-gray-600 dark:text-[#9898A8]">
                       MP4, MOV formats accepted.
                     </p>
                     <div
-                      className="mt-2"
+                      className="mt-2 dark:bg-[#29292B]"
                       style={{
                         display: "inline",
                         padding: "10px",
                         justifyContent: "center",
                         borderRadius: "6px",
-                        border: "1px solid #DCDFE5",
+                        border: (theme === "dark") ? "1px solid 343236" : "1px solid #DCDFE5",
                         width: "108px",
                         marginInline: "10px",
                       }}

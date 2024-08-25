@@ -47,7 +47,7 @@ const PrettoSlider = styled(Slider)(({ theme, SliderIndex }) => ({
     display: "none", // Hide the labels of the marks
   },
   "& .MuiSlider-rail": {
-    backgroundColor: "#d3d3d3", // Change the background color of the unselected track
+    backgroundColor: (theme === "dark") ? "#4A494D" : "#d3d3d3", // Change the background color of the unselected track
   },
 }));
 

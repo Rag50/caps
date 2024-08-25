@@ -2,9 +2,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Button from '../common/Button'
 import { useRouter } from 'next/navigation';
+import { useTheme } from 'next-themes';
 
 const SubmittedComponent = () => {
     const router = useRouter();
+    const { theme } = useTheme();
     return (
         <div className='flex flex-col items-center mt-8'>
             <Image src={require('./successfully-submitted.png')} alt="Submitted successfully" className='w-[90vw] max-w-md' />
@@ -14,7 +16,7 @@ const SubmittedComponent = () => {
                     name={"Got it"}
                     onClick={() => { router.push('/projects') }}
                     wfull={true}
-                    buttonColor="bg-black"
+                    buttonColor={(theme === "dark") ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]" : "bg-black"}
                 />
             </div>
             <div className="hidden sm:flex justify-center items-center place-items-end h-full mt-5 sm:mt-24 mb-5 gap-5 text-sm font-light">

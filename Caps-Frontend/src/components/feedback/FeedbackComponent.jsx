@@ -10,8 +10,9 @@ import SubmittedComponent from "./Submitted";
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
 import axios from "axios";
+import { useTheme } from "next-themes";
 
-const Star = ({ filled, onClick }) => (
+const Star = ({ filled, onClick, theme }) => (
   <div
     onClick={onClick}
     style={{
@@ -19,7 +20,7 @@ const Star = ({ filled, onClick }) => (
     }}
   >
     <Image
-      src={filled ? require("./star-filled.svg") : require("./star-empty.svg")}
+      src={filled ? require("./star-filled.svg") : (theme === "dark") ? require("./star-empty-dark.svg") : require("./star-empty.svg")}
       alt="Star"
       width={30}
       height={30}
@@ -29,6 +30,7 @@ const Star = ({ filled, onClick }) => (
 
 const FeedbackComponent = () => {
   const router = useRouter();
+  const { theme } = useTheme();
   const [feedback, setFeedback] = useState("");
   const [isFeedBackEmpty, setIsFeedBackEmpty] = useState(false);
   const formData = new FormData();
@@ -85,12 +87,12 @@ const FeedbackComponent = () => {
       <div className="flex flex-col items-center justify-center">
         <div className="sm:pt-8">
           <Image
-            src={require("./feedback-big-screen.png")}
+            src={theme === "dark" ? require("./feedback-big-screen-dark.png") : require("./feedback-big-screen.png")}
             alt="Feedback"
             className="hidden sm:block w-[90vw] max-w-[700px]"
           />
           <Image
-            src={require("./feedback-small-screen.png")}
+            src={theme === "dark" ? require("./feedback-small-screen-dark.png") : require("./feedback-small-screen.png")}
             alt="Feedback"
             className="sm:hidden p-5"
           />
@@ -103,6 +105,7 @@ const FeedbackComponent = () => {
                   key={index}
                   filled={index < rating}
                   onClick={() => setRating(index + 1)}
+                  theme={theme}
                 />
               ))}
             </div>
@@ -115,6 +118,9 @@ const FeedbackComponent = () => {
                 value={rating}
                 onChange={(e) => setRating(parseInt(e.target.value))}
                 className={styles.slider}
+                style={
+                  (theme === "dark") ? { background: "#6C6C6C" } : { background: "#ddd" }
+                }
               />
               <div className={styles.emojiContainer}>
                 {emojis.map((emoji, index) => (
@@ -127,8 +133,8 @@ const FeedbackComponent = () => {
                         rating === 1
                           ? `translateX(-5px)`
                           : rating === 5
-                          ? `translateX(5px)`
-                          : "",
+                            ? `translateX(5px)`
+                            : "",
                     }}
                   >
                     {emoji}
@@ -137,9 +143,9 @@ const FeedbackComponent = () => {
               </div>
               {/* <div className={styles.emoji} style={emojiPosition}>{getEmoji(rating)}</div> */}
             </div>
-            <div className="flex justify-between pt-3 pb-2">
-              <p className="text-sm text-[#919191]">Not good</p>
-              <p className="text-sm text-[#919191]">Best so far</p>
+            <div className="flex justify-between pt-3 pb-2 text-[#919191] dark:text-[#E6E6E6]">
+              <p className="text-sm">Not good</p>
+              <p className="text-sm">Best so far</p>
             </div>
           </div>
           <div className="pb-4 sm:hidden">
@@ -151,12 +157,12 @@ const FeedbackComponent = () => {
             </p> */}
           </div>
           <textarea
-            className="w-full h-[169px] bg-[#F2F2F2] border-2 border-[#D4D4D4] text-black p-2 rounded-lg focus:border-[#000000] focus:outline-none resize-none"
+            className="w-full h-[169px] bg-[#F2F2F2] dark:bg-[#1D1C20] border-2 border-[#D4D4D4] dark:border-[#141416] text-black dark:text-white p-2 rounded-lg focus:border-[#000000] focus:outline-none resize-none"
             placeholder="Which feature can we add to improve? or any else issue you face 🖊️ "
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
           />
-          <p className="h-6 pb-2 text-[#FF1A1A] text-sm">
+          <p className="h-6 pb-2 text-[#FF1A1A] dark:text-[#FF2929] text-sm">
             {isFeedBackEmpty ? "Please submit your query" : ""}
           </p>
         </div>
@@ -165,7 +171,7 @@ const FeedbackComponent = () => {
             name={"Submit"}
             onClick={submitForm}
             wfull={true}
-            buttonColor="bg-black"
+            buttonColor={(theme === "dark") ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]" : "bg-black"}
           />
           <Button
             name={"I'll do it later"}

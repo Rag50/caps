@@ -5,16 +5,12 @@ import axios from "axios";
 import Image from "next/image";
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
-import { app } from "../../utils/firebaseConfig";
-import {
-  addDoc,
-  collection,
-  doc,
-  getFirestore,
-  orderBy,
-  updateDoc,
-} from "firebase/firestore";
+import { app } from '../../utils/firebaseConfig';
+import { addDoc, collection, doc, getFirestore, orderBy, updateDoc } from "firebase/firestore";
+import { useTheme } from "next-themes";
+
 const PricingPlan = ({ plandata }) => {
+  const { theme } = useTheme();
   const marks = [
     { value: 29 },
     { value: 49 },
@@ -157,17 +153,15 @@ const PricingPlan = ({ plandata }) => {
         className={` bg-gradient-to-r  from-[#D100D5] via-[#FF9820] to-[#FF371E]
             rounded-xl px-[3px] py-[2px] flex relative `}
       >
-        <div className="rounded-xl py-6 px-7 bg-white flex flex-col gap-5">
+        <div className="rounded-xl py-6 px-7 bg-white dark:bg-[#1A191D] flex flex-col gap-5">
           <div className="flex flex-col gap-[17px] pb-5 border-b">
             <div className="flex flex-col gap-3">
               <div className=" flex flex-col gap-5">
-                <div className="text-xl font-extrabold ">
-                  {currentPlan.plan}
-                </div>
-                <div className="flex flex-col text-[#6B6B6B]">
+                <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">{currentPlan.plan}</div>
+                <div className="flex flex-col text-[#6B6B6B] dark:text-white">
                   <span className=" font-semibold text-[14px]">
                     Rs{"  "}
-                    <span className="text-3xl text-black font-extrabold">
+                    <span className="text-3xl text-black dark:text-white font-extrabold">
                       {currentPlan.price}
                     </span>
                   </span>
@@ -183,11 +177,15 @@ const PricingPlan = ({ plandata }) => {
               <CustomizedSlider
                 marks={marks}
                 onChange={onslideChange}
-                SliderIndex={false}
+                SliderIndex={theme === "dark" ? true : false}
               />
-              <div className="flex gap-5 -mt-[13px] justify-between text-sm font-medium text-neutral-400">
-                <div>min Rs 29</div>
-                <div className="text-center">max Rs 1,299</div>
+              <div className="flex gap-5 -mt-[13px] justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]" >
+                <div>
+                  min Rs 29
+                </div>
+                <div className="text-center">
+                  max Rs 1,299
+                </div>
               </div>
             </div>
           </div>
@@ -218,10 +216,8 @@ const PricingPlan = ({ plandata }) => {
                   key={index}
                   className="flex items-center gap-[10px] px-2 rounded-md"
                   style={{
-                    background:
-                      index === 0
-                        ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
-                        : "",
+                    background: (index === 0 && theme === "dark") ? "#29292B" :
+                      (index === 0) ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)" : ""
                   }}
                 >
                   <div>
@@ -229,11 +225,10 @@ const PricingPlan = ({ plandata }) => {
                   </div>
                   <div>
                     <span
-                      className={`text-base ${
-                        type === "Information"
-                          ? "text-[#A8A8A8]"
-                          : "text-[#6B6B6B]"
-                      } ${index === 0 ? "text-black" : ""}`}
+                      className={`text-base ${type === "Information"
+                        ? "text-[#A8A8A8] dark:text-[#9898A8]"
+                        : "text-[#6B6B6B] dark:text-[#757575]"
+                        } ${index === 0 ? "text-black dark:text-white" : ""}`}
                     >
                       {index === 0 ? (
                         <>
