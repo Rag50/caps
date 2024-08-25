@@ -9,8 +9,8 @@ import videoIcon from "../../assets/video/video-icon.png";
 import deleteIcon from "../../assets/icon/deleteIcon.png";
 import heroImg from "../../assets/home/heroImage1.png";
 import UseInput from "@/hooks/search";
-import serachIcon from "../../assets/Search2.png";
-import filterIcons from "../../assets/filter.png";
+import serachIcon from "./search-icon.svg";
+import filterIcons from "./filter-icons.svg";
 import imagebg from "../../assets/imagebg.png";
 import { Settings } from "@mui/icons-material";
 import settingIcon from "../../assets/SettingsButton.png";
@@ -124,11 +124,11 @@ const ProjectContainer = () => {
                 placeholder="Search..."
               />
 
-              <div className="rounded bg-[#F0F0F0] py-2 px-2">
-                <Image className="w-8" src={serachIcon} alt="search" />
+              <div className="rounded bg-[#F0F0F0] p-2">
+                <Image className="w-8 p-1" src={serachIcon} alt="search" />
               </div>
-              <div className="rounded bg-[#F0F0F0] ">
-                <Image className="w-12" src={filterIcons} alt="search" />
+              <div className="rounded bg-[#F0F0F0] p-2">
+                <Image className="w-8 p-1" src={filterIcons} alt="search" />
               </div>
             </div>
 
