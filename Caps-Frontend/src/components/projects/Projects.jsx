@@ -34,16 +34,16 @@ const Project = ({ projectid, videoUrl, createdAt }) => {
 
             {isOpen && (
               <div className="absolute right-0 mt-2 w-[134px] rounded-lg shadow-lg bg-white ring-1 ring-black ring-opacity-5">
-                <div className="py-1">
+                <div className="p-[14px] flex flex-col gap-[10px]">
                   <Link href={`/edit-video?id=${projectid}`}>
                     <button
                       //onClick={handleEditClick(projectid)}
-                      className="flex items-center px-4 py-2 w-full text-sm text-gray-700 hover:bg-gray-100"
+                      className="flex items-center p-[3px] w-full text-sm text-gray-700 hover:bg-gray-100 rounded"
                     >
                       <Image
                         src={editicon}
                         alt="dot icon"
-                        className="mr-3 h-5 w-5"
+                        className="ml-1 mr-2 h-[18px] w-[18px]"
                       />
                       Edit
                     </button>
@@ -52,24 +52,24 @@ const Project = ({ projectid, videoUrl, createdAt }) => {
                   <div className="border-t border-gray-200" />
                   <button
                     onClick={() => alert("Download clicked")}
-                    className="flex items-center px-4 py-2 w-full text-sm text-gray-700 hover:bg-gray-100"
+                    className="flex items-center p-[3px] w-full text-sm text-gray-700 hover:bg-gray-100 rounded"
                   >
                     <Image
                       src={exporticon}
                       alt="dot icon"
-                      className="mr-3 h-5 w-5"
+                      className="ml-1 mr-2 h-[18px] w-[18px]"
                     />
                     Download
                   </button>
                   <div className="border-t border-gray-200" />
                   <button
                     onClick={() => toast.custom(<CustomToast />)}
-                    className="flex items-center px-4 py-2 w-full text-sm text-red-600 hover:bg-gray-100"
+                    className="flex items-center p-[3px] w-full text-sm text-red-600 hover:bg-gray-100 rounded"
                   >
                     <Image
                       src={deleteicon}
                       alt="dot icon"
-                      className="mr-3 h-5 w-5"
+                      className="ml-1 mr-2 h-[18px] w-[18px]"
                     />
                     Delete
                   </button>

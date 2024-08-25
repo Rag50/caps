@@ -9,7 +9,9 @@ import EditVideoPlayer from "./player"
 const db = getFirestore(app);
 const auth = getAuth(app);
 import { Suspense } from 'react';
-function EditVideo () {
+import { Skeleton } from "@mui/material";
+import Link from "next/link";
+function EditVideo() {
   const searchParams = useSearchParams(); // Access search parameters
   const videoid = searchParams.get("id"); // Get the `id` parameter
 
@@ -61,11 +63,36 @@ function EditVideo () {
     <>
       <div>
         {loading ? (
-          <h1>loading...</h1> // Show loader while loading
+          <>
+            <div className="flex gap-4 justify-center mt-10">
+              <Skeleton variant="rounded" width={360} height={56} className="rounded-xl" sx={{ background: "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
+              <Skeleton variant="rounded" width={150} height={56} className="rounded-xl" sx={{ background: "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
+              <Skeleton variant="rounded" width={150} height={56} className="rounded-xl" sx={{ background: "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
+            </div>
+            <div className="flex gap-8 justify-center mt-10">
+              <Skeleton variant="rounded" width={331} height={566} className="rounded-xl" sx={{ background: "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
+              <Skeleton variant="rounded" width={331} height={566} className="rounded-xl" sx={{ background: "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
+            </div>
+            <div className="hidden sm:flex justify-center items-center place-items-end h-full mt-5 sm:mt-12 mb-5 gap-5 text-sm font-light">
+              <Link
+                href={"/terms-and-conditions"}
+                className="hover:text-secondary duration-300"
+              >
+                Terms & Conditions
+              </Link>
+              <div className="h-[6px] w-[6px] rounded-full bg-[#727272]"></div>
+              <Link
+                href={"/privacy-and-policy"}
+                className="hover:text-secondary duration-300"
+              >
+                Privacy Policy
+              </Link>
+            </div>
+          </>
         ) : error ? (
           <p>{error}</p> // Show error if any
         ) : videoData ? (
-          <EditVideoPlayer videoData={videoData}/>
+          <EditVideoPlayer videoData={videoData} />
         ) : (
           <p>No video data found.</p> // Fallback if no data is found
         )}
