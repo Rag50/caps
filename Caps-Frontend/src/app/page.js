@@ -56,7 +56,7 @@ export default function Home() {
           {/* <UploadVideoButton /> */}
           <ImageList />
         </header>
-        <div className="mt-10 flex flex-col font-[20px] items-center justify-center py-16">
+        {/* <div className="mt-10 flex flex-col font-[20px] items-center justify-center py-16">
           <h1 className=""
             style={{
               fontFamily: "Gilroy",
@@ -70,7 +70,7 @@ export default function Home() {
             Trusted by top teams & creators at
           </h1>
           <LogoListOfCompanys />
-        </div>
+        </div> */}
         <div className="mt-10 flex flex-col lg:gap-16 gap-8" id="features">
           <CardSection1 />
           <CardSection2 />

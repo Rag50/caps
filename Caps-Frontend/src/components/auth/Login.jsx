@@ -68,16 +68,16 @@ export default function Login({ type, api }) {
 
 
   return (
-    <div className="flex justify-center mt-44 mx-4">
-      <div className="p-6 sm:p-8 border-2 border-tertiary shadow-md shadow-gray-300 rounded-lg sm:w-[450px] md:w-[60%] lg:w-[500px]">
-        <div className="text-center mb-4 text-2xl font-bold text-gray-700">
+    <div className="flex justify-center mt-40 mx-4">
+      <div className="p-4 sm:p-6 border-2 border-tertiary shadow-md shadow-gray-300 rounded-lg sm:w-[450px] w-[352px] h-[344px] md:w-[453px] lg:w-[453px]">
+        <div className="text-center  mt-6 text-2xl font-bold text-gray-700">
           It’s <span className="text-green-500">Free</span> to try 👍
         </div>
-        <div className="text-center mb-4 text-[14px] text-gray-700">
+        <div className="text-center mt-4 text-[14px] text-gray-700">
           No credit card required & <br />
           No water mark. Click below to get started.
         </div>
-        <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+        <form className="flex flex-col gap-5 mt-8 mb-8" onSubmit={handleSubmit}>
           <div className="flex justify-center">
             <button
               onClick={handleSignup}

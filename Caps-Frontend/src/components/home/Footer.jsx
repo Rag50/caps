@@ -2,8 +2,16 @@ import Image from "next/image";
 import { FaFacebook, FaTwitter, RiInstagramFill } from "../common/Icons";
 import logo from "../../assets/logo2.png";
 import Link from "next/link";
+import Sun from "../../assets/Frame-1.svg";
+import Desk from "../../assets/Frame-2.svg";
+import Moon from "../../assets/Frame-3.svg";
+import SunF from "../../assets/Frame-1-fade.svg";
+import DeskF from "../../assets/Frame-2-fade.svg";
+import MoonF from "../../assets/Frame-3-fade.svg";
+import { useState } from "react";
 
 export default function Footer() {
+  const [theme, setTheme] = useState('light');
   return (
     <div className="flex flex-col gap-8 bg-[#1D1C20] text-white py-20">
       <button className="flex justify-center">
@@ -17,6 +25,30 @@ export default function Footer() {
       <h1 className="lg:hidden text-center text-2xl">
         Add some AI vibe to your reel
       </h1>
+
+      <div className="flex items-center justify-center space-x-2 p-2  rounded-full">
+        <span className="text-white font-medium cursor-pointer">Preferences</span>
+        <div className="flex items-center space-x-2 bg-black p-1 rounded-full">
+          <button
+            className={`p-2 rounded-full ${theme === 'dark' ? 'bg-gray-600' : ''}`}
+            onClick={() => setTheme('dark')}
+          >
+            <Image src={theme == "light" ? MoonF : Moon} className="h-7 w-7" />
+          </button>
+          <button
+            className={`p-2 rounded-full ${theme === 'light' ? 'bg-gray-600' : ''}`}
+            onClick={() => setTheme('light')}
+          >
+            <Image src={theme == "light" ? SunF : Sun} className="h-7 w-7" />
+          </button>
+          <button
+            className={`p-2 rounded-full ${theme === 'auto' ? 'bg-gray-600' : ''}`}
+            onClick={() => setTheme('auto')}
+          >
+            <Image src={theme == "light" ? DeskF : Desk} className="h-7 w-7" />
+          </button>
+        </div>
+      </div>
 
       <div className="flex justify-center items-center gap-5">
         <IconButton>
@@ -44,8 +76,8 @@ export default function Footer() {
           Privacy Policy
         </Link>
         <a href="mailto:support@capsai.co" className="hover:text-secondary duration-300">
-        Contact Us
-      </a>
+          Contact Us
+        </a>
       </div>
     </div>
   );

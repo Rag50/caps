@@ -153,11 +153,11 @@ const PricingPlan = ({ plandata }) => {
                 <div className="text-xl font-extrabold ">{currentPlan.plan}</div>
                 <div className="flex flex-col text-[#6B6B6B]">
                   <span className=" font-semibold text-[14px]">
-                    Rs{" "}
-                    <span className="text-3xl  text-black font-extrabold">
+                    Rs{"  "}
+                    <span className="text-3xl text-black font-extrabold">
                       {currentPlan.price}
                     </span>
-                    / Month
+                   
                   </span>
                   {/* <span className="text-sm font-medium">
                   {currentPlan.delay} Sec or less each
