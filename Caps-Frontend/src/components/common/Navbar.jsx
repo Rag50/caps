@@ -73,17 +73,17 @@ export default function Navbar() {
   const homepath = pathname === "/";
   const UploadvideoPath = pathname === "/upload-video";
   const editVideoPath = pathname === "edit-video";
-  useEffect(() => {
-    const handleStorageChange = () => {
-      setVideo(sessionStorage.getItem("video") || "");
-    };
+  // useEffect(() => {
+  //   const handleStorageChange = () => {
+  //     setVideo(sessionStorage.getItem("video") || "");
+  //   };
 
-    window.addEventListener("storage", handleStorageChange);
+  //   window.addEventListener("storage", handleStorageChange);
 
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener("storage", handleStorageChange);
+  //   };
+  // }, []);
 
   const handleLogout = useCallback(() => {
     deleteCookie("accessToken");

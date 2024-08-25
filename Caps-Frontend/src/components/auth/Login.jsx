@@ -10,9 +10,14 @@ import { useRouter } from "next/navigation";
 import LoginFooter from "./LoginFooter";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { getAuth, signInWithPopup, GoogleAuthProvider, getAdditionalUserInfo } from 'firebase/auth';
-import { getFirestore, doc, setDoc } from 'firebase/firestore';
-import { app } from '../../utils/firebaseConfig';
+import {
+  getAuth,
+  signInWithPopup,
+  GoogleAuthProvider,
+  getAdditionalUserInfo,
+} from "firebase/auth";
+import { getFirestore, doc, setDoc } from "firebase/firestore";
+import { app } from "../../utils/firebaseConfig";
 
 export default function Login({ type, api }) {
   const router = useRouter();
@@ -48,47 +53,53 @@ export default function Login({ type, api }) {
       const additionalUserInfo = getAdditionalUserInfo(result);
 
       if (additionalUserInfo.isNewUser) {
-        const userDoc = await setDoc(doc(db, 'users', user.uid), {
+        const userDoc = await setDoc(doc(db, "users", user.uid), {
           name: user.displayName,
           email: user.email,
-          username: user.email.split('@')[0],
+          username: user.email.split("@")[0],
           image: user.photoURL,
-          usertype: 'free',
+          usertype: "free",
           videomins: 3,
         });
       }
 
-      router.push('/upload-video')
-
+      router.push("/upload-video");
     } catch (error) {
-      console.error('Error signing up with Google: ', error);
+      console.error("Error signing up with Google: ", error);
     }
   };
 
-
-
   return (
-    <div className="flex justify-center mt-40 mx-4">
-      <div className="p-4 sm:p-6 border-2 border-tertiary shadow-md shadow-gray-300 rounded-lg sm:w-[450px] w-[352px] h-[344px] md:w-[453px] lg:w-[453px]">
-        <div className="text-center  mt-6 text-2xl font-bold text-gray-700">
-          It’s <span className="text-green-500">Free</span> to try 👍
+    <div className="flex justify-center item-center mt-40">
+      <div className="py-[42px] px-4 md:px[47px] md:py-[42px] border-2 border-tertiary shadow-md shadow-gray-300 rounded-lg  w-[352px] h-[344px]  md:w-[453px] md:h-[344px] lg:w-[453px] md:h-[357px]">
+        <div
+          className="text-center text-2xl font-bold text-gray-700"
+          style={{ fontFamily: "Anton, sans-serif" }}
+        >
+          It’s{" "}
+          <span
+            className="text-green-500"
+            style={{ fontFamily: "Anton, sans-serif" }}
+          >
+            Free
+          </span>{" "}
+          to try 👍
         </div>
-        <div className="text-center mt-4 text-[14px] text-gray-700">
-          No credit card required & <br />
-          No water mark. Click below to get started.
+        <div className="text-center mt-[10px] md:mt-4 md:text-[18px] text-[16px] text-gray-700">
+          No credit card required & No water mark. Click below to get started.
         </div>
-        <form className="flex flex-col gap-5 mt-8 mb-8" onSubmit={handleSubmit}>
-          <div className="flex justify-center">
+        <form className="flex flex-col mt-8 mb-8" onSubmit={handleSubmit}>
+          <div className="flex justify-center item-center">
             <button
               onClick={handleSignup}
-              className="border border-[#1F87FC] rounded-full flex gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
+              className="border border-[#1F87FC] rounded-full item-center justify-center text-[18px] flex gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold w-[300px] h-[47px] md:w-[360px] md:h-[53px] py-3 duration-300"
             >
               <Image
                 src={googleIcon}
-                className=" bg-white rounded-full p-0.5"
+                className="bg-white rounded-full p-0.5"
                 alt="Google Icon"
-                width={20}
-                height={20}
+                width={25}
+                height={25}
               />
               Continue with Google
             </button>
@@ -100,4 +111,3 @@ export default function Login({ type, api }) {
     </div>
   );
 }
-

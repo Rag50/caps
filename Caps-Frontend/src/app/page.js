@@ -11,7 +11,7 @@ import { useSession } from "next-auth/react";
 import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
 import LogoListOfCompanys from "../components/home/CustoemrLogosSection";
-
+import ellipseImage from "../assets/home/Group 1686552836 (1).png";
 export default function Home() {
   const { data: session } = useSession();
   // console.log("session", session);
@@ -51,9 +51,12 @@ export default function Home() {
   return (
     <div className="">
       <div className="md:mx-24 lg:mx-32 mb-16">
-        <header className="mt-20 flex flex-col justify-center items-center">
+        <header
+          className="mt-20 mb-25 flex flex-col justify-center items-center bg-start bg-contain"
+          style={{ backgroundImage: "url('https://res.cloudinary.com/dczcbvfux/image/upload/v1724612453/Group_1686552836_1_bvc7gg.png')" }}
+        >
           <Hero />
-          {/* <UploadVideoButton /> */}
+
           <ImageList />
         </header>
         {/* <div className="mt-10 flex flex-col font-[20px] items-center justify-center py-16">
@@ -71,7 +74,7 @@ export default function Home() {
           </h1>
           <LogoListOfCompanys />
         </div> */}
-        <div className="mt-10 flex flex-col lg:gap-16 gap-8" id="features">
+        <div className="mt-20 flex flex-col lg:gap-16 gap-8" id="features">
           <CardSection1 />
           <CardSection2 />
           <CardSection3 />
