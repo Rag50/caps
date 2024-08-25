@@ -256,7 +256,23 @@ const ProjectContainer = () => {
                         </div>
                       ))}
                 </div> */}
-                <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center shadow-lg py-4">
+                <div className="h-20 fixed bottom-0 left-0 w-full -z-10">
+                  <div
+                    style={{
+                      opacity: "32%",
+                      content: '""',
+                      position: "absolute",
+                      top: "-10px",
+                      left: "-10px",
+                      right: "-10px",
+                      bottom: "-10px",
+                      background: "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+                      borderRadius: "12px",
+                      filter: "blur(4px)",
+                    }}
+                  />
+                </div>
+                <div className="fixed flex md:hidden bottom-0 left-0 right-0 h-17 bg-white justify-around items-center py-4">
                   <Link className=" w-fit h-fit" href="/upload-video">
                     <div
                       className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 bg-[#1F1F1F] rounded-full"
