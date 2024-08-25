@@ -77,7 +77,7 @@ export default function RootLayout({ children, pageProps }) {
     if (videomins <= 2) return 33 + 33 * (videomins - 1);
     return 66 + 34 * (videomins - 2);
   };
-  
+
   const getBarStyle = (videomins) => {
     const backgroundColor =
       videomins <= 2 ? (videomins <= 1 ? "bg-red-500" : "bg-[#00BE13]") : "bg-[#00BE13]";
@@ -124,9 +124,9 @@ export default function RootLayout({ children, pageProps }) {
             {" "}
             <Toaster />
             <div
-              className={`md:hidden fixed top-0  ${
-                open ? " visible" : "-translate-x-[50rem] invisible"
-              } flex flex-col gap-7 h-full border-r-2 border w-[60%] z-50 bg-gray-100 duration-300 p-5 pl-10 sm:pl-15`}
+              className={`md:hidden fixed top-0 left-0 
+                ${open ? " visible" : " -translate-x-[50rem] invisible"} 
+                flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-gray-100 duration-300 p-5 pl-7 sm:pl-15`}
             >
               <div className="text-black flex justify-between items-center">
                 <Link href="/" className=" ">
@@ -141,7 +141,7 @@ export default function RootLayout({ children, pageProps }) {
               </div>
 
               {loggedIn ? (
-                <div className="mt-[50px] flex flex-col  gap-7">
+                <div className="mt-[50px] flex flex-col gap-7">
                   <Link href="/projects" className=" w-fit">
                     My folder
                   </Link>
@@ -153,7 +153,7 @@ export default function RootLayout({ children, pageProps }) {
                   </Link>
                 </div>
               ) : (
-                <>
+                <div className="mt-[50px] flex flex-col gap-7">
                   <Link href="/pricing" className=" w-fit">
                     Pricing
                   </Link>
@@ -163,7 +163,7 @@ export default function RootLayout({ children, pageProps }) {
                   {/* <Link href="/features" className=" w-fit">
                     How it Works
                   </Link> */}
-                </>
+                </div>
               )}
 
               {loggedIn ? (
@@ -177,25 +177,23 @@ export default function RootLayout({ children, pageProps }) {
                   {userData?.usertype === "free" ? (
                     <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
                       <div
-                        className={`h-2 rounded-full${
-                          userData
-                            ? userData.videomins <= 2
-                              ? "bg-red-500"
-                              : "bg-[#00BE13]"
+                        className={`h-2 rounded-full${userData
+                          ? userData.videomins <= 2
+                            ? "bg-red-500"
                             : "bg-[#00BE13]"
-                        }`}
+                          : "bg-[#00BE13]"
+                          }`}
                         style={{
-                          width: `${
-                            userData
-                              ? userData.videomins === 0
-                                ? 0
-                                : userData.videomins <= 1
+                          width: `${userData
+                            ? userData.videomins === 0
+                              ? 0
+                              : userData.videomins <= 1
                                 ? 33 * userData.videomins
                                 : userData.videomins <= 2
-                                ? 33 + 33 * (userData.videomins - 1)
-                                : 66 + 34 * (userData.videomins - 2)
-                              : 0
-                          }%`,
+                                  ? 33 + 33 * (userData.videomins - 1)
+                                  : 66 + 34 * (userData.videomins - 2)
+                            : 0
+                            }%`,
                         }}
                       ></div>
                     </div>
@@ -232,11 +230,10 @@ export default function RootLayout({ children, pageProps }) {
                       )}
                       {userData && (
                         <div
-                          className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
-                            userData.usertype === "free"
-                              ? "text-[#3FB81B] bg-[#E8FFE7]"
-                              : "text-[#FFFFFF] bg-[#D100D5]"
-                          }`}
+                          className={`font-semibold px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
+                            ? "text-[#3FB81B] bg-[#E8FFE7]"
+                            : "text-[#FFFFFF] bg-[#D100D5]"
+                            }`}
                         >
                           {userData.usertype === "free" ? "Free" : "Premium"}
                         </div>

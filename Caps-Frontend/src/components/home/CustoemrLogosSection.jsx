@@ -27,7 +27,7 @@ export default function LogoListOfCompanys() {
   ];
 
   return (
-    <div className="relative flex justify-center gap-2 sm:gap-5 sm:w-[100%] md:w-[130%] lg:w-[80%] px-2 md:px-0">
+    <div className="relative flex justify-center gap-2 sm:gap-5 max-w-[99vw] sm:w-[100%] md:w-[130%] lg:w-[80%] px-2 md:px-0">
       {/* <div className="absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-grey-200 to-transparent" /> */}
       <Marquee className="">
         {slides.map((slide, index) => (
