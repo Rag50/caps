@@ -604,15 +604,22 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                 {/* bottomappbar */}
                 <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
                   {/* Gradient */}
+                  <div className="h-20 fixed bottom-0 left-0 w-full -z-10">
                   <div
-                    className="absolute top-0 left-0 right-0 h-4 opacity-30"
                     style={{
-                      background:
-                        "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-                      filter: "blur(5px)",
-                      transform: "translateY(-50%)",
+                      opacity: "32%",
+                      content: '""',
+                      position: "absolute",
+                      top: "-10px",
+                      left: "-10px",
+                      right: "-10px",
+                      bottom: "-10px",
+                      background: "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+                      borderRadius: "12px",
+                      filter: "blur(4px)",
                     }}
                   />
+                </div>
 
                   <div className="bg-white h-17 flex justify-center items-center shadow-lg py-4">
                     <div className="w-[350px] flex gap-4">
