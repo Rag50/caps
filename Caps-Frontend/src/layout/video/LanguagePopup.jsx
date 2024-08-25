@@ -10,10 +10,14 @@ import Usflag from "../../assets/Usflag.png";
 import Image from "next/image";
 import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
+import { useTheme } from "next-themes";
+
 export default function RadioPositionEnd({ onRadioChange }) {
   const handleChange = (event) => {
     onRadioChange(event.target.value);
   };
+
+  const { theme } = useTheme();
 
   return (
     <RadioGroup
@@ -35,7 +39,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
           <ListItem
             variant=""
             key={item}
-            sx={{ backgroundColor: "#F9F9F9", fontSize: "10px" }}
+            sx={{ backgroundColor: (theme === "dark") ? "#29292B" : "#F9F9F9", fontSize: "10px" }}
           >
             <ListItemDecorator sx={{ marginRight: "0.5rem" }}>
               {
@@ -64,7 +68,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
               sx={{
                 flexGrow: 1,
                 flexDirection: "row-reverse",
-                color: "#000000",
+                color: (theme === "dark") ? "#FFFFFF" : "#000000",
                 fontSize: "18px",
               }}
               slotProps={{

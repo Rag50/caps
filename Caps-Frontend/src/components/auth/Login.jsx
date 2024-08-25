@@ -69,11 +69,11 @@ export default function Login({ type, api }) {
 
   return (
     <div className="flex justify-center mt-40 mx-4">
-      <div className="p-4 sm:p-6 border-2 border-tertiary shadow-md shadow-gray-300 rounded-lg sm:w-[450px] w-[352px] h-[344px] md:w-[453px] lg:w-[453px]">
-        <div className="text-center  mt-6 text-2xl font-bold text-gray-700">
+      <div className="p-4 sm:p-6 border-2 border-tertiary shadow-md dark:shadow-sm shadow-gray-300 dark:bg-[#1D1C20] rounded-lg sm:w-[450px] w-[352px] h-[344px] md:w-[453px] lg:w-[453px]">
+        <div className="text-center  mt-6 text-2xl font-bold text-gray-700 dark:text-white">
           It’s <span className="text-green-500">Free</span> to try 👍
         </div>
-        <div className="text-center mt-4 text-[14px] text-gray-700">
+        <div className="text-center mt-4 text-[14px] text-gray-700 dark:text-white">
           No credit card required & <br />
           No water mark. Click below to get started.
         </div>

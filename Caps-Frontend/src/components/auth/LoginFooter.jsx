@@ -4,14 +4,14 @@ export default function LoginFooter() {
   return (
     <>
       <hr className="my-3" />
-      <p className="text-[14px] md:text-[16px] text-gray-500 text-center">
+      <p className="text-[14px] md:text-[16px] text-gray-500 dark:!text-[#9898A8] text-center">
         By continuing you have understood and agree to Caption Craft{" "}
         <span className="font-semibold">
-          <Link className="text-black underline" href="terms-and-conditions">
+          <Link className="text-black dark:!text-[#9898A8] underline" href="terms-and-conditions">
             Terms of Services
           </Link>{" "}
           and{" "}
-          <Link className="text-black underline" href="privacy-and-policy">
+          <Link className="text-black dark:!text-[#9898A8] underline" href="privacy-and-policy">
             Privacy
           </Link>
         </span>

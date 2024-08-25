@@ -5,7 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useContext, useEffect, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import Button from "./Button";
-import logo from "../../assets/logo1.png";
+import logo from "../../assets/logo.svg";
+import logoDark from "../../assets/logo-dark.svg";
 import { IoMenu } from "../common/Icons";
 import { sidebarContext } from "../../app/layout";
 import Link from "next/link";
@@ -16,6 +17,7 @@ import { deleteCookie } from "../../utils/cookieUtil";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import { styled } from "@mui/system";
 import useUserData from "@/hooks/useUserData";
+import { useTheme } from "next-themes";
 import {
   signInWithPopup,
   signOut,
@@ -27,6 +29,7 @@ import { app } from "../../utils/firebaseConfig";
 const auth = getAuth(app);
 
 export default function Navbar() {
+  const { systemTheme, theme, setTheme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
   const { setOpen, loggedIn, setLoggedIn, user, video } =
@@ -106,23 +109,28 @@ export default function Navbar() {
     <div className="relative flex justify-between items-center md:py-3 md:px-20 md:pt-8">
       <>
         <Link href="/" className=" hidden md:flex">
-          <Image width={100} height={100} src={logo} alt="Image" />
+          <Image
+            width={150}
+            height={150}
+            src={theme === "dark" ? logoDark : logo}
+            alt="Image"
+          />
         </Link>
         <div className="hidden md:flex md:gap-12 md:items-center">
-          <Link href="/pricing" className=" text-secondary">
+          <Link href="/pricing" className="text-secondary dark:text-[#EDEDED]">
             Pricing
           </Link>
           {loggedIn ? (
             <>
-              <Link href="/projects" className="text-secondary ">
+              <Link href="/projects" className="text-secondary dark:text-[#EDEDED]">
                 My Projects
               </Link>
-              <Link href="/feedback" className="text-secondary ">
+              <Link href="/feedback" className="text-secondary dark:text-[#EDEDED]">
                 Feedback
               </Link>
 
               <div
-                className=" flex items-center gap-2 border border-stone-300 p-1 rounded-full cursor-pointer"
+                className=" flex items-center gap-2 border border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer"
                 onClick={handleClickLogoutBtn}
               >
                 <div className="flex items-center">
@@ -156,13 +164,13 @@ export default function Navbar() {
                 <IoIosArrowDown className=" text-stone-600" />
               </div>
               <BasePopup id={id} open={open} anchor={anchor}>
-                <div className="flex flex-col items-center shadow-md rounded bg-white px-3 pb-3 w-48">
+                <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
                   <div className="border-b border-b-stone-300 py-3">
                     <div>
-                      <span className="font-semibold mr-2 text-stone-800">
+                      <span className="font-semibold mr-2 text-stone-800 dark:text-stone-100">
                         {userData ? userData.videomins : 5}
                       </span>
-                      <span className="text-stone-600">mins remaining</span>
+                      <span className="text-stone-600 dark:text-stone-300">mins remaining</span>
                     </div>
                     {userData?.usertype === "free" ? (
                       <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
@@ -204,7 +212,7 @@ export default function Navbar() {
                   </div>
                   <Link
                     href="/"
-                    className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700"
+                    className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
                     onClick={handleLogout}
                   >
                     <p>Logout</p>
@@ -216,7 +224,7 @@ export default function Navbar() {
           ) : (
             <>
               {" "}
-              <Link href="/#features" className="text-secondary ">
+              <Link href="/#features" className="text-secondary dark:text-[#EDEDED]">
                 Features
               </Link>
               <div className="flex gap-5">

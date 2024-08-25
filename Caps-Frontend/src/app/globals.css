@@ -7,6 +7,12 @@
   src: local('Gilroy'), url(../fonts//gilroy/Gilroy-Regular.ttf) format('truetype');
 }
 
+@layer base{
+  body {
+      @apply dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-opacity-40 bg-white dark:text-white text-black;
+  }
+}
+
 * {
   padding: 0;
   margin: 0;

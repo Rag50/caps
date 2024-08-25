@@ -20,7 +20,7 @@ const UploadVideoContainer = () => {
       <div className="min-h-3 sm:min-h-12">
         {showWelcome && (
           <div className="flex items-center justify-center px-3">
-            <div className="text-stone-900 font-bold py-3 px-4 rounded-lg shadow-xl">
+            <div className="text-stone-900 dark:bg-[#29292B] dark:text-white font-bold py-3 px-4 rounded-lg shadow-xl">
               🎉 welcome to Caps<span className="text-[#FF371E]">AI</span>
             </div>
           </div>
