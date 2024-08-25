@@ -133,10 +133,10 @@ const ProjectContainer = () => {
               />
 
               <div className="rounded bg-[#F0F0F0] p-2">
-                <Image className="w-8 p-1" src={serachIcon} alt="search" />
+                <Image className="w-10 md:w-8 p-1" src={serachIcon} alt="search" />
               </div>
               <div className="rounded bg-[#F0F0F0] p-2">
-                <Image className="w-8 p-1" src={filterIcons} alt="search" />
+                <Image className="w-10 md:w-8 p-1" src={filterIcons} alt="search" />
               </div>
             </div>
 
