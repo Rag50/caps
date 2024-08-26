@@ -35,15 +35,15 @@ const PricingPlanTrialBussiness = ({
   };
   return (
     <div className=" relative w-full min-w-[300px] md:w-fit ">
-      <div className={`border-2 rounded-xl px-[3px] py-[2px] flex relative w-full`}>
-        <div className="rounded-xl py-6 px-6 bg-white flex flex-col gap-3 w-full">
+      <div className={`rounded-xl px-[3px] py-[2px] flex relative w-full`}>
+        <div className="rounded-xl py-6 px-6 bg-white dark:bg-[#1D1C20] border-2 dark:border-[#29292B] flex flex-col gap-3 w-full">
           <div className="flex flex-col gap-3">
             <div className=" flex flex-col gap-3">
               <div className="text-xl font-bold ">{plan}</div>
-              <div className="flex flex-col text-[#6B6B6B]">
+              <div className="flex flex-col text-[#6B6B6B] dark:text-[#9898A8]">
                 <span className=" font-semibold text-[14px]">
                   Rs{" "}
-                  <span className="text-3xl  text-black font-extrabold">
+                  <span className="text-3xl text-black dark:text-white font-extrabold">
                     {price}
                   </span>
                   / Month

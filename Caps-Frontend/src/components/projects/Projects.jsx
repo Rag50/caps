@@ -59,8 +59,8 @@ const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
                   <div className="border-t border-gray-200" />
                   <Link href="/projects">
                     <button
-                      
-                      className="flex items-center p-[3px] w-full text-sm text-gray-700 hover:bg-gray-100 rounded"
+
+                      className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                     >
                       <Image
                         src={exporticon}
@@ -73,7 +73,7 @@ const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
                   <div className="border-t border-gray-200" />
                   <button
                     onClick={deleteVideo}
-                    className="flex items-center p-[3px] w-full text-sm text-red-600 hover:bg-gray-100 rounded"
+                    className="flex items-center p-[3px] w-full text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                   >
                     <Image
                       src={deleteicon}
