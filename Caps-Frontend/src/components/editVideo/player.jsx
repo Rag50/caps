@@ -31,6 +31,7 @@ import VideoCaptionComponents from "./VideoCaptionComponents";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
+import { useTheme } from "next-themes";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -43,6 +44,7 @@ const Slider = styled.input`
   width: 90%;
 `;
 const EditVideoPlayer = ({ videoData }) => {
+  const {theme} = useTheme();
   console.log("videoData.transcriptions", videoData.srt);
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
@@ -91,7 +93,7 @@ const EditVideoPlayer = ({ videoData }) => {
       handleExportClick(false);
     }
   };
-  const handelePopupForFreeuser = ({}) => {
+  const handelePopupForFreeuser = ({ }) => {
     setshowfreepopup(false);
   };
   const handleColorChange = (color) => {
@@ -115,7 +117,7 @@ const EditVideoPlayer = ({ videoData }) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
-  const handleExportPopup = ({}) => {
+  const handleExportPopup = ({ }) => {
     setshowExportpopup(true);
   };
   const handleProgress = ({ playedSeconds }) => {
@@ -146,7 +148,7 @@ const EditVideoPlayer = ({ videoData }) => {
       router.push("/");
       return;
     }
-    let srtUrl =videoData.srt
+    let srtUrl = videoData.srt
     // Show a loading toast
     const loadingToast = toast.custom(<CustomToast />);
     try {
@@ -181,8 +183,8 @@ const EditVideoPlayer = ({ videoData }) => {
       downloadMp4FileFromUrl(inputVideo);
       toast.custom(<SuccessToast />);
       setShowDone(true);
-    } catch(e) {
-      console.error("Error customizing subtitles:",e );
+    } catch (e) {
+      console.error("Error customizing subtitles:", e);
       setShowWelcome(false);
       toast.error("Failed to customize subtitles");
       alert("Failed to customize subtitles");
@@ -238,17 +240,17 @@ const EditVideoPlayer = ({ videoData }) => {
       {showfreepopup && (
         <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
           <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-          <div class="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
+          <div class="w-[332px] h-[308px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50">
             <div className=" flex flex-col items-center">
               <Image src={freeuserPopupImg} width={100} height={90} />
               <div className="flex flex-col items-center mt-5 w-full">
                 <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
-                  <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
+                  <div className="self-stretch w-full text-xl font-semibold text-zinc-800 dark:text-zinc-200">
                     Unlock with CapsAI Premium
                   </div>
-                  <div className="mt-3.5 text-sm text-center text-black">
+                  <div className="mt-3.5 text-sm text-center text-black dark:text-white">
                     Plans starting at just Rs{" "}
-                    <span className="text-lg font-semibold text-black">
+                    <span className="text-lg font-semibold text-black dark:text-white">
                       29{" "}
                     </span>
                     no monthly <br />
@@ -259,12 +261,12 @@ const EditVideoPlayer = ({ videoData }) => {
 
               <div className="flex gap-3.5 items-center mt-5 text-sm">
                 <button onClick={handelePopupForFreeuser}>
-                  <div className="gap-1.5 self-stretch px-10 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
+                  <div className="gap-1.5 self-stretch px-10 py-3 my-auto font-medium text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#A8A8A8] rounded-[32px]">
                     Use free
                   </div>
                 </button>
                 <button>
-                  <div className="gap-1.5 self-stretch px-6 py-3 my-auto font-semibold text-center text-white bg-black rounded-[32px] w-[135px]">
+                  <div className="gap-1.5 self-stretch px-6 py-3 my-auto font-semibold text-center text-white bg-black dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] rounded-[32px] w-[135px]">
                     Get Premium
                   </div>
                 </button>
@@ -293,20 +295,18 @@ const EditVideoPlayer = ({ videoData }) => {
 
         <div className="w-[337px] sm:w-[337px] md:w-[337px] lg:w-[900px]">
           <div
-            className={`md:pb-5 ${
-              videoData.videoUrl ? "flex" : "hidden"
-            } items-center justify-center md:gap-10 text-sm sm:text-base`}
+            className={`md:pb-5 ${videoData.videoUrl ? "flex" : "hidden"
+              } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
             <div className="hidden md:flex justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
-                    item === videoOptionSession
+                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
                       ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
                       : "font-semibold text-[#757575}"
-                  } `}
+                    } `}
                 >
                   {item}
                 </div>
@@ -347,49 +347,48 @@ const EditVideoPlayer = ({ videoData }) => {
                 {/* bottomappbar */}
                 <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
                   {/* Gradient */}
-                  <div className="h-20 fixed bottom-0 left-0 w-full -z-10">
-                  <div
-                    style={{
-                      opacity: "32%",
-                      content: '""',
-                      position: "absolute",
-                      top: "-10px",
-                      left: "-10px",
-                      right: "-10px",
-                      bottom: "-10px",
-                      background: "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-                      borderRadius: "12px",
-                      filter: "blur(4px)",
-                    }}
-                  />
-                </div>
+                  <div className="h-[5.5rem] fixed bottom-0 left-0 w-full -z-10">
+                    <div
+                      style={{
+                        opacity: "32%",
+                        content: '""',
+                        position: "absolute",
+                        top: "-10px",
+                        left: "-10px",
+                        right: "-10px",
+                        bottom: "-10px",
+                        background: "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+                        borderRadius: "12px",
+                        filter: "blur(4px)",
+                      }}
+                    />
+                  </div>
 
-                  <div className="bg-white h-17 flex justify-center items-center shadow-lg py-4">
+                  <div className="bg-white dark:bg-[#121214] h-17 flex justify-center items-center shadow-lg py-4">
                     <div className="w-[350px] flex gap-4">
                       <div
-                        className="flex justify-center items-center gap-1 bg-[#F0F0F0] rounded-full py-2 px-2"
+                        className="flex justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-full py-2 px-2"
                         style={{ width: "258px" }}
                       >
                         {addOptions?.map((item, index) => (
                           <div
                             key={index}
                             onClick={() => handleOptionClick(item)}
-                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
-                              item === videoOptionSession
-                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
+                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
+                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
                                 : "font-normal text-[#757575]"
-                            }`}
+                              }`}
                           >
                             {item}
                           </div>
                         ))}
                       </div>
-                      <div className="flex justify-center items-center m-1 py-2 px-7 bg-[#000000] rounded-[22px]">
+                      <div className="flex justify-center items-center m-1 py-2 px-7 bg-black rounded-[22px]" style={{filter: (theme === "dark") ? "invert(1)" : ""}}>
                         <button onClick={() => handelExportType(false)}>
                           <Image
                             src={DownloadIconAsset}
-                            width={10}
-                            height={10}
+                            width={50}
+                            height={50}
                           />
                         </button>
                       </div>
@@ -408,11 +407,10 @@ const EditVideoPlayer = ({ videoData }) => {
                             <div
                               key={index}
                               onClick={() => handleOptionchangeforstyle(item)}
-                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
-                                item === styleoption
+                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${item === styleoption
                                   ? "bg-white shadow px-2 py-2 rounded-full font-semibold text-stone-900"
                                   : "font-medium py-2 px-2 text-stone-800"
-                              }`}
+                                }`}
                             >
                               {item}
                             </div>
