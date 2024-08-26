@@ -102,15 +102,18 @@ export default function RootLayout({ children, pageProps }) {
       if (user) {
         setLoggedIn(true);
         setUser(user);
-        if (pathname === "/") {
-          router.push("/projects");
+
+        // Check if the user has already been redirected
+        const redirected = sessionStorage.getItem("redirected");
+
+        if (!redirected && pathname === "/") {
+          sessionStorage.setItem("redirected", "true");
+          router.push("/project");
         }
       } else {
         setLoggedIn(false);
         setUser(null);
-        if (pathname === "/projects") {
-          router.push("/login");
-        }
+        sessionStorage.removeItem("redirected"); // Clear redirection status on logout
       }
     });
 
