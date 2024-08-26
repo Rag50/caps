@@ -7,8 +7,10 @@ import deleteicon from "../../assets/icon/deleteIcon.png";
 import toast from "react-hot-toast";
 import CustomToast from "../upload-video/common/toast";
 import Link from "next/link";
+import { useTheme } from "next-themes";
 const Project = ({ projectid, videoUrl, createdAt }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { theme } = useTheme();
 
   // console.log("date", createdAt);
   const toggleDropdown = () => setIsOpen(!isOpen);
@@ -23,22 +25,23 @@ const Project = ({ projectid, videoUrl, createdAt }) => {
 
       <div className="flex  mt-[8px]  flex-col ">
         <div className="flex flex-row justify-between items-center">
-          <div className="text-gray-800  text-[14px]">Always at the...</div>
+          <div className="text-gray-800 dark:text-white text-[14px]">Always at the...</div>
           <div className="relative inline-block text-left">
             <button
               onClick={toggleDropdown}
               className=" rounded-full hover:bg-gray-200 focus:outline-none"
+              style={(theme === "dark") ? { filter: "invert(1)" } : {}}
             >
               <Image src={doticon} alt="dot icon" className="" />
             </button>
 
             {isOpen && (
-              <div className="absolute right-0 mt-2 w-[134px] rounded-lg shadow-lg bg-white ring-1 ring-black ring-opacity-5">
+              <div className="absolute right-0 mt-2 w-[134px] rounded-lg shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
                 <div className="p-[14px] flex flex-col gap-[10px]">
                   <Link href={`/edit-video?id=${projectid}`}>
                     <button
                       //onClick={handleEditClick(projectid)}
-                      className="flex items-center p-[3px] w-full text-sm text-gray-700 hover:bg-gray-100 rounded"
+                      className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                     >
                       <Image
                         src={editicon}
@@ -49,10 +52,10 @@ const Project = ({ projectid, videoUrl, createdAt }) => {
                     </button>
                   </Link>
                   {/* className="flex items-center px-4 py-2 w-full text-sm text-gray-700 hover:bg-gray-100" */}
-                  <div className="border-t border-gray-200" />
+                  <div className="border-t border-gray-200 dark:border-[#2F2E32]" />
                   <button
                     onClick={() => alert("Download clicked")}
-                    className="flex items-center p-[3px] w-full text-sm text-gray-700 hover:bg-gray-100 rounded"
+                    className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                   >
                     <Image
                       src={exporticon}
@@ -61,10 +64,10 @@ const Project = ({ projectid, videoUrl, createdAt }) => {
                     />
                     Download
                   </button>
-                  <div className="border-t border-gray-200" />
+                  <div className="border-t border-gray-200 dark:border-[#2F2E32]" />
                   <button
                     onClick={() => toast.custom(<CustomToast />)}
-                    className="flex items-center p-[3px] w-full text-sm text-red-600 hover:bg-gray-100 rounded"
+                    className="flex items-center p-[3px] w-full text-sm text-[#EB2626] hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                   >
                     <Image
                       src={deleteicon}
@@ -78,7 +81,7 @@ const Project = ({ projectid, videoUrl, createdAt }) => {
             )}
           </div>
         </div>
-        <div className="text-gray-600 text-sm text-[12px]">{createdAt}</div>
+        <div className="text-gray-600 dark:text-[#9898A8] text-sm text-[12px]">{createdAt}</div>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ const ExportPopup = () => {
     <div>
       <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
         <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-        <div class="w-[346px] h-[286px] rounded-[14px] bg-white shadow-md p-5 z-50">
+        <div class="w-[346px] h-[286px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50">
           <div className=" flex flex-col items-center">
             <div className="flex items-center justify-center text-sm font-semibold ">
               <div className="flex items-center text-[20px]">
@@ -25,7 +25,7 @@ const ExportPopup = () => {
             <div className="border-b-[2px] border-[#ECECEC] mx-[10px] w-full"></div>
             <div className="flex gap-3.5 items-center mt-3 text-sm">
               <button onClick={() => handelExportType(true)}>
-                <div className="self-stretch px-4 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
+                <div className="self-stretch px-4 py-3 my-auto font-medium bg-white dark:bg-[#1D1C20] border border-[#A8A8A8] rounded-[32px]">
                   Save & Export
                 </div>
               </button>
