@@ -10,6 +10,7 @@ import Link from "next/link";
 
 const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { theme } = useTheme();
 
   // console.log("date", createdAt);
   const toggleDropdown = () => setIsOpen(!isOpen);
@@ -28,22 +29,23 @@ const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
 
       <div className="flex  mt-[8px]  flex-col ">
         <div className="flex flex-row justify-between items-center">
-          <div className="text-gray-800  text-[14px]">Always at the...</div>
+          <div className="text-gray-800 dark:text-white text-[14px]">Always at the...</div>
           <div className="relative inline-block text-left">
             <button
               onClick={toggleDropdown}
               className=" rounded-full hover:bg-gray-200 focus:outline-none"
+              style={(theme === "dark") ? { filter: "invert(1)" } : {}}
             >
               <Image src={doticon} alt="dot icon" className="" />
             </button>
 
             {isOpen && (
-              <div className="absolute right-0 mt-2 w-[134px] rounded-lg shadow-lg bg-white ring-1 ring-black ring-opacity-5">
+              <div className="absolute right-0 mt-2 w-[134px] rounded-lg shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
                 <div className="p-[14px] flex flex-col gap-[10px]">
                   <Link href={`/edit-video?id=${projectid}`}>
                     <button
                       //onClick={handleEditClick(projectid)}
-                      className="flex items-center p-[3px] w-full text-sm text-gray-700 hover:bg-gray-100 rounded"
+                      className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                     >
                       <Image
                         src={editicon}
@@ -85,7 +87,7 @@ const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
             )}
           </div>
         </div>
-        <div className="text-gray-600 text-sm text-[12px]">{createdAt}</div>
+        <div className="text-gray-600 dark:text-[#9898A8] text-sm text-[12px]">{createdAt}</div>
       </div>
     </div>
   );
