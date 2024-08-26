@@ -13,7 +13,9 @@ import useUserData from "@/hooks/useUserData";
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
+  let key;
   const [video, setVideo] = useState("");
+  const [keys3 , setkeys3] = useState(null);
   const [loading, setLoading] = useState(false);
   const [videoPreview, setVideoPreview] = useState(null);
   const [videodata, setvideodata] = useState(null);
@@ -36,7 +38,6 @@ const UploadSimple = () => {
   const [showVideo, setShowVideo] = useState(false);
   const [srt, setsrt] = useState();
   const [selectedlan, setSelectedlan] = useState("Autodetect Eng");
-  const [key, setkey] = useState();
   const [mins, setmins] = useState();
   const { setOpen, loggedIn, setLoggedIn, user } =
     useContext(sidebarContext);
@@ -85,7 +86,7 @@ const UploadSimple = () => {
       setinputfile(response.data.inputFile);
       setsrt(response.data.srt);
       setlang(response.data.lang);
-      console.log(response.data.key);
+      setkeys3(response.data.key);
       // let vid = response.data.videoUrl;
 
       // let playvid = vid.replace(
@@ -122,7 +123,7 @@ const UploadSimple = () => {
           openPercentage={false}
           srt={srt}
           raw={raw}
-          key={key}
+          keyS3={keys3}
         />
       ) : (
         <UploadUi
