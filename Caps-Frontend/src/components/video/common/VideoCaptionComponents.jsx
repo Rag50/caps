@@ -7,7 +7,12 @@ import editIcon from "../../../assets/icon/edit3.png";
 import emojiicon from "../../../assets/icon/editemoji.png";
 import editHower from "../../../assets/icon/edithover.png";
 import editemojiHower from "../../../assets/icon/editemojiHover.png";
+import editDark from "../../../assets/icon/editdark.svg";
+import emojiDark from "../../../assets/icon/emojidark.svg";
+import editHoverDark from "../../../assets/icon/edithoverdark.svg";
+import emojiHoverDark from "../../../assets/icon/emojihoverdark.svg";
 import Image from "next/image";
+import { useTheme } from "next-themes";
 
 const VideoCaptionComponents = ({
   indexValue,
@@ -19,6 +24,7 @@ const VideoCaptionComponents = ({
   deleteCaption,
   currentTime,
 }) => {
+  const { theme } = useTheme();
   const [editMode, setEditMode] = useState(false);
   const [editedValue, setEditedValue] = useState(item.value);
   const inputRef = useRef(null);
@@ -71,23 +77,21 @@ const VideoCaptionComponents = ({
     <div
       ref={containerRef}
       onClick={handleChangeCurrent}
-      className={`flex flex-col justify-between gap-2 border border-stone-200 rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
-        isActive
-          ? "bg-[#F0F0F0]"
-          : current === indexValue
-          ? "bg-[#F0F0F0]"
-          : "bg-white"
-      } mb-3`}
+      className={`flex flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${isActive
+        ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
+        : current === indexValue
+          ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
+          : "bg-white dark:bg-transparent"
+        } mb-3`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`px-3 pt-1 pb-1 font-medium  duration-300  ${
-            isActive
-              ? "bg-white"
-              : current === indexValue
-              ? "bg-white text-[#757575]"
-              : "bg-[#F5F5F5] text-[#757575]"
-          } rounded-full`}
+          className={`px-3 pt-1 pb-1 font-medium  duration-300  ${isActive
+            ? "bg-white dark:bg-black text-[#757575]"
+            : current === indexValue
+              ? "bg-white dark:bg-black text-[#757575]"
+              : "bg-[#F5F5F5] dark:bg-black text-[#757575]"
+            } rounded-full`}
           style={{ fontSize: "12px" }}
         >
           {parseFloat(timeStart).toFixed(2)} - {parseFloat(timeEnd).toFixed(2)}
@@ -99,9 +103,9 @@ const VideoCaptionComponents = ({
             onClick={editMode ? handleSaveClick : handleEditClick}
           >
             {current === indexValue ? (
-              <Image className="w-8" src={editHower} alt="edit" />
+              <Image className="w-8" src={(theme === "dark") ? editHoverDark : editHower} alt="edit" />
             ) : (
-              <Image className="w-8" src={editIcon} alt="edit" />
+              <Image className="w-8" src={(theme === "dark") ? editDark : editIcon} alt="edit" />
             )}
           </span>
           <span
@@ -110,9 +114,9 @@ const VideoCaptionComponents = ({
             onClick={editMode ? handleSaveClick : handleClick}
           >
             {current === indexValue ? (
-              <Image className="w-8" src={editemojiHower} alt="edit" />
+              <Image className="w-8" src={(theme === "dark") ? emojiHoverDark : editemojiHower} alt="edit" />
             ) : (
-              <Image className="w-8" src={emojiicon} alt="edit" />
+              <Image className="w-8" src={(theme === "dark") ? emojiDark : emojiicon} alt="edit" />
             )}
           </span>
           <input
@@ -137,7 +141,7 @@ const VideoCaptionComponents = ({
             className="w-full text-stone-800 font-semibold py-1 px-2 rounded"
           />
         ) : (
-          <span className="text-stone-800 px-3 font-semibold">
+          <span className="text-stone-800 dark:text-[#F7F7F7] px-3 font-semibold">
             {item.value}
           </span>
         )}

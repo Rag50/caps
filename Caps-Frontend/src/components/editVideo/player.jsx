@@ -44,7 +44,7 @@ const Slider = styled.input`
   width: 90%;
 `;
 const EditVideoPlayer = ({ videoData }) => {
-  const {theme} = useTheme();
+  const { theme } = useTheme();
   console.log("videoData.transcriptions", videoData.srt);
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
@@ -298,14 +298,14 @@ const EditVideoPlayer = ({ videoData }) => {
             className={`md:pb-5 ${videoData.videoUrl ? "flex" : "hidden"
               } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
-            <div className="hidden md:flex justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 md:min-w-52">
+            <div className="hidden md:flex justify-around items-center gap-3 bg-stone-200 dark:bg-[#1D1C20] rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
                   className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
-                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
-                      : "font-semibold text-[#757575}"
+                    ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
+                    : "font-semibold text-[#757575] dark:text-[#9898A8]"
                     } `}
                 >
                   {item}
@@ -315,16 +315,16 @@ const EditVideoPlayer = ({ videoData }) => {
             <div className=" hidden md:flex items-center gap-2">
               <Link
                 href="/upload-video"
-                className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
+                className=" py-2 px-4 rounded-full text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] font-medium"
               >
                 Upload new
               </Link>
               <Link
                 href=""
                 onClick={() => handelExportType(false)}
-                className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
+                className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
               >
-                <Image src={videoIcon} alt="video" className=" w-4" />
+                <Image src={videoIcon} alt="video" className=" w-4" style={{ filter: (theme === "dark") ? "invert(1)" : "" }} />
                 <span>Export</span>
               </Link>
             </div>
@@ -375,15 +375,15 @@ const EditVideoPlayer = ({ videoData }) => {
                             key={index}
                             onClick={() => handleOptionClick(item)}
                             className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
-                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                                : "font-normal text-[#757575]"
+                              ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
+                              : "font-normal text-[#757575]"
                               }`}
                           >
                             {item}
                           </div>
                         ))}
                       </div>
-                      <div className="flex justify-center items-center m-1 py-2 px-7 bg-black rounded-[22px]" style={{filter: (theme === "dark") ? "invert(1)" : ""}}>
+                      <div className="flex justify-center items-center m-1 py-2 px-7 bg-black rounded-[22px]" style={{ filter: (theme === "dark") ? "invert(1)" : "" }}>
                         <button onClick={() => handelExportType(false)}>
                           <Image
                             src={DownloadIconAsset}
@@ -395,21 +395,21 @@ const EditVideoPlayer = ({ videoData }) => {
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[360px]">
+                <div className="gap-2 overflow-y-scroll dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[360px]">
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
                       <div className="md:w-[352px] p-2 ">
-                        <div className="flex gap-2 py-1 bg-[#F0F0F0] mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
+                        <div className="flex gap-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                           {addoptionsStyle.map((item, index) => (
                             <div
                               key={index}
                               onClick={() => handleOptionchangeforstyle(item)}
                               className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${item === styleoption
-                                  ? "bg-white shadow px-2 py-2 rounded-full font-semibold text-stone-900"
-                                  : "font-medium py-2 px-2 text-stone-800"
+                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
+                                : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
                                 }`}
                             >
                               {item}
