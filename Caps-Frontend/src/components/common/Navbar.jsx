@@ -229,8 +229,8 @@ export default function Navbar() {
               </Link>
               <div className="flex gap-5">
                 <Button
-                  buttonColor={"bg-primary"}
                   name={"Get Started"}
+                  buttonColor={(theme === "dark") ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]" : "bg-black"}
                   onClick={() => router.push("/login")}
                 >
                   {" "}
@@ -262,7 +262,7 @@ export default function Navbar() {
         {routeText === "" ? (
           <>
             <Link href="/" className="">
-              <Image width={100} src={logo} alt="Image" />
+              <Image width={100} src={(theme === "dark") ? logoDark : logo} alt="Image" />
             </Link>
             <button
               onClick={() => setOpen((prev) => !prev)}
@@ -280,7 +280,7 @@ export default function Navbar() {
               <IoMenu />
             </button>
             <p className="text-2xl" style={{ fontFamily: "Anton" }}>{routeText}</p>
-            <Link href="/feedback"><Image src={require("./chat-icon.svg")} width={24} /></Link>
+            <Link href="/feedback"><Image src={require("./chat-icon.svg")} width={24} style={{ filter: (theme === "dark") ? "invert(1)" : "" }} /></Link>
           </>
         )}
       </div>
