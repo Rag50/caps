@@ -206,7 +206,7 @@ const PricingPlan = ({ plandata }) => {
           </div>
 
           <div className="w-full py-2">
-            <Image src={require("./plan-highlights.svg")} />
+            <Image src={(theme === "dark") ? require("./plan-highlights-dark.svg") : require("./plan-highlights.svg")} />
           </div>
 
           <div className="">
