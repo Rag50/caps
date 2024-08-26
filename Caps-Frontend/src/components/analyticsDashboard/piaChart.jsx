@@ -43,10 +43,12 @@
 // };
 
 // export default PieChart;
+import { useTheme } from "next-themes";
 import React from "react";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
 const PieChart = ({ current, limit }) => {
+  const { theme } = useTheme();
   const percentage = (current / limit) * 100;
 
   return (
@@ -56,8 +58,8 @@ const PieChart = ({ current, limit }) => {
         text={`${Math.round(percentage)}%`}
         styles={buildStyles({
           pathColor: "#32cd32",
-          textColor: "#000000",
-          trailColor: "#b0b0b0",
+          textColor: (theme === "dark") ? "#FFFFFF" : "#000000",
+          trailColor: (theme === "dark") ? "#FFFFFF14" : "#b0b0b0",
           backgroundColor: "#1d1d1d",
           textSize: "16px",
         })}
