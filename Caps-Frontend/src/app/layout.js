@@ -5,7 +5,7 @@ import "./globals.css";
 import { SessionProvider, useSession } from "next-auth/react";
 import Navbar from "../components/common/Navbar";
 import Adpopup from "../components/common/adpopup";
-import { createContext, use, useCallback, useEffect, useState } from "react";
+import { createContext, useCallback, useEffect, useState } from "react";
 import Button from "../components/common/Button";
 import { RxCross1 } from "../components/common/Icons";
 import { useRouter, usePathname } from "next/navigation";

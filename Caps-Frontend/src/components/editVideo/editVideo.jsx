@@ -80,7 +80,7 @@ function EditVideo() {
               >
                 Terms & Conditions
               </Link>
-              <div className="h-[6px] w-[6px] rounded-full bg-[#727272]"></div>
+              <div className="h-[6px] w-[6px] rounded-full bg-[#727272] dark:bg-[#bcbcbc]"></div>
               <Link
                 href={"/privacy-and-policy"}
                 className="hover:text-secondary duration-300"

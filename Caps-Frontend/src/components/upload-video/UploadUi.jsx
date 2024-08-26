@@ -7,11 +7,13 @@ import Button from "../common/Button";
 import RadioPositionEnd from "../../layout/video/LanguagePopup";
 import LottieAnimation from "../common/LottieAnimation";
 import loader from "../../assets/loader.gif";
+import loaderDark from "../../assets/loader-dark.gif";
 import Link from "next/link";
 import { sidebarContext } from "@/app/layout";
 import { useContext } from "react";
 import toast from 'react-hot-toast';
 import { useTheme } from "next-themes";
+
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -117,19 +119,19 @@ const UplooadUi = ({
         <div>
           <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div className="w-80 p-5 border-2 border-gray-300 rounded-2xl text-center shadow-lg bg-white z-50">
+            <div className="w-80 p-5 border-2 border-gray-300 dark:border-[#29292B] rounded-2xl text-center shadow-lg bg-white dark:bg-[#1D1C20] z-50">
               <div className="mb-3 flex justify-center">
-                <Image src={loader} className="w-[135px] h-[112px]" />
+                <Image src={(theme === "dark") ? loaderDark : loader} className="w-[135px] h-[112px]" />
               </div>
-              <h2 className="text-xl font-bold text-gray-800 mb-2">
+              <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
                 Your Free Minutes Have Expired!
               </h2>
-              <p className="text-sm text-gray-500 mb-4">
+              <p className="text-sm text-gray-500 dark:text-[#D0D0DA] mb-4">
                 You’re out of free minutes, but no worries! 🌟 Unlock CapsAI
                 Premium to create unlimited amazing videos.
               </p>
               <Link
-                className="bg-black text-white py-2 mb-2 px-4 rounded-full text-base hover:bg-gray-800 transition duration-300"
+                className="bg-black dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] text-white py-2 px-4 w-full block rounded-full text-base hover:bg-gray-800 transition duration-300"
                 href={"/pricing"}
               >
                 Get Premium
