@@ -317,7 +317,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
 
   return (
     <div>
-      {showRefresh || true && (
+      {showRefresh && (
         <>
           <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
@@ -373,7 +373,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
         <div>
           <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div class="w-[346px] h-[287px] rounded-[14px] bg-white shadow-md p-5 z-50">
+            <div class="w-[346px] h-[287px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50">
               <div className=" flex flex-col items-center">
                 <div className="flex justify-between items-center  text-sm font-semibold ">
                   <div className="flex items-center justify-between text-[20px]">
@@ -385,7 +385,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                   </button>
                 </div>
                 <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
-                  <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px] text-[#757575]">
+                  <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px] text-[#757575] dark:text-[#EDEDED]">
                     Your video will be stored for 24 hours in your folders so
                     you can make any edits later.
                   </div>
@@ -393,17 +393,17 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                 <div className="border-b-[2px] border-[#ECECEC] mx-[10px] w-full"></div>
                 <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
                   <button onClick={() => handelExportType(true)}>
-                    <div className="self-stretch px-4 py-2.5 font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
+                    <div className="self-stretch px-4 py-2.5 font-medium bg-white dark:bg-[#1D1C20] border border-[#A8A8A8] rounded-[32px] w-[140px]">
                       Save & Export
                     </div>
                   </button>
                   <button onClick={() => handelExportType(false)}>
-                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white bg-black rounded-[32px] w-[140px]">
+                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white bg-black dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] rounded-[32px] w-[140px]">
                       Export Anyway
                     </div>
                   </button>
                 </div>
-                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-[#276EF1] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#1D1C20] text-[#276EF1] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}
@@ -424,17 +424,17 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
       {showfreepopup && (
         <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
           <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-          <div class="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
+          <div class="w-[332px] h-[308px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50">
             <div className=" flex flex-col items-center">
               <Image src={freeuserPopupImg} width={100} height={90} />
               <div className="flex flex-col items-center mt-5 w-full">
                 <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
-                  <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
+                  <div className="self-stretch w-full text-xl font-semibold text-zinc-800 dark:text-zinc-200">
                     Unlock with CapsAI Premium
                   </div>
-                  <div className="mt-3.5 text-sm text-center text-black">
+                  <div className="mt-3.5 text-sm text-center text-black dark:text-white">
                     Plans starting at just Rs{" "}
-                    <span className="text-lg font-semibold text-black">
+                    <span className="text-lg font-semibold text-black dark:text-white">
                       29{" "}
                     </span>
                     no monthly <br />
@@ -445,12 +445,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
 
               <div className="flex gap-3.5 items-center mt-5 text-sm">
                 <button onClick={handelePopupForFreeuser}>
-                  <div className="gap-1.5 self-stretch px-10 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
+                  <div className="gap-1.5 self-stretch px-10 py-3 my-auto font-medium text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#A8A8A8] rounded-[32px]">
                     Use free
                   </div>
                 </button>
                 <button>
-                  <div className="gap-1.5 self-stretch px-6 py-3 my-auto font-semibold text-center text-white bg-black rounded-[32px] w-[135px]">
+                  <div className="gap-1.5 self-stretch px-6 py-3 my-auto font-semibold text-center text-white bg-black dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] rounded-[32px] w-[135px]">
                     Get Premium
                   </div>
                 </button>
