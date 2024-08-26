@@ -622,10 +622,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, key }) => {
                     />
                   </div>
 
-                  <div className="bg-white h-17 flex justify-center items-center shadow-lg py-4">
+                  <div className="bg-white dark:bg-[#121214] h-17 flex justify-center items-center shadow-lg py-4">
                     <div className="w-[350px] flex gap-4">
                       <div
-                        className="flex justify-center items-center gap-1 bg-[#F0F0F0] rounded-full py-2 px-2"
+                        className="flex justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-full py-2 px-2"
                         style={{ width: "258px" }}
                       >
                         {addOptions?.map((item, index) => (
