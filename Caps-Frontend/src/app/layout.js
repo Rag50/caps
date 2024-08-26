@@ -108,7 +108,7 @@ export default function RootLayout({ children, pageProps }) {
 
         if (!redirected && pathname === "/") {
           sessionStorage.setItem("redirected", "true");
-          router.push("/project");
+          router.push("/projects");
         }
       } else {
         setLoggedIn(false);

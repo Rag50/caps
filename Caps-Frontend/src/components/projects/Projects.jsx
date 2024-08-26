@@ -7,7 +7,7 @@ import deleteicon from "../../assets/icon/deleteIcon.png";
 import toast from "react-hot-toast";
 import CustomToast from "../upload-video/common/toast";
 import Link from "next/link";
-
+import { useTheme } from "next-themes";
 const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { theme } = useTheme();
