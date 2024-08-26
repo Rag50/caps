@@ -52,7 +52,7 @@ export default function Home() {
     <div className="">
       <div className="md:mx-24 lg:mx-32 mb-16">
         <header
-          className="mt-20 mb-25 flex flex-col justify-center items-center bg-start bg-contain"
+          className="mt-20 mb-25 flex flex-col justify-center items-center bg-center bg-no-repeat bg-contain"
           style={{ backgroundImage: "url('https://res.cloudinary.com/dczcbvfux/image/upload/v1724612453/Group_1686552836_1_bvc7gg.png')" }}
         >
           <Hero />

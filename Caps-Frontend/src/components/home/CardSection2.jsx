@@ -5,8 +5,9 @@ import image2 from "../../assets/home/image2.png";
 export default function CardSection2() {
   return (
     <section className="flex justify-center flex-wrap-reverse lg:flex-nowrap gap-10 lg:gap-20 px-5 lg:px-0">
-      <div className="lg:w-1/2 bg-[#F3F8E2] rounded-3xl text-green-800"  
-      // style={{height:"564px",width:"574px"}}
+      <div
+        className="md:w-[574px] md:h-[563px]  w-[350px] h-[370px]  bg-[#F3F8E2] rounded-3xl text-green-800"
+        // style={{height:"564px",width:"574px"}}
       >
         <Card
           title="Silent Impact"
@@ -27,8 +28,9 @@ export default function CardSection2() {
           buttonColor="bg-[#73902F]"
         />
       </div>
-      <div className="lg:w-1/2 bg-[#73902F] rounded-3xl"  
-      // style={{height:"564px",width:"574px"}}
+      <div
+        className="md:w-[574px] md:h-[563px]  w-[350px] h-[370px] bg-[#73902F] rounded-3xl"
+        // style={{height:"564px",width:"574px"}}
       >
         <Card>
           <Image width={500} height={500} src={image2} alt="Image" />

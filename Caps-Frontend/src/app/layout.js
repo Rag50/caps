@@ -20,7 +20,7 @@ import { app } from "../utils/firebaseConfig";
 import { Toaster } from "react-hot-toast";
 import { deleteCookie } from "../utils/cookieUtil";
 import useUserData from "@/hooks/useUserData";
-import { ThemeProvider } from "next-themes"
+import { ThemeProvider } from "next-themes";
 import { useTheme } from "next-themes";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -89,10 +89,34 @@ export default function RootLayout({ children, pageProps }) {
 
   const getBarStyle = (videomins) => {
     const backgroundColor =
-      videomins <= 2 ? (videomins <= 1 ? "bg-red-500" : "bg-[#00BE13]") : "bg-[#00BE13]";
+      videomins <= 2
+        ? videomins <= 1
+          ? "bg-red-500"
+          : "bg-[#00BE13]"
+        : "bg-[#00BE13]";
     const width = calculateWidth(videomins);
     return { backgroundColor, width: `${width}%` };
-  }
+  };
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setLoggedIn(true);
+        setUser(user);
+        if (pathname === "/") {
+          router.push("/projects");
+        }
+      } else {
+        setLoggedIn(false);
+        setUser(null);
+        if (pathname === "/projects") {
+          router.push("/login");
+        }
+      }
+    });
+
+    return () => unsubscribe();
+  }, [pathname, router]);
+
   return (
     <html lang="en">
       <head>
@@ -188,23 +212,25 @@ export default function RootLayout({ children, pageProps }) {
                     {userData?.usertype === "free" ? (
                       <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
                         <div
-                          className={`h-2 rounded-full${userData
-                            ? userData.videomins <= 2
-                              ? "bg-red-500"
+                          className={`h-2 rounded-full${
+                            userData
+                              ? userData.videomins <= 2
+                                ? "bg-red-500"
+                                : "bg-[#00BE13]"
                               : "bg-[#00BE13]"
-                            : "bg-[#00BE13]"
-                            }`}
+                          }`}
                           style={{
-                            width: `${userData
-                              ? userData.videomins === 0
-                                ? 0
-                                : userData.videomins <= 1
+                            width: `${
+                              userData
+                                ? userData.videomins === 0
+                                  ? 0
+                                  : userData.videomins <= 1
                                   ? 33 * userData.videomins
                                   : userData.videomins <= 2
-                                    ? 33 + 33 * (userData.videomins - 1)
-                                    : 66 + 34 * (userData.videomins - 2)
-                              : 0
-                              }%`,
+                                  ? 33 + 33 * (userData.videomins - 1)
+                                  : 66 + 34 * (userData.videomins - 2)
+                                : 0
+                            }%`,
                           }}
                         ></div>
                       </div>
@@ -241,10 +267,11 @@ export default function RootLayout({ children, pageProps }) {
                         )}
                         {userData && (
                           <div
-                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
-                              ? "text-[#3FB81B] bg-[#E8FFE7]"
-                              : "text-[#FFFFFF] bg-[#D100D5]"
-                              }`}
+                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
+                              userData.usertype === "free"
+                                ? "text-[#3FB81B] bg-[#E8FFE7]"
+                                : "text-[#FFFFFF] bg-[#D100D5]"
+                            }`}
                           >
                             {userData.usertype === "free" ? "Free" : "Premium"}
                           </div>
@@ -260,7 +287,10 @@ export default function RootLayout({ children, pageProps }) {
                       </Link>
                     </div>
                     <div className=" space-x-3 text-[12px]">
-                      <Link href="/terms-conditions" className=" text-[#72727] ">
+                      <Link
+                        href="/terms-conditions"
+                        className=" text-[#72727] "
+                      >
                         Terms & Conditions
                       </Link>
                       <Link href="/privacy-policy" className=" text-[#72727] ">
@@ -279,8 +309,8 @@ export default function RootLayout({ children, pageProps }) {
               </div>
               {/* {loggedIn ? <Adpopup /> : <div></div>} */}
               <Navbar />
-              <div className="md:hidden">
-                <div className="w-full h-px bg-[##1B1818]"></div>
+              <div className="">
+                <div className="w-full h-1px bg-[#f0f0f0f]"></div>
               </div>
               {children}
             </sidebarContext.Provider>

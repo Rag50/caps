@@ -6,7 +6,7 @@ export default function CardSection3() {
   return (
     <section className="flex justify-center flex-wrap lg:flex-nowrap gap-10 lg:gap-20 px-5 lg:px-0  ">
       <div
-        className="lg:w-1/2 bg-gradient-to-b from-gradient-start to-gradient-end rounded-3xl"
+        className="md:w-[574px] md:h-[563px]  w-[350px] h-[370px] bg-gradient-to-b from-gradient-start to-gradient-end rounded-3xl"
         // style={{height:"564px",width:"574px"}}
       >
         <Card>
@@ -14,7 +14,7 @@ export default function CardSection3() {
         </Card>
       </div>
       <div
-        className="lg:w-1/2 bg-gradient-to-b from-gradient-left to-gradient-right rounded-3xl text-[#240C56]"
+        className="md:w-[574px] md:h-[563px]  w-[350px] h-[370px] bg-gradient-to-b from-gradient-left to-gradient-right rounded-3xl text-[#240C56]"
         //  style={{height:"564px",width:"574px"}}
       >
         <Card

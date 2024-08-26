@@ -29,33 +29,33 @@ const VideoWithSubtitles = ({
   //   "http://localhost:3000"
   // );
   //console.log(srtUrl, "srttttttttttttt", videoUrl, "vid");
-  const [subtitles, setSubtitles] = useState([]);
+  const [subtitles, setSubtitles] = useState(captions);
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
-  useEffect(() => {
-    const fetchSubtitles = async () => {
-      try {
-        const response = await fetch(srtUrl);
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        const data = await response.text();
-        //console.log("SRT data:", data); // Log the raw SRT data
+  // useEffect(() => {
+  //   const fetchSubtitles = async () => {
+  //     try {
+  //       const response = await fetch(srtUrl);
+  //       if (!response.ok) {
+  //         throw new Error(`HTTP error! Status: ${response.status}`);
+  //       }
+  //       const data = await response.text();
+  //       //console.log("SRT data:", data); // Log the raw SRT data
 
-        const parser = new srtParser2();
-        const parsedSubtitles = parser.fromSrt(data);
-        //console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
+  //       const parser = new srtParser2();
+  //       const parsedSubtitles = parser.fromSrt(data);
+  //       //console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
 
-        setSubtitles(parsedSubtitles);
-      } catch (error) {
-        console.error("Error fetching or parsing SRT file:", error);
-      }
-    };
+  //       setSubtitles(parsedSubtitles);
+  //     } catch (error) {
+  //       console.error("Error fetching or parsing SRT file:", error);
+  //     }
+  //   };
 
-    fetchSubtitles();
-  }, [srtUrl]);
+  //   fetchSubtitles();
+  // }, [srtUrl]);
 
   const handleProgress = ({ playedSeconds }) => {
     if (!subtitles.length) return;

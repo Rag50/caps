@@ -7,11 +7,16 @@ import deleteicon from "../../assets/icon/deleteIcon.png";
 import toast from "react-hot-toast";
 import CustomToast from "../upload-video/common/toast";
 import Link from "next/link";
-const Project = ({ projectid, videoUrl, createdAt }) => {
+
+const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   // console.log("date", createdAt);
   const toggleDropdown = () => setIsOpen(!isOpen);
+
+  // const handleDelete = () => {
+  //   deleteVideo();
+  // };
   return (
     <div>
       <div className="">
@@ -50,20 +55,22 @@ const Project = ({ projectid, videoUrl, createdAt }) => {
                   </Link>
                   {/* className="flex items-center px-4 py-2 w-full text-sm text-gray-700 hover:bg-gray-100" */}
                   <div className="border-t border-gray-200" />
-                  <button
-                    onClick={() => alert("Download clicked")}
-                    className="flex items-center p-[3px] w-full text-sm text-gray-700 hover:bg-gray-100 rounded"
-                  >
-                    <Image
-                      src={exporticon}
-                      alt="dot icon"
-                      className="ml-1 mr-2 h-[18px] w-[18px]"
-                    />
-                    Download
-                  </button>
+                  <Link href="/projects">
+                    <button
+                      
+                      className="flex items-center p-[3px] w-full text-sm text-gray-700 hover:bg-gray-100 rounded"
+                    >
+                      <Image
+                        src={exporticon}
+                        alt="dot icon"
+                        className="ml-1 mr-2 h-[18px] w-[18px]"
+                      />
+                      Download
+                    </button>
+                  </Link>
                   <div className="border-t border-gray-200" />
                   <button
-                    onClick={() => toast.custom(<CustomToast />)}
+                    onClick={deleteVideo}
                     className="flex items-center p-[3px] w-full text-sm text-red-600 hover:bg-gray-100 rounded"
                   >
                     <Image

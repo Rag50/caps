@@ -42,11 +42,11 @@ const VideoWithSubtitles = ({
           throw new Error(`HTTP error! Status: ${response.status}`);
         }
         const data = await response.text();
-        //console.log("SRT data:", data); // Log the raw SRT data
+        console.log("SRT data:", data); // Log the raw SRT data
 
         const parser = new srtParser2();
         const parsedSubtitles = parser.fromSrt(data);
-        //console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
+        console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
 
         setSubtitles(parsedSubtitles);
       } catch (error) {
