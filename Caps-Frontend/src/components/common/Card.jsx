@@ -41,7 +41,7 @@ export default function Card({
     );
 
   return (
-    <div className="flex flex-col gap-10 p-10 lg:p-20 shadow-xl shadow-gray-200 rounded-3xl  justify-center items-center h-full">
+    <div className="flex flex-col gap-10 p-10 lg:p-20 shadow-xl shadow-gray-200 dark:shadow-none rounded-3xl  justify-center items-center h-full">
       {children}
     </div>
   );
