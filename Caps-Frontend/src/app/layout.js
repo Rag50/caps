@@ -16,6 +16,8 @@ import Image from "next/image";
 import logoutArrow from "../assets/icon/logoutArrow.png";
 import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
 import logo1 from "../assets/logo1.png";
+import logo from "../assets/logo.svg";
+import logoDark from "../assets/logo-dark.svg";
 import { app } from "../utils/firebaseConfig";
 import { Toaster } from "react-hot-toast";
 import { deleteCookie } from "../utils/cookieUtil";
@@ -144,7 +146,7 @@ export default function RootLayout({ children, pageProps }) {
           }}
         ></script>
       </head>
-      <body className={`${inter.className} min-h-screen`}>
+      <body className={`${inter.className} min-h-screen`} key={refresh}>
         <ThemeProvider attribute="class">
           <SessionProvider session={pageProps?.session}>
             <sidebarContext.Provider
@@ -157,24 +159,26 @@ export default function RootLayout({ children, pageProps }) {
                 video,
                 setVideo,
               }}
-              key={refresh}
             >
               {" "}
               <Toaster />
               <div
                 className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
-                flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-gray-100 duration-300 p-5 pl-7 sm:pl-15`}
+                flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-gray-100 dark:bg-[#29292B] dark:border-[#29292B] duration-300 p-5 pl-7 sm:pl-15`}
               >
                 <div className="text-black flex justify-between items-center">
                   <Link href="/" className=" ">
-                    <Image width={100} height={60} src={logo1} alt="Image" />
+                    <Image width={150} height={60} src={(theme !== "dark") ? logoDark : logo} alt="Image" />
                   </Link>
                   <button
                     onClick={() => setOpen(false)}
                     className="bg-tertiary rounded"
                   >
-                    <RxCross1 className="font-bold text-xl" />
+                    <RxCross1
+                      className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white dark:bg-[#FFFFFF0F] dark:border-1 dark:border-[#29292B] rounded-lg"
+                      style={{ boxShadow: (theme === "dark") ? "-13px 8px 18px 0px #FFFFFF29 inset" : "" }}
+                    />
                   </button>
                 </div>
 
@@ -207,33 +211,31 @@ export default function RootLayout({ children, pageProps }) {
                 {loggedIn ? (
                   <div className="h-full flex flex-col justify-end item-center py-4">
                     <div>
-                      <span className="font-semibold mr-2 text-stone-800">
+                      <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
                         {userData ? userData.videomins : 5}
                       </span>
-                      <span className="text-stone-600">mins remaining</span>
+                      <span className="text-stone-600 dark:text-[#EDEDED]">mins remaining</span>
                     </div>
                     {userData?.usertype === "free" ? (
                       <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
                         <div
-                          className={`h-2 rounded-full${
-                            userData
-                              ? userData.videomins <= 2
-                                ? "bg-red-500"
-                                : "bg-[#00BE13]"
+                          className={`h-2 rounded-full${userData
+                            ? userData.videomins <= 2
+                              ? "bg-red-500"
                               : "bg-[#00BE13]"
-                          }`}
+                            : "bg-[#00BE13]"
+                            }`}
                           style={{
-                            width: `${
-                              userData
-                                ? userData.videomins === 0
-                                  ? 0
-                                  : userData.videomins <= 1
+                            width: `${userData
+                              ? userData.videomins === 0
+                                ? 0
+                                : userData.videomins <= 1
                                   ? 33 * userData.videomins
                                   : userData.videomins <= 2
-                                  ? 33 + 33 * (userData.videomins - 1)
-                                  : 66 + 34 * (userData.videomins - 2)
-                                : 0
-                            }%`,
+                                    ? 33 + 33 * (userData.videomins - 1)
+                                    : 66 + 34 * (userData.videomins - 2)
+                              : 0
+                              }%`,
                           }}
                         ></div>
                       </div>
@@ -251,7 +253,7 @@ export default function RootLayout({ children, pageProps }) {
                         </div>
                       </>
                     )}
-                    <div className="border border-stone-300 mt-3 rounded-full p-2 flex items-center justify-between w-[208px]">
+                    <div className="border border-stone-300 dark:border-[#FFFFFF14] mt-3 rounded-full p-2 flex items-center justify-between w-[208px]">
                       <div className="flex">
                         {userData ? (
                           <div className="px-1">
@@ -270,11 +272,10 @@ export default function RootLayout({ children, pageProps }) {
                         )}
                         {userData && (
                           <div
-                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
-                              userData.usertype === "free"
-                                ? "text-[#3FB81B] bg-[#E8FFE7]"
-                                : "text-[#FFFFFF] bg-[#D100D5]"
-                            }`}
+                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
+                              ? "text-[#3FB81B] bg-[#E8FFE7]"
+                              : "text-[#FFFFFF] bg-[#D100D5]"
+                              }`}
                           >
                             {userData.usertype === "free" ? "Free" : "Premium"}
                           </div>
@@ -285,8 +286,8 @@ export default function RootLayout({ children, pageProps }) {
                         className=" space-x-1 flex items-center gap-1 cursor-pointer"
                         onClick={handleLogout}
                       >
-                        <p className=" text-stone-700 font-medium">Logout</p>
-                        <Image src={logoutArrow} alt="Logout" />
+                        <p className=" text-stone-700 dark:text-white font-medium">Logout</p>
+                        <Image src={logoutArrow} alt="Logout" style={{ filter: (theme === "dark") ? "invert(1)" : "" }} />
                       </Link>
                     </div>
                     <div className=" space-x-3 text-[12px]">
@@ -303,8 +304,8 @@ export default function RootLayout({ children, pageProps }) {
                   </div>
                 ) : (
                   <Button
-                    buttonColor={"bg-primary"}
                     name={"Get Started"}
+                    buttonColor={(theme !== "dark") ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]" : "bg-black"}
                     onClick={() => router.push("/login")}
                   />
                 )}
