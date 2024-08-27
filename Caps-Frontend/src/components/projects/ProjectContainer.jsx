@@ -168,10 +168,10 @@ const ProjectContainer = () => {
                 style={
                   theme === "dark"
                     ? {
-                      border: "1px solid",
-                      borderImageSource:
-                        "linear-gradient(180deg, #343236 0%, #38343F 100%)",
-                    }
+                        border: "1px solid",
+                        borderImageSource:
+                          "linear-gradient(180deg, #343236 0%, #38343F 100%)",
+                      }
                     : { border: "1px solid #D4D4D4" }
                 }
               />
@@ -214,15 +214,15 @@ const ProjectContainer = () => {
                 style={
                   theme === "dark"
                     ? {
-                      background: "#FFFFFF08",
-                      boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                      border: "1px solid #373739",
-                    }
+                        background: "#FFFFFF08",
+                        boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                        border: "1px solid #373739",
+                      }
                     : {
-                      background: "#1F1F1F",
-                      boxShadow:
-                        "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                    }
+                        background: "#1F1F1F",
+                        boxShadow:
+                          "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                      }
                 }
               >
                 <div className="">
@@ -247,9 +247,9 @@ const ProjectContainer = () => {
 
           {/* start */}
 
-          {videos === null ? (
+          {videos.length === 0 ? (
             <>
-              <div class="w-[332px] h-[308px] rounded-[14px] border-[1px] border-[#D5D5D5] bg-white shadow-md p-5 z-50 mt-[10px]">
+              <div class=" w-[332px] h-[308px] rounded-[14px] border-[1px] border-[#D5D5D5] bg-[#FFFFFF] dark:bg-[#29292B] shadow-md p-5 z-50 mt-[10px]">
                 <div className=" flex flex-col items-center">
                   <Image src={folderIcon} width={100} height={90} />
                   <div className="flex flex-col items-center mt-5 w-full">
@@ -263,39 +263,41 @@ const ProjectContainer = () => {
                       </div>
                     </div>
                   </div>
-                  <div
-                    className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
-                    style={
-                      theme === "dark"
-                        ? {
-                          background: "#FFFFFF08",
-                          boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                          border: "1px solid #373739",
-                        }
-                        : {
-                          background: "#1F1F1F",
-                          boxShadow:
-                            "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                        }
-                    }
-                  >
-                    <div className="">
-                      <Lottie
-                        options={{
-                          loop: true,
-                          autoplay: true,
-                          animationData: animationData,
-                          rendererSettings: {
-                            preserveAspectRatio: "xMidYMid slice",
-                          },
-                        }}
-                        height={24}
-                        width={24}
-                      />
-                    </div>
+                  <Link className="w-fit h-fit" href="/upload-video">
+                    <div
+                      className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 bg-[#1F1F1F] rounded-full "
+                      style={
+                        theme === "dark"
+                          ? {
+                              background: "#FFFFFF08",
+                              boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                              border: "1px solid #373739",
+                            }
+                          : {
+                              background: "#1F1F1F",
+                              boxShadow:
+                                "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                            }
+                      }
+                    >
+                      <div className="">
+                        <Lottie
+                          options={{
+                            loop: true,
+                            autoplay: true,
+                            animationData: animationData,
+                            rendererSettings: {
+                              preserveAspectRatio: "xMidYMid slice",
+                            },
+                          }}
+                          height={24}
+                          width={24}
+                        />
+                      </div>
 
-                    <h1 className="text-white ml-2">Upload New video</h1>
-                  </div>
+                      <h1 className="text-white ml-2">Upload New Video</h1>
+                    </div>
+                  </Link>
                 </div>
               </div>
             </>
@@ -308,32 +310,34 @@ const ProjectContainer = () => {
                 <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-6 md:flex-wrap">
                   {showSkeleton
                     ? [...Array(12)].map((_, index) => (
-                      <div key={index} className="w-[165px] h-[169px]">
-                        <Skeleton
-                          variant="rounded"
-                          width={165}
-                          height={169}
-                          sx={{
-                            background: (theme === "dark") ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)" :
-                              "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-                          }}
-                        />
-                      </div>
-                    ))
+                        <div key={index} className="w-[165px] h-[169px]">
+                          <Skeleton
+                            variant="rounded"
+                            width={165}
+                            height={169}
+                            sx={{
+                              background:
+                                theme === "dark"
+                                  ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
+                                  : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                            }}
+                          />
+                        </div>
+                      ))
                     : videos.map((video) => (
-                      <div key={video.id}>
-                        {console.log("project id", video.id)}
-                        <Project
-                          videoUrl={video.videoUrl}
-                          createdAt={formatDate(video.createdAt)}
-                          projectid={video.id}
-                          deleteVideo={() => {
-                            console.log("Deleting video with id: ", video.id);
-                            deleteVideo(video.id);
-                          }}
-                        />
-                      </div>
-                    ))}
+                        <div key={video.id}>
+                          {console.log("project id", video.id)}
+                          <Project
+                            videoUrl={video.videoUrl}
+                            createdAt={formatDate(video.createdAt)}
+                            projectid={video.id}
+                            deleteVideo={() => {
+                              console.log("Deleting video with id: ", video.id);
+                              deleteVideo(video.id);
+                            }}
+                          />
+                        </div>
+                      ))}
                 </div>
                 {/* <h1 className="font-semibold pt-[40px]"> Previous Edits</h1>
                 <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
@@ -386,15 +390,15 @@ const ProjectContainer = () => {
                       style={
                         theme === "dark"
                           ? {
-                            background: "#FFFFFF08",
-                            boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                            border: "1px solid #373739",
-                          }
+                              background: "#FFFFFF08",
+                              boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                              border: "1px solid #373739",
+                            }
                           : {
-                            background: "#1F1F1F",
-                            boxShadow:
-                              "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                          }
+                              background: "#1F1F1F",
+                              boxShadow:
+                                "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                            }
                       }
                     >
                       <div className="">

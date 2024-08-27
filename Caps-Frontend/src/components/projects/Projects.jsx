@@ -4,8 +4,6 @@ import doticon from "../../assets/icon/dots.png";
 import editicon from "../../assets/icon/edit1.png";
 import exporticon from "../../assets/icon/exporticon.png";
 import deleteicon from "../../assets/icon/deleteIcon.png";
-import toast from "react-hot-toast";
-import CustomToast from "../upload-video/common/toast";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {

@@ -45,12 +45,13 @@ const Slider = styled.input`
 `;
 const EditVideoPlayer = ({ videoData }) => {
   const { theme } = useTheme();
-  console.log("videoData.transcriptions", videoData.srt);
+  console.log("videoData.transcriptions", videoData.transcriptions
+  );
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
   const isMobile = useIsMobile();
   const [captions, setCaptions] = useState(
-    videoData.transcriptions || captionsData
+    videoData.transcriptions 
   );
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
