@@ -146,7 +146,7 @@ export default function RootLayout({ children, pageProps }) {
           }}
         ></script>
       </head>
-      <body className={`${inter.className} min-h-screen`} key={refresh}>
+      <body className={`${inter.className} min-h-screen dark:bg-[#121214]`} key={refresh}>
         <ThemeProvider attribute="class">
           <SessionProvider session={pageProps?.session}>
             <sidebarContext.Provider
