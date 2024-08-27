@@ -12,7 +12,7 @@ export default function Card({
 }) {
   if (!children)
     return (
-      <div className="flex flex-col gap-6 md:gap-10 p-10 lg:p-20 bg-tertiary rounded-2xl lg:rounded-[2.5rem] h-full" 
+      <div className="flex flex-col gap-6 md:gap-10 p-10 lg:p-20 rounded-2xl lg:rounded-[2.5rem] h-full" 
       // style={{height:"564px",width:"574px"}}
       >
         {title && (
