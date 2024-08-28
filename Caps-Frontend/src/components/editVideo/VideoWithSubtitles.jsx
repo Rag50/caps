@@ -15,68 +15,48 @@ const VideoWithSubtitles = ({
   fontsize,
   onProgress,
 }) => {
-  // console.log(fontsize);
-  // console.log(videoUrl, srtUrl, "Srt oyeeeeeeee");
-  console.log("srt for videoPlayer", videoUrl);
-  // videoUrl = `https://prod.capsaibackend.top/${videoUrl}`;
-  // videoUrl = `http://localhost:3000/${videoUrl}`;
-  // srtUrl = srtUrl.replace(
-  //   "/home/ubuntu/aws-deploy/whisper-backend",
-  //   "https://prod.capsaibackend.top"
-  // );
-  // srtUrl = srtUrl.replace(
-  //   "/home/saksham/Caps/aws-dep/whisper-backend",
-  //   "http://localhost:3000"
-  // );
-  //console.log(srtUrl, "srttttttttttttt", videoUrl, "vid");
-  const [subtitles, setSubtitles] = useState(captions);
+  // const [subtitles, setSubtitles] = useState(captions);
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
-  // useEffect(() => {
-  //   const fetchSubtitles = async () => {
-  //     try {
-  //       const response = await fetch(srtUrl);
-  //       if (!response.ok) {
-  //         throw new Error(`HTTP error! Status: ${response.status}`);
-  //       }
-  //       const data = await response.text();
-  //       //console.log("SRT data:", data); // Log the raw SRT data
 
-  //       const parser = new srtParser2();
-  //       const parsedSubtitles = parser.fromSrt(data);
-  //       //console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
-
-  //       setSubtitles(parsedSubtitles);
-  //     } catch (error) {
-  //       console.error("Error fetching or parsing SRT file:", error);
-  //     }
-  //   };
-
-  //   fetchSubtitles();
-  // }, [srtUrl]);
-
-  const handleProgress = ({ playedSeconds }) => {
-    if (!subtitles.length) return;
-
-    // Debugging: Log played seconds and available subtitles
-    // console.log("Played seconds:", playedSeconds);
-    // console.log("Available subtitles:", subtitles);
-
-    const current = subtitles.find(
-      (sub) =>
-        playedSeconds >= sub.startSeconds && playedSeconds <= sub.endSeconds
+  function formatTimeToSeconds(time) {
+    const [hours, minutes, seconds] = time.split(":");
+    const [sec, ms] = seconds.split(",");
+    return (
+      parseInt(hours, 10) * 3600 +
+      parseInt(minutes, 10) * 60 +
+      parseInt(sec, 10) +
+      parseInt(ms, 10) / 1000
     );
-
-    // Debugging: Log the current subtitle found
-    //console.log("Current subtitle found:", current);
-    setCurrentSubtitle(current ? current.text : "");
-    // setCurrentTime(playedSeconds);
-
-    onProgress({ playedSeconds });
+  }
+  const handleProgress = ({ playedSeconds }) => {
+    updateCurrentSubtitle(playedSeconds);
   };
 
+  const updateCurrentSubtitle = (playedSeconds) => {
+    if (!captions.length) return;
+
+    const current = captions.find(
+      (sub) =>
+        playedSeconds >= formatTimeToSeconds(sub.timeStart) &&
+        playedSeconds <= formatTimeToSeconds(sub.timeEnd)
+    );
+
+    setCurrentSubtitle(current ? current.value : "");
+  };
+
+  useEffect(() => {
+    // Update subtitle immediately if captions change
+    const currentTime = playerRef.current
+      ? playerRef.current.getCurrentTime()
+      : 0;
+    onProgress(currentTime);
+    updateCurrentSubtitle(currentTime);
+  }, [captions]);
+
+  console.log("setCurrentSubtitle", currentSubtitle);
   return (
     <div style={{ position: "relative" }}>
       <div className="rounded-md">

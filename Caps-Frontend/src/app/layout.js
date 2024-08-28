@@ -132,10 +132,10 @@ export default function RootLayout({ children, pageProps }) {
   return (
     <html lang="en">
       <head>
-        <link
+        {/* <link
           href="https://fonts.googleapis.com/css2?family=Anton&display=swap"
           rel="stylesheet"
-        />
+        /> */}
         <link
           href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel&family=Luckiest+Guy&family=Montserrat:wght@900&family=Rubik+One&family=Rubik+Glitch&family=SF+Pro+Display&family=Work+Sans:wght@500&family=Chewy&display=swap"
           rel="stylesheet"
@@ -228,22 +228,22 @@ export default function RootLayout({ children, pageProps }) {
                       <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
                         <div
                           className={`h-2 rounded-full${userData
-                            ? userData.videomins <= 2
-                              ? "bg-red-500"
+                              ? userData.videomins <= 2
+                                ? "bg-red-500"
+                                : "bg-[#00BE13]"
                               : "bg-[#00BE13]"
-                            : "bg-[#00BE13]"
-                            }`}
+                          }`}
                           style={{
                             width: `${userData
-                              ? userData.videomins === 0
-                                ? 0
-                                : userData.videomins <= 1
+                                ? userData.videomins === 0
+                                  ? 0
+                                  : userData.videomins <= 1
                                   ? 33 * userData.videomins
                                   : userData.videomins <= 2
-                                    ? 33 + 33 * (userData.videomins - 1)
-                                    : 66 + 34 * (userData.videomins - 2)
-                              : 0
-                              }%`,
+                                  ? 33 + 33 * (userData.videomins - 1)
+                                  : 66 + 34 * (userData.videomins - 2)
+                                : 0
+                            }%`,
                           }}
                         ></div>
                       </div>
@@ -281,9 +281,9 @@ export default function RootLayout({ children, pageProps }) {
                         {userData && (
                           <div
                             className={`font-semibold px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
-                              ? "text-[#3FB81B] bg-[#E8FFE7]"
-                              : "text-[#FFFFFF] bg-[#D100D5]"
-                              }`}
+                                ? "text-[#3FB81B] bg-[#E8FFE7]"
+                                : "text-[#FFFFFF] bg-[#D100D5]"
+                            }`}
                           >
                             {userData.usertype === "free" ? "Free" : "Premium"}
                           </div>
