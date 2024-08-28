@@ -9,7 +9,7 @@
 
 @layer base{
   body {
-      @apply dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-opacity-40 bg-white dark:text-white text-black;
+      @apply dark:bg-[url('/assets/dark-mode/common-bg.png')] bg-white dark:text-white text-black;
   }
 }
 

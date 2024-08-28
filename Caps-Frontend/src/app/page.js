@@ -49,7 +49,7 @@ export default function Home() {
     fetchData();
   }, [session]);
   return (
-    <div className="">
+    <div>
       <div className="md:mx-24 lg:mx-32 mb-16">
         <header
           className="mt-20 mb-25 flex flex-col justify-center items-center bg-center bg-no-repeat bg-contain"
@@ -74,10 +74,14 @@ export default function Home() {
           </h1>
           <LogoListOfCompanys />
         </div> */}
-        <div className="mt-20 flex flex-col lg:gap-16 gap-8" id="features">
-          <CardSection1 />
-          <CardSection2 />
-          <CardSection3 />
+      </div>
+      <div className="dark:bg-[#121214] h-fit">
+        <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
+          <div className="pt-20 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 pb-16" id="features">
+            <CardSection1 />
+            <CardSection2 />
+            <CardSection3 />
+          </div>
         </div>
       </div>
       <Footer />
