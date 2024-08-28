@@ -56,7 +56,6 @@ const Slider = styled.input`
 `;
 
 const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
-
   const [captions, setCaptions] = useState(transcriptions || captionsData);
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -116,15 +115,15 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     const updatedCaptions = captions.filter((_, i) => i !== index);
     setCaptions(updatedCaptions);
   };
-  const handleEdit = (index) => {
-    const newvalue = prompt("Edit caption value:", captions[index].value);
-    if (newvalue !== null) {
-      const updatedCaptions = captions.map((caption, i) =>
-        i === index ? { ...caption, value: newvalue } : caption
-      );
-      setCaptions(updatedCaptions);
-    }
-  };
+  // const handleEdit = (index) => {
+  //   const newvalue = prompt("Edit caption value:", captions[index].value);
+  //   if (newvalue !== null) {
+  //     const updatedCaptions = captions.map((caption, i) =>
+  //       i === index ? { ...caption, value: newvalue } : caption
+  //     );
+  //     setCaptions(updatedCaptions);
+  //   }
+  // };
   const handleAdd = () => {
     const start = prompt("Enter start time (e.g., 1.36):");
     const end = prompt("Enter end time (e.g., 1.51):");
@@ -313,7 +312,20 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
   }, []);
-
+  const handleEdit = (index, newValue, type) => {
+    // console.log("index, newValue",index, newValue)
+    const updatedCaptions = captions.map((caption, i) => {
+      if (i === index) {
+        if (type === "text") {
+          return { ...caption, value: newValue };
+        }
+        // Add logic for handling timeStart and timeEnd if needed
+      }
+      return caption;
+    });
+    console.log("updatedCaptions", updatedCaptions);
+    setCaptions(updatedCaptions);
+  };
   return (
     <div>
       {showRefresh && (
@@ -594,7 +606,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                 color={color}
                 position={position}
                 fontsize={Fontsize}
-                onProgress={handleProgress}
+                onProgress={(currentTime) => setCurrentCaption(currentTime)}
               />
               {/* </div> */}
             </div>
@@ -604,21 +616,22 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                 <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
                   {/* Gradient */}
                   <div className="h-20 fixed bottom-0 left-0 w-full -z-10">
-                  <div
-                    style={{
-                      opacity: "32%",
-                      content: '""',
-                      position: "absolute",
-                      top: "-10px",
-                      left: "-10px",
-                      right: "-10px",
-                      bottom: "-10px",
-                      background: "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-                      borderRadius: "12px",
-                      filter: "blur(4px)",
-                    }}
-                  />
-                </div>
+                    <div
+                      style={{
+                        opacity: "32%",
+                        content: '""',
+                        position: "absolute",
+                        top: "-10px",
+                        left: "-10px",
+                        right: "-10px",
+                        bottom: "-10px",
+                        background:
+                          "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+                        borderRadius: "12px",
+                        filter: "blur(4px)",
+                      }}
+                    />
+                  </div>
 
                   <div className="bg-white h-17 flex justify-center items-center shadow-lg py-4">
                     <div className="w-[350px] flex gap-4">
@@ -759,9 +772,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           setCurrentCaption={setCurrentCaption}
                           current={currentCaption}
                           item={caption}
-                          handleEdit={(newValue) => handleEdit(index, newValue)}
-                          addCaption={() => handleAdd(index)}
-                          deleteCaption={() => handleDelete(index)}
+                          updateCaptionValue={(newValue) => {
+                            handleEdit(index, newValue, "text");
+                          }}
                           currentTime={currentTime}
                         />
                       ))}

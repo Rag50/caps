@@ -58,23 +58,33 @@ const VideoWithSubtitles = ({
   }, [srtUrl]);
 
   const handleProgress = ({ playedSeconds }) => {
-    if (!subtitles.length) return;
+    onProgress({ playedSeconds });
+    updateCurrentSubtitle(playedSeconds);
+    // if (!subtitles.length) return;
 
-    // Debugging: Log played seconds and available subtitles
-    // console.log("Played seconds:", playedSeconds);
-    // console.log("Available subtitles:", subtitles);
+    // // Debugging: Log played seconds and available subtitles
+    // // console.log("Played seconds:", playedSeconds);
+    // // console.log("Available subtitles:", subtitles);
+
+    // const current = subtitles.find(
+    //   (sub) =>
+    //     playedSeconds >= sub.startSeconds && playedSeconds <= sub.endSeconds
+    // );
+
+    // // Debugging: Log the current subtitle found
+    // //console.log("Current subtitle found:", current);
+    // setCurrentSubtitle(current ? current.text : "");
+    // // setCurrentTime(playedSeconds);
+  };
+  const updateCurrentSubtitle = (playedSeconds) => {
+    if (!subtitles.length) return;
 
     const current = subtitles.find(
       (sub) =>
         playedSeconds >= sub.startSeconds && playedSeconds <= sub.endSeconds
     );
 
-    // Debugging: Log the current subtitle found
-    //console.log("Current subtitle found:", current);
-    setCurrentSubtitle(current ? current.text : "");
-    // setCurrentTime(playedSeconds);
-
-    onProgress({ playedSeconds });
+    setCurrentSubtitle(current ? current.value : "");
   };
 
   return (

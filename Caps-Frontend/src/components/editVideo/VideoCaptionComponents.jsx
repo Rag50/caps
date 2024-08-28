@@ -26,20 +26,6 @@ const VideoCaptionComponents = ({
   const [editedValue, setEditedValue] = useState(item.value);
   const inputRef = useRef(null);
   const containerRef = useRef(null);
-  const handleEditClick = () => {
-    setEditMode(true);
-  };
-
-  const handleSaveClick = () => {
-    // updateCaptionValue(editedValue);
-    setEditMode(false);
-  };
-
-  const handleClick = () => {
-    // Focus the hidden input to open the emoji keypad
-    inputRef.current.focus();
-    setEditMode(true);
-  };
 
   const handleChangeCurrent = () => {
     setCurrentCaption(indexValue);
@@ -69,26 +55,48 @@ const VideoCaptionComponents = ({
       });
     }
   }, [isActive]);
+  const handleEditClick = () => {
+    setEditMode(true);
+  };
+
+  const handleSaveClick = () => {
+    console.log("editedValue", editedValue);
+    updateCaptionValue(editedValue); // Call this function to save the edited value
+    setEditMode(false);
+  };
+
+  const saveEdit = (e) => {
+    setEditedValue(e.target.value);
+    console.log("editedValue",editedValue);
+    updateCaptionValue(editedValue);
+  };
+
+  const handleClick = () => {
+    inputRef.current.focus();
+    setEditMode(true);
+  };
 
   return (
     <div
       ref={containerRef}
       onClick={handleChangeCurrent}
-      className={`flex flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${isActive
+      className={`flex flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
+        isActive
           ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
           : current === indexValue
-            ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
-            : "bg-white dark:bg-transparent"
-        } mb-3`}
+          ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
+          : "bg-white dark:bg-transparent"
+      } mb-3`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`px-3 pt-1 pb-1 font-medium  duration-300  ${isActive
+          className={`px-3 pt-1 pb-1 font-medium  duration-300  ${
+            isActive
               ? "bg-white dark:bg-black text-[#757575]"
               : current === indexValue
-                ? "bg-white dark:bg-black text-[#757575]"
-                : "bg-[#F5F5F5] dark:bg-black text-[#757575]"
-            } rounded-full`}
+              ? "bg-white dark:bg-black text-[#757575]"
+              : "bg-[#F5F5F5] dark:bg-black text-[#757575]"
+          } rounded-full`}
           style={{ fontSize: "12px" }}
         >
           {parseFloat(timeStart).toFixed(2)} - {parseFloat(timeEnd).toFixed(2)}
@@ -100,9 +108,17 @@ const VideoCaptionComponents = ({
             onClick={editMode ? handleSaveClick : handleEditClick}
           >
             {current === indexValue ? (
-              <Image className="w-8" src={(theme === "dark") ? editHoverDark : editHower} alt="edit" />
+              <Image
+                className="w-8"
+                src={theme === "dark" ? editHoverDark : editHower}
+                alt="edit"
+              />
             ) : (
-              <Image className="w-8" src={(theme === "dark") ? editDark : editIcon} alt="edit" />
+              <Image
+                className="w-8"
+                src={theme === "dark" ? editDark : editIcon}
+                alt="edit"
+              />
             )}
           </span>
           <span
@@ -111,9 +127,17 @@ const VideoCaptionComponents = ({
             onClick={editMode ? handleSaveClick : handleClick}
           >
             {current === indexValue ? (
-              <Image className="w-8" src={(theme === "dark") ? emojiHoverDark : editemojiHower} alt="edit" />
+              <Image
+                className="w-8"
+                src={theme === "dark" ? emojiHoverDark : editemojiHower}
+                alt="edit"
+              />
             ) : (
-              <Image className="w-8" src={(theme === "dark") ? emojiDark : emojiicon} alt="edit" />
+              <Image
+                className="w-8"
+                src={theme === "dark" ? emojiDark : emojiicon}
+                alt="edit"
+              />
             )}
           </span>
           <input
@@ -130,18 +154,24 @@ const VideoCaptionComponents = ({
         </div>
       </div>
       <div className="w-full">
-        {editMode ? (
+        <input
+          type="text"
+          value={editedValue}
+          onChange={saveEdit}
+          className="w-full text-stone-800 font-semibold py-1 px-2 rounded"
+        />
+        {/* {editMode ? (
           <input
             type="text"
             value={editedValue}
-            onChange={(e) => setEditedValue(e.target.value)}
+            onChange={saveEdit}
             className="w-full text-stone-800 font-semibold py-1 px-2 rounded"
           />
         ) : (
           <span className="text-stone-800 dark:text-[#F7F7F7] px-3 font-semibold">
-            {item.value}
+            {editedValue}
           </span>
-        )}
+        )} */}
       </div>
     </div>
   );

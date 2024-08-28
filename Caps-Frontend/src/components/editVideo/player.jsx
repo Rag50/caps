@@ -45,14 +45,11 @@ const Slider = styled.input`
 `;
 const EditVideoPlayer = ({ videoData }) => {
   const { theme } = useTheme();
-  console.log("videoData.transcriptions", videoData.transcriptions
-  );
+  // console.log("videoData.transcriptions", videoData.transcriptions);
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
   const isMobile = useIsMobile();
-  const [captions, setCaptions] = useState(
-    videoData.transcriptions 
-  );
+  const [captions, setCaptions] = useState(videoData.transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   //   const router = useRouter();
@@ -94,7 +91,7 @@ const EditVideoPlayer = ({ videoData }) => {
       handleExportClick(false);
     }
   };
-  const handelePopupForFreeuser = ({ }) => {
+  const handelePopupForFreeuser = ({}) => {
     setshowfreepopup(false);
   };
   const handleColorChange = (color) => {
@@ -118,7 +115,7 @@ const EditVideoPlayer = ({ videoData }) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
-  const handleExportPopup = ({ }) => {
+  const handleExportPopup = ({}) => {
     setshowExportpopup(true);
   };
   const handleProgress = ({ playedSeconds }) => {
@@ -149,7 +146,7 @@ const EditVideoPlayer = ({ videoData }) => {
       router.push("/");
       return;
     }
-    let srtUrl = videoData.srt
+    let srtUrl = videoData.srt;
     // Show a loading toast
     const loadingToast = toast.custom(<CustomToast />);
     try {
@@ -236,6 +233,22 @@ const EditVideoPlayer = ({ videoData }) => {
     setFontsize(SizeValue);
   };
   const FontSizesliderValue = (Fontsize / 42) * 100;
+
+  const handleEdit = (index, newValue, type) => {
+    // console.log("index, newValue",index, newValue)
+    const updatedCaptions = captions.map((caption, i) => {
+      if (i === index) {
+        if (type === "text") {
+          return { ...caption, value: newValue };
+        }
+        // Add logic for handling timeStart and timeEnd if needed
+      }
+      return caption;
+    });
+    console.log("updatedCaptions",updatedCaptions);
+    setCaptions(updatedCaptions);
+  };
+
   return (
     <div>
       {showfreepopup && (
@@ -296,18 +309,20 @@ const EditVideoPlayer = ({ videoData }) => {
 
         <div className="w-[337px] sm:w-[337px] md:w-[337px] lg:w-[900px]">
           <div
-            className={`md:pb-5 ${videoData.videoUrl ? "flex" : "hidden"
-              } items-center justify-center md:gap-10 text-sm sm:text-base`}
+            className={`md:pb-5 ${
+              videoData.videoUrl ? "flex" : "hidden"
+            } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
             <div className="hidden md:flex justify-around items-center gap-3 bg-stone-200 dark:bg-[#1D1C20] rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
-                    ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
-                    : "font-semibold text-[#757575] dark:text-[#9898A8]"
-                    } `}
+                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
+                    item === videoOptionSession
+                      ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
+                      : "font-semibold text-[#757575] dark:text-[#9898A8]"
+                  } `}
                 >
                   {item}
                 </div>
@@ -325,7 +340,12 @@ const EditVideoPlayer = ({ videoData }) => {
                 onClick={() => handelExportType(false)}
                 className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
               >
-                <Image src={videoIcon} alt="video" className=" w-4" style={{ filter: (theme === "dark") ? "invert(1)" : "" }} />
+                <Image
+                  src={videoIcon}
+                  alt="video"
+                  className=" w-4"
+                  style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                />
                 <span>Export</span>
               </Link>
             </div>
@@ -340,7 +360,7 @@ const EditVideoPlayer = ({ videoData }) => {
                 color={color}
                 position={position}
                 fontsize={Fontsize}
-                onProgress={handleProgress}
+                onProgress={(currentTime) => setCurrentCaption(currentTime)}
               />
             </div>
             {
@@ -358,7 +378,8 @@ const EditVideoPlayer = ({ videoData }) => {
                         left: "-10px",
                         right: "-10px",
                         bottom: "-10px",
-                        background: "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+                        background:
+                          "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
                         borderRadius: "12px",
                         filter: "blur(4px)",
                       }}
@@ -375,16 +396,20 @@ const EditVideoPlayer = ({ videoData }) => {
                           <div
                             key={index}
                             onClick={() => handleOptionClick(item)}
-                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
-                              ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                              : "font-normal text-[#757575]"
-                              }`}
+                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
+                              item === videoOptionSession
+                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
+                                : "font-normal text-[#757575]"
+                            }`}
                           >
                             {item}
                           </div>
                         ))}
                       </div>
-                      <div className="flex justify-center items-center m-1 py-2 px-7 bg-black rounded-[22px]" style={{ filter: (theme === "dark") ? "invert(1)" : "" }}>
+                      <div
+                        className="flex justify-center items-center m-1 py-2 px-7 bg-black rounded-[22px]"
+                        style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                      >
                         <button onClick={() => handelExportType(false)}>
                           <Image
                             src={DownloadIconAsset}
@@ -408,10 +433,11 @@ const EditVideoPlayer = ({ videoData }) => {
                             <div
                               key={index}
                               onClick={() => handleOptionchangeforstyle(item)}
-                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${item === styleoption
-                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
-                                : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
-                                }`}
+                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
+                                item === styleoption
+                                  ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
+                                  : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
+                              }`}
                             >
                               {item}
                             </div>
@@ -501,9 +527,10 @@ const EditVideoPlayer = ({ videoData }) => {
                           setCurrentCaption={setCurrentCaption}
                           current={currentCaption}
                           item={caption}
-                          handleEdit={(newValue) => handleEdit(index, newValue)}
-                          addCaption={() => handleAdd(index)}
-                          deleteCaption={() => handleDelete(index)}
+                          updateCaptionValue={(newValue) => {
+                            
+                            handleEdit(index, newValue, "text");
+                          }}
                           currentTime={currentTime}
                         />
                       ))}
