@@ -166,7 +166,7 @@ const FeedbackComponent = () => {
             {isFeedBackEmpty ? "Please submit your query" : ""}
           </p>
         </div>
-        <div className="w-[90vw] sm:w-[388px] p-2">
+        <div className="w-[90vw] sm:w-[388px] md:p-2">
           <Button
             name={"Submit"}
             onClick={submitForm}

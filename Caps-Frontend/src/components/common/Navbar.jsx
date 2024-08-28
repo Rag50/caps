@@ -259,7 +259,7 @@ export default function Navbar() {
         </div>
       )} */}
       <div className="flex justify-between items-center md:hidden border-b w-full px-5 py-[10px]">
-        {routeText === "" ? (
+        {(routeText === "" || pathname === "/upload-video") ? (
           <>
             <Link href="/" className="">
               <Image width={100} src={(theme === "dark") ? logoDark : logo} alt="Image" />
@@ -281,7 +281,7 @@ export default function Navbar() {
             </button>
             <Link
               href="/upload-video"
-              className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
+              className=" py-2 px-4 rounded-full text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 font-medium"
             >
               Upload new
             </Link>

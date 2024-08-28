@@ -184,7 +184,7 @@ export default function RootLayout({ children, pageProps }) {
                     className="bg-tertiary rounded"
                   >
                     <RxCross1
-                      className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white dark:bg-[#FFFFFF0F] dark:border-1 dark:border-[#29292B] rounded-lg"
+                      className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white bg-[#F9F9F9] dark:bg-[#FFFFFF0F] border-[#F4F4F4] dark:border-1 dark:border-[#29292B] rounded-lg"
                       style={{ boxShadow: (theme === "dark") ? "-13px 8px 18px 0px #FFFFFF29 inset" : "" }}
                     />
                   </button>
@@ -298,7 +298,7 @@ export default function RootLayout({ children, pageProps }) {
                         <Image src={logoutArrow} alt="Logout" style={{ filter: (theme === "dark") ? "invert(1)" : "" }} />
                       </Link>
                     </div>
-                    <div className=" space-x-3 text-[12px]">
+                    <div className="mt-5 space-x-3 text-[12px]">
                       <Link
                         href="/terms-conditions"
                         className=" text-[#72727] "

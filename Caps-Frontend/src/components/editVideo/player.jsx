@@ -350,8 +350,8 @@ const EditVideoPlayer = ({ videoData }) => {
               </Link>
             </div>
           </div>
-          <div className={`grid ${" md:grid-cols-2"} gap-3 items-center`}>
-            <div className="inline-flex justify-center md:justify-center">
+          <div className={`grid ${" md:grid-cols-2"} gap-3 items-center justify-center`}>
+            <div className="inline-flex justify-center md:justify-center py-3">
               <VideoWithSubtitles
                 videoUrl={videoData.videoUrl}
                 srtUrl={videoData.srt}

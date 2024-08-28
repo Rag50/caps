@@ -332,7 +332,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
         <>
           <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div class="w-[346px] h-[287px] rounded-[14px] bg-white shadow-md p-5 z-50">
+            <div class="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
               <div className=" flex flex-col items-center">
                 <div className="flex justify-between items-center  text-sm font-semibold ">
                   <div className="flex items-center justify-between text-[20px]">
@@ -384,7 +384,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
         <div>
           <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div class="w-[346px] h-[287px] rounded-[14px] bg-white shadow-md p-5 z-50">
+            <div class="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
               <div className=" flex flex-col items-center">
                 <div className="flex justify-between items-center  text-sm font-semibold ">
                   <div className="flex items-center justify-between text-[20px]">
@@ -563,8 +563,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                   key={index}
                   onClick={() => handleOptionClick(item)}
                   className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
-                      ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
-                      : "font-semibold text-[#757575}"
+                    ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
+                    : "font-semibold text-[#757575}"
                     } `}
                 >
                   {item}
@@ -591,11 +591,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
 
           {/* made */}
 
-          <div className={`grid ${" md:grid-cols-2"} gap-3 items-center`}>
+          <div className={`grid md:grid-cols-2 gap-3 items-center justify-center`}>
             {/* <div className="absolute inset-0 flex items-center justify-center">
               <LottieAnimation />
             </div> */}
-            <div className="inline-flex justify-center md:justify-center">
+            <div className="inline-flex justify-center md:justify-center py-3">
               <VideoWithSubtitles
                 videoUrl={inputVideo}
                 srtUrl={srt}
@@ -642,8 +642,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             key={index}
                             onClick={() => handleOptionClick(item)}
                             className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
-                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
-                                : "font-normal text-[#757575]"
+                              ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
+                              : "font-normal text-[#757575]"
                               }`}
                           >
                             {item}
@@ -663,21 +663,21 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[360px] ">
+                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[360px] -mx-16 ">
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
-                      <div className="md:w-[352px] p-2 ">
+                      <div className="md:w-[352px] p-2">
                         <div className="flex gap-2 bg-[#F0F0F0] mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                           {addoptionsStyle.map((item, index) => (
                             <div
                               key={index}
                               onClick={() => handleOptionchangeforstyle(item)}
                               className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${item === styleoption
-                                  ? "bg-white shadow px-2 py-2 rounded-full font-semibold text-stone-900"
-                                  : "font-medium py-2 px-2 text-stone-800"
+                                ? "bg-white shadow px-2 py-2 rounded-full font-semibold text-stone-900"
+                                : "font-medium py-2 px-2 text-stone-800"
                                 }`}
                             >
                               {item}
