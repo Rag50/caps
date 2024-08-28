@@ -271,6 +271,21 @@ export default function Navbar() {
               <IoMenu />
             </button>
           </>
+        ) : pathname === "/edit-video" ? (
+          <>
+            <button
+              onClick={() => setOpen((prev) => !prev)}
+              className="p-2 border border-slate-400 rounded-full text-2xl"
+            >
+              <IoMenu />
+            </button>
+            <Link
+              href="/upload-video"
+              className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
+            >
+              Upload new
+            </Link>
+          </>
         ) : (
           <>
             <button
