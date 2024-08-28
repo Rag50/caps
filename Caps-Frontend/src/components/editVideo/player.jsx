@@ -118,17 +118,17 @@ const EditVideoPlayer = ({ videoData }) => {
   const handleExportPopup = ({}) => {
     setshowExportpopup(true);
   };
-  const handleProgress = ({ playedSeconds }) => {
-    setCurrentTime(playedSeconds);
-    const currentIndex = captions.findIndex(
-      (caption) =>
-        playedSeconds >= caption.startSeconds &&
-        playedSeconds <= caption.endSeconds
-    );
-    if (currentIndex !== -1) {
-      setCurrentCaption(currentIndex);
-    }
-  };
+  // const handleProgress = ({ playedSeconds }) => {
+  //   setCurrentTime(playedSeconds);
+  //   const currentIndex = captions.findIndex(
+  //     (caption) =>
+  //       playedSeconds >= caption.startSeconds &&
+  //       playedSeconds <= caption.endSeconds
+  //   );
+  //   if (currentIndex !== -1) {
+  //     setCurrentCaption(currentIndex);
+  //   }
+  // };
   const handleExportClick = async (saveCond) => {
     setshowExportpopup(false);
     setShowWelcome(true);
@@ -245,7 +245,7 @@ const EditVideoPlayer = ({ videoData }) => {
       }
       return caption;
     });
-    console.log("updatedCaptions",updatedCaptions);
+    console.log("updatedCaptions", updatedCaptions);
     setCaptions(updatedCaptions);
   };
 
@@ -360,7 +360,10 @@ const EditVideoPlayer = ({ videoData }) => {
                 color={color}
                 position={position}
                 fontsize={Fontsize}
-                onProgress={(currentTime) => setCurrentCaption(currentTime)}
+                onProgress={(currentTime) => {
+                  setCurrentCaption(currentTime);
+                  setCurrentTime(currentTime);
+                }}
               />
             </div>
             {
@@ -528,7 +531,6 @@ const EditVideoPlayer = ({ videoData }) => {
                           current={currentCaption}
                           item={caption}
                           updateCaptionValue={(newValue) => {
-                            
                             handleEdit(index, newValue, "text");
                           }}
                           currentTime={currentTime}

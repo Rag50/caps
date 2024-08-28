@@ -32,7 +32,6 @@ const VideoWithSubtitles = ({
     );
   }
   const handleProgress = ({ playedSeconds }) => {
-    onProgress({ playedSeconds });
     updateCurrentSubtitle(playedSeconds);
   };
 
@@ -53,6 +52,7 @@ const VideoWithSubtitles = ({
     const currentTime = playerRef.current
       ? playerRef.current.getCurrentTime()
       : 0;
+    onProgress(currentTime);
     updateCurrentSubtitle(currentTime);
   }, [captions]);
 

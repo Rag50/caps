@@ -44,9 +44,10 @@ const VideoCaptionComponents = ({
 
   const timeStart = convertTimeFormat(item.timeStart);
   const timeEnd = convertTimeFormat(item.timeEnd);
-
+  console.log(currentTime)
   const isActive = currentTime >= timeStart && currentTime <= timeEnd;
 
+  console.log("isActive", isActive);
   useEffect(() => {
     if (isActive && containerRef.current) {
       containerRef.current.scrollIntoView({
@@ -55,6 +56,7 @@ const VideoCaptionComponents = ({
       });
     }
   }, [isActive]);
+
   const handleEditClick = () => {
     setEditMode(true);
   };
@@ -67,7 +69,7 @@ const VideoCaptionComponents = ({
 
   const saveEdit = (e) => {
     setEditedValue(e.target.value);
-    console.log("editedValue",editedValue);
+    console.log("editedValue", editedValue);
     updateCaptionValue(editedValue);
   };
 
@@ -154,13 +156,13 @@ const VideoCaptionComponents = ({
         </div>
       </div>
       <div className="w-full">
-        <input
+        {/* <input
           type="text"
           value={editedValue}
           onChange={saveEdit}
           className="w-full text-stone-800 font-semibold py-1 px-2 rounded"
-        />
-        {/* {editMode ? (
+        /> */}
+        {editMode ? (
           <input
             type="text"
             value={editedValue}
@@ -171,7 +173,7 @@ const VideoCaptionComponents = ({
           <span className="text-stone-800 dark:text-[#F7F7F7] px-3 font-semibold">
             {editedValue}
           </span>
-        )} */}
+        )}
       </div>
     </div>
   );
