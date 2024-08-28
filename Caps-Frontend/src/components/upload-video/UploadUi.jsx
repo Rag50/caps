@@ -141,7 +141,7 @@ const UplooadUi = ({
         </div>
       )}
       <div className="py-5 sm:py-15 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
-        {showVideo || true ? (
+        {showVideo ? (
           <div className="">
             <div className="flex justify-center md:w-auto">
               <video
@@ -183,7 +183,7 @@ const UplooadUi = ({
                 </div>
               </>
             )}
-            {showProgressDialog || true && (
+            {showProgressDialog && (
               <>
                 <div className="overlay-container">
                   <div className="overlay"></div>
@@ -192,7 +192,7 @@ const UplooadUi = ({
                       <div className="absolute inset-0 dark:bg-[#1D1C20] flex items-center justify-center">
                         <LottieAnimation />
                       </div>
-                      {isCounting || true ? (
+                      {isCounting ? (
                         <p
                           className="relative"
                           style={{
