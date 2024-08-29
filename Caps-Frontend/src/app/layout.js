@@ -7,17 +7,12 @@ import Navbar from "../components/common/Navbar";
 import Adpopup from "../components/common/adpopup";
 import { createContext, useCallback, useEffect, useState } from "react";
 import Button from "../components/common/Button";
-import { RxCross1 } from "../components/common/Icons";
 import { useRouter, usePathname } from "next/navigation";
 // import UploadVideoButton from "../components/UploadVideoButton";
 import Link from "next/link";
 import logoMenu from "../assets/common/logo_menu.png";
 import Image from "next/image";
-import logoutArrow from "../assets/icon/logoutArrow.png";
 import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
-import logo1 from "../assets/logo1.png";
-import logo from "../assets/logo.svg";
-import logoDark from "../assets/logo-dark.svg";
 import { app } from "../utils/firebaseConfig";
 import { Toaster } from "react-hot-toast";
 import { deleteCookie } from "../utils/cookieUtil";
@@ -38,7 +33,14 @@ export const sidebarContext = createContext();
 const auth = getAuth(app);
 
 export default function RootLayout({ children, pageProps }) {
-  const { theme } = useTheme();
+  const { theme, systemTheme, setTheme } = useTheme();
+
+  useEffect(() => {
+    if (systemTheme === "dark") setTheme("dark");
+    else if (systemTheme === "light") setTheme("light");
+    else setTheme("light");
+  }, [systemTheme]);
+
   const [refresh, setRefresh] = useState(0);
   useEffect(() => {
     setRefresh((prev) => prev + 1);
@@ -146,10 +148,8 @@ export default function RootLayout({ children, pageProps }) {
           }}
         ></script>
       </head>
-      <body
-        className={`${inter.className} min-h-screen dark:bg-[#121214]`}
-        key={refresh}
-      >
+      <body className={`${inter.className} min-h-screen dark:bg-[#121214]`} key={refresh}>
+        <div className="animation-container"></div>
         <ThemeProvider attribute="class">
           <SessionProvider session={pageProps?.session}>
             <sidebarContext.Provider

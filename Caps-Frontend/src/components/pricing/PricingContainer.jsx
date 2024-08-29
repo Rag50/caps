@@ -23,9 +23,9 @@ const PricingContainer = () => {
           <p className="px-2 text-center">Fuel your minutes anytime if you are about to finish your existing mins.</p>
         </div>)}
         {!user && (<div className="flex">
-          <span className=" text-2xl sm:text-4xl font-semibold text-center">
+          <span className=" text-2xl sm:text-4xl text-center" style={{ fontFamily: "Anton" }}>
             Achieve tasks{" "}
-            <span className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]">
+            <span className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]" style={{ fontFamily: "Anton" }}>
               100 times faster
             </span>{" "}
             with our <br className=" hidden sm:flex " />
@@ -48,7 +48,7 @@ const PricingContainer = () => {
           <div className="flex gap-2">
             <Plan plandata={planData} />
             <div className="hidden md:block mt-10">
-              <Image src={(theme === "dark") ? require("./pricing-text-dark.svg") : require("./pricing-text.svg") } width={180} />
+              <Image src={(theme === "dark") ? require("./pricing-text-dark.svg") : require("./pricing-text.svg")} width={180} />
             </div>
             {/* <PricingPlanTrialBussiness
             plan={planData[1].plan}

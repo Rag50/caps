@@ -154,7 +154,7 @@ const PricingPlan = ({ plandata }) => {
             rounded-xl px-[3px] py-[2px] flex relative `}
       >
         <div className="rounded-xl py-6 px-7 bg-white dark:bg-[#1A191D] flex flex-col gap-5">
-          <div className="flex flex-col gap-[17px] pb-5 border-b">
+          <div className="flex flex-col gap-[17px]">
             <div className="flex flex-col gap-3">
               <div className=" flex flex-col gap-5">
                 <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">{currentPlan.plan}</div>
@@ -232,7 +232,7 @@ const PricingPlan = ({ plandata }) => {
                     >
                       {index === 0 ? (
                         <>
-                          <span className="font-semibold">
+                          <span className="font-semibold text-lg">
                             {feature.split(" ")[0]}
                           </span>{" "}
                           {feature.split(" ").slice(1).join(" ")}

@@ -334,7 +334,7 @@ const UplooadUi = ({
             color: #0a7bff;
           }
           .confirmation-dialog {
-            top: 250px;
+            // top: 250px;
             width: 360px;
             height: 350px;
             border-radius: 18px;
@@ -367,7 +367,7 @@ const UplooadUi = ({
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             padding: 20px;
             z-index: 1000;
-            top: 300px;
+            top: 30%;
           }
 
           .overlay-container {
@@ -375,8 +375,8 @@ const UplooadUi = ({
             justify-content: center;
             align-items: center;
             position: absolute;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             top: 0;
             left: 0;
             z-index: 1000;

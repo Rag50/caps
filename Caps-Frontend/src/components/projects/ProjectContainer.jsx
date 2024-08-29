@@ -366,7 +366,7 @@ const ProjectContainer = () => {
                         </div>
                       ))}
                 </div> */}
-                <div className="md:hidden h-20 fixed bottom-0 left-0 w-full -z-10">
+                <div className="md:hidden h-20 fixed bottom-0 left-0 w-full">
                   <div
                     style={{
                       opacity: "32%",
@@ -383,7 +383,7 @@ const ProjectContainer = () => {
                     }}
                   />
                 </div>
-                <div className="fixed flex md:hidden dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4">
+                <div className="fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4">
                   <Link className=" w-fit h-fit" href="/upload-video">
                     <div
                       className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
