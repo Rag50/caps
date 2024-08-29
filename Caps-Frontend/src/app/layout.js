@@ -19,7 +19,11 @@ import { deleteCookie } from "../utils/cookieUtil";
 import useUserData from "@/hooks/useUserData";
 import { ThemeProvider } from "next-themes";
 import { useTheme } from "next-themes";
-
+import logo1 from "../assets/logo1.png";
+import logo from "../assets/logo.svg";
+import logoDark from "../assets/logo-dark.svg";
+import logoutArrow from "../assets/icon/logoutArrow.png";
+import { RxCross1 } from "../components/common/Icons";
 const inter = Inter({ subsets: ["latin"] });
 
 // Removed Export For Using State
