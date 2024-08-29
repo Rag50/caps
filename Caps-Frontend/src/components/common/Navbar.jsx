@@ -372,7 +372,7 @@ export default function Navbar() {
         )}
 
         {loggedIn ? (
-          <div className="pt-40 h-full flex flex-col justify-end item-center py-4">
+          <div className="pt-36 h-full flex flex-col justify-end item-center">
             <div>
               <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
                 {userData ? userData.videomins : 5}
@@ -473,7 +473,7 @@ export default function Navbar() {
           />
         )}
         {/* <UploadVideoButton /> */}
-        <div className="mt-40 flex items-center justify-center space-x-2 p-2 rounded-full w-fit">
+        <div className={`${loggedIn ? "" : "pt-56"} flex items-center justify-center space-x-2 px-2 rounded-full w-fit`}>
           <div className="flex items-center space-x-2 bg-black p-1 rounded-full">
             <button
               className={`p-2 rounded-full ${theme === 'dark' ? 'bg-gray-600' : ''}`}

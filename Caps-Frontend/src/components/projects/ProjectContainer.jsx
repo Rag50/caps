@@ -366,7 +366,7 @@ const ProjectContainer = () => {
                         </div>
                       ))}
                 </div> */}
-                <div className="md:hidden h-20 fixed bottom-0 left-0 w-full -z-10">
+                <div className="md:hidden h-20 fixed bottom-0 left-0 w-full">
                   <div
                     style={{
                       opacity: "32%",
