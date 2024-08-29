@@ -86,7 +86,7 @@ const VideoWithSubtitles = ({
 
     setCurrentSubtitle(current ? current.value : "");
   };
-
+  console.log("currentSubtitle",currentSubtitle)
   return (
     <div style={{ position: "relative" }}>
       <div className="rounded-md">

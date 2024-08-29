@@ -95,7 +95,11 @@ function EditVideo() {
         ) : error ? (
           <p>{error}</p> // Show error if any
         ) : videoData ? (
+          <>
+          <div className="h-[32px]" ></div>
           <EditVideoPlayer videoData={videoData} />
+          </>
+          
         ) : (
           <p>No video data found.</p> // Fallback if no data is found
         )}

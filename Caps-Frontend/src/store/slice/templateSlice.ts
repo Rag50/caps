@@ -1,6 +1,5 @@
 const templateSlice = (set: any, get: any) => ({
   captionColors: [
-    
     { color: "#f44336" },
     { color: "#e91e62" },
     { color: "#9b27b0" },
@@ -19,7 +18,6 @@ const templateSlice = (set: any, get: any) => ({
     { color: "#795548" },
     { color: "#9E9E9E" },
     { color: "#607D8B" },
-    
   ],
   captionStyles: [
     {

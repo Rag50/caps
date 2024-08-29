@@ -205,7 +205,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     }
     let srtUrl = srt;
     // Show a loading toast
-    const loadingToast = toast.custom(<CustomToast />);
+    const loadingToastId = toast.custom(<CustomToast />, {
+      duration: Infinity,
+    });
     try {
       const response = await axios.post(
         "https://prod.capsaibackend.top/api/change-style",
@@ -235,17 +237,20 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
         "https://prod.capsaibackend.top"
       );
       inputVideo = playvid;
-      downloadMp4FileFromUrl(inputVideo);
+      await downloadMp4FileFromUrl(inputVideo);
+      toast.dismiss(loadingToastId);
       toast.custom(<SuccessToast />);
       setShowDone(true);
     } catch {
       console.error("Error customizing subtitles:");
       setShowWelcome(false);
-      toast.error("Failed to customize subtitles");
-      alert("Failed to customize subtitles");
+      const loadingToastId = toast.custom(<CustomToast />, {
+        id: loadingToastId,
+      });
+      // alert("Failed to customize subtitles");
     } finally {
       setShowWelcome(false);
-      toast.dismiss(loadingToast);
+      toast.dismiss(loadingToastId);
     }
   };
   const hadleUploadNewClick = async (event) => toast("Here is your toast.");
@@ -535,7 +540,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
           </div>
         </div>
       )} */}
-
+      {/* player */}
       <div className="flex relative w-full h-full justify-center  items-center">
         {displayColorPicker ? (
           <div style={{ position: "absolute", zIndex: "2" }}>
@@ -593,11 +598,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
 
           {/* made */}
 
-          <div className={`grid ${" md:grid-cols-2"} gap-3 items-center`}>
+          <div className={`grid ${" md:grid-cols-2"} gap-12 items-center`}>
             {/* <div className="absolute inset-0 flex items-center justify-center">
               <LottieAnimation />
             </div> */}
-            <div className="inline-flex justify-center md:justify-center">
+            <div className="inline-flex justify-center md:justify-end">
               <VideoWithSubtitles
                 videoUrl={inputVideo}
                 srtUrl={srt}
@@ -666,7 +671,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[360px] ">
+                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[350px] ">
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (

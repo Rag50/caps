@@ -44,12 +44,12 @@ export default function Footer() {
           >
             <Image src={theme == "light" ? SunF : Sun} className="h-7 w-7" />
           </button>
-          <button
+          {/* <button
             className={`p-2 rounded-full ${theme === 'system' ? 'bg-gray-600' : ''}`}
             onClick={() => setTheme('system')}
           >
             <Image src={theme == "light" ? DeskF : Desk} className="h-7 w-7" />
-          </button>
+          </button> */}
         </div>
       </div>
 

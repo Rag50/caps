@@ -32,6 +32,7 @@ import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
 import { useTheme } from "next-themes";
+import axios from "axios";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -138,6 +139,7 @@ const EditVideoPlayer = ({ videoData }) => {
     const yPosition = position.y;
     const font = selectedStyle;
     const uid = user?.uid;
+    let key = userData.key;
     let userdata;
     if (userData) {
       userdata = userData;
@@ -147,8 +149,11 @@ const EditVideoPlayer = ({ videoData }) => {
       return;
     }
     let srtUrl = videoData.srt;
-    // Show a loading toast
-    const loadingToast = toast.custom(<CustomToast />);
+    let inputVideo = videoData.videoUrl;
+    let transcriptions = video.transcriptions;
+    const loadingToastId = toast.custom(<CustomToast />, {
+      duration: Infinity,
+    });
     try {
       const response = await axios.post(
         "https://prod.capsaibackend.top/api/change-style",
@@ -178,17 +183,41 @@ const EditVideoPlayer = ({ videoData }) => {
         "https://prod.capsaibackend.top"
       );
       inputVideo = playvid;
-      downloadMp4FileFromUrl(inputVideo);
-      toast.custom(<SuccessToast />);
+
+      await downloadMp4FileFromUrl(inputVideo);
+
+      const loadingToastId = toast.custom(<CustomToast />, {
+        id: loadingToastId,
+      });
+      // toast.dismiss(loadingToastId);
+      // toast.custom(<SuccessToast />);
       setShowDone(true);
     } catch (e) {
       console.error("Error customizing subtitles:", e);
       setShowWelcome(false);
+      toast.dismiss(loadingToastId);
       toast.error("Failed to customize subtitles");
-      alert("Failed to customize subtitles");
     } finally {
       setShowWelcome(false);
-      toast.dismiss(loadingToast);
+      toast.dismiss(loadingToastId);
+    }
+  };
+  const downloadMp4FileFromUrl = async (url) => {
+    try {
+      const response = await fetch(url);
+      const mp4Data = await response.arrayBuffer();
+      const file = new Blob([mp4Data], { type: "video/mp4" });
+
+      const element = document.createElement("a");
+      element.href = URL.createObjectURL(file);
+      element.download = "video-" + Date.now() + ".mp4";
+
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    } catch (error) {
+      console.error("Error downloading the MP4 file:", error);
+      setShowWelcome(false);
     }
   };
   const PositionsliderValue = isMobile
@@ -350,8 +379,8 @@ const EditVideoPlayer = ({ videoData }) => {
               </Link>
             </div>
           </div>
-          <div className={`grid ${" md:grid-cols-2"} gap-3 items-center`}>
-            <div className="inline-flex justify-center md:justify-center">
+          <div className={`grid ${" md:grid-cols-2"} jsutify-center gap-12 items-center`}>
+            <div className="inline-flex justify-center md:justify-end">
               <VideoWithSubtitles
                 videoUrl={videoData.videoUrl}
                 srtUrl={videoData.srt}
@@ -416,15 +445,14 @@ const EditVideoPlayer = ({ videoData }) => {
                         <button onClick={() => handelExportType(false)}>
                           <Image
                             src={DownloadIconAsset}
-                            width={50}
-                            height={50}
+                            className="w-full h-full"
                           />
                         </button>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 overflow-y-scroll dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[360px]">
+                <div className="gap-2 overflow-y-scroll dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[340px] md:w-[360px]">
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (
@@ -542,6 +570,7 @@ const EditVideoPlayer = ({ videoData }) => {
                 </div>
               </>
             }
+            <div className="h-[90px] w-full "></div>
           </div>
         </div>
       </div>
