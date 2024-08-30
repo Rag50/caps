@@ -249,7 +249,7 @@ const ProjectContainer = () => {
 
           {videos.length === 0 ? (
             <>
-              <div class=" w-[332px] h-[308px] rounded-[14px] border-[1px] border-[#D5D5D5] bg-[#FFFFFF] dark:bg-[#29292B] shadow-md p-5 z-50 mt-[10px]">
+              <div class="md:hidden w-[332px] h-[308px] rounded-[14px] border-[1px] border-[#D5D5D5] bg-[#FFFFFF] dark:bg-[#29292B] shadow-md p-5 z-50 mt-[10px]">
                 <div className=" flex flex-col items-center">
                   <Image src={folderIcon} width={100} height={90} />
                   <div className="flex flex-col items-center mt-5 w-full">

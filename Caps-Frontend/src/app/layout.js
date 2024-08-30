@@ -152,7 +152,10 @@ export default function RootLayout({ children, pageProps }) {
           }}
         ></script>
       </head>
-      <body className={`${inter.className} min-h-screen dark:bg-[#121214]`} key={refresh}>
+      <body
+        className={`${inter.className} min-h-screen dark:bg-[#121214]`}
+        key={refresh}
+      >
         <div className="animation-container"></div>
         <ThemeProvider attribute="class">
           <SessionProvider session={pageProps?.session}>

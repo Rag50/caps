@@ -109,13 +109,17 @@ export default function Navbar() {
 
   const [anchor, setAnchor] = useState(null);
 
-  const handleClickLogoutBtn = useCallback(
-    (event) => {
-      setAnchor(anchor ? null : event.currentTarget);
-    },
-    [anchor]
-  );
-
+  // const handleClickLogoutBtn = useCallback(
+  //   (event) => {
+  //     console.log(event);
+  //     setAnchor(anchor ? null : event.currentTarget);
+  //   },
+  //   [anchor]
+  // );
+  const handleClickLogoutBtn = (event) => {
+    setOpen(!open);
+    setAnchor(event.currentTarget);
+  };
   // const open = Boolean(anchor);
   const id = open ? "simple-popup" : undefined;
 
@@ -176,7 +180,7 @@ export default function Navbar() {
                     )}
                   </div>
 
-                  <IoIosArrowDown className=" text-stone-600" />
+                  <IoIosArrowDown className=" text-stone-600"  onClick={handleClickLogoutBtn} />
                 </div>
                 <BasePopup id={id} open={open} anchor={anchor}>
                   <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">

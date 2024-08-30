@@ -16,46 +16,55 @@ export default function Hero() {
   return (
     <div>
       <div className="flex justify-center">
-        <div
-          className="bg-pink-100 py-1 px-6 rounded-l-full rounded-r-full overflow-hidden relative"
-          style={{ width: "300px" }}
-        >
-          <div
-            className=" flex"
-            style={{
-              animation: "slide 10s linear infinite",
-              whiteSpace: "nowrap",
-            }}
-          >
-            <div
-              className="w-fit bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
-              style={{
-                display: "inline-block",
-                fontFamily: "Anton, sans-serif",
-              }}
-            >
-              #made by GenZ for GenZ creators #made by GenZ for GenZ creators
-            </div>
-          </div>
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, white 0%, rgba(255,255,255,0) 10%, rgba(255,255,255,0) 90%, white 100%)",
-            }}
-          ></div>
-        </div>
-        <style jsx>{`
-          @keyframes slide {
-            0% {
-              transform: translateX(0%);
-            }
-            100% {
-              transform: translateX(-50%);
-            }
-          }
-        `}</style>
+  <div
+    className="bg-pink-100 py-1 px-6 rounded-l-full rounded-r-full overflow-hidden relative"
+    style={{ width: '300px' }}
+  >
+    <div className="text-slider flex">
+      <div className="gradient-text">
+        #made by GenZ for GenZ creators #made by GenZ for GenZ creators
       </div>
+    </div>
+    <div className="absolute inset-0 pointer-events-none overlay"></div>
+  </div>
+  <style jsx>{`
+    @keyframes slide {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .header-container {
+      background-image: url("https://res.cloudinary.com/dczcbvfux/image/upload/v1...");
+    }
+
+    .text-slider {
+      animation: slide 10s linear infinite;
+      white-space: nowrap;
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, #d100d5, #ff9820, #ff371e);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-family: Anton, sans-serif;
+    }
+
+    .overlay {
+      background: linear-gradient(
+        to right,
+        white 0%,
+        rgba(255, 255, 255, 0) 10%,
+        rgba(255, 255, 255, 0) 90%,
+        white 100%
+      );
+    }
+  `}</style>
+</div>
+
 
       <div className="mt-5 ">
         <h1
@@ -98,14 +107,18 @@ export default function Hero() {
 
           <div
             className="flex w-[255px] h-[56px] justify-center items-center py-4 px-9 rounded-full"
-            style={(theme === "dark") ? {
-              background: "#FFFFFF08",
-              boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-              border: "1px solid #373739"
-            } : {
-              background: "#1F1F1F",
-              boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-            }}
+            style={
+              theme === "dark"
+                ? {
+                    background: "#FFFFFF08",
+                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                    border: "1px solid #373739",
+                  }
+                : {
+                    background: "#1F1F1F",
+                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                  }
+            }
           >
             <div className="">
               <Lottie
