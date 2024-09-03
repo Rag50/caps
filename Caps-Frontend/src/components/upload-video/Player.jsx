@@ -210,7 +210,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     });
     try {
       const response = await axios.post(
-        "https://prod.capsaibackend.top/api/change-style",
+        "https://captioncraftbackend.lol/api/change-style",
         {
           inputVideo,
           Fontsize,
@@ -234,7 +234,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       console.log(" setShowWelcome(true)", showWelcome);
       let playvid = vid.replace(
         "http://localhost:3000",
-        "https://prod.capsaibackend.top"
+        "https://captioncraftbackend.lol"
       );
       inputVideo = playvid;
       await downloadMp4FileFromUrl(inputVideo);
