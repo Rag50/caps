@@ -135,52 +135,90 @@ export default function Navbar() {
               alt="Image"
             />
           </Link>
-          <div className="hidden md:flex md:gap-12 md:items-center">
-            <Link href="/pricing" className="text-secondary dark:text-[#EDEDED]">
+          <div className="hidden md:flex md:gap-10 md:items-center">
+            <Link
+              href="/pricing"
+              className="text-secondary dark:text-[#EDEDED]"
+            >
               Pricing
             </Link>
             {loggedIn ? (
               <>
-                <Link href="/projects" className="text-secondary dark:text-[#EDEDED]">
+                <Link
+                  href="/projects"
+                  className="text-secondary dark:text-[#EDEDED]"
+                >
                   My Projects
                 </Link>
-                <Link href="/feedback" className="text-secondary dark:text-[#EDEDED]">
+                <Link
+                  href="/feedback"
+                  className="text-secondary dark:text-[#EDEDED]"
+                >
                   Feedback
                 </Link>
-
-                <div
-                  className=" flex items-center gap-2 border border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer"
-                  onClick={handleClickLogoutBtn}
-                >
-                  <div className="flex items-center">
-                    {userData ? (
-                      <div className="px-1">
-                        <Image
-                          width={25}
-                          height={25}
-                          src={userData.image}
-                          alt="edit"
-                          className="rounded-full object-cover"
-                        />
-                      </div>
-                    ) : (
-                      <div className="font-semibold py-1 px-2 text-white rounded-full">
-                        <h1>C</h1>
-                      </div>
-                    )}
-                    {userData && (
-                      <div
-                        className={`font-semibold px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
-                          ? "text-[#3FB81B] bg-[#E8FFE7]"
-                          : "text-[#FFFFFF] bg-[#D100D5]"
+                <div className="flex gap-5 justify-center items-center">
+                  <div
+                    className=" flex items-center gap-2 border border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer"
+                    onClick={handleClickLogoutBtn}
+                  >
+                    <div className="flex items-center">
+                      {userData ? (
+                        <div className="px-1">
+                          <Image
+                            width={25}
+                            height={25}
+                            src={userData.image}
+                            alt="edit"
+                            className="rounded-full object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="font-semibold py-1 px-2 text-white rounded-full">
+                          <h1>C</h1>
+                        </div>
+                      )}
+                      {userData && (
+                        <div
+                          className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
+                            userData.usertype === "free"
+                              ? "text-[#3FB81B] bg-[#E8FFE7]"
+                              : "text-[#FFFFFF] bg-[#D100D5]"
                           }`}
-                      >
-                        {userData.usertype === "free" ? "Free" : "Premium"}
-                      </div>
-                    )}
-                  </div>
+                        >
+                          {userData.usertype === "free" ? "Free" : "Premium"}
+                        </div>
+                      )}
+                    </div>
 
-                  <IoIosArrowDown className=" text-stone-600"  onClick={handleClickLogoutBtn} />
+                    <IoIosArrowDown
+                      className=" text-stone-600"
+                      onClick={handleClickLogoutBtn}
+                    />
+                  </div>
+                  <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
+                    <button
+                      className={`p-1 rounded-full  ${
+                        theme === "dark" ? "bg-gray-600" : ""
+                      }`}
+                      onClick={() => setTheme("dark")}
+                    >
+                      <Image
+                        src={theme == "light" ? MoonF : Moon}
+                        className="h-6 w-6 "
+                      />
+                    </button>
+                    <button
+                      className={`p-1 rounded-full ${
+                        theme === "light" ? "bg-[#000000]" : ""
+                      }`}
+                      onClick={() => setTheme("light")}
+                    >
+                      <Image
+                        src={theme == "dark" ? SunF : Sun}
+                        className="h-6 w-6"
+                      />
+                    </button>
+                  </div>
                 </div>
                 <BasePopup id={id} open={open} anchor={anchor}>
                   <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
@@ -189,28 +227,32 @@ export default function Navbar() {
                         <span className="font-semibold mr-2 text-stone-800 dark:text-stone-100">
                           {userData ? userData.videomins : 5}
                         </span>
-                        <span className="text-stone-600 dark:text-stone-300">mins remaining</span>
+                        <span className="text-stone-600 dark:text-stone-300">
+                          mins remaining
+                        </span>
                       </div>
                       {userData?.usertype === "free" ? (
                         <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
                           <div
-                            className={`h-2 rounded-full ${userData
-                              ? userData.videomins <= 2
-                                ? "bg-red-500"
+                            className={`h-2 rounded-full ${
+                              userData
+                                ? userData.videomins <= 2
+                                  ? "bg-red-500"
+                                  : "bg-[#00BE13]"
                                 : "bg-[#00BE13]"
-                              : "bg-[#00BE13]"
-                              }`}
+                            }`}
                             style={{
-                              width: `${userData
-                                ? userData.videomins === 0
-                                  ? 0
-                                  : userData.videomins <= 1
+                              width: `${
+                                userData
+                                  ? userData.videomins === 0
+                                    ? 0
+                                    : userData.videomins <= 1
                                     ? 33 * userData.videomins
                                     : userData.videomins <= 2
-                                      ? 33 + 33 * (userData.videomins - 1)
-                                      : 66 + 34 * (userData.videomins - 2)
-                                : 0
-                                }%`,
+                                    ? 33 + 33 * (userData.videomins - 1)
+                                    : 66 + 34 * (userData.videomins - 2)
+                                  : 0
+                              }%`,
                             }}
                           ></div>
                         </div>
@@ -222,7 +264,9 @@ export default function Navbar() {
                                 userData?.videomins
                               )}`}
                               style={{
-                                width: `${getDynamicWidth(userData?.videomins)}%`,
+                                width: `${getDynamicWidth(
+                                  userData?.videomins
+                                )}%`,
                               }}
                             ></div>
                           </div>
@@ -243,17 +287,48 @@ export default function Navbar() {
             ) : (
               <>
                 {" "}
-                <Link href="/#features" className="text-secondary dark:text-[#EDEDED]">
+                <Link
+                  href="/#features"
+                  className="text-secondary dark:text-[#EDEDED]"
+                >
                   Features
                 </Link>
-                <div className="flex gap-5">
+                <div className="flex gap-5 justify-center items-center">
                   <Button
                     name={"Get Started"}
-                    buttonColor={(theme === "dark") ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]" : "bg-black"}
+                    buttonColor={
+                      theme === "dark"
+                        ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                        : "bg-black"
+                    }
                     onClick={() => router.push("/login")}
                   >
                     {" "}
                   </Button>
+                  <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
+                    <button
+                      className={`p-1 rounded-full  ${
+                        theme === "dark" ? "bg-gray-600" : ""
+                      }`}
+                      onClick={() => setTheme("dark")}
+                    >
+                      <Image
+                        src={theme == "light" ? MoonF : Moon}
+                        className="h-6 w-6 "
+                      />
+                    </button>
+                    <button
+                      className={`p-1 rounded-full ${
+                        theme === "light" ? "bg-[#000000]" : ""
+                      }`}
+                      onClick={() => setTheme("light")}
+                    >
+                      <Image
+                        src={theme == "dark" ? SunF : Sun}
+                        className="h-6 w-6"
+                      />
+                    </button>
+                  </div>
                 </div>
               </>
             )}
@@ -277,11 +352,15 @@ export default function Navbar() {
           </button>
         </div>
       )} */}
-        <div className="flex justify-between items-center md:hidden border-b w-full px-5 py-[10px]">
-          {(routeText === "" || pathname === "/upload-video") ? (
+        <div className="flex justify-between items-center md:hidden border-b border-[#48484C] w-full px-5 py-[10px]">
+          {routeText === "" || pathname === "/upload-video" ? (
             <>
               <Link href="/" className="">
-                <Image width={100} src={(theme === "dark") ? logoDark : logo} alt="Image" />
+                <Image
+                  width={100}
+                  src={theme === "dark" ? logoDark : logo}
+                  alt="Image"
+                />
               </Link>
               <button
                 onClick={() => setOpen((prev) => !prev)}
@@ -313,8 +392,16 @@ export default function Navbar() {
               >
                 <IoMenu />
               </button>
-              <p className="text-2xl" style={{ fontFamily: "Anton" }}>{routeText}</p>
-              <Link href="/feedback"><Image src={require("./chat-icon.svg")} width={24} style={{ filter: (theme === "dark") ? "invert(1)" : "" }} /></Link>
+              <p className="text-2xl" style={{ fontFamily: "Anton" }}>
+                {routeText}
+              </p>
+              <Link href="/feedback">
+                <Image
+                  src={require("./chat-icon.svg")}
+                  width={24}
+                  style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                />
+              </Link>
             </>
           )}
         </div>
@@ -336,7 +423,12 @@ export default function Navbar() {
       >
         <div className="text-black flex justify-between items-center">
           <Link href="/" className=" ">
-            <Image width={150} height={60} src={(theme === "dark") ? logoDark : logo} alt="Image" />
+            <Image
+              width={150}
+              height={60}
+              src={theme === "dark" ? logoDark : logo}
+              alt="Image"
+            />
           </Link>
           <button
             onClick={() => setOpen(false)}
@@ -344,7 +436,10 @@ export default function Navbar() {
           >
             <RxCross1
               className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white bg-[#F9F9F9] dark:bg-[#FFFFFF0F] border-[#F4F4F4] dark:border-1 dark:border-[#29292B] rounded-lg"
-              style={{ boxShadow: (theme === "dark") ? "-13px 8px 18px 0px #FFFFFF29 inset" : "" }}
+              style={{
+                boxShadow:
+                  theme === "dark" ? "-13px 8px 18px 0px #FFFFFF29 inset" : "",
+              }}
             />
           </button>
         </div>
@@ -381,28 +476,32 @@ export default function Navbar() {
               <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
                 {userData ? userData.videomins : 5}
               </span>
-              <span className="text-stone-600 dark:text-[#EDEDED]">mins remaining</span>
+              <span className="text-stone-600 dark:text-[#EDEDED]">
+                mins remaining
+              </span>
             </div>
             {userData?.usertype === "free" ? (
               <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
                 <div
-                  className={`h-2 rounded-full${userData
-                    ? userData.videomins <= 2
-                      ? "bg-red-500"
+                  className={`h-2 rounded-full${
+                    userData
+                      ? userData.videomins <= 2
+                        ? "bg-red-500"
+                        : "bg-[#00BE13]"
                       : "bg-[#00BE13]"
-                    : "bg-[#00BE13]"
-                    }`}
+                  }`}
                   style={{
-                    width: `${userData
-                      ? userData.videomins === 0
-                        ? 0
-                        : userData.videomins <= 1
+                    width: `${
+                      userData
+                        ? userData.videomins === 0
+                          ? 0
+                          : userData.videomins <= 1
                           ? 33 * userData.videomins
                           : userData.videomins <= 2
-                            ? 33 + 33 * (userData.videomins - 1)
-                            : 66 + 34 * (userData.videomins - 2)
-                      : 0
-                      }%`,
+                          ? 33 + 33 * (userData.videomins - 1)
+                          : 66 + 34 * (userData.videomins - 2)
+                        : 0
+                    }%`,
                   }}
                 ></div>
               </div>
@@ -439,10 +538,11 @@ export default function Navbar() {
                 )}
                 {userData && (
                   <div
-                    className={`font-semibold px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
-                      ? "text-[#3FB81B] bg-[#E8FFE7]"
-                      : "text-[#FFFFFF] bg-[#D100D5]"
-                      }`}
+                    className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
+                      userData.usertype === "free"
+                        ? "text-[#3FB81B] bg-[#E8FFE7]"
+                        : "text-[#FFFFFF] bg-[#D100D5]"
+                    }`}
                   >
                     {userData.usertype === "free" ? "Free" : "Premium"}
                   </div>
@@ -453,15 +553,18 @@ export default function Navbar() {
                 className=" space-x-1 flex items-center gap-1 cursor-pointer"
                 onClick={handleLogout}
               >
-                <p className=" text-stone-700 dark:text-white font-medium">Logout</p>
-                <Image src={logoutArrow} alt="Logout" style={{ filter: (theme === "dark") ? "invert(1)" : "" }} />
+                <p className=" text-stone-700 dark:text-white font-medium">
+                  Logout
+                </p>
+                <Image
+                  src={logoutArrow}
+                  alt="Logout"
+                  style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                />
               </Link>
             </div>
             <div className="mt-5 space-x-3 text-[12px]">
-              <Link
-                href="/terms-conditions"
-                className=" text-[#72727] "
-              >
+              <Link href="/terms-conditions" className=" text-[#72727] ">
                 Terms & Conditions
               </Link>
               <Link href="/privacy-policy" className=" text-[#72727] ">
@@ -472,22 +575,37 @@ export default function Navbar() {
         ) : (
           <Button
             name={"Get Started"}
-            buttonColor={(theme === "dark") ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]" : "bg-black"}
+            buttonColor={
+              theme === "dark"
+                ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                : "bg-black"
+            }
             onClick={() => router.push("/login")}
           />
         )}
         {/* <UploadVideoButton /> */}
-        <div className={`${loggedIn ? "" : "pt-56"} flex items-center justify-center space-x-2 px-2 rounded-full w-fit`}>
+        <div
+          className={`${
+            loggedIn ? "" : "pt-56"
+          } flex items-center justify-center space-x-2 px-2 rounded-full w-fit`}
+        >
           <div className="flex items-center space-x-2 bg-black p-1 rounded-full">
             <button
-              className={`p-2 rounded-full ${theme === 'dark' ? 'bg-gray-600' : ''}`}
-              onClick={() => setTheme('dark')}
+              className={`p-2 rounded-full ${
+                theme === "dark" ? "bg-gray-600" : ""
+              }`}
+              onClick={() => setTheme("dark")}
             >
-              <Image src={theme === "light" ? MoonF : Moon} className="h-5 w-5" />
+              <Image
+                src={theme === "light" ? MoonF : Moon}
+                className="h-5 w-5"
+              />
             </button>
             <button
-              className={`p-2 rounded-full ${theme === 'light' ? 'bg-gray-600' : ''}`}
-              onClick={() => setTheme('light')}
+              className={`p-2 rounded-full ${
+                theme === "light" ? "bg-gray-600" : ""
+              }`}
+              onClick={() => setTheme("light")}
             >
               <Image src={theme === "light" ? SunF : Sun} className="h-5 w-5" />
             </button>
@@ -544,10 +662,11 @@ const PopupBody = styled("div")(
   border-radius: 8px;
   border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
   background-color: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-  box-shadow: ${theme.palette.mode === "dark"
+  box-shadow: ${
+    theme.palette.mode === "dark"
       ? `0px 4px 8px rgb(0 0 0 / 0.7)`
       : `0px 4px 8px rgb(0 0 0 / 0.1)`
-    };
+  };
   font-family: 'IBM Plex Sans', sans-serif;
   font-weight: 500;
   font-size: 0.875rem;
@@ -568,10 +687,11 @@ const ButtonComponent = styled("button")(
   transition: all 150ms ease;
   cursor: pointer;
   border: 1px solid ${blue[500]};
-  box-shadow: 0 2px 4px ${theme.palette.mode === "dark"
+  box-shadow: 0 2px 4px ${
+    theme.palette.mode === "dark"
       ? "rgba(0, 0, 0, 0.5)"
       : "rgba(0, 127, 255, 0.5)"
-    }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
+  }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
 
   &:hover {
     background-color: ${blue[600]};
@@ -583,7 +703,8 @@ const ButtonComponent = styled("button")(
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 4px ${theme.palette.mode === "dark" ? blue[300] : blue[200]
+    box-shadow: 0 0 0 4px ${
+      theme.palette.mode === "dark" ? blue[300] : blue[200]
     };
     outline: none;
   }

@@ -29,7 +29,7 @@ export default function Footer() {
         Add some AI vibe to your reel
       </h1>
 
-      <div className="flex items-center justify-center space-x-2 p-2  rounded-full">
+      {/* <div className="flex items-center justify-center space-x-2 p-2  rounded-full">
         <span className="text-white font-medium cursor-pointer">Preferences</span>
         <div className="flex items-center space-x-2 bg-black p-1 rounded-full">
           <button
@@ -44,14 +44,14 @@ export default function Footer() {
           >
             <Image src={theme == "light" ? SunF : Sun} className="h-7 w-7" />
           </button>
-          {/* <button
+          <button
             className={`p-2 rounded-full ${theme === 'system' ? 'bg-gray-600' : ''}`}
             onClick={() => setTheme('system')}
           >
             <Image src={theme == "light" ? DeskF : Desk} className="h-7 w-7" />
-          </button> */}
+          </button>
         </div>
-      </div>
+      </div> */}
 
       <div className="flex justify-center items-center gap-5">
         <IconButton>

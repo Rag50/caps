@@ -9,13 +9,12 @@ const VideoWithSubtitles = ({
   videoUrl,
   srtUrl,
   style,
-  color,
+  selectedfontcolor,
   captions,
   position,
   fontsize,
   onProgress,
 }) => {
-  // const [subtitles, setSubtitles] = useState(captions);
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
@@ -43,7 +42,7 @@ const VideoWithSubtitles = ({
         playedSeconds >= formatTimeToSeconds(sub.timeStart) &&
         playedSeconds <= formatTimeToSeconds(sub.timeEnd)
     );
-
+    onProgress(playedSeconds);
     setCurrentSubtitle(current ? current.value : "");
   };
 
@@ -52,11 +51,11 @@ const VideoWithSubtitles = ({
     const currentTime = playerRef.current
       ? playerRef.current.getCurrentTime()
       : 0;
-    onProgress(currentTime);
+    console.log("currentTime viudep", currentTime);
+    
     updateCurrentSubtitle(currentTime);
   }, [captions]);
 
-  console.log("setCurrentSubtitle", currentSubtitle);
   return (
     <div style={{ position: "relative" }}>
       <div className="rounded-md">
@@ -76,11 +75,10 @@ const VideoWithSubtitles = ({
           ...style,
           position: "absolute",
           bottom: position.y,
-          color: color,
           fontSize: fontsize,
+          color: selectedfontcolor || style.color,
           left: "50%",
           transform: "translateX(-50%)",
-          color: color,
           textAlign: "center",
           padding: "0 10px",
         }}

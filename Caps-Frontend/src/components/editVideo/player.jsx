@@ -4,12 +4,13 @@ import Link from "next/link";
 import foldericon from "../../assets/icon/folderImage.png";
 import iIcon from "../../assets/icon/iIcon.png";
 import { IoClose } from "react-icons/io5";
-import DownloadIcon from "@/icons/DownloadIcon";
+import { ChromePicker } from "react-color";
 import Image from "next/image";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 import videoIcon from "../../assets/video/video-icon.png";
 import VideoWithSubtitles from "./VideoWithSubtitles";
 import flexi from "../../assets/video/fontsImages/1.png";
+import flare from "../../assets/video/fontsImages/1.png";
 import solar from "../../assets/video/fontsImages/2.png";
 import glitz from "../../assets/video/fontsImages/3.png";
 import glow from "../../assets/video/fontsImages/4.png";
@@ -21,6 +22,10 @@ import drips from "../../assets/video/fontsImages/9.png";
 import sunny from "../../assets/video/fontsImages/10.png";
 import anime from "../../assets/video/fontsImages/11.png";
 import rgal from "../../assets/video/fontsImages/12.png";
+import chill from "../../assets/video/fontsImages/12.png";
+import VIBES from "../../assets/video/fontsImages/10.png";
+import Galaxy from "../../assets/video/fontsImages/7.png";
+import CREAM from "../../assets/video/fontsImages/9.png";
 import rgbImage from "../../assets/video/rgb.png";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import useUserData from "@/hooks/useUserData";
@@ -65,20 +70,19 @@ const EditVideoPlayer = ({ videoData }) => {
   const [styleoption, setstyleoption] = useState(
     sessionStorage.getItem("styleoption") || addoptionsStyle[0]
   );
-  const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 110 });
-  const [Fontsize, setFontsize] = useState(isMobile ? 24 : 20);
+  const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 140 });
+  const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
-  const [selectedFont, setSelectedFont] = useState(null);
-  const [color, setColor] = useState("#ffffff");
+  const [selectedfontcolor, setselectedfontcolor] = useState(null);
   const [selectedStyle, setSelectedStyle] = useState({
-    color: "#FFF",
+    color: "#FFE23B",
     textShadow:
-      "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-    fontFamily: "Dela Gothic One",
-    fontSize: "36px",
+      "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
+    fontFamily: "Bangers",
+    fontSize: "24px", // Updated font size
     fontStyle: "normal",
-    fontWeight: 400,
+    fontWeight: "400",
     lineHeight: "normal",
   });
   const [showWelcome, setShowWelcome] = useState(false);
@@ -97,14 +101,16 @@ const EditVideoPlayer = ({ videoData }) => {
   };
   const handleColorChange = (color) => {
     // console.log(color, "set color");
-    setColor(color);
+    setselectedfontcolor(color);
   };
   const handleClickd = () => {
+    
     setDisplayColorPicker(!displayColorPicker);
   };
-  //   const handleChangeComplete = (color) => {
-  //     handleColorChange(color.hex);
-  //   };
+  const handleChangeComplete = (color) => {
+   
+    handleColorChange(color.hex);
+  };
   const handleClose = () => {
     setDisplayColorPicker(false);
   };
@@ -236,6 +242,11 @@ const EditVideoPlayer = ({ videoData }) => {
     sunny,
     anime,
     rgal,
+    // flare,
+    // chill,
+    // VIBES,
+    // Galaxy,
+    // CREAM
   ];
 
   const handleFontClick = (index) => {
@@ -244,6 +255,7 @@ const EditVideoPlayer = ({ videoData }) => {
     )?.style;
     console.log("Selected Style:", style);
     setSelectedStyle(style);
+    setselectedfontcolor(null);
     // console.log(style);
   };
   const handleSliderChange = (axis, event) => {
@@ -332,7 +344,10 @@ const EditVideoPlayer = ({ videoData }) => {
               }}
               onClick={handleClose}
             />
-            <ChromePicker color={color} onChange={handleChangeComplete} />
+            <ChromePicker
+              color={selectedfontcolor}
+              onChange={handleChangeComplete}
+            />
           </div>
         ) : null}
 
@@ -379,17 +394,20 @@ const EditVideoPlayer = ({ videoData }) => {
               </Link>
             </div>
           </div>
-          <div className={`grid ${" md:grid-cols-2"} jsutify-center gap-12 items-center`}>
+          <div
+            className={`grid ${" md:grid-cols-2"} jsutify-center gap-12 items-center`}
+          >
             <div className="inline-flex justify-center md:justify-end">
               <VideoWithSubtitles
                 videoUrl={videoData.videoUrl}
                 srtUrl={videoData.srt}
                 captions={captions}
                 style={selectedStyle}
-                color={color}
+                selectedfontcolor={selectedfontcolor}
                 position={position}
                 fontsize={Fontsize}
                 onProgress={(currentTime) => {
+                  console.log("currentTime",currentTime)
                   setCurrentCaption(currentTime);
                   setCurrentTime(currentTime);
                 }}
@@ -400,7 +418,7 @@ const EditVideoPlayer = ({ videoData }) => {
                 {/* bottomappbar */}
                 <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
                   {/* Gradient */}
-                  <div className="h-[5.5rem] fixed bottom-0 left-0 w-full -z-10">
+                  {/* <div className="h-[5.5rem] fixed bottom-0 left-0 w-full -z-10">
                     <div
                       style={{
                         opacity: "32%",
@@ -416,7 +434,7 @@ const EditVideoPlayer = ({ videoData }) => {
                         filter: "blur(4px)",
                       }}
                     />
-                  </div>
+                  </div> */}
 
                   <div className="bg-white dark:bg-[#121214] h-17 flex justify-center items-center shadow-lg py-4">
                     <div className="w-[350px] flex gap-4">
@@ -438,17 +456,19 @@ const EditVideoPlayer = ({ videoData }) => {
                           </div>
                         ))}
                       </div>
-                      <div
-                        className="flex justify-center items-center m-1 py-2 px-7 bg-black rounded-[22px]"
-                        style={{ filter: theme === "dark" ? "invert(1)" : "" }}
-                      >
-                        <button onClick={() => handelExportType(false)}>
+                      <button onClick={() => handelExportType(false)}>
+                        <div
+                          className="flex justify-center items-center py-3 px-6 bg-black rounded-[30px]"
+                          style={{
+                            filter: theme === "dark" ? "invert(1)" : "",
+                          }}
+                        >
                           <Image
                             src={DownloadIconAsset}
-                            className="w-full h-full"
+                            className="w-[26px] h-[32px] object-fill"
                           />
-                        </button>
-                      </div>
+                        </div>{" "}
+                      </button>
                     </div>
                   </div>
                 </div>

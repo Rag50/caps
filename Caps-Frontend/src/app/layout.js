@@ -157,7 +157,7 @@ export default function RootLayout({ children, pageProps }) {
         key={refresh}
       >
         <div className="animation-container"></div>
-        <ThemeProvider attribute="class">
+        <ThemeProvider attribute="class" defaultTheme="light">
           <SessionProvider session={pageProps?.session}>
             <sidebarContext.Provider
               value={{
@@ -361,7 +361,7 @@ export default function RootLayout({ children, pageProps }) {
               {/* {loggedIn ? <Adpopup /> : <div></div>} */}
               <Navbar />
               <div className="">
-                <div className="w-full h-1px bg-[#f0f0f0f]"></div>
+                <div className="w-full h-1px bg-[#29292B]"></div>
               </div>
               {children}
             </sidebarContext.Provider>

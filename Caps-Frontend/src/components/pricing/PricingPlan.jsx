@@ -5,8 +5,15 @@ import axios from "axios";
 import Image from "next/image";
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
-import { app } from '../../utils/firebaseConfig';
-import { addDoc, collection, doc, getFirestore, orderBy, updateDoc } from "firebase/firestore";
+import { app } from "../../utils/firebaseConfig";
+import {
+  addDoc,
+  collection,
+  doc,
+  getFirestore,
+  orderBy,
+  updateDoc,
+} from "firebase/firestore";
 import { useTheme } from "next-themes";
 
 const PricingPlan = ({ plandata }) => {
@@ -157,7 +164,9 @@ const PricingPlan = ({ plandata }) => {
           <div className="flex flex-col gap-[17px]">
             <div className="flex flex-col gap-3">
               <div className=" flex flex-col gap-5">
-                <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">{currentPlan.plan}</div>
+                <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
+                  {currentPlan.plan}
+                </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
                   <span className=" font-semibold text-[14px]">
                     Rs{"  "}
@@ -179,13 +188,9 @@ const PricingPlan = ({ plandata }) => {
                 onChange={onslideChange}
                 SliderIndex={theme === "dark" ? true : false}
               />
-              <div className="flex gap-5 -mt-[13px] justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]" >
-                <div>
-                  min Rs 29
-                </div>
-                <div className="text-center">
-                  max Rs 1,299
-                </div>
+              <div className="flex gap-5 -mt-[13px] justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
+                <div>min Rs 29</div>
+                <div className="text-center">max Rs 1,299</div>
               </div>
             </div>
           </div>
@@ -206,7 +211,13 @@ const PricingPlan = ({ plandata }) => {
           </div>
 
           <div className="w-full py-2">
-            <Image src={(theme === "dark") ? require("./plan-highlights-dark.svg") : require("./plan-highlights.svg")} />
+            <Image
+              src={
+                theme === "dark"
+                  ? require("./plan-highlights-dark.svg")
+                  : require("./plan-highlights.svg")
+              }
+            />
           </div>
 
           <div className="">
@@ -216,8 +227,12 @@ const PricingPlan = ({ plandata }) => {
                   key={index}
                   className="flex items-center gap-[10px] px-2 rounded-md"
                   style={{
-                    background: (index === 0 && theme === "dark") ? "#29292B" :
-                      (index === 0) ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)" : ""
+                    background:
+                      index === 0 && theme === "dark"
+                        ? "#29292B"
+                        : index === 0
+                        ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
+                        : "",
                   }}
                 >
                   <div>
@@ -225,10 +240,11 @@ const PricingPlan = ({ plandata }) => {
                   </div>
                   <div>
                     <span
-                      className={`text-base ${type === "Information"
-                        ? "text-[#A8A8A8] dark:text-[#9898A8]"
-                        : "text-[#6B6B6B] dark:text-[#757575]"
-                        } ${index === 0 ? "text-black dark:text-white" : ""}`}
+                      className={`text-base ${
+                        type === "Information"
+                          ? "text-[#A8A8A8] dark:text-[#9898A8]"
+                          : "text-[#6B6B6B] dark:text-[#757575]"
+                      } ${index === 0 ? "text-black dark:text-white" : ""}`}
                     >
                       {index === 0 ? (
                         <>
@@ -237,8 +253,25 @@ const PricingPlan = ({ plandata }) => {
                           </span>{" "}
                           {feature.split(" ").slice(1).join(" ")}
                         </>
+                      ) : index === 1 ? (
+                        <>
+                          <div className="dark:text-[#C1C1D5] text-[#6B6B6B]">
+                            {feature.split(/(\d+)/).map((part, idx) =>
+                              /\d+/.test(part) ? (
+                                <span
+                                  key={idx}
+                                  className="font-semibold text-lg "
+                                >
+                                  {part}
+                                </span>
+                              ) : (
+                                part
+                              )
+                            )}
+                          </div>
+                        </>
                       ) : (
-                        feature
+                        <div className="dark:text-[#C1C1D5] text-[#6B6B6B]">{feature}</div>
                       )}
                     </span>
                   </div>

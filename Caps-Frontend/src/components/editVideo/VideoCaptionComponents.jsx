@@ -44,7 +44,6 @@ const VideoCaptionComponents = ({
 
   const timeStart = convertTimeFormat(item.timeStart);
   const timeEnd = convertTimeFormat(item.timeEnd);
-  console.log(currentTime)
   const isActive = currentTime >= timeStart && currentTime <= timeEnd;
 
   console.log("isActive", isActive);

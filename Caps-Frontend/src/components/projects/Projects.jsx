@@ -27,12 +27,14 @@ const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
 
       <div className="flex  mt-[8px]  flex-col ">
         <div className="flex flex-row justify-between items-center">
-          <div className="text-gray-800 dark:text-white text-[14px]">Always at the...</div>
+          <div className="text-gray-800 dark:text-white text-[14px]">
+            Always at the...
+          </div>
           <div className="relative inline-block text-left">
             <button
               onClick={toggleDropdown}
               className=" rounded-full hover:bg-gray-200 focus:outline-none"
-              style={(theme === "dark") ? { filter: "invert(1)" } : {}}
+              style={theme === "dark" ? { filter: "invert(1)" } : {}}
             >
               <Image src={doticon} alt="dot icon" className="" />
             </button>
@@ -56,10 +58,7 @@ const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
                   {/* className="flex items-center px-4 py-2 w-full text-sm text-gray-700 hover:bg-gray-100" */}
                   <div className="border-t border-gray-200" />
                   <Link href="/projects">
-                    <button
-
-                      className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
-                    >
+                    <button className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded">
                       <Image
                         src={exporticon}
                         alt="dot icon"
@@ -85,7 +84,9 @@ const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
             )}
           </div>
         </div>
-        <div className="text-gray-600 dark:text-[#9898A8] text-sm text-[12px]">{createdAt}</div>
+        <div className="text-gray-600 dark:text-[#9898A8] text-sm text-[12px]">
+          {createdAt}
+        </div>
       </div>
     </div>
   );

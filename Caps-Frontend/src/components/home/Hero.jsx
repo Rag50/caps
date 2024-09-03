@@ -16,55 +16,50 @@ export default function Hero() {
   return (
     <div>
       <div className="flex justify-center">
-  <div
-    className="bg-pink-100 py-1 px-6 rounded-l-full rounded-r-full overflow-hidden relative"
-    style={{ width: '300px' }}
-  >
-    <div className="text-slider flex">
-      <div className="gradient-text">
-        #made by GenZ for GenZ creators #made by GenZ for GenZ creators
+        <div
+          className="bg-pink-100 py-1 px-6 rounded-l-full rounded-r-full overflow-hidden relative"
+          style={{ width: "300px" }}
+        >
+          <div className="text-slider flex">
+            <div className="gradient-text">
+              #made by GenZ for GenZ creators #made by GenZ for GenZ creators
+            </div>
+          </div>
+          <div className="absolute inset-0 pointer-events-none overlay"></div>
+        </div>
+        <style jsx>{`
+          @keyframes slide {
+            0% {
+              transform: translateX(0%);
+            }
+            100% {
+              transform: translateX(-50%);
+            }
+          }
+
+          .text-slider {
+            animation: slide 10s linear infinite;
+            white-space: nowrap;
+          }
+
+          .gradient-text {
+            background: linear-gradient(to right, #d100d5, #ff9820, #ff371e);
+            -webkit-background-clip: text;
+            color: transparent;
+            font-family: Anton, sans-serif;
+          }
+
+          .overlay {
+            background: linear-gradient(
+              to right,
+              white 0%,
+              rgba(255, 255, 255, 0) 10%,
+              rgba(255, 255, 255, 0) 90%,
+              white 100%
+            );
+          }
+        `}</style>
       </div>
-    </div>
-    <div className="absolute inset-0 pointer-events-none overlay"></div>
-  </div>
-  <style jsx>{`
-    @keyframes slide {
-      0% {
-        transform: translateX(0%);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    .header-container {
-      background-image: url("https://res.cloudinary.com/dczcbvfux/image/upload/v1...");
-    }
-
-    .text-slider {
-      animation: slide 10s linear infinite;
-      white-space: nowrap;
-    }
-
-    .gradient-text {
-      background: linear-gradient(to right, #d100d5, #ff9820, #ff371e);
-      -webkit-background-clip: text;
-      color: transparent;
-      font-family: Anton, sans-serif;
-    }
-
-    .overlay {
-      background: linear-gradient(
-        to right,
-        white 0%,
-        rgba(255, 255, 255, 0) 10%,
-        rgba(255, 255, 255, 0) 90%,
-        white 100%
-      );
-    }
-  `}</style>
-</div>
-
 
       <div className="mt-5 ">
         <h1

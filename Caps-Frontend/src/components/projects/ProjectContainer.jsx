@@ -106,7 +106,7 @@ const ProjectContainer = () => {
   }, [videos]);
   console.log("Rendering skeleton: outside", showSkeleton);
   return (
-    <>
+    <div className="flex flex-col items-center">
       {/* {underCons && (
         <div>
           <div class="flex justify-center items-center  inset-0 w-full h-full z-50 mt-20 fixed">
@@ -154,13 +154,13 @@ const ProjectContainer = () => {
           </p>
         </div>
       ) : (
-        <div className="md:h-[50px] h-[12px] w-full"></div>
+        <div className="md:h-[50px] h-[12px]"></div>
       )}
 
-      <div className="flex flex-col md:items-start  items-center min-h-full md:mt-5 mt-[16px] sm:ml-[165px] sm:mr-[164px] ">
-        <div className="  justify-start items-center">
+      <div className="flex flex-col md:items-start  items-center min-h-full md:mt-5 mt-[16px] sm:ml-[180px] sm:mr-[180px] ">
+        <div className="">
           {/* search bar  */}
-          <div className="flex justify-between items-center min-w-[280px] md:gap-[330px]">
+          <div className="flex justify-between items-center min-w-[280px] md:gap-[250px]">
             <div className="flex justify-start sm:justify-start items-center gap-2 ">
               <input
                 className="md:w-[457px] w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 p-2 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
@@ -244,204 +244,102 @@ const ProjectContainer = () => {
               </div>
             </Link>
           </div>
+          {/* start */}{" "}
+          <div className="mt-[10px]">
+            <h1 className="font-semibold pt-[20px]"> Latest Edits</h1>
 
-          {/* start */}
-
-          {videos.length === 0 ? (
-            <>
-              <div class="md:hidden w-[332px] h-[308px] rounded-[14px] border-[1px] border-[#D5D5D5] bg-[#FFFFFF] dark:bg-[#29292B] shadow-md p-5 z-50 mt-[10px]">
-                <div className=" flex flex-col items-center">
-                  <Image src={folderIcon} width={100} height={90} />
-                  <div className="flex flex-col items-center mt-5 w-full">
-                    <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
-                      {/* <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
-                      Unlock with CapsAI Premium
-                    </div> */}
-                      <div className="mt-4 text-center text-[#6B6B6B] font-[20px]">
-                        Seems like you have no videos in your folder
-                        <br />
-                      </div>
+            <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-6 md:flex-wrap">
+              {showSkeleton
+                ? [...Array(12)].map((_, index) => (
+                    <div key={index} className="w-[165px] h-[169px]">
+                      <Skeleton
+                        variant="rounded"
+                        width={165}
+                        height={169}
+                        sx={{
+                          background:
+                            theme === "dark"
+                              ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
+                              : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                        }}
+                      />
                     </div>
+                  ))
+                : videos.map((video) => (
+                    <div key={video.id}>
+                      {console.log("project id", video.id)}
+                      <Project
+                        videoUrl={video.videoUrl}
+                        createdAt={formatDate(video.createdAt)}
+                        projectid={video.id}
+                        deleteVideo={() => {
+                          console.log("Deleting video with id: ", video.id);
+                          deleteVideo(video.id);
+                        }}
+                      />
+                    </div>
+                  ))}
+            </div>
+
+            <div className="md:hidden h-20 fixed bottom-0 left-0 w-full">
+              <div
+                style={{
+                  opacity: "32%",
+                  content: '""',
+                  position: "absolute",
+                  top: "-10px",
+                  left: "-10px",
+                  right: "-10px",
+                  bottom: "-10px",
+                  background:
+                    "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+                  borderRadius: "12px",
+                  filter: "blur(4px)",
+                }}
+              />
+            </div>
+            <div className="fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4">
+              <Link className=" w-fit h-fit" href="/upload-video">
+                <div
+                  className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
+                  style={
+                    theme === "dark"
+                      ? {
+                          background: "#FFFFFF08",
+                          boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                          border: "1px solid #373739",
+                        }
+                      : {
+                          background: "#1F1F1F",
+                          boxShadow:
+                            "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                        }
+                  }
+                >
+                  <div className="">
+                    <Lottie
+                      options={{
+                        loop: true,
+                        autoplay: true,
+                        animationData: animationData,
+                        rendererSettings: {
+                          preserveAspectRatio: "xMidYMid slice",
+                        },
+                      }}
+                      height={24}
+                      width={24}
+                    />
                   </div>
-                  <Link className="w-fit h-fit" href="/upload-video">
-                    <div
-                      className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 bg-[#1F1F1F] rounded-full "
-                      style={
-                        theme === "dark"
-                          ? {
-                              background: "#FFFFFF08",
-                              boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                              border: "1px solid #373739",
-                            }
-                          : {
-                              background: "#1F1F1F",
-                              boxShadow:
-                                "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                            }
-                      }
-                    >
-                      <div className="">
-                        <Lottie
-                          options={{
-                            loop: true,
-                            autoplay: true,
-                            animationData: animationData,
-                            rendererSettings: {
-                              preserveAspectRatio: "xMidYMid slice",
-                            },
-                          }}
-                          height={24}
-                          width={24}
-                        />
-                      </div>
 
-                      <h1 className="text-white ml-2">Upload New Video</h1>
-                    </div>
-                  </Link>
+                  <h1 className="text-white ml-2">Upload New video</h1>
                 </div>
-              </div>
-            </>
-          ) : (
-            <>
-              {" "}
-              <div className="mt-[10px]">
-                <h1 className="font-semibold pt-[20px]"> Latest Edits</h1>
-
-                <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-6 md:flex-wrap">
-                  {showSkeleton
-                    ? [...Array(12)].map((_, index) => (
-                        <div key={index} className="w-[165px] h-[169px]">
-                          <Skeleton
-                            variant="rounded"
-                            width={165}
-                            height={169}
-                            sx={{
-                              background:
-                                theme === "dark"
-                                  ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
-                                  : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-                            }}
-                          />
-                        </div>
-                      ))
-                    : videos.map((video) => (
-                        <div key={video.id}>
-                          {console.log("project id", video.id)}
-                          <Project
-                            videoUrl={video.videoUrl}
-                            createdAt={formatDate(video.createdAt)}
-                            projectid={video.id}
-                            deleteVideo={() => {
-                              console.log("Deleting video with id: ", video.id);
-                              deleteVideo(video.id);
-                            }}
-                          />
-                        </div>
-                      ))}
-                </div>
-                {/* <h1 className="font-semibold pt-[40px]"> Previous Edits</h1>
-                <div className="grid grid-cols-2 gap-4 mt-[20px] rounded-full md:flex md:gap-4 md:flex-wrap">
-                  {showSkeleton
-                    ? [1, 2].map((_, index) => (
-                        <div key={index} className="w-[165px] h-[136px]">
-                          <Skeleton
-                            height="100%"
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              background:
-                                "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-                            }}
-                          />
-                        </div>
-                      ))
-                    : videos.slice(0).map((video) => (
-                        <div key={video.id} className="mt-[20px]">
-                          {console.log("project id", video.id)}
-                          <Project
-                            videoUrl={video.videoUrl}
-                            createdAt={formatDate(video.createdAt)}
-                            projectid={video.id}
-                          />
-                        </div>
-                      ))}
-                </div> */}
-                <div className="md:hidden h-20 fixed bottom-0 left-0 w-full">
-                  <div
-                    style={{
-                      opacity: "32%",
-                      content: '""',
-                      position: "absolute",
-                      top: "-10px",
-                      left: "-10px",
-                      right: "-10px",
-                      bottom: "-10px",
-                      background:
-                        "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-                      borderRadius: "12px",
-                      filter: "blur(4px)",
-                    }}
-                  />
-                </div>
-                <div className="fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4">
-                  <Link className=" w-fit h-fit" href="/upload-video">
-                    <div
-                      className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
-                      style={
-                        theme === "dark"
-                          ? {
-                              background: "#FFFFFF08",
-                              boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                              border: "1px solid #373739",
-                            }
-                          : {
-                              background: "#1F1F1F",
-                              boxShadow:
-                                "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                            }
-                      }
-                    >
-                      <div className="">
-                        <Lottie
-                          options={{
-                            loop: true,
-                            autoplay: true,
-                            animationData: animationData,
-                            rendererSettings: {
-                              preserveAspectRatio: "xMidYMid slice",
-                            },
-                          }}
-                          height={24}
-                          width={24}
-                        />
-                      </div>
-
-                      <h1 className="text-white ml-2">Upload New video</h1>
-                    </div>
-                  </Link>
-                </div>
-              </div>
-            </>
-          )}
+              </Link>
+            </div>
+          </div>
         </div>
         {/* ENd */}
       </div>
-      {/* <div className="flex justify-center items-center place-items-end h-full mt-10 gap-5 text-sm font-light">
-        <Link
-          href={"/terms-and-conditions"}
-          className="hover:text-secondary duration-300"
-        >
-          Terms & Conditions
-        </Link>
-        <div className="h-[6px] w-[6px] rounded-full bg-[#727272]"></div>
-        <Link
-          href={"/privacy-and-policy"}
-          className="hover:text-secondary duration-300"
-        >
-          Privacy Policy
-        </Link>
-      </div> */}
-    </>
+    </div>
   );
   function formatDate(timestamp) {
     // Convert the seconds to milliseconds and create a new Date object
