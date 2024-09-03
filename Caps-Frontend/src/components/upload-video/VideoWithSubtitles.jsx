@@ -31,9 +31,21 @@ const VideoWithSubtitles = ({
   //console.log(srtUrl, "srttttttttttttt", videoUrl, "vid");
   const [subtitles, setSubtitles] = useState([]);
   const [currentSubtitle, setCurrentSubtitle] = useState("");
+  const [playing, setPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.5);
+  const [muted, setMuted] = useState(false);
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
+
+  const increaseVolume = () => {
+    setVolume(prevVolume => Math.min(prevVolume + 0.1, 1));
+  };
+
+  const decreaseVolume = () => {
+    setVolume(prevVolume => Math.max(prevVolume - 0.1, 0));
+  };
+
   useEffect(() => {
     const fetchSubtitles = async () => {
       try {
@@ -86,20 +98,49 @@ const VideoWithSubtitles = ({
 
     setCurrentSubtitle(current ? current.value : "");
   };
-  console.log("currentSubtitle",currentSubtitle)
+  console.log("currentSubtitle", currentSubtitle)
   return (
     <div style={{ position: "relative" }}>
       <div className="rounded-md">
         <ReactPlayer
           className="rounded-[18px] overflow-hidden"
           url={videoUrl}
-          controls
+          controls={false}
+          playing={playing}
+          muted={muted}
+          volume={volume}
           ref={playerRef}
           onProgress={handleProgress}
           width={isMobile ? "204px" : isTablet ? "" : "318px"}
           height={isMobile ? "363px" : isTablet ? "500px" : "564px"}
           progressInterval={1}
         />
+        <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
+          <button
+            onClick={() => setPlaying(!playing)}
+            className="bg-gray-800 text-white py-2 px-4 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            {playing ? 'Pause' : 'Play'}
+          </button>
+          <button
+            onClick={() => setMuted(!muted)}
+            className="bg-gray-800 text-white py-2 px-4 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            {muted ? 'Unmute' : 'Mute'}
+          </button>
+          <button
+            onClick={decreaseVolume}
+            className="bg-gray-800 text-white py-2 px-4 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            - Volume
+          </button>
+          <button
+            onClick={increaseVolume}
+            className="bg-gray-800 text-white py-2 px-4 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            + Volume
+          </button>
+        </div>
       </div>
       <div
         style={{
