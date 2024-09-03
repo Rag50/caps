@@ -93,27 +93,29 @@ const VideoCaptionComponents = ({
   const onEmojiClick = (emoji) => {
     console.log("Selected emoji:", emoji);
     setShowEmojiPicker(false);
-  }
+  };
 
   return (
     <div
       ref={containerRef}
       onClick={handleChangeCurrent}
-      className={`flex flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${isActive
-        ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
-        : current === indexValue
+      className={`flex flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
+        isActive
+          ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
+          : current === indexValue
           ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
           : "bg-white dark:bg-transparent"
-        } mb-3`}
+      } mb-3`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`px-3 pt-1 pb-1 font-medium  duration-300  ${isActive
-            ? "bg-white dark:bg-black text-[#757575]"
-            : current === indexValue
+          className={`px-3 pt-1 pb-1 font-medium  duration-300  ${
+            isActive
+              ? "bg-white dark:bg-black text-[#757575]"
+              : current === indexValue
               ? "bg-white dark:bg-black text-[#757575]"
               : "bg-[#F5F5F5] dark:bg-black text-[#757575]"
-            } rounded-full`}
+          } rounded-full`}
           style={{ fontSize: "12px" }}
         >
           {parseFloat(timeStart).toFixed(2)} - {parseFloat(timeEnd).toFixed(2)}
