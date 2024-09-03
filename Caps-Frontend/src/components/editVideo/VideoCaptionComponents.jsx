@@ -10,6 +10,7 @@ import editDark from "../../assets/icon/editdark.svg";
 import emojiDark from "../../assets/icon/emojidark.svg";
 import editHoverDark from "../../assets/icon/edithoverdark.svg";
 import emojiHoverDark from "../../assets/icon/emojihoverdark.svg";
+import { isMobile } from "react-device-detect";
 
 const VideoCaptionComponents = ({
   indexValue,
@@ -77,33 +78,48 @@ const VideoCaptionComponents = ({
     setEditMode(true);
   };
 
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+
+  // Function to focus on the input and trigger the emoji keyboard on mobile
+  const openEmojiKeyboard = () => {
+    if (isMobile) {
+      inputRef.current.focus();
+    } else {
+      setShowEmojiPicker(true);
+    }
+  };
+
+  // Function to handle emoji selection (for desktop)
+  const onEmojiClick = (emoji) => {
+    console.log("Selected emoji:", emoji);
+    setShowEmojiPicker(false);
+  }
+
   return (
     <div
       ref={containerRef}
       onClick={handleChangeCurrent}
-      className={`flex flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
-        isActive
-          ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
-          : current === indexValue
+      className={`flex flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${isActive
+        ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
+        : current === indexValue
           ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
           : "bg-white dark:bg-transparent"
-      } mb-3`}
+        } mb-3`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`px-3 pt-1 pb-1 font-medium  duration-300  ${
-            isActive
-              ? "bg-white dark:bg-black text-[#757575]"
-              : current === indexValue
+          className={`px-3 pt-1 pb-1 font-medium  duration-300  ${isActive
+            ? "bg-white dark:bg-black text-[#757575]"
+            : current === indexValue
               ? "bg-white dark:bg-black text-[#757575]"
               : "bg-[#F5F5F5] dark:bg-black text-[#757575]"
-          } rounded-full`}
+            } rounded-full`}
           style={{ fontSize: "12px" }}
         >
           {parseFloat(timeStart).toFixed(2)} - {parseFloat(timeEnd).toFixed(2)}
         </div>
         <div className="flex items-center gap-1">
-          <span
+          {/* <span
             className={` hover:bg-white duration-300 
             rounded text-stone-800 cursor-pointer`}
             onClick={editMode ? handleSaveClick : handleEditClick}
@@ -151,7 +167,27 @@ const VideoCaptionComponents = ({
               width: 0,
               zIndex: -1,
             }}
+          /> */}
+          <button onClick={openEmojiKeyboard}>Open Emoji Keyboard</button>
+
+          {/* Hidden input field for mobile */}
+          <input
+            ref={inputRef}
+            style={{ opacity: 0, position: "absolute", zIndex: -1 }}
+            inputMode="text"
+            aria-label="emoji input"
           />
+
+          {/* Custom emoji picker for desktop */}
+          {showEmojiPicker && (
+            <div>
+              <p>Select an Emoji:</p>
+              <button onClick={() => onEmojiClick("😊")}>😊</button>
+              <button onClick={() => onEmojiClick("😂")}>😂</button>
+              <button onClick={() => onEmojiClick("👍")}>👍</button>
+              {/* Add more emojis as needed */}
+            </div>
+          )}
         </div>
       </div>
       <div className="w-full">
