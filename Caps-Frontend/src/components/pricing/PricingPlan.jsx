@@ -70,7 +70,7 @@ const PricingPlan = ({ plandata }) => {
 
   const verifyPayment = async (orderId) => {
     try {
-      let res = await axios.post("https://prod.capsaibackend.top/api/verify", {
+      let res = await axios.post("https://captioncraftbackend.lol/api/verify", {
         orderId: orderId,
       });
 
@@ -86,7 +86,7 @@ const PricingPlan = ({ plandata }) => {
     try {
       console.log(selectedPrice);
 
-      let res = await axios.get("https://prod.capsaibackend.top/api/payment", {
+      let res = await axios.get("https://captioncraftbackend.lol/api/payment", {
         params: {
           order_amount: selectedPrice,
           customer_name: userData?.name,

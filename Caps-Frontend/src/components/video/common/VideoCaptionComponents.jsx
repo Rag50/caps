@@ -13,6 +13,7 @@ import editHoverDark from "../../../assets/icon/edithoverdark.svg";
 import emojiHoverDark from "../../../assets/icon/emojihoverdark.svg";
 import Image from "next/image";
 import { useTheme } from "next-themes";
+import EmojiPicker from 'emoji-picker-react';
 
 const VideoCaptionComponents = ({
   indexValue,
@@ -73,6 +74,15 @@ const VideoCaptionComponents = ({
     }
   }, [isActive]);
 
+  const [chosenEmoji, setChosenEmoji] = useState(null);
+  const [showPicker, setShowPicker] = useState(false);
+
+  // Function to handle emoji selection
+  const onEmojiClick = (event, emojiObject) => {
+    setChosenEmoji(emojiObject);
+    setShowPicker(false); // Close the picker after selecting an emoji
+  }
+
   return (
     <div
       ref={containerRef}
@@ -97,39 +107,22 @@ const VideoCaptionComponents = ({
           {parseFloat(timeStart).toFixed(2)} - {parseFloat(timeEnd).toFixed(2)}
         </div>
         <div className="flex items-center gap-1">
-          <span
-            className={` hover:bg-white duration-300 
-            rounded text-stone-800 cursor-pointer`}
-            onClick={editMode ? handleSaveClick : handleEditClick}
-          >
-            {current === indexValue ? (
-              <Image className="w-8" src={(theme === "dark") ? editHoverDark : editHower} alt="edit" />
-            ) : (
-              <Image className="w-8" src={(theme === "dark") ? editDark : editIcon} alt="edit" />
-            )}
-          </span>
-          <span
-            className={` hover:bg-white duration-300      
-              rounded text-stone-800 cursor-pointer`}
-            onClick={editMode ? handleSaveClick : handleClick}
-          >
-            {current === indexValue ? (
-              <Image className="w-8" src={(theme === "dark") ? emojiHoverDark : editemojiHower} alt="edit" />
-            ) : (
-              <Image className="w-8" src={(theme === "dark") ? emojiDark : emojiicon} alt="edit" />
-            )}
-          </span>
-          <input
-            ref={inputRef}
-            type="text"
-            style={{
-              position: "absolute",
-              opacity: 0,
-              height: 0,
-              width: 0,
-              zIndex: -1,
-            }}
-          />
+          <button onClick={() => setShowPicker(val => !val)}>
+            {chosenEmoji ? chosenEmoji.emoji : "Open Emoji Picker"}
+          </button>
+
+          {showPicker && (
+            <div>
+              <EmojiPicker onEmojiClick={onEmojiClick} />
+            </div>
+          )}
+
+          {/* Display the selected emoji */}
+          {chosenEmoji && (
+            <div>
+              <p>You selected: {chosenEmoji.emoji}</p>
+            </div>
+          )}
         </div>
       </div>
       <div className="w-full">
