@@ -22,7 +22,7 @@ import rgal from "../../assets/video/fontsImages/12.png";
 import foldericon from "../../assets/icon/folderImage.png";
 import iIcon from "../../assets/icon/iIcon.png";
 import rgbImage from "../../assets/video/rgb.png";
-
+import { useTheme } from "next-themes";
 import VideoWithSubtitles from "./VideoWithSubtitles";
 import styled from "styled-components";
 import { ChromePicker } from "react-color";
@@ -75,32 +75,34 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [selectedFont, setSelectedFont] = useState(null);
-  const [color, setColor] = useState("#ffffff");
+  const [selectedfontcolor, setselectedfontcolor] = useState(null);
   const [selectedStyle, setSelectedStyle] = useState({
-    color: "#FFF",
+    color: "#FFE23B",
     textShadow:
-      "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-    fontFamily: "Dela Gothic One",
-    fontSize: "36px",
+      "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
+    fontFamily: "Bangers",
+    fontSize: "24px", // Updated font size
     fontStyle: "normal",
-    fontWeight: 400,
+    fontWeight: "400",
     lineHeight: "normal",
   });
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
+  const { theme } = useTheme();
   const handleFontClick = (index) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
     )?.style;
     console.log("Selected Style:", style);
     setSelectedStyle(style);
+    setselectedfontcolor(null);
     // console.log(style);
   };
   //console.log("Selected Style State:", JSON.stringify(selectedStyle, null, 2));
   const handleColorChange = (color) => {
     // console.log(color, "set color");
-    setColor(color);
+    setselectedfontcolor(color);
   };
   const handleClickd = () => {
     setDisplayColorPicker(!displayColorPicker);
@@ -124,15 +126,15 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   //     setCaptions(updatedCaptions);
   //   }
   // };
-  const handleAdd = () => {
-    const start = prompt("Enter start time (e.g., 1.36):");
-    const end = prompt("Enter end time (e.g., 1.51):");
-    const value = prompt("Enter caption value:");
-    if (start && end && value) {
-      const newCaption = { start, end, value };
-      setCaptions([...captions, newCaption]);
-    }
-  };
+  // const handleAdd = () => {
+  //   const start = prompt("Enter start time (e.g., 1.36):");
+  //   const end = prompt("Enter end time (e.g., 1.51):");
+  //   const value = prompt("Enter caption value:");
+  //   if (start && end && value) {
+  //     const newCaption = { start, end, value };
+  //     setCaptions([...captions, newCaption]);
+  //   }
+  // };
   const handleOptionClick = (item) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
@@ -155,7 +157,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     anime,
     rgal,
   ];
-  const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 110 });
+  const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 140 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 20);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
@@ -210,7 +212,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     });
     try {
       const response = await axios.post(
-        "https://prod.capsaibackend.top/api/change-style",
+        "https://captioncraftbackend.lol/api/change-style",
         {
           inputVideo,
           Fontsize,
@@ -234,7 +236,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       console.log(" setShowWelcome(true)", showWelcome);
       let playvid = vid.replace(
         "http://localhost:3000",
-        "https://prod.capsaibackend.top"
+        "https://captioncraftbackend.lol"
       );
       inputVideo = playvid;
       await downloadMp4FileFromUrl(inputVideo);
@@ -555,7 +557,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
               }}
               onClick={handleClose}
             />
-            <ChromePicker color={color} onChange={handleChangeComplete} />
+            <ChromePicker
+              color={selectedfontcolor}
+              onChange={handleChangeComplete}
+            />
           </div>
         ) : null}
         <div className="w-[337px] sm:w-[337px] md:w-[337px] lg:w-[900px]">
@@ -616,10 +621,14 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                 srtUrl={srt}
                 captions={captions}
                 style={selectedStyle}
-                color={color}
+                selectedfontcolor={selectedfontcolor}
                 position={position}
                 fontsize={Fontsize}
-                onProgress={(currentTime) => setCurrentCaption(currentTime)}
+                onProgress={(currentTime) => {
+                  console.log("time in player", currentTime);
+                  setCurrentCaption(currentTime);
+                  setCurrentTime(currentTime);
+                }}
               />
               {/* </div> */}
             </div>
@@ -772,8 +781,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                         <Image
                           src={rgbImage}
                           alt="rgbImage"
-                          width={300} 
-                          height={200} 
+                          width={300}
+                          height={200}
                           layout="responsive"
                         />
                       </div>

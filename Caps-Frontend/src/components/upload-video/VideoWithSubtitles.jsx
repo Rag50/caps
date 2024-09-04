@@ -2,14 +2,17 @@ import React, { useState, useEffect, useRef } from "react";
 import ReactPlayer from "react-player";
 import srtParser2 from "srt-parser-2";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-import styled from "styled-components";
-import { Container, Hidden } from "@mui/material";
-
+import { CiPause1 } from "react-icons/ci";
+import { CiPlay1 } from "react-icons/ci";
+import { CiVolumeMute } from "react-icons/ci";
+import { GoUnmute } from "react-icons/go";
+import { ImVolumeIncrease } from "react-icons/im";
+import { ImVolumeDecrease } from "react-icons/im";
 const VideoWithSubtitles = ({
   videoUrl,
   srtUrl,
   style,
-  color,
+  selectedfontcolor,
   captions,
   position,
   fontsize,
@@ -31,9 +34,21 @@ const VideoWithSubtitles = ({
   //console.log(srtUrl, "srttttttttttttt", videoUrl, "vid");
   const [subtitles, setSubtitles] = useState([]);
   const [currentSubtitle, setCurrentSubtitle] = useState("");
+  const [playing, setPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.5);
+  const [muted, setMuted] = useState(false);
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
+
+  const increaseVolume = () => {
+    setVolume((prevVolume) => Math.min(prevVolume + 0.1, 1));
+  };
+
+  const decreaseVolume = () => {
+    setVolume((prevVolume) => Math.max(prevVolume - 0.1, 0));
+  };
+
   useEffect(() => {
     const fetchSubtitles = async () => {
       try {
@@ -58,23 +73,23 @@ const VideoWithSubtitles = ({
   }, [srtUrl]);
 
   const handleProgress = ({ playedSeconds }) => {
-    onProgress({ playedSeconds });
-    updateCurrentSubtitle(playedSeconds);
-    // if (!subtitles.length) return;
+    onProgress(playedSeconds);
+    //updateCurrentSubtitle(playedSeconds);
+    if (!subtitles.length) return;
 
-    // // Debugging: Log played seconds and available subtitles
-    // // console.log("Played seconds:", playedSeconds);
-    // // console.log("Available subtitles:", subtitles);
+    // Debugging: Log played seconds and available subtitles
+    console.log("Played seconds:", playedSeconds);
+    console.log("Available subtitles:", subtitles);
 
-    // const current = subtitles.find(
-    //   (sub) =>
-    //     playedSeconds >= sub.startSeconds && playedSeconds <= sub.endSeconds
-    // );
+    const current = subtitles.find(
+      (sub) =>
+        playedSeconds >= sub.startSeconds && playedSeconds <= sub.endSeconds
+    );
 
-    // // Debugging: Log the current subtitle found
-    // //console.log("Current subtitle found:", current);
-    // setCurrentSubtitle(current ? current.text : "");
-    // // setCurrentTime(playedSeconds);
+    // Debugging: Log the current subtitle found
+    console.log("Current subtitle found:", current);
+    setCurrentSubtitle(current ? current.text : "");
+    // setCurrentTime(playedSeconds);
   };
   const updateCurrentSubtitle = (playedSeconds) => {
     if (!subtitles.length) return;
@@ -86,31 +101,60 @@ const VideoWithSubtitles = ({
 
     setCurrentSubtitle(current ? current.value : "");
   };
-  console.log("currentSubtitle",currentSubtitle)
+  console.log("currentSubtitle", currentSubtitle);
   return (
     <div style={{ position: "relative" }}>
       <div className="rounded-md">
         <ReactPlayer
           className="rounded-[18px] overflow-hidden"
           url={videoUrl}
-          controls
+          controls={false}
+          playing={playing}
+          muted={muted}
+          volume={volume}
           ref={playerRef}
           onProgress={handleProgress}
           width={isMobile ? "204px" : isTablet ? "" : "318px"}
           height={isMobile ? "363px" : isTablet ? "500px" : "564px"}
           progressInterval={1}
         />
+        <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
+          <button
+            onClick={() => setPlaying(!playing)}
+            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            {playing ? <CiPause1 /> : <CiPlay1 />}
+          </button>
+          <button
+            onClick={() => setMuted(!muted)}
+            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            {muted ? <CiVolumeMute /> : <GoUnmute />}
+          </button>
+          <button
+            onClick={decreaseVolume}
+            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            <ImVolumeDecrease />
+          </button>
+          <button
+            onClick={increaseVolume}
+            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            <ImVolumeIncrease />
+          </button>
+        </div>
       </div>
       <div
         style={{
           ...style,
           position: "absolute",
           bottom: position.y,
-          color: color,
+          color: selectedfontcolor || style.color,
           fontSize: fontsize,
           left: "50%",
           transform: "translateX(-50%)",
-          color: color,
+
           textAlign: "center",
           padding: "0 10px",
         }}

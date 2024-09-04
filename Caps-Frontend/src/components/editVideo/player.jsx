@@ -38,14 +38,7 @@ import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
 import { useTheme } from "next-themes";
 import axios from "axios";
-const captionsData = [
-  { start: "0.00", end: "0.15", value: "Success is everywhere" },
-  { start: "0.16", end: "0.31", value: "Success is everywhere" },
-  { start: "0.32", end: "0.47", value: "Success is everywhere" },
-  { start: "0.48", end: "1.03", value: "Success is everywhere" },
-  { start: "1.04", end: "1.19", value: "Success is everywhere" },
-  { start: "1.20", end: "1.35", value: "Success is everywhere" },
-];
+
 const Slider = styled.input`
   width: 90%;
 `;
@@ -160,7 +153,7 @@ const EditVideoPlayer = ({ videoData }) => {
     });
     try {
       const response = await axios.post(
-        "https://prod.capsaibackend.top/api/change-style",
+        "https://captioncraftbackend.lol/api/change-style",
         {
           inputVideo,
           Fontsize,
@@ -184,7 +177,7 @@ const EditVideoPlayer = ({ videoData }) => {
       console.log(" setShowWelcome(true)", showWelcome);
       let playvid = vid.replace(
         "http://localhost:3000",
-        "https://prod.capsaibackend.top"
+        "https://captioncraftbackend.lol"
       );
       inputVideo = playvid;
 
@@ -342,7 +335,10 @@ const EditVideoPlayer = ({ videoData }) => {
               }}
               onClick={handleClose}
             />
-            <ChromePicker color={selectedfontcolor} onChange={handleChangeComplete} />
+            <ChromePicker
+              color={selectedfontcolor}
+              onChange={handleChangeComplete}
+            />
           </div>
         ) : null}
 
@@ -390,7 +386,6 @@ const EditVideoPlayer = ({ videoData }) => {
             </div>
           </div>
 
-
           <div
             className={`grid ${" md:grid-cols-2"} jsutify-center gap-12 items-center`}
           >
@@ -404,7 +399,6 @@ const EditVideoPlayer = ({ videoData }) => {
                 position={position}
                 fontsize={Fontsize}
                 onProgress={(currentTime) => {
-                  // console.log("currentTime", currentTime);
                   setCurrentCaption(currentTime);
                   setCurrentTime(currentTime);
                 }}
@@ -550,7 +544,7 @@ const EditVideoPlayer = ({ videoData }) => {
                           src={rgbImage}
                           alt="rgbImage"
                           width={300}
-                          height={200} 
+                          height={200}
                           layout="responsive"
                         />
                       </div>

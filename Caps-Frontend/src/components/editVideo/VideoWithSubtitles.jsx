@@ -2,8 +2,12 @@ import React, { useState, useEffect, useRef } from "react";
 import ReactPlayer from "react-player";
 import srtParser2 from "srt-parser-2";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-import styled from "styled-components";
-import { Container, Hidden } from "@mui/material";
+import { CiPause1 } from "react-icons/ci";
+import { CiPlay1 } from "react-icons/ci";
+import { CiVolumeMute } from "react-icons/ci";
+import { GoUnmute } from "react-icons/go";
+import { ImVolumeIncrease } from "react-icons/im";
+import { ImVolumeDecrease } from "react-icons/im";
 
 const VideoWithSubtitles = ({
   videoUrl,
@@ -19,7 +23,9 @@ const VideoWithSubtitles = ({
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
-
+  const [playing, setPlaying] = useState(false);
+  const [volume, setVolume] = useState(0.5);
+  const [muted, setMuted] = useState(false);
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -52,24 +58,60 @@ const VideoWithSubtitles = ({
       ? playerRef.current.getCurrentTime()
       : 0;
     console.log("currentTime viudep", currentTime);
-    
+
     updateCurrentSubtitle(currentTime);
   }, [captions]);
+  const increaseVolume = () => {
+    setVolume((prevVolume) => Math.min(prevVolume + 0.1, 1));
+  };
 
+  const decreaseVolume = () => {
+    setVolume((prevVolume) => Math.max(prevVolume - 0.1, 0));
+  };
   return (
     <div style={{ position: "relative" }}>
       <div className="rounded-md">
         <ReactPlayer
           className="rounded-[18px] overflow-hidden"
           url={videoUrl}
-          controls
+          controls={false}
+          playing={playing}
+          muted={muted}
+          volume={volume}
           ref={playerRef}
           onProgress={handleProgress}
           width={isMobile ? "204px" : isTablet ? "" : "318px"}
           height={isMobile ? "363px" : isTablet ? "500px" : "564px"}
           progressInterval={1}
         />
+        <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
+          <button
+            onClick={() => setPlaying(!playing)}
+            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            {playing ? <CiPause1 /> : <CiPlay1 />}
+          </button>
+          <button
+            onClick={() => setMuted(!muted)}
+            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            {muted ? <CiVolumeMute /> : <GoUnmute />}
+          </button>
+          <button
+            onClick={decreaseVolume}
+            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            <ImVolumeDecrease />
+          </button>
+          <button
+            onClick={increaseVolume}
+            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
+          >
+            <ImVolumeIncrease />
+          </button>
+        </div>
       </div>
+
       <div
         style={{
           ...style,
