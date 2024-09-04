@@ -108,7 +108,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     setDisplayColorPicker(!displayColorPicker);
   };
   const handleChangeComplete = (color) => {
-    handleColorChange(color.hex);
+    console.log(color,"set hex")
+    setselectedfontcolor(color.hex); 
   };
   const handleClose = () => {
     setDisplayColorPicker(false);
@@ -158,7 +159,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     rgal,
   ];
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 140 });
-  const [Fontsize, setFontsize] = useState(isMobile ? 24 : 20);
+  const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
@@ -369,7 +370,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   </button>
                 </div>
-                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-[#276EF1] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}
@@ -558,7 +559,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
               onClick={handleClose}
             />
             <ChromePicker
-              color={selectedfontcolor}
+              color={selectedfontcolor || "#ffffff"}
               onChange={handleChangeComplete}
             />
           </div>
@@ -587,14 +588,14 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
             <div className=" hidden md:flex items-center gap-2">
               <Link
                 href="/upload-video"
-                className=" py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
+               className=" py-2 px-4 rounded-full text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] font-medium"
               >
                 Upload new
               </Link>
               <Link
                 href=""
                 onClick={handleExportPopup}
-                className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
+                 className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
               >
                 <Image
                   src={videoIcon}
@@ -707,7 +708,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
-                      <div className="md:w-[352px] p-2">
+                      <div className="">
                         <div className="flex gap-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                           {addoptionsStyle.map((item, index) => (
                             <div
@@ -723,7 +724,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             </div>
                           ))}
                         </div>
-                        <div className="mr-2">
+                        <div className="">
                           {styleoption === "Position" ? (
                             <label>
                               <Slider

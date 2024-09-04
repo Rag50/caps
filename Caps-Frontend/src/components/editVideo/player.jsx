@@ -92,15 +92,16 @@ const EditVideoPlayer = ({ videoData }) => {
   const handelePopupForFreeuser = ({}) => {
     setshowfreepopup(false);
   };
-  const handleColorChange = (color) => {
-    // console.log(color, "set color");
-    setselectedfontcolor(color);
-  };
+  // const handleColorChange = (color) => {
+  //   console.log(color, "set color");
+  //   setselectedfontcolor(color);
+  // };
   const handleClickd = () => {
     setDisplayColorPicker(!displayColorPicker);
   };
   const handleChangeComplete = (color) => {
-    handleColorChange(color.hex);
+    console.log(color,"set hex")
+    setselectedfontcolor(color.hex); 
   };
   const handleClose = () => {
     setDisplayColorPicker(false);
@@ -336,7 +337,7 @@ const EditVideoPlayer = ({ videoData }) => {
               onClick={handleClose}
             />
             <ChromePicker
-              color={selectedfontcolor}
+              color={selectedfontcolor || "#ffffff"}
               onChange={handleChangeComplete}
             />
           </div>
@@ -469,7 +470,7 @@ const EditVideoPlayer = ({ videoData }) => {
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
-                      <div className="md:w-[352px] p-2 ">
+                      <div className="  ">
                         <div className="flex gap-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                           {addoptionsStyle.map((item, index) => (
                             <div
@@ -485,7 +486,7 @@ const EditVideoPlayer = ({ videoData }) => {
                             </div>
                           ))}
                         </div>
-                        <div className="mr-2">
+                        <div className="">
                           {styleoption === "Position" ? (
                             <label>
                               <Slider

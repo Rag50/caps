@@ -56,8 +56,10 @@ const ProjectContainer = () => {
             id: doc.id,
             ...doc.data(),
           }));
-
-          setVideos(videosList);
+          const sortedVideosList = videosList.sort((a, b) => {
+            return b.createdAt.toDate() - a.createdAt.toDate();
+          });
+          setVideos(sortedVideosList);
           console.log("Rendering skeleton: try ", showSkeleton);
         }
       } catch (error) {

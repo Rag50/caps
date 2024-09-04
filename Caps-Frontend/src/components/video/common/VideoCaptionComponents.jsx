@@ -134,7 +134,7 @@ const VideoCaptionComponents = ({
         </div> */}
         <div className="flex items-center gap-1">
           <span
-            className={`hover:bg-white duration-300 rounded text-stone-800 cursor-pointer`}
+            className={`dark:hover:bg-black  hover:bg-white duration-300 rounded text-stone-800 cursor-pointer`}
             onClick={editMode ? handleSaveClick : handleEditClick}
           >
             {current === indexValue
@@ -142,7 +142,7 @@ const VideoCaptionComponents = ({
               : renderImage({ dark: editDark, light: editIcon }, editIcon)}
           </span>
           <span
-            className={`hover:bg-white duration-300 rounded text-stone-800 cursor-pointer`}
+            className={`dark:hover:bg-black  hover:bg-white duration-300 rounded text-stone-800 cursor-pointer`}
             onClick={editMode ? handleSaveClick : handleClick}
           >
             {current === indexValue
@@ -171,7 +171,7 @@ const VideoCaptionComponents = ({
             type="text"
             value={editedValue}
             onChange={saveEdit}
-            className="w-full text-stone-800 font-semibold py-1 px-2 rounded"
+            className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1 px-2 rounded"
           />
         ) : (
           <span className="text-stone-800 dark:text-[#F7F7F7] px-3 font-semibold">

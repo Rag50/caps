@@ -8,6 +8,7 @@ import { CiVolumeMute } from "react-icons/ci";
 import { GoUnmute } from "react-icons/go";
 import { ImVolumeIncrease } from "react-icons/im";
 import { ImVolumeDecrease } from "react-icons/im";
+import { duration } from "@mui/material";
 
 const VideoWithSubtitles = ({
   videoUrl,
@@ -26,6 +27,8 @@ const VideoWithSubtitles = ({
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.5);
   const [muted, setMuted] = useState(false);
+  const [progressbar, setProgressbar] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -42,7 +45,10 @@ const VideoWithSubtitles = ({
 
   const updateCurrentSubtitle = (playedSeconds) => {
     if (!captions.length) return;
-
+    const duration = playerRef.current ? playerRef.current.getDuration() : 1;
+    setProgressbar((playedSeconds / duration) * 100);
+    setCurrentTime(playedSeconds);
+    
     const current = captions.find(
       (sub) =>
         playedSeconds >= formatTimeToSeconds(sub.timeStart) &&
@@ -57,7 +63,6 @@ const VideoWithSubtitles = ({
     const currentTime = playerRef.current
       ? playerRef.current.getCurrentTime()
       : 0;
-    console.log("currentTime viudep", currentTime);
 
     updateCurrentSubtitle(currentTime);
   }, [captions]);
@@ -68,6 +73,7 @@ const VideoWithSubtitles = ({
   const decreaseVolume = () => {
     setVolume((prevVolume) => Math.max(prevVolume - 0.1, 0));
   };
+
   return (
     <div style={{ position: "relative" }}>
       <div className="rounded-md">
@@ -84,20 +90,30 @@ const VideoWithSubtitles = ({
           height={isMobile ? "363px" : isTablet ? "500px" : "564px"}
           progressInterval={1}
         />
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
-          <button
-            onClick={() => setPlaying(!playing)}
-            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
-          >
-            {playing ? <CiPause1 /> : <CiPlay1 />}
-          </button>
-          <button
-            onClick={() => setMuted(!muted)}
-            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
-          >
-            {muted ? <CiVolumeMute /> : <GoUnmute />}
-          </button>
-          <button
+        <div className="absolute bottom-4 left-4 right-4 flex flex-col">
+          <div className="flex justify-between">
+            <div className="flex flex-row gap-3  items-center">
+              <button
+                onClick={() => setPlaying(!playing)}
+                className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
+              >
+                {playing ? <CiPause1 /> : <CiPlay1 />}
+              </button>
+              <div className="time dark:text-white  font-semibold bg-gray-800 text-white py-1 px-1 rounded hover:bg-gray-700">
+                {Math.floor(currentTime / 60)}:
+                {Math.floor(currentTime % 60)
+                  .toString()
+                  .padStart(2, "0")}
+              </div>
+            </div>
+            <button
+              onClick={() => setMuted(!muted)}
+              className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
+            >
+              {muted ? <CiVolumeMute /> : <GoUnmute />}
+            </button>
+          </div>
+          {/* <button
             onClick={decreaseVolume}
             className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
           >
@@ -108,7 +124,14 @@ const VideoWithSubtitles = ({
             className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
           >
             <ImVolumeIncrease />
-          </button>
+          </button> */}
+
+          <div className="relative w-full h-2 bg-gray-700 mt-2 rounded-full overflow-hidden mb-2">
+            <div
+              className="absolute h-full bg-blue-500"
+              style={{ width: `${progressbar}%` }}
+            />
+          </div>
         </div>
       </div>
 
