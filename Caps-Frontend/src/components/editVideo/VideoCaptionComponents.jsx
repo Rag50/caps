@@ -121,7 +121,7 @@ const VideoCaptionComponents = ({
           {parseFloat(timeStart).toFixed(2)} - {parseFloat(timeEnd).toFixed(2)}
         </div>
         <div className="flex items-center gap-1">
-          {/* <span
+          <span
             className={` hover:bg-white duration-300 
             rounded text-stone-800 cursor-pointer`}
             onClick={editMode ? handleSaveClick : handleEditClick}
@@ -169,27 +169,8 @@ const VideoCaptionComponents = ({
               width: 0,
               zIndex: -1,
             }}
-          /> */}
-          <button onClick={openEmojiKeyboard}>Open Emoji Keyboard</button>
-
-          {/* Hidden input field for mobile */}
-          <input
-            ref={inputRef}
-            style={{ opacity: 0, position: "absolute", zIndex: -1 }}
-            inputMode="text"
-            aria-label="emoji input"
           />
-
-          {/* Custom emoji picker for desktop */}
-          {showEmojiPicker && (
-            <div>
-              <p>Select an Emoji:</p>
-              <button onClick={() => onEmojiClick("😊")}>😊</button>
-              <button onClick={() => onEmojiClick("😂")}>😂</button>
-              <button onClick={() => onEmojiClick("👍")}>👍</button>
-              {/* Add more emojis as needed */}
-            </div>
-          )}
+          {/*  */}
         </div>
       </div>
       <div className="w-full">

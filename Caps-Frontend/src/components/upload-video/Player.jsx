@@ -183,7 +183,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     }
   };
   console.log("userdata in player", userData);
-  const handleExportPopup = ({ }) => {
+  const handleExportPopup = ({}) => {
     setshowExportpopup(true);
   };
   const handleExportClick = async (saveCond) => {
@@ -297,10 +297,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     }
   };
 
-  const handelePopupForFreeuser = ({ }) => {
+  const handelePopupForFreeuser = ({}) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({ }) => {
+  const handlwnavigationtoPricing = ({}) => {
     setshowfreepopup(true);
   };
 
@@ -540,6 +540,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
           </div>
         </div>
       )} */}
+
       {/* player */}
       <div className="flex relative w-full h-full justify-center  items-center">
         {displayColorPicker ? (
@@ -559,18 +560,20 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
         ) : null}
         <div className="w-[337px] sm:w-[337px] md:w-[337px] lg:w-[900px]">
           <div
-            className={`md:pb-5 ${inputVideo ? "flex" : "hidden"
-              } items-center justify-center md:gap-10 text-sm sm:text-base`}
+            className={`md:pb-5 ${
+              inputVideo ? "flex" : "hidden"
+            } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
-            <div className=" hidden md:flex justify-around items-center gap-3 bg-stone-200 rounded-full py-2 px-2 md:min-w-52">
+            <div className="hidden md:flex justify-around items-center gap-3 bg-stone-200 dark:bg-[#1D1C20] rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
-                    ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
-                    : "font-semibold text-[#757575}"
-                    } `}
+                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
+                    item === videoOptionSession
+                      ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
+                      : "font-semibold text-[#757575] dark:text-[#9898A8]"
+                  } `}
                 >
                   {item}
                 </div>
@@ -588,7 +591,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                 onClick={handleExportPopup}
                 className=" flex items-center gap-1.5 py-2 px-4 rounded-full text-white bg-stone-900 border border-stone-800 font-semibold"
               >
-                <Image src={videoIcon} alt="video" className=" w-4" />
+                <Image
+                  src={videoIcon}
+                  alt="video"
+                  className=" w-4"
+                  style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                />
                 <span>Export</span>
               </Link>
             </div>
@@ -596,7 +604,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
 
           {/* made */}
 
-          <div className={`grid ${" md:grid-cols-2"} gap-12 items-center`}>
+          <div
+            className={`grid ${" md:grid-cols-2"} jsutify-center gap-12 items-center`}
+          >
             {/* <div className="absolute inset-0 flex items-center justify-center">
               <LottieAnimation />
             </div> */}
@@ -636,27 +646,28 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     />
                   </div>
 
-                  <div className="bg-white h-17 flex justify-center items-center shadow-lg py-4">
+                  <div className="bg-white dark:bg-[#121214] h-17 flex justify-center items-center shadow-lg py-4">
                     <div className="w-[350px] flex gap-4">
                       <div
-                        className="flex justify-center items-center gap-1 bg-[#F0F0F0] rounded-full py-2 px-2"
+                        className="flex justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-full py-2 px-2"
                         style={{ width: "258px" }}
                       >
                         {addOptions?.map((item, index) => (
                           <div
                             key={index}
                             onClick={() => handleOptionClick(item)}
-                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
-                              ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF]"
-                              : "font-normal text-[#757575]"
-                              }`}
+                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
+                              item === videoOptionSession
+                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
+                                : "font-normal text-[#757575]"
+                            }`}
                           >
                             {item}
                           </div>
                         ))}
                       </div>
 
-                      <div className="flex justify-center items-center m-1 py-2 px-7 bg-[#000000] rounded-[22px]">
+                      {/* <div className="flex justify-center items-center m-1 py-2 px-7 bg-[#000000] rounded-[22px]">
                         <button onClick={handleExportPopup}>
                           <Image
                             src={DownloadIconAsset}
@@ -664,26 +675,40 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             height={10}
                           />
                         </button>
-                      </div>
+                      </div> */}
+                      <button onClick={handleExportPopup}>
+                        <div
+                          className="flex justify-center items-center py-3 px-6 bg-black rounded-[30px]"
+                          style={{
+                            filter: theme === "dark" ? "invert(1)" : "",
+                          }}
+                        >
+                          <Image
+                            src={DownloadIconAsset}
+                            className="w-[26px] h-[32px] object-fill"
+                          />
+                        </div>{" "}
+                      </button>
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 overflow-y-scroll border border-stone-300 rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[360px] -mx-16 ">
+                <div className="gap-2 overflow-y-scroll dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[340px] md:w-[360px]">
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
                       <div className="md:w-[352px] p-2">
-                        <div className="flex gap-2 bg-[#F0F0F0] mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
+                        <div className="flex gap-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                           {addoptionsStyle.map((item, index) => (
                             <div
                               key={index}
                               onClick={() => handleOptionchangeforstyle(item)}
-                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${item === styleoption
-                                ? "bg-white shadow px-2 py-2 rounded-full font-semibold text-stone-900"
-                                : "font-medium py-2 px-2 text-stone-800"
-                                }`}
+                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
+                                item === styleoption
+                                  ? "bg-white shadow px-2 py-2 rounded-full font-semibold text-stone-900"
+                                  : "font-medium py-2 px-2 text-stone-800"
+                              }`}
                             >
                               {item}
                             </div>
@@ -747,8 +772,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                         <Image
                           src={rgbImage}
                           alt="rgbImage"
-                          width={300} // Adjust width as per your design
-                          height={200} // Adjust height as per your design
+                          width={300} 
+                          height={200} 
                           layout="responsive"
                         />
                       </div>

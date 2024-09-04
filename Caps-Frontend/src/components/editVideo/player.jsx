@@ -104,11 +104,9 @@ const EditVideoPlayer = ({ videoData }) => {
     setselectedfontcolor(color);
   };
   const handleClickd = () => {
-    
     setDisplayColorPicker(!displayColorPicker);
   };
   const handleChangeComplete = (color) => {
-   
     handleColorChange(color.hex);
   };
   const handleClose = () => {
@@ -168,7 +166,7 @@ const EditVideoPlayer = ({ videoData }) => {
           Fontsize,
           srtUrl,
           font,
-          color,
+          selectedfontcolor,
           xPosition,
           yPosition,
           userdata,
@@ -344,10 +342,7 @@ const EditVideoPlayer = ({ videoData }) => {
               }}
               onClick={handleClose}
             />
-            <ChromePicker
-              color={selectedfontcolor}
-              onChange={handleChangeComplete}
-            />
+            <ChromePicker color={selectedfontcolor} onChange={handleChangeComplete} />
           </div>
         ) : null}
 
@@ -394,6 +389,8 @@ const EditVideoPlayer = ({ videoData }) => {
               </Link>
             </div>
           </div>
+
+
           <div
             className={`grid ${" md:grid-cols-2"} jsutify-center gap-12 items-center`}
           >
@@ -407,7 +404,7 @@ const EditVideoPlayer = ({ videoData }) => {
                 position={position}
                 fontsize={Fontsize}
                 onProgress={(currentTime) => {
-                  console.log("currentTime",currentTime)
+                  // console.log("currentTime", currentTime);
                   setCurrentCaption(currentTime);
                   setCurrentTime(currentTime);
                 }}
@@ -418,7 +415,7 @@ const EditVideoPlayer = ({ videoData }) => {
                 {/* bottomappbar */}
                 <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
                   {/* Gradient */}
-                  {/* <div className="h-[5.5rem] fixed bottom-0 left-0 w-full -z-10">
+                  <div className="h-[5.5rem] fixed bottom-0 left-0 w-full -z-10">
                     <div
                       style={{
                         opacity: "32%",
@@ -434,7 +431,7 @@ const EditVideoPlayer = ({ videoData }) => {
                         filter: "blur(4px)",
                       }}
                     />
-                  </div> */}
+                  </div>
 
                   <div className="bg-white dark:bg-[#121214] h-17 flex justify-center items-center shadow-lg py-4">
                     <div className="w-[350px] flex gap-4">
@@ -552,8 +549,8 @@ const EditVideoPlayer = ({ videoData }) => {
                         <Image
                           src={rgbImage}
                           alt="rgbImage"
-                          width={300} // Adjust width as per your design
-                          height={200} // Adjust height as per your design
+                          width={300}
+                          height={200} 
                           layout="responsive"
                         />
                       </div>
