@@ -96,7 +96,7 @@ function EditVideo() {
           <p>{error}</p> // Show error if any
         ) : videoData ? (
           <>
-          <div className="h-[32px]" ></div>
+          <div className="h-[12px] md:[32px]" ></div>
           <EditVideoPlayer videoData={videoData} />
           </>
           

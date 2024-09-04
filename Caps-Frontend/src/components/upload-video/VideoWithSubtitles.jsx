@@ -111,7 +111,7 @@ const VideoWithSubtitles = ({
         <ReactPlayer
           className="rounded-[18px] overflow-hidden"
           url={videoUrl}
-          controls={false}
+          controls={true}
           playing={playing}
           muted={muted}
           volume={volume}
@@ -121,7 +121,7 @@ const VideoWithSubtitles = ({
           height={isMobile ? "363px" : isTablet ? "500px" : "564px"}
           progressInterval={1}
         />
-        <div className="absolute bottom-4 left-4 right-4 flex flex-col">
+        {/* <div className="absolute bottom-4 left-4 right-4 flex flex-col">
           <div className="flex justify-between">
             <div className="flex flex-row gap-3  items-center">
               <button
@@ -144,27 +144,14 @@ const VideoWithSubtitles = ({
               {muted ? <CiVolumeMute /> : <GoUnmute />}
             </button>
           </div>
-          {/* <button
-            onClick={decreaseVolume}
-            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
-          >
-            <ImVolumeDecrease />
-          </button>
-          <button
-            onClick={increaseVolume}
-            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
-          >
-            <ImVolumeIncrease />
-          </button> */}
 
-          
           <div className="relative w-full h-2 bg-gray-700 mt-2 rounded-full overflow-hidden mb-2">
             <div
               className="absolute h-full bg-blue-500"
               style={{ width: `${progressbar}%` }}
             />
           </div>
-        </div>
+        </div> */}
       </div>
       <div
         style={{

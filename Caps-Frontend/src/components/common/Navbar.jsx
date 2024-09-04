@@ -352,7 +352,7 @@ export default function Navbar() {
           </button>
         </div>
       )} */}
-        <div className="flex justify-between items-center md:hidden border-b border-[#48484C] w-full px-5 py-[10px]">
+        <div className="flex justify-between items-center md:hidden border-b dark:border-[#48484C] border-[#d5d5d5] w-full px-5 py-[10px]">
           {routeText === "" || pathname === "/upload-video" ? (
             <>
               <Link href="/" className="">
@@ -583,7 +583,7 @@ export default function Navbar() {
             onClick={() => router.push("/login")}
           />
         )}
-        {/* <UploadVideoButton /> */}
+      
         <div
           className={`${
             loggedIn ? "" : "pt-56"

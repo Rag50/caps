@@ -100,8 +100,8 @@ const EditVideoPlayer = ({ videoData }) => {
     setDisplayColorPicker(!displayColorPicker);
   };
   const handleChangeComplete = (color) => {
-    console.log(color,"set hex")
-    setselectedfontcolor(color.hex); 
+    console.log(color, "set hex");
+    setselectedfontcolor(color.hex);
   };
   const handleClose = () => {
     setDisplayColorPicker(false);
@@ -457,7 +457,7 @@ const EditVideoPlayer = ({ videoData }) => {
                         >
                           <Image
                             src={DownloadIconAsset}
-                            className="w-[26px] h-[32px] object-fill"
+                            className="w-[26px] h-[26px]"
                           />
                         </div>{" "}
                       </button>

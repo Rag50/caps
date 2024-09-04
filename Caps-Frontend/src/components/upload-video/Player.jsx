@@ -695,7 +695,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                         >
                           <Image
                             src={DownloadIconAsset}
-                            className="w-[26px] h-[32px] object-fill"
+                            className="w-[26px] h-[26px] object-fill"
                           />
                         </div>{" "}
                       </button>
