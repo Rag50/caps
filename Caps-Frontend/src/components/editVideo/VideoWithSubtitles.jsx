@@ -23,6 +23,7 @@ const VideoWithSubtitles = ({
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
+  console.log("srt for videoPlayer", captions);
   const isTablet = useIsTablet();
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.5);

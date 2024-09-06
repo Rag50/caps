@@ -30,14 +30,14 @@ const VideoCaptionComponents = ({
   const [editedValue, setEditedValue] = useState(item.value);
   const inputRef = useRef(null);
   const containerRef = useRef(null);
-  
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
   const handleClick = () => {
     // Focus the hidden input to open the emoji keypad
     inputRef.current.focus();
     setEditMode(true);
   };
-
+ 
   const handleChangeCurrent = () => {
     setCurrentCaption(indexValue);
   };
@@ -70,24 +70,23 @@ const VideoCaptionComponents = ({
   const [chosenEmoji, setChosenEmoji] = useState(null);
   const [showPicker, setShowPicker] = useState(false);
 
-  // Function to handle emoji selection
-  const onEmojiClick = (event, emojiObject) => {
-    setChosenEmoji(emojiObject);
-    setShowPicker(false); // Close the picker after selecting an emoji
-  };
+  
   const handleEditClick = () => {
     setEditMode(true);
   };
   const handleSaveClick = () => {
-    console.log("editedValue", editedValue);
+  
     updateCaptionValue(editedValue); // Call this function to save the edited value
     setEditMode(false);
   };
 
   const saveEdit = (e) => {
     setEditedValue(e.target.value);
-    console.log("editedValue", editedValue);
+    
     updateCaptionValue(editedValue);
+  };
+  const onEmojiClick = (emojiObject) => {
+    setEditedValue((prevValue) => prevValue + emojiObject.emoji);
   };
   return (
     <div
@@ -143,7 +142,7 @@ const VideoCaptionComponents = ({
           </span>
           <span
             className={`dark:hover:bg-black  hover:bg-white duration-300 rounded text-stone-800 cursor-pointer`}
-            onClick={editMode ? handleSaveClick : handleClick}
+            onClick={() => setShowEmojiPicker((prev) => !prev)}
           >
             {current === indexValue
               ? renderImage(
@@ -166,6 +165,12 @@ const VideoCaptionComponents = ({
         </div>
       </div>
       <div className="w-full">
+      {showEmojiPicker && (
+          <EmojiPicker
+            onEmojiClick={onEmojiClick}
+            pickerStyle={{ position: "absolute", zIndex: 1000 }}
+          />
+        )}
         {editMode ? (
           <input
             type="text"

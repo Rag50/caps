@@ -28,7 +28,7 @@ const VideoCaptionComponents = ({
   const [editedValue, setEditedValue] = useState(item.value);
   const inputRef = useRef(null);
   const containerRef = useRef(null);
-
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const handleChangeCurrent = () => {
     setCurrentCaption(indexValue);
   };
@@ -62,21 +62,21 @@ const VideoCaptionComponents = ({
   };
 
   const handleSaveClick = () => {
-    console.log("editedValue", editedValue);
+    
     updateCaptionValue(editedValue); // Call this function to save the edited value
     setEditMode(false);
   };
 
   const saveEdit = (e) => {
     setEditedValue(e.target.value);
-    console.log("editedValue", editedValue);
+    
     updateCaptionValue(editedValue);
   };
 
-  const handleClick = () => {
-    inputRef.current.focus();
-    setEditMode(true);
-  };
+  // const handleClick = () => {
+  //   inputRef.current.focus();
+  //   setEditMode(true);
+  // };
 
   // const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
@@ -90,7 +90,7 @@ const VideoCaptionComponents = ({
   // };
 
   const [chosenEmoji, setChosenEmoji] = useState(null);
-  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+ 
   // Function to handle emoji selection
   // const onEmojiClick = (event, emojiObject) => {
   //   setChosenEmoji(emojiObject);
