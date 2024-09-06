@@ -44,7 +44,7 @@ const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
                 <div className="p-[14px] flex flex-col gap-[10px]">
                   <Link href={`/edit-video?id=${projectid}`}>
                     <button
-                      //onClick={handleEditClick(projectid)}
+                      onClick={console.log("clov")}
                       className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                     >
                       <Image

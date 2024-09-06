@@ -1,9 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import styled from "styled-components";
 import Link from "next/link";
-import foldericon from "../../assets/icon/folderImage.png";
-import iIcon from "../../assets/icon/iIcon.png";
-import { IoClose } from "react-icons/io5";
 import { ChromePicker } from "react-color";
 import Image from "next/image";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
@@ -22,11 +19,6 @@ import drips from "../../assets/video/fontsImages/9.png";
 import sunny from "../../assets/video/fontsImages/10.png";
 import anime from "../../assets/video/fontsImages/11.png";
 import rgal from "../../assets/video/fontsImages/12.png";
-import chill from "../../assets/video/fontsImages/12.png";
-import VIBES from "../../assets/video/fontsImages/10.png";
-import Galaxy from "../../assets/video/fontsImages/7.png";
-import CREAM from "../../assets/video/fontsImages/9.png";
-import rgbImage from "../../assets/video/rgb.png";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import useUserData from "@/hooks/useUserData";
 import { sidebarContext } from "@/app/layout";
@@ -35,7 +27,6 @@ import useAppStore from "@/store";
 import VideoCaptionComponents from "./VideoCaptionComponents";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
-import SuccessToast from "./common/donetoast";
 import { useTheme } from "next-themes";
 import axios from "axios";
 
@@ -148,6 +139,7 @@ const EditVideoPlayer = ({ videoData }) => {
     }
     let srtUrl = videoData.srt;
     let inputVideo = videoData.videoUrl;
+    
     let transcriptions = video.transcriptions;
     const loadingToastId = toast.custom(<CustomToast />, {
       duration: Infinity,
@@ -175,7 +167,7 @@ const EditVideoPlayer = ({ videoData }) => {
 
       let vid = response.data.videoUrl;
 
-      console.log(" setShowWelcome(true)", showWelcome);
+      console.log("setShowWelcome(true)", showWelcome);
       let playvid = vid.replace(
         "http://localhost:3000",
         "https://captioncraftbackend.lol"
@@ -184,14 +176,14 @@ const EditVideoPlayer = ({ videoData }) => {
 
       await downloadMp4FileFromUrl(inputVideo);
 
-      const loadingToastId = toast.custom(<CustomToast />, {
-        id: loadingToastId,
-      });
-      // toast.dismiss(loadingToastId);
+      // const loadingToastId = toast.custom(<CustomToast />, {
+      //   id: loadingToastId,
+      // });
+      // toast.dismiss(loadingToastId);z
       // toast.custom(<SuccessToast />);
       setShowDone(true);
-    } catch (e) {
-      console.error("Error customizing subtitles:", e);
+    } catch (error) {
+      console.error("Error customizing subtitles:", error);
       setShowWelcome(false);
       toast.dismiss(loadingToastId);
       toast.error("Failed to customize subtitles");
@@ -388,7 +380,7 @@ const EditVideoPlayer = ({ videoData }) => {
           </div>
 
           <div
-            className={`grid ${" md:grid-cols-2"} jsutify-center gap-12 items-center`}
+            className={`grid md:grid-cols-2  jsutify-center  md:gap-12 gap-[10px] items-center`}
           >
             <div className="inline-flex justify-center md:justify-end">
               <VideoWithSubtitles
@@ -408,7 +400,7 @@ const EditVideoPlayer = ({ videoData }) => {
             {
               <>
                 {/* bottomappbar */}
-                <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
+                <div className="fixed flex  flex-col md:hidden bottom-0 left-0 right-0">
                   {/* Gradient */}
                   <div className="h-[5.5rem] fixed bottom-0 left-0 w-full -z-10">
                     <div
@@ -535,7 +527,6 @@ const EditVideoPlayer = ({ videoData }) => {
                       <div
                         className="h-14 w-full rounded-md bg-white flex items-center justify-center"
                         style={{
-                          position: "relative",
                           cursor: "pointer",
                           backgroundColor: "#ffffff",
                         }}

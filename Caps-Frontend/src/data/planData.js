@@ -49,6 +49,7 @@ const planData = [
     plan: "Pay As You Go",
     price: 29,
     delay: 120,
+    validity:20,
     features: [
       {
         feature: "20 Minute Uploads",
@@ -58,6 +59,7 @@ const planData = [
       },
       {
         feature: "Valid till 20 Days",
+
         typeImage: available,
         type: "Available",
       },
@@ -90,6 +92,7 @@ const planData = [
     plan: "Pay As You Go",
     price: 49,
     delay: 120,
+    validity:20,
     features: [
       {
         feature: "40 Minute Uploads",
@@ -131,6 +134,7 @@ const planData = [
     plan: "Pay As You Go",
     price: 99,
     delay: 120,
+    validity:30,
     features: [
       {
         feature: "70 Minute Uploads",
@@ -172,6 +176,7 @@ const planData = [
     plan: "Pay As You Go",
     price: 149,
     delay: 120,
+    validity:30,
     features: [
       {
         feature: "110 Minute Uploads",
@@ -213,6 +218,7 @@ const planData = [
     plan: "Pay As You Go",
     price: 199,
     delay: 120,
+    validity:45,
     features: [
       {
         feature: "150 Minute Uploads",
@@ -254,6 +260,7 @@ const planData = [
     plan: "Pay As You Go",
     price: 299,
     delay: 120,
+    validity:60,
     features: [
       {
         feature: "240 Minute Uploads",
@@ -295,6 +302,7 @@ const planData = [
     plan: "Pay As You Go",
     price: 499,
     delay: 120,
+    validity:90,
     features: [
       {
         feature: "400 Minute Uploads",
@@ -336,6 +344,7 @@ const planData = [
     plan: "Pay As You Go",
     price: 999,
     delay: 120,
+    validity:120,
     features: [
       {
         feature: "800 Minute Uploads",
@@ -377,6 +386,7 @@ const planData = [
     plan: "Pay As You Go",
     price: 1299,
     delay: 120,
+    validity:120,
     features: [
       {
         feature: "1000 Minute Uploads",

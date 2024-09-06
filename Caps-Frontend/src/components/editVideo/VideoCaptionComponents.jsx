@@ -78,26 +78,28 @@ const VideoCaptionComponents = ({
     setEditMode(true);
   };
 
-  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  // const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
-  // Function to focus on the input and trigger the emoji keyboard on mobile
-  const openEmojiKeyboard = () => {
-    if (isMobile) {
-      inputRef.current.focus();
-    } else {
-      setShowEmojiPicker(true);
-    }
-  };
+  // // Function to focus on the input and trigger the emoji keyboard on mobile
+  // const openEmojiKeyboard = () => {
+  //   if (isMobile) {
+  //     inputRef.current.focus();
+  //   } else {
+  //     setShowEmojiPicker(true);
+  //   }
+  // };
 
   const [chosenEmoji, setChosenEmoji] = useState(null);
-  const [showPicker, setShowPicker] = useState(false);
-
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   // Function to handle emoji selection
-  const onEmojiClick = (event, emojiObject) => {
-    setChosenEmoji(emojiObject);
-    setShowPicker(false); // Close the picker after selecting an emoji
-  };
+  // const onEmojiClick = (event, emojiObject) => {
+  //   setChosenEmoji(emojiObject);
+  //   setShowPicker(false); // Close the picker after selecting an emoji
+  // };
 
+  const onEmojiClick = (emojiObject) => {
+    setEditedValue((prevValue) => prevValue + emojiObject.emoji);
+  };
   return (
     <div
       ref={containerRef}
@@ -123,24 +125,7 @@ const VideoCaptionComponents = ({
         >
           {parseFloat(timeStart).toFixed(2)} - {parseFloat(timeEnd).toFixed(2)}
         </div>
-        {/* <div className="flex items-center gap-1">
-          <button onClick={() => setShowPicker(val => !val)}>
-            {chosenEmoji ? chosenEmoji.emoji : "Open Emoji Picker"}
-          </button>
 
-          {showPicker && (
-            <div>
-              <EmojiPicker onEmojiClick={onEmojiClick} />
-            </div>
-          )}
-
-          
-          {chosenEmoji && (
-            <div>
-              <p>You selected: {chosenEmoji.emoji}</p>
-            </div>
-          )}
-        </div> */}
         <div className="flex items-center gap-1">
           <span
             className={`dark:hover:bg-black  hover:bg-white duration-300 rounded text-stone-800 cursor-pointer`}
@@ -152,7 +137,7 @@ const VideoCaptionComponents = ({
           </span>
           <span
             className={`dark:hover:bg-black  hover:bg-white duration-300 rounded text-stone-800 cursor-pointer`}
-            onClick={editMode ? handleSaveClick : handleClick}
+            onClick={() => setShowEmojiPicker((prev) => !prev)}
           >
             {current === indexValue
               ? renderImage(
@@ -175,19 +160,22 @@ const VideoCaptionComponents = ({
         </div>
       </div>
       <div className="w-full">
-        {/* <input
-          type="text"
-          value={editedValue}
-          onChange={saveEdit}
-          className="w-full text-stone-800 font-semibold py-1 px-2 rounded"
-        /> */}
-        {editMode ? (
-          <input
-            type="text"
-            value={editedValue}
-            onChange={saveEdit}
-            className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1 px-2 rounded"
+        {showEmojiPicker && (
+          <EmojiPicker
+            onEmojiClick={onEmojiClick}
+            pickerStyle={{ position: "absolute", zIndex: 1000 }}
           />
+        )}
+        {editMode ? (
+          <>
+            <input
+              type="text"
+              value={editedValue}
+              onChange={saveEdit}
+              className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1 px-2 rounded"
+              maxLength={25}
+            />
+          </>
         ) : (
           <span className="text-stone-800 dark:text-[#F7F7F7] px-3 font-semibold">
             {editedValue}

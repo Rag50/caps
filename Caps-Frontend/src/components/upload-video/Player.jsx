@@ -75,7 +75,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [selectedFont, setSelectedFont] = useState(null);
+  const [color, setColor] = useState("#ffffff");
   const [selectedfontcolor, setselectedfontcolor] = useState(null);
+
   const [selectedStyle, setSelectedStyle] = useState({
     color: "#FFE23B",
     textShadow:
@@ -103,6 +105,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const handleColorChange = (color) => {
     // console.log(color, "set color");
     setselectedfontcolor(color);
+    setColor(color);
   };
   const handleClickd = () => {
     setDisplayColorPicker(!displayColorPicker);
@@ -110,6 +113,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const handleChangeComplete = (color) => {
     console.log(color,"set hex")
     setselectedfontcolor(color.hex); 
+    handleColorChange(color.hex);
   };
   const handleClose = () => {
     setDisplayColorPicker(false);
@@ -127,15 +131,15 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   //     setCaptions(updatedCaptions);
   //   }
   // };
-  // const handleAdd = () => {
-  //   const start = prompt("Enter start time (e.g., 1.36):");
-  //   const end = prompt("Enter end time (e.g., 1.51):");
-  //   const value = prompt("Enter caption value:");
-  //   if (start && end && value) {
-  //     const newCaption = { start, end, value };
-  //     setCaptions([...captions, newCaption]);
-  //   }
-  // };
+  const handleAdd = () => {
+    const start = prompt("Enter start time (e.g., 1.36):");
+    const end = prompt("Enter end time (e.g., 1.51):");
+    const value = prompt("Enter caption value:");
+    if (start && end && value) {
+      const newCaption = { start, end, value };
+      setCaptions([...captions, newCaption]);
+    }
+  };
   const handleOptionClick = (item) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
@@ -338,12 +342,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     <div>
       {showRefresh && (
         <>
-          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+        <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
             <div class="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
               <div className=" flex flex-col items-center">
                 <div className="flex justify-between items-center  text-sm font-semibold ">
-                  <div className="flex items-center justify-between text-[20px]">
+                  <div className="flex items-center justify-between text-[20px] ">
                     <Image src={foldericon} width={22} height={22} />
                     <h1 className="ml-[10px]">Save Your Video</h1>
                   </div>
@@ -352,30 +356,30 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                   </button>
                 </div>
                 <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
-                  <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px] text-[#757575]">
+                  <div className="flex flex-col justify-center dark:text-[#DEDEE0] items-center self-stretch w-full min-h-[73px] text-[#757575]">
                     Your video will be stored for 24 hours in your folders so
                     you can make any edits later.
                   </div>
                 </div>
-                <div className="border-b-[2px] border-[#ECECEC] mx-[10px] w-full"></div>
+                <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
                 <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
                   <button onClick={() => handelExportType(true)}>
-                    <div className="self-stretch px-4 py-2.5 font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
+                    <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
                       Save & Export
                     </div>
                   </button>
                   <button onClick={() => handelExportType(false)}>
-                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white bg-black rounded-[32px] w-[140px]">
+                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] bg-black rounded-[32px] w-[140px]">
                       Export Anyway
                     </div>
                   </button>
                 </div>
-                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}
                     <a
-                      href="#"
+                      href="/pricing"
                       class="text-blue-500 font-semibold hover:underline"
                     >
                       CapsAI Premium
@@ -389,13 +393,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
         </>
       )}
       {showExportpopup && (
-        <div>
-          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+        <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
             <div class="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
               <div className=" flex flex-col items-center">
                 <div className="flex justify-between items-center  text-sm font-semibold ">
-                  <div className="flex items-center justify-between text-[20px]">
+                  <div className="flex items-center justify-between text-[20px] ">
                     <Image src={foldericon} width={22} height={22} />
                     <h1 className="ml-[10px]">Save Your Video</h1>
                   </div>
@@ -404,30 +407,30 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                   </button>
                 </div>
                 <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
-                  <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px] text-[#757575]">
+                  <div className="flex flex-col justify-center dark:text-[#DEDEE0] items-center self-stretch w-full min-h-[73px] text-[#757575]">
                     Your video will be stored for 24 hours in your folders so
                     you can make any edits later.
                   </div>
                 </div>
-                <div className="border-b-[2px] border-[#ECECEC] mx-[10px] w-full"></div>
+                <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
                 <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
                   <button onClick={() => handelExportType(true)}>
-                    <div className="self-stretch px-4 py-2.5 font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
+                    <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
                       Save & Export
                     </div>
                   </button>
                   <button onClick={() => handelExportType(false)}>
-                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white bg-black rounded-[32px] w-[140px]">
+                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] bg-black rounded-[32px] w-[140px]">
                       Export Anyway
                     </div>
                   </button>
                 </div>
-                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] text-[#276EF1] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}
                     <a
-                      href="#"
+                      href="/pricing"
                       class="text-blue-500 font-semibold hover:underline"
                     >
                       CapsAI Premium
@@ -438,7 +441,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
               </div>
             </div>
           </div>
-        </div>
       )}
       {showfreepopup && (
         <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
@@ -568,7 +570,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
           <div
             className={`md:pb-5 ${
               inputVideo ? "flex" : "hidden"
-            } items-center justify-center md:gap-10 text-sm sm:text-base`}
+              } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
             <div className="hidden md:flex justify-around items-center gap-3 bg-stone-200 dark:bg-[#1D1C20] rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
@@ -579,7 +581,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     item === videoOptionSession
                       ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
                       : "font-semibold text-[#757575] dark:text-[#9898A8]"
-                  } `}
+                    } `}
                 >
                   {item}
                 </div>
@@ -669,8 +671,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
                               item === videoOptionSession
                                 ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                                : "font-normal text-[#757575]"
-                            }`}
+                              : "font-normal text-[#757575]"
+                              }`}
                           >
                             {item}
                           </div>
@@ -716,9 +718,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                               onClick={() => handleOptionchangeforstyle(item)}
                               className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
                                 item === styleoption
-                                  ? "bg-white shadow px-2 py-2 rounded-full font-semibold text-stone-900"
-                                  : "font-medium py-2 px-2 text-stone-800"
-                              }`}
+                                ? "bg-white shadow px-2 py-2 rounded-full font-semibold text-stone-900"
+                                : "font-medium py-2 px-2 text-stone-800"
+                                }`}
                             >
                               {item}
                             </div>

@@ -28,8 +28,8 @@ const inter = Inter({ subsets: ["latin"] });
 
 // Removed Export For Using State
 const metadata = {
-  title: "Free AI Subtitle Generator",
-  description: "FREE | AI-powered subtitle generator",
+  title: "Caps AI",
+  description: "Free AI Subtitle Generator",
 };
 
 export const sidebarContext = createContext();
@@ -151,7 +151,7 @@ export default function RootLayout({ children, pageProps }) {
           `,
           }}
         />
-        <title>{metadata.title}</title>
+        <title>CapsAI</title>
         <meta name="description" content={metadata.description} />
       </head>
       <body
@@ -365,6 +365,7 @@ export default function RootLayout({ children, pageProps }) {
               <div className="">
                 <div className="w-full h-1px bg-[#29292B]"></div>
               </div>
+            
               {children}
             </sidebarContext.Provider>
           </SessionProvider>

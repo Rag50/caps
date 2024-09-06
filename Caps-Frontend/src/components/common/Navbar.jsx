@@ -125,7 +125,7 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="relative flex justify-between items-center md:py-3 md:px-20 md:pt-8">
+      <div className="relative flex justify-between items-center md:py-3 md:px-20 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
           <Link href="/" className=" hidden md:flex">
             <Image
@@ -352,7 +352,7 @@ export default function Navbar() {
           </button>
         </div>
       )} */}
-        <div className="flex justify-between items-center md:hidden border-b dark:border-[#48484C] border-[#d5d5d5] w-full px-5 py-[10px]">
+        <div className="fixed top-0 left-0  z-50 flex justify-between items-center md:hidden bg-[#FFFFFF] dark:bg-[#121214] border-b dark:border-[#48484C] border-[#d5d5d5] w-full px-5 py-[10px]">
           {routeText === "" || pathname === "/upload-video" ? (
             <>
               <Link href="/" className="">
@@ -583,7 +583,7 @@ export default function Navbar() {
             onClick={() => router.push("/login")}
           />
         )}
-      
+
         <div
           className={`${
             loggedIn ? "" : "pt-56"
