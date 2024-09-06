@@ -216,6 +216,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       duration: Infinity,
     });
     try {
+      console.log("Captions:", captions);
+      console.log("Transcriptions:", transcriptions);
+
+      const captionsToSend = captions || transcriptions;
+
       const response = await axios.post(
         "https://captioncraftbackend.lol/api/change-style",
         {
@@ -230,7 +235,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
           uid,
           save,
           keyS3,
-          transcriptions,
+          transcriptions: captionsToSend,
         }
       );
 
@@ -839,7 +844,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           currentTime={currentTime}
                         />
                       ))}
-                      <div />
                     </>
                   )}
                 </div>

@@ -37,7 +37,7 @@ const VideoCaptionComponents = ({
     inputRef.current.focus();
     setEditMode(true);
   };
- 
+
   const handleChangeCurrent = () => {
     setCurrentCaption(indexValue);
   };
@@ -70,23 +70,26 @@ const VideoCaptionComponents = ({
   const [chosenEmoji, setChosenEmoji] = useState(null);
   const [showPicker, setShowPicker] = useState(false);
 
-  
   const handleEditClick = () => {
     setEditMode(true);
   };
   const handleSaveClick = () => {
-  
     updateCaptionValue(editedValue); // Call this function to save the edited value
     setEditMode(false);
   };
 
   const saveEdit = (e) => {
-    setEditedValue(e.target.value);
-    
-    updateCaptionValue(editedValue);
+    const newValue = e.target.value;
+    setEditedValue(newValue);
+
+    updateCaptionValue(newValue);
   };
   const onEmojiClick = (emojiObject) => {
-    setEditedValue((prevValue) => prevValue + emojiObject.emoji);
+    const newValue = editedValue + emojiObject.emoji;
+    setEditedValue(newValue);
+    updateCaptionValue(newValue);
+    updateCaptionValue(newValue); 
+    setShowEmojiPicker(false);
   };
   return (
     <div
@@ -165,7 +168,7 @@ const VideoCaptionComponents = ({
         </div>
       </div>
       <div className="w-full">
-      {showEmojiPicker && (
+        {showEmojiPicker && (
           <EmojiPicker
             onEmojiClick={onEmojiClick}
             pickerStyle={{ position: "absolute", zIndex: 1000 }}
@@ -180,7 +183,7 @@ const VideoCaptionComponents = ({
           />
         ) : (
           <span className="text-stone-800 dark:text-[#F7F7F7] px-3 font-semibold">
-          {editedValue}
+            {editedValue}
           </span>
         )}
       </div>

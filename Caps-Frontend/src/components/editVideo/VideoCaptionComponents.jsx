@@ -68,9 +68,9 @@ const VideoCaptionComponents = ({
   };
 
   const saveEdit = (e) => {
-    setEditedValue(e.target.value);
-    
-    updateCaptionValue(editedValue);
+    const newValue=e.target.value;
+    setEditedValue(newValue);
+    updateCaptionValue(newValue);
   };
 
   // const handleClick = () => {
@@ -98,7 +98,11 @@ const VideoCaptionComponents = ({
   // };
 
   const onEmojiClick = (emojiObject) => {
-    setEditedValue((prevValue) => prevValue + emojiObject.emoji);
+    const newValue = editedValue + emojiObject.emoji;
+    setEditedValue(newValue);
+    updateCaptionValue(newValue);
+    updateCaptionValue(newValue); 
+    setShowEmojiPicker(false);
   };
   return (
     <div
