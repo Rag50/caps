@@ -77,7 +77,6 @@ export default function Login({ type, api }) {
         email,
         userName
       });
-      alert(response.data);
     } catch (error) {
       console.error('There was an error sending the email!', error);
     }
