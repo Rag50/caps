@@ -18,6 +18,7 @@ import {
 } from "firebase/auth";
 import { getFirestore, doc, setDoc } from "firebase/firestore";
 import { app } from "../../utils/firebaseConfig";
+import axios from "axios";
 
 export default function Login({ type, api }) {
   const router = useRouter();
@@ -61,11 +62,24 @@ export default function Login({ type, api }) {
           usertype: "free",
           videomins: 3,
         });
+        sendWelcomeEmail(user.displayName, user.email);
       }
 
       router.push("/upload-video");
     } catch (error) {
       console.error("Error signing up with Google: ", error);
+    }
+  };
+
+  const sendWelcomeEmail = async (userName, email) => {
+    try {
+      const response = await axios.post('https://captioncraftbackend.lol/api/send-welcome-email', {
+        email,
+        userName
+      });
+      alert(response.data);
+    } catch (error) {
+      console.error('There was an error sending the email!', error);
     }
   };
 
