@@ -264,7 +264,7 @@ const UplooadUi = ({
                 Upload your video
               </h1>
               <p className="text-secondary dark:text-[#9898A8]">
-                Upload size limit 2 min or less, ensure that video you upload
+                Upload size limit 3 min or less, ensure that video you upload
                 shall match the selected language{" "}
               </p>
             </div>

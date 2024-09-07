@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FaFacebook, FaTwitter, RiInstagramFill } from "../common/Icons";
+import { FaFacebook, FaLinkedin, RiInstagramFill } from "../common/Icons";
 import logo from "../../assets/logo2.png";
 import Link from "next/link";
 import Sun from "../../assets/Frame-1.svg";
@@ -9,10 +9,11 @@ import SunF from "../../assets/Frame-1-fade.svg";
 import DeskF from "../../assets/Frame-2-fade.svg";
 import MoonF from "../../assets/Frame-3-fade.svg";
 import { useTheme } from "next-themes";
+import { FaLinkedinIn } from "react-icons/fa6";
 // import { useState } from "react";
 
 export default function Footer() {
-  // const [theme, setTheme] = useState('light');  
+  // const [theme, setTheme] = useState('light');
   const { systemTheme, theme, setTheme } = useTheme();
 
   return (
@@ -54,14 +55,26 @@ export default function Footer() {
       </div> */}
 
       <div className="flex justify-center items-center gap-5">
-        <IconButton>
+        <IconButton
+          onClick={() =>
+            window.open("https://www.instagram.com/caps_ai/", "_blank")
+          }
+        >
           <FaFacebook />
         </IconButton>
-        <IconButton>
+        <IconButton
+          onClick={() =>
+            window.open("https://www.instagram.com/caps_ai/", "_blank")
+          }
+        >
           <RiInstagramFill />
         </IconButton>
-        <IconButton>
-          <FaTwitter />
+        <IconButton
+          onClick={() =>
+            window.open("https://www.linkedin.com/company/capsai-co/", "_blank")
+          }
+        >
+          <FaLinkedin />
         </IconButton>
       </div>
 
@@ -78,7 +91,10 @@ export default function Footer() {
         >
           Privacy Policy
         </Link>
-        <a href="mailto:support@capsai.co" className="hover:text-secondary duration-300">
+        <a
+          href="mailto:support@capsai.co"
+          className="hover:text-secondary duration-300"
+        >
           Contact Us
         </a>
       </div>

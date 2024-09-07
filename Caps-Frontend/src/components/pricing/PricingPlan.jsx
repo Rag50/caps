@@ -168,7 +168,7 @@ const PricingPlan = ({ plandata }) => {
                   {currentPlan.plan}
                 </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
-                  <span className=" font-semibold text-[14px]">
+                  <span className="font-semibold text-[16px]">
                     Rs{"  "}
                     <span className="text-3xl text-black dark:text-white font-extrabold">
                       {currentPlan.price}
@@ -271,7 +271,9 @@ const PricingPlan = ({ plandata }) => {
                           </div>
                         </>
                       ) : (
-                        <div className="dark:text-[#C1C1D5] text-[#6B6B6B]">{feature}</div>
+                        <div className="dark:text-[#C1C1D5] text-[#6B6B6B]">
+                          {feature}
+                        </div>
                       )}
                     </span>
                   </div>

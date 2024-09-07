@@ -62,7 +62,7 @@ const VideoCaptionComponents = ({
     if (isActive && containerRef.current) {
       containerRef.current.scrollIntoView({
         behavior: "smooth",
-        block: "center",
+        block: "end",
       });
     }
   }, [isActive]);

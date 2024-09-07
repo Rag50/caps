@@ -50,10 +50,13 @@ export default function Home() {
   }, [session]);
   return (
     <div>
-      <div className="md:mx-24 lg:mx-32 mb-16">
+      <div className="md:mx-24 lg:mx-32 md:mb-16 mb-0">
         <header
-          className="mt-20 mb-25 flex flex-col justify-center items-center bg-center bg-no-repeat bg-contain"
-          style={{ backgroundImage: "url('https://res.cloudinary.com/dczcbvfux/image/upload/v1724612453/Group_1686552836_1_bvc7gg.png')" }}
+          className="mt-20 md:mb-25 mb-0 flex flex-col justify-center items-center bg-center bg-no-repeat bg-contain"
+          style={{
+            backgroundImage:
+              "url('https://res.cloudinary.com/dczcbvfux/image/upload/v1724612453/Group_1686552836_1_bvc7gg.png')",
+          }}
         >
           <Hero />
 
@@ -77,7 +80,10 @@ export default function Home() {
       </div>
       <div className="dark:bg-[#121214] h-fit">
         <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
-          <div className="pt-20 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 pb-16" id="features">
+          <div
+            className="pt-20 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 pb-16"
+            id="features"
+          >
             <CardSection1 />
             <CardSection2 />
             <CardSection3 />

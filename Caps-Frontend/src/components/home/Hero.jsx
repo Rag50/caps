@@ -8,17 +8,17 @@ import animationData from "../../assets/exportanimation.json";
 import { sidebarContext } from "@/app/layout";
 import { useContext } from "react";
 import { useTheme } from "next-themes";
-
+import { isMobile } from "react-device-detect";
 export default function Hero() {
   const { theme } = useTheme();
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   return (
     <div>
-      <div className="flex justify-center">
+      <div className="flex justify-center md:mt-0 mt-10">
         <div
-          className="bg-pink-100 py-1 px-6 rounded-l-full rounded-r-full overflow-hidden relative"
-          style={{ width: "300px" }}
+          className="bg-pink-100 py-1  px-6 rounded-l-full rounded-r-full overflow-hidden relative"
+          style={{ width: isMobile ? "200px" : "300px" }}
         >
           <div className="text-slider flex">
             <div className="gradient-text">
@@ -85,12 +85,14 @@ export default function Hero() {
 
       <div className="mt-4 lg:mt-7 flex justify-center">
         <div className=" md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
-          <p>Capsai offers fast and accurate AI-powered </p>
-          <p>subtitle generation for your videos</p>{" "}
+          <p>
+            Capsai offers fast and accurate AI-powered subtitle generation for
+            your videos
+          </p>{" "}
         </div>
       </div>
 
-      <div className="mt-10 flex  flex flex-col lg:flex-row justify-center items-center md:gap-6 gap-2">
+      <div className="mt-10 flex  flex-col lg:flex-row justify-center items-center md:gap-6 gap-2">
         <div className="order-2 md:order-1">
           <Button buttonType={1} name={"View Tutorial"} />
         </div>

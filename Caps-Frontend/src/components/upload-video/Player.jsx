@@ -5,7 +5,7 @@ import videoIcon from "../../assets/video/video-icon.png";
 import floderIcon from "../../assets/icon/floderIcon2.png";
 import DownloadIcon from "@/icons/DownloadIcon";
 import Image from "next/image";
-import VideoCaptionComponents from "../../components/video/common/VideoCaptionComponents";
+import VideoCaptionComponents from "../../components/editVideo/VideoCaptionComponents";
 import DownloadIconAsset from "../../assets/icon/Download.png";
 import flexi from "../../assets/video/fontsImages/1.png";
 import solar from "../../assets/video/fontsImages/2.png";
@@ -65,9 +65,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   console.log(user);
   const { userData, loading, error } = useUserData(user?.uid);
   console.log(userData);
-  const [videoOptionSession, setVideoOptionSession] = useState(
-    sessionStorage.getItem("videoOption") || addOptions[0]
-  );
+  const [videoOptionSession, setVideoOptionSession] = useState(addOptions[1]);
   const [styleoption, setstyleoption] = useState(
     sessionStorage.getItem("styleoption") || addoptionsStyle[0]
   );
@@ -575,7 +573,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       )} */}
 
       {/* player */}
-      <div className="flex relative w-full h-full justify-center  items-center">
+      <div className="flex scroll- relative w-full h-full justify-center  items-center">
         {displayColorPicker ? (
           <div style={{ position: "absolute", zIndex: "2" }}>
             <div
@@ -641,7 +639,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
           {/* made */}
 
           <div
-            className={`grid ${" md:grid-cols-2"} jsutify-center gap-12 items-center`}
+            className={`grid md:grid-cols-2  jsutify-center  md:gap-12 gap-[10px]  items-center`}
           >
             {/* <div className="absolute inset-0 flex items-center justify-center">
               <LottieAnimation />
@@ -830,7 +828,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   ) : (
                     <>
-                      <div className="overflow-y-auto max-h-[500px]"></div>
+                      <div className=" max-h-[500px]"></div>
                       {captions?.map((caption, index) => (
                         <VideoCaptionComponents
                           key={index}

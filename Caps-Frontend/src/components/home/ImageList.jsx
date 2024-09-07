@@ -38,8 +38,8 @@ export default function ImageList() {
   }, []);
 
   return (
-    <div className=" flex justify-center gap-1 sm:gap-3 sm:w-[100%] md:w-[130%] lg:w-[80%] px-1 md:px-0">
-      <div className="mt-20">
+    <div className="flex justify-center gap-1 sm:gap-3 sm:w-[100%] md:w-[130%] lg:w-[80%] px-1 md:px-0">
+      <div className="md:mt-20 mt-5">
         <div className="relative overflow-hidden w-full">
           <Marquee>
             {slides.map((slide, index) => (

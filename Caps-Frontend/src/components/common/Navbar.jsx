@@ -589,25 +589,25 @@ export default function Navbar() {
             loggedIn ? "" : "pt-56"
           } flex items-center justify-center space-x-2 px-2 rounded-full w-fit`}
         >
-          <div className="flex items-center space-x-2 bg-black p-1 rounded-full">
+          <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
             <button
-              className={`p-2 rounded-full ${
+              className={`p-1 rounded-full  ${
                 theme === "dark" ? "bg-gray-600" : ""
               }`}
               onClick={() => setTheme("dark")}
             >
               <Image
-                src={theme === "light" ? MoonF : Moon}
-                className="h-5 w-5"
+                src={theme == "light" ? MoonF : Moon}
+                className="h-6 w-6 "
               />
             </button>
             <button
-              className={`p-2 rounded-full ${
-                theme === "light" ? "bg-gray-600" : ""
+              className={`p-1 rounded-full ${
+                theme === "light" ? "bg-[#000000]" : ""
               }`}
               onClick={() => setTheme("light")}
             >
-              <Image src={theme === "light" ? SunF : Sun} className="h-5 w-5" />
+              <Image src={theme == "dark" ? SunF : Sun} className="h-6 w-6" />
             </button>
           </div>
         </div>
