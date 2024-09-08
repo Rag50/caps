@@ -66,7 +66,7 @@ const templateSlice = (set: any, get: any) => ({
         color: "#FFFFFF",
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Montserrat",
+        fontFamily: "inflate-ptx-font",
         fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "900",
