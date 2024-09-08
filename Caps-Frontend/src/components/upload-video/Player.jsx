@@ -169,8 +169,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const [showRefresh, setshowRefresh] = useState(false);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
-    const scaleMax = isMobile ? 280 : 270;
-    const scaledValue = (sliderValue / 100) * scaleMax;
+    const scaleMax = isMobile ? 90 : 90;
+    const scaledValue = (sliderValue / 180) * scaleMax;
     setPosition({ ...position, [axis]: scaledValue });
   };
   const handleFontSizeSliderChange = (event) => {
@@ -291,8 +291,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     }
   };
   const PositionsliderValue = isMobile
-    ? (position.y / 280) * 100
-    : (position.y / 270) * 100;
+    ? (position.y / 90) * 180
+    : (position.y / 90) * 180;
   const FontSizesliderValue = (Fontsize / 42) * 100;
 
   const handleProgress = ({ playedSeconds }) => {

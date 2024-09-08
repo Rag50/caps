@@ -6,6 +6,7 @@ import Image from "next/image";
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
 import { app } from "../../utils/firebaseConfig";
+import tick from "../../assets/tick.png";
 import {
   addDoc,
   collection,
@@ -15,6 +16,7 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import { useTheme } from "next-themes";
+import { useRouter } from "next/navigation";
 
 const PricingPlan = ({ plandata }) => {
   const { theme } = useTheme();
@@ -30,6 +32,9 @@ const PricingPlan = ({ plandata }) => {
     { value: 1299 },
   ];
   const [selectedPrice, setSelectedPrice] = useState(49);
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [paymentFailure, setPaymentFailure] = useState(false);
+  const router = useRouter();
   const [success, setsuccess] = useState(false);
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
@@ -68,6 +73,10 @@ const PricingPlan = ({ plandata }) => {
     window.open(whatsappUrl, "_blank");
   };
 
+  const redirect = () => {
+    router.push('/projects');
+  }
+
   const verifyPayment = async (orderId) => {
     try {
       let res = await axios.post("https://captioncraftbackend.lol/api/verify", {
@@ -102,6 +111,8 @@ const PricingPlan = ({ plandata }) => {
       console.log(error);
     }
   };
+
+
   const handleClick = async (e) => {
     if (!loggedIn) {
       window.location.href = "/login";
@@ -109,7 +120,7 @@ const PricingPlan = ({ plandata }) => {
     }
     try {
       let [sessionId, orderId] = await getSessionId();
-      console.log(sessionId, "payemnt session");
+      console.log(sessionId, "payment session");
       let checkoutOptions = {
         paymentSessionId: sessionId,
         redirectTarget: "_modal",
@@ -120,7 +131,7 @@ const PricingPlan = ({ plandata }) => {
         console.log("payment initialized");
 
         if (res.paymentDetails) {
-          const result = verifyPayment(orderId);
+          const result = await verifyPayment(orderId);
 
           if (result != null) {
             const transactionsRef = collection(
@@ -142,11 +153,16 @@ const PricingPlan = ({ plandata }) => {
             };
 
             await updateDoc(userDocRef, updatedData);
+
+            setPaymentSuccess(true);
+          } else {
+            setPaymentFailure(true);
           }
         }
       });
     } catch (error) {
       console.log(error);
+      setPaymentFailure(true);
     }
   };
 
@@ -156,6 +172,58 @@ const PricingPlan = ({ plandata }) => {
   // console.log("currentPlan", currentPlan);
   return (
     <div className=" relative w-fit ">
+
+      {paymentSuccess && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+          <div className="bg-white rounded-xl shadow-lg p-6 text-center w-96 relative">
+            {/* Icon Image */}
+            <div className="flex justify-center">
+              <Image src={tick} className="w-80 h-fit" />
+            </div>
+
+            {/* Title */}
+            <h1 className="mt-2 text-xl font-semibold text-gray-800">
+              Minutes Successfully Added!
+            </h1>
+
+            {/* Description */}
+            <p className="mt-2 text-sm text-gray-600">
+              You’re all set! Dive into a seamless Capsai
+            </p>
+            <p className=" text-sm text-gray-600">
+              experience and watch your content shine
+            </p>
+            <p className="text-sm text-gray-600">
+              brighter than ever. Happy subtitling!
+            </p>
+
+            {/* Button */}
+            <button
+              onClick={redirect}
+              className="mt-6 w-full bg-black text-white py-3 px-6 rounded-full hover:bg-gray-800 focus:outline-none"
+            >
+              Let’s Go!
+            </button>
+          </div>
+        </div>
+
+      )}
+
+
+      {paymentFailure && (
+        <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-black bg-opacity-50 z-50">
+          <div className="bg-white p-6 rounded-lg shadow-lg text-center">
+            <h2 className="text-2xl font-bold text-red-600">Payment Failed!</h2>
+            <p>There was an error processing your payment. Please try again.</p>
+            <button
+              className="mt-4 bg-red-600 text-white px-4 py-2 rounded"
+              onClick={() => setPaymentFailure(false)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
       <div
         className={` bg-gradient-to-r  from-[#D100D5] via-[#FF9820] to-[#FF371E]
             rounded-xl px-[3px] py-[2px] flex relative `}
@@ -231,8 +299,8 @@ const PricingPlan = ({ plandata }) => {
                       index === 0 && theme === "dark"
                         ? "#29292B"
                         : index === 0
-                        ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
-                        : "",
+                          ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
+                          : "",
                   }}
                 >
                   <div>
@@ -240,11 +308,10 @@ const PricingPlan = ({ plandata }) => {
                   </div>
                   <div>
                     <span
-                      className={`text-base ${
-                        type === "Information"
-                          ? "text-[#A8A8A8] dark:text-[#9898A8]"
-                          : "text-[#6B6B6B] dark:text-[#757575]"
-                      } ${index === 0 ? "text-black dark:text-white" : ""}`}
+                      className={`text-base ${type === "Information"
+                        ? "text-[#A8A8A8] dark:text-[#9898A8]"
+                        : "text-[#6B6B6B] dark:text-[#757575]"
+                        } ${index === 0 ? "text-black dark:text-white" : ""}`}
                     >
                       {index === 0 ? (
                         <>
