@@ -34,7 +34,7 @@ const nextConfig = {
     ];
   },
   images: {
-    domains: ['lh3.googleusercontent.com'], // Add this line to configure external image domains
+    domains: ['lh3.googleusercontent.com', 'res.cloudinary.com'],
   },
   webpack(config, { isServer }) {
     if (!isServer) {

@@ -66,7 +66,7 @@ export default function Hero() {
           className="text-3xl md:text-5xl lg:text-6xl text-slate-800 dark:text-[#EDEDED] text-center"
           style={{ fontFamily: "Anton, sans-serif" }}
         >
-          Instantly Craft Your Reels
+          Transform Your Videos
         </h1>
         <h1
           className="lg:mt-5 text-3xl md:text-5xl lg:text-6xl text-slate-800 dark:text-[#EDEDED] text-center"
@@ -77,18 +77,22 @@ export default function Hero() {
             className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
             style={{ fontFamily: "Anton, sans-serif" }}
           >
-            AI Brilliance!
+            AI Subtitles!
           </span>
           <span className=" text-5xl mb-1"> ✨ </span>
         </h1>
       </div>
 
       <div className="mt-4 lg:mt-7 flex justify-center">
-        <div className=" md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
+        <div className="md:hidden md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
           <p>
             Capsai offers fast and accurate AI-powered subtitle generation for
             your videos
           </p>{" "}
+        </div>
+        <div className=" md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
+          <h3>Capsai offers fast and accurate AI-powered subtitle</h3>
+          <h3>generation for your videos.</h3>
         </div>
       </div>
 

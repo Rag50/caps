@@ -12,6 +12,7 @@ import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
 import LogoListOfCompanys from "../components/home/CustoemrLogosSection";
 import ellipseImage from "../assets/home/Group 1686552836 (1).png";
+import Image from "next/image";
 export default function Home() {
   const { data: session } = useSession();
   // console.log("session", session);
@@ -52,7 +53,7 @@ export default function Home() {
     <div>
       <div className="md:mx-24 lg:mx-32 md:mb-16 mb-0">
         <header
-          className="mt-20 md:mb-25 mb-0 flex flex-col justify-center items-center bg-center bg-no-repeat bg-contain"
+          className="mt-20 md:mb-0 mb-0 flex flex-col justify-center items-center bg-center bg-no-repeat bg-contain"
           style={{
             backgroundImage:
               "url('https://res.cloudinary.com/dczcbvfux/image/upload/v1724612453/Group_1686552836_1_bvc7gg.png')",
@@ -62,26 +63,24 @@ export default function Home() {
 
           <ImageList />
         </header>
-        {/* <div className="mt-10 flex flex-col font-[20px] items-center justify-center py-16">
-          <h1 className=""
-            style={{
-              fontFamily: "Gilroy",
-             
-              fontWeight: 600,
-              lineHeight: "29.4px",
-              textAlign: "center",
-              marginBottom: "42px",
-            }}
-          >
-            Trusted by top teams & creators at
-          </h1>
+        <div className="flex flex-col mt-10 justify-center items-center">
+          {/* <div>
+            <Image
+              src={
+                "https://res.cloudinary.com/dykfhce2b/image/upload/v1725900655/Frame_1686552803_pdvcjd.png"
+              }
+              width={200}
+              height={50}
+              className="md:hidden"
+            />
+          </div> */}
           <LogoListOfCompanys />
-        </div> */}
+        </div>
       </div>
       <div className="dark:bg-[#121214] h-fit">
         <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
           <div
-            className="pt-20 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 pb-16"
+            className="pt-10 md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 pb-16"
             id="features"
           >
             <CardSection1 />

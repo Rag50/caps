@@ -20,7 +20,12 @@ import drips from "../../assets/video/fontsImages/9.png";
 import sunny from "../../assets/video/fontsImages/10.png";
 import anime from "../../assets/video/fontsImages/11.png";
 import rgal from "../../assets/video/fontsImages/12.png";
+import CREAM from "../../assets/video/fontsImages/4.png";
+import Galaxy from "../../assets/video/fontsImages/5.png";
+import VIBES from "../../assets/video/fontsImages/6.png";
+import chill from "../../assets/video/fontsImages/7.png";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
+
 import useUserData from "@/hooks/useUserData";
 import { sidebarContext } from "@/app/layout";
 import DownloadIconAsset from "../../assets/icon/Download.png";
@@ -55,7 +60,7 @@ const EditVideoPlayer = ({ videoData }) => {
   const [styleoption, setstyleoption] = useState(
     sessionStorage.getItem("styleoption") || addoptionsStyle[0]
   );
-  const [color, setColor] = useState(null);
+  const [color, setColor] = useState("#FFFFFF");
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 140 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
   const captionStyles = useAppStore((state) => state?.captionStyles);
@@ -148,6 +153,7 @@ const EditVideoPlayer = ({ videoData }) => {
     let inputVideo = videoData.videoUrl;
 
     let transcriptions = video.transcriptions;
+    const captionsToSend = captions || transcriptions;
     const loadingToastId = toast.custom(<CustomToast />, {
       duration: Infinity,
     });
@@ -159,14 +165,14 @@ const EditVideoPlayer = ({ videoData }) => {
           Fontsize,
           srtUrl,
           font,
-          selectedfontcolor,
+          color,
           xPosition,
           yPosition,
           userdata,
           uid,
           save,
           key,
-          transcriptions,
+          transcriptions: captionsToSend,
         }
       );
 
@@ -186,14 +192,16 @@ const EditVideoPlayer = ({ videoData }) => {
       // const loadingToastId = toast.custom(<CustomToast />, {
       //   id: loadingToastId,
       // });
-      // toast.dismiss(loadingToastId);z
-      // toast.custom(<SuccessToast />);
+      toast.dismiss(loadingToastId);
+      toast.custom(<SuccessToast />);
       setShowDone(true);
     } catch (error) {
       console.error("Error customizing subtitles:", error);
       setShowWelcome(false);
-      toast.dismiss(loadingToastId);
-      toast.error("Failed to customize subtitles");
+      toast.error("Error customizing subtitles")
+      // const loadingToastId = toast.custom(<CustomToast />, {
+      //   id: loadingToastId,
+      // });
     } finally {
       setShowWelcome(false);
       toast.dismiss(loadingToastId);
@@ -237,7 +245,7 @@ const EditVideoPlayer = ({ videoData }) => {
     // chill,
     // VIBES,
     // Galaxy,
-    // CREAM
+    // CREAM,
   ];
 
   const handleFontClick = (index) => {
@@ -469,7 +477,7 @@ const EditVideoPlayer = ({ videoData }) => {
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
-                      <div className="  ">
+                      <div className=" ">
                         <div className="flex gap-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                           {addoptionsStyle.map((item, index) => (
                             <div

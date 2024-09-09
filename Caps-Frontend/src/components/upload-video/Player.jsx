@@ -74,18 +74,18 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [selectedFont, setSelectedFont] = useState(null);
-  const [color, setColor] = useState(null);
+  const [color, setColor] = useState("#FFFFFF");
   const [selectedfontcolor, setselectedfontcolor] = useState(null);
 
   const [selectedStyle, setSelectedStyle] = useState({
     color: "#FFE23B",
-    textShadow:
-      "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
-    fontFamily: "Bangers",
-    fontSize: "24px", // Updated font size
-    fontStyle: "normal",
-    fontWeight: "400",
-    lineHeight: "normal",
+        textShadow:
+          "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
+        fontFamily: "Bangers",
+        fontSize: "24px", // Updated font size
+        fontStyle: "normal",
+        fontWeight: "400",
+        lineHeight: "normal",
   });
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const isMobile = useIsMobile();
@@ -256,12 +256,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       toast.dismiss(loadingToastId);
       toast.custom(<SuccessToast />);
       setShowDone(true);
-    } catch {
-      console.error("Error customizing subtitles:");
+    } catch(error) {
+      console.error("Error customizing subtitles: ",error);
       setShowWelcome(false);
-      const loadingToastId = toast.custom(<CustomToast />, {
-        id: loadingToastId,
-      });
+      // const loadingToastId = toast.custom(<CustomToast />, {
+      //   id: loadingToastId,
+      // });
       // alert("Failed to customize subtitles");
     } finally {
       setShowWelcome(false);
