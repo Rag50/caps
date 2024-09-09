@@ -40,7 +40,7 @@ const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
             </button>
 
             {isOpen && (
-              <div className="absolute right-0 mt-2 w-[134px] rounded-lg shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
+              <div className="absolute right-4 mt-3 w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
                 <div className="p-[14px] flex flex-col gap-[10px]">
                   <Link href={`/edit-video?id=${projectid}`}>
                     <button

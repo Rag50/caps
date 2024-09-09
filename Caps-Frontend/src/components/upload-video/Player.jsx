@@ -23,9 +23,10 @@ import foldericon from "../../assets/icon/folderImage.png";
 import iIcon from "../../assets/icon/iIcon.png";
 import rgbImage from "../../assets/video/rgb.png";
 import { useTheme } from "next-themes";
-import VideoWithSubtitles from "./VideoWithSubtitles";
+import VideoWithSubtitles from "../editVideo/VideoWithSubtitles";
 import styled from "styled-components";
 import { ChromePicker } from "react-color";
+import { SketchPicker } from "react-color";
 import axios from "axios";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import Lottie from "react-lottie";
@@ -73,7 +74,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [selectedFont, setSelectedFont] = useState(null);
-  const [color, setColor] = useState("#ffffff");
+  const [color, setColor] = useState(null);
   const [selectedfontcolor, setselectedfontcolor] = useState(null);
 
   const [selectedStyle, setSelectedStyle] = useState({
@@ -160,7 +161,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     anime,
     rgal,
   ];
-  const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 140 });
+  const [position, setPosition] = useState({ x: 0, y: isMobile ? 140 : 170 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
@@ -169,10 +170,14 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const [showRefresh, setshowRefresh] = useState(false);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
-    const scaleMax = isMobile ? 90 : 90;
-    const scaledValue = (sliderValue / 180) * scaleMax;
+    const scaleMax = isMobile ? 280 : 270;
+    const scaledValue = (sliderValue / 100) * scaleMax;
     setPosition({ ...position, [axis]: scaledValue });
   };
+  const PositionsliderValue = isMobile
+    ? (position.y / 280) * 100
+    : (position.y / 270) * 100;
+  const FontSizesliderValue = (Fontsize / 42) * 100;
   const handleFontSizeSliderChange = (event) => {
     const fontsizeslidervalue = parseInt(event.target.value, 10);
     const SizeValue = (fontsizeslidervalue / 100) * 42;
@@ -290,10 +295,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       setShowWelcome(false);
     }
   };
-  const PositionsliderValue = isMobile
-    ? (position.y / 90) * 180
-    : (position.y / 90) * 180;
-  const FontSizesliderValue = (Fontsize / 42) * 100;
 
   const handleProgress = ({ playedSeconds }) => {
     setCurrentTime(playedSeconds);
@@ -586,7 +587,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
               }}
               onClick={handleClose}
             />
-            <ChromePicker
+            <SketchPicker
               color={selectedfontcolor || "#ffffff"}
               onChange={handleChangeComplete}
             />

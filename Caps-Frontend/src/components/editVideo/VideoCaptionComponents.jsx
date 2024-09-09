@@ -10,7 +10,6 @@ import editDark from "../../assets/icon/editdark.svg";
 import emojiDark from "../../assets/icon/emojidark.svg";
 import editHoverDark from "../../assets/icon/edithoverdark.svg";
 import emojiHoverDark from "../../assets/icon/emojihoverdark.svg";
-import { isMobile } from "react-device-detect";
 import EmojiPicker from "emoji-picker-react";
 
 const VideoCaptionComponents = ({

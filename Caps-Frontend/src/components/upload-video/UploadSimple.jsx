@@ -2,12 +2,6 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import UploadUi from "./UploadUi";
 import Player from "./Player";
-import { useSession } from "next-auth/react";
-import LottieAnimation from "../common/LottieAnimation";
-// ../../components/common/LottieAnimation
-import LanguagePopup from "../../layout/video/LanguagePopup";
-import VideoPercentagePopup from "../../layout/video/VideoPercentagePopup";
-import SubtitleCustomizer from "./ SubtitleCustomizer";
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
 const UploadSimple = () => {

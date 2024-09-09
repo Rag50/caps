@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import styled from "styled-components";
 import Link from "next/link";
 import { ChromePicker } from "react-color";
+import { SketchPicker } from "react-color";
 import Image from "next/image";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 import videoIcon from "../../assets/video/video-icon.png";
@@ -29,7 +30,7 @@ import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import { useTheme } from "next-themes";
 import axios from "axios";
-
+import rgbImage from "../../assets/video/rgb.png";
 const Slider = styled.input`
   width: 90%;
 `;
@@ -54,6 +55,7 @@ const EditVideoPlayer = ({ videoData }) => {
   const [styleoption, setstyleoption] = useState(
     sessionStorage.getItem("styleoption") || addoptionsStyle[0]
   );
+  const [color, setColor] = useState(null);
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 166 : 140 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
   const captionStyles = useAppStore((state) => state?.captionStyles);
@@ -108,6 +110,11 @@ const EditVideoPlayer = ({ videoData }) => {
   const handleExportPopup = ({}) => {
     setshowExportpopup(true);
   };
+  const handleColorChange = (color) => {
+    // console.log(color, "set color");
+    setselectedfontcolor(color);
+    setColor(color);
+  };
   // const handleProgress = ({ playedSeconds }) => {
   //   setCurrentTime(playedSeconds);
   //   const currentIndex = captions.findIndex(
@@ -139,7 +146,7 @@ const EditVideoPlayer = ({ videoData }) => {
     }
     let srtUrl = videoData.srt;
     let inputVideo = videoData.videoUrl;
-    
+
     let transcriptions = video.transcriptions;
     const loadingToastId = toast.custom(<CustomToast />, {
       duration: Infinity,
@@ -328,7 +335,7 @@ const EditVideoPlayer = ({ videoData }) => {
               }}
               onClick={handleClose}
             />
-            <ChromePicker
+            <SketchPicker
               color={selectedfontcolor || "#ffffff"}
               onChange={handleChangeComplete}
             />
