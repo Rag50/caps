@@ -45,6 +45,7 @@ const EditVideoPlayer = ({ videoData }) => {
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
   const isMobile = useIsMobile();
+  const [showDone, setShowDone] = useState(false);
   const [captions, setCaptions] = useState(videoData.transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -87,7 +88,8 @@ const EditVideoPlayer = ({ videoData }) => {
       handleExportClick(false);
     }
   };
-  const handelePopupForFreeuser = ({}) => {
+
+  const handelePopupForFreeuser = ({ }) => {
     setshowfreepopup(false);
   };
   // const handleColorChange = (color) => {
@@ -112,7 +114,7 @@ const EditVideoPlayer = ({ videoData }) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
-  const handleExportPopup = ({}) => {
+  const handleExportPopup = ({ }) => {
     setshowExportpopup(true);
   };
   const handleColorChange = (color) => {
@@ -140,7 +142,7 @@ const EditVideoPlayer = ({ videoData }) => {
     const yPosition = position.y;
     const font = selectedStyle;
     const uid = user?.uid;
-    let key = userData.key;
+    let keyS3 = videoData.key;
     let userdata;
     if (userData) {
       userdata = userData;
@@ -149,6 +151,9 @@ const EditVideoPlayer = ({ videoData }) => {
       router.push("/");
       return;
     }
+
+
+
     let srtUrl = videoData.srt;
     let inputVideo = videoData.videoUrl;
 
@@ -171,8 +176,8 @@ const EditVideoPlayer = ({ videoData }) => {
           userdata,
           uid,
           save,
-          key,
-          transcriptions: captionsToSend,
+          keyS3,
+          transcriptions,
         }
       );
 
@@ -352,20 +357,18 @@ const EditVideoPlayer = ({ videoData }) => {
 
         <div className="w-[337px] sm:w-[337px] md:w-[337px] lg:w-[900px]">
           <div
-            className={`md:pb-5 ${
-              videoData.videoUrl ? "flex" : "hidden"
-            } items-center justify-center md:gap-10 text-sm sm:text-base`}
+            className={`md:pb-5 ${videoData.videoUrl ? "flex" : "hidden"
+              } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
             <div className="hidden md:flex justify-around items-center gap-3 bg-stone-200 dark:bg-[#1D1C20] rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
-                    item === videoOptionSession
-                      ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
-                      : "font-semibold text-[#757575] dark:text-[#9898A8]"
-                  } `}
+                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
+                    ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
+                    : "font-semibold text-[#757575] dark:text-[#9898A8]"
+                    } `}
                 >
                   {item}
                 </div>
@@ -373,7 +376,7 @@ const EditVideoPlayer = ({ videoData }) => {
             </div>
             <div className=" hidden md:flex items-center gap-2">
               <Link
-                href="/upload-video"
+                href='/upload-video'
                 className=" py-2 px-4 rounded-full text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] font-medium"
               >
                 Upload new
@@ -445,11 +448,10 @@ const EditVideoPlayer = ({ videoData }) => {
                           <div
                             key={index}
                             onClick={() => handleOptionClick(item)}
-                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
-                              item === videoOptionSession
-                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                                : "font-normal text-[#757575]"
-                            }`}
+                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
+                              ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
+                              : "font-normal text-[#757575]"
+                              }`}
                           >
                             {item}
                           </div>
@@ -483,11 +485,10 @@ const EditVideoPlayer = ({ videoData }) => {
                             <div
                               key={index}
                               onClick={() => handleOptionchangeforstyle(item)}
-                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
-                                item === styleoption
-                                  ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
-                                  : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
-                              }`}
+                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${item === styleoption
+                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
+                                : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
+                                }`}
                             >
                               {item}
                             </div>
