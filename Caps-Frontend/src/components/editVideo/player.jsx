@@ -83,9 +83,7 @@ const EditVideoPlayer = ({ videoData }) => {
       handleExportClick(false);
     }
   };
-  const reloadPage = () => {
-    window.location.reload();
-  }
+
   const handelePopupForFreeuser = ({ }) => {
     setshowfreepopup(false);
   };
@@ -369,12 +367,12 @@ const EditVideoPlayer = ({ videoData }) => {
               ))}
             </div>
             <div className=" hidden md:flex items-center gap-2">
-              <button
-                onClick={reloadPage}
+              <Link
+                href='/upload-video'
                 className=" py-2 px-4 rounded-full text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] font-medium"
               >
                 Upload new
-              </button>
+              </Link>
               <Link
                 href=""
                 onClick={() => handelExportType(false)}
