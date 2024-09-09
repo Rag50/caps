@@ -232,7 +232,7 @@ export default function RootLayout({ children, pageProps }) {
                       Pricing
                     </Link>
                     <Link href="/#features" className=" w-fit">
-                    features
+                      features
                     </Link>
                     {/* <Link href="/features" className=" w-fit">
                     How it Works
@@ -365,7 +365,6 @@ export default function RootLayout({ children, pageProps }) {
               <div className="">
                 <div className="w-full h-1px bg-[#29292B]"></div>
               </div>
-            
               {children}
             </sidebarContext.Provider>
           </SessionProvider>

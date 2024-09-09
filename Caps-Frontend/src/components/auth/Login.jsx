@@ -73,12 +73,15 @@ export default function Login({ type, api }) {
 
   const sendWelcomeEmail = async (userName, email) => {
     try {
-      const response = await axios.post('https://captioncraftbackend.lol/api/send-welcome-email', {
-        email,
-        userName
-      });
+      const response = await axios.post(
+        "https://captioncraftbackend.lol/api/send-welcome-email",
+        {
+          email,
+          userName,
+        }
+      );
     } catch (error) {
-      console.error('There was an error sending the email!', error);
+      console.error("There was an error sending the email!", error);
     }
   };
 
@@ -88,9 +91,9 @@ export default function Login({ type, api }) {
         <div className="text-center  mt-6 text-2xl font-bold text-gray-700 dark:text-white">
           It’s <span className="text-green-500">Free</span> to try 👍
         </div>
-        <div className="text-center mt-4 text-[14px] text-gray-700 dark:text-white">
-          No credit card required & <br />
-          No water mark. Click below to get started.
+        <div className="text-center mt-4 text-[18px] text-gray-700 dark:text-white">
+          No credit card required & You even get 3min <br />
+          free. click below to get started
         </div>
         <form className="flex flex-col gap-5 mt-8 mb-8" onSubmit={handleSubmit}>
           <div className="flex justify-center">

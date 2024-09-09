@@ -5,10 +5,10 @@ import { useEffect, useState, useCallback } from "react";
 import { doc, getDoc, getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
-import EditVideoPlayer from "./player"
+import EditVideoPlayer from "./player";
 const db = getFirestore(app);
 const auth = getAuth(app);
-import { Suspense } from 'react';
+import { Suspense } from "react";
 import { Skeleton } from "@mui/material";
 import Link from "next/link";
 import { useTheme } from "next-themes";
@@ -68,13 +68,68 @@ function EditVideo() {
         {loading ? (
           <>
             <div className="flex gap-4 justify-center mt-10">
-              <Skeleton variant="rounded" width={360} height={56} className="rounded-xl" sx={{ background: (theme === "dark") ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)" : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
-              <Skeleton variant="rounded" width={150} height={56} className="rounded-xl" sx={{ background: (theme === "dark") ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)" : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
-              <Skeleton variant="rounded" width={150} height={56} className="rounded-xl" sx={{ background: (theme === "dark") ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)" : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
+              <Skeleton
+                variant="rounded"
+                width={360}
+                height={56}
+                className="rounded-xl"
+                sx={{
+                  background:
+                    theme === "dark"
+                      ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
+                      : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                }}
+              />
+              <Skeleton
+                variant="rounded"
+                width={150}
+                height={56}
+                className="rounded-xl"
+                sx={{
+                  background:
+                    theme === "dark"
+                      ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
+                      : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                }}
+              />
+              <Skeleton
+                variant="rounded"
+                width={150}
+                height={56}
+                className="rounded-xl"
+                sx={{
+                  background:
+                    theme === "dark"
+                      ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
+                      : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                }}
+              />
             </div>
             <div className="flex gap-8 justify-center mt-10">
-              <Skeleton variant="rounded" width={331} height={566} className="rounded-xl" sx={{ background: (theme === "dark") ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)" : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
-              <Skeleton variant="rounded" width={331} height={566} className="rounded-xl" sx={{ background: (theme === "dark") ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)" : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)" }} />
+              <Skeleton
+                variant="rounded"
+                width={331}
+                height={566}
+                className="rounded-xl"
+                sx={{
+                  background:
+                    theme === "dark"
+                      ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
+                      : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                }}
+              />
+              <Skeleton
+                variant="rounded"
+                width={331}
+                height={566}
+                className="rounded-xl"
+                sx={{
+                  background:
+                    theme === "dark"
+                      ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
+                      : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                }}
+              />
             </div>
             <div className="hidden sm:flex justify-center items-center place-items-end h-full mt-5 sm:mt-12 mb-5 gap-5 text-sm font-light">
               <Link
@@ -96,17 +151,16 @@ function EditVideo() {
           <p>{error}</p> // Show error if any
         ) : videoData ? (
           <>
-          <div className="h-[12px] md:[32px]" ></div>
-          <EditVideoPlayer videoData={videoData} />
+            <div className="h-[12px] md:[32px]"></div>
+            <EditVideoPlayer videoData={videoData} />
           </>
-          
         ) : (
           <p>No video data found.</p> // Fallback if no data is found
         )}
       </div>
     </>
   );
-};
+}
 
 export default function PageWrapper() {
   return (

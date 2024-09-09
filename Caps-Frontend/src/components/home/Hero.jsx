@@ -91,8 +91,8 @@ export default function Hero() {
           </p>{" "}
         </div>
         <div className="hidden md:flex md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
-          <h3>Capsai offers fast and accurate AI-powered subtitle</h3>
-          <h3>generation for your videos.</h3>
+          <h3>Capsai offers fast and accurate AI-powered subtitle </h3> {" "}
+          <h3>{ " "}generation for your videos.</h3>
         </div>
       </div>
 
