@@ -461,8 +461,8 @@ export default function Navbar() {
             <Link href="/pricing" className=" w-fit">
               Pricing
             </Link>
-            <Link href="/" className=" w-fit">
-              Blogs
+            <Link href="/#features" className=" w-fit">
+            features
             </Link>
             {/* <Link href="/features" className=" w-fit">
                     How it Works

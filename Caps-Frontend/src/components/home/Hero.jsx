@@ -17,7 +17,7 @@ export default function Hero() {
     <div>
       <div className="flex justify-center md:mt-0 mt-10">
         <div
-          className="bg-pink-100 py-1  px-6 rounded-l-full rounded-r-full overflow-hidden relative"
+          className="bg-pink-100 py-1  px-6 rounded-l-full rounded-r-full overflow-hidden relative "
           style={{ width: isMobile ? "200px" : "300px" }}
         >
           <div className="text-slider flex">
@@ -90,7 +90,7 @@ export default function Hero() {
             your videos
           </p>{" "}
         </div>
-        <div className=" md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
+        <div className="hidden md:flex md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
           <h3>Capsai offers fast and accurate AI-powered subtitle</h3>
           <h3>generation for your videos.</h3>
         </div>

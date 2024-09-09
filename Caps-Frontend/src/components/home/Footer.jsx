@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FaFacebook, FaLinkedin, RiInstagramFill } from "../common/Icons";
 import logo from "../../assets/logo2.png";
+import logoDark from "../../assets/logo-dark.svg";
 import Link from "next/link";
 import Sun from "../../assets/Frame-1.svg";
 import Desk from "../../assets/Frame-2.svg";
@@ -19,7 +20,7 @@ export default function Footer() {
   return (
     <div className="flex flex-col gap-8 bg-[#1D1C20] text-white py-20">
       <button className="flex justify-center">
-        <Image width={100} height={100} src={logo} alt="Image" />
+        <Image width={140} height={140} src={logoDark} alt="Image" />
       </button>
 
       <h1 className="hidden lg:block text-center text-3xl">
