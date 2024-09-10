@@ -79,13 +79,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
 
   const [selectedStyle, setSelectedStyle] = useState({
     color: "#FFE23B",
-        textShadow:
-          "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
-        fontFamily: "Bangers",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "400",
-        lineHeight: "normal",
+    textShadow:
+      "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
+    fontFamily: "Bangers",
+    fontSize: "24px", // Updated font size
+    fontStyle: "normal",
+    fontWeight: "400",
+    lineHeight: "normal",
   });
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const isMobile = useIsMobile();
@@ -109,7 +109,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
 
   const reloadPage = () => {
     window.location.reload();
-  }
+  };
 
   const handleClickd = () => {
     setDisplayColorPicker(!displayColorPicker);
@@ -198,7 +198,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     }
   };
   console.log("userdata in player", userData);
-  const handleExportPopup = ({ }) => {
+  const handleExportPopup = ({}) => {
     setshowExportpopup(true);
   };
   const handleExportClick = async (saveCond) => {
@@ -261,8 +261,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       toast.dismiss(loadingToastId);
       toast.custom(<SuccessToast />);
       setShowDone(true);
-    } catch(error) {
-      console.error("Error customizing subtitles: ",error);
+    } catch (error) {
+      console.error("Error customizing subtitles: ", error);
       setShowWelcome(false);
       // const loadingToastId = toast.custom(<CustomToast />, {
       //   id: loadingToastId,
@@ -313,10 +313,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     }
   };
 
-  const handelePopupForFreeuser = ({ }) => {
+  const handelePopupForFreeuser = ({}) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({ }) => {
+  const handlwnavigationtoPricing = ({}) => {
     setshowfreepopup(true);
   };
 
@@ -600,18 +600,20 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
         ) : null}
         <div className="w-[337px] sm:w-[337px] md:w-[337px] lg:w-[900px]">
           <div
-            className={`md:pb-5 ${inputVideo ? "flex" : "hidden"
-              } items-center justify-center md:gap-10 text-sm sm:text-base`}
+            className={`md:pb-5 ${
+              inputVideo ? "flex" : "hidden"
+            } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
             <div className="hidden md:flex justify-around items-center gap-3 bg-stone-200 dark:bg-[#1D1C20] rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
-                    ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
-                    : "font-semibold text-[#757575] dark:text-[#9898A8]"
-                    } `}
+                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
+                    item === videoOptionSession
+                      ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
+                      : "font-semibold text-[#757575] dark:text-[#9898A8]"
+                  } `}
                 >
                   {item}
                 </div>
@@ -698,10 +700,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           <div
                             key={index}
                             onClick={() => handleOptionClick(item)}
-                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
-                              ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                              : "font-normal text-[#757575]"
-                              }`}
+                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
+                              item === videoOptionSession
+                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
+                                : "font-normal text-[#757575]"
+                            }`}
                           >
                             {item}
                           </div>
@@ -745,10 +748,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             <div
                               key={index}
                               onClick={() => handleOptionchangeforstyle(item)}
-                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${item === styleoption
-                                ? "bg-white shadow px-2 py-2 rounded-full font-semibold text-stone-900"
-                                : "font-medium py-2 px-2 text-stone-800"
-                                }`}
+                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
+                                item === styleoption
+                                  ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
+                                  : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
+                              }`}
                             >
                               {item}
                             </div>

@@ -106,7 +106,9 @@ const ProjectContainer = () => {
   useEffect(() => {
     console.log(videos, "user vids");
   }, [videos]);
-  console.log("Rendering skeleton: outside", showSkeleton);
+  
+
+  
   return (
     <div className="flex flex-col items-center">
       {/* {underCons && (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import CardSection1 from "../components/home/CardSection1";
 import CardSection2 from "../components/home/CardSection2";
 import CardSection3 from "../components/home/CardSection3";
@@ -12,9 +12,15 @@ import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
 import LogoListOfCompanys from "../components/home/CustoemrLogosSection";
 import ellipseImage from "../assets/home/Group 1686552836 (1).png";
+import Lottie from "react-lottie";
+import animationData from "../assets/exportanimation.json";
 import Image from "next/image";
+import Link from "next/link";
+import { useTheme } from "next-themes";
 export default function Home() {
   const { data: session } = useSession();
+  const { theme } = useTheme();
+  const [showAppBar, setShowAppBar] = useState(false);
   // console.log("session", session);
   useEffect(() => {
     // console.log("home session creation....");
@@ -49,6 +55,25 @@ export default function Home() {
 
     fetchData();
   }, [session]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const headerHeight = document.querySelector("header")?.offsetHeight || 0;
+      const scrollPosition = window.scrollY;
+
+      if (scrollPosition > headerHeight) {
+        setShowAppBar(true); // Show the bottom app bar
+      } else {
+        setShowAppBar(false); // Hide the bottom app bar
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
   return (
     <div>
       <div className="md:mx-24 lg:mx-32 md:mb-16 mb-0">
@@ -90,6 +115,46 @@ export default function Home() {
         </div>
       </div>
       <Footer />
+      {/* Bottom App Bar (only for mobile) */}
+      <div
+        className={`fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${
+          showAppBar ? "translate-y-0" : "translate-y-full"
+        }`}
+      >
+        <Link className=" w-fit h-fit" href="/upload-video">
+          <div
+            className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
+            style={
+              theme === "dark"
+                ? {
+                    background: "#FFFFFF08",
+                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                    border: "1px solid #373739",
+                  }
+                : {
+                    background: "#1F1F1F",
+                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                  }
+            }
+          >
+            <div>
+              <Lottie
+                options={{
+                  loop: true,
+                  autoplay: true,
+                  animationData: animationData,
+                  rendererSettings: {
+                    preserveAspectRatio: "xMidYMid slice",
+                  },
+                }}
+                height={24}
+                width={24}
+              />
+            </div>
+            <h1 className="text-white ml-2">Start Creating Now</h1>
+          </div>
+        </Link>
+      </div>
     </div>
   );
 }

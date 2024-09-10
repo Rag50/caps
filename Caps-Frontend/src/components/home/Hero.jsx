@@ -84,16 +84,17 @@ export default function Hero() {
       </div>
 
       <div className="mt-4 lg:mt-7 flex justify-center">
-        <div className="md:hidden md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
+        <div className="max-w-md md:max-w-md text-secondary dark:text-[#9898A8] text-center px-2 mx-auto">
           <p>
             Capsai offers fast and accurate AI-powered subtitle generation for
-            your videos
-          </p>{" "}
+            your videos.
+          </p>
         </div>
-        <div className="hidden md:flex md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
-          <h3>Capsai offers fast and accurate AI-powered subtitle </h3> {" "}
-          <h3>{ " "}generation for your videos.</h3>
-        </div>
+
+        {/* <div className="hidden md:flex md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
+          <h3>Capsai offers fast and accurate AI-powered subtitle{" "} </h3> 
+          <h3>{ "  "}generation for your videos.</h3>
+        </div> */}
       </div>
 
       <div className="mt-10 flex  flex-col lg:flex-row justify-center items-center md:gap-6 gap-2">
