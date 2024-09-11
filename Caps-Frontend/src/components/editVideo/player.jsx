@@ -8,7 +8,7 @@ import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 import videoIcon from "../../assets/video/video-icon.png";
 import VideoWithSubtitles from "./VideoWithSubtitles";
 import flexi from "../../assets/video/fontsImages/1.png";
-import flare from "../../assets/video/fontsImages/1.png";
+
 import solar from "../../assets/video/fontsImages/2.png";
 import glitz from "../../assets/video/fontsImages/3.png";
 import glow from "../../assets/video/fontsImages/4.png";
@@ -20,10 +20,14 @@ import drips from "../../assets/video/fontsImages/9.png";
 import sunny from "../../assets/video/fontsImages/10.png";
 import anime from "../../assets/video/fontsImages/11.png";
 import rgal from "../../assets/video/fontsImages/12.png";
-import CREAM from "../../assets/video/fontsImages/4.png";
-import Galaxy from "../../assets/video/fontsImages/5.png";
-import VIBES from "../../assets/video/fontsImages/6.png";
-import chill from "../../assets/video/fontsImages/7.png";
+import flare from "../../assets/video/fontsImages/17.png";
+import chill from "../../assets/video/fontsImages/14.png";
+import CREAM from "../../assets/video/fontsImages/15.png";
+import Galaxy from "../../assets/video/fontsImages/16.png";
+//D:\capsai\main\caps\Caps-Frontend\src\assets\video\fontsImages\13.png
+// import pulse from "../../assets/video/fontsImages/4.png";
+// import VIBES from "../../assets/video/fontsImages/6.png";
+// import  rush from "../../assets/video/fontsImages/4.png";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 
 import useUserData from "@/hooks/useUserData";
@@ -33,6 +37,7 @@ import useAppStore from "@/store";
 import VideoCaptionComponents from "./VideoCaptionComponents";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
+import SuccessToast from "./common/donetoast";
 import { useTheme } from "next-themes";
 import axios from "axios";
 import rgbImage from "../../assets/video/rgb.png";
@@ -209,7 +214,7 @@ const EditVideoPlayer = ({ videoData }) => {
       // });
     } finally {
       setShowWelcome(false);
-      toast.dismiss(loadingToastId);
+      toast.dismiss(  );
     }
   };
   const downloadMp4FileFromUrl = async (url) => {
@@ -246,11 +251,11 @@ const EditVideoPlayer = ({ videoData }) => {
     sunny,
     anime,
     rgal,
-    // flare,
-    // chill,
-    // VIBES,
-    // Galaxy,
-    // CREAM,
+    flare,
+    chill,
+    Galaxy,
+    CREAM,
+   
   ];
 
   const handleFontClick = (index) => {

@@ -19,6 +19,10 @@ import drips from "../../assets/video/fontsImages/9.png";
 import sunny from "../../assets/video/fontsImages/10.png";
 import anime from "../../assets/video/fontsImages/11.png";
 import rgal from "../../assets/video/fontsImages/12.png";
+import flare from "../../assets/video/fontsImages/17.png";
+import chill from "../../assets/video/fontsImages/14.png";
+import CREAM from "../../assets/video/fontsImages/15.png";
+import Galaxy from "../../assets/video/fontsImages/16.png";
 import foldericon from "../../assets/icon/folderImage.png";
 import iIcon from "../../assets/icon/iIcon.png";
 import rgbImage from "../../assets/video/rgb.png";
@@ -165,6 +169,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     sunny,
     anime,
     rgal,
+    flare,
+    chill,
+    Galaxy,
+    CREAM,
   ];
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 140 : 170 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);

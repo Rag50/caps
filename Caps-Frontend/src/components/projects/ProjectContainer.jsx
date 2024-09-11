@@ -17,9 +17,14 @@ import settingIcon from "../../assets/SettingsButton.png";
 import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
 import { sidebarContext } from "@/app/layout";
+import CustomToast from "../editVideo/common/toast";
+import SuccessToast from "../editVideo/common/donetoast";
+import toast from "react-hot-toast";
+import axios from "axios";
 import {
   collection,
   doc,
+  getDoc,
   getDocs,
   getFirestore,
   deleteDoc,
@@ -31,7 +36,7 @@ import Skeleton from "@mui/material/Skeleton";
 import folderIcon from "../../assets/FolderIcon.png";
 import useUserData from "@/hooks/useUserData";
 import { useTheme } from "next-themes";
-
+import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 const db = getFirestore(app);
 const auth = getAuth(app);
 
@@ -39,9 +44,13 @@ const ProjectContainer = () => {
   const { theme } = useTheme();
   const [videos, setVideos] = useState([]);
   const [showDeleteSuccess, setShowDeleteSuccess] = useState(false);
+  const [videoData, setVideoData] = useState(null);
+  const isMobile = useIsMobile();
   // const [loading, setLoading] = useState(true);
   const [showSkeleton, setShowSkeleton] = useState(true);
   // const [underCons, setunderCons] = useState(true);
+  const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
+  const [color, setColor] = useState("#FFFFFF");
   const user = auth.currentUser;
   const { userData, loading, error } = useUserData(user?.uid);
   console.log("userData type", userData);
@@ -80,6 +89,110 @@ const ProjectContainer = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  const downloadVideo = async (videoId) => {
+    try {
+      const user = auth.currentUser;
+      if (user && videoId) {
+        // console.log(
+        //   `Fetching video data for user: ${user.uid}, video ID: ${videoId}`
+        // );
+        const videoDocRef = doc(db, "users", user.uid, "videos", videoId);
+
+        // Fetch the document
+        const docSnap = await getDoc(videoDocRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          // console.log("Fetched video data:", data); // Debugging log
+          setVideoData(data);
+        } else {
+          console.log("No such document!");
+          setError("No such document!");
+          setVideoData(null);
+        }
+      }
+
+      exportvideo();
+    } catch (error) {
+      console.error("Error downloading video: ", error);
+    }
+  };
+
+  const exportvideo = async () => {
+    
+    let save = false;
+    // event.preventDefault();
+    const xPosition = "45.6";
+    const yPosition = "200";
+   console.log("videoData for export video",videoData.fontadded)
+    const font = videoData.fontadded;
+    const uid = user?.uid;
+    let keyS3 = videoData.key;
+    let userdata;
+    if (userData) {
+      userdata = userData;
+    }
+    if (userData.videomins <= 0) {
+      router.push("/");
+      return;
+    }
+
+    let srtUrl = videoData.srt;
+    let inputVideo = videoData.videoUrl;
+
+    let transcriptions = videoData.transcriptions;
+    //const captionsToSend =  transcriptions;
+    // const loadingToastId = toast.custom(<CustomToast />, {
+    //   duration: Infinity,
+    // });
+    try {
+      const response = await axios.post(
+        "https://captioncraftbackend.lol/api/change-style",
+        {
+          inputVideo,
+          Fontsize,
+          srtUrl,
+          font,
+          color,
+          xPosition,
+          yPosition,
+          userdata,
+          uid,
+          save,
+          keyS3,
+          transcriptions,
+        }
+      );
+
+      console.log(response, "naya ayaya");
+
+      let vid = response.data.videoUrl;
+
+      console.log("setShowWelcome(true)", showWelcome);
+      let playvid = vid.replace(
+        "http://localhost:3000",
+        "https://captioncraftbackend.lol"
+      );
+      inputVideo = playvid;
+
+      await downloadMp4FileFromUrl(inputVideo);
+
+      // const loadingToastId = toast.custom(<CustomToast />, {
+      //   id: loadingToastId,
+      // });
+      // toast.dismiss(loadingToastId);
+      toast.custom(<SuccessToast />);
+    } catch (error) {
+      console.error("Error customizing subtitles:", error);
+
+      toast.error("Error customizing subtitles");
+      // const loadingToastId = toast.custom(<CustomToast />, {
+      //   id: loadingToastId,
+      // });
+    } finally {
+      toast.dismiss();
+    }
+  };
+
   const deleteVideo = async (videoId) => {
     try {
       console.log("u");
@@ -106,9 +219,7 @@ const ProjectContainer = () => {
   useEffect(() => {
     console.log(videos, "user vids");
   }, [videos]);
-  
 
-  
   return (
     <div className="flex flex-col items-center">
       {/* {underCons && (
@@ -280,6 +391,7 @@ const ProjectContainer = () => {
                           console.log("Deleting video with id: ", video.id);
                           deleteVideo(video.id);
                         }}
+                        
                       />
                     </div>
                   ))}

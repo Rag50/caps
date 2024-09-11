@@ -6,7 +6,13 @@ import exporticon from "../../assets/icon/exporticon.png";
 import deleteicon from "../../assets/icon/deleteIcon.png";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
+const Project = ({
+  projectid,
+  videoUrl,
+  createdAt,
+  deleteVideo,
+  downloadVideo,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const { theme } = useTheme();
 
@@ -57,16 +63,19 @@ const Project = ({ projectid, videoUrl, createdAt, deleteVideo }) => {
                   </Link>
                   {/* className="flex items-center px-4 py-2 w-full text-sm text-gray-700 hover:bg-gray-100" */}
                   <div className="border-t border-gray-200" />
-                  <Link href="/projects">
-                    <button className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded">
-                      <Image
-                        src={exporticon}
-                        alt="dot icon"
-                        className="ml-1 mr-2 h-[18px] w-[18px]"
-                      />
-                      Download
-                    </button>
-                  </Link>
+                  {/* <Link href="/projects"> */}
+                  <button
+                    // onClick={downloadVideo}
+                    className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
+                  >
+                    <Image
+                      src={exporticon}
+                      alt="dot icon"
+                      className="ml-1 mr-2 h-[18px] w-[18px]"
+                    />
+                    Download
+                  </button>
+                  {/* </Link> */}
                   <div className="border-t border-gray-200" />
                   <button
                     onClick={deleteVideo}
