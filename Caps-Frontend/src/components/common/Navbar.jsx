@@ -231,8 +231,15 @@ export default function Navbar() {
                           mins remaining
                         </span>
                       </div>
+                      <div className="bg-[#F4F4F4] p-2  rounded-full w-full">
+                        <span className="text-[#9898A8] ">valid till</span>
+                        {"  "}
+                        <span className="text-[#007BFF]">
+                          {userData ? userData.validity : 10}
+                        </span>
+                      </div>
                       {userData?.usertype === "free" ? (
-                        <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div className="w-full bg-gray-200 rounded-full h-2 m-2">
                           <div
                             className={`h-2 rounded-full ${
                               userData
@@ -462,7 +469,7 @@ export default function Navbar() {
               Pricing
             </Link>
             <Link href="/#features" className=" w-fit">
-            features
+              features
             </Link>
             {/* <Link href="/features" className=" w-fit">
                     How it Works
@@ -478,6 +485,13 @@ export default function Navbar() {
               </span>
               <span className="text-stone-600 dark:text-[#EDEDED]">
                 mins remaining
+              </span>
+            </div>
+            <div className="bg-[#F4F4F4] p-2  rounded-full w-full">
+              <span className="text-[#9898A8] ">valid till</span>
+              {"  "}
+              <span className="text-[#007BFF]">
+                {userData ? userData.validity : 10}
               </span>
             </div>
             {userData?.usertype === "free" ? (

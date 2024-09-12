@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { doc, getDoc, getFirestore } from 'firebase/firestore';
+import { doc, getDoc, collection, query, getDocs, limit, getFirestore } from 'firebase/firestore';
 import { app } from '../utils/firebaseConfig';
 
 const db = getFirestore(app);
@@ -20,16 +20,40 @@ const useUserData = (userId) => {
         setError(null);
 
         try {
-            const docRef = doc(db, 'users', userId);
-            const docSnap = await getDoc(docRef);
-            if (docSnap.exists()) {
-                setUserData(docSnap.data());
+            // Fetch the user document
+            const userDocRef = doc(db, 'users', userId);
+            const userDocSnap = await getDoc(userDocRef);
+            let combinedData = {};
+
+            if (userDocSnap.exists()) {
+                combinedData = { ...userDocSnap.data() };
             } else {
-                console.log('No such document!');
-                setUserData(null);
+                console.log('No such user document!');
             }
+
+            // Fetch the first transaction document from the transactions collection
+            const transactionsRef = collection(db, `users/${userId}/transactions`);
+            const transactionQuery = query(transactionsRef, limit(1));
+            const transactionDocs = await getDocs(transactionQuery);
+
+            if (!transactionDocs.empty) {
+                const firstTransaction = transactionDocs.docs[0];
+                const transactionData = firstTransaction.data();
+
+                // Extract the `validity` field from the "plan" map
+                if (transactionData.plan && transactionData.plan.validity) {
+                    const validity = transactionData.plan.validity;
+                    combinedData = { ...combinedData, validity };
+                } else {
+                    console.log('No plan or validity found in the first transaction!');
+                }
+            } else {
+                console.log('No transactions found!');
+            }
+
+            setUserData(combinedData);
         } catch (error) {
-            console.error('Error fetching user data:', error);
+            console.error('Error fetching data:', error);
             setError(error);
         } finally {
             setLoading(false);
@@ -51,4 +75,3 @@ const useUserData = (userId) => {
 };
 
 export default useUserData;
-

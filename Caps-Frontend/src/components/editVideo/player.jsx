@@ -94,7 +94,7 @@ const EditVideoPlayer = ({ videoData }) => {
     }
   };
 
-  const handelePopupForFreeuser = ({ }) => {
+  const handelePopupForFreeuser = ({}) => {
     setshowfreepopup(false);
   };
   // const handleColorChange = (color) => {
@@ -119,7 +119,7 @@ const EditVideoPlayer = ({ videoData }) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
-  const handleExportPopup = ({ }) => {
+  const handleExportPopup = ({}) => {
     setshowExportpopup(true);
   };
   const handleColorChange = (color) => {
@@ -156,8 +156,6 @@ const EditVideoPlayer = ({ videoData }) => {
       router.push("/");
       return;
     }
-
-
 
     let srtUrl = videoData.srt;
     let inputVideo = videoData.videoUrl;
@@ -208,13 +206,13 @@ const EditVideoPlayer = ({ videoData }) => {
     } catch (error) {
       console.error("Error customizing subtitles:", error);
       setShowWelcome(false);
-      toast.error("Error customizing subtitles")
+      toast.error("Error customizing subtitles");
       // const loadingToastId = toast.custom(<CustomToast />, {
       //   id: loadingToastId,
       // });
     } finally {
       setShowWelcome(false);
-      toast.dismiss(  );
+      toast.dismiss();
     }
   };
   const downloadMp4FileFromUrl = async (url) => {
@@ -255,7 +253,6 @@ const EditVideoPlayer = ({ videoData }) => {
     chill,
     Galaxy,
     CREAM,
-   
   ];
 
   const handleFontClick = (index) => {
@@ -362,18 +359,20 @@ const EditVideoPlayer = ({ videoData }) => {
 
         <div className="w-[337px] sm:w-[337px] md:w-[337px] lg:w-[900px]">
           <div
-            className={`md:pb-5 ${videoData.videoUrl ? "flex" : "hidden"
-              } items-center justify-center md:gap-10 text-sm sm:text-base`}
+            className={`md:pb-5 ${
+              videoData.videoUrl ? "flex" : "hidden"
+            } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
             <div className="hidden md:flex justify-around items-center gap-3 bg-stone-200 dark:bg-[#1D1C20] rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
-                    ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
-                    : "font-semibold text-[#757575] dark:text-[#9898A8]"
-                    } `}
+                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
+                    item === videoOptionSession
+                      ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
+                      : "font-semibold text-[#757575] dark:text-[#9898A8]"
+                  } `}
                 >
                   {item}
                 </div>
@@ -381,7 +380,7 @@ const EditVideoPlayer = ({ videoData }) => {
             </div>
             <div className=" hidden md:flex items-center gap-2">
               <Link
-                href='/upload-video'
+                href="/upload-video"
                 className=" py-2 px-4 rounded-full text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] font-medium"
               >
                 Upload new
@@ -453,10 +452,11 @@ const EditVideoPlayer = ({ videoData }) => {
                           <div
                             key={index}
                             onClick={() => handleOptionClick(item)}
-                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
-                              ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                              : "font-normal text-[#757575]"
-                              }`}
+                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
+                              item === videoOptionSession
+                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
+                                : "font-normal text-[#757575]"
+                            }`}
                           >
                             {item}
                           </div>
@@ -490,10 +490,11 @@ const EditVideoPlayer = ({ videoData }) => {
                             <div
                               key={index}
                               onClick={() => handleOptionchangeforstyle(item)}
-                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${item === styleoption
-                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
-                                : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
-                                }`}
+                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
+                                item === styleoption
+                                  ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
+                                  : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
+                              }`}
                             >
                               {item}
                             </div>
@@ -544,9 +545,9 @@ const EditVideoPlayer = ({ videoData }) => {
                       </div>
                     </>
                   ) : videoOptionSession === "Shade" ? (
-                    <div className=" space-y-3">
+                    <div className="space-y-1">
                       <div
-                        className="h-14 w-full rounded-md bg-white flex items-center justify-center"
+                        className="hidden md:flex  h-14 w-full rounded-md bg-white  items-center justify-center"
                         style={{
                           cursor: "pointer",
                           backgroundColor: "#ffffff",
@@ -556,20 +557,30 @@ const EditVideoPlayer = ({ videoData }) => {
                         <Image
                           src={rgbImage}
                           alt="rgbImage"
-                          width={300}
-                          height={200}
-                          layout="responsive"
+                          className="w-full object-cover"
                         />
                       </div>
-                      <div className="pt-2 grid sm:grid-cols-2 gap-5 grid-cols-3">
-                        {captionColors.map(({ color }, index) => (
-                          <div
-                            key={color}
-                            className={`w-[107px] md:w-[140px] h-[32px] md:h-[50px] rounded-md cursor-pointer `}
-                            style={{ backgroundColor: color }}
-                            onClick={() => handleColorChange(color)}
-                          ></div>
-                        ))}
+                      <div className="pt-1 grid sm:grid-cols-2 gap-2 grid-cols-3">
+                        {captionColors
+                          .slice(0, isMobile ? 9 : captionColors.length)
+                          .map(({ color }, index) => (
+                            <div
+                              key={color}
+                              className={`w-[105px] md:w-[140px] h-[30px] md:h-[50px] rounded-md cursor-pointer`}
+                              style={{ backgroundColor: color }}
+                              onClick={() => handleColorChange(color)}
+                            ></div>
+                          ))}
+                      </div>
+                      <div
+                        className="flex  h-14 w-full rounded-md bg-white  items-center justify-center lg:hidden  md:hidde"
+                        style={{
+                          cursor: "pointer",
+                          backgroundColor: "#ffffff",
+                        }}
+                        onClick={handleClickd}
+                      >
+                        <Image src={rgbImage} alt="rgbImage" width={340} />
                       </div>
                     </div>
                   ) : (

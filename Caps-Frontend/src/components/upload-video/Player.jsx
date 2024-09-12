@@ -811,11 +811,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                       </div>
                     </>
                   ) : videoOptionSession === "Shade" ? (
-                    <div className=" space-y-3">
+                    <div className="space-y-1">
                       <div
-                        className="h-14 w-full rounded-md bg-white flex items-center justify-center"
+                        className="hidden md:flex  h-14 w-full rounded-md bg-white  items-center justify-center"
                         style={{
-                          position: "relative",
                           cursor: "pointer",
                           backgroundColor: "#ffffff",
                         }}
@@ -824,21 +823,31 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                         <Image
                           src={rgbImage}
                           alt="rgbImage"
-                          width={300}
-                          height={200}
-                          layout="responsive"
+                          className="w-full object-cover"
                         />
                       </div>
-                      <div className="pt-2 grid sm:grid-cols-2 gap-5 grid-cols-3">
-                        {captionColors.map(({ color }, index) => (
-                          <div
-                            key={color}
-                            className={`w-[107px] md:w-[140px] h-[32px] md:h-[50px] rounded-md cursor-pointer `}
-                            style={{ backgroundColor: color }}
-                            onClick={() => handleColorChange(color)}
-                          ></div>
-                        ))}
+                      <div className=" pt-1 grid sm:grid-cols-2 gap-2  grid-cols-3">
+                        {captionColors
+                          .slice(0, isMobile ? 9 : captionColors.length)
+                          .map(({ color }, index) => (
+                            <div
+                              key={color}
+                              className={`w-[105px] md:w-[140px] h-[30px] md:h-[50px] rounded-md cursor-pointer`}
+                              style={{ backgroundColor: color }}
+                              onClick={() => handleColorChange(color)}
+                            ></div>
+                          ))}
                       </div>
+                      <div
+  className="flex h-14 w-full rounded-md bg-white items-center justify-center cursor-pointer lg:hidden  md:hidden"
+  style={{
+    backgroundColor: "#ffffff",
+  }}
+  onClick={handleClickd}
+>
+  <Image src={rgbImage} alt="rgbImage" width={340} />
+</div>
+
                     </div>
                   ) : (
                     <>
