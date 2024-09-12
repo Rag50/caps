@@ -23,7 +23,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
     <RadioGroup
       aria-label="Your plan"
       name="people"
-      defaultValue="Autodetect Eng"
+      defaultValue="Hinglish"
       onChange={handleChange}
     >
       <List
@@ -35,11 +35,14 @@ export default function RadioPositionEnd({ onRadioChange }) {
           "--ListItemDecorator-size": "20px",
         }}
       >
-        {["Autodetect Eng", "English", "Hindi"].map((item, index) => (
+        {["Hinglish", "English", "Hindi"].map((item, index) => (
           <ListItem
             variant=""
             key={item}
-            sx={{ backgroundColor: (theme === "dark") ? "#29292B" : "#F9F9F9", fontSize: "10px" }}
+            sx={{
+              backgroundColor: theme === "dark" ? "#29292B" : "#F9F9F9",
+              fontSize: "10px",
+            }}
           >
             <ListItemDecorator sx={{ marginRight: "0.5rem" }}>
               {
@@ -68,7 +71,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
               sx={{
                 flexGrow: 1,
                 flexDirection: "row-reverse",
-                color: (theme === "dark") ? "#FFFFFF" : "#000000",
+                color: theme === "dark" ? "#FFFFFF" : "#000000",
                 fontSize: "18px",
               }}
               slotProps={{

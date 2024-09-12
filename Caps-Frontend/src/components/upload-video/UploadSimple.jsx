@@ -31,7 +31,7 @@ const UploadSimple = () => {
   const [getPremium, setgetPremium] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
   const [srt, setsrt] = useState();
-  const [selectedlan, setSelectedlan] = useState("Autodetect Eng");
+  const [selectedlan, setSelectedlan] = useState("Hinglish");
   const [mins, setmins] = useState();
   const { setOpen, loggedIn, setLoggedIn, user } =
     useContext(sidebarContext);

@@ -169,10 +169,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     sunny,
     anime,
     rgal,
-    flare,
-    chill,
-    Galaxy,
-    CREAM,
+    // flare,
+    // chill,
+    // Galaxy,
+    // CREAM,
   ];
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 140 : 170 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
@@ -215,8 +215,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     let save = saveCond;
     // event.preventDefault();
     const xPosition = "45.6";
-    const yPosition = position.y;
+    const yPosition = position.y-"75";
     const font = selectedStyle;
+    // console.log("font",font)
     const uid = user?.uid;
     let userdata;
     if (userData) {
@@ -839,15 +840,14 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           ))}
                       </div>
                       <div
-  className="flex h-14 w-full rounded-md bg-white items-center justify-center cursor-pointer lg:hidden  md:hidden"
-  style={{
-    backgroundColor: "#ffffff",
-  }}
-  onClick={handleClickd}
->
-  <Image src={rgbImage} alt="rgbImage" width={340} />
-</div>
-
+                        className="flex h-14 w-full rounded-md bg-white items-center justify-center cursor-pointer lg:hidden  md:hidden"
+                        style={{
+                          backgroundColor: "#ffffff",
+                        }}
+                        onClick={handleClickd}
+                      >
+                        <Image src={rgbImage} alt="rgbImage" width={340} />
+                      </div>
                     </div>
                   ) : (
                     <>

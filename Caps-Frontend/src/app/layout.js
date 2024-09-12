@@ -176,26 +176,22 @@ export default function RootLayout({ children, pageProps }) {
               <Toaster />
               {open && (
                 <div
-                  className="fixed inset-0 bg-[#00000080] opacity-70 z-40"
+                  className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
                   onClick={() => setOpen(false)}
                 ></div>
               )}
               <div
-                className={`md:hidden fixed top-0 left-0 
-              ${open ? "visible" : "-translate-x-[50rem] invisible"} 
-              flex flex-col gap-7 h-[100vh] 
-              w-[80%] z-50 
-              bg-[#FFFFFF] dark:bg-[#29292B] 
-              border-r-2 dark:border-[#29292B] 
-              duration-300 p-5 pl-7 sm:pl-15`}
+                className={`md:hidden fixed top-0 left-0 ${
+                  open ? "visible" : "-translate-x-[50rem] invisible"
+                } flex flex-col gap-7 h-screen w-[80%] z-50 bg-white dark:bg-[#29292B] dark:border-[#29292B] duration-300 p-5 pl-7 sm:pl-15`}
               >
                 <div className="text-black flex justify-between items-center">
-                  <Link href="/" className=" ">
+                  <Link href="/">
                     <Image
                       width={150}
                       height={60}
                       src={theme !== "dark" ? logoDark : logo}
-                      alt="Image"
+                      alt="Logo"
                     />
                   </Link>
                   <button
@@ -203,7 +199,7 @@ export default function RootLayout({ children, pageProps }) {
                     className="bg-tertiary rounded"
                   >
                     <RxCross1
-                      className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white dark:bg-[#FFFFFF0F] dark:border-1 dark:border-[#29292B] rounded-lg"
+                      className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white dark:bg-[#FFFFFF0F] dark:border dark:border-[#29292B] rounded-lg"
                       style={{
                         boxShadow:
                           theme === "dark"
@@ -214,95 +210,63 @@ export default function RootLayout({ children, pageProps }) {
                   </button>
                 </div>
 
-                {loggedIn ? (
-                  <div className="mt-[50px] flex flex-col gap-7">
-                    <Link href="/projects" className=" w-fit">
-                      My folder
-                    </Link>
-                    <Link href="/pricing" className=" w-fit">
-                      Increase min
-                    </Link>
-                    <Link href="/feedback" className=" w-fit">
-                      Feedback
-                    </Link>
-                  </div>
-                ) : (
-                  <div className="mt-[50px] flex flex-col gap-7">
-                    <Link href="/pricing" className=" w-fit">
-                      Pricing
-                    </Link>
-                    <Link href="/#features" className=" w-fit">
-                      features
-                    </Link>
-                    {/* <Link href="/features" className=" w-fit">
-                    How it Works
-                  </Link> */}
-                  </div>
-                )}
+                <div className="mt-[50px] flex flex-col gap-7">
+                  {loggedIn ? (
+                    <>
+                      <Link href="/projects">My folder</Link>
+                      <Link href="/pricing">Increase min</Link>
+                      <Link href="/feedback">Feedback</Link>
+                    </>
+                  ) : (
+                    <>
+                      <Link href="/pricing">Pricing</Link>
+                      <Link href="/#features">Features</Link>
+                    </>
+                  )}
+                </div>
 
-                {loggedIn ? (
-                  <div className="h-full flex flex-col justify-end item-center py-4">
-                    <div>
-                      <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
+                {loggedIn && (
+                  <div className="h-full flex flex-col justify-end items-center py-4">
+                    <div className="text-stone-800 dark:text-[#EDEDED]">
+                      <span className="font-semibold mr-2">
                         {userData ? userData.videomins : 5}
                       </span>
                       <span className="text-stone-600 dark:text-[#EDEDED]">
                         mins remaining
                       </span>
                     </div>
-                    {userData?.usertype === "free" ? (
-                      <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
-                        <div
-                          className={`h-2 rounded-full${
+                    <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
+                      <div
+                        className={`h-2 rounded-full ${
+                          userData?.videomins <= 2
+                            ? userData.videomins === 0
+                              ? "bg-red-500"
+                              : "bg-[#00BE13]"
+                            : getBackgroundColor(userData?.videomins)
+                        }`}
+                        style={{
+                          width: `${
                             userData
                               ? userData.videomins <= 2
-                                ? "bg-red-500"
-                                : "bg-[#00BE13]"
-                              : "bg-[#00BE13]"
-                          }`}
-                          style={{
-                            width: `${
-                              userData
-                                ? userData.videomins === 0
-                                  ? 0
-                                  : userData.videomins <= 1
-                                  ? 33 * userData.videomins
-                                  : userData.videomins <= 2
-                                  ? 33 + 33 * (userData.videomins - 1)
-                                  : 66 + 34 * (userData.videomins - 2)
-                                : 0
-                            }%`,
-                          }}
-                        ></div>
-                      </div>
-                    ) : (
-                      <>
-                        <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                          <div
-                            className={`h-2 rounded-full ${getBackgroundColor(
-                              userData?.videomins
-                            )}`}
-                            style={{
-                              width: `${getDynamicWidth(userData?.videomins)}%`,
-                            }}
-                          ></div>
-                        </div>
-                      </>
-                    )}
+                                ? userData.videomins * 33
+                                : 66 + 34 * (userData.videomins - 2)
+                              : 0
+                          }%`,
+                        }}
+                      />
+                    </div>
                     <div className="border border-stone-300 dark:border-[#FFFFFF14] mt-3 rounded-full p-2 flex items-center justify-between w-[208px]">
-                      <div className="flex">
+                      <div className="flex items-center">
                         {userData ? (
-                          <div className="px-1">
-                            <Image
-                              width={25}
-                              height={25}
-                              src={userData.image}
-                              alt="edit"
-                              className="rounded-full object-cover"
-                            />
-                          </div>
+                          <Image
+                            width={25}
+                            height={25}
+                            src={userData.image}
+                            alt="User"
+                            className="rounded-full object-cover"
+                          />
                         ) : (
-                          <div className="font-semibold py-1 px-2 text-white rounded-full">
+                          <div className="font-semibold py-1 px-2 text-white rounded-full bg-gray-800">
                             <h1>C</h1>
                           </div>
                         )}
@@ -320,10 +284,10 @@ export default function RootLayout({ children, pageProps }) {
                       </div>
                       <Link
                         href="/"
-                        className=" space-x-1 flex items-center gap-1 cursor-pointer"
+                        className="flex items-center gap-1 cursor-pointer"
                         onClick={handleLogout}
                       >
-                        <p className=" text-stone-700 dark:text-white font-medium">
+                        <p className="text-stone-700 dark:text-white font-medium">
                           Logout
                         </p>
                         <Image
@@ -335,21 +299,20 @@ export default function RootLayout({ children, pageProps }) {
                         />
                       </Link>
                     </div>
-                    <div className=" space-x-3 text-[12px]">
-                      <Link
-                        href="/terms-conditions"
-                        className=" text-[#72727] "
-                      >
+                    <div className="space-x-3 text-[12px] mt-2">
+                      <Link href="/terms-conditions" className="text-[#72727]">
                         Terms & Conditions
                       </Link>
-                      <Link href="/privacy-policy" className=" text-[#72727] ">
-                        Privacy policy
+                      <Link href="/privacy-policy" className="text-[#72727]">
+                        Privacy Policy
                       </Link>
                     </div>
                   </div>
-                ) : (
+                )}
+
+                {!loggedIn && (
                   <Button
-                    name={"Get Started"}
+                    name="Get Started"
                     buttonColor={
                       theme !== "dark"
                         ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
@@ -358,7 +321,6 @@ export default function RootLayout({ children, pageProps }) {
                     onClick={() => router.push("/login")}
                   />
                 )}
-                {/* <UploadVideoButton /> */}
               </div>
               {/* {loggedIn ? <Adpopup /> : <div></div>} */}
               <Navbar />

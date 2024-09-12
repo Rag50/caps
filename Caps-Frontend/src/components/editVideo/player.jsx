@@ -249,10 +249,10 @@ const EditVideoPlayer = ({ videoData }) => {
     sunny,
     anime,
     rgal,
-    flare,
-    chill,
-    Galaxy,
-    CREAM,
+    // flare,
+    // chill,
+    // Galaxy,
+    // CREAM,
   ];
 
   const handleFontClick = (index) => {
@@ -261,6 +261,7 @@ const EditVideoPlayer = ({ videoData }) => {
     )?.style;
     console.log("Selected Style:", style);
     setSelectedStyle(style);
+    setColor(null)
     setselectedfontcolor(null);
     // console.log(style);
   };
