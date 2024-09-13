@@ -202,12 +202,12 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
-    //flare
+      //flare
       tempNo: 13,
       style: {
         textShadow:
           "1px 1px 20px rgba(255, 69, 0, 1),   1px 2px 59.683px rgba(255, 69, 0, 1), 1px 2px 29.83px rgba(255, 215, 0, 1)",
-        fontFamily: "Black Han Sans, sans-serif",
+        fontFamily: "Black Han Sans",
         fontSize: "24px",
         fontStyle: "normal",
         fontWeight: 400,
@@ -219,7 +219,15 @@ const templateSlice = (set: any, get: any) => ({
         backgroundClip: "text",
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",
-        color: "transparent", // Color property is redundant with WebkitTextFillColor
+        // color:"linear-gradient(97deg, #FF4500 2.18%, #FFD700 47.8%, #FF4500 88.67%)",
+        // color: "#FFE23B",
+        // textShadow:
+        //   "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
+        // fontFamily: "Bangers",
+        // fontSize: "24px", // Updated font size
+        // fontStyle: "normal",,
+        // fontWeight: "400",
+        // lineHeight: "normal",
       },
     },
     {
@@ -303,28 +311,56 @@ const templateSlice = (set: any, get: any) => ({
         WebkitTextFillColor: "transparent",
       },
     },
-    // {
-    //   tempNo: 18,
+    //  {
+    //     //vibes
+    //   tempNo: 17,
     //   style: {
-    //     textShadow:
-    //       "-1px 0px 0px #FFFFFF, 1px -1px 0.279px #FFFFFF, 1px 1px 0px #FFFFFF",
-    //     WebkitTextStrokeWidth: "1px",
-    //     WebkitTextStrokeColor: "#000000",
-    //     fontFamily: "Archivo Black, sans-serif",
+    //     fontFamily: "'Black Han Sans', sans-serif",
     //     fontSize: "24px",
     //     fontStyle: "normal",
     //     fontWeight: 400,
     //     lineHeight: "normal",
-    //     letterSpacing: "0.48px",
     //     textTransform: "uppercase",
     //     backgroundImage:
-    //       "linear-gradient(105deg, #FF6F00 100%, #FFFF33 100%, #FFFF33 100%, #FF6F00 100%, #FF1493 100%, #14FFD5 100%)",
+    //       "linear-gradient(97deg, rgba(255, 105, 180, 1), rgba(64, 224, 208, 1) 47.8%, rgba(125, 249, 255, 1) 88.67%)",
     //     backgroundClip: "text",
     //     WebkitBackgroundClip: "text",
-    //     WebkitTextFillColor: "transparent",
-    //     color: "transparent",
+    //     WebkitTextFillColor: "text",
+    //     // color: "transparent",
+    //     display: "inline-flex",
+    //     padding: "8px 6px",
+    //     justifyContent: "center",
+    //     alignItems: "center",
+    //     borderRadius: "4px",
+    //     backgroundColor: "#000000",
+    //     position: "relative",
+    //     overflow: "hidden",
     //   },
     // },
+    {
+
+      //glow
+      tempNo: 17,
+      style: {
+        textShadow:
+          "-1px 0px 0px #FFFFFF, 1px -1px 0.279px #FFFFFF, 1px 1px 0px #FFFFFF",
+        WebkitTextStrokeWidth: "1px",
+        WebkitTextStrokeColor: "#000000",
+        fontFamily: "Archivo Black, sans-serif",
+        fontSize: "24px",
+        fontStyle: "normal",
+        fontWeight: 400,
+        lineHeight: "normal",
+        letterSpacing: "0.48px",
+        textTransform: "uppercase",
+        backgroundImage:
+          "linear-gradient(105deg, #FF6F00 100%, #FFFF33 100%, #FFFF33 100%, #FF6F00 100%, #FF1493 100%, #14FFD5 100%)",
+        backgroundClip: "text",
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+        color: "transparent",
+      },
+    },
     // {
     //   tempNo: 19,
     //   style: {

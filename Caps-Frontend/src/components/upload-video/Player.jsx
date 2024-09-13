@@ -78,8 +78,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [selectedFont, setSelectedFont] = useState(null);
-  const [color, setColor] = useState("#FFFFFF");
-  const [selectedfontcolor, setselectedfontcolor] = useState(null);
+  const [color, setColor] = useState("#FFFFFFFF");
+  const [selectedfontcolor, setselectedfontcolor] = useState("#FFFFFF");
 
   const [selectedStyle, setSelectedStyle] = useState({
     color: "#FFE23B",
@@ -102,6 +102,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     console.log("Selected Style:", style);
     setSelectedStyle(style);
     setselectedfontcolor(null);
+   
     // console.log(style);
   };
   //console.log("Selected Style State:", JSON.stringify(selectedStyle, null, 2));
@@ -169,10 +170,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     sunny,
     anime,
     rgal,
-    // flare,
-    // chill,
-    // Galaxy,
-    // CREAM,
+    flare,
+    chill,
+    Galaxy,
+    CREAM,
   ];
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 140 : 170 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
@@ -210,14 +211,15 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     setshowExportpopup(true);
   };
   const handleExportClick = async (saveCond) => {
+    setColor(selectedfontcolor)
     setshowExportpopup(false);
     setShowWelcome(true);
     let save = saveCond;
     // event.preventDefault();
     const xPosition = "45.6";
-    const yPosition = position.y-"75";
+    const yPosition = position.y - "75";
     const font = selectedStyle;
-    // console.log("font",font)
+    console.log("font",font)
     const uid = user?.uid;
     let userdata;
     if (userData) {
@@ -233,8 +235,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       duration: Infinity,
     });
     try {
-      console.log("Captions:", captions);
-      console.log("Transcriptions:", transcriptions);
+      // console.log("Captions:", captions);
+      // console.log("Transcriptions:", transcriptions);
 
       const captionsToSend = captions || transcriptions;
 
@@ -436,8 +438,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       {showExportpopup && (
         <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
           <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-          <div class="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-            <div className=" flex flex-col items-center">
+          <div class="w-[346px] h-auto rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
+            <div className=" flex flex-col items-center justify-center">
               <div className="flex justify-between items-center  text-sm font-semibold ">
                 <div className="flex items-center justify-between text-[20px] ">
                   <Image src={foldericon} width={22} height={22} />
@@ -466,19 +468,23 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                   </div>
                 </button>
               </div>
-              <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
-                <Image src={iIcon} width={30} height={30} />
-                <span>
-                  This video includes a watermark. To remove it, switch to{" "}
-                  <a
-                    href="/pricing"
-                    class="text-blue-500 font-semibold hover:underline"
-                  >
-                    CapsAI Premium
-                  </a>
-                  .
-                </span>
-              </div>
+              {userData.usertype === "free" ? (
+                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg text-[#276EF1] ">
+                  <Image src={iIcon} width={30} height={30} />
+                  <span>
+                    This video includes a watermark. To remove it, switch to{" "}
+                    <a
+                      href="/pricing"
+                      class="text-blue-500 font-semibold hover:underline"
+                    >
+                      CapsAI Premium
+                    </a>
+                    .
+                  </span>
+                </div>
+              ) : (
+                <></>
+              )}
             </div>
           </div>
         </div>

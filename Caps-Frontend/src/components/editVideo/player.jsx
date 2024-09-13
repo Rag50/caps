@@ -25,8 +25,8 @@ import chill from "../../assets/video/fontsImages/14.png";
 import CREAM from "../../assets/video/fontsImages/15.png";
 import Galaxy from "../../assets/video/fontsImages/16.png";
 //D:\capsai\main\caps\Caps-Frontend\src\assets\video\fontsImages\13.png
-// import pulse from "../../assets/video/fontsImages/4.png";
-// import VIBES from "../../assets/video/fontsImages/6.png";
+
+import shine from "../../assets/video/fontsImages/6.png";
 // import  rush from "../../assets/video/fontsImages/4.png";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 
@@ -249,10 +249,11 @@ const EditVideoPlayer = ({ videoData }) => {
     sunny,
     anime,
     rgal,
-    // flare,
-    // chill,
-    // Galaxy,
-    // CREAM,
+    flare,
+    chill,
+    Galaxy,
+    CREAM,
+   shine
   ];
 
   const handleFontClick = (index) => {

@@ -222,7 +222,7 @@ export default function Navbar() {
                 </div>
                 <BasePopup id={id} open={open} anchor={anchor}>
                   <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
-                    <div className="border-b border-b-stone-300 py-3">
+                    <div className="border-b border-b-[#F4F4F4] py-1">
                       <div>
                         <span className="font-semibold mr-2 text-stone-800 dark:text-stone-100">
                           {userData ? userData.videomins : 5}
@@ -231,15 +231,9 @@ export default function Navbar() {
                           mins remaining
                         </span>
                       </div>
-                      <div className="bg-[#F4F4F4] p-2  rounded-full w-full">
-                        <span className="text-[#9898A8] ">valid till</span>
-                        {"  "}
-                        <span className="text-[#007BFF]">
-                          {userData ? userData.validity : 10}
-                        </span>
-                      </div>
+
                       {userData?.usertype === "free" ? (
-                        <div className="w-full bg-gray-200 rounded-full h-2 m-2">
+                        <div className="w-full bg-[#F4F4F4] rounded-full h-2 m-2">
                           <div
                             className={`h-2 rounded-full ${
                               userData
@@ -261,11 +255,11 @@ export default function Navbar() {
                                   : 0
                               }%`,
                             }}
-                          ></div>
+                          />
                         </div>
                       ) : (
                         <>
-                          <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                          <div className="w-full bg-[#F4F4F4rounded-full h-2 mt-2">
                             <div
                               className={`h-2 rounded-full ${getBackgroundColor(
                                 userData?.videomins
@@ -275,11 +269,19 @@ export default function Navbar() {
                                   userData?.videomins
                                 )}%`,
                               }}
-                            ></div>
+                            />
                           </div>
                         </>
                       )}
+                      <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
+                        <span className="text-[#9898A8] ">valid till</span>
+                        {"  "}
+                        <span className="text-[#007BFF]">
+                          {userData ? userData.validity : 10}
+                        </span>
+                      </div>
                     </div>
+
                     <Link
                       href="/"
                       className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
@@ -517,7 +519,7 @@ export default function Navbar() {
                         : 0
                     }%`,
                   }}
-                ></div>
+                />
               </div>
             ) : (
               <>
@@ -529,10 +531,17 @@ export default function Navbar() {
                     style={{
                       width: `${getDynamicWidth(userData?.videomins)}%`,
                     }}
-                  ></div>
+                  />
                 </div>
               </>
             )}
+            <div className="bg-[#F4F4F4] p-2  rounded-full w-full">
+              <span className="text-[#9898A8] ">valid till</span>
+              {"  "}
+              <span className="text-[#007BFF]">
+                {userData ? userData.validity : 10}
+              </span>
+            </div>
             <div className="border border-stone-300 dark:border-[#FFFFFF14] mt-3 rounded-full p-2 flex items-center justify-between w-[208px]">
               <div className="flex">
                 {userData ? (

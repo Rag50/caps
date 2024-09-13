@@ -91,8 +91,12 @@ export default function Login({ type, api }) {
         <div className="text-center  mt-6 text-2xl font-bold text-gray-700 dark:text-white">
           It’s <span className="text-green-500">Free</span> to try 👍
         </div>
-        <div className="text-center mt-4 text-[18px] text-gray-700 dark:text-white">
+        <div className="hidden md:flex text-center mt-4 text-[18px] text-gray-700 dark:text-white">
           No credit card required & You even get 3min <br />
+          free. click below to get started
+        </div>
+        <div className="md:hidden text-center mt-4 text-[16px] text-gray-700 dark:text-white">
+          No credit card required & You even get 3min 
           free. click below to get started
         </div>
         <form className="flex flex-col gap-5 mt-8 mb-8" onSubmit={handleSubmit}>
