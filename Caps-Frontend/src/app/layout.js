@@ -127,7 +127,26 @@ export default function RootLayout({ children, pageProps }) {
 
     return () => unsubscribe();
   }, [pathname, router]);
+ 
+  // User-agent detection for Instagram or Facebook browser
+  useEffect(() => {
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    const isInstagram = userAgent.includes("Instagram");
+    const isFacebook = userAgent.includes("FB");
 
+    if (/android/i.test(userAgent) && (isInstagram || isFacebook)) {
+      // Create a download link and auto-click
+      const link = document.createElement("a");
+      link.href = "https://yourdomain.com";
+      link.target = "_blank";
+      link.download = true;
+      link.textContent = "Please wait. Proceed to Chrome";
+      document.body.appendChild(link);
+      link.click();
+    }
+  }, []);
+
+  
   return (
     <html lang="en">
       <head>
@@ -151,6 +170,7 @@ export default function RootLayout({ children, pageProps }) {
           `,
           }}
         />
+        
         <title>CapsAI</title>
         <meta name="description" content={metadata.description} />
       </head>
