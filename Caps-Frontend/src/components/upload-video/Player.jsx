@@ -78,9 +78,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [selectedFont, setSelectedFont] = useState(null);
-  const [color, setColor] = useState("#FFFFFFFF");
-  const [selectedfontcolor, setselectedfontcolor] = useState("#FFFFFF");
-
+  // const [color, setColor] = useState("#FFFFFFFF");
+  const [selectedfontcolor, setselectedfontcolor] = useState(captionStyles[10]['style']['color']);
+  // console.log("captionstyle color", captionStyles[10]['style']['color'])
   const [selectedStyle, setSelectedStyle] = useState({
     color: "#FFE23B",
     textShadow:
@@ -101,7 +101,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     )?.style;
     console.log("Selected Style:", style);
     setSelectedStyle(style);
-    setselectedfontcolor(null);
+    setselectedfontcolor(captionStyles[index]['style']['color']);
    
     // console.log(style);
   };
@@ -109,7 +109,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const handleColorChange = (color) => {
     // console.log(color, "set color");
     setselectedfontcolor(color);
-    setColor(color);
+    // setColor(color);
   };
 
   const reloadPage = () => {
@@ -211,7 +211,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     setshowExportpopup(true);
   };
   const handleExportClick = async (saveCond) => {
-    setColor(selectedfontcolor)
+    // setColor(selectedfontcolor)
     setshowExportpopup(false);
     setShowWelcome(true);
     let save = saveCond;
@@ -238,7 +238,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       // console.log("Captions:", captions);
       // console.log("Transcriptions:", transcriptions);
 
-      const captionsToSend = captions || transcriptions;
+      const captionsToSend = captions ;
 
       const response = await axios.post(
         "https://captioncraftbackend.lol/api/change-style",
@@ -247,7 +247,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
           Fontsize,
           srtUrl,
           font,
-          color,
+          color:selectedfontcolor,
           xPosition,
           yPosition,
           userdata,

@@ -71,7 +71,7 @@ const EditVideoPlayer = ({ videoData }) => {
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
-  const [selectedfontcolor, setselectedfontcolor] = useState(null);
+  const [selectedfontcolor, setselectedfontcolor] = useState(captionStyles[10]['style']['color']);
   const [selectedStyle, setSelectedStyle] = useState({
     color: "#FFE23B",
     textShadow:
@@ -180,7 +180,7 @@ const EditVideoPlayer = ({ videoData }) => {
           uid,
           save,
           keyS3,
-          transcriptions,
+          captionsToSend,
         }
       );
 
@@ -253,7 +253,7 @@ const EditVideoPlayer = ({ videoData }) => {
     chill,
     Galaxy,
     CREAM,
-   shine
+  
   ];
 
   const handleFontClick = (index) => {

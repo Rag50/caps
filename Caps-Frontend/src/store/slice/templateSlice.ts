@@ -207,6 +207,7 @@ const templateSlice = (set: any, get: any) => ({
       style: {
         textShadow:
           "1px 1px 20px rgba(255, 69, 0, 1),   1px 2px 59.683px rgba(255, 69, 0, 1), 1px 2px 29.83px rgba(255, 215, 0, 1)",
+       
         fontFamily: "Black Han Sans",
         fontSize: "24px",
         fontStyle: "normal",
@@ -219,15 +220,7 @@ const templateSlice = (set: any, get: any) => ({
         backgroundClip: "text",
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",
-        // color:"linear-gradient(97deg, #FF4500 2.18%, #FFD700 47.8%, #FF4500 88.67%)",
-        // color: "#FFE23B",
-        // textShadow:
-        //   "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
-        // fontFamily: "Bangers",
-        // fontSize: "24px", // Updated font size
-        // fontStyle: "normal",,
-        // fontWeight: "400",
-        // lineHeight: "normal",
+        
       },
     },
     {
@@ -236,7 +229,7 @@ const templateSlice = (set: any, get: any) => ({
       style: {
         textShadow:
           "2px 1px 20px rgba(0, 255, 255, 1), 2px 1px 29.83px rgba(173, 216, 230, 1)",
-        fontFamily: "Black Han Sans, sans-serif",
+          fontFamily: "Montserrat", 
         fontSize: "24px",
         fontStyle: "normal",
         fontWeight: 400,
@@ -338,7 +331,6 @@ const templateSlice = (set: any, get: any) => ({
     //   },
     // },
     {
-
       //glow
       tempNo: 17,
       style: {
