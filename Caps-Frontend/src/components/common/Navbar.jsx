@@ -273,13 +273,13 @@ export default function Navbar() {
                           </div>
                         </>
                       )}
-                      <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
+                      {/* <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
                         <span className="text-[#9898A8] ">valid till</span>
                         {"  "}
                         <span className="text-[#007BFF]">
                           {userData ? userData.validity : 10}
                         </span>
-                      </div>
+                      </div> */}
                     </div>
 
                     <Link
@@ -489,13 +489,13 @@ export default function Navbar() {
                 mins remaining
               </span>
             </div>
-            <div className="bg-[#F4F4F4] p-2  rounded-full w-full">
+            {/* <div className="bg-[#F4F4F4] p-2  rounded-full w-full">
               <span className="text-[#9898A8] ">valid till</span>
               {"  "}
               <span className="text-[#007BFF]">
                 {userData ? userData.validity : 10}
               </span>
-            </div>
+            </div> */}
             {userData?.usertype === "free" ? (
               <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
                 <div
@@ -535,13 +535,13 @@ export default function Navbar() {
                 </div>
               </>
             )}
-            <div className="bg-[#F4F4F4] p-2  rounded-full w-full">
+            {/* <div className="bg-[#F4F4F4] p-2  rounded-full w-full">
               <span className="text-[#9898A8] ">valid till</span>
               {"  "}
               <span className="text-[#007BFF]">
                 {userData ? userData.validity : 10}
               </span>
-            </div>
+            </div> */}
             <div className="border border-stone-300 dark:border-[#FFFFFF14] mt-3 rounded-full p-2 flex items-center justify-between w-[208px]">
               <div className="flex">
                 {userData ? (

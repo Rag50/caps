@@ -79,18 +79,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const captionColors = useAppStore((state) => state.captionColors);
   const [selectedFont, setSelectedFont] = useState(null);
   // const [color, setColor] = useState("#FFFFFFFF");
-  const [selectedfontcolor, setselectedfontcolor] = useState(captionStyles[10]['style']['color']);
+  const [selectedfontcolor, setselectedfontcolor] = useState(
+    captionStyles[10]["style"]["color"]
+  );
   // console.log("captionstyle color", captionStyles[10]['style']['color'])
-  const [selectedStyle, setSelectedStyle] = useState({
-    color: "#FFE23B",
-    textShadow:
-      "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
-    fontFamily: "Bangers",
-    fontSize: "24px", // Updated font size
-    fontStyle: "normal",
-    fontWeight: "400",
-    lineHeight: "normal",
-  });
+  const [selectedStyle, setSelectedStyle] = useState(
+    captionStyles[10]["style"]
+  );
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -101,8 +96,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     )?.style;
     console.log("Selected Style:", style);
     setSelectedStyle(style);
-    setselectedfontcolor(captionStyles[index]['style']['color']);
-   
+    setselectedfontcolor(captionStyles[index]["style"]["color"]);
+
     // console.log(style);
   };
   //console.log("Selected Style State:", JSON.stringify(selectedStyle, null, 2));
