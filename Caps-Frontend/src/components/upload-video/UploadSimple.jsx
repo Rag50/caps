@@ -66,6 +66,7 @@ const UploadSimple = () => {
       const response = await axios.post(
         // "http://localhost:3000/api/process-video",
         "https://captioncraftbackend.lol/api/process-video",
+         //`${process.env.NEXT_PUBLIC_CAPS_BACKEND_API}process-video`,
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },

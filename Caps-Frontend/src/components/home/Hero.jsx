@@ -30,49 +30,22 @@ export default function Hero() {
       <div className="flex justify-center md:mt-0 mt-10">
         <div
           className="bg-pink-100 py-1  px-6 rounded-l-full rounded-r-full overflow-hidden relative "
-          style={{ width: isMobile ? "200px" : "300px" }}
+          style={{ width: isMobile ? "193px" : "256px" }}
         >
-          <div className="text-slider flex">
-            <div className="gradient-text">
-              #made by GenZ for GenZ creators #made by GenZ for GenZ creators
-            </div>
+          <div className="flex  justify-center items-center">
+            <div className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold ${isMobile ? "text-[14px]":"text-[18px]"} `}>Plan Starting at ₹29</div>
           </div>
-          <div className="absolute inset-0 pointer-events-none overlay"></div>
+          
         </div>
-        <style jsx>{`
-          @keyframes slide {
-            0% {
-              transform: translateX(0%);
-            }
-            100% {
-              transform: translateX(-50%);
-            }
-          }
-
-          .text-slider {
-            animation: slide 10s linear infinite;
-            white-space: nowrap;
-          }
-
+        {/* <style jsx>{`
           .gradient-text {
-            background: linear-gradient(to right, #d100d5, #ff9820, #ff371e);
+            background: linear-gradient(to right, #D100D5, #FF9820, #FF371E);
             -webkit-background-clip: text;
             color: transparent;
-            font-family: Anton, sans-serif;
-          }
 
-          .overlay {
-            background: linear-gradient(
-              to right,
-              white 0%,
-              rgba(255, 255, 255, 0) 10%,
-              rgba(255, 255, 255, 0) 90%,
-              white 100%
-            );
           }
-        `}</style>
+        `}</style> */}
       </div>
-
       <div className="mt-5 ">
         <h1
           className="text-3xl md:text-5xl lg:text-6xl text-slate-800 dark:text-[#EDEDED] text-center"
@@ -183,8 +156,8 @@ const Modal = ({ isOpen, onClose, isMobile }) => {
         className="bg-black rounded-full mt-2 text-white p-3 pr-3 pl-3 text-2xl"
         onClick={onClose}
       >
-        Close<Close/>
-      
+        Close
+        <Close />
       </div>
     </div>
   );

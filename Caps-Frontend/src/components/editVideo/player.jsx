@@ -71,7 +71,9 @@ const EditVideoPlayer = ({ videoData }) => {
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
-  const [selectedfontcolor, setselectedfontcolor] = useState(captionStyles[10]['style']['color']);
+  const [selectedfontcolor, setselectedfontcolor] = useState(
+    captionStyles[10]["style"]["color"]
+  );
   const [selectedStyle, setSelectedStyle] = useState({
     color: "#FFE23B",
     textShadow:
@@ -167,7 +169,8 @@ const EditVideoPlayer = ({ videoData }) => {
     });
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/change-style",
+        //`${process.env.NEXT_PUBLIC_CAPS_BACKEND_API}change-style`,
+         "https://captioncraftbackend.lol/api/change-style",
         {
           inputVideo,
           Fontsize,
@@ -253,7 +256,6 @@ const EditVideoPlayer = ({ videoData }) => {
     chill,
     Galaxy,
     CREAM,
-  
   ];
 
   const handleFontClick = (index) => {

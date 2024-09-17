@@ -80,11 +80,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const [selectedFont, setSelectedFont] = useState(null);
   // const [color, setColor] = useState("#FFFFFFFF");
   const [selectedfontcolor, setselectedfontcolor] = useState(
-    captionStyles[10]["style"]["color"]
+    captionStyles[9]["style"]["color"]
   );
   // console.log("captionstyle color", captionStyles[10]['style']['color'])
   const [selectedStyle, setSelectedStyle] = useState(
-    captionStyles[10]["style"]
+    captionStyles[9]["style"]
   );
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const isMobile = useIsMobile();
@@ -236,7 +236,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       const captionsToSend = captions ;
 
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/change-style",
+        // `${process.env.NEXT_PUBLIC_CAPS_BACKEND_API}change-style`,
+         "https://captioncraftbackend.lol/api/change-style",
         {
           inputVideo,
           Fontsize,
