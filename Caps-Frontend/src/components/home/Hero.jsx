@@ -33,7 +33,7 @@ export default function Hero() {
           style={{ width: isMobile ? "193px" : "256px" }}
         >
           <div className="flex  justify-center items-center">
-            <div className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold ${isMobile ? "text-[14px]":"text-[18px]"} `}>Plan Starting at ₹29</div>
+            <div className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold ${isMobile ? "text-[14px]":"text-[18px]"} `}>Plan Starting at <span className="text-[14px]">Rs </span>29</div>
           </div>
           
         </div>
