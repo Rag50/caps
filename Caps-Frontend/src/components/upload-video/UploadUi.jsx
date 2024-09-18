@@ -11,7 +11,7 @@ import loaderDark from "../../assets/loader-dark.gif";
 import Link from "next/link";
 import { sidebarContext } from "@/app/layout";
 import { useContext } from "react";
-import toast from 'react-hot-toast';
+import toast from "react-hot-toast";
 import { useTheme } from "next-themes";
 
 const UplooadUi = ({
@@ -48,7 +48,6 @@ const UplooadUi = ({
 
   const handleFileClick = () => {
     if (!loggedIn) {
-
       window.location.href = "/login"; // Adjust the URL based on your routing setup
       // toast.error('You must be logged in to upload a video.');
       return;
@@ -121,7 +120,10 @@ const UplooadUi = ({
             <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
             <div className="w-80 p-5 border-2 border-gray-300 dark:border-[#29292B] rounded-2xl text-center shadow-lg bg-white dark:bg-[#1D1C20] z-50">
               <div className="mb-3 flex justify-center">
-                <Image src={(theme === "dark") ? loaderDark : loader} className="w-[135px] h-[112px]" />
+                <Image
+                  src={theme === "dark" ? loaderDark : loader}
+                  className="w-[135px] h-[112px]"
+                />
               </div>
               <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
                 Your Free Minutes Have Expired!
@@ -176,7 +178,11 @@ const UplooadUi = ({
                         name={"Proceed"}
                         onClick={confirmUpload}
                         wfull={true}
-                        buttonColor={(theme === "dark") ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]" : "bg-black"}
+                        buttonColor={
+                          theme === "dark"
+                            ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                            : "bg-black"
+                        }
                       />
                     </form>
                   </div>
@@ -291,7 +297,11 @@ const UplooadUi = ({
                     <div className="mt-4 flex leading-6 text-gray-800 dark:text-white font-semibold text-lg sm:text-xl">
                       <label htmlFor="video-upload">
                         <div className="flex items-center justify-center">
-                          <Image src={theme === "dark" ? videoIconDark : videoIcon} className="w-16" alt="video" />
+                          <Image
+                            src={theme === "dark" ? videoIconDark : videoIcon}
+                            className="w-16"
+                            alt="video"
+                          />
                         </div>
                         <p className="mt-3">
                           Drag and drop video or{" "}
@@ -309,7 +319,10 @@ const UplooadUi = ({
                         padding: "10px",
                         justifyContent: "center",
                         borderRadius: "6px",
-                        border: (theme === "dark") ? "1px solid 343236" : "1px solid #DCDFE5",
+                        border:
+                          theme === "dark"
+                            ? "1px solid 343236"
+                            : "1px solid #DCDFE5",
                         width: "108px",
                         marginInline: "10px",
                       }}

@@ -1,21 +1,30 @@
+import React, { useContext, useState } from "react";
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
 import UploadUi from "./UploadUi";
 import Player from "./Player";
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
+import UploadFailed from "./common/uploadFailed";
+import iIcon from "../../assets/icon/iIcon.png";
+import Image from "next/image";
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
-  let key;
-  const [video, setVideo] = useState("");
-  const [keys3 , setkeys3] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [videoPreview, setVideoPreview] = useState(null);
-  const [videodata, setvideodata] = useState(null);
-  const [raw, setraw] = useState();
-  const [inputfile, setinputfile] = useState();
-  const [lang, setlang] = useState("");
+  const [videodata, setVideodata] = useState(null);
+  const [raw, setRaw] = useState();
+  const [inputfile, setInputfile] = useState();
+  const [lang, setLang] = useState("");
+  const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
+  const [showProgressDialog, setShowProgressDialog] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
+  const [srt, setSrt] = useState();
+  const [selectedLan, setSelectedLan] = useState("Hinglish");
+  const [keys3, setKeys3] = useState(null);
+  const [showUploadError, setShowUploadError] = useState(false);
+
+  const { user } = useContext(sidebarContext);
+  const { userData } = useUserData(user?.uid);
 
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
@@ -26,90 +35,96 @@ const UploadSimple = () => {
     handleUpload(uploadedFile);
   };
 
-  const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
-  const [showProgressDialog, setShowProgressDialog] = useState(false);
-  const [getPremium, setgetPremium] = useState(false);
-  const [showVideo, setShowVideo] = useState(false);
-  const [srt, setsrt] = useState();
-  const [selectedlan, setSelectedlan] = useState("Hinglish");
-  const [mins, setmins] = useState();
-  const { setOpen, loggedIn, setLoggedIn, user } =
-    useContext(sidebarContext);
-  console.log(user, "upload simple");
-  const { userData, error } = useUserData(user?.uid);
-  console.log(userData, "upload simple");
   const handleUpload = async (file) => {
-    console.log(file);
     if (!file) return;
     setShowVideo(true);
     setShowConfirmationDialog(true);
   };
+
   const handleRadioChange = (value) => {
-    setSelectedlan(value);
+    setSelectedLan(value);
   };
-  console.log(selectedlan);
+
   const confirmUpload = async () => {
     if (!file) return;
     setShowConfirmationDialog(false);
     setShowProgressDialog(true);
+
     const formData = new FormData();
     formData.append("video", file);
-    formData.append("SelectedLang", selectedlan)
+    formData.append("SelectedLang", selectedLan);
     if (userData) {
-      let userdata = JSON.stringify(userData);
-      formData.append("userdata", userdata)
-      formData.append("uid", user?.uid)
+      formData.append("userdata", JSON.stringify(userData));
+      formData.append("uid", user?.uid);
     }
-    setLoading(true);
-    console.log("function invoked");
+
     try {
       const response = await axios.post(
-        // "http://localhost:3000/api/process-video",
         "https://captioncraftbackend.lol/api/process-video",
-         //`${process.env.NEXT_PUBLIC_CAPS_BACKEND_API}process-video`,
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
         }
       );
-      console.log(response.status);
+
       setTranscription(response.data.transcription);
-      let videodata = response.data;
-      setvideodata(videodata);
-
-      setraw(response.data.rawData);
-      setinputfile(response.data.inputFile);
-      setsrt(response.data.srt);
-      setlang(response.data.lang);
-      setkeys3(response.data.key);
-      // let vid = response.data.videoUrl;
-
-      // let playvid = vid.replace(
-      //   "http://localhost:3000",
-      //   "https://prod.capsaibackend.top"
-      // );
-      // setVideo(vid);
+      setVideodata(response.data);
+      setRaw(response.data.rawData);
+      setInputfile(response.data.inputFile);
+      setSrt(response.data.srt);
+      setLang(response.data.lang);
+      setKeys3(response.data.key);
     } catch (error) {
       console.error("Error uploading file:", error);
+      setShowUploadError(true);
     } finally {
-      setLoading(false);
       setShowProgressDialog(false);
     }
   };
 
-  useEffect(() => {
-    console.log(transcription);
-  }, [transcription]);
-  // useEffect(() => {
-  //   if (showConfirmationDialog || showProgressDialog) {
-  //     document.body.style.overflow = "hidden";
-  //   } else {
-  //     document.body.style.overflow = "auto";
-  //   }
-  // }, [showConfirmationDialog, showProgressDialog]);
+  const resetUpload = () => {
+    setFile(null);
+    setVideoPreview(null);
+    setShowVideo(false);
+    setShowUploadError(false);
+    sessionStorage.removeItem("video");
+  };
+
+  const renderUploadErrorPopup = () => (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg shadow-xl w-[350px] sm:w-[427px] h-[473px] sm:h-[497px] mx-auto flex flex-col justify-between">
+     
+          <div className="flex justify-center mb-1">
+            <UploadFailed />
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4 text-center">
+            Upload{" "}
+            <span className="text-red-600 dark:text-red-400">failed</span>
+          </h2>
+          <p className="mb-2 sm:mb-3 text-sm sm:text-base text-gray-700 dark:text-gray-300 text-center">
+            Something went wrong. No worries! Please try uploading the video
+            again.
+          </p>
+       
+        <button
+          onClick={resetUpload}
+          className="w-full bg-black hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-full transition duration-300 text-sm sm:text-base"
+        >
+          Try Again
+        </button>
+        <div class="flex mt-[18px] gap- p-2 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg text-[#276EF1] ">
+          <Image src={iIcon} width={24} height={24} />
+          <span>
+          Ensure your video has clear speech and matches the selected language.
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div>
-      {/* {loading && <VideoPercentagePopup/>} */}
+      {showUploadError && renderUploadErrorPopup()}
       {inputfile ? (
         <Player
           transcriptions={transcription}
