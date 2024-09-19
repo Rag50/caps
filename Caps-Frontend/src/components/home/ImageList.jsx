@@ -13,12 +13,13 @@ import Marquee from "react-fast-marquee";
 export default function ImageList() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const slides = [
-    "https://res.cloudinary.com/dykfhce2b/video/upload/v1725886828/Cloudinary_uidxcf.mp4",
-    "https://res.cloudinary.com/dykfhce2b/video/upload/v1725886823/Cloudinary_ezsnipeet_a6rjv2.mp4",
-    "https://res.cloudinary.com/dykfhce2b/video/upload/v1725796988/MAin_mp4_2_lavexk_jitmhz.mp4",
+    "https://res.cloudinary.com/dykfhce2b/video/upload/v1726744047/MAin_mp4_1_c8chsq_utpmge_1_1_adtjnd.mp4",
+    "https://res.cloudinary.com/dykfhce2b/video/upload/v1726744047/Cloudinary_uidxcf_1_1_1_yixmuq.mp4",
+    "https://res.cloudinary.com/dykfhce2b/video/upload/v1726744046/MAin_mp4_3_lgho4a_xnldoa_1_1_ltkro7.mp4",
+    "https://res.cloudinary.com/dykfhce2b/video/upload/v1726744047/MAin_mp4_1_c8chsq_utpmge_1_1_adtjnd.mp4",
     "https://res.cloudinary.com/dykfhce2b/video/upload/v1725796985/MAin_mp4_1_c8chsq_utpmge.mp4",
-    "https://res.cloudinary.com/dykfhce2b/video/upload/v1725796984/MAin_mp4_cca52o_vjctn2.mp4",
-    "https://res.cloudinary.com/dykfhce2b/video/upload/v1725796982/MAin_mp4_3_lgho4a_xnldoa.mp4",
+    "https://res.cloudinary.com/dykfhce2b/video/upload/v1726744047/MAin_mp4_1_c8chsq_utpmge_1_1_adtjnd.mp4",
+    "https://res.cloudinary.com/dykfhce2b/video/upload/v1726744048/MAin_mp4_cca52o_vjctn2_1_1_asuwav.mp4",
   ]; // Array of video URLs
   const totalSlides = slides.length;
   const slidesPerPage = 4; // Number of slides to show at a time
