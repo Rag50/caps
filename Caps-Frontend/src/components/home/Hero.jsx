@@ -29,17 +29,27 @@ export default function Hero() {
     <div>
       <div className="flex justify-center md:mt-0 mt-10">
         <div
-          className="bg-pink-100 py-1  px-6 rounded-l-full rounded-r-full overflow-hidden relative "
-          style={{ width: isMobile ? "193px" : "256px" }}
+          className={`bg-pink-100 py-1 ${
+            isMobile ? "w-[193px]" : "w-[256px"
+          } px-6 rounded-l-full rounded-r-full overflow-hidden relative`}
         >
-           <div className="text-slider flex">
+          {/* <div className="text-slider flex">
             <div className="gradient-text">
-              #made by GenZ for GenZ creators #made by GenZ for GenZ creators
+               Plans Starts at Rz
             </div>
           </div>
-          <div className="absolute inset-0 pointer-events-none overlay"></div>
+          <div className="absolute inset-0 pointer-events-none overlay"></div> */}
+          <div className="flex  justify-center items-center">
+            <div
+              className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold ${
+                isMobile ? "text-[14px]" : "text-[18px]"
+              } `}
+            >
+              Plan Starting at ₹29
+            </div>
+          </div>
         </div>
-        <style jsx>{`
+        {/* <style jsx>{`
           @keyframes slide {
             0% {
               transform: translateX(0%);
@@ -70,7 +80,7 @@ export default function Hero() {
               white 100%
             );
           }
-        `}</style>
+        `}</style> */}
       </div>
       <div className="mt-5 ">
         <h1
