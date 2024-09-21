@@ -58,14 +58,14 @@ export default function Footer() {
       <div className="flex justify-center items-center gap-5">
         <IconButton
           onClick={() =>
-            window.open("https://www.instagram.com/caps_ai/", "_blank")
+            window.open("https://www.instagram.com/caps_ai_/", "_blank")
           }
         >
           <FaFacebook />
         </IconButton>
         <IconButton
           onClick={() =>
-            window.open("https://www.instagram.com/caps_ai/", "_blank")
+            window.open("https://www.instagram.com/caps_ai_/", "_blank")
           }
         >
           <RiInstagramFill />
