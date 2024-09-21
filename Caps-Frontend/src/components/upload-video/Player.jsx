@@ -165,10 +165,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     sunny,
     anime,
     rgal,
-    flare,
-    chill,
-    Galaxy,
-    CREAM,
+    // flare,
+    // chill,
+    // Galaxy,
+    // CREAM,
   ];
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 140 : 170 });
   const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
@@ -236,8 +236,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       const captionsToSend = captions;
 
       const response = await axios.post(
-        // `${process.env.NEXT_PUBLIC_CAPS_BACKEND_API}change-style`,
-        "https://captioncraftbackend.lol/api/change-style",
+        // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
+        `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
         {
           inputVideo,
           Fontsize,

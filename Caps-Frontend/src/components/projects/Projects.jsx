@@ -12,6 +12,7 @@ const Project = ({
   createdAt,
   deleteVideo,
   downloadVideo,
+  videoindex,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { theme } = useTheme();
@@ -34,7 +35,7 @@ const Project = ({
       <div className="flex  mt-[8px]  flex-col ">
         <div className="flex flex-row justify-between items-center">
           <div className="text-gray-800 dark:text-white text-[14px]">
-            Always at the...
+            {`Video ${videoindex+1}`}
           </div>
           <div className="relative inline-block text-left">
             <button
