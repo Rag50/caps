@@ -80,7 +80,7 @@ const templateSlice = (set: any, get: any) => ({
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
         fontFamily: "Anton",
-        fontSize: "24px", // Updated font size
+        fontSize: "24px",
         fontStyle: "normal",
         fontWeight: "400",
         lineHeight: "normal",
@@ -208,13 +208,13 @@ const templateSlice = (set: any, get: any) => ({
         textShadow:
           "1px 1px 20px rgba(255, 69, 0, 1),   1px 2px 59.683px rgba(255, 69, 0, 1), 1px 2px 29.83px rgba(255, 215, 0, 1)",
        
-        fontFamily: "Black Han Sans",
+        fontFamily: "Poppins",
         fontSize: "24px",
         fontStyle: "normal",
         fontWeight: 400,
         lineHeight: "normal",
         textTransform: "uppercase",
-        backgroundColor: "transparent", // If needed, use backgroundColor for a solid color background
+        backgroundColor: "transparent",
         backgroundImage:
           "linear-gradient(97deg, #FF4500 2.18%, #FFD700 47.8%, #FF4500 88.67%)",
         backgroundClip: "text",
@@ -229,7 +229,7 @@ const templateSlice = (set: any, get: any) => ({
       style: {
         textShadow:
           "2px 1px 20px rgba(0, 255, 255, 1), 2px 1px 29.83px rgba(173, 216, 230, 1)",
-          fontFamily: "Montserrat", 
+        fontFamily: "Montserrat", 
         fontSize: "24px",
         fontStyle: "normal",
         fontWeight: 400,

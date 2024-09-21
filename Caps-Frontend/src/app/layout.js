@@ -39,15 +39,28 @@ const auth = getAuth(app);
 export default function RootLayout({ children, pageProps }) {
   const { theme, systemTheme, setTheme } = useTheme();
 
-  useEffect(() => {
-    if (systemTheme === "dark") setTheme("dark");
-    else if (systemTheme === "light") setTheme("light");
-    else setTheme("light");
-  }, [systemTheme]);
-
   const [refresh, setRefresh] = useState(0);
   useEffect(() => {
     setRefresh((prev) => prev + 1);
+  }, [theme]);
+
+  useEffect(() => {
+    const hour = new Date().getHours();
+
+    // If the user system theme is detected, prioritize it over time-based theme
+    // if (systemTheme === "dark") {
+    //   setTheme("dark");
+    // } else if (systemTheme === "light") {
+    //   setTheme("light");
+    // } else {
+    // Time-based theme logic: Set to dark after 7 PM, light otherwise
+    
+    if (hour >= 19 || hour <= 6) {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+    // }
   }, [theme]);
 
   const [open, setOpen] = useState(false);
@@ -172,6 +185,7 @@ export default function RootLayout({ children, pageProps }) {
 
         <title>CapsAI</title>
         <meta name="description" content={metadata.description} />
+        <link rel="icon" href="/favicon.ico"/>
       </head>
       <body
         className={`${inter.className} min-h-screen dark:bg-[#121214]`}

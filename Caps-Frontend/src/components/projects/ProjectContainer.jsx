@@ -118,12 +118,11 @@ const ProjectContainer = () => {
   };
 
   const exportvideo = async () => {
-    
     let save = false;
     // event.preventDefault();
     const xPosition = "45.6";
     const yPosition = "200";
-   console.log("videoData for export video",videoData.fontadded)
+    console.log("videoData for export video", videoData.fontadded);
     const font = videoData.fontadded;
     const uid = user?.uid;
     let keyS3 = videoData.key;
@@ -146,8 +145,8 @@ const ProjectContainer = () => {
     // });
     try {
       const response = await axios.post(
-       //`${process.env.NEXT_PUBLIC_CAPS_BACKEND_API}change-style`,
-        "https://captioncraftbackend.lol/api/change-style",
+        //`${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
+        `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
         {
           inputVideo,
           Fontsize,
@@ -381,7 +380,7 @@ const ProjectContainer = () => {
                       />
                     </div>
                   ))
-                : videos.map((video) => (
+                : videos.map((video, index) => (
                     <div key={video.id}>
                       {console.log("project id", video.id)}
                       <Project
@@ -392,7 +391,7 @@ const ProjectContainer = () => {
                           console.log("Deleting video with id: ", video.id);
                           deleteVideo(video.id);
                         }}
-                        
+                        videoindex={index}
                       />
                     </div>
                   ))}
