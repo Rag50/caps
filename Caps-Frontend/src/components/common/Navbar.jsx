@@ -273,13 +273,18 @@ export default function Navbar() {
                           </div>
                         </>
                       )}
-                      {/* <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
-                        <span className="text-[#9898A8] ">valid till</span>
-                        {"  "}
-                        <span className="text-[#007BFF]">
-                          {userData ? userData.validity : 10}
-                        </span>
-                      </div> */}
+
+                      {userData?.usertype === "premium" && (
+                        <>
+                          <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
+                            <span className="text-[#9898A8] ">valid till</span>
+                            {"  "}
+                            <span className="text-[#007BFF]">
+                              {userData ? userData.validity : 10}
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </div>
 
                     <Link
@@ -362,6 +367,12 @@ export default function Navbar() {
         </div>
       )} */}
         <div className="fixed top-0 left-0  z-50 flex justify-between items-center md:hidden bg-[#FFFFFF] dark:bg-[#121214] border-b dark:border-[#48484C] border-[#d5d5d5] w-full px-5 py-[10px]">
+          {open && (
+            <div
+              className="fixed inset-0 bg-black/50  z-40"
+              onClick={() => setOpen(false)} // Optional: To close menu when overlay is clicked
+            />
+          )}
           {routeText === "" || pathname === "/upload-video" ? (
             <>
               <Link href="/" className="">
@@ -425,6 +436,7 @@ export default function Navbar() {
         </div>
       )} */}
       </div>
+
       <div
         className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
@@ -444,7 +456,7 @@ export default function Navbar() {
             className="bg-tertiary rounded"
           >
             <RxCross1
-              className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white bg-[#F9F9F9] dark:bg-[#FFFFFF0F] border-[#F4F4F4] dark:border-1 dark:border-[#29292B] rounded-lg"
+              className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white bg-[#E6E6E6] dark:bg-[#FFFFFF0F] border-[#E6E6E6] dark:border-1 dark:border-[#29292B] rounded-lg"
               style={{
                 boxShadow:
                   theme === "dark" ? "-13px 8px 18px 0px #FFFFFF29 inset" : "",
@@ -489,13 +501,13 @@ export default function Navbar() {
                 mins remaining
               </span>
             </div>
-            {/* <div className="bg-[#F4F4F4] p-2  rounded-full w-full">
-              <span className="text-[#9898A8] ">valid till</span>
-              {"  "}
-              <span className="text-[#007BFF]">
-                {userData ? userData.validity : 10}
-              </span>
-            </div> */}
+            {/* <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
+                        <span className="text-[#9898A8] ">valid till</span>
+                        {"  "}
+                        <span className="text-[#007BFF]">
+                          {userData ? userData.validity : 10}
+                        </span>
+                      </div> */}
             {userData?.usertype === "free" ? (
               <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
                 <div
@@ -535,13 +547,13 @@ export default function Navbar() {
                 </div>
               </>
             )}
-            {/* <div className="bg-[#F4F4F4] p-2  rounded-full w-full">
+            <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
               <span className="text-[#9898A8] ">valid till</span>
               {"  "}
               <span className="text-[#007BFF]">
                 {userData ? userData.validity : 10}
               </span>
-            </div> */}
+            </div>
             <div className="border border-stone-300 dark:border-[#FFFFFF14] mt-3 rounded-full p-2 flex items-center justify-between w-[208px]">
               <div className="flex">
                 {userData ? (
