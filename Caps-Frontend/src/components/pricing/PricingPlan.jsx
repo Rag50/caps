@@ -74,6 +74,7 @@ const PricingPlan = ({ plandata }) => {
   };
 
   const redirect = () => {
+    window.location.reload();
     router.push('/projects');
   }
 

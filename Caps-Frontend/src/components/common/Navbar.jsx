@@ -366,7 +366,7 @@ export default function Navbar() {
           </button>
         </div>
       )} */}
-        <div className="fixed top-0 left-0  z-50 flex justify-between items-center md:hidden bg-[#FFFFFF] dark:bg-[#121214] border-b dark:border-[#48484C] border-[#d5d5d5] w-full px-5 py-[10px]">
+        <div className="fixed top-0 left-0  z-50 flex justify-between items-center md:hidden bg-transperant dark:bg-[#121214] border-b dark:border-[#48484C] border-[#d5d5d5] w-full px-5 py-[10px]">
           {open && (
             <div
               className="fixed inset-0 bg-black/50  z-40"
