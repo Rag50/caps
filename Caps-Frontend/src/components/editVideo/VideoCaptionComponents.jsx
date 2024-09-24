@@ -24,7 +24,7 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
     left: "50%",
     transform: "translate(-50%, -50%)", // Center the picker
     zIndex: 1000,
-    backgroundColor:`${theme === "dark" ? "#333333":"#ffffff" }`,
+    backgroundColor: `${theme === "dark" ? "#333333" : "#ffffff"}`,
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
     padding: "25px",
     borderRadius: "10px",
@@ -40,7 +40,7 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
     border: "none",
     cursor: "pointer",
     fontSize: "22px",
-    color: `${theme === "dark" ? "#F4F1F1FF":"#0C0B0BFF" }`,
+    color: `${theme === "dark" ? "#F4F1F1FF" : "#0C0B0BFF"}`,
   };
 
   return ReactDOM.createPortal(

@@ -39,10 +39,10 @@ const templateSlice = (set: any, get: any) => ({
         color: "#FFE305",
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Black Han Sans",
+        fontFamily: "Montserrat",
         fontSize: "24px", // Updated font size
         fontStyle: "normal",
-        fontWeight: "400",
+        fontWeight: "900",
         lineHeight: "normal",
       },
     },
@@ -58,6 +58,7 @@ const templateSlice = (set: any, get: any) => ({
         fontWeight: "400",
         lineHeight: "normal",
         letterSpacing: "0.72px",
+        textTransform: "uppercase",
       },
     },
     {
@@ -91,19 +92,19 @@ const templateSlice = (set: any, get: any) => ({
       tempNo: 6,
       style: {
         color: "#FFFFFF",
-        fontFamily: "Work Sans",
+        fontFamily: "Aboreto",
         fontSize: "24px",
         fontStyle: "normal",
         fontWeight: "500",
         lineHeight: "normal",
-        display: "inline-flex",
-        padding: "30px 30px",
-        justifyContent: "center",
-        alignItems: "center",
-
-        borderRadius: "4px",
-        background: "rgba(0, 0, 0, 0.30)",
-        backdropFilter: "blur(26px)",
+        // display: "inline-flex",
+        // paddingTop:'10px',
+        // paddingBottom:'10px',
+        // justifyContent: "center",
+        // alignItems: "center",
+        // borderRadius: "4px",
+        // background: "rgba(0, 0, 0, 0.30)",
+        // backdropFilter: "blur(26px)",
       },
     },
     {
@@ -128,7 +129,7 @@ const templateSlice = (set: any, get: any) => ({
         textShadow:
           "2.984px 2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70), 0px 5.968px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 20px rgba(141, 255, 150, 0.40), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), -2.984px -2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.83px rgba(141, 255, 150, 0.40)",
         webkitTextStrokeWidth: "2px",
-        webkitTextStrokeColor: "#000000",
+        WebkitTextStrokeColor: "black",
         fontFamily: "Luckiest Guy",
         fontSize: "24px", // Updated font size
         fontStyle: "normal",
@@ -140,7 +141,7 @@ const templateSlice = (set: any, get: any) => ({
     {
       tempNo: 9,
       style: {
-        fontFamily: "Poppins Black",
+        fontFamily: "Montserrat",
         fontSize: "16px",
         fontStyle: "normal",
         fontWeight: 900,
@@ -152,6 +153,8 @@ const templateSlice = (set: any, get: any) => ({
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",
         color: "transparent",
+        textShadow:
+          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
       },
     },
     {
@@ -159,9 +162,9 @@ const templateSlice = (set: any, get: any) => ({
       style: {
         color: "#FFE23B",
         textShadow:
-          "1px -1px 0px #000, 1px -1px 0px #000, 1px -1px 0px #000, 1px -3px 0px rgba(0, 0, 0, 0.25), -1px 2px 0px #000, -1px 1px 10px rgba(0, 0, 0, 0.25), -1px 1px 0px rgba(0, 0, 0, 0.25), -1px 1px 10px #000",
+        "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
         fontFamily: "Bangers",
-        fontSize: "24px", // Updated font size
+        fontSize: "24px",
         fontStyle: "normal",
         fontWeight: "400",
         lineHeight: "normal",
@@ -176,7 +179,7 @@ const templateSlice = (set: any, get: any) => ({
         alignItems: "center",
         gap: "10px",
         color: "#EBFF05",
-        fontFamily: "Varela",
+        fontFamily: "Climate Crisis",
         fontSize: "37.415px",
         fontStyle: "normal",
         fontWeight: "500",
@@ -192,55 +195,54 @@ const templateSlice = (set: any, get: any) => ({
       style: {
         color: "#FFFFFF",
         textShadow:
-          "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
+          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
         fontFamily: "Cinzel",
         fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "700",
         lineHeight: "normal",
-        backdropFilter: "blur(7px)",
+        // backdropFilter: "blur(7px)",
       },
     },
     {
       //flare
       tempNo: 13,
       style: {
+        // color: "#FF8C00", // Bright orange color
+        // textShadow: "0 0 10px rgba(255, 165, 0, 1), 0 0 20px rgba(255, 165, 0, 1), 0 0 30px rgba(255, 165, 0, 1), 0 0 40px rgba(255, 140, 0, 1)",
+        // fontFamily: "Montserrat",
+        // fontStyle: "normal",
+        // fontWeight: "bold",
+        // lineHeight: "normal",
+        // textTransform: "uppercase",
+        // letterSpacing: "2px",
         textShadow:
-          "1px 1px 20px rgba(255, 69, 0, 1),   1px 2px 59.683px rgba(255, 69, 0, 1), 1px 2px 29.83px rgba(255, 215, 0, 1)",
-       
-        fontFamily: "Poppins",
+        "2px 2px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 215, 0), 2px 2px 20px rgb(255, 69, 0), 0px 4px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 69, 0), -2px -2px 40px rgb(255, 69, 0), 2px 2px 20px rgb(255, 69, 0)",
+        fontFamily: "Montserrat",
         fontSize: "24px",
         fontStyle: "normal",
-        fontWeight: 400,
+        fontWeight: 900,
         lineHeight: "normal",
         textTransform: "uppercase",
-        backgroundColor: "transparent",
-        backgroundImage:
-          "linear-gradient(97deg, #FF4500 2.18%, #FFD700 47.8%, #FF4500 88.67%)",
+        background: "linear-gradient(97deg, rgb(255, 69, 0) 2.18%, rgb(255, 215, 0) 47.8%, rgb(255, 69, 0) 88.67%)",
         backgroundClip: "text",
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",
-        
+        color: "transparent"
       },
     },
     {
       //chill
       tempNo: 14,
       style: {
-        textShadow:
-          "2px 1px 20px rgba(0, 255, 255, 1), 2px 1px 29.83px rgba(173, 216, 230, 1)",
-        fontFamily: "Montserrat", 
+        color: "#00FFFF", // Changed to solid color
+        textShadow: "0 0 5px #6FF2F2FF, 0 0 10px #ADD8E6,0 0 15px #4FC0E5FF", // Simplified shadow
+        fontFamily: "Montserrat",
         fontSize: "24px",
         fontStyle: "normal",
         fontWeight: 400,
         lineHeight: "normal",
         textTransform: "uppercase",
-        backgroundImage:
-          "linear-gradient(97deg, #0FF 2.18%, #E0FFFF 47.8%, #ADD8E6 88.67%)",
-        backgroundClip: "text",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-        color: "transparent",
       },
     },
     // {
