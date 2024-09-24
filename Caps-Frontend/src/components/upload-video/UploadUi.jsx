@@ -81,17 +81,11 @@ const UplooadUi = ({
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
     const isFacebook = userAgent.includes("FB");
-    const isBing = /Bing/i.test(userAgent);
-    const isEdge = /Edg/i.test(userAgent);
-    console.log("User Agent:", userAgent);
-    console.log("Is Instagram:", isInstagram);
-    console.log("Is Facebook:", isFacebook);
-    console.log("Is Bing:", isBing);
-    console.log("Is Android:", /android/i.test(userAgent));
+
 
     if (
       /android/i.test(userAgent) &&
-      (isInstagram || isFacebook || isBing || isEdge)
+      (isInstagram || isFacebook)
     ) {
       // Create a download link and auto-click
       setShowBottomSheet(true);
