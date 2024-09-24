@@ -14,8 +14,8 @@ import { useContext } from "react";
 import toast from "react-hot-toast";
 import { useTheme } from "next-themes";
 
-import  BottomSheet from "./common/bottomsheet"
-import TopRightNotification from "./common/topnotification"
+import BottomSheet from "./common/bottomsheet";
+import TopRightNotification from "./common/topnotification";
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -77,18 +77,29 @@ const UplooadUi = ({
       setCount(1); // Reset count
     }
   }, [showProgressDialog, count]);
-
-  const checklimit = (event) => {
-    const file = event.target.files[0];
+  useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
     const isFacebook = userAgent.includes("FB");
+    const isBing = /Bing/i.test(userAgent);
+    const isEdge = /Edg/i.test(userAgent);
+    console.log("User Agent:", userAgent);
+    console.log("Is Instagram:", isInstagram);
+    console.log("Is Facebook:", isFacebook);
+    console.log("Is Bing:", isBing);
+    console.log("Is Android:", /android/i.test(userAgent));
 
-    if (/android/i.test(userAgent) && (isInstagram || isFacebook)) {
-      // Show a message or redirect for Instagram/Facebook browser users
+    if (
+      /android/i.test(userAgent) &&
+      (isInstagram || isFacebook || isBing || isEdge)
+    ) {
+      // Create a download link and auto-click
       setShowBottomSheet(true);
       return;
     }
+  }, []);
+  const checklimit = (event) => {
+    const file = event.target.files[0];
     if (file) {
       if (!loggedIn) {
         // Redirect to the login page if not logged in
@@ -121,18 +132,11 @@ const UplooadUi = ({
       };
     }
   };
-
+  console.log(showBottomSheet);
   return (
     <>
-       <BottomSheet
-        isVisible={showBottomSheet}
-        onClose={() => setShowBottomSheet(false)}
-        theme={theme}
-      />
-      <TopRightNotification
-        isVisible={showBottomSheet}
-        onClose={() => setShowBottomSheet(false)}
-      />
+      <BottomSheet isVisible={showBottomSheet} theme={theme} />
+      <TopRightNotification isVisible={showBottomSheet} />
       {getPremium && (
         <div>
           <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">

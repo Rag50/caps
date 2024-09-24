@@ -15,7 +15,7 @@ const TopRightNotification = ({ isVisible, onClose }) => {
     }
   };
   return (
-    <div className="fixed top-0 right-0  z-50">
+    <div className="md:hidden fixed top-0 right-0  z-50">
       <div className="">
         <Image src={topbanner} className="w-full h-full" />
         <div className="absolute top-0 right-0 w-14 h-14 transform rotate-180">

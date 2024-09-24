@@ -16,7 +16,7 @@ const BottomSheet = ({ isVisible, onClose ,theme}) => {
               className="w-full h-[30px]"
             />
           </div>
-          <h2 className="text-[24px] font-bold text-black-400 dark:text-white">
+          <h2 className="text-[24px] font-bold text-black-400 font-anton dark:text-white">
             Please use your browser
           </h2>
           <p className="text-[18px] text-black-500 dark:text-[#D0D0DA] ">

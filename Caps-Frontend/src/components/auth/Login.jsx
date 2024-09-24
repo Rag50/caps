@@ -87,19 +87,17 @@ export default function Login({ type, api }) {
 
   return (
     <div className="flex justify-center items-center mt-40">
-      <div className="p-4 sm:p-6 border-2 border-tertiary shadow-md dark:shadow-sm shadow-gray-300 dark:bg-[#1D1C20] rounded-lg sm:w-[450px] w-[352px] h-[344px] md:w-[453px] lg:w-[453px]">
-        <div className="text-center  mt-3 text-2xl font-bold text-gray-700 dark:text-white">
-          It’s <span className="text-green-500">Free</span> to try 👍
+      <div className="p-4 sm:p-6 border-2 border-tertiary shadow-md dark:shadow-sm shadow-gray-300 dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px]  md:w-[453px] lg:w-[453px]" style={{ fontFamily: "Anton, sans-serif" }}>
+        <div className="text-center  mt-3 text-[28px] font-bold text-gray-700 dark:text-white" style={{ fontFamily: "Anton, sans-serif" }}>
+          One Click Away
         </div>
-        <div className="hidden md:flex text-center mt-4 text-[18px] text-gray-700 px-2 dark:text-white">
-          No credit card required & You even get 3min
-          free. click below to get started
+        {/* <div className="flex text-center mt-4 text-[28px] anton-font font-bold text-gray-700 px-2 dark:text-white"  style={{ fontFamily: "Anton, sans-serif" }}>
+          One Click Away
+        </div> */}
+        <div className=" text-center mt-4 md:text-[18px] text-[16px] text-gray-700 dark:text-white">
+          Explore without limits – It’s free and easy!
         </div>
-        <div className="md:hidden text-center mt-4 text-[16px] text-gray-700 dark:text-white">
-          No credit card required & You even get 3min 
-          free. click below to get started
-        </div>
-        <form className="flex flex-col gap-5 mt-8 mb-8" onSubmit={handleSubmit}>
+        <form className="flex flex-col gap-5 mt-4 mb-4" onSubmit={handleSubmit}>
           <div className="flex justify-center">
             <button
               onClick={handleSignup}
