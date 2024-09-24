@@ -86,13 +86,13 @@ export default function Login({ type, api }) {
   };
 
   return (
-    <div className="flex justify-center mt-40 mx-4">
+    <div className="flex justify-center items-center mt-40">
       <div className="p-4 sm:p-6 border-2 border-tertiary shadow-md dark:shadow-sm shadow-gray-300 dark:bg-[#1D1C20] rounded-lg sm:w-[450px] w-[352px] h-[344px] md:w-[453px] lg:w-[453px]">
-        <div className="text-center  mt-6 text-2xl font-bold text-gray-700 dark:text-white">
+        <div className="text-center  mt-3 text-2xl font-bold text-gray-700 dark:text-white">
           It’s <span className="text-green-500">Free</span> to try 👍
         </div>
-        <div className="hidden md:flex text-center mt-4 text-[18px] text-gray-700 dark:text-white">
-          No credit card required & You even get 3min <br />
+        <div className="hidden md:flex text-center mt-4 text-[18px] text-gray-700 px-2 dark:text-white">
+          No credit card required & You even get 3min
           free. click below to get started
         </div>
         <div className="md:hidden text-center mt-4 text-[16px] text-gray-700 dark:text-white">
