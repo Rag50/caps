@@ -1,9 +1,9 @@
 // src/components/upload-video/common/TopRightNotification.jsx
 import React from "react";
-import topbanner from "../../../assets/topbanner.png";
+import topbanner from "../../assets/topbanner.png";
 import Image from "next/image";
 import Lottie from 'react-lottie';
-import animationData from "../../../assets/arrow.json"
+import animationData from "../../assets/arrow.json"
 const TopRightNotification = ({ isVisible, onClose }) => {
   if (!isVisible) return null;
   const defaultOptions = {

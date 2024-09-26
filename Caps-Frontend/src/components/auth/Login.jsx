@@ -19,7 +19,9 @@ import {
 import { getFirestore, doc, setDoc } from "firebase/firestore";
 import { app } from "../../utils/firebaseConfig";
 import axios from "axios";
-
+import { useTheme } from "next-themes";
+import BottomSheet from "../common/bottomsheet";
+import TopRightNotification from "../common/topnotification";
 export default function Login({ type, api }) {
   const router = useRouter();
   const auth = getAuth(app);
@@ -28,7 +30,7 @@ export default function Login({ type, api }) {
     email: "",
     password: "",
   });
-
+  const [showBottomSheet, setShowBottomSheet] = useState(false);
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -88,15 +90,19 @@ export default function Login({ type, api }) {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
     const isFacebook = userAgent.includes("FB");
-
-    if (/android/i.test(userAgent) && (isInstagram || isFacebook)) {
+    const isEdge = userAgent.includes("Edg"); // Check for Edge browser
+    if (/android/i.test(userAgent) && (isInstagram || isFacebook ||isEdge)) {
       // Create a download link and auto-click
       setShowBottomSheet(true);
       return;
     }
   }, []);
+  const { theme } = useTheme();
   return (
+
     <div className="flex justify-center items-center mt-40">
+     <BottomSheet isVisible={showBottomSheet} theme={theme} />
+     <TopRightNotification isVisible={showBottomSheet} />
       <div
         className="p-4 sm:p-6 border-2 border-tertiary shadow-md dark:shadow-sm shadow-gray-300 dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px]  md:w-[453px] lg:w-[453px]"
         style={{ fontFamily: "Anton, sans-serif" }}

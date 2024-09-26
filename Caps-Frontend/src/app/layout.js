@@ -54,7 +54,7 @@ export default function RootLayout({ children, pageProps }) {
     //   setTheme("light");
     // } else {
     // Time-based theme logic: Set to dark after 7 PM, light otherwise
-    
+
     if (hour >= 19 || hour <= 6) {
       setTheme("dark");
     } else {
@@ -170,8 +170,11 @@ export default function RootLayout({ children, pageProps }) {
           href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel&family=Luckiest+Guy&family=Montserrat:wght@900&family=Rubik+One&family=Rubik+Glitch&family=SF+Pro+Display&family=Work+Sans:wght@500&family=Chewy&display=swap"
           rel="stylesheet"
         /> */}
-        <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel&family=Luckiest+Guy&family=Montserrat:wght@900&family=Rubik+One&family=Rubik+Glitch&family=SF+Pro+Display&family=Work+Sans:wght@500&family=Chewy&family=Monoton&family=Aboreto&family=Noto+Color+Emoji&display=swap" rel="stylesheet"/>
-        <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet"/>
+       <link
+  href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel&family=Luckiest+Guy&family=Montserrat:wght@900&family=Rubik+One&family=Rubik+Glitch&family=SF+Pro+Display&family=Work+Sans:wght@500&family=Chewy&family=Monoton&family=Aboreto&family=Noto+Color+Emoji&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Shojumaru&family=Zilla+Slab+Highlight:wght@400;700&display=swap"
+  rel="stylesheet"
+/>
+
 
         <script
           type="text/javascript"
@@ -188,7 +191,7 @@ export default function RootLayout({ children, pageProps }) {
 
         <title>CapsAI</title>
         <meta name="description" content={metadata.description} />
-        <link rel="icon" href="/favicon.ico"/>
+        <link rel="icon" href="/favicon.ico" />
       </head>
       <body
         className={`${inter.className} min-h-screen dark:bg-[#121214]`}

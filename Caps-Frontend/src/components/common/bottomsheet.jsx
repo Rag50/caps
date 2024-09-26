@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
-import logo from "../../../assets/logo.svg";
-import logoDark from "../../../assets/logo-dark.svg";
+import logo from "../../assets/logo.svg";
+import logoDark from "../../assets/logo-dark.svg";
 const BottomSheet = ({ isVisible, onClose ,theme}) => {
   if (!isVisible) return null;
 
