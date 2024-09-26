@@ -113,7 +113,7 @@ const templateSlice = (set: any, get: any) => ({
         color: "#FFFFFF",
         textShadow:
           "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
-        fontFamily: "Zilla Slab Highlight",
+        fontFamily: "Schibsted Grotesk",
         fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "700",
@@ -127,7 +127,7 @@ const templateSlice = (set: any, get: any) => ({
         leadingTrim: "both",
         textEdge: "cap",
         textShadow:
-          "2.984px 2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.841px rgba(141, 255, 150, 0.70), 0px 5.968px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 20px rgba(141, 255, 150, 0.40), 2.984px 2.984px 59.683px rgba(141, 255, 150, 0.70), -2.984px -2.984px 20px rgba(141, 255, 150, 0.70), 2.984px 2.984px 29.83px rgba(141, 255, 150, 0.40)",
+        "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
         webkitTextStrokeWidth: "2px",
         WebkitTextStrokeColor: "black",
         fontFamily: "Luckiest Guy",
@@ -141,20 +141,23 @@ const templateSlice = (set: any, get: any) => ({
     {
       tempNo: 9,
       style: {
-        fontFamily: "Montserrat",
+        fontFamily: "Zilla Slab Highlight",
         fontSize: "16px",
         fontStyle: "normal",
         fontWeight: 900,
         lineHeight: "normal",
         backgroundColor: "transparent",
-        backgroundImage:
-          "linear-gradient(92deg, #00ffff 4.8%, #00ff00 40.47%, #ffff00 50.98%, #FF000D 97.54%)",
-        backgroundClip: "text",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-        color: "transparent",
+        color: "#FFE23B",
         textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+        "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+        // backgroundImage:
+        //   "linear-gradient(92deg, #00ffff 4.8%, #00ff00 40.47%, #ffff00 50.98%, #FF000D 97.54%)",
+        // backgroundClip: "text",
+        // WebkitBackgroundClip: "text",
+        // WebkitTextFillColor: "transparent",
+        // color: "transparent",
+        // textShadow:
+        //   "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
       },
     },
     {
@@ -173,20 +176,12 @@ const templateSlice = (set: any, get: any) => ({
     {
       tempNo: 11,
       style: {
-        display: "inline-flex",
-        padding: "10px 18px",
-        justifyContent: "center",
-        alignItems: "center",
-        gap: "10px",
-        color: "#EBFF05",
-        fontFamily: "Climate Crisis",
-        fontSize: "37.415px",
+        color: "#ebff05",
+        fontFamily: "Shojumaru",
+        fontSize: "38px",
         fontStyle: "normal",
-        fontWeight: "500",
-        lineHeight: "normal",
-        borderRadius: "10px",
-        background: "rgba(0, 0, 0, 0.30)",
-        backdropFilter: "blur(26px)",
+        textShadow:
+        "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
       },
     },
 

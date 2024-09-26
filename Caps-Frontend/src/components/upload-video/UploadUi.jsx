@@ -14,8 +14,6 @@ import { useContext } from "react";
 import toast from "react-hot-toast";
 import { useTheme } from "next-themes";
 
-import BottomSheet from "./common/bottomsheet";
-import TopRightNotification from "./common/topnotification";
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -47,7 +45,7 @@ const UplooadUi = ({
   const [getPremium, setgetPremium] = useState(false);
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-  const [showBottomSheet, setShowBottomSheet] = useState(false);
+  
   const handleFileClick = () => {
     if (!loggedIn) {
       window.location.href = "/login"; // Adjust the URL based on your routing setup
@@ -112,11 +110,11 @@ const UplooadUi = ({
       };
     }
   };
-  console.log(showBottomSheet);
+
   return (
     <>
-      <BottomSheet isVisible={showBottomSheet} theme={theme} />
-      <TopRightNotification isVisible={showBottomSheet} />
+      {/* <BottomSheet isVisible={showBottomSheet} theme={theme} />
+      <TopRightNotification isVisible={showBottomSheet} /> */}
       {getPremium && (
         <div>
           <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
