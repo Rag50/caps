@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@cashfreepayments/cashfree-js": "^1.0.5",
+    "@emoji-mart/data": "^1.2.1",
+    "@emoji-mart/react": "^1.1.1",
     "@emotion/react": "^11.13.0",
     "@emotion/styled": "^11.13.0",
     "@ffmpeg/core": "^0.12.6",

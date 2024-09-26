@@ -46,7 +46,7 @@ const PricingPlanTrialBussiness = ({
                   <span className="text-3xl text-black dark:text-white font-extrabold">
                     {price}
                   </span>
-                  / Month
+                
                 </span>
                 <span className="text-sm font-medium">
                   {delay} Sec or less each

@@ -15,6 +15,7 @@ import { IoClose } from "react-icons/io5";
 import ReactDOM from "react-dom";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 // Popup component that uses ReactDOM.createPortal
+
 const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
@@ -48,18 +49,20 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
       <button onClick={onClose} style={closeButtonStyle}>
         <IoClose />
       </button>
-      <EmojiPicker
-        onEmojiClick={onEmojiClick}
-        height={isMobile ? 350 : 450}
-        width={isMobile ? 250 : 350}
-        searchDisabled={true}
-        emojiStyle="Apple"
+      <Picker
+        data={data}
+        onEmojiSelect={onEmojiClick}
         theme={theme === "dark" ? "dark" : "light"}
+        set="google"
+        previewPosition="none"
+        skinTonePosition="none"
+        maxFrequentRows={0}
       />
     </div>,
     document.body // Render in body to avoid DOM hierarchy issues
   );
 };
+
 const VideoCaptionComponents = ({
   indexValue,
   setCurrentCaption,
@@ -116,8 +119,8 @@ const VideoCaptionComponents = ({
   };
 
   // Function to handle emoji click
-  const onEmojiClick = (emojiObject) => {
-    const newValue = editedValue + emojiObject.emoji;
+  const onEmojiClick = (emoji) => {
+    const newValue = editedValue + emoji.native;
     setEditedValue(newValue);
     updateCaptionValue(newValue);
     setShowEmojiPicker(false);
