@@ -77,21 +77,7 @@ const UplooadUi = ({
       setCount(1); // Reset count
     }
   }, [showProgressDialog, count]);
-  useEffect(() => {
-    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    const isInstagram = userAgent.includes("Instagram");
-    const isFacebook = userAgent.includes("FB");
-
-
-    if (
-      /android/i.test(userAgent) &&
-      (isInstagram || isFacebook)
-    ) {
-      // Create a download link and auto-click
-      setShowBottomSheet(true);
-      return;
-    }
-  }, []);
+ 
   const checklimit = (event) => {
     const file = event.target.files[0];
     if (file) {
