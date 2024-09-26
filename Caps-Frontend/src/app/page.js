@@ -117,7 +117,7 @@ export default function Home() {
       <Footer />
       {/* Bottom App Bar (only for mobile) */}
       <div
-        className={`fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${
+        className={`fixed flex md:hidden bg-transparent/35 dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${
           showAppBar ? "translate-y-0" : "translate-y-full"
         }`}
       >

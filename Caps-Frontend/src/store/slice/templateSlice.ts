@@ -133,7 +133,7 @@ const templateSlice = (set: any, get: any) => ({
         fontFamily: "Luckiest Guy",
         fontSize: "24px", // Updated font size
         fontStyle: "normal",
-        fontWeight: "400",
+        fontWeight: "600",
         lineHeight: "normal",
         letterSpacing: "0.537px",
       },
