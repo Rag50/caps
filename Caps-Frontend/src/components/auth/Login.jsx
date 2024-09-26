@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { signIn } from "next-auth/react";
 import TextField from "./TextField";
@@ -84,11 +84,27 @@ export default function Login({ type, api }) {
       console.error("There was an error sending the email!", error);
     }
   };
+  useEffect(() => {
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    const isInstagram = userAgent.includes("Instagram");
+    const isFacebook = userAgent.includes("FB");
 
+    if (/android/i.test(userAgent) && (isInstagram || isFacebook)) {
+      // Create a download link and auto-click
+      setShowBottomSheet(true);
+      return;
+    }
+  }, []);
   return (
     <div className="flex justify-center items-center mt-40">
-      <div className="p-4 sm:p-6 border-2 border-tertiary shadow-md dark:shadow-sm shadow-gray-300 dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px]  md:w-[453px] lg:w-[453px]" style={{ fontFamily: "Anton, sans-serif" }}>
-        <div className="text-center  mt-3 text-[28px] font-bold text-gray-700 dark:text-white" style={{ fontFamily: "Anton, sans-serif" }}>
+      <div
+        className="p-4 sm:p-6 border-2 border-tertiary shadow-md dark:shadow-sm shadow-gray-300 dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px]  md:w-[453px] lg:w-[453px]"
+        style={{ fontFamily: "Anton, sans-serif" }}
+      >
+        <div
+          className="text-center  mt-3 text-[28px] font-bold text-gray-700 dark:text-white"
+          style={{ fontFamily: "Anton, sans-serif" }}
+        >
           One Click Away
         </div>
         {/* <div className="flex text-center mt-4 text-[28px] anton-font font-bold text-gray-700 px-2 dark:text-white"  style={{ fontFamily: "Anton, sans-serif" }}>
