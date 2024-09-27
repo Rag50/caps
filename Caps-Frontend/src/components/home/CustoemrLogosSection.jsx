@@ -5,7 +5,7 @@ import blackStar from "../../assets/home/Group 1686552808.png";
 import colorstar from "../../assets/home/Group 1171275365.png";
 
 const LanguageOption = ({ icon, text }) => (
-  <div className="bg-[#F4F4F4] px-4 py-3 rounded flex items-center gap-2">
+  <div className="bg-[#F4F4F4] px-4 py-3 rounded-[12px] flex items-center gap-2">
     <Image src={icon} className="w-5 h-5" alt={`${text} flag`} />
     {text}
   </div>
@@ -13,9 +13,11 @@ const LanguageOption = ({ icon, text }) => (
 
 export default function CustomerLogosSection() {
   return (
-    <div className="w-full bg-[#ffffff]">
-      <div className="hidden md:flex justify-between font-[#000000] text-[20px] font-bold mx-20 my-4">
-        <div className="px-4 py-3 rounded flex items-center gap-2 relative overflow-hidden">
+    <div className="w-full ">
+      <div className="hidden md:flex justify-center font-[#000000] text-[20px] font-bold  my-4">
+        <div className=" bg-[#ffffff] p-2 flex items-center gap-2">
+        <div className="px-4 py-3 rounded-[12px] flex items-center gap-2 relative overflow-hidden">
+
           <span className="relative z-10 flex items-center justify-center gap-2">
             <Image src={blackStar} className="w-5 h-5" alt="blackStar" /> Language
             Support
@@ -30,23 +32,23 @@ export default function CustomerLogosSection() {
           ></div>
         </div>
         <LanguageOption icon={colorstar} text="Any Language to English" />
-        <div className="bg-[#F4F4F4] px-4 py-3 rounded flex items-center gap-2">
+        <div className="bg-[#F4F4F4] px-4 py-3 rounded-[12px] flex items-center gap-2">
           <Image src={Inflag} className="w-5 h-5" alt="Indian flag" /> +{" "}
           <Image src={Usflag} className="w-5 h-5" alt="US flag" /> Hinglish
         </div>
         <LanguageOption icon={Inflag} text="Hindi" />
-        <LanguageOption icon={Usflag} text="English" />
+        <LanguageOption icon={Usflag} text="English" /></div>
       </div>
 
       <div className="md:hidden flex flex-col items-center  ">
         <h2
-          className="text-[24px] font-bold anton-font text-center mb-4"
+          className="text-[24px] text-center mb-4"
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           ✨ Language Support
         </h2>
         <div className="flex flex-wrap justify-center gap-2 text-[14px] font-[#000000] font-bold">
-          <div className="bg-[#F4F4F4] px-3 py-2 rounded flex items-center gap-2">
+          <div className="bg-[#F4F4F4] px-3 py-2 rounded-[12px] flex items-center gap-2">
             <Image src={Inflag} className="w-5 h-5" alt="Indian flag" /> +{" "}
             <Image src={Usflag} className="w-5 h-5" alt="US flag" /> Hinglish
           </div>
