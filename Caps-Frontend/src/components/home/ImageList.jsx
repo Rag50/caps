@@ -3,28 +3,28 @@ import Marquee from "react-fast-marquee";
 function LazyVideo({ src }) {
   const videoRef = useRef();
 
-  // useEffect(() => {
-  //   const observer = new IntersectionObserver(
-  //     ([entry]) => {
-  //       if (entry.isIntersecting) {
-  //         videoRef.current.play();
-  //       } else {
-  //         videoRef.current.pause();
-  //       }
-  //     },
-  //     { threshold: 0.5 }
-  //   );
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          videoRef.current.play();
+        } else {
+          videoRef.current.pause();
+        }
+      },
+      { threshold: 0.5 }
+    );
 
-  //   if (videoRef.current) {
-  //     observer.observe(videoRef.current);
-  //   }
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
 
-  //   return () => {
-  //     if (videoRef.current) {
-  //       observer.unobserve(videoRef.current);
-  //     }
-  //   };
-  // }, []);
+    return () => {
+      if (videoRef.current) {
+        observer.unobserve(videoRef.current);
+      }
+    };
+  }, []);
 
   return (
     <video
