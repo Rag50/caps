@@ -45,7 +45,7 @@ export default function Hero() {
                 isMobile ? "text-[14px]" : "text-[18px]"
               } `}
             >
-              Plan Starting at ₹29
+             Free Subtitle Tool
             </div>
           </div>
         </div>
