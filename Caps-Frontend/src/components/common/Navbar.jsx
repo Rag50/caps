@@ -195,6 +195,7 @@ export default function Navbar() {
                       onClick={handleClickLogoutBtn}
                     />
                   </div>
+                  {/* //settheme buttons */}
                   <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
                     <button
                       className={`p-1 rounded-full  ${

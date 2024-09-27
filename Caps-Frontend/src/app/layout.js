@@ -46,23 +46,18 @@ export default function RootLayout({ children, pageProps }) {
 
   useEffect(() => {
     const hour = new Date().getHours();
-
-    // If the user system theme is detected, prioritize it over time-based theme
-    // if (systemTheme === "dark") {
-    //   setTheme("dark");
-    // } else if (systemTheme === "light") {
-    //   setTheme("light");
-    // } else {
-    // Time-based theme logic: Set to dark after 7 PM, light otherwise
-
-    if (hour >= 19 || hour <= 6) {
-      setTheme("dark");
-    } else {
-      setTheme("light");
+    const newTheme = hour >= 19 || hour <= 6 ? "dark" : "light";
+    
+    if (theme !== newTheme) {
+      setTheme(newTheme);
     }
-    // }
+  }, []);
+  useEffect(() => {
+    if (theme) {
+      document.documentElement.classList.remove("light", "dark");
+      document.documentElement.classList.add(theme);
+    }
   }, [theme]);
-
   const [open, setOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState();
   const [user, setUser] = useState(null);
@@ -170,11 +165,10 @@ export default function RootLayout({ children, pageProps }) {
           href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel&family=Luckiest+Guy&family=Montserrat:wght@900&family=Rubik+One&family=Rubik+Glitch&family=SF+Pro+Display&family=Work+Sans:wght@500&family=Chewy&display=swap"
           rel="stylesheet"
         /> */}
-       <link
-  href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel&family=Luckiest+Guy&family=Montserrat:wght@900&family=Rubik+One&family=Rubik+Glitch&family=SF+Pro+Display&family=Work+Sans:wght@500&family=Chewy&family=Monoton&family=Aboreto&family=Noto+Color+Emoji&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Shojumaru&family=Zilla+Slab+Highlight:wght@400;700&display=swap"
-  rel="stylesheet"
-/>
-
+        <link
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel&family=Luckiest+Guy&family=Montserrat:wght@900&family=Rubik+One&family=Rubik+Glitch&family=SF+Pro+Display&family=Work+Sans:wght@500&family=Chewy&family=Monoton&family=Aboreto&family=Noto+Color+Emoji&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Shojumaru&family=Zilla+Slab+Highlight:wght@400;700&display=swap"
+          rel="stylesheet"
+        />
 
         <script
           type="text/javascript"
@@ -195,7 +189,7 @@ export default function RootLayout({ children, pageProps }) {
       </head>
       <body
         className={`${inter.className} min-h-screen dark:bg-[#121214]`}
-        key={refresh}
+       
       >
         <div className="animation-container"></div>
         <ThemeProvider attribute="class" defaultTheme="light">
@@ -219,10 +213,11 @@ export default function RootLayout({ children, pageProps }) {
                   onClick={() => setOpen(false)}
                 ></div>
               )}
+
               <div
                 className={`md:hidden fixed top-0 left-0 ${
                   open ? "visible" : "-translate-x-[50rem] invisible"
-                } flex flex-col gap-7 h-screen w-[80%] z-50 bg-transperant  dark:bg-[#29292B] dark:border-[#29292B] duration-300 p-5 pl-7 sm:pl-15`}
+                } flex flex-col gap-7 h-screen w-[80%] z-50 bg-transperant  dark:bg-[#29292B] dark:border-[#29292B]  p-5 pl-7 sm:pl-15`}
               >
                 <div className="text-black flex justify-between items-center">
                   <Link href="/">

@@ -79,7 +79,7 @@ export default function Footer() {
         </IconButton>
       </div>
 
-      <div className="flex justify-center items-center gap-5 text-sm font-light">
+      <div className="flex justify-center items-center gap-5 mb-5 text-sm font-light">
         <Link
           href={"/terms-and-conditions"}
           className="hover:text-secondary duration-300"
