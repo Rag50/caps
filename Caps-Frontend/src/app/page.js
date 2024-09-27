@@ -7,6 +7,7 @@ import CardSection3 from "../components/home/CardSection3";
 import Footer from "../components/home/Footer";
 import Hero from "../components/home/Hero";
 import ImageList from "../components/home/ImageList";
+import Review from "../components/home/reviews";
 import { useSession } from "next-auth/react";
 import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
@@ -105,7 +106,7 @@ export default function Home() {
       <div className="dark:bg-[#121214] h-fit">
         <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
           <div
-            className="pt-10 md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 pb-16"
+            className="pt-10 md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 pb-10"
             id="features"
           >
             <CardSection1 />
@@ -114,6 +115,25 @@ export default function Home() {
           </div>
         </div>
       </div>
+      {/* review section */}
+      {/* <div className="dark:bg-[#121214] h-fit">
+        <div className="md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 mx-9 lg:mx-32 pb-16">
+          <div
+            className="md:text-[32px] text-[24px]  text-center"
+            style={{ fontFamily: "Anton, sans-serif" }}
+          >
+            Trusted by{" "}
+            <span
+              className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
+              style={{ fontFamily: "Anton, sans-serif" }}
+            >
+              10,000+
+            </span>{" "}
+            Creators Across India
+          </div>
+          <Review />{" "}
+        </div>
+      </div> */}
       <Footer />
       {/* Bottom App Bar (only for mobile) */}
       <div

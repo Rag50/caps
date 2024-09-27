@@ -46,12 +46,14 @@ export default function RootLayout({ children, pageProps }) {
 
   useEffect(() => {
     const hour = new Date().getHours();
-    const newTheme = hour >= 19 || hour <= 6 ? "dark" : "light";
-    
-    if (theme !== newTheme) {
-      setTheme(newTheme);
+    const preferredTheme =
+      systemTheme || (hour >= 19 || hour <= 6 ? "dark" : "light");
+
+    if (theme !== preferredTheme) {
+      setTheme(preferredTheme);
     }
-  }, []);
+  }, [systemTheme, theme, setTheme]);
+
   useEffect(() => {
     if (theme) {
       document.documentElement.classList.remove("light", "dark");
@@ -189,7 +191,7 @@ export default function RootLayout({ children, pageProps }) {
       </head>
       <body
         className={`${inter.className} min-h-screen dark:bg-[#121214]`}
-       
+        key={refresh}
       >
         <div className="animation-container"></div>
         <ThemeProvider attribute="class" defaultTheme="light">
@@ -213,7 +215,6 @@ export default function RootLayout({ children, pageProps }) {
                   onClick={() => setOpen(false)}
                 ></div>
               )}
-
               <div
                 className={`md:hidden fixed top-0 left-0 ${
                   open ? "visible" : "-translate-x-[50rem] invisible"

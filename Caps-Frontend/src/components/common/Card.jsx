@@ -16,7 +16,7 @@ export default function Card({
       // style={{height:"564px",width:"574px"}}
       >
         {title && (
-          <h1 className="text-2xl md:text-3xl lg:text-5xl font-semibold" 
+          <h1 className="text-2xl md:text-2xl lg:text-4xl font-semibold" 
           style={{ fontFamily: "Anton, sans-serif" }}
           >
             {title}
