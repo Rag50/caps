@@ -13,7 +13,7 @@ const LanguageOption = ({ icon, text }) => (
 
 export default function CustomerLogosSection() {
   return (
-    <div className="w-full bg-[#F9F9F9]">
+    <div className="w-full bg-[#ffffff]">
       <div className="hidden md:flex justify-between font-[#000000] text-[20px] font-bold mx-20 my-4">
         <div className="px-4 py-3 rounded flex items-center gap-2 relative overflow-hidden">
           <span className="relative z-10 flex items-center justify-center gap-2">
@@ -38,7 +38,7 @@ export default function CustomerLogosSection() {
         <LanguageOption icon={Usflag} text="English" />
       </div>
 
-      <div className="md:hidden flex flex-col items-center">
+      <div className="md:hidden flex flex-col items-center  ">
         <h2
           className="text-[24px] font-bold anton-font text-center mb-4"
           style={{ fontFamily: "Anton, sans-serif" }}
