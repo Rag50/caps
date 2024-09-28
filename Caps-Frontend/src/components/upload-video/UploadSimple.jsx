@@ -46,7 +46,6 @@ const UploadSimple = () => {
   };
 
   const confirmUpload = async () => {
-    console.log(file, selectedLan , user , "rukkkkkkkkkkkkkkkkkkkkkkkkkk")
     if (!file) return;
     setShowConfirmationDialog(false);
     setShowProgressDialog(true);
@@ -61,7 +60,7 @@ const UploadSimple = () => {
 
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/processs-video",
+        "https://captioncraftbackend.lol/api/process-video",
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
