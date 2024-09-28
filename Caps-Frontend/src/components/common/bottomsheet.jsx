@@ -20,7 +20,7 @@ const BottomSheet = ({ isVisible, onClose ,theme}) => {
             Please use your browser
           </h2>
           <p className="text-[18px] text-black-500 dark:text-[#D0D0DA] ">
-            Please use your native browser to sign in
+           To continue, use your device's default browser.
           </p>
         </div>
       </div>

@@ -22,6 +22,7 @@ export default function Home() {
   const { data: session } = useSession();
   const { theme } = useTheme();
   const [showAppBar, setShowAppBar] = useState(false);
+  const [appbarcolor, setAppbarcolor] = useState(false);
   // console.log("session", session);
   useEffect(() => {
     // console.log("home session creation....");
@@ -75,6 +76,29 @@ export default function Home() {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const footer = document.querySelector("footer");
+      if (footer) {
+        const footerTop = footer.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (footerTop <= windowHeight) {
+          setAppbarcolor(false); // Footer is visible, set to black
+        } else {
+          setAppbarcolor(true); // Footer is not visible, set to white
+        }
+      }
+    };
+  
+    window.addEventListener("scroll", handleScroll);
+  
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
     <div>
       <div className="md:mx-24 lg:mx-32 md:mb-16 mb-0">
@@ -106,7 +130,7 @@ export default function Home() {
       <div className="dark:bg-[#121214] h-fit">
         <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
           <div
-            className="pt-10 md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 pb-10"
+            className="pt-10 md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 md:pb-10 pb-5"
             id="features"
           >
             <CardSection1 />
@@ -116,28 +140,34 @@ export default function Home() {
         </div>
       </div>
       {/* review section */}
-      {/* <div className="dark:bg-[#121214] h-fit">
-        <div className="md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 mx-9 lg:mx-32 pb-16">
-          <div
-            className="md:text-[32px] text-[24px]  text-center"
-            style={{ fontFamily: "Anton, sans-serif" }}
-          >
-            Trusted by{" "}
-            <span
-              className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
+      <footer>
+        <div className="dark:bg-[#121214] ">
+          <div className="md:pt-10 pt-5 flex flex-col lg:gap-8 gap-4 md:mx-24 mx-5 lg:mx-32 pb-16">
+            <div
+              className="md:text-[32px] text-[24px] md:text-start text-center"
               style={{ fontFamily: "Anton, sans-serif" }}
             >
-              10,000+
-            </span>{" "}
-            Creators Across India
+              Trusted by{" "}
+              <span
+                className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
+                style={{ fontFamily: "Anton, sans-serif" }}
+              >
+                10,000+
+              </span>{" "}
+              Creators Across India
+            </div>
+
+            <Review />
           </div>
-          <Review />{" "}
         </div>
-      </div> */}
-      <Footer />
+
+        <Footer />
+      </footer>
       {/* Bottom App Bar (only for mobile) */}
       <div
-        className={`fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${
+        className={`fixed flex md:hidden  ${
+          appbarcolor ? "bg-white" : "bg-black"
+        } dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${
           showAppBar ? "translate-y-0" : "translate-y-full"
         }`}
       >

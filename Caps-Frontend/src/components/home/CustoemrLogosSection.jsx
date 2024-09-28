@@ -41,13 +41,13 @@ export default function CustomerLogosSection() {
       </div>
 
       <div className="md:hidden flex flex-col items-center  gap-3">
-        {/* <h2
+        <h2
           className="text-[24px] text-center mb-4"
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           ✨ Language Support
-        </h2> */}
-        <div className="px-4 py-3 rounded-[12px] flex items-center gap-2 relative overflow-hidden">
+        </h2>
+        {/* <div className="px-4 py-3 rounded-[12px] flex items-center gap-2 relative overflow-hidden">
           <span className="relative z-10 text-[16px] flex font-[#000000] font-bold items-center justify-center gap-2">
             <Image src={blackStar} className="w-5 h-5" alt="blackStar" />{" "}
             Language Support
@@ -60,7 +60,7 @@ export default function CustomerLogosSection() {
               opacity: 0.8,
             }}
           ></div>
-        </div>
+        </div> */}
         <div className="flex flex-wrap justify-center gap-2 text-[14px] font-[#000000] font-bold">
           <div className="bg-[#F4F4F4] px-3 py-2 rounded-[12px] flex items-center gap-2">
             <Image src={Inflag} className="w-5 h-5" alt="Indian flag" /> +{" "}
