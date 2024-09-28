@@ -23,7 +23,7 @@ const reviews = [
     id: 3,
     name: "Kirthi D ",
     review:
-     "“The subtitle generation feature on capsai.co has completely transformed my video editing process. It’s quick, precise, and makes my videos so much more engaging!”",
+      "“The subtitle generation feature on capsai.co has completely transformed my video editing process. It’s quick, precise, and makes my videos so much more engaging!”",
     rating: 4,
     image:
       "https://res.cloudinary.com/dykfhce2b/image/upload/v1727440412/5f1daf457cef4c39ed2ab201dfca0b16782139a4_uzxuvn.png",
@@ -98,7 +98,7 @@ export default function Review() {
           {reviews.map((review) => (
             <div
               key={review.id}
-              className="flex-shrink-0 w-[270px] md:w-[315px] bg-[#F4F4F4] rounded-lg shadow-md py-4 px-2 transition-all duration-300 hover:shadow-lg flex flex-col justify-between snap-center"
+              className="flex-shrink-0 w-[270px] md:w-[315px] bg-[#F4F4F4] dark:bg-[#1D1C20] rounded-lg shadow-md py-4 px-2 transition-all duration-300 hover:shadow-lg flex flex-col justify-between snap-center"
             >
               <div className="flex flex-col gap-2">
                 <div className="flex">
@@ -109,7 +109,7 @@ export default function Review() {
                   ))}
                 </div>
               </div>
-              <p className="text-gray-600 md:text-[14px] text-[12px]">
+            <p className="text-[#646464] dark:text-[#9898A8] md:text-[14px] text-[12px]">
                 {review.review}
               </p>
               <div className="flex items-center mt-2">
@@ -129,7 +129,7 @@ export default function Review() {
           <button
             onClick={() => scroll("left")}
             disabled={!canScrollLeft}
-            className={`bg-white rounded-full p-2 shadow-md hover:bg-gray-100 ${
+            className={`bg-white dark:bg-black rounded-full p-2 shadow-md  ${
               !canScrollLeft ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >
@@ -144,14 +144,14 @@ export default function Review() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}
-                d="M15 19l-7-7 7-7"
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
               />
             </svg>
           </button>
           <button
             onClick={() => scroll("right")}
             disabled={!canScrollRight}
-            className={`bg-white rounded-full p-2 shadow-md hover:bg-gray-100 ${
+            className={`bg-white dark:bg-black rounded-full p-2 shadow-md ${
               !canScrollRight ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >
@@ -166,7 +166,7 @@ export default function Review() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}
-                d="M9 5l7 7-7 7"
+                d="M14 5l7 7m0 0l-7 7m7-7H3"
               />
             </svg>
           </button>
