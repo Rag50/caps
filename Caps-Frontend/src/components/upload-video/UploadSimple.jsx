@@ -112,7 +112,7 @@ const UploadSimple = () => {
         >
           Try Again
         </button>
-        <div class="flex mt-[18px] gap- p-2 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg text-[#276EF1] ">
+        <div class="flex mt-[18px] gap-2 p-2 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg text-[#276EF1] ">
           <Image src={iIcon} width={24} height={24} />
           <span>
           Ensure your video has clear speech and matches the selected language.
