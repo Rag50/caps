@@ -92,6 +92,7 @@ export default function Review() {
       <div className="">
         <div
           className="flex overflow-x-auto space-x-6 pb-4 scroll-smooth snap-x snap-mandatory"
+          
           ref={scrollContainerRef}
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
