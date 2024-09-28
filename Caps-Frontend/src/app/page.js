@@ -141,7 +141,7 @@ export default function Home() {
       </div>
       {/* review section */}
       <footer>
-        <div className="dark:bg-[#121214] ">
+        <div className=" ">
           <div className="md:pt-10 pt-5 flex flex-col lg:gap-8 gap-4 md:mx-24 mx-5 lg:mx-32 pb-16">
             <div
               className="md:text-[32px] text-[24px] md:text-start text-center"
@@ -166,8 +166,8 @@ export default function Home() {
       {/* Bottom App Bar (only for mobile) */}
       <div
         className={`fixed flex md:hidden  ${
-          appbarcolor ? "bg-white" : "bg-black"
-        } dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${
+          appbarcolor ? "bg-white" : "bg-[#29292B]"
+        } dark:bg-[#29292B] bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${
           showAppBar ? "translate-y-0" : "translate-y-full"
         }`}
       >
