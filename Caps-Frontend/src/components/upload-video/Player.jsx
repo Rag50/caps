@@ -328,7 +328,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
         {
           email,
           userName,
-        }
+        } 
       );
     } catch (error) {
       console.error("There was an error sending the email!", error);
