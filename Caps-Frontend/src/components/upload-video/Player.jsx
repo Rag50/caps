@@ -48,6 +48,9 @@ import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
 import { BiCloset } from "react-icons/bi";
 import { IoClose } from "react-icons/io5";
+import { app } from "../../utils/firebaseConfig";
+import { getAdditionalUserInfo, getAuth, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -65,10 +68,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const router = useRouter();
-  const { setOpen, loggedIn, setLoggedIn, user, video } =
+  let { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   console.log(user);
-  const { userData, loading, error } = useUserData(user?.uid);
+  let { userData, loading, error } = useUserData(user?.uid);
   console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[1]);
   const [styleoption, setstyleoption] = useState(
@@ -190,6 +193,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     const SizeValue = (fontsizeslidervalue / 100) * 42;
     setFontsize(SizeValue);
   };
+  const auth = getAuth(app);
+  const db = getFirestore(app);
   const handelExportType = (condition) => {
     console.log("IN IT");
     console.log(condition, "COND");
@@ -200,10 +205,36 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     }
   };
   console.log("userdata in player", userData);
-  const handleExportPopup = ({}) => {
+  const handleExportPopup = ({ }) => {
     setshowExportpopup(true);
   };
   const handleExportClick = async (saveCond) => {
+
+
+    if (!user) {
+      const provider = new GoogleAuthProvider();
+      try {
+        const result = await signInWithPopup(auth, provider);
+        user = result.user;
+        const additionalUserInfo = getAdditionalUserInfo(result);
+        userData = useUserData(user.uid);
+
+        if (additionalUserInfo.isNewUser) {
+          const userDoc = await setDoc(doc(db, "users", user.uid), {
+            name: user.displayName,
+            email: user.email,
+            username: user.email.split("@")[0],
+            image: user.photoURL,
+            usertype: "free",
+            videomins: 3,
+          });
+          sendWelcomeEmail(user.displayName, user.email);
+        }
+      } catch (error) {
+        console.error("Error signing up with Google: ", error);
+        return;
+      }
+    }
     // setColor(selectedfontcolor)
     setshowExportpopup(false);
     setShowWelcome(true);
@@ -290,6 +321,20 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     return () => clearTimeout(timer);
   }, []);
 
+  const sendWelcomeEmail = async (userName, email) => {
+    try {
+      const response = await axios.post(
+        "https://captioncraftbackend.lol/api/send-welcome-email",
+        {
+          email,
+          userName,
+        }
+      );
+    } catch (error) {
+      console.error("There was an error sending the email!", error);
+    }
+  };
+
   const downloadMp4FileFromUrl = async (url) => {
     try {
       const response = await fetch(url);
@@ -335,10 +380,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     }
   };
 
-  const handelePopupForFreeuser = ({}) => {
+  const handelePopupForFreeuser = ({ }) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({}) => {
+  const handlwnavigationtoPricing = ({ }) => {
     setshowfreepopup(true);
   };
 
@@ -467,7 +512,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                 </div>
               </div>
               <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
-              <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
+              {user ? <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
                 <button onClick={() => handelExportType(true)}>
                   <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
                     Save & Export
@@ -478,8 +523,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     Export Anyway
                   </div>
                 </button>
-              </div>
-              {userData.usertype === "free" ? (
+              </div> : <button onClick={() => handelExportType(true)}>
+                <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
+                  Sign in to Export
+                </div>
+              </button>}
+              {/* {userData.usertype === "free" ? (
                 <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
@@ -495,7 +544,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                 </div>
               ) : (
                 <></>
-              )}
+              )} */}
             </div>
           </div>
         </div>
@@ -626,20 +675,18 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
         ) : null}
         <div className="w-[337px] sm:w-[337px] md:w-[337px] lg:w-[900px]">
           <div
-            className={`md:pb-5 ${
-              inputVideo ? "flex" : "hidden"
-            } items-center justify-center md:gap-10 text-sm sm:text-base`}
+            className={`md:pb-5 ${inputVideo ? "flex" : "hidden"
+              } items-center justify-center md:gap-10 text-sm sm:text-base`}
           >
             <div className="hidden md:flex justify-around items-center gap-3 bg-stone-200 dark:bg-[#1D1C20] rounded-full py-2 px-2 md:min-w-52">
               {addOptions?.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionClick(item)}
-                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${
-                    item === videoOptionSession
-                      ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
-                      : "font-semibold text-[#757575] dark:text-[#9898A8]"
-                  } `}
+                  className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold  cursor-pointer ${item === videoOptionSession
+                    ? "bg-white dark:bg-[#FFFFFF08] shadow dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white"
+                    : "font-semibold text-[#757575] dark:text-[#9898A8]"
+                    } `}
                 >
                   {item}
                 </div>
@@ -726,11 +773,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           <div
                             key={index}
                             onClick={() => handleOptionClick(item)}
-                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
-                              item === videoOptionSession
-                                ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                                : "font-normal text-[#757575]"
-                            }`}
+                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${item === videoOptionSession
+                              ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
+                              : "font-normal text-[#757575]"
+                              }`}
                           >
                             {item}
                           </div>
@@ -774,11 +820,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             <div
                               key={index}
                               onClick={() => handleOptionchangeforstyle(item)}
-                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
-                                item === styleoption
-                                  ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
-                                  : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
-                              }`}
+                              className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${item === styleoption
+                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
+                                : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
+                                }`}
                             >
                               {item}
                             </div>

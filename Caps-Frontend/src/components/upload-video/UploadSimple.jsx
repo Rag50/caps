@@ -46,6 +46,7 @@ const UploadSimple = () => {
   };
 
   const confirmUpload = async () => {
+    console.log(file, selectedLan , user , "rukkkkkkkkkkkkkkkkkkkkkkkkkk")
     if (!file) return;
     setShowConfirmationDialog(false);
     setShowProgressDialog(true);
@@ -92,16 +93,16 @@ const UploadSimple = () => {
 
   const renderUploadErrorPopup = () => (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white dark:bg-gray-800 p-4 md:p-6 rounded-lg shadow-xl w-[350px] sm:w-[427px] h-[473px] sm:h-[497px] mx-auto flex flex-col justify-between">
+      <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg shadow-xl w-[350px] sm:w-[427px] h-[473px] sm:h-[497px] mx-auto flex flex-col justify-between">
      
-          <div className="flex justify-center">
+          <div className="flex justify-center mb-1">
             <UploadFailed />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2 text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4 text-center">
             Upload{" "}
             <span className="text-red-600 dark:text-red-400">failed</span>
           </h2>
-          <p className="mb-1 sm:mb-2 text-sm sm:text-base text-gray-700 dark:text-gray-300 text-center">
+          <p className="mb-2 sm:mb-3 text-sm sm:text-base text-gray-700 dark:text-gray-300 text-center">
             Something went wrong. No worries! Please try uploading the video
             again.
           </p>
@@ -112,7 +113,7 @@ const UploadSimple = () => {
         >
           Try Again
         </button>
-        <div class="flex mt-[18px] gap-3 p-2 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg text-[#276EF1] ">
+        <div class="flex mt-[18px] gap- p-2 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg text-[#276EF1] ">
           <Image src={iIcon} width={24} height={24} />
           <span>
           Ensure your video has clear speech and matches the selected language.

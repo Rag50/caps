@@ -45,7 +45,7 @@ const UplooadUi = ({
   const [getPremium, setgetPremium] = useState(false);
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-  
+
   const handleFileClick = () => {
     if (!loggedIn) {
       window.location.href = "/login"; // Adjust the URL based on your routing setup
@@ -75,15 +75,11 @@ const UplooadUi = ({
       setCount(1); // Reset count
     }
   }, [showProgressDialog, count]);
- 
+
   const checklimit = (event) => {
     const file = event.target.files[0];
     if (file) {
-      if (!loggedIn) {
-        // Redirect to the login page if not logged in
-        window.location.href = "/login"; // Adjust the URL based on your routing setup
-        return;
-      }
+
       const videoElement = document.createElement("video");
       const url = URL.createObjectURL(file);
 
@@ -104,8 +100,13 @@ const UplooadUi = ({
             setgetPremium(true);
           }
         } else {
-          alert("You must be logged in to upload a video.");
-          event.target.value = ""; // Clear the file input
+          const nonLoggedInLimit = 180; // 3 minutes in seconds
+          if (duration <= nonLoggedInLimit) {
+            handleFileChange(event);
+          } else {
+            alert("Non-logged in users can only upload videos up to 3 minutes long. Please log in for longer videos.");
+            event.target.value = "";
+          }
         }
       };
     }
@@ -283,16 +284,15 @@ const UplooadUi = ({
                 onChange={checklimit}
                 style={{ display: "none" }}
                 id="video-upload"
-                disabled={!loggedIn}
+
               />
               <label
                 htmlFor="video-upload"
                 className="w-full cursor-pointer"
-                onClick={handleFileClick}
               >
                 <div
                   className={`flex justify-center rounded-lg h-[355px] border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] w-full sm:m-0 m-5 mobile-only-styles`}
-                  // style={(theme === "dark") ? { border: "3.06px solid", borderImageSource: "linear-gradient(180deg, #343236 0%, #38343F 100%)" } : {}}
+                // style={(theme === "dark") ? { border: "3.06px solid", borderImageSource: "linear-gradient(180deg, #343236 0%, #38343F 100%)" } : {}}
                 >
                   <div className="text-center  flex flex-col items-center">
                     <div className="mt-4 flex leading-6 text-gray-800 dark:text-white font-semibold text-lg sm:text-xl">
