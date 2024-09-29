@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import axios from "axios";
 import UploadUi from "./UploadUi";
 import Player from "./Player";
@@ -7,6 +7,9 @@ import useUserData from "@/hooks/useUserData";
 import UploadFailed from "./common/uploadFailed";
 import iIcon from "../../assets/icon/iIcon.png";
 import Image from "next/image";
+import BottomSheet from "../common/bottomsheet";
+import { useTheme } from "next-themes";
+import TopRightNotification from "../common/topnotification";
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
@@ -22,10 +25,10 @@ const UploadSimple = () => {
   const [selectedLan, setSelectedLan] = useState("Hinglish");
   const [keys3, setKeys3] = useState(null);
   const [showUploadError, setShowUploadError] = useState(false);
-
+  const [showBottomSheet, setShowBottomSheet] = useState(false);
   const { user } = useContext(sidebarContext);
   const { userData } = useUserData(user?.uid);
-
+  const { theme } = useTheme();
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
@@ -89,23 +92,32 @@ const UploadSimple = () => {
     setShowUploadError(false);
     sessionStorage.removeItem("video");
   };
+  useEffect(() => {
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    const isInstagram = userAgent.includes("Instagram");
+    const isFacebook = userAgent.includes("FB");
+    const isEdge = userAgent.includes("Edg"); // Check for Edge browser
+    if (/android/i.test(userAgent) && (isInstagram || isFacebook || isEdge)) {
+      // Create a download link and auto-click
+      setShowBottomSheet(true);
+      return;
+    }
+  }, []);
 
   const renderUploadErrorPopup = () => (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg shadow-xl w-[350px] sm:w-[427px] h-[473px] sm:h-[497px] mx-auto flex flex-col justify-between">
-     
-          <div className="flex justify-center mb-1">
-            <UploadFailed />
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4 text-center">
-            Upload{" "}
-            <span className="text-red-600 dark:text-red-400">failed</span>
-          </h2>
-          <p className="mb-2 sm:mb-3 text-sm sm:text-base text-gray-700 dark:text-gray-300 text-center">
-            Something went wrong. No worries! Please try uploading the video
-            again.
-          </p>
-       
+        <div className="flex justify-center mb-1">
+          <UploadFailed />
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4 text-center">
+          Upload <span className="text-red-600 dark:text-red-400">failed</span>
+        </h2>
+        <p className="mb-2 sm:mb-3 text-sm sm:text-base text-gray-700 dark:text-gray-300 text-center">
+          Something went wrong. No worries! Please try uploading the video
+          again.
+        </p>
+
         <button
           onClick={resetUpload}
           className="w-full bg-black hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-full transition duration-300 text-sm sm:text-base"
@@ -115,7 +127,8 @@ const UploadSimple = () => {
         <div class="flex mt-[18px] gap-2 p-2 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg text-[#276EF1] ">
           <Image src={iIcon} width={24} height={24} />
           <span>
-          Ensure your video has clear speech and matches the selected language.
+            Ensure your video has clear speech and matches the selected
+            language.
           </span>
         </div>
       </div>
@@ -124,6 +137,8 @@ const UploadSimple = () => {
 
   return (
     <div>
+      <BottomSheet isVisible={showBottomSheet} theme={theme} />
+      <TopRightNotification isVisible={showBottomSheet} />
       {showUploadError && renderUploadErrorPopup()}
       {inputfile ? (
         <Player
