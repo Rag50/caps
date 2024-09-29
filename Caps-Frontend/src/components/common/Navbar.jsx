@@ -43,12 +43,23 @@ export default function Navbar() {
   //   useContext(sidebarContext);
   const { loggedIn, user } = useContext(sidebarContext);
   const [open, setOpen] = useState(false);
-
+  const [showBottomSheet, setShowBottomSheet] = useState(false);
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
   const { userData, loading, error } = useUserData(user?.uid);
+  useEffect(() => {
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    const isInstagram = userAgent.includes("Instagram");
+    const isFacebook = userAgent.includes("FB");
+    const isEdge = userAgent.includes("Edg"); // Check for Edge browser
+    if (/android/i.test(userAgent) && (isInstagram || isFacebook || isEdge)) {
+      // Create a download link and auto-click
+      setShowBottomSheet(false);
+      return;
+    }
+  }, []);
   // console.log("userData", userData);
 
   // Initialize video state with a default value
@@ -367,11 +378,13 @@ export default function Navbar() {
           </button>
         </div>
       )} */}
-        <div className="fixed top-0 left-0  z-50 flex justify-between items-center md:hidden bg-white dark:bg-[#121214] border-b dark:border-[#48484C] border-[#d5d5d5] w-full px-5 py-[10px]">
+        <div
+          className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden bg-white dark:bg-[#121214] border-b dark:border-[#48484C] border-[#d5d5d5] w-full px-5 py-[10px]`}
+        >
           {open && (
             <div
-              className="fixed inset-0 bg-black/50  z-40"
-              onClick={() => setOpen(false)} // Optional: To close menu when overlay is clicked
+              className="fixed inset-0 bg-black/10  z-40"
+              onClick={() => setOpen(false)} 
             />
           )}
           {routeText === "" || pathname === "/upload-video" ? (
