@@ -8,7 +8,7 @@ const reviews = [
       "“Capsai's subtitle generation is incredible! It accurately captures my videos' dialogues and nuances, saving me so much time. My audience loves the clarity it provides!”",
     rating: 5,
     image:
-      "https://res.cloudinary.com/dykfhce2b/image/upload/v1727440370/d4eee635ff5155c7136c8869f5a0425ed7563a16_etgk9i.png",
+      "https://capsaiassets.s3.ap-south-1.amazonaws.com/PersonIcons/Shadow+S.png",
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const reviews = [
       "“I’ve tried several subtitle tools, but capsai.co stands out with its ease of use and accuracy. The auto-sync feature is a lifesaver, making my content more accessible!",
     rating: 4,
     image:
-      "https://res.cloudinary.com/dykfhce2b/image/upload/v1727440386/c8ac03b2e5f64fada09e80f3826028d7a4688cec_h7c6h4.png",
+      "https://capsaiassets.s3.ap-south-1.amazonaws.com/PersonIcons/Manoj.png",
   },
   {
     id: 3,
@@ -26,7 +26,7 @@ const reviews = [
       "“The subtitle generation feature on capsai.co has completely transformed my video editing process. It’s quick, precise, and makes my videos so much more engaging!”",
     rating: 4,
     image:
-      "https://res.cloudinary.com/dykfhce2b/image/upload/v1727440412/5f1daf457cef4c39ed2ab201dfca0b16782139a4_uzxuvn.png",
+      "https://capsaiassets.s3.ap-south-1.amazonaws.com/PersonIcons/Kirthi+D.png",
   },
   {
     id: 4,
@@ -35,7 +35,7 @@ const reviews = [
       "“Capsai's subtitle tool works well, but I wish it offered more customization options for fonts and styles. Overall, it's a solid choice for generating subtitles!”",
     rating: 5,
     image:
-      "https://res.cloudinary.com/dykfhce2b/image/upload/v1727440421/023744a5f4ac4ee972cf3ce3a825c46ca4ddaafd_ditdb3.png",
+      "https://capsaiassets.s3.ap-south-1.amazonaws.com/PersonIcons/Ravi+T.png",
   },
 ];
 
@@ -92,7 +92,6 @@ export default function Review() {
       <div className="">
         <div
           className="flex overflow-x-auto space-x-6 pb-4 scroll-smooth snap-x snap-mandatory"
-          
           ref={scrollContainerRef}
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
@@ -110,7 +109,7 @@ export default function Review() {
                   ))}
                 </div>
               </div>
-            <p className="text-[#646464] dark:text-[#9898A8] md:text-[14px] text-[12px]">
+              <p className="text-[#646464] dark:text-[#9898A8] md:text-[14px] text-[12px]">
                 {review.review}
               </p>
               <div className="flex items-center mt-2">

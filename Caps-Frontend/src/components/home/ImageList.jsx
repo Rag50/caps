@@ -1,16 +1,14 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Marquee from "react-fast-marquee";
+
 function LazyVideo({ src }) {
   const videoRef = useRef();
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          videoRef.current.play();
-        } else {
-          videoRef.current.pause();
-        }
+        setIsVisible(entry.isIntersecting);
       },
       { threshold: 0.5 }
     );
@@ -26,6 +24,14 @@ function LazyVideo({ src }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (isVisible) {
+      videoRef.current.play();
+    } else {
+      videoRef.current.pause();
+    }
+  }, [isVisible]);
+
   return (
     <video
       ref={videoRef}
@@ -33,6 +39,7 @@ function LazyVideo({ src }) {
       loop
       muted
       playsInline
+      preload="none"
     >
       <source src={src} type="video/mp4" />
       Your browser does not support the video tag.
@@ -51,17 +58,14 @@ export default function ImageList() {
   ];
 
   return (
-    <div className="flex justify-center gap-1 sm:gap-3 sm:w-[100%] md:w-[130%] lg:w-[80%] px-1 md:px-0">
-      <div className="md:mt-20 mt-5">
+    <div className="flex justify-center gap-1 sm:gap-3 sm:w-full md:w-[130%] lg:w-[80%] px-1 md:px-0">
+      <div className="md:mt-20 mt-5 w-full">
         <div className="relative overflow-hidden w-full">
-          <Marquee>
+          <Marquee gradientWidth={50}>
             {slides.map((slide, index) => (
               <div
                 key={index}
-                style={{
-                  margin: "0 10px",
-                  marginTop: index % 2 === 1 ? "90px" : "0",
-                }}
+                className={`mx-2 ${index % 2 === 1 ? "mt-[90px]" : ""}`}
               >
                 <LazyVideo src={slide} />
               </div>
