@@ -23,6 +23,7 @@ const useUserData = (userId) => {
             // Fetch the user document
             const userDocRef = doc(db, 'users', userId);
             const userDocSnap = await getDoc(userDocRef);
+
             let combinedData = {};
 
             if (userDocSnap.exists()) {
@@ -30,7 +31,8 @@ const useUserData = (userId) => {
             } else {
                 console.log('No such user document!');
             }
-
+            
+            console.log(combinedData);
             // Fetch the first transaction document from the transactions collection
             const transactionsRef = collection(db, `users/${userId}/transactions`);
             const transactionQuery = query(transactionsRef, limit(1));
