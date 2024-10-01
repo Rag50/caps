@@ -29,6 +29,7 @@ const UploadSimple = () => {
   const { user } = useContext(sidebarContext);
   const { userData } = useUserData(user?.uid);
   const { theme } = useTheme();
+
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
@@ -92,6 +93,7 @@ const UploadSimple = () => {
     setShowUploadError(false);
     sessionStorage.removeItem("video");
   };
+  
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
@@ -137,7 +139,7 @@ const UploadSimple = () => {
 
   return (
     <div>
-      <BottomSheet isVisible={showBottomSheet} theme={theme} />
+      {/* <BottomSheet isVisible={showBottomSheet} theme={theme} /> */}
       <TopRightNotification isVisible={showBottomSheet} />
       {showUploadError && renderUploadErrorPopup()}
       {inputfile ? (
