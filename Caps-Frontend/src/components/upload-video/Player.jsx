@@ -96,6 +96,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+
   const handleFontClick = (index) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
@@ -183,15 +185,18 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const [showfreepopup, setshowfreepopup] = useState(false);
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showRefresh, setshowRefresh] = useState(false);
+
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
-    const scaleMax = isMobile ? 280 : 270;
+    const scaleMax = isMobile ? 280 : 400;
     const scaledValue = (sliderValue / 100) * scaleMax;
     setPosition({ ...position, [axis]: scaledValue });
   };
+
   const PositionsliderValue = isMobile
     ? (position.y / 280) * 100
-    : (position.y / 270) * 100;
+    : (position.y / 400) * 100;
+
   const FontSizesliderValue = (Fontsize / 42) * 100;
   const handleFontSizeSliderChange = (event) => {
     const fontsizeslidervalue = parseInt(event.target.value, 10);
@@ -209,9 +214,14 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       handleExportClick(false);
     }
   };
-  console.log("userdata in player", userData);
+
+  // console.log("y position", position.y);
   const handleExportPopup = ({}) => {
     setshowExportpopup(true);
+  };
+
+  const convertRange = (value, oldMin, oldMax, newMin, newMax) => {
+    return ((value - oldMin) / (oldMax - oldMin)) * (newMax - newMin) + newMin;
   };
   const handleExportClick = async (saveCond) => {
     if (!user) {
@@ -244,7 +254,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     let save = saveCond;
     // event.preventDefault();
     const xPosition = "45.6";
-    const yPosition = position.y - "75";
+    let positionY = position.y;
+    let yPosition = convertRange(positionY, 0, 400, 20, 270);
+    //let yPosition = position.y;
     const font = selectedStyle;
     console.log("font", font);
     const uid = user?.uid;
@@ -256,6 +268,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       router.push("/");
       return;
     }
+    // console.log(yPosition, "position");
+    // yPosition = 270;
+    console.log(yPosition, "position");
     let srtUrl = srt;
     // Show a loading toast
     const loadingToastId = toast.custom(<CustomToast />, {
@@ -286,8 +301,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
         }
       );
 
-      console.log(response, "naya ayaya");
-
       let vid = response.data.videoUrl;
 
       console.log(" setShowWelcome(true)", showWelcome);
@@ -315,7 +328,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       toast.dismiss(loadingToastId);
     }
   };
-  const hadleUploadNewClick = async (event) => toast("Here is your toast.");
+  // const hadleUploadNewClick = async (event) => toast("Here is your toast.");
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowDone(false);
@@ -440,13 +453,49 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     console.log("updatedCaptions", updatedCaptions);
     setCaptions(updatedCaptions);
   };
+  const handleGoogleSignIn = async () => {
+    const provider = new GoogleAuthProvider();
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+      const additionalUserInfo = getAdditionalUserInfo(result);
+
+      if (additionalUserInfo.isNewUser) {
+        const userDoc = await setDoc(doc(db, "users", user.uid), {
+          name: user.displayName,
+          email: user.email,
+          username: user.email.split("@")[0],
+          image: user.photoURL,
+          usertype: "free",
+          videomins: 3,
+        });
+        sendWelcomeEmail(user.displayName, user.email);
+      }
+      handelExportType(false);
+      // router.push("/upload-video");
+    } catch (error) {
+      console.error("Error signing up with Google: ", error);
+    }
+  };
+  useEffect(() => {
+    if (showExportpopup) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
+    // Clean up function to reset the overflow when the component unmoclassNameunts
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [showExportpopup]);
   return (
     <div>
       {showRefresh && (
         <>
-          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div class="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
+          <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+            <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+            <div className="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
               <div className=" flex flex-col items-center">
                 <div className="flex justify-between items-center  text-sm font-semibold ">
                   <div className="flex items-center justify-between text-[20px] ">
@@ -476,13 +525,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   </button>
                 </div>
-                <div class="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                <div className="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}
                     <a
                       href="/pricing"
-                      class="text-blue-500 font-semibold hover:underline"
+                      className="text-blue-500 font-semibold hover:underline"
                     >
                       CapsAI Premium
                     </a>
@@ -495,13 +544,42 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
         </>
       )}
       {showExportpopup && (
-        <div class="flex justify-center items-center absolute inset-0 w-full h-full bg-black bg-opacity-50 z-50">
-          <div class="fixed inset-0 w-full h-full bg-black bg-opacity-0   z-50"></div>
-          {user ? (
-            <div class="w-[346px] h-auto rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-              <div className=" flex flex-col items-center justify-center">
-                <div className="flex justify-between items-center  text-sm font-semibold ">
-                  <div className="flex items-center justify-between text-[20px] ">
+        <div className="flex justify-center items-center absolute inset-0 w-full h-full bg-black bg-opacity-50 z-50">
+          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-0 z-50"></div>
+          {!user ? (
+            <div
+              className="p-4 sm:p-6 border-2 shadow-md bg-white dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px] md:w-[453px] lg:w-[453px]"
+              style={{ fontFamily: "Anton, sans-serif" }}
+            >
+              <div
+                className="text-center mt-3 text-[28px] font-bold text-gray-700 dark:text-white"
+                style={{ fontFamily: "Anton, sans-serif" }}
+              >
+                One Click Away
+              </div>
+              <div className="text-center mt-4 md:text-[18px] text-[16px] text-gray-700 dark:text-white">
+                Sign in to export your video and enjoy free subtitle
+                customization!
+              </div>
+              <div className="flex flex-col gap-5 mt-4 mb-4 w-full">
+                <div className="flex justify-center">
+                  <button
+                    onClick={handleGoogleSignIn()} // Correctly call the function here
+                    className="border border-[#1F87FC] rounded-full flex gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
+                  >
+                    {" "}
+                    <Image src={googleIcon} width={22} height={22} />
+                    Continue with Google
+                  </button>
+                </div>
+              </div>
+              <LoginFooter />
+            </div>
+          ) : (
+            <div className="w-[346px] h-auto rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
+              <div className="flex flex-col items-center justify-center">
+                <div className="flex justify-between items-center text-sm font-semibold">
+                  <div className="flex items-center justify-between text-[20px]">
                     <Image src={foldericon} width={22} height={22} />
                     <h1 className="ml-[10px]">Save Your Video</h1>
                   </div>
@@ -516,8 +594,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                   </div>
                 </div>
                 <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
-                {/* {user ? ( */}
-                <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
+                <div className="flex justify-between item-center gap-[20px] mt-3 text-sm">
                   <button onClick={() => handelExportType(true)}>
                     <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
                       Save & Export
@@ -529,60 +606,15 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   </button>
                 </div>
-                {/* ) : (
-                <button onClick={() => handelExportType(true)}>
-                  <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
-                    Sign in to Export
-                  </div>
-                </button>
-              )} */}
               </div>
-            </div>
-          ) : (
-            <div
-              className="p-4 sm:p-6 border-2   shadow-md bg-white dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px]  md:w-[453px] lg:w-[453px]"
-              style={{ fontFamily: "Anton, sans-serif" }}
-            >
-              <div
-                className="text-center  mt-3 text-[28px] font-bold text-gray-700 dark:text-white"
-                style={{ fontFamily: "Anton, sans-serif" }}
-              >
-                One Click Away
-              </div>
-              <div className=" text-center mt-4 md:text-[18px] text-[16px] text-gray-700 dark:text-white">
-                Sign in to export your video and enjoy free subtitle
-                customization!
-              </div>
-              <div
-                className="flex flex-col gap-5 mt-4 mb-4 w-full"
-                // onSubmit={handleSubmit}
-              >
-                <div className="flex justify-center">
-                  <button
-                    onClick={() => handelExportType(true)}
-                    className="border border-[#1F87FC] rounded-full flex gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
-                  >
-                    <Image
-                      src={googleIcon}
-                      className=" bg-white rounded-full p-0.5"
-                      alt="Google Icon"
-                      width={20}
-                      height={20}
-                    />
-                    Continue with Google
-                  </button>
-                </div>
-              </div>
-
-              <LoginFooter />
             </div>
           )}
         </div>
       )}
       {showfreepopup && (
-        <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-          <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-          <div class="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
+        <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+          <div className="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
             <div className=" flex flex-col items-center">
               <Image src={freeuserPopupImg} width={100} height={90} />
               <div className="flex flex-col items-center mt-5 w-full">
@@ -868,7 +900,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             <label>
                               <Slider
                                 type="range"
-                                min="10"
+                                min="30"
                                 max="100"
                                 value={PositionsliderValue}
                                 onChange={(e) => handleSliderChange("y", e)}
