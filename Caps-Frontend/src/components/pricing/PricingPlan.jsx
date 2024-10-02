@@ -140,10 +140,14 @@ const PricingPlan = ({ plandata }) => {
               "transactions"
             );
 
+            const days = currentPlan.validity
+            const expiry = calculateExpiryDate(days);
+
             await addDoc(transactionsRef, {
               amountpaid: selectedPrice,
               plan: currentPlan,
               orderId: orderId,
+              packvalidtill: expiry
             });
 
             const userDocRef = doc(db, "users", user?.uid);
@@ -165,6 +169,12 @@ const PricingPlan = ({ plandata }) => {
       console.log(error);
       setPaymentFailure(true);
     }
+  };
+
+  const calculateExpiryDate = (days) => {
+    const currentDate = new Date();
+    currentDate.setUTCDate(currentDate.getUTCDate() + days);
+    return currentDate.toUTCString();
   };
 
   const currentPlan =
