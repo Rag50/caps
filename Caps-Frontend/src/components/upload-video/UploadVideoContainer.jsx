@@ -30,10 +30,10 @@ const UploadVideoContainer = () => {
       <div className="flex justify-center  items-center w-full">
         <UploadSimple />
       </div>
-      <div className="h-full flex items-end justify-center gap-3 font-medium text-stone-600 dark:text-[#EDEDED] pt-10 sm:pt-14 ">
+      {/* <div className="h-full flex items-end justify-center gap-3 font-medium text-stone-600 dark:text-[#EDEDED] pt-10 sm:pt-14 ">
         <Link href="/terms-and-conditions">Terms & Conditions</Link>
         <Link href="/privacy-and-policy">Privacy policy</Link>
-      </div>
+      </div> */}
     </div>
   );
 };

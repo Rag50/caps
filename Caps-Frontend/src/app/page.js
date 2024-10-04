@@ -18,6 +18,7 @@ import animationData from "../assets/exportanimation.json";
 import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "next-themes";
+import VerticalScrollingCards from "../components/editVideo/VerticalScrollingCards";
 export default function Home() {
   const { data: session } = useSession();
   const { theme } = useTheme();
@@ -83,7 +84,7 @@ export default function Home() {
       if (footer) {
         const footerTop = footer.getBoundingClientRect().top;
         const windowHeight = window.innerHeight;
-        
+
         if (footerTop <= windowHeight) {
           setAppbarcolor(false); // Footer is visible, set to black
         } else {
@@ -91,9 +92,9 @@ export default function Home() {
         }
       }
     };
-  
+
     window.addEventListener("scroll", handleScroll);
-  
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
@@ -158,6 +159,9 @@ export default function Home() {
             </div>
 
             <Review />
+            {/* <div className="">
+              <VerticalScrollingCards />
+            </div> */}
           </div>
         </div>
 

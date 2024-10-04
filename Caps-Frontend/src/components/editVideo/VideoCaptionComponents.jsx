@@ -57,7 +57,7 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
         theme={theme === "dark" ? "dark" : "light"}
       />
     </div>,
-    document.body // Render in body to avoid DOM hierarchy issues
+    document.body
   );
 };
 const VideoCaptionComponents = ({
@@ -132,12 +132,19 @@ const VideoCaptionComponents = ({
     });
     setShowEmojiPicker(!showEmojiPicker);
   };
-
+  const opacity = () => {
+    const distance = Math.abs(current - indexValue);
+    return distance === 0
+      ? 1 // Full opacity for the current container
+      : distance <= 2
+      ? 0.6 // Less opacity for nearby containers
+      : 0.2; // Minimal opacity for others
+  };
   return (
     <div
       ref={containerRef}
       onClick={() => setCurrentCaption(indexValue)}
-      className={`flex flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
+      className={`md:flex hidden flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
         isActive
           ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
           : current === indexValue

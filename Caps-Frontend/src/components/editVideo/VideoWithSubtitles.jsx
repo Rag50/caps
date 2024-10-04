@@ -23,7 +23,7 @@ const VideoWithSubtitles = ({
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
-  console.log("srt for videoPlayer", captions);
+  // console.log("srt for videoPlayer", captions);
   const isTablet = useIsTablet();
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.5);
@@ -87,8 +87,8 @@ const VideoWithSubtitles = ({
           volume={volume}
           ref={playerRef}
           onProgress={handleProgress}
-          width={isMobile ? "204px" : isTablet ? "" : "318px"}
-          height={isMobile ? "363px" : isTablet ? "500px" : "564px"}
+          width={isMobile ? "240px" : isTablet ? "" : "318px"}
+          height={isMobile ? "430px" : isTablet ? "500px" : "564px"}
           progressInterval={1}
         />
         {/* <div className="absolute bottom-4 left-4 right-4 flex flex-col">

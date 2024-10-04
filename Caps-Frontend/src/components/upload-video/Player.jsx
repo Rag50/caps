@@ -6,6 +6,8 @@ import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
 import LoginFooter from "../../components/auth/LoginFooter";
 import VideoCaptionComponents from "../../components/editVideo/VideoCaptionComponents";
+import CaptionStack from "../../components/editVideo/VerticalScrollingCards";
+
 import DownloadIconAsset from "../../assets/icon/Download.png";
 import flexi from "../../assets/video/fontsImages/1.png";
 import solar from "../../assets/video/fontsImages/2.png";
@@ -75,9 +77,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const router = useRouter();
   let { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-  console.log(user);
+  // console.log(user);
   let { userData, loading, error } = useUserData(user?.uid);
-  console.log(userData);
+  // console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[1]);
   const [styleoption, setstyleoption] = useState(
     sessionStorage.getItem("styleoption") || addoptionsStyle[0]
@@ -123,7 +125,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     setDisplayColorPicker(!displayColorPicker);
   };
   const handleChangeComplete = (color) => {
-    console.log(color, "set hex");
+    // console.log(color, "set hex");
     setselectedfontcolor(color.hex);
     handleColorChange(color.hex);
   };
@@ -206,8 +208,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const auth = getAuth(app);
   const db = getFirestore(app);
   const handelExportType = (condition) => {
-    console.log("IN IT");
-    console.log(condition, "COND");
+    // console.log("IN IT");
+    // console.log(condition, "COND");
     if (condition) {
       handleExportClick(true);
     } else {
@@ -258,7 +260,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     let yPosition = convertRange(positionY, 0, 400, 20, 270);
     //let yPosition = position.y;
     const font = selectedStyle;
-    console.log("font", font);
+    // console.log("font", font);
     const uid = user?.uid;
     let userdata;
     if (userData) {
@@ -269,8 +271,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       return;
     }
     // console.log(yPosition, "position");
-    // yPosition = 270;
-    console.log(yPosition, "position");
+
     let srtUrl = srt;
     // Show a loading toast
     const loadingToastId = toast.custom(<CustomToast />, {
@@ -424,11 +425,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
           throw new Error(`HTTP error! Status: ${response.status}`);
         }
         const data = await response.text();
-        console.log("SRT data:", data); // Log the raw SRT data
+        // console.log("SRT data:", data); // Log the raw SRT data
 
         const parser = new srtParser2();
         const parsedSubtitles = parser.fromSrt(data);
-        console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
+        // console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
 
         setCaptions(parsedSubtitles);
       } catch (error) {
@@ -450,7 +451,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
       }
       return caption;
     });
-    console.log("updatedCaptions", updatedCaptions);
+    // console.log("updatedCaptions", updatedCaptions);
     setCaptions(updatedCaptions);
   };
   const handleGoogleSignIn = async () => {
@@ -778,9 +779,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
               </Link>
             </div>
           </div>
-
           {/* made */}
-
           <div
             className={`grid md:grid-cols-2  jsutify-center  md:gap-12 gap-[10px]  items-center`}
           >
@@ -797,7 +796,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                 position={position}
                 fontsize={Fontsize}
                 onProgress={(currentTime) => {
-                  console.log("time in player", currentTime);
+                  // console.log("time in player", currentTime);
                   setCurrentCaption(currentTime);
                   setCurrentTime(currentTime);
                 }}
@@ -873,7 +872,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 overflow-y-scroll dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[340px] md:w-[360px]">
+                <div className="gap-2 overflow-y-scroll dark:bg-[#1D1C20] md:border md:border-stone-300 md:dark:border-[#1D1C20] rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[340px] md:w-[360px]">
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (
@@ -979,7 +978,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   ) : (
                     <>
-                      <div className=" max-h-[500px]"></div>
+                      {/* <div className=" max-h-[500px]"></div> */}
                       {captions?.map((caption, index) => (
                         <VideoCaptionComponents
                           key={index}
@@ -993,12 +992,36 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           currentTime={currentTime}
                         />
                       ))}
+                      <div className="md:hidden overflow-hidden h-[200px] w-full">
+                        <CaptionStack
+                          captions={captions}
+                          currentCaptionIndex={currentCaption}
+                          setCurrentCaption={setCurrentCaption}
+                          updateCaptionValue={(id, newValue) => {
+                            const index = captions.findIndex(
+                              (cap) => cap.id === id
+                            );
+                            handleEdit(index, newValue, "text");
+                          }}
+                          currentTime={currentTime}
+                        />
+                        {/* <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          value={(currentCaption / captions.length) * 100}
+                          onChange={handleSliderChange}
+                          className="w-1 h-full mt-4 transform rotate-90 origin-left"
+                        /> */}
+                      </div>
                     </>
                   )}
                 </div>
               </>
             }
-          </div>
+
+            <div className="h-50"></div>
+          </div>{" "}
         </div>
       </div>
     </div>

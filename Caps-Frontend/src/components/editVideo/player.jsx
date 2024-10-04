@@ -35,6 +35,7 @@ import { sidebarContext } from "@/app/layout";
 import DownloadIconAsset from "../../assets/icon/Download.png";
 import useAppStore from "@/store";
 import VideoCaptionComponents from "./VideoCaptionComponents";
+import CaptionStack from "./VerticalScrollingCards"
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
@@ -87,8 +88,8 @@ const EditVideoPlayer = ({ videoData }) => {
   const [showWelcome, setShowWelcome] = useState(false);
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const handelExportType = (condition) => {
-    console.log("IN IT");
-    console.log(condition, "COND");
+    // console.log("IN IT");
+    // console.log(condition, "COND");
     if (condition) {
       handleExportClick(true);
     } else {
@@ -107,7 +108,7 @@ const EditVideoPlayer = ({ videoData }) => {
     setDisplayColorPicker(!displayColorPicker);
   };
   const handleChangeComplete = (color) => {
-    console.log(color, "set hex");
+    // console.log(color, "set hex");
     setselectedfontcolor(color.hex);
   };
   const handleClose = () => {
@@ -171,7 +172,7 @@ const EditVideoPlayer = ({ videoData }) => {
       const response = await axios.post(
         //`${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
 
-       `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
+        `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
         {
           inputVideo,
           Fontsize,
@@ -188,11 +189,11 @@ const EditVideoPlayer = ({ videoData }) => {
         }
       );
 
-      console.log(response, "naya ayaya");
+      // console.log(response, "naya ayaya");
 
       let vid = response.data.videoUrl;
 
-      console.log("setShowWelcome(true)", showWelcome);
+      // console.log("setShowWelcome(true)", showWelcome);
       let playvid = vid.replace(
         "http://localhost:3000",
         "https://captioncraftbackend.lol"
@@ -265,7 +266,7 @@ const EditVideoPlayer = ({ videoData }) => {
     )?.style;
     console.log("Selected Style:", style);
     setSelectedStyle(style);
-    setColor(null)
+    setColor(null);
     setselectedfontcolor(null);
     // console.log(style);
   };
@@ -590,7 +591,7 @@ const EditVideoPlayer = ({ videoData }) => {
                     </div>
                   ) : (
                     <>
-                      <div className="overflow-y-auto max-h-[500px]"></div>
+                      {/* <div className="overflow-y-auto max-h-[300px]"></div>
                       {captions?.map((caption, index) => (
                         <VideoCaptionComponents
                           key={index}
@@ -604,7 +605,21 @@ const EditVideoPlayer = ({ videoData }) => {
                           currentTime={currentTime}
                         />
                       ))}
-                      <div />
+                      <div /> */}
+                      <div className="h-[200px]">
+                        <CaptionStack
+                          captions={captions}
+                          currentCaptionIndex={currentCaption}
+                          setCurrentCaption={setCurrentCaption}
+                          updateCaptionValue={(id, newValue) => {
+                            const index = captions.findIndex(
+                              (cap) => cap.id === id
+                            );
+                            handleEdit(index, newValue, "text");
+                          }}
+                          currentTime={currentTime}
+                        />
+                      </div>
                     </>
                   )}
                 </div>
