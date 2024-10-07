@@ -103,19 +103,16 @@ export default function Home() {
   return (
     <div>
       <div className="md:mx-24 lg:mx-32 md:mb-16 mb-0">
-        <header
-          className="mt-20 md:mb-0 mb-0 flex flex-col justify-center items-center bg-center bg-no-repeat bg-contain"
-          style={{
-            backgroundImage:
-              "url('https://res.cloudinary.com/dczcbvfux/image/upload/v1724612453/Group_1686552836_1_bvc7gg.png')",
-          }}
-        >
+        <header className="mt-20 md:mb-0 mb-0 flex flex-col justify-center items-center"        >
           <Hero />
-
           <ImageList />
         </header>
-        <div className="flex flex-col mt-10 justify-center items-center">
-          {/* <div>
+      </div>
+
+      <div className="dark:bg-[#121214]">
+        <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
+          <div className="flex flex-col mt-10 py-10 justify-center items-center">
+            {/* <div>
             <Image
               src={
                 "https://res.cloudinary.com/dykfhce2b/image/upload/v1725900655/Frame_1686552803_pdvcjd.png"
@@ -125,11 +122,9 @@ export default function Home() {
               className="md:hidden"
             />
           </div> */}
-          <LogoListOfCompanys />
-        </div>
-      </div>
-      <div className="dark:bg-[#121214] h-fit">
-        <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
+            <LogoListOfCompanys />
+          </div>
+
           <div
             className="pt-10 md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 md:pb-10 pb-5"
             id="features"
@@ -138,11 +133,8 @@ export default function Home() {
             <CardSection2 />
             <CardSection3 />
           </div>
-        </div>
-      </div>
-      {/* review section */}
-      <footer>
-        <div className=" ">
+
+          {/* review section */}
           <div className="md:pt-10 pt-5 flex flex-col lg:gap-8 gap-4 md:mx-24 mx-5 lg:mx-32 pb-16">
             <div
               className="md:text-[32px] text-[24px] md:text-start text-center"
@@ -164,16 +156,16 @@ export default function Home() {
             </div> */}
           </div>
         </div>
+      </div>
 
+      <footer>
         <Footer />
       </footer>
       {/* Bottom App Bar (only for mobile) */}
       <div
-        className={`fixed flex md:hidden  ${
-          appbarcolor ? "bg-white" : "bg-[#29292B]"
-        } dark:bg-[#29292B] bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${
-          showAppBar ? "translate-y-0" : "translate-y-full"
-        }`}
+        className={`fixed flex md:hidden  ${appbarcolor ? "bg-white" : "bg-[#29292B]"
+          } dark:bg-[#29292B] bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${showAppBar ? "translate-y-0" : "translate-y-full"
+          }`}
       >
         <Link className=" w-fit h-fit" href="/upload-video">
           <div
@@ -181,14 +173,14 @@ export default function Home() {
             style={
               theme === "dark"
                 ? {
-                    background: "#FFFFFF08",
-                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                    border: "1px solid #373739",
-                  }
+                  background: "#FFFFFF08",
+                  boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                  border: "1px solid #373739",
+                }
                 : {
-                    background: "#1F1F1F",
-                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                  }
+                  background: "#1F1F1F",
+                  boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                }
             }
           >
             <div>
