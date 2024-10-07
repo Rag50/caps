@@ -35,7 +35,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
           "--ListItemDecorator-size": "20px",
         }}
       >
-        {["Hinglish", "English", "Hindi"].map((item, index) => (
+        {languages.map((item, index) => (
           <ListItem
             variant=""
             key={item}
@@ -92,3 +92,5 @@ export default function RadioPositionEnd({ onRadioChange }) {
     </RadioGroup>
   );
 }
+
+const languages = ["Hinglish", "English", "Hindi",];
