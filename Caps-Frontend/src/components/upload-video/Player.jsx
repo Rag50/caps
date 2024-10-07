@@ -872,7 +872,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 overflow-y-scroll dark:bg-[#1D1C20] md:border md:border-stone-300 md:dark:border-[#1D1C20] rounded-3xl max-h-96 sm:max-h-[564px] p-3 w-[340px] md:w-[360px]">
+                <div className="gap-2 overflow-y-scroll dark:bg-[#1D1C20] md:border md:border-stone-300 md:dark:border-[#1D1C20] rounded-3xl max-h-96 sm:max-h-[564px]  w-[350px] md:w-[360px]">
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (
@@ -992,7 +992,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           currentTime={currentTime}
                         />
                       ))}
-                      <div className="md:hidden overflow-hidden h-[200px] w-full">
+                      <div className="md:hidden overflow-hidden h-[200px] w-full flex flex-row">
                         <CaptionStack
                           captions={captions}
                           currentCaptionIndex={currentCaption}
@@ -1005,14 +1005,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           }}
                           currentTime={currentTime}
                         />
-                        {/* <input
-                          type="range"
-                          min="0"
-                          max="100"
-                          value={(currentCaption / captions.length) * 100}
-                          onChange={handleSliderChange}
-                          className="w-1 h-full mt-4 transform rotate-90 origin-left"
-                        /> */}
                       </div>
                     </>
                   )}

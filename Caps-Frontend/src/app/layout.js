@@ -18,6 +18,7 @@ import { Toaster } from "react-hot-toast";
 import { deleteCookie } from "../utils/cookieUtil";
 import useUserData from "@/hooks/useUserData";
 import { ThemeProvider } from "next-themes";
+import SidebarMenu from "../components/common/SidebarMenu";
 import { useTheme } from "next-themes";
 import logo1 from "../assets/logo1.png";
 import logo from "../assets/logo.svg";
@@ -215,148 +216,15 @@ export default function RootLayout({ children, pageProps }) {
                   onClick={() => setOpen(false)}
                 ></div>
               )}
-              <div
-                className={`md:hidden fixed top-0 left-0 ${
-                  open ? "visible" : "-translate-x-[50rem] invisible"
-                } flex flex-col gap-7 h-screen w-[80%] z-50 bg-transperant  dark:bg-[#29292B] dark:border-[#29292B]  p-5 pl-7 sm:pl-15`}
-              >
-                <div className="text-black flex justify-between items-center">
-                  <Link href="/">
-                    <Image
-                      width={150}
-                      height={60}
-                      src={theme !== "dark" ? logoDark : logo}
-                      alt="Logo"
-                    />
-                  </Link>
-                  <button
-                    onClick={() => setOpen(false)}
-                    className="bg-tertiary rounded"
-                  >
-                    <RxCross1
-                      className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white dark:bg-[#FFFFFF0F] dark:border dark:border-[#29292B] rounded-lg"
-                      style={{
-                        boxShadow:
-                          theme === "dark"
-                            ? "-13px 8px 18px 0px #FFFFFF29 inset"
-                            : "",
-                      }}
-                    />
-                  </button>
-                </div>
-
-                <div className="mt-[50px] flex flex-col gap-7">
-                  {loggedIn ? (
-                    <>
-                      <Link href="/projects">My folder</Link>
-                      <Link href="/pricing">Increase min</Link>
-                      <Link href="/feedback">Feedback</Link>
-                    </>
-                  ) : (
-                    <>
-                      <Link href="/pricing">Pricing</Link>
-                      <Link href="/#features">Features</Link>
-                    </>
-                  )}
-                </div>
-
-                {loggedIn && (
-                  <div className="h-full flex flex-col justify-end items-center py-4">
-                    <div className="text-stone-800 dark:text-[#EDEDED]">
-                      <span className="font-semibold mr-2">
-                        {userData ? userData.videomins : 5}
-                      </span>
-                      <span className="text-stone-600 dark:text-[#EDEDED]">
-                        mins remaining
-                      </span>
-                    </div>
-                    <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
-                      <div
-                        className={`h-2 rounded-full ${
-                          userData?.videomins <= 2
-                            ? userData.videomins === 0
-                              ? "bg-red-500"
-                              : "bg-[#00BE13]"
-                            : getBackgroundColor(userData?.videomins)
-                        }`}
-                        style={{
-                          width: `${
-                            userData
-                              ? userData.videomins <= 2
-                                ? userData.videomins * 33
-                                : 66 + 34 * (userData.videomins - 2)
-                              : 0
-                          }%`,
-                        }}
-                      />
-                    </div>
-                    <div className="border border-stone-300 dark:border-[#FFFFFF14] mt-3 rounded-full p-2 flex items-center justify-between w-[208px]">
-                      <div className="flex items-center">
-                        {userData ? (
-                          <Image
-                            width={25}
-                            height={25}
-                            src={userData.image}
-                            alt="User"
-                            className="rounded-full object-cover"
-                          />
-                        ) : (
-                          <div className="font-semibold py-1 px-2 text-white rounded-full bg-gray-800">
-                            <h1>C</h1>
-                          </div>
-                        )}
-                        {userData && (
-                          <div
-                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
-                              userData.usertype === "free"
-                                ? "text-[#3FB81B] bg-[#E8FFE7]"
-                                : "text-[#FFFFFF] bg-[#D100D5]"
-                            }`}
-                          >
-                            {userData.usertype === "free" ? "Free" : "Premium"}
-                          </div>
-                        )}
-                      </div>
-                      <Link
-                        href="/"
-                        className="flex items-center gap-1 cursor-pointer"
-                        onClick={handleLogout}
-                      >
-                        <p className="text-stone-700 dark:text-white font-medium">
-                          Logout
-                        </p>
-                        <Image
-                          src={logoutArrow}
-                          alt="Logout"
-                          style={{
-                            filter: theme === "dark" ? "invert(1)" : "",
-                          }}
-                        />
-                      </Link>
-                    </div>
-                    <div className="space-x-3 text-[12px] mt-2">
-                      <Link href="/terms-conditions" className="text-[#72727]">
-                        Terms & Conditions
-                      </Link>
-                      <Link href="/privacy-policy" className="text-[#72727]">
-                        Privacy Policy
-                      </Link>
-                    </div>
-                  </div>
-                )}
-
-                {!loggedIn && (
-                  <Button
-                    name="Get Started"
-                    buttonColor={
-                      theme !== "dark"
-                        ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                        : "bg-black"
-                    }
-                    onClick={() => router.push("/login")}
-                  />
-                )}
-              </div>
+              <SidebarMenu
+                open={open}
+                setOpen={setOpen}
+                loggedIn={loggedIn}
+                userData={userData}
+                theme={theme}
+                handleLogout={handleLogout}
+                router={router}
+              />
               {/* {loggedIn ? <Adpopup /> : <div></div>} */}
               <Navbar />
               <div className="">

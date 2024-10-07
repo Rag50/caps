@@ -6,7 +6,6 @@ import EmojiPicker from "emoji-picker-react";
 import { IoClose } from "react-icons/io5";
 import ReactDOM from "react-dom";
 import { useIsMobile } from "@/hooks/useMediaQuery";
-
 import editIcon from "../../assets/icon/edit3.png";
 import emojiicon from "../../assets/icon/editemoji.png";
 import editHower from "../../assets/icon/edithover.png";
@@ -15,7 +14,7 @@ import editDark from "../../assets/icon/editdark.svg";
 import emojiDark from "../../assets/icon/emojidark.svg";
 import editHoverDark from "../../assets/icon/edithoverdark.svg";
 import emojiHoverDark from "../../assets/icon/emojihoverdark.svg";
-
+import { Slider } from "@nextui-org/react";
 // EmojiPickerPopup component (unchanged)
 const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   // ... (keep the existing implementation)
@@ -68,10 +67,10 @@ const CaptionCard = ({
   };
 
   return (
-    <div className="bg-white p-1 shadow-xl rounded-[18px]">
+    <div className="bg-white p-1 rounded-[18px]">
       <div
-        className={`w-full bg-[#F0F0F0] dark:bg-transparent border border-stone-200 dark:border-[#44475AB2]rounded-[18px] p-2  ${
-          isActive ? " dark:bg-[#44475AB2] shadow-lg" : ""
+        className={`w-full bg-[#EAEAEA] dark:bg-transparent border border-stone-200 dark:border-[#44475AB2] rounded-[18px] p-[14px]                                  ]  ${
+          isActive ? " dark:bg-[#44475AB2] " : ""
         }`}
         // onClick={onClick}
       >
@@ -131,6 +130,7 @@ const CaptionStack = ({
 }) => {
   const [visibleCaptions, setVisibleCaptions] = useState([]);
   const [direction, setDirection] = useState(0);
+  const [card, setcard] = useState(currentTime);
 
   const updateVisibleCaptions = useCallback(
     (newCurrentIndex) => {
@@ -171,61 +171,104 @@ const CaptionStack = ({
     updateVisibleCaptions,
   ]);
 
-  const getCardVariants = (index) => ({
-    enter: (direction) => ({
-      y: direction > 0 ? 80 : -80,
-      scale: 0.8,
-      opacity: 0,
-    }),
-    center: {
-      y: (index - 2) * 30,
-      scale: 1 - Math.abs(index - 2) * 0.05,
-      opacity: 1 - Math.abs(index - 2) * 0.15,
-      zIndex: 5 - Math.abs(index - 2),
-    },
-    exit: (direction) => ({
-      y: direction < 0 ? 80 : -80,
-      scale: 0.8,
-      opacity: 0,
-    }),
-  });
+  const getCardVariants = (index) => {
+    const middleIndex = 2; // Assuming the middle card is at index 2 in the visibleCaptions array
+    return {
+      enter: (direction) => ({
+        y: direction > 0 ? 40 : -40,
+        scale: 0.8,
+        opacity: 0,
+      }),
+      center: {
+        y: (index - middleIndex) * 30,
+        scale: 1 - Math.abs(index - middleIndex) * 0.05,
+        opacity: index === middleIndex ? 1 : 0.5, // Higher opacity for the middle card
+        zIndex: 5 - Math.abs(index - middleIndex),
+      },
+      exit: (direction) => ({
+        y: direction < 0 ? 80 : -80,
+        scale: 0.8,
+        opacity: 0,
+      }),
+    };
+  };
 
-  const handleSliderChange = (event) => {
-    const newIndex = Math.floor((event.target.value / 100) * captions.length);
-    setCurrentCaption(newIndex);
+  // const handleSliderChange = (event) => {
+  //   const newIndex = Math.floor((event.target.value / 100) * captions.length);
+  //   console.log(newIndex)
+  //   setCurrentCaption(newIndex);
+  //   updateVisibleCaptions(newIndex);
+  // };
+  const handleSliderChange = (value) => {
+    const newIndex = Math.floor((value / 100) * captions.length);
+
+    // Update the current caption and ensure the visible captions are in sync
+
     updateVisibleCaptions(newIndex);
   };
 
   return (
-    <div className="relative h-[150px] flex flex-row items-center justify-center overflow-hidden">
-      <AnimatePresence initial={false} custom={direction}>
-        {visibleCaptions.map((caption, index) => (
-          <motion.div
-            key={caption.id}
-            custom={direction}
-            variants={getCardVariants(index)}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{
-              y: { type: "spring", stiffness: 300, damping: 30 },
-              opacity: { duration: 0.2 },
-              scale: { duration: 0.2 },
-            }}
-            className="absolute w-full max-w-[400px]"
-          >
-            <CaptionCard
-              caption={caption}
-              index={index}
-              currentIndex={currentCaptionIndex}
-              setCurrentCaption={setCurrentCaption}
-              updateCaptionValue={updateCaptionValue}
-              currentTime={currentTime}
-            />
-          </motion.div>
-        ))}
-      </AnimatePresence>
-     
+    <div className="h-[150px] w-full flex flex-row  items-center justify-between p-1">
+      <div className="relative h-[150px] w-[320px] flex flex-row items-center justify-between overflow-hidden">
+        <AnimatePresence initial={false} custom={direction}>
+          {visibleCaptions.map((caption, index) => (
+            <motion.div
+              key={caption.id}
+              custom={direction}
+              variants={getCardVariants(index)}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              // transition={{
+              //   y: { type: "spring", stiffness: 300, damping: 30 },
+              //   opacity: { duration: 0.2 },
+              //   scale: { duration: 0.2 },
+              // }}
+              className="absolute w-[330px] max-w-[400px]"
+            >
+              <CaptionCard
+                caption={caption}
+                index={index}
+                currentIndex={currentCaptionIndex}
+                setCurrentCaption={setCurrentCaption}
+                updateCaptionValue={updateCaptionValue}
+                currentTime={currentTime}
+              />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>{" "}
+      <input
+        type="range"
+        min="0"
+        max={captions.length}
+        //value={(currentCaptionIndex / captions.length) * 100}
+        onChange={(e) => handleSliderChange(e.target.value)}
+        className="h-[72px] w-2 ml-2 appearance-none rounded-lg bg-gray-200"
+        style={{
+          writingMode: "bt-lr",
+          WebkitAppearance: "slider-vertical",
+        }}
+      />{" "}
+      {/* <style jsx>{`
+        .slider::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          appearance: none;
+          width: 20px;
+          height: 20px;
+          background-color: #eaeaea;
+          border-radius: 50%;
+          cursor: pointer;
+        }
+
+        .slider::-moz-range-thumb {
+          width: 20px;
+          height: 20px;
+          background-color: #eaeaea;
+          border-radius: 50%;
+          cursor: pointer;
+        }
+      `}</style> */}
     </div>
   );
 };

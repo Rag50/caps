@@ -29,7 +29,7 @@ export default function Hero() {
     <div>
       <div className="flex justify-center md:mt-0 mt-10">
         <div
-          className={`bg-pink-100 py-1 ${
+          className={`bg-gradient-to-r bg-transparent from-[#f4ddf4] via-[#D6C8B4FF ] to-[#f6d3cf] py-1 ${
             isMobile ? "w-[193px]" : "w-[256px"
           } px-6 rounded-l-full rounded-r-full overflow-hidden relative`}
         >
@@ -45,7 +45,7 @@ export default function Hero() {
                 isMobile ? "text-[14px]" : "text-[18px]"
               } `}
             >
-             Free Subtitle Tool
+              Free Subtitle Tool
             </div>
           </div>
         </div>
