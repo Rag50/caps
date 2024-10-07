@@ -80,6 +80,9 @@ importers:
       framer-motion:
         specifier: ^11.10.0
         version: 11.11.1(@emotion/is-prop-valid@1.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      framework7-react:
+        specifier: ^8.3.4
+        version: 8.3.4
       gsap:
         specifier: ^3.12.5
         version: 3.12.5
@@ -2459,6 +2462,9 @@ packages:
         optional: true
       react-dom:
         optional: true
+
+  framework7-react@8.3.4:
+    resolution: {integrity: sha512-5nMdMCK0cNXdFIt65v7I5Y0N2kyCm7KseAzFtarPgwOj0vTh2e5Ub0lGWkb+3l6LapGoP78MtGhDj8P7nHrGGw==}
 
   fs-extra@10.1.0:
     resolution: {integrity: sha512-oRXApq54ETRj4eMiFzGnHWGy+zo5raudjuxN0b8H7s/RU2oW0Wvsx9O0ACRN/kRq9E8Vu/ReskGB5o3ji+FzHQ==}
@@ -7233,6 +7239,8 @@ snapshots:
       '@emotion/is-prop-valid': 1.3.0
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
+
+  framework7-react@8.3.4: {}
 
   fs-extra@10.1.0:
     dependencies:
