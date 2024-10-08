@@ -872,7 +872,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 md:p-2 p-3 overflow-y-scroll dark:bg-[#1D1C20] md:border border-stone-300 md:dark:border-[#1D1C20] rounded-3xl max-h-44 sm:max-h-[564px]  w-[350px] md:w-[360px]">
+                <div className="gap-2 md:p-3 p-3 overflow-y-scroll dark:bg-[#1D1C20] border border-stone-300 md:dark:border-[#1D1C20] rounded-3xl max-h-44 sm:max-h-[564px]  w-[350px] md:w-[360px]">
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (
@@ -894,7 +894,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             </div>
                           ))}
                         </div>
-                        <div className="md:flex hidden ">
+                        <div className="">
                           {styleoption === "Position" ? (
                             <label>
                               <Slider

@@ -127,7 +127,7 @@ const templateSlice = (set: any, get: any) => ({
         leadingTrim: "both",
         textEdge: "cap",
         textShadow:
-        "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
         // webkitTextStrokeWidth: "1px",
         // WebkitTextStrokeColor: "black",
         fontFamily: "Luckiest Guy",
@@ -149,7 +149,7 @@ const templateSlice = (set: any, get: any) => ({
         backgroundColor: "transparent",
         color: "#FFE23B",
         textShadow:
-        "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
         // backgroundImage:
         //   "linear-gradient(92deg, #00ffff 4.8%, #00ff00 40.47%, #ffff00 50.98%, #FF000D 97.54%)",
         // backgroundClip: "text",
@@ -165,7 +165,7 @@ const templateSlice = (set: any, get: any) => ({
       style: {
         color: "#FFE23B",
         textShadow:
-        "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
         fontFamily: "Bangers",
         fontSize: "24px",
         fontStyle: "normal",
@@ -178,10 +178,10 @@ const templateSlice = (set: any, get: any) => ({
       style: {
         color: "#ebff05",
         fontFamily: "Shojumaru",
-        fontSize: "38px",
+        fontSize: "24px",
         fontStyle: "normal",
         textShadow:
-        "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
       },
     },
 
@@ -212,18 +212,19 @@ const templateSlice = (set: any, get: any) => ({
         // textTransform: "uppercase",
         // letterSpacing: "2px",
         textShadow:
-        "2px 2px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 215, 0), 2px 2px 20px rgb(255, 69, 0), 0px 4px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 69, 0), -2px -2px 40px rgb(255, 69, 0), 2px 2px 20px rgb(255, 69, 0)",
+          "2px 2px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 215, 0), 2px 2px 20px rgb(255, 69, 0), 0px 4px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 69, 0), -2px -2px 40px rgb(255, 69, 0), 2px 2px 20px rgb(255, 69, 0)",
         fontFamily: "Montserrat",
         fontSize: "24px",
         fontStyle: "normal",
         fontWeight: 900,
         lineHeight: "normal",
         textTransform: "uppercase",
-        background: "linear-gradient(97deg, rgb(255, 69, 0) 2.18%, rgb(255, 215, 0) 47.8%, rgb(255, 69, 0) 88.67%)",
+        background:
+          "linear-gradient(97deg, rgb(255, 69, 0) 2.18%, rgb(255, 215, 0) 47.8%, rgb(255, 69, 0) 88.67%)",
         backgroundClip: "text",
         WebkitBackgroundClip: "text",
         WebkitTextFillColor: "transparent",
-        color: "transparent"
+        color: "transparent",
       },
     },
     {

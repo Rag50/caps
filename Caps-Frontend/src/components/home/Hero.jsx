@@ -29,7 +29,7 @@ export default function Hero() {
     <div>
       <div className="flex justify-center md:mt-0 mt-10">
         <div
-          className={`bg-gradient-to-r bg-transparent from-[#f4ddf4] via-[#D6C8B4FF ] to-[#f6d3cf] py-1 ${
+          className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
             isMobile ? "w-[193px]" : "w-[256px"
           } px-6 rounded-l-full rounded-r-full overflow-hidden relative`}
         >
@@ -41,9 +41,7 @@ export default function Hero() {
           <div className="absolute inset-0 pointer-events-none overlay"></div> */}
           <div className="flex  justify-center items-center">
             <div
-              className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold ${
-                isMobile ? "text-[14px]" : "text-[18px]"
-              } `}
+              className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold md:text-[18px] text-[14px] `}
             >
               Free Subtitle Tool
             </div>
