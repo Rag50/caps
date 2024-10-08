@@ -45,7 +45,9 @@ const UplooadUi = ({
   const [getPremium, setgetPremium] = useState(false);
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-
+  const [styleoption, setstyleoption] = useState(
+    sessionStorage.getItem("styleoption") || optionSubtitle[0]
+  );
   const handleFileClick = () => {
     if (!loggedIn) {
       window.location.href = "/login"; // Adjust the URL based on your routing setup
@@ -79,7 +81,6 @@ const UplooadUi = ({
   const checklimit = (event) => {
     const file = event.target.files[0];
     if (file) {
-
       const videoElement = document.createElement("video");
       const url = URL.createObjectURL(file);
 
@@ -104,14 +105,19 @@ const UplooadUi = ({
           if (duration <= nonLoggedInLimit) {
             handleFileChange(event);
           } else {
-            alert("Non-logged in users can only upload videos up to 3 minutes long. Please log in for longer videos.");
+            alert(
+              "Non-logged in users can only upload videos up to 3 minutes long. Please log in for longer videos."
+            );
             event.target.value = "";
           }
         }
       };
     }
   };
-
+  const handleOptionSubtitleLength = (item) => {
+    setstyleoption(item);
+    sessionStorage.setItem("styleoption", item);
+  };
   return (
     <>
       {/* <BottomSheet isVisible={showBottomSheet} theme={theme} />
@@ -165,17 +171,39 @@ const UplooadUi = ({
               <>
                 <div className="overlay-container">
                   <div className="overlay"></div>
-                  <div className="confirmation-dialog absolute bg-white dark:!bg-[#1D1C20] ">
+                  <div className="confirmation-dialog  h-[480px] p-6 absolute bg-white dark:!bg-[#1D1C20]">
                     <form
                       onSubmit={confirmUpload}
-                      className="flex flex-col gap-2 rounded-xl py-1 px-1"
+                      className="flex flex-col gap-1 rounded-xl py-1 px-1"
                     >
                       <div className="w-full">
-                        <h1 className="text-stone-800 dark:text-[#9898A8] font-bold mb-1">
+                        <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
                           Select Language
                         </h1>
                       </div>
+                      
                       <RadioPositionEnd onRadioChange={handleRadioChange} />
+
+                      <div className=" w-full mt-1">
+                        <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
+                          Subtitle Length
+                        </h1>
+                      </div>
+                      <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-between px-2  w-full item-center md:text-[16px] text-[18px]">
+                        {optionSubtitle.map((item, index) => (
+                          <div
+                            key={index}
+                            onClick={() => handleOptionSubtitleLength(item)}
+                            className={`rounded-full justify-evenly py-2 items-start ${
+                              item === styleoption
+                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-8 rounded-full font-bold text-stone-900 dark:text-white"
+                                : "font-medium  px-8 text-[#5A5961] dark:text-[#9898A8]"
+                            }`}
+                          >
+                            {item}
+                          </div>
+                        ))}
+                      </div>
                       <Button
                         name={"Proceed"}
                         onClick={confirmUpload}
@@ -284,15 +312,11 @@ const UplooadUi = ({
                 onChange={checklimit}
                 style={{ display: "none" }}
                 id="video-upload"
-
               />
-              <label
-                htmlFor="video-upload"
-                className="w-full cursor-pointer"
-              >
+              <label htmlFor="video-upload" className="w-full cursor-pointer">
                 <div
                   className={`flex justify-center rounded-lg h-[355px] border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] w-full sm:m-0 m-5 mobile-only-styles`}
-                // style={(theme === "dark") ? { border: "3.06px solid", borderImageSource: "linear-gradient(180deg, #343236 0%, #38343F 100%)" } : {}}
+                  // style={(theme === "dark") ? { border: "3.06px solid", borderImageSource: "linear-gradient(180deg, #343236 0%, #38343F 100%)" } : {}}
                 >
                   <div className="text-center  flex flex-col items-center">
                     <div className="mt-4 flex leading-6 text-gray-800 dark:text-white font-semibold text-lg sm:text-xl">
@@ -348,21 +372,14 @@ const UplooadUi = ({
             color: #0a7bff;
           }
           .confirmation-dialog {
-            // top: 250px;
+            top: 150px;
             width: 360px;
-            height: 350px;
+
             border-radius: 18px;
             padding: 20px;
             background-color: white;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             z-index: 1000;
-          }
-
-          @media (max-width: 768px) {
-            .confirmation-dialog {
-              width: 346px;
-              height: 334px;
-            }
           }
 
           @media (max-width: 768px) {
@@ -385,7 +402,7 @@ const UplooadUi = ({
           }
 
           .overlay-container {
-            display: flex;
+            display: flex;  
             justify-content: center;
             align-items: center;
             position: absolute;
@@ -416,3 +433,5 @@ export const language = [
   { value: "Hindi", label: "🇮🇳 Hindi" },
   { value: "English", label: "🇺🇸 English" },
 ];
+
+const optionSubtitle = ["One Word", "Multiword"];

@@ -839,7 +839,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
                               item === videoOptionSession
                                 ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                                : "font-normal text-[#757575]"
+                                : "font-normal text-[#757575] py-1.5 px-4"
                             }`}
                           >
                             {item}

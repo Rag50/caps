@@ -132,7 +132,7 @@ const CaptionStack = ({
   const [direction, setDirection] = useState(0);
   const [card, setcard] = useState(currentTime);
   const controls = useAnimation();
-  
+
   const updateVisibleCaptions = useCallback(
     (newCurrentIndex) => {
       const start = Math.max(0, newCurrentIndex - 2);
@@ -153,36 +153,39 @@ const CaptionStack = ({
     [captions]
   );
 
-  // useEffect(() => {
-  //   const newCurrentIndex = captions.findIndex((caption) => {
-  //     const timeStart = convertTimeFormat(caption.timeStart);
-  //     const timeEnd = convertTimeFormat(caption.timeEnd);
-  //     return currentTime >= timeStart && currentTime <= timeEnd;
-  //   });
+  useEffect(() => {
+    const newCurrentIndex = captions.findIndex((caption) => {
+      const timeStart = convertTimeFormat(caption.timeStart);
+      const timeEnd = convertTimeFormat(caption.timeEnd);
+      return currentTime >= timeStart && currentTime <= timeEnd;
+    });
 
-  //   if (newCurrentIndex !== -1 && newCurrentIndex !== currentCaptionIndex) {
-  //     setCurrentCaption(newCurrentIndex);
-  //     updateVisibleCaptions(newCurrentIndex);
-  //   }
-  // }, [
-  //   captions,
-  //   currentCaptionIndex,
-  //   currentTime,
-  //   setCurrentCaption,
-  //   updateVisibleCaptions,
-  // ]);
+    if (newCurrentIndex !== -1 && newCurrentIndex !== currentCaptionIndex) {
+      setCurrentCaption(newCurrentIndex);
+      updateVisibleCaptions(newCurrentIndex);
+    }
+  }, [
+    captions,
+    currentCaptionIndex,
+    currentTime,
+    setCurrentCaption,
+    updateVisibleCaptions,
+  ]); 
+  
   const handleDragEnd = (event, info) => {
-    const dragDirection = info.offset.y > 0 ? -1 : 1; // Determine the drag direction
+    const dragDirection = info.offset.y > 0 ? -1 : 1; 
     const newIndex = currentCaptionIndex + dragDirection;
     if (newIndex >= 0 && newIndex < captions.length) {
-      setCurrentCaption(newIndex);
+      
       updateVisibleCaptions(newIndex);
       controls.start({
         y: 0, // Reset the drag position
-        transition: { duration: 0.3 },
+        transition: { duration: 0.03 },
       });
     }
+    console.log(newIndex)
   };
+
   const getCardVariants = (index) => {
     const middleIndex = 2; // Assuming the middle card is at index 2 in the visibleCaptions array
     return {
@@ -211,13 +214,13 @@ const CaptionStack = ({
   //   setCurrentCaption(newIndex);
   //   updateVisibleCaptions(newIndex);
   // };
-  const handleSliderChange = (value) => {
-    const newIndex = Math.floor((value / 100) * captions.length);
+  // const handleSliderChange = (value) => {
+  //   const newIndex = Math.floor((value / 100) * captions.length);
 
-    // Update the current caption and ensure the visible captions are in sync
+  //   // Update the current caption and ensure the visible captions are in sync
 
-    updateVisibleCaptions(newIndex);
-  };
+  //   updateVisibleCaptions(newIndex);
+  // };
 
   return (
     <div className="h-[150px] w-full flex flex-row  items-center justify-between p-1">
@@ -225,7 +228,7 @@ const CaptionStack = ({
         <AnimatePresence initial={false} custom={direction}>
           {visibleCaptions.map((caption, index) => (
             <motion.div
-              key={caption.id}
+               key={caption.id}
               custom={direction}
               variants={getCardVariants(index)}
               initial="enter"
@@ -234,8 +237,8 @@ const CaptionStack = ({
               drag="y"
               dragConstraints={{ top: 0, bottom: 0 }}
               dragElastic={0.2}
-              onDragEnd={handleDragEnd}
-              className="absolute w-[330px] max-w-[400px]"
+              onDragEnd={handleDragEnd} // Update captions based on drag end
+              className="absolute w-[320px] max-w-[400px]"
               
             >
               <CaptionCard
@@ -254,8 +257,8 @@ const CaptionStack = ({
         type="range"
         min="0"
         max={captions.length}
-        //value={(currentCaptionIndex / captions.length) * 100}
-        onChange={(e) => handleSliderChange(e.target.value)}
+        value={(currentCaptionIndex / captions.length) * 100}
+       // onChange={(e) => handleSliderChange(e.target.value)}
         className="h-[72px] w-2 ml-2 appearance-none rounded-lg bg-gray-200"
         style={{
           writingMode: "bt-lr",

@@ -28,11 +28,27 @@ export default function RadioPositionEnd({ onRadioChange }) {
     >
       <List
         sx={{
-          minWidth: 240,
+          
+          maxHeight: 250,
+          overflowY: "auto",
+          overflowX: "none",
           "--List-gap": "0.5rem",
           "--ListItem-paddingY": "1rem",
           "--ListItem-radius": "8px",
           "--ListItemDecorator-size": "20px",
+          position: "relative",
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
+          
+            background: `linear-gradient(to bottom, rgba(255, 255, 255, 0), ${
+              theme === "dark" ? "#29292B" : "#F9F9F9"
+            })`,
+            pointerEvents: "none", // Ensure it doesn't block scrolling
+          },
         }}
       >
         {languages.map((item, index) => (
@@ -56,11 +72,19 @@ export default function RadioPositionEnd({ onRadioChange }) {
                         preserveAspectRatio: "xMidYMid slice",
                       },
                     }}
-                    height={33}
-                    width={33}
+                    height={19}
+                    width={19}
                   />,
                   <Image src={Usflag} className="w-5" alt="video" />,
                   <Image src={Inflag} className="w-5" alt="video" />,
+                  <h1 className="text-[18px]">🐅</h1>,
+                  <h1 className="text-[18px]">🛕</h1>,
+                  <h1 className="text-[18px]">🚩</h1>,
+                  <h1 className="text-[18px]">🌴</h1>,
+                  <h1 className="text-[18px]">🕌</h1>,
+                  <h1 className="text-[18px]">🦁</h1>,
+                  <h1 className="text-[18px]">🐘</h1>,
+                  <h1 className="text-[18px]">🌻</h1>,
                 ][index]
               }
             </ListItemDecorator>
@@ -93,4 +117,16 @@ export default function RadioPositionEnd({ onRadioChange }) {
   );
 }
 
-const languages = ["Hinglish", "English", "Hindi",];
+const languages = [
+  "Hinglish",
+  "English",
+  "Hindi",
+  "Bengali",
+  "Telugu",
+  "Marathi",
+  "Tamil",
+  "Urdu",
+  "Gujarati",
+  "Kannada",
+  "Punjabi",
+];

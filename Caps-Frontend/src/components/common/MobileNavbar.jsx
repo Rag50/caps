@@ -13,6 +13,7 @@ import MoonF from "../../assets/Frame-3-fade.svg";
 import { useTheme } from "next-themes";
 import iIcon from "../../assets/icon/iIcon.png";
 import timeIcon from "../../assets/Vector.png";
+import arrow from "../../assets/icon/logoutArrow.png";
 const MobileNavbar = ({
   open,
   setOpen,
@@ -25,16 +26,16 @@ const MobileNavbar = ({
   const { systemTheme, theme, setTheme } = useTheme();
   const menuItems = [
     { icon: "📁", label: "My Videos", href: "/projects" },
-    { icon: "📊", label: "Dashboard", href: "/" },
+    // { icon: "📊", label: "Dashboard", href: "/" },
     { icon: "🎟️", label: "Fuel Mins", href: "/pricing" },
-    { icon: "🎁", label: "Refer & Earn", href: "/refer" },
+    // { icon: "🎁", label: "Refer & Earn", href: "/refer" },
     { icon: "❓", label: "Help", href: "/feedback" },
   ];
   return (
     <div
       className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
-                flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-white dark:bg-[#29292B] dark:border-[#29292B] duration-300 p-5 pl-7 sm:pl-15`}
+                flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-around duration-300 p-5 pl-7 sm:pl-15`}
     >
       <div className="text-black flex justify-between items-center">
         <Link href="/" className=" ">
@@ -67,12 +68,12 @@ const MobileNavbar = ({
           <Link href="/feedback" className=" w-fit">
             Feedback
           </Link> */}
-          <ul className="py-4">
+          <ul className="py-8">
             {menuItems.map((item, index) => (
               <li key={index}>
                 <Link
                   href={item.href}
-                  className="flex items-center p-3 hover:text-black hover:font-bold rounded-[8px] text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
+                  className="flex items-center  mt-2 p-3 hover:text-black hover:font-bold rounded-[8px] text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
                 >
                   <span className="mr-3 text-xl">{item.icon}</span>
                   <span>{item.label}</span>
@@ -110,7 +111,7 @@ const MobileNavbar = ({
 
       {loggedIn ? (
         <div
-          className=" w-[252px] h-[191px]  p-5 rounded-lg flex flex-col gap-0"
+          className=" w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
           style={{
             background:
               "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
@@ -234,6 +235,17 @@ const MobileNavbar = ({
           </button>
         </div>
       </div>
+      <Link
+        href="/"
+        className="flex items-center gap-3 justify-center border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
+        onClick={handleLogout}
+      >
+        <h2 className="font-bold">Logout</h2>
+        <Image src={arrow} alt="logout" />
+      </Link>
+      {/* <div className="border p-2 rounded-[30px] border-[# 6B6B6B] items-center justify-center">
+        <h2 className="text-center text-[18px] text-[#6B6B6B]">Logout</h2>
+      </div> */}
     </div>
   );
 };
