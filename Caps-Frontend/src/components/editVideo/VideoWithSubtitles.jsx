@@ -25,6 +25,7 @@ const VideoWithSubtitles = ({
   const isMobile = useIsMobile();
   // console.log("srt for videoPlayer", captions);
   const isTablet = useIsTablet();
+  const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.5);
   const [muted, setMuted] = useState(false);
   const [progressbar, setProgressbar] = useState(0);
@@ -81,10 +82,12 @@ const VideoWithSubtitles = ({
           className="rounded-[18px] overflow-hidden"
           url={videoUrl}
           controls={true}
+          playing={false}
           ref={playerRef}
           onProgress={handleProgress}
           width={isMobile ? "240px" : isTablet ? "" : "318px"}
           height={isMobile ? "430px" : isTablet ? "500px" : "564px"}
+          progressInterval={10}
         />
       </div>
 

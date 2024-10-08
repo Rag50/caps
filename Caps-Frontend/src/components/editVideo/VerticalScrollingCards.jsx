@@ -17,7 +17,49 @@ import emojiHoverDark from "../../assets/icon/emojihoverdark.svg";
 import { Slider } from "@nextui-org/react";
 // EmojiPickerPopup component (unchanged)
 const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
-  // ... (keep the existing implementation)
+  const { theme } = useTheme();
+  const isMobile = useIsMobile();
+  const popupStyle = {
+    position: "fixed",
+    top: "50%",
+    left: "50%",
+    transform: "translate(-50%, -50%)", // Center the picker
+    zIndex: 1000,
+    backgroundColor: `${theme === "dark" ? "#333333" : "#ffffff"}`,
+    boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+    padding: "25px",
+    borderRadius: "10px",
+    width: "fit-content",
+    maxWidth: "90vw", // Ensure it doesn't overflow the screen on mobile
+  };
+
+  const closeButtonStyle = {
+    position: "absolute",
+    top: "10px",
+    right: "10px",
+    background: "transparent",
+    border: "none",
+    cursor: "pointer",
+    fontSize: "22px",
+    color: `${theme === "dark" ? "#F4F1F1FF" : "#0C0B0BFF"}`,
+  };
+
+  return ReactDOM.createPortal(
+    <div style={{ ...popupStyle }}>
+      <button onClick={onClose} style={closeButtonStyle}>
+        <IoClose />
+      </button>
+      <EmojiPicker
+        onEmojiClick={onEmojiClick}
+        height={isMobile ? 350 : 450}
+        width={isMobile ? 250 : 350}
+        searchDisabled={true}
+        emojiStyle="Apple"
+        theme={theme === "dark" ? "dark" : "light"}
+      />
+    </div>,
+    document.body
+  );
 };
 
 const CaptionCard = ({

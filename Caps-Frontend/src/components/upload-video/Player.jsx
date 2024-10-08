@@ -44,7 +44,7 @@ import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import FontStyleComponent from "../video/common/FontStyleComp";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
-import LockClosedIcon from "../../assets/vectoe2.png";
+
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
@@ -987,6 +987,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           current={currentCaption}
                           item={caption}
                           updateCaptionValue={(newValue) => {
+                            console.log(index);
                             handleEdit(index, newValue, "text");
                           }}
                           currentTime={currentTime}
@@ -1001,7 +1002,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             const index = captions.findIndex(
                               (cap) => cap.id === id
                             );
-                            handleEdit(index, newValue, "text");
+                            console.log(index+3);
+                            handleEdit(index + 3, newValue, "text");
                           }}
                           currentTime={currentTime}
                         />
