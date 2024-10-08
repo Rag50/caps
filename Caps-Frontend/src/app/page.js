@@ -8,6 +8,7 @@ import Footer from "../components/home/Footer";
 import Hero from "../components/home/Hero";
 import ImageList from "../components/home/ImageList";
 import Review from "../components/home/reviews";
+import HowitworksSection from "../components/home/HowitworksSection";
 import { useSession } from "next-auth/react";
 import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
@@ -18,7 +19,7 @@ import animationData from "../assets/exportanimation.json";
 import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import VerticalScrollingCards from "../components/editVideo/VerticalScrollingCards";
+import { isMobile } from "react-device-detect";
 export default function Home() {
   const { data: session } = useSession();
   const { theme } = useTheme();
@@ -103,7 +104,7 @@ export default function Home() {
   return (
     <div>
       <div className="md:mx-24 lg:mx-32 md:mb-16 mb-0">
-        <header className="mt-20 md:mb-0 mb-0 flex flex-col justify-center items-center"        >
+        <header className="mt-20 md:mb-0 mb-0 flex flex-col justify-center items-center">
           <Hero />
           <ImageList />
         </header>
@@ -112,18 +113,26 @@ export default function Home() {
       <div className="dark:bg-[#121214]">
         <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
           <div className="flex flex-col mt-10 py-10 justify-center items-center">
-            {/* <div>
-            <Image
-              src={
-                "https://res.cloudinary.com/dykfhce2b/image/upload/v1725900655/Frame_1686552803_pdvcjd.png"
-              }
-              width={200}
-              height={50}
-              className="md:hidden"
-            />
-          </div> */}
             <LogoListOfCompanys />
           </div>
+
+          {/* how it works section */}
+          {/* <div className="flex flex-col md:mt-10 mt-5 md:py-10 py-5 justify-center items-center">
+            <div
+              className={`bg-gradient-to-r bg-transparent from-[#f4ddf4] via-[#D6C8B4FF ] to-[#f6d3cf] py-1 ${
+                isMobile ? "w-[193px]" : "w-[256px]"
+              } px-6 rounded-full`}
+            >
+              <div
+                className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold text-center ${
+                  isMobile ? "text-[14px]" : "text-[18px]"
+                } `}
+              >
+                How it works
+              </div>
+            </div>
+            <HowitworksSection/>
+          </div> */}
 
           <div
             className="pt-10 md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 md:pb-10 pb-5"
@@ -163,9 +172,11 @@ export default function Home() {
       </footer>
       {/* Bottom App Bar (only for mobile) */}
       <div
-        className={`fixed flex md:hidden  ${appbarcolor ? "bg-white" : "bg-[#29292B]"
-          } dark:bg-[#29292B] bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${showAppBar ? "translate-y-0" : "translate-y-full"
-          }`}
+        className={`fixed flex md:hidden  ${
+          appbarcolor ? "bg-white" : "bg-[#29292B]"
+        } dark:bg-[#29292B] bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${
+          showAppBar ? "translate-y-0" : "translate-y-full"
+        }`}
       >
         <Link className=" w-fit h-fit" href="/upload-video">
           <div
@@ -173,14 +184,14 @@ export default function Home() {
             style={
               theme === "dark"
                 ? {
-                  background: "#FFFFFF08",
-                  boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                  border: "1px solid #373739",
-                }
+                    background: "#FFFFFF08",
+                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                    border: "1px solid #373739",
+                  }
                 : {
-                  background: "#1F1F1F",
-                  boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                }
+                    background: "#1F1F1F",
+                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                  }
             }
           >
             <div>
