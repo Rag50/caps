@@ -23,7 +23,7 @@ const VideoWithSubtitles = ({
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
-  console.log("srt for videoPlayer", captions);
+  // console.log("srt for videoPlayer", captions);
   const isTablet = useIsTablet();
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.5);
@@ -49,7 +49,7 @@ const VideoWithSubtitles = ({
     const duration = playerRef.current ? playerRef.current.getDuration() : 1;
     setProgressbar((playedSeconds / duration) * 100);
     setCurrentTime(playedSeconds);
-    
+
     const current = captions.find(
       (sub) =>
         playedSeconds >= formatTimeToSeconds(sub.timeStart) &&
@@ -82,58 +82,13 @@ const VideoWithSubtitles = ({
           className="rounded-[18px] overflow-hidden"
           url={videoUrl}
           controls={true}
-          playing={playing}
-          muted={muted}
-          volume={volume}
+          playing={false}
           ref={playerRef}
           onProgress={handleProgress}
-          width={isMobile ? "204px" : isTablet ? "" : "318px"}
-          height={isMobile ? "363px" : isTablet ? "500px" : "564px"}
-          progressInterval={1}
+          width={isMobile ? "240px" : isTablet ? "" : "318px"}
+          height={isMobile ? "430px" : isTablet ? "500px" : "564px"}
+          progressInterval={10}
         />
-        {/* <div className="absolute bottom-4 left-4 right-4 flex flex-col">
-          <div className="flex justify-between">
-            <div className="flex flex-row gap-3  items-center">
-              <button
-                onClick={() => setPlaying(!playing)}
-                className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
-              >
-                {playing ? <CiPause1 /> : <CiPlay1 />}
-              </button>
-              <div className="time dark:text-white  font-semibold bg-gray-800 text-white py-1 px-1 rounded hover:bg-gray-700">
-                {Math.floor(currentTime / 60)}:
-                {Math.floor(currentTime % 60)
-                  .toString()
-                  .padStart(2, "0")}
-              </div>
-            </div>
-            <button
-              onClick={() => setMuted(!muted)}
-              className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
-            >
-              {muted ? <CiVolumeMute /> : <GoUnmute />}
-            </button>
-          </div>
-          <button
-            onClick={decreaseVolume}
-            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
-          >
-            <ImVolumeDecrease />
-          </button>
-          <button
-            onClick={increaseVolume}
-            className="bg-gray-800 text-white py-2 px-2 rounded hover:bg-gray-700 focus:outline-none"
-          >
-            <ImVolumeIncrease />
-          </button>
-
-          <div className="relative w-full h-2 bg-gray-700 mt-2 rounded-full overflow-hidden mb-2">
-            <div
-              className="absolute h-full bg-blue-500"
-              style={{ width: `${progressbar}%` }}
-            />
-          </div>
-        </div> */}
       </div>
 
       <div

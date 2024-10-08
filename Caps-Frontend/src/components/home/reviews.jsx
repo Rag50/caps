@@ -8,7 +8,7 @@ const reviews = [
       "“Capsai's subtitle generation is incredible! It accurately captures my videos' dialogues and nuances, saving me so much time. My audience loves the clarity it provides!”",
     rating: 5,
     image:
-      "https://capsaiassets.s3.ap-south-1.amazonaws.com/PersonIcons/Shadow+S.png",
+      "https://capsaistore.blob.core.windows.net/capsaiassets/1.png",
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const reviews = [
       "“I’ve tried several subtitle tools, but capsai.co stands out with its ease of use and accuracy. The auto-sync feature is a lifesaver, making my content more accessible!",
     rating: 4,
     image:
-      "https://capsaiassets.s3.ap-south-1.amazonaws.com/PersonIcons/Manoj.png",
+      "https://capsaistore.blob.core.windows.net/capsaiassets/2.png",
   },
   {
     id: 3,
@@ -26,7 +26,7 @@ const reviews = [
       "“The subtitle generation feature on capsai.co has completely transformed my video editing process. It’s quick, precise, and makes my videos so much more engaging!”",
     rating: 4,
     image:
-      "https://capsaiassets.s3.ap-south-1.amazonaws.com/PersonIcons/Kirthi+D.png",
+      "https://capsaistore.blob.core.windows.net/capsaiassets/3.png",
   },
   {
     id: 4,
@@ -35,7 +35,7 @@ const reviews = [
       "“Capsai's subtitle tool works well, but I wish it offered more customization options for fonts and styles. Overall, it's a solid choice for generating subtitles!”",
     rating: 5,
     image:
-      "https://capsaiassets.s3.ap-south-1.amazonaws.com/PersonIcons/Ravi+T.png",
+      "https://capsaistore.blob.core.windows.net/capsaiassets/4.png",
   },
 ];
 
@@ -125,11 +125,11 @@ export default function Review() {
             </div>
           ))}
         </div>
-        <div className="">
+        <div className="gap-[6px] ">
           <button
             onClick={() => scroll("left")}
             disabled={!canScrollLeft}
-            className={`bg-white dark:bg-black rounded-full p-2 shadow-md  ${
+            className={`bg-white dark:bg-black rounded-full p-2 shadow-md  mr-1 ${
               !canScrollLeft ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >
@@ -151,7 +151,7 @@ export default function Review() {
           <button
             onClick={() => scroll("right")}
             disabled={!canScrollRight}
-            className={`bg-white dark:bg-black rounded-full p-2 shadow-md ${
+            className={`bg-white dark:bg-black rounded-full p-2 shadow-md ml-1 ${
               !canScrollRight ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >

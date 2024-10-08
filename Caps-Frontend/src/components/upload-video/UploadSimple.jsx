@@ -99,7 +99,7 @@ const UploadSimple = () => {
     const isInstagram = userAgent.includes("Instagram");
     const isFacebook = userAgent.includes("FB");
     const isEdge = userAgent.includes("Edg"); // Check for Edge browser
-    if (/android/i.test(userAgent) && (isInstagram || isFacebook || isEdge)) {
+    if (/android/i.test(userAgent) && (isInstagram || isFacebook )) {
       // Create a download link and auto-click
       setShowBottomSheet(true);
       return;

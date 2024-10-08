@@ -18,6 +18,7 @@ import animationData from "../assets/exportanimation.json";
 import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "next-themes";
+import VerticalScrollingCards from "../components/editVideo/VerticalScrollingCards";
 export default function Home() {
   const { data: session } = useSession();
   const { theme } = useTheme();
@@ -150,6 +151,9 @@ export default function Home() {
             </div>
 
             <Review />
+            {/* <div className="">
+              <VerticalScrollingCards />
+            </div> */}
           </div>
         </div>
       </div>
