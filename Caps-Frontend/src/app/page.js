@@ -117,11 +117,11 @@ export default function Home() {
           </div>
 
           {/* how it works section */}
-          {/* <div className="flex flex-col md:mt-10 mt-5 md:py-10 py-5 justify-center items-center">
+          <div className="flex flex-col  justify-center items-center md:mb-20 ">
             <div
-              className={`bg-gradient-to-r bg-transparent from-[#f4ddf4] via-[#D6C8B4FF ] to-[#f6d3cf] py-1 ${
-                isMobile ? "w-[193px]" : "w-[256px]"
-              } px-6 rounded-full`}
+              className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
+                isMobile ? "w-[110px]" : "w-[130px]"
+              } px-2 rounded-full`}
             >
               <div
                 className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold text-center ${
@@ -131,8 +131,8 @@ export default function Home() {
                 How it works
               </div>
             </div>
-            <HowitworksSection/>
-          </div> */}
+            <HowitworksSection />
+          </div>
 
           <div
             className="pt-10 md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 md:pb-10 pb-5"

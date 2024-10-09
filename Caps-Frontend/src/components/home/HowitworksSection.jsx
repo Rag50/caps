@@ -68,7 +68,7 @@ export default function HowitworksSection() {
   };
   return (
     <div className="item-center ">
-      <div className="mt-10 text-center">
+      <div className="md:mt-4 mt-2 text-center">
         <h1
           className="text-[20px] md:text-[42px]  text-slate-800 dark:text-[#EDEDED]"
           style={{ fontFamily: "Anton, sans-serif" }}
@@ -82,88 +82,127 @@ export default function HowitworksSection() {
           </span>
         </h1>
       </div>
-      <div className="md:max-w-full max-w-[320px] ">
+      <div className="md:max-w-full max-w-[320px] md:mt-8 mt-6 ">
         <div className="">
           <div
-            className="flex overflow-x-auto space-x-6 pb-4 scroll-smooth snap-x snap-mandatory"
+            className="flex overflow-x-auto space-x-9 pb-4 scroll-smooth snap-x snap-mandatory"
             ref={scrollContainerRef}
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {/* card 1 */}
-            <div
-              className=" md:w-[376px] md:h-[376px] w-[230px] h-[230px] p-5 rounded-lg flex flex-col gap-0"
-              style={{
-                background:
-                  "linear-gradient(128.03deg, #FFF5FF 10.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
-              }}
-            >
-              <div className="flex gap-5">
-                <h1 className="md:text-[70px]">1</h1>
-                <div className="w-[194px] h-[70px] md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
-                  <h1 className="">Upload your</h1>
-                  <h1>video</h1>
-                </div>
-              </div>
-              <img
-                src={
-                  "https://capsaistore.blob.core.windows.net/capsaiassets/Group%201686554467.png"
-                }
-                alt={`profile`}
-                className="h-[232px] w-[335px] object-cover"
-              />
-            </div>
+            <Card1
+              bgimage={
+                "https://capsaistore.blob.core.windows.net/capsaiassets/Group%201686554467.png"
+              }
+              numberimage={
+                "https://capsaistore.blob.core.windows.net/capsaiassets/1%20(2).png"
+              }
+              title={"Upload your video"}
+              height={""}
+            />
 
             {/* card 2 */}
-
-            <div
-              className=" md:w-[376px] md:h-[376px] w-[230px] h-[230px] p-5 rounded-lg flex flex-col gap-0  items-end"
-              style={{
-                background:
-                  "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
-              }}
-            >
-              <img
-                src={
-                  "https://capsaistore.blob.core.windows.net/capsaiassets/Container.png"
-                }
-                alt={`profile`}
-                className="w-[150px] h-[140px] md:w-[265px] md:h-[245px] object-cover "
-              />
-              <div className="flex gap-5">
-                <h1 className="md:text-[70px]">2</h1>
-                <div className="w-[194px] h-[70px] md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
-                  <h1 className="">Choose Subtitle </h1>
-                  <h1>Language</h1>
-                </div>
-              </div>
-            </div>
-
+            <Card2
+              bgimage={
+                "https://capsaistore.blob.core.windows.net/capsaiassets/Group 1686554440.png"
+              }
+              numberimage={
+                "https://capsaistore.blob.core.windows.net/capsaiassets/2%20(1).png"
+              }
+              title="Subtitles Added Successfully  "
+            />
             {/* card 3 */}
-            <div
-              className=" md:w-[376px] md:h-[376px] w-[230px] h-[230px] p-5 rounded-lg flex flex-col gap-0"
-              style={{
-                background:
-                  "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
-              }}
-            >
-              <div className="flex gap-5">
-                <h1 className="md:text-[70px]">3</h1>
-                <div className="w-[194px] h-[70px] md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
-                  <h1 className="">Subtitles Added</h1>
-                  <h1>Successfully</h1>
-                </div>
-              </div>
-              <img
-                src={
-                  "https://capsaistore.blob.core.windows.net/capsaiassets/Group%201686554438.png"
-                }
-                alt={`profile`}
-                className="h-[232px] w-[335px] object-cover"
-              />
-            </div>
+
+            <Card3
+              bgimage={
+                "https://capsaistore.blob.core.windows.net/capsaiassets/Frame%201686554468%20(1)%201.png"
+              }
+              numberimage={
+                "https://capsaistore.blob.core.windows.net/capsaiassets/3 (1).png"
+              }
+              title="Subtitles Added Successfully  "
+            />
           </div>
         </div>
       </div>
     </div>
   );
 }
+
+const Card1 = ({ bgimage, numberimage, title, height, width }) => {
+  return (
+    <div
+      className=" md:w-[376px] md:h-[376px] w-[230px] h-[230px] p-5 md:rounded-[32px] rounded-[20px] flex flex-col  items-end justify-between "
+      style={{
+        background:
+          "linear-gradient(128.03deg, #FFF5FF 10.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
+      }}
+    >
+      <div className="flex gap-5 item-center w-full">
+        <img
+          src={numberimage}
+          alt={`profile`}
+          className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
+        />
+        <div className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
+          <h1 className="">Upload Your</h1>
+          <h1 className="">video</h1>
+        </div>
+      </div>
+      <div className="md:w-[335px]  w-[185px] mt-2 md:mt-0">
+        <img src={bgimage} alt={`profile`} className="object-cover" />
+      </div>
+    </div>
+  );
+};
+
+const Card2 = ({ bgimage, numberimage, title }) => {
+  return (
+    <div
+      className=" md:w-[376px] md:h-[376px] w-[230px] h-[230px] p-5 md:rounded-[32px] rounded-[20px]  flex flex-col md:gap-3 gap-1 items-end"
+      style={{
+        background:
+          "linear-gradient(128.03deg, #FFF5FF 10.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
+      }}
+    >
+      <div className="md:w-[260px] md:h-[245px] w-[153px] h-[142px]">
+        <img src={bgimage} alt={`profile`} className="object-cover" />
+      </div>
+      <div className="flex gap-5 item-center w-full">
+        <img
+          src={numberimage}
+          alt={`profile`}
+          className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
+        />
+        <div className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
+          <h1 className="">{title}</h1>
+        </div>
+      </div>
+    </div>
+  );
+};
+const Card3 = ({ bgimage, numberimage, title, height, width }) => {
+  return (
+    <div
+      className=" md:w-[376px] md:h-[376px] w-[230px] h-[230px] px-5 pb-0 pt-5 md:rounded-[32px] rounded-[20px] flex flex-col justify-between"
+      style={{
+        background:
+          "linear-gradient(128.03deg, #FFF5FF 10.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
+      }}
+    >
+      <div className="flex gap-5 item-center w-full">
+        <img
+          src={numberimage}
+          alt={`profile`}
+          className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
+        />
+        <div className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
+          <h1 className="">{title}</h1>
+        </div>
+      </div>
+      <div className="md:w-[300px]  w-[185px] md:ml-4">
+        <img src={bgimage} alt={`profile`} className="object-cover" />
+      </div>
+    </div>
+  );
+};
