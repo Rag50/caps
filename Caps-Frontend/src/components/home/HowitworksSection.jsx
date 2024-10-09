@@ -3,23 +3,6 @@ import { useEffect, useState, useRef } from "react";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
 
-const parts = [
-  {
-    id: 1,
-    title: "Upload your video",
-    image: "",
-  },
-  {
-    id: 2,
-    title: "Choose Subtitle Language    ",
-    image: "",
-  },
-  {
-    id: 3,
-    title: "Subtitles Added Successfully ",
-    image: "",
-  },
-];
 export default function HowitworksSection() {
   const { theme } = useTheme();
   const scrollContainerRef = useRef(null);
@@ -82,46 +65,21 @@ export default function HowitworksSection() {
           </span>
         </h1>
       </div>
-      <div className="md:max-w-full max-w-[320px] md:mt-8 mt-6 ">
+      <div className="md:max-w-full max-w-[335px] md:mt-8 mt-6 ">
         <div className="">
           <div
-            className="flex overflow-x-auto space-x-9 pb-4 scroll-smooth snap-x snap-mandatory"
+            className="flex overflow-x-auto md:space-x-9  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory"
             ref={scrollContainerRef}
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {/* card 1 */}
-            <Card1
-              bgimage={
-                "https://capsaistore.blob.core.windows.net/capsaiassets/Group%201686554467.png"
-              }
-              numberimage={
-                "https://capsaistore.blob.core.windows.net/capsaiassets/1%20(2).png"
-              }
-              title={"Upload your video"}
-              height={""}
-            />
+            <Card1 />
 
             {/* card 2 */}
-            <Card2
-              bgimage={
-                "https://capsaistore.blob.core.windows.net/capsaiassets/Group 1686554440.png"
-              }
-              numberimage={
-                "https://capsaistore.blob.core.windows.net/capsaiassets/2%20(1).png"
-              }
-              title="Subtitles Added Successfully  "
-            />
+            <Card2 />
             {/* card 3 */}
 
-            <Card3
-              bgimage={
-                "https://capsaistore.blob.core.windows.net/capsaiassets/Frame%201686554468%20(1)%201.png"
-              }
-              numberimage={
-                "https://capsaistore.blob.core.windows.net/capsaiassets/3 (1).png"
-              }
-              title="Subtitles Added Successfully  "
-            />
+            <Card3 />
           </div>
         </div>
       </div>
@@ -129,7 +87,7 @@ export default function HowitworksSection() {
   );
 }
 
-const Card1 = ({ bgimage, numberimage, title, height, width }) => {
+const Card1 = ({}) => {
   return (
     <div
       className=" md:w-[376px] md:h-[376px] w-[230px] h-[230px] p-5 md:rounded-[32px] rounded-[20px] flex flex-col  items-end justify-between "
@@ -140,7 +98,9 @@ const Card1 = ({ bgimage, numberimage, title, height, width }) => {
     >
       <div className="flex gap-5 item-center w-full">
         <img
-          src={numberimage}
+          src={
+            "https://capsaistore.blob.core.windows.net/capsaiassets/1%20(2).png"
+          }
           alt={`profile`}
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
         />
@@ -150,7 +110,13 @@ const Card1 = ({ bgimage, numberimage, title, height, width }) => {
         </div>
       </div>
       <div className="md:w-[335px]  w-[185px] mt-2 md:mt-0">
-        <img src={bgimage} alt={`profile`} className="object-cover" />
+        <img
+          src={
+            "https://capsaistore.blob.core.windows.net/capsaiassets/Group%201686554467.png"
+          }
+          alt={`profile`}
+          className="object-cover"
+        />
       </div>
     </div>
   );
@@ -166,16 +132,24 @@ const Card2 = ({ bgimage, numberimage, title }) => {
       }}
     >
       <div className="md:w-[260px] md:h-[245px] w-[153px] h-[142px]">
-        <img src={bgimage} alt={`profile`} className="object-cover" />
+        <img
+          src={
+            "https://capsaistore.blob.core.windows.net/capsaiassets/Group 1686554440.png"
+          }
+          alt={`profile`}
+          className="object-cover"
+        />
       </div>
       <div className="flex gap-5 item-center w-full">
         <img
-          src={numberimage}
+          src={
+            "https://capsaistore.blob.core.windows.net/capsaiassets/2%20(1).png"
+          }
           alt={`profile`}
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
         />
         <div className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
-          <h1 className="">{title}</h1>
+          <h1 className="">Choose Subtitle Language</h1>
         </div>
       </div>
     </div>
@@ -192,16 +166,24 @@ const Card3 = ({ bgimage, numberimage, title, height, width }) => {
     >
       <div className="flex gap-5 item-center w-full">
         <img
-          src={numberimage}
+          src={
+            "https://capsaistore.blob.core.windows.net/capsaiassets/3 (1).png"
+          }
           alt={`profile`}
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
         />
         <div className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
-          <h1 className="">{title}</h1>
+          <h1 className="">Subtitles Added Successfully</h1>
         </div>
       </div>
       <div className="md:w-[300px]  w-[185px] md:ml-4">
-        <img src={bgimage} alt={`profile`} className="object-cover" />
+        <img
+          src={
+            "https://capsaistore.blob.core.windows.net/capsaiassets/Frame%201686554468%20(1)%201.png"
+          }
+          alt={`profile`}
+          className="object-cover"
+        />
       </div>
     </div>
   );
