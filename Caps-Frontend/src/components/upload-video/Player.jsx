@@ -872,14 +872,21 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </div>
                   </div>
                 </div>
-                <div className="gap-2 overflow-y-scroll dark:bg-[#1D1C20] md:border md:border-stone-300 md:dark:border-[#1D1C20] rounded-3xl max-h-96 sm:max-h-[564px]  w-[350px] md:w-[360px]">
+                <div
+                  className=" md:p-4 p-3 overflow-y-scroll dark:bg-[#1D1C20] border border-stone-300 md:dark:border-[#1D1C20] rounded-xl max-h-48 sm:max-h-[564px]  w-[350px] md:w-[360px]"
+                  style={{
+                    scrollbarWidth: "none" /* For Firefox */,
+                    msOverflowStyle:
+                      "none" /* For Internet Explorer and Edge */,
+                  }}
+                >
                   {/* pop up for the free user  */}
 
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
                       <div className="">
-                        <div className="flex gap-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
+                        <div className="md:flex hidden gap-2 ml-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                           {addoptionsStyle.map((item, index) => (
                             <div
                               key={index}
@@ -894,7 +901,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             </div>
                           ))}
                         </div>
-                        <div className="">
+                        <div className="ml-2 md:flex hidden">
                           {styleoption === "Position" ? (
                             <label>
                               <Slider
@@ -922,7 +929,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           )}
                         </div>
 
-                        <div className="grid sm:grid-cols-2 gap-1 grid-cols-3 mt-2 ">
+                        <div className="grid sm:grid-cols-2 grid-cols-3  gap-2">
                           {fonts.map((font, index) => (
                             <div
                               key={index}
@@ -931,7 +938,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                               <Image
                                 src={font}
                                 alt={`font${index}`}
-                                className="w-28 h-12 sm:w-36 sm:h-16 object-cover"
+                                className="w-28 h-12 sm:w-36 sm:h-16 object-cover  md:ml-2"
                               />
                             </div>
                           ))}
@@ -940,8 +947,48 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                     </>
                   ) : videoOptionSession === "Shade" ? (
                     <div className="space-y-1">
+                      <div className="md:hidden flex gap-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
+                        {addoptionsStyle.map((item, index) => (
+                          <div
+                            key={index}
+                            onClick={() => handleOptionchangeforstyle(item)}
+                            className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
+                              item === styleoption
+                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
+                                : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
+                            }`}
+                          >
+                            {item}
+                          </div>
+                        ))}
+                      </div>
+                      <div className="md:hidden ">
+                        {styleoption === "Position" ? (
+                          <label>
+                            <Slider
+                              type="range"
+                              min="30"
+                              max="100"
+                              value={PositionsliderValue}
+                              onChange={(e) => handleSliderChange("y", e)}
+                            />
+                          </label>
+                        ) : (
+                          <div>
+                            <label>
+                              <Slider
+                                type="range"
+                                min="40"
+                                max="100"
+                                value={FontSizesliderValue}
+                                onChange={(e) => handleFontSizeSliderChange(e)}
+                              />
+                            </label>
+                          </div>
+                        )}
+                      </div>
                       <div
-                        className="hidden md:flex  h-14 w-full rounded-md bg-white  items-center justify-center"
+                        className="hidden md:flex mt-[4px] h-14 w-[310px] m-2 rounded-md bg-white  items-center justify-center"
                         style={{
                           cursor: "pointer",
                           backgroundColor: "#ffffff",
@@ -954,17 +1001,19 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           className="w-full object-cover"
                         />
                       </div>
-                      <div className=" pt-1 grid sm:grid-cols-2 gap-2  grid-cols-3">
-                        {captionColors
-                          .slice(0, isMobile ? 9 : captionColors.length)
-                          .map(({ color }, index) => (
-                            <div
-                              key={color}
-                              className={`w-[105px] md:w-[140px] h-[30px] md:h-[50px] rounded-md cursor-pointer`}
-                              style={{ backgroundColor: color }}
-                              onClick={() => handleColorChange(color)}
-                            ></div>
-                          ))}
+                      <div className="justify-end items-end ">
+                        <div className="grid w-full gap-2 mx-auto sm:grid-cols-2 grid-cols-3 ">
+                          {captionColors
+                            .slice(0, isMobile ? 3 : captionColors.length)
+                            .map(({ color }) => (
+                              <div
+                                key={color}
+                                className="w-[105px] md:w-[140px] h-[30px] md:h-[50px] rounded-md md:ml-2"
+                                style={{ backgroundColor: color }}
+                                onClick={() => handleColorChange(color)}
+                              />
+                            ))}
+                        </div>
                       </div>
                       <div
                         className="flex h-14 w-full rounded-md bg-white items-center justify-center cursor-pointer lg:hidden  md:hidden"
@@ -973,7 +1022,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                         }}
                         onClick={handleClickd}
                       >
-                        <Image src={rgbImage} alt="rgbImage" width={340} />
+                        <Image src={rgbImage} alt="rgbImage" />
                       </div>
                     </div>
                   ) : (
@@ -993,7 +1042,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                           currentTime={currentTime}
                         />
                       ))}
-                      <div className="md:hidden overflow-hidden h-[200px] w-full flex flex-row">
+                      {/* <div className="md:hidden overflow-hidden h-[200px] w-full flex flex-row">
                         <CaptionStack
                           captions={captions}
                           currentCaptionIndex={currentCaption}
@@ -1002,19 +1051,19 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             const index = captions.findIndex(
                               (cap) => cap.id === id
                             );
-                            console.log(index+3);
+                            console.log(index + 3);
                             handleEdit(index + 3, newValue, "text");
                           }}
                           currentTime={currentTime}
                         />
-                      </div>
+                      </div> */}
                     </>
                   )}
                 </div>
               </>
             }
 
-            <div className="h-50"></div>
+            <div className="h-20"></div>
           </div>{" "}
         </div>
       </div>

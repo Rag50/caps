@@ -15,6 +15,7 @@ import { IoClose } from "react-icons/io5";
 import ReactDOM from "react-dom";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 // Popup component that uses ReactDOM.createPortal
+
 const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
@@ -48,18 +49,20 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
       <button onClick={onClose} style={closeButtonStyle}>
         <IoClose />
       </button>
-      <EmojiPicker
-        onEmojiClick={onEmojiClick}
-        height={isMobile ? 350 : 450}
-        width={isMobile ? 250 : 350}
-        searchDisabled={true}
-        emojiStyle="Apple"
+      <Picker
+        data={data}
+        onEmojiSelect={onEmojiClick}
         theme={theme === "dark" ? "dark" : "light"}
+        set="google"
+        previewPosition="none"
+        skinTonePosition="none"
+        maxFrequentRows={0}
       />
     </div>,
-    document.body
+    document.body // Render in body to avoid DOM hierarchy issues
   );
 };
+
 const VideoCaptionComponents = ({
   indexValue,
   setCurrentCaption,
@@ -97,7 +100,7 @@ const VideoCaptionComponents = ({
     if (isActive && containerRef.current) {
       containerRef.current.scrollIntoView({
         behavior: "smooth",
-        block: "end",
+        block: "start",
       });
     }
   }, [isActive]);
@@ -116,8 +119,8 @@ const VideoCaptionComponents = ({
   };
 
   // Function to handle emoji click
-  const onEmojiClick = (emojiObject) => {
-    const newValue = editedValue + emojiObject.emoji;
+  const onEmojiClick = (emoji) => {
+    const newValue = editedValue + emoji.native;
     setEditedValue(newValue);
     updateCaptionValue(newValue);
     setShowEmojiPicker(false);
@@ -132,19 +135,12 @@ const VideoCaptionComponents = ({
     });
     setShowEmojiPicker(!showEmojiPicker);
   };
-  const opacity = () => {
-    const distance = Math.abs(current - indexValue);
-    return distance === 0
-      ? 1 // Full opacity for the current container
-      : distance <= 2
-      ? 0.6 // Less opacity for nearby containers
-      : 0.2; // Minimal opacity for others
-  };
+
   return (
     <div
       ref={containerRef}
       onClick={() => setCurrentCaption(indexValue)}
-      className={`md:flex hidden flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
+      className={`flex flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
         isActive
           ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
           : current === indexValue
@@ -154,7 +150,11 @@ const VideoCaptionComponents = ({
     >
       <div className="flex items-center justify-between">
         <div
-          className="px-3 pt-1 pb-1 font-medium duration-300 rounded-full"
+          className={`px-3 pt-1 pb-1 font-medium duration-300 rounded-full ${
+            isActive
+              ? "bg-[#ffffff] dark:bg-[#44475AB2]"
+              : "bg-[#F5F5F5] dark:bg-transparent"
+          }`}
           style={{ fontSize: "12px" }}
         >
           {parseFloat(timeStart).toFixed(2)} - {parseFloat(timeEnd).toFixed(2)}
