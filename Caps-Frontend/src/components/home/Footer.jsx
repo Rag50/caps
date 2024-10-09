@@ -28,7 +28,7 @@ export default function Footer() {
       </h1>
 
       <h1 className="lg:hidden text-center text-2xl">
-        Add some AI vibe to your reel
+        Save around hundreds of hours with CapsAI
       </h1>
 
       {/* <div className="flex items-center justify-center space-x-2 p-2  rounded-full">
@@ -78,8 +78,16 @@ export default function Footer() {
           <FaLinkedin />
         </IconButton>
       </div>
+      
+       <div className=" md:hidden justify-center items-center">
+       <h3 className="text-center md:hidden ">Powered by</h3>
+        <img
+          src="https://capsaistore.blob.core.windows.net/capsaiassets/Group 1686554468 1.png"
+          className="w-[250px] h-full m-auto mt-2"
+        />
+      </div>
 
-      <div className="flex justify-center items-center gap-5 mb-5 text-sm font-light">
+      <div className="flex justify-center items-center gap-5 mb-2 text-sm font-light">
         <Link
           href={"/terms-and-conditions"}
           className="hover:text-secondary duration-300"
@@ -98,6 +106,10 @@ export default function Footer() {
         >
           Contact Us
         </a>
+      </div>
+
+      <div className="flex justify-center items-center gap-5 mb-5 text-[12px] text-[#B3B3B3] font-light">
+        Made with love in 🇮🇳 - ©Copyright 2024 Capsai.co
       </div>
     </div>
   );
