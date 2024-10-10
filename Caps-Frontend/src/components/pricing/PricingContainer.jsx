@@ -29,7 +29,7 @@ const PricingContainer = () => {
         )}
         {/* {!user && <div className="md:mt-0 mt-6"></div>} */}
         {!user && (
-          <div className="flex md:mt-0 mt-8">
+          <div className="flex md:mt-0 mt-8 md:mb-[36px] text-[#2c2b30]">
             <span
               className=" text-2xl sm:text-4xl text-center"
               style={{ fontFamily: "Anton" }}

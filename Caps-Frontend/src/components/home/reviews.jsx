@@ -88,7 +88,7 @@ export default function Review() {
   };
 
   return (
-    <div className="md:max-w-6xl max-w-[350px] ">
+    <div className="md:max-w-full max-w-[350px] ">
       <div className="">
         <div
           className="flex overflow-x-auto space-x-6 pb-4 scroll-smooth snap-x snap-mandatory"

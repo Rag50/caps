@@ -170,20 +170,22 @@ const UplooadUi = ({
                 {/* change here */}
                 <div className="overlay-container">
                   <div className="overlay"></div>
-                  <div className="confirmation-dialog  h-[480px] p-6 absolute bg-white dark:!bg-[#1D1C20]">
+                  <div className="confirmation-dialog  p-6 absolute bg-white dark:!bg-[#1D1C20]">
                     <form
                       onSubmit={confirmUpload}
                       className="flex flex-col gap-1 rounded-xl py-1 px-1"
                     >
-                      <div className="w-full">
-                        <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
+                      <div className="w-full mb-[10px]">
+                        <h1 className="text-[#5A5961] dark:text-[#9898A8]">
                           Select Language
                         </h1>
                       </div>
 
-                      <RadioPositionEnd onRadioChange={handleRadioChange} />
+                      <div className="flex flex-col h-[250px]">
+                        <RadioPositionEnd onRadioChange={handleRadioChange} />
+                      </div>
 
-                      <div className=" w-full mt-1">
+                      {/* <div className=" w-full mt-1">
                         <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
                           Subtitle Length
                         </h1>
@@ -202,7 +204,8 @@ const UplooadUi = ({
                             {item}
                           </div>
                         ))}
-                      </div>
+                      </div> */}
+                      <hr class="border-t border-[#E6E6E6] m-4" />
                       <Button
                         name={"Proceed"}
                         onClick={confirmUpload}
