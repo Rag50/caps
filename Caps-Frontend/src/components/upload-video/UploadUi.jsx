@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useEffect } from "react";
 import videoIcon from "../../assets/video/video-icon-black.png";
 import videoIconDark from "./video-icon-dark.svg";
