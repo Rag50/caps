@@ -17,6 +17,7 @@ import ellipseImage from "../assets/home/Group 1686552836 (1).png";
 import Lottie from "react-lottie";
 import animationData from "../assets/exportanimation.json";
 import Image from "next/image";
+import languageSupport from "../assets/home/languageSupport.svg";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
@@ -112,8 +113,14 @@ export default function Home() {
 
       <div className="dark:bg-[#121214]">
         <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
-          <div className="flex flex-col mt-10 py-10 justify-center items-center">
+          <div className="flex flex-col mt-10 py-10 justify-center items-end">
             <LogoListOfCompanys />
+            <Image
+             
+              src={languageSupport}
+              alt="Image"
+              className="md:mr-10 md:w-[316px] md:h-[65px] w-[180px] h-[35px]"
+            />
           </div>
 
           {/* how it works section */}

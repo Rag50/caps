@@ -166,7 +166,9 @@ export default function RootLayout({ children, pageProps }) {
       // Redirect logged-out users to capsai.co
       router.push(`https://capsai.co`);
     }
-  }, []);
+  }, [loggedIn]);
+
+
   return (
     <html lang="en">
       <head>
