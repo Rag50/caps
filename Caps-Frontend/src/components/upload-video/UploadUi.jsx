@@ -47,7 +47,7 @@ const UplooadUi = ({
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   const [styleoption, setstyleoption] = useState(
-    sessionStorage.getItem("styleoption") || optionSubtitle[0]
+    sessionStorage.getItem("optionSubtitle") || optionSubtitle[0]
   );
   const handleFileClick = () => {
     if (!loggedIn) {
