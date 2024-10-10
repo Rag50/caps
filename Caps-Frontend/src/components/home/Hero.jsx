@@ -187,7 +187,7 @@ const Modal = ({ isOpen, onClose, isMobile }) => {
         />
       </div>
       <div
-        className="bg-black rounded-full mt-2 text-white p-3 pr-3 pl-3 text-2xl"
+        className="bg-black rounded-full mt-2 text-white p-3 pr-3 pl-3 text-xl"
         onClick={onClose}
       >
         Close

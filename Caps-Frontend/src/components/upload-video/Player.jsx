@@ -873,7 +873,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                   </div>
                 </div>
                 <div
-                  className=" md:p-4 p-3 overflow-y-scroll dark:bg-[#1D1C20] border border-stone-300 md:dark:border-[#1D1C20] rounded-xl max-h-50 sm:max-h-[564px]  w-[350px] md:w-[360px]"
+                  className=" md:p-4 p-3 overflow-y-scroll dark:bg-[#1D1C20] border border-stone-300 md:dark:border-[#1D1C20] rounded-xl max-h-[200px] sm:max-h-[564px]  w-[350px] md:w-[360px]"
                   style={{
                     scrollbarWidth: "none" /* For Firefox */,
                     msOverflowStyle:

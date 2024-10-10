@@ -1,3 +1,4 @@
+"use client";
 import React, { useContext, useState, useEffect } from "react";
 import axios from "axios";
 import UploadUi from "./UploadUi";
@@ -46,6 +47,7 @@ const UploadSimple = () => {
   };
 
   const handleRadioChange = (value) => {
+    console.log(value);
     setSelectedLan(value);
   };
 
@@ -53,15 +55,16 @@ const UploadSimple = () => {
     if (!file) return;
     setShowConfirmationDialog(false);
     setShowProgressDialog(true);
-
+   
     const formData = new FormData();
     formData.append("video", file);
     formData.append("SelectedLang", selectedLan);
+    console.log(formData)
     if (userData) {
       formData.append("userdata", JSON.stringify(userData));
       formData.append("uid", user?.uid);
     }
-
+    console.log(formData)
     try {
       const response = await axios.post(
         "https://captioncraftbackend.lol/api/process-video",

@@ -157,6 +157,16 @@ export default function RootLayout({ children, pageProps }) {
   //   }
   // }, []);
 
+  //  redirection to loggedIn
+  useEffect(() => {
+    if (loggedIn && window.location.hostname === "capsai.co") {
+      // Redirect logged-in users to app.capsai.co
+      router.push(`https://app.capsai.co/project`);
+    } else if (!loggedIn && window.location.hostname === "app.capsai.co") {
+      // Redirect logged-out users to capsai.co
+      router.push(`https://capsai.co`);
+    }
+  }, []);
   return (
     <html lang="en">
       <head>

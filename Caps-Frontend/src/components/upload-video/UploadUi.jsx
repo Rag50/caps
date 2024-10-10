@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useEffect } from "react";
 import videoIcon from "../../assets/video/video-icon-black.png";
 import videoIconDark from "./video-icon-dark.svg";
@@ -45,9 +46,7 @@ const UplooadUi = ({
   const [getPremium, setgetPremium] = useState(false);
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-  // const [styleoption, setstyleoption] = useState(
-  //   sessionStorage.getItem("styleoption") || optionSubtitle[0]
-  // );
+  const [styleoption, setstyleoption] = useState(optionSubtitle[0]);
   const handleFileClick = () => {
     if (!loggedIn) {
       window.location.href = "/login"; // Adjust the URL based on your routing setup
@@ -116,7 +115,6 @@ const UplooadUi = ({
   };
   const handleOptionSubtitleLength = (item) => {
     setstyleoption(item);
-    sessionStorage.setItem("styleoption", item);
   };
   return (
     <>
@@ -163,7 +161,7 @@ const UplooadUi = ({
                 controls
               >
                 <source src={videoPreview} type="video/mp4" />
-                Your browser does not support the video tag.
+                Your browser does not support the video tag .
               </video>
               {/* </div> */}
             </div>
@@ -172,18 +170,20 @@ const UplooadUi = ({
                 {/* change here */}
                 <div className="overlay-container">
                   <div className="overlay"></div>
-                  <div className="confirmation-dialog  h-[350px] p-6 absolute bg-white dark:!bg-[#1D1C20]">
+                  <div className="confirmation-dialog  p-6 absolute bg-white dark:!bg-[#1D1C20]">
                     <form
                       onSubmit={confirmUpload}
                       className="flex flex-col gap-1 rounded-xl py-1 px-1"
                     >
-                      <div className="w-full">
-                        <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
+                      <div className="w-full mb-[10px]">
+                        <h1 className="text-[#5A5961] dark:text-[#9898A8]">
                           Select Language
                         </h1>
                       </div>
 
-                      <RadioPositionEnd onRadioChange={handleRadioChange} />
+                      <div className="flex flex-col h-[250px]">
+                        <RadioPositionEnd onRadioChange={handleRadioChange} />
+                      </div>
 
                       {/* <div className=" w-full mt-1">
                         <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
@@ -205,6 +205,7 @@ const UplooadUi = ({
                           </div>
                         ))}
                       </div> */}
+                      <hr class="border-t border-[#E6E6E6] m-4" />
                       <Button
                         name={"Proceed"}
                         onClick={confirmUpload}

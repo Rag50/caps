@@ -25,29 +25,50 @@ export default function RadioPositionEnd({ onRadioChange }) {
       name="people"
       defaultValue="Hinglish"
       onChange={handleChange}
+      sx={{
+        position: "relative",
+        "&::after": {
+            content: '""',
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: "40px", // Height of the blur effect at the bottom
+            background: `linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1))`, // White gradient effect
+            filter: "blur(8px)", // Add a blur effect to the gradient
+            pointerEvents: "none", // Ensure it doesn't block scrolling or interaction
+            zIndex: 2, // Ensure it appears above the scrollable content
+          },
+      }}
+
     >
       <List
         sx={{
           maxHeight: 250,
-          overflowY: "auto",
-          overflowX: "none",
+          overflowY: "auto", // Allow vertical scrolling
+          overflowX: "hidden", // Prevent horizontal scrolling
           "--List-gap": "0.5rem",
           "--ListItem-paddingY": "1rem",
           "--ListItem-radius": "8px",
           "--ListItemDecorator-size": "20px",
-          // position: "relative",
-          // "&::after": {
-          //   content: '""',
-          //   position: "absolute",
-          //   bottom: 0,
-          //   left: 0,
-          //   right: 0,
-
-          //   background: `linear-gradient(to bottom, rgba(255, 255, 255, 0), ${
-          //     theme === "dark" ? "#29292B" : "#F9F9F9"
-          //   })`,
-          //   pointerEvents: "none", // Ensure it doesn't block scrolling
-          // },
+          paddingRight: "10px",
+          position: "relative",
+          zIndex: 1,
+          borderBottom: "2px solid", // Add a solid bottom border
+          borderColor: theme === "dark" ? "#29292B" : "#F4F4F4", // Border color based on theme
+         
+          /* Custom scrollbar styles for WebKit-based browsers */
+          "&::-webkit-scrollbar": {
+            width: "6px", // Width of the scrollbar
+            backgroundColor: theme === "dark" ? "#29292B" : "#F4F4F4", // Track color
+          },
+          "&::-webkit-scrollbar-thumb": {
+            backgroundColor: theme === "dark" ? "#505050" : "#C0C0C0", // Thumb color
+            borderRadius: "4px", // Rounded edges on the thumb
+          },
+          "&::-webkit-scrollbar-thumb:hover": {
+            backgroundColor: theme === "dark" ? "#686868" : "#A0A0A0", // Hover effect on the thumb
+          },
         }}
       >
         {languages.map((item, index) => (
@@ -55,8 +76,9 @@ export default function RadioPositionEnd({ onRadioChange }) {
             variant=""
             key={item}
             sx={{
-              backgroundColor: theme === "dark" ? "#29292B" : "#F9F9F9",
+              backgroundColor: theme === "dark" ? "#29292B" : "#F4F4F4",
               fontSize: "10px",
+              borderRadius: "44px",
             }}
           >
             <ListItemDecorator sx={{ marginRight: "0.5rem" }}>
@@ -74,8 +96,8 @@ export default function RadioPositionEnd({ onRadioChange }) {
                     height={19}
                     width={19}
                   />,
-                  <Image src={Usflag} className="w-5" alt="video" />,
-                  <Image src={Inflag} className="w-5" alt="video" />,
+                  <Image src={Usflag} className="w-6" alt="video" />,
+                  <Image src={Inflag} className="w-6" alt="video" />,
                   <h1 className="text-[18px]">🐅</h1>,
                   <h1 className="text-[18px]">🛕</h1>,
                   <h1 className="text-[18px]">🚩</h1>,
@@ -120,12 +142,12 @@ const languages = [
   "Hinglish",
   "English",
   "Hindi",
-  // "Bengali",
-  // "Telugu",
-  // "Marathi",
-  // "Tamil",
-  // "Urdu",
-  // "Gujarati",
-  // "Kannada",
-  // "Punjabi",
+  "Bengali",
+  "Telugu",
+  "Marathi",
+  "Tamil",
+  "Urdu",
+  "Gujarati",
+  "Kannada",
+  "Punjabi",
 ];

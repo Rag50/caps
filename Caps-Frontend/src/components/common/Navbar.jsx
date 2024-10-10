@@ -142,8 +142,8 @@ export default function Navbar() {
         <>
           <Link href="/" className=" hidden md:flex">
             <Image
-              width={150}
-              height={150}
+              width={140}
+              height={140}
               src={theme === "dark" ? logoDark : logo}
               alt="Image"
             />
@@ -209,7 +209,7 @@ export default function Navbar() {
                     />
                   </div>
                   {/* //settheme buttons */}
-                  <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
+                  {/* <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
                     <button
                       className={`p-1 rounded-full  ${
                         theme === "dark" ? "bg-gray-600" : ""
@@ -232,7 +232,7 @@ export default function Navbar() {
                         className="h-6 w-6"
                       />
                     </button>
-                  </div>
+                  </div> */}
                 </div>
                 <BasePopup id={id} open={open} anchor={anchor}>
                   <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
@@ -333,7 +333,7 @@ export default function Navbar() {
                   >
                     {" "}
                   </Button>
-                  <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
+                  {/* <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
                     <button
                       className={`p-1 rounded-full  ${
                         theme === "dark" ? "bg-gray-600" : ""
@@ -356,7 +356,7 @@ export default function Navbar() {
                         className="h-6 w-6"
                       />
                     </button>
-                  </div>
+                  </div> */}
                 </div>
               </>
             )}

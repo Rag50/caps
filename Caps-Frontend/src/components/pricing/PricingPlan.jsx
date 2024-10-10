@@ -236,10 +236,10 @@ const PricingPlan = ({ plandata }) => {
         </div>
       )}
       <div
-        className={` bg-gradient-to-r  from-[#D100D5] via-[#FF9820] to-[#FF371E]
+        className={`bg-gradient-to-r from-[#fec3ff] via-[#fed09c] to-[#f69589]  
             rounded-xl px-[3px] py-[2px] flex relative `}
       >
-        <div className="rounded-xl py-6 px-7 bg-white dark:bg-[#1A191D] flex flex-col gap-5">
+        <div className="rounded-[13px] py-6 px-7 bg-white dark:bg-[#1A191D] flex flex-col gap-5">
           <div className="flex flex-col gap-[17px]">
             <div className="flex flex-col gap-3">
               <div className=" flex flex-col gap-5">
