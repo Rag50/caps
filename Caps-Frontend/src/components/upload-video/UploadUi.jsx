@@ -46,9 +46,7 @@ const UplooadUi = ({
   const [getPremium, setgetPremium] = useState(false);
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-  const [styleoption, setstyleoption] = useState(
-    sessionStorage.getItem("optionSubtitle") || optionSubtitle[0]
-  );
+  const [styleoption, setstyleoption] = useState(optionSubtitle[0]);
   const handleFileClick = () => {
     if (!loggedIn) {
       window.location.href = "/login"; // Adjust the URL based on your routing setup
@@ -117,7 +115,6 @@ const UplooadUi = ({
   };
   const handleOptionSubtitleLength = (item) => {
     setstyleoption(item);
-    sessionStorage.setItem("styleoption", item);
   };
   return (
     <>

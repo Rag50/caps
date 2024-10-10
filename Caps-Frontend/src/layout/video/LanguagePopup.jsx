@@ -29,8 +29,8 @@ export default function RadioPositionEnd({ onRadioChange }) {
       <List
         sx={{
           maxHeight: 250,
-          overflowY: "auto",
-          overflowX: "none",
+          overflowY: "auto", // Allow vertical scrolling
+          overflowX: "hidden", // Prevent horizontal scrolling
           "--List-gap": "0.5rem",
           "--ListItem-paddingY": "1rem",
           "--ListItem-radius": "8px",
@@ -42,11 +42,22 @@ export default function RadioPositionEnd({ onRadioChange }) {
             bottom: 0,
             left: 0,
             right: 0,
-
             background: `linear-gradient(to bottom, rgba(255, 255, 255, 0), ${
               theme === "dark" ? "#29292B" : "#F9F9F9"
             })`,
             pointerEvents: "none", // Ensure it doesn't block scrolling
+          },
+          /* Custom scrollbar styles for WebKit-based browsers */
+          "&::-webkit-scrollbar": {
+            width: "6px", // Width of the scrollbar
+            backgroundColor: theme === "dark" ? "#29292B" : "#F4F4F4", // Track color
+          },
+          "&::-webkit-scrollbar-thumb": {
+            backgroundColor: theme === "dark" ? "#505050" : "#C0C0C0", // Thumb color
+            borderRadius: "4px", // Rounded edges on the thumb
+          },
+          "&::-webkit-scrollbar-thumb:hover": {
+            backgroundColor: theme === "dark" ? "#686868" : "#A0A0A0", // Hover effect on the thumb
           },
         }}
       >
@@ -55,7 +66,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
             variant=""
             key={item}
             sx={{
-              backgroundColor: theme === "dark" ? "#29292B" : "#F9F9F9",
+              backgroundColor: theme === "dark" ? "#29292B" : "#F4F4F4",
               fontSize: "10px",
             }}
           >
