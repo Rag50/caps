@@ -35,19 +35,19 @@ export default function RadioPositionEnd({ onRadioChange }) {
           "--ListItem-paddingY": "1rem",
           "--ListItem-radius": "8px",
           "--ListItemDecorator-size": "20px",
-          // position: "relative",
-          // "&::after": {
-          //   content: '""',
-          //   position: "absolute",
-          //   bottom: 0,
-          //   left: 0,
-          //   right: 0,
+          position: "relative",
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
 
-          //   background: `linear-gradient(to bottom, rgba(255, 255, 255, 0), ${
-          //     theme === "dark" ? "#29292B" : "#F9F9F9"
-          //   })`,
-          //   pointerEvents: "none", // Ensure it doesn't block scrolling
-          // },
+            background: `linear-gradient(to bottom, rgba(255, 255, 255, 0), ${
+              theme === "dark" ? "#29292B" : "#F9F9F9"
+            })`,
+            pointerEvents: "none", // Ensure it doesn't block scrolling
+          },
         }}
       >
         {languages.map((item, index) => (
@@ -120,12 +120,12 @@ const languages = [
   "Hinglish",
   "English",
   "Hindi",
-  // "Bengali",
-  // "Telugu",
-  // "Marathi",
-  // "Tamil",
-  // "Urdu",
-  // "Gujarati",
-  // "Kannada",
-  // "Punjabi",
+  "Bengali",
+  "Telugu",
+  "Marathi",
+  "Tamil",
+  "Urdu",
+  "Gujarati",
+  "Kannada",
+  "Punjabi",
 ];
