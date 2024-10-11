@@ -35,7 +35,7 @@ const Project = ({
       <div className="flex  mt-[8px]  flex-col ">
         <div className="flex flex-row justify-between items-center">
           <div className="text-gray-800 dark:text-white text-[14px]">
-            {`Video ${videoindex+1}`}
+            {`Video ${videoindex + 1}`}
           </div>
           <div className="relative inline-block text-left">
             <button

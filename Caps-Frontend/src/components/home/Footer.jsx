@@ -23,37 +23,9 @@ export default function Footer() {
         <Image width={140} height={140} src={logoDark} alt="Image" />
       </button>
 
-      <h1 className="hidden lg:block text-center text-3xl">
+      <h1 className=" text-center md:text-3xl text-2xl">
         Save around hundreds of hours with CapsAI
       </h1>
-
-      <h1 className="lg:hidden text-center text-2xl">
-        Save around hundreds of hours with CapsAI
-      </h1>
-
-      {/* <div className="flex items-center justify-center space-x-2 p-2  rounded-full">
-        <span className="text-white font-medium cursor-pointer">Preferences</span>
-        <div className="flex items-center space-x-2 bg-black p-1 rounded-full">
-          <button
-            className={`p-2 rounded-full ${theme === 'dark' ? 'bg-gray-600' : ''}`}
-            onClick={() => setTheme('dark')}
-          >
-            <Image src={theme == "light" ? MoonF : Moon} className="h-7 w-7" />
-          </button>
-          <button
-            className={`p-2 rounded-full ${theme === 'light' ? 'bg-gray-600' : ''}`}
-            onClick={() => setTheme('light')}
-          >
-            <Image src={theme == "light" ? SunF : Sun} className="h-7 w-7" />
-          </button>
-          <button
-            className={`p-2 rounded-full ${theme === 'system' ? 'bg-gray-600' : ''}`}
-            onClick={() => setTheme('system')}
-          >
-            <Image src={theme == "light" ? DeskF : Desk} className="h-7 w-7" />
-          </button>
-        </div>
-      </div> */}
 
       <div className="flex justify-center items-center gap-5">
         <IconButton
@@ -124,4 +96,32 @@ function IconButton({ children, onClick }) {
       {children}
     </button>
   );
+}
+
+//theme toggle buttons
+
+{
+  /* <div className="flex items-center justify-center space-x-2 p-2  rounded-full">
+        <span className="text-white font-medium cursor-pointer">Preferences</span>
+        <div className="flex items-center space-x-2 bg-black p-1 rounded-full">
+          <button
+            className={`p-2 rounded-full ${theme === 'dark' ? 'bg-gray-600' : ''}`}
+            onClick={() => setTheme('dark')}
+          >
+            <Image src={theme == "light" ? MoonF : Moon} className="h-7 w-7" />
+          </button>
+          <button
+            className={`p-2 rounded-full ${theme === 'light' ? 'bg-gray-600' : ''}`}
+            onClick={() => setTheme('light')}
+          >
+            <Image src={theme == "light" ? SunF : Sun} className="h-7 w-7" />
+          </button>
+          <button
+            className={`p-2 rounded-full ${theme === 'system' ? 'bg-gray-600' : ''}`}
+            onClick={() => setTheme('system')}
+          >
+            <Image src={theme == "light" ? DeskF : Desk} className="h-7 w-7" />
+          </button>
+        </div>
+      </div> */
 }

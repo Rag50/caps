@@ -20,11 +20,7 @@ import useUserData from "@/hooks/useUserData";
 import { ThemeProvider } from "next-themes";
 import SidebarMenu from "../components/common/SidebarMenu";
 import { useTheme } from "next-themes";
-import logo1 from "../assets/logo1.png";
-import logo from "../assets/logo.svg";
-import logoDark from "../assets/logo-dark.svg";
-import logoutArrow from "../assets/icon/logoutArrow.png";
-import { RxCross1 } from "../components/common/Icons";
+import { isMobile } from "react-device-detect";
 const inter = Inter({ subsets: ["latin"] });
 
 // Removed Export For Using State
@@ -161,12 +157,17 @@ export default function RootLayout({ children, pageProps }) {
   useEffect(() => {
     if (loggedIn && window.location.hostname === "capsai.co") {
       // Redirect logged-in users to app.capsai.co
-      router.push(`https://app.capsai.co/project`);
+      router.push(`https://app.capsai.co/projects`);
     } else if (!loggedIn && window.location.hostname === "app.capsai.co") {
       // Redirect logged-out users to capsai.co
       router.push(`https://capsai.co`);
     }
-  }, []);
+  }, [loggedIn]);
+
+  // List of routes where the navbar should be hidden
+  // const hideNavbarRoutes = ["/projects"]; // Updated to /projects
+  // console.log("router.pathname", pathname);
+  // const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
   return (
     <html lang="en">
       <head>
@@ -236,6 +237,7 @@ export default function RootLayout({ children, pageProps }) {
                 router={router}
               />
               {/* {loggedIn ? <Adpopup /> : <div></div>} */}
+              {/* {!shouldHideNavbar && <Navbar />} */}
               <Navbar />
               <div className="">
                 <div className="w-full h-1px bg-[#29292B]"></div>

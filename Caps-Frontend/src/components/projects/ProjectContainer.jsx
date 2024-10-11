@@ -222,31 +222,6 @@ const ProjectContainer = () => {
 
   return (
     <div className="flex flex-col items-center">
-      {/* {underCons && (
-        <div>
-          <div class="flex justify-center items-center  inset-0 w-full h-full z-50 mt-20 fixed">
-            <div class="inset-0 w-full h-full bg-slate-100 bg-opacity-50 backdrop-blur-lg z-40 mt-20 fixed"></div>
-            <div class="w-[346px] h-[286px] rounded-[14px] bg-white shadow-md  z-50">
-              <div className=" flex flex-col items-center space-y-2">
-                <div className="flex gap-3.5 items-center mt-5 text-sm"></div>
-                <Image src={Illustration} className="w-fit h-28 mx-auto mb-4" />
-                <div className="flex flex-col justify-center items-center text-gray-600">
-                  <p className="text-lg font-medium">
-                    Feature Under Development
-                  </p>
-                  <p className="text-lg font-medium">
-                    will introduce soon!
-                  </p>
-                </div>
-                <Link className="bg-black text-white rounded-full py-3 px-5 text-sm font-bold" href="/upload-video">
-                  ⭐ Meanwhile create video for free
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      )} */}
-
       {userData?.usertype === "free" || userData === null ? (
         <div className="flex items-center gap-2 bg-[#F1F7FF] dark:bg-[#29292B] w-fit mt-[10px] ml-auto mr-auto py-3 px-5 rounded-xl max-w-[92vw]">
           <span>
@@ -267,13 +242,14 @@ const ProjectContainer = () => {
             Your video’s will be stored for 24 hours, download now to keep it
             safe! 📥
           </p>
-        </div>
+        </div>  
       ) : (
         <div className="md:h-[50px] h-[12px]"></div>
       )}
 
       <div className="flex flex-col md:items-start  items-center min-h-full md:mt-5 mt-[16px] sm:ml-[180px] sm:mr-[180px] ">
         <div className="">
+          {/* drag and drop video */}
           {/* search bar  */}
           <div className="flex justify-between items-center min-w-[280px] md:gap-[250px]">
             <div className="flex justify-start sm:justify-start items-center gap-2 ">
@@ -323,7 +299,7 @@ const ProjectContainer = () => {
               </div>
             </div>
 
-            <Link className="w-fit h-fit" href="/upload-video">
+            {/* <Link className="w-fit h-fit" href="/upload-video">
               <div
                 className="hidden md:flex w-[313px] h-[51px] justify-center items-center py-4 px-12 bg-[#1F1F1F] rounded-full "
                 style={
@@ -331,7 +307,7 @@ const ProjectContainer = () => {
                     ? {
                         background: "#FFFFFF08",
                         boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                        border: "1px solid #373739",
+                        border: "1px solid #373739",  
                       }
                     : {
                         background: "#1F1F1F",
@@ -357,7 +333,7 @@ const ProjectContainer = () => {
 
                 <h1 className="text-white ml-2">Upload New Video</h1>
               </div>
-            </Link>
+            </Link> */}
           </div>
           {/* start */}{" "}
           <div className="mt-[10px]">
