@@ -119,7 +119,7 @@ export default function Home() {
              
               src={languageSupport}
               alt="Image"
-              className="md:mr-10 md:w-[316px] md:h-[65px] w-[180px] h-[35px]"
+              className="md:mr-12 mr-4 md:w-[316px] md:h-[65px] w-[180px] h-[35px]"
             />
           </div>
 

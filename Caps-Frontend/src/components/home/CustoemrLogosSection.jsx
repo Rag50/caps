@@ -4,6 +4,7 @@ import Usflag from "../../assets/Usflag.png";
 import blackStar from "../../assets/home/Group 1686552808.png";
 import colorstar from "../../assets/home/Group 1171275365.png";
 import { useTheme } from "next-themes";
+import Marquee from "react-fast-marquee";
 const LanguageOption = ({ icon, text }) => (
   <div className="bg-[#F4F4F4] dark:bg-[#29292B] px-4 py-3 rounded-[12px] flex items-center gap-2">
     <Image src={icon} className="w-5 h-5" alt={`${text} flag`} />
@@ -77,54 +78,20 @@ export default function CustomerLogosSection() {
       </div> */}
 
       <div className="overflow-hidden whitespace-nowrap bg-gradient-to-r bg-transparent from-[#FFF5FF] via-[#E8F4FF] to-[#FFE7E9] py-[10px]">
-        <div className="flex animate-scroll">
-          {languagesWithLogos.map((language) => (
-            <div
-              key={language.name}
-              className="flex flex-row items-center gap-2 text-[20px] font-bold bg-white px-5 py-[10px] mx-4 rounded-md shadow-md"
-            >
-              {/* <img
-                src={language.logo}
-                alt={`${language.name} logo`}
-                className="w-6 h-6"
-              /> */}
-              <span>{language.logo}</span>
-              <span>{language.name}</span>
-            </div>
-          ))}
-          {/* Duplicate the items for continuous scrolling */}
-          {languagesWithLogos.map((language) => (
-            <div
-              key={language.name + "-duplicate"}
-              className="flex flex-row items-center gap-2 text-[20px] font-bold bg-white px-4 py-2 mx-2 rounded-md shadow-md"
-            >
-              {/* <img
-                src={language.logo}
-                alt={`${language.name} logo`}
-                className="w-6 h-6" 
-              /> */}
-              <span>{language.logo}</span>
-              <span>{language.name}</span>
-            </div>
-          ))}
+        <div className="relative overflow-hidden w-full">
+          <Marquee gradientWidth={50}>
+            {languagesWithLogos.map((language) => (
+              <div
+                key={language.name}
+                className="flex flex-row items-center gap-2 md:text-[20px] text-[12px] font-bold bg-white px-5 md:py-[10px] py-2 md:mx-4 mx-2 rounded-md shadow-md"
+              >
+                <span>{language.logo}</span>
+                <span>{language.name}</span>
+              </div>
+            ))}
+          </Marquee>
         </div>
       </div>
-      <style jsx>{`
-        @keyframes scroll {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(
-              -50%
-            ); /* Adjust based on the number of items */
-          }
-        }
-
-        .animate-scroll {
-          animation: scroll 5s linear infinite; /* Adjust duration for speed */
-        }
-      `}</style>
     </div>
   );
 }
