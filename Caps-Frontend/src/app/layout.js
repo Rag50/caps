@@ -162,7 +162,7 @@ export default function RootLayout({ children, pageProps }) {
       // Redirect logged-out users to capsai.co
       router.push(`https://capsai.co`);
     }
-  }, [loggedIn]);
+  }, []);
 
   // List of routes where the navbar should be hidden
   // const hideNavbarRoutes = ["/projects"]; // Updated to /projects
