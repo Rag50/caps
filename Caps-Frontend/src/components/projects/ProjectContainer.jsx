@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Projects from "./Projects";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
-import videoIcon from "../../assets/video/video-icon.png";
+import videoIcon from "../../assets/video/video-icon-black.png";
 import deleteIcon from "../../assets/icon/deleteIcon.png";
 import heroImg from "../../assets/home/heroImage1.png";
 import UseInput from "@/hooks/search";
@@ -21,6 +21,10 @@ import CustomToast from "../editVideo/common/toast";
 import SuccessToast from "../editVideo/common/donetoast";
 import toast from "react-hot-toast";
 import axios from "axios";
+import timeIcon from "../../assets/Vector.png";
+import iIcon from "../../assets/icon/iIcon.png";
+import { IoIosArrowDown } from "react-icons/io";
+import videoIconDark from "../../components/upload-video/video-icon-dark.svg";
 import {
   collection,
   doc,
@@ -37,6 +41,8 @@ import folderIcon from "../../assets/FolderIcon.png";
 import useUserData from "@/hooks/useUserData";
 import { useTheme } from "next-themes";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
+import logoDark from "../../assets/logo-dark.svg";
+import logo from "../../assets/logo.svg";
 const db = getFirestore(app);
 const auth = getAuth(app);
 
@@ -217,45 +223,242 @@ const ProjectContainer = () => {
   };
 
   useEffect(() => {
-    console.log(videos, "user vids");
+    console.log(videos, "user vids ");
   }, [videos]);
+  const menuItems = [
+    { icon: "📁", label: "My Videos", href: "/projects" },
+    // { icon: "📊", label: "Dashboard", href: "/" },
+    { icon: "🎟️", label: "Fuel Mins", href: "/pricing" },
+    // { icon: "🎁", label: "Refer & Earn", href: "/refer" },
+    { icon: "❓", label: "Help", href: "/feedback" },
+  ];
+  const [isDragging, setIsDragging] = useState(false);
 
+  const handleDragEnter = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  };
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+
+    const files = e.dataTransfer.files;
+    if (files && files.length > 0) {
+      console.log("Dropped files:", files);
+      // Handle the uploaded files (e.g., display or upload to server)
+    }
+  };
   return (
-    <div className="flex flex-col items-center">
-      {userData?.usertype === "free" || userData === null ? (
-        <div className="flex items-center gap-2 bg-[#F1F7FF] dark:bg-[#29292B] w-fit mt-[10px] ml-auto mr-auto py-3 px-5 rounded-xl max-w-[92vw]">
-          <span>
-            <svg
-              width="16"
-              height="17"
-              viewBox="0 0 16 17"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M8 0.5C6.41775 0.5 4.87103 0.969192 3.55544 1.84824C2.23985 2.72729 1.21447 3.97672 0.608967 5.43853C0.00346629 6.90034 -0.15496 8.50887 0.153721 10.0607C0.462403 11.6126 1.22433 13.038 2.34315 14.1569C3.46197 15.2757 4.88743 16.0376 6.43928 16.3463C7.99113 16.655 9.59966 16.4965 11.0615 15.891C12.5233 15.2855 13.7727 14.2602 14.6518 12.9446C15.5308 11.629 16 10.0822 16 8.5C16 6.37827 15.1571 4.34344 13.6569 2.84315C12.1566 1.34285 10.1217 0.5 8 0.5ZM8.16667 3.83333C8.36445 3.83333 8.55779 3.89198 8.72224 4.00186C8.88669 4.11174 9.01486 4.26792 9.09055 4.45065C9.16624 4.63338 9.18604 4.83444 9.14745 5.02842C9.10887 5.2224 9.01363 5.40059 8.87378 5.54044C8.73392 5.68029 8.55574 5.77553 8.36176 5.81412C8.16778 5.8527 7.96671 5.8329 7.78399 5.75721C7.60126 5.68152 7.44508 5.55335 7.3352 5.3889C7.22532 5.22445 7.16667 5.03111 7.16667 4.83333C7.16667 4.56812 7.27203 4.31376 7.45956 4.12623C7.6471 3.93869 7.90145 3.83333 8.16667 3.83333ZM9.66667 12.8333H7C6.82319 12.8333 6.65362 12.7631 6.5286 12.6381C6.40357 12.513 6.33334 12.3435 6.33334 12.1667C6.33334 11.9899 6.40357 11.8203 6.5286 11.6953C6.65362 11.5702 6.82319 11.5 7 11.5H7.5C7.5442 11.5 7.5866 11.4824 7.61785 11.4512C7.64911 11.4199 7.66667 11.3775 7.66667 11.3333V8.33333C7.66667 8.28913 7.64911 8.24674 7.61785 8.21548C7.5866 8.18422 7.5442 8.16667 7.5 8.16667H7C6.82319 8.16667 6.65362 8.09643 6.5286 7.9714C6.40357 7.84638 6.33334 7.67681 6.33334 7.5C6.33334 7.32319 6.40357 7.15362 6.5286 7.02859C6.65362 6.90357 6.82319 6.83333 7 6.83333H7.66667C8.02029 6.83333 8.35943 6.97381 8.60948 7.22386C8.85953 7.4739 9 7.81304 9 8.16667V11.3333C9 11.3775 9.01756 11.4199 9.04882 11.4512C9.08007 11.4824 9.12247 11.5 9.16667 11.5H9.66667C9.84348 11.5 10.013 11.5702 10.1381 11.6953C10.2631 11.8203 10.3333 11.9899 10.3333 12.1667C10.3333 12.3435 10.2631 12.513 10.1381 12.6381C10.013 12.7631 9.84348 12.8333 9.66667 12.8333Z"
-                fill="#0A7BFF"
+    <div className="flex flex-row md:items-start md:justify-start justify-center ">
+      <div className="hidden md:block">
+        <div className=" flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-around duration-300 p-5 pl-7 sm:pl-15">
+          <div className="text-black flex justify-between items-center">
+            <Link href="/" className=" ">
+              <Image
+                width={150}
+                height={60}
+                src={theme === "dark" ? logoDark : logo}
+                alt="Image"
               />
-            </svg>
-          </span>
-          <p className="text-[#0A7BFF]">
-            Your video’s will be stored for 24 hours, download now to keep it
-            safe! 📥
-          </p>
-        </div>  
-      ) : (
-        <div className="md:h-[50px] h-[12px]"></div>
-      )}
+            </Link>
+          </div>
+          <div className="flex flex-col">
+            <ul className="py-8">
+              {menuItems.map((item, index) => (
+                <li key={index}>
+                  <Link
+                    href={item.href}
+                    className="flex items-center  mt-2 p-3 hover:text-black hover:font-bold rounded-[8px] text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
+                  >
+                    <span className="mr-3 text-xl">{item.icon}</span>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div
+            className=" w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
+            style={{
+              background:
+                "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
+            }}
+          >
+            <div className="h-full flex flex-col justify-center gap-4  items-start ">
+              {userData && (
+                <div
+                  className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
+                    userData.usertype === "free"
+                      ? "text-[#3FB81B] bg-[#E8FFE7]"
+                      : "bg-[#FFFFFF] text-[#A043E4]"
+                  }`}
+                >
+                  {userData.usertype === "free" ? "Free" : "Premium"}
+                </div>
+              )}
 
-      <div className="flex flex-col md:items-start  items-center min-h-full md:mt-5 mt-[16px] sm:ml-[180px] sm:mr-[180px] ">
-        <div className="">
-          {/* drag and drop video */}
+              <div>
+                <div>
+                  <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
+                    {userData?.videomins ?? 5}
+                  </span>
+                  <span className="text-stone-600 dark:text-[#EDEDED]">
+                    mins remaining
+                  </span>
+                </div>
+
+                {userData?.usertype === "free" ? (
+                  <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                    <div
+                      className={`h-2 rounded-full ${
+                        userData?.videomins <= 2 ? "bg-red-500" : "bg-[#00BE13]"
+                      }`}
+                      style={{
+                        width: `${getBackgroundColor(userData?.videomins)}%`,
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                    <div
+                      className={`h-2 rounded-full ${getBackgroundColor(
+                        userData?.videomins
+                      )}`}
+                      style={{
+                        width: `${getDynamicWidth(userData?.videomins)}%`,
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {userData?.usertype === "free" ? (
+                <>
+                  <div className="bg-[#FFFFFF] p-1 text-[#007BFF] flex gap-1 font-semibold text-[14px]">
+                    <Image src={iIcon} width={20} height={20} />
+                    <span>Never run out of mins switch to Premium</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="bg-[#FFFFFF] p-2 flex gap-2 font-bold">
+                    <Image src={timeIcon} width={24} height={24} />
+                    <span className="text-[#9898A8]">valid till</span>{" "}
+                    <span className="text-[#007BFF]">
+                      {userData?.validity ?? 10}
+                    </span>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-col md:items-start items-center md:justify-start w-full bg-[#F7F7F7]">
+        {/* {userData?.usertype === "free" || userData === null ? (
+          <div className="flex items-center gap-2 bg-[#F1F7FF] dark:bg-[#29292B] w-fit mt-[10px] ml-auto mr-auto py-3 px-5 rounded-xl max-w-[92vw]">
+            <span>
+              <svg
+                width="16"
+                height="17"
+                viewBox="0 0 16 17"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M8 0.5C6.41775 0.5 4.87103 0.969192 3.55544 1.84824C2.23985 2.72729 1.21447 3.97672 0.608967 5.43853C0.00346629 6.90034 -0.15496 8.50887 0.153721 10.0607C0.462403 11.6126 1.22433 13.038 2.34315 14.1569C3.46197 15.2757 4.88743 16.0376 6.43928 16.3463C7.99113 16.655 9.59966 16.4965 11.0615 15.891C12.5233 15.2855 13.7727 14.2602 14.6518 12.9446C15.5308 11.629 16 10.0822 16 8.5C16 6.37827 15.1571 4.34344 13.6569 2.84315C12.1566 1.34285 10.1217 0.5 8 0.5ZM8.16667 3.83333C8.36445 3.83333 8.55779 3.89198 8.72224 4.00186C8.88669 4.11174 9.01486 4.26792 9.09055 4.45065C9.16624 4.63338 9.18604 4.83444 9.14745 5.02842C9.10887 5.2224 9.01363 5.40059 8.87378 5.54044C8.73392 5.68029 8.55574 5.77553 8.36176 5.81412C8.16778 5.8527 7.96671 5.8329 7.78399 5.75721C7.60126 5.68152 7.44508 5.55335 7.3352 5.3889C7.22532 5.22445 7.16667 5.03111 7.16667 4.83333C7.16667 4.56812 7.27203 4.31376 7.45956 4.12623C7.6471 3.93869 7.90145 3.83333 8.16667 3.83333ZM9.66667 12.8333H7C6.82319 12.8333 6.65362 12.7631 6.5286 12.6381C6.40357 12.513 6.33334 12.3435 6.33334 12.1667C6.33334 11.9899 6.40357 11.8203 6.5286 11.6953C6.65362 11.5702 6.82319 11.5 7 11.5H7.5C7.5442 11.5 7.5866 11.4824 7.61785 11.4512C7.64911 11.4199 7.66667 11.3775 7.66667 11.3333V8.33333C7.66667 8.28913 7.64911 8.24674 7.61785 8.21548C7.5866 8.18422 7.5442 8.16667 7.5 8.16667H7C6.82319 8.16667 6.65362 8.09643 6.5286 7.9714C6.40357 7.84638 6.33334 7.67681 6.33334 7.5C6.33334 7.32319 6.40357 7.15362 6.5286 7.02859C6.65362 6.90357 6.82319 6.83333 7 6.83333H7.66667C8.02029 6.83333 8.35943 6.97381 8.60948 7.22386C8.85953 7.4739 9 7.81304 9 8.16667V11.3333C9 11.3775 9.01756 11.4199 9.04882 11.4512C9.08007 11.4824 9.12247 11.5 9.16667 11.5H9.66667C9.84348 11.5 10.013 11.5702 10.1381 11.6953C10.2631 11.8203 10.3333 11.9899 10.3333 12.1667C10.3333 12.3435 10.2631 12.513 10.1381 12.6381C10.013 12.7631 9.84348 12.8333 9.66667 12.8333Z"
+                  fill="#0A7BFF"
+                />
+              </svg>
+            </span>
+            <p className="text-[#0A7BFF]">
+              Your video’s will be stored for 24 hours, download now to keep it
+              safe! 📥
+            </p>
+          </div>
+        ) : (
+          <div className="md:h-[50px] h-[12px]"></div>
+        )} */}
+        <div className="hidden md:block w-full ">
+          <div className="flex flex-row justify-between w-full py-5 px-11 bg-white">
+            <h1 className="text-[20px] font-[#000000]">
+              Hello {userData ? userData.name : "User"}👋🏼,
+            </h1>
+            <div className="flex items-center border rounded-[24px]">
+              {userData ? (
+                <div className="px-1">
+                  <Image
+                    width={25}
+                    height={25}
+                    src={userData.image}
+                    alt="edit"
+                    className="rounded-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div className="font-semibold py-1 px-2 text-white rounded-full">
+                  <h1>C</h1>
+                </div>
+              )}
+              <IoIosArrowDown
+                className=" text-stone-600"
+                // onClick={handleClickLogoutBtn}
+              />
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col md:items-start w-full items-center min-h-full md:mt-5 mt-[16px] md:px-16">
+         
+          <div
+            className={`hidden md:block bg-white rounded-3xl border-2 border-dotted border-gray-300 w-full items-center mb-8 ${
+              isDragging ? "border-blue-500 bg-blue-50" : ""
+            }`}
+            onDragEnter={handleDragEnter}
+            onDragLeave={handleDragLeave}
+            onDragOver={handleDragOver}
+            onDrop={handleDrop}
+          >
+            <div className="text-center py-4 flex flex-col items-center">
+              <div className="mt-4 flex leading-6 text-gray-800 dark:text-white font-semibold">
+                <label htmlFor="video-upload">
+                  <div className="flex items-center justify-center">
+                    <Image
+                      src={theme === "dark" ? videoIconDark : videoIcon}
+                      className="w-8 h-8"
+                      alt="video"
+                    />
+                  </div>
+                  <p className="mt-1 text-sm">
+                    Drag and drop video or{" "}
+                    <span className="text-[#0A7BFF]">browse</span>
+                  </p>
+                </label>
+              </div>
+              <p className="text-[14px] mt-1 text-gray-600 dark:text-[#9898A8]">
+                MP4, MOV formats accepted.
+              </p>
+            </div>
+          </div>
           {/* search bar  */}
-          <div className="flex justify-between items-center min-w-[280px] md:gap-[250px]">
-            <div className="flex justify-start sm:justify-start items-center gap-2 ">
+          <div className="flex justify-between items-center min-w-[280px] w-full ">
+            <div className="flex justify-start w-full  sm:justify-start items-center gap-2 ">
               <input
-                className="md:w-[457px] w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 p-2 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
-                placeholder="Search..."
+                className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 p-2 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
+                placeholder="Search by name"
                 style={
                   theme === "dark"
                     ? {
@@ -268,7 +471,7 @@ const ProjectContainer = () => {
               />
 
               <div
-                className="rounded bg-[#F0F0F0] dark:bg-[#29292B] p-[6px]"
+                className="rounded bg-white dark:bg-[#29292B] p-[6px]"
                 style={
                   theme === "dark"
                     ? { boxShadow: "-13px 8px 18px 0px #FFFFFF29 inset" }
@@ -283,7 +486,7 @@ const ProjectContainer = () => {
                 />
               </div>
               <div
-                className="rounded bg-[#F0F0F0] dark:bg-[#29292B] p-[6px]"
+                className="rounded bg-white dark:bg-[#29292B] p-[6px]"
                 style={
                   theme === "dark"
                     ? { boxShadow: "-13px 8px 18px 0px #FFFFFF29 inset" }
@@ -356,7 +559,7 @@ const ProjectContainer = () => {
                       />
                     </div>
                   ))
-                : videos.map((video, index) => (
+                : videos.slice(0, 5).map((video, index) => (
                     <div key={video.id}>
                       {console.log("project id", video.id)}
                       <Project
@@ -428,12 +631,13 @@ const ProjectContainer = () => {
               </Link>
             </div>
           </div>
+          {/* ENd */}
         </div>
-        {/* ENd */}
+        <div className="h-[230px]"></div>
       </div>
-      <div className="h-[230px]"></div>
     </div>
   );
+
   function formatDate(timestamp) {
     // Convert the seconds to milliseconds and create a new Date object
     const date = new Date(
@@ -451,3 +655,18 @@ const ProjectContainer = () => {
 };
 
 export default ProjectContainer;
+function getBackgroundColor(videomins) {
+  const width = getDynamicWidth(videomins);
+  if (width < 30) return "bg-red-500";
+  return "bg-[#00BE13]";
+}
+function getDynamicWidth(videomins) {
+  const maxMins = 10; // Set the max minutes
+  if (videomins === undefined || videomins <= 0) return 0;
+
+  // Cap the videomins at the maxMins
+  const cappedMins = Math.min(videomins, maxMins);
+
+  // Calculate the width percentage based on the capped videomins
+  return (cappedMins / maxMins) * 100;
+}

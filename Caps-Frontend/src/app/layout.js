@@ -164,10 +164,11 @@ export default function RootLayout({ children, pageProps }) {
     }
   }, []);
 
-  // List of routes where the navbar should be hidden
-  // const hideNavbarRoutes = ["/projects"]; // Updated to /projects
-  // console.log("router.pathname", pathname);
-  // const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
+ 
+  const hideNavbarRoutes = ["/projects"]; // Updated to /projects
+  console.log("router.pathname", pathname);
+  const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
+  
   return (
     <html lang="en">
       <head>
@@ -237,8 +238,8 @@ export default function RootLayout({ children, pageProps }) {
                 router={router}
               />
               {/* {loggedIn ? <Adpopup /> : <div></div>} */}
-              {/* {!shouldHideNavbar && <Navbar />} */}
-              <Navbar />
+              {!shouldHideNavbar && <Navbar />}
+              {/* <Navbar /> */}
               <div className="">
                 <div className="w-full h-1px bg-[#29292B]"></div>
               </div>

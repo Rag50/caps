@@ -83,7 +83,7 @@ export default function CustomerLogosSection() {
             {languagesWithLogos.map((language) => (
               <div
                 key={language.name}
-                className="flex flex-row items-center gap-2 md:text-[20px] text-[12px] font-bold bg-white px-5 md:py-[10px] py-2 md:mx-4 mx-2 rounded-md shadow-md"
+                className="flex flex-row items-center gap-2 md:text-[20px] text-[12px] font-bold bg-white px-5 md:py-[10px] py-2 md:mx-4 mx-2 rounded-lg md:rounded-[12px]"
               >
                 <span>{language.logo}</span>
                 <span>{language.name}</span>
@@ -103,7 +103,7 @@ const languagesWithLogos = [
   },
   {
     name: "English",
-    logo: "🐅",
+    logo: "🇺🇸",
   },
   {
     name: "Hindi",

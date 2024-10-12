@@ -7,7 +7,6 @@ import Image from "next/image";
 import LoginFooter from "../../components/auth/LoginFooter";
 import VideoCaptionComponents from "../../components/editVideo/VideoCaptionComponents";
 import CaptionStack from "../../components/editVideo/VerticalScrollingCards";
-
 import DownloadIconAsset from "../../assets/icon/Download.png";
 import flexi from "../../assets/video/fontsImages/1.png";
 import solar from "../../assets/video/fontsImages/2.png";
@@ -903,7 +902,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                         </div>
                         <div className="ml-2 md:flex hidden">
                           {styleoption === "Position" ? (
-                            <label>
+                            <>
                               <Slider
                                 type="range"
                                 min="30"
@@ -911,21 +910,33 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                                 value={PositionsliderValue}
                                 onChange={(e) => handleSliderChange("y", e)}
                               />
-                            </label>
+                              {/* <SliderNew
+                                value={PositionsliderValue}
+                                onChange={(newValue) =>
+                                  handleSliderChange("y", newValue)
+                                } // Use the new value directly
+                                min={30}
+                                max={100}
+                              /> */}
+                            </>
                           ) : (
-                            <div>
-                              <label>
-                                <Slider
-                                  type="range"
-                                  min="40"
-                                  max="100"
-                                  value={FontSizesliderValue}
-                                  onChange={(e) =>
-                                    handleFontSizeSliderChange(e)
-                                  }
-                                />
-                              </label>
-                            </div>
+                            <>
+                              <Slider
+                                type="range"
+                                min="40"
+                                max="100"
+                                value={FontSizesliderValue}
+                                onChange={(e) => handleFontSizeSliderChange(e)}
+                              />
+                              {/* <SliderNew
+                                value={FontSizesliderValue}
+                                onChange={(newValue) =>
+                                  handleFontSizeSliderChange(newValue)
+                                }
+                                min="40"
+                                max="100"
+                              /> */}
+                            </>
                           )}
                         </div>
 
@@ -964,7 +975,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                       </div>
                       <div className="md:hidden ">
                         {styleoption === "Position" ? (
-                          <label>
+                          <>
                             <Slider
                               type="range"
                               min="30"
@@ -972,19 +983,17 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                               value={PositionsliderValue}
                               onChange={(e) => handleSliderChange("y", e)}
                             />
-                          </label>
+                          </>
                         ) : (
-                          <div>
-                            <label>
-                              <Slider
-                                type="range"
-                                min="40"
-                                max="100"
-                                value={FontSizesliderValue}
-                                onChange={(e) => handleFontSizeSliderChange(e)}
-                              />
-                            </label>
-                          </div>
+                          <>
+                            <Slider
+                              type="range"
+                              min="40"
+                              max="100"
+                              value={FontSizesliderValue}
+                              onChange={(e) => handleFontSizeSliderChange(e)}
+                            />
+                          </>
                         )}
                       </div>
                       <div
@@ -1063,7 +1072,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
               </>
             }
 
-            <div className="h-20"></div>
+            <div className="block sm:hidden h-20"></div>
           </div>{" "}
         </div>
       </div>
@@ -1074,3 +1083,39 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
 export default Player;
 const addOptions = ["Captions", "Style", "Shade"];
 const addoptionsStyle = ["Position", "Font Size"];
+
+const PrettoSlider = styled(Slider)(() => ({
+  color: "#000000",
+  height: 10,
+
+  "& .MuiSlider-track": {
+    border: "none",
+    backgroundColor: "#E8E8E8", // Set a light gray color for the selected track
+  },
+  "& .MuiSlider-thumb": {
+    height: 24,
+    width: 24,
+    backgroundColor: "#fff", // White thumb
+    border: "4px solid #000", // Black border for the thumb
+    borderRadius: "50%", // Make the thumb circular
+    "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
+      boxShadow: "0 0 0 0.3rem rgba(0, 0, 0, 0.3)", // Shadow for focus/hover states
+    },
+    "&::before": {
+      display: "none", // Hide the default browser tooltip
+    },
+  },
+}));
+
+const SliderNew = ({ value, onChange, min, max }) => {
+  return (
+    <PrettoSlider
+      track={false}
+      value={value}
+      min={min}
+      max={max}
+      step={1}
+      onChange={(e, newValue) => onChange(newValue)} // Pass newValue directly
+    />
+  );
+};
