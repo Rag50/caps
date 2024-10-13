@@ -185,12 +185,12 @@ const UplooadUi = ({
                         <RadioPositionEnd onRadioChange={handleRadioChange} />
                       </div>
 
-                      {/* <div className=" w-full mt-1">
+                      <div className=" w-full mt-2">
                         <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
                           Subtitle Length
                         </h1>
                       </div>
-                      <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-between px-2  w-full item-center md:text-[16px] text-[18px]">
+                      <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-full  justify-between px-2  w-full item-center md:text-[16px] text-[16px]">
                         {optionSubtitle.map((item, index) => (
                           <div
                             key={index}
@@ -204,8 +204,8 @@ const UplooadUi = ({
                             {item}
                           </div>
                         ))}
-                      </div> */}
-                      <hr class="border-t border-[#E6E6E6] m-4" />
+                      </div>
+                      <hr class="border border-[#E6E6E6] mx-4 my-3" />
                       <Button
                         name={"Proceed"}
                         onClick={confirmUpload}
