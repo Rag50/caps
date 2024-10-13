@@ -28,19 +28,19 @@ export default function RadioPositionEnd({ onRadioChange }) {
       sx={{
         position: "relative",
         "&::after": {
-            content: '""',
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: "40px", // Height of the blur effect at the bottom
-            background: `linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1))`, // White gradient effect
-            filter: "blur(8px)", // Add a blur effect to the gradient
-            pointerEvents: "none", // Ensure it doesn't block scrolling or interaction
-            zIndex: 2, // Ensure it appears above the scrollable content
-          },
+          content: '""',
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "40px", // Height of the blur effect at the bottom
+          background:
+            "linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1))", // White gradient effect
+          filter: "blur(8px)", // Add a blur effect to the gradient
+          pointerEvents: "none", // Ensure it doesn't block scrolling or interaction
+          zIndex: 2, // Ensure it appears above the scrollable content
+        },
       }}
-
     >
       <List
         sx={{
@@ -56,7 +56,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
           zIndex: 1,
           borderBottom: "2px solid", // Add a solid bottom border
           borderColor: theme === "dark" ? "#29292B" : "#F4F4F4", // Border color based on theme
-         
+
           /* Custom scrollbar styles for WebKit-based browsers */
           "&::-webkit-scrollbar": {
             width: "6px", // Width of the scrollbar
@@ -93,8 +93,8 @@ export default function RadioPositionEnd({ onRadioChange }) {
                         preserveAspectRatio: "xMidYMid slice",
                       },
                     }}
-                    height={19}
-                    width={19}
+                    height={24}
+                    width={24}
                   />,
                   <Image src={Usflag} className="w-6" alt="video" />,
                   <Image src={Inflag} className="w-6" alt="video" />,
@@ -118,6 +118,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
                 flexDirection: "row-reverse",
                 color: theme === "dark" ? "#FFFFFF" : "#000000",
                 fontSize: "18px",
+                fontWeight: "semibold",
               }}
               slotProps={{
                 action: ({ checked }) => ({
