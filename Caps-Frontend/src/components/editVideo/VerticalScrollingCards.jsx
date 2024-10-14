@@ -93,6 +93,7 @@ const CaptionCard = ({
   };
 
   const onEmojiClick = (emojiObject) => {
+    console.log("sdasas")
     const newValue = editedValue + emojiObject.emoji;
     setEditedValue(newValue);
     updateCaptionValue(index, newValue);

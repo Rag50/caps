@@ -196,7 +196,7 @@ const UplooadUi = ({
                           Subtitle Length
                         </h1>
                       </div>
-                      <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-full  justify-between px-2  w-full item-center md:text-[16px] text-[16px]">
+                      <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-full  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
                         {optionSubtitle.map((item, index) => (
                           <div
                             key={index}
@@ -211,7 +211,9 @@ const UplooadUi = ({
                           </div>
                         ))}
                       </div>
-                      <hr class="border-t border-[#E6E6E6]  m-3 " />
+                      <hr class="border-t border-[#E6E6E6] " />
+                      <div className="mt-2"> 
+                    
                       <Button
                         name={"Proceed"}
                         onClick={confirmUpload}
@@ -221,7 +223,9 @@ const UplooadUi = ({
                             ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                             : "bg-black"
                         }
-                      />
+                      />    
+                      </div>
+                      
                     </form>
                   </div>
                 </div>
