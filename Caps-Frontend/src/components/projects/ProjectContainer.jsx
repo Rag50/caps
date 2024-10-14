@@ -439,55 +439,6 @@ const ProjectContainer = () => {
             <BasePopup id={id} open={open} anchor={anchor}>
               <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
                 <div className="border-b border-b-[#F4F4F4] py-1">
-                  <div>
-                    <span className="font-semibold mr-2 text-stone-800 dark:text-stone-100">
-                      {userData ? userData.videomins : 5}
-                    </span>
-                    <span className="text-stone-600 dark:text-stone-300">
-                      mins remaining
-                    </span>
-                  </div>
-
-                  {userData?.usertype === "free" ? (
-                    <div className="w-full bg-[#F4F4F4] rounded-full h-2 m-2">
-                      <div
-                        className={`h-2 rounded-full ${
-                          userData
-                            ? userData.videomins <= 2
-                              ? "bg-red-500"
-                              : "bg-[#00BE13]"
-                            : "bg-[#00BE13]"
-                        }`}
-                        style={{
-                          width: `${
-                            userData
-                              ? userData.videomins === 0
-                                ? 0
-                                : userData.videomins <= 1
-                                ? 33 * userData.videomins
-                                : userData.videomins <= 2
-                                ? 33 + 33 * (userData.videomins - 1)
-                                : 66 + 34 * (userData.videomins - 2)
-                              : 0
-                          }%`,
-                        }}
-                      />
-                    </div>
-                  ) : (
-                    <>
-                      <div className="w-full bg-[#F4F4F4rounded-full h-2 mt-2">
-                        <div
-                          className={`h-2 rounded-full ${getBackgroundColor(
-                            userData?.videomins
-                          )}`}
-                          style={{
-                            width: `${getDynamicWidth(userData?.videomins)}%`,
-                          }}
-                        />
-                      </div>
-                    </>
-                  )}
-
                   {userData?.usertype === "premium" && (
                     <>
                       <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">

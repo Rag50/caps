@@ -170,7 +170,7 @@ const UplooadUi = ({
                 {/* change here */}
                 <div className="overlay-container">
                   <div className="overlay"></div>
-                  <div className="confirmation-dialog  p-6 absolute bg-white dark:!bg-[#1D1C20]">
+                  <div className="confirmation-dialog  px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]">
                     <form
                       onSubmit={confirmUpload}
                       className="flex flex-col gap-1 rounded-xl py-1 px-1"
@@ -205,7 +205,7 @@ const UplooadUi = ({
                           </div>
                         ))}
                       </div>
-                      <hr class="border border-[#E6E6E6] mx-4 my-3" />
+                      <hr class="border-t border-[#E6E6E6] m-4" />
                       <Button
                         name={"Proceed"}
                         onClick={confirmUpload}
