@@ -900,7 +900,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             </div>
                           ))}
                         </div>
-                        <div className="ml-2 md:flex hidden">
+                        <div className="ml-2 md:flex hidden mb-2">
                           {styleoption === "Position" ? (
                             <>
                               <Slider
@@ -909,6 +909,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                                 max="100"
                                 value={PositionsliderValue}
                                 onChange={(e) => handleSliderChange("y", e)}
+                                
                               />
                               {/* <SliderNew
                                 value={PositionsliderValue}
