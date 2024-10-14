@@ -70,7 +70,7 @@ const Slider = styled.input`
   width: 90%;
 `;
 
-const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 ,  isOneword }) => {
+const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [captions, setCaptions] = useState(transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -299,7 +299,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 ,  isOneword }) =>
           save,
           keyS3,
           transcriptions: captionsToSend,
-          isOneword
+          isOneword,
         }
       );
 
@@ -886,7 +886,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 ,  isOneword }) =>
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
-                      <div className="">
+                      <div className="w-full">
                         <div className="md:flex hidden gap-2 ml-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                           {addoptionsStyle.map((item, index) => (
                             <div
@@ -902,7 +902,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 ,  isOneword }) =>
                             </div>
                           ))}
                         </div>
-                        <div className="ml-2 md:flex hidden">
+                        <div className="ml-2 hidden md:block  w-full">
                           {styleoption === "Position" ? (
                             <label>
                               <Slider

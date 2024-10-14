@@ -27,7 +27,7 @@ const UplooadUi = ({
   setShowConfirmationDialog,
   handleRadioChange,
   userData,
-  setisOneword
+  setisOneword,
 }) => {
   const { theme } = useTheme();
 
@@ -201,16 +201,17 @@ const UplooadUi = ({
                           <div
                             key={index}
                             onClick={() => handleOptionSubtitleLength(item)}
-                            className={`rounded-full justify-evenly py-2 items-start ${item === styleoption
+                            className={`rounded-full justify-evenly py-2 items-start ${
+                              item === styleoption
                                 ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-8 rounded-full font-bold text-stone-900 dark:text-white"
                                 : "font-medium  px-8 text-[#5A5961] dark:text-[#9898A8]"
-                              }`}
+                            }`}
                           >
                             {item}
                           </div>
                         ))}
                       </div>
-                      <hr class="border border-[#E6E6E6] mx-4 my-3" />
+                      <hr class="border-t border-[#E6E6E6]  m-3 " />
                       <Button
                         name={"Proceed"}
                         onClick={confirmUpload}
@@ -323,7 +324,7 @@ const UplooadUi = ({
               <label htmlFor="video-upload" className="w-full cursor-pointer">
                 <div
                   className={`flex justify-center rounded-lg h-[355px] border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] w-full sm:m-0 m-5 mobile-only-styles`}
-                // style={(theme === "dark") ? { border: "3.06px solid", borderImageSource: "linear-gradient(180deg, #343236 0%, #38343F 100%)" } : {}}
+                  // style={(theme === "dark") ? { border: "3.06px solid", borderImageSource: "linear-gradient(180deg, #343236 0%, #38343F 100%)" } : {}}
                 >
                   <div className="text-center  flex flex-col items-center">
                     <div className="mt-4 flex leading-6 text-gray-800 dark:text-white font-semibold text-lg sm:text-xl">
