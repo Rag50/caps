@@ -80,7 +80,7 @@ export default function Footer() {
         </a>
       </div>
 
-      <div className="flex justify-center items-center gap-5 mb-5 text-[12px] text-[#B3B3B3] font-light">
+      <div className="flex justify-center items-center gap-5 mb-5 text-[12px] text-[#B3B3B3] font-light ">
         Made with love in 🇮🇳 - ©Copyright 2024 Capsai.co
       </div>
     </div>
