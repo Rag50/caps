@@ -70,7 +70,7 @@ const Slider = styled.input`
   width: 90%;
 `;
 
-const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
+const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 ,  isOneword }) => {
   const [captions, setCaptions] = useState(transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -299,6 +299,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
           save,
           keyS3,
           transcriptions: captionsToSend,
+          isOneword
         }
       );
 
