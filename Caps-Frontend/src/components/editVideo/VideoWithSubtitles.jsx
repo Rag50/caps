@@ -41,6 +41,7 @@ const VideoWithSubtitles = ({
     );
   }
   const handleProgress = ({ playedSeconds }) => {
+    
     updateCurrentSubtitle(playedSeconds);
   };
 

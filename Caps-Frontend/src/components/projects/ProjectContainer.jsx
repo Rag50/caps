@@ -1,5 +1,5 @@
 "use client";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Button from "../common/Button";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,6 +25,7 @@ import timeIcon from "../../assets/Vector.png";
 import iIcon from "../../assets/icon/iIcon.png";
 import { IoIosArrowDown } from "react-icons/io";
 import videoIconDark from "../../components/upload-video/video-icon-dark.svg";
+import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import {
   collection,
   doc,
@@ -43,6 +44,7 @@ import { useTheme } from "next-themes";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
+import arrow from "../../assets/icon/logoutArrow.png";
 const db = getFirestore(app);
 const auth = getAuth(app);
 
@@ -238,18 +240,21 @@ const ProjectContainer = () => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(true);
+    console.log(isDragging);
   };
 
   const handleDragLeave = (e) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
+    console.log(isDragging);
   };
 
   const handleDragOver = (e) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(true);
+    console.log(isDragging);
   };
   const handleDrop = (e) => {
     e.preventDefault();
@@ -257,11 +262,21 @@ const ProjectContainer = () => {
     setIsDragging(false);
 
     const files = e.dataTransfer.files;
-    if (files && files.length > 0) {
-      console.log("Dropped files:", files);
-      // Handle the uploaded files (e.g., display or upload to server)
-    }
+
+    console.log("Dropped files:", files);
   };
+  const [open, setOpen] = useState(false);
+
+  const [anchor, setAnchor] = useState(null);
+  const handleClickLogoutBtn = (event) => {
+    setOpen(!open);
+    setAnchor(event.currentTarget);
+  };
+  const handleLogout = useCallback(() => {
+    deleteCookie("accessToken");
+    signOut(auth);
+  }, []);
+  const id = open ? "simple-popup" : undefined;
   return (
     <div className="flex flex-row md:items-start md:justify-start justify-center ">
       <div className="hidden md:block">
@@ -269,7 +284,7 @@ const ProjectContainer = () => {
           <div className="text-black flex justify-between items-center">
             <Link href="/" className=" ">
               <Image
-                width={150}
+                width={120}
                 height={60}
                 src={theme === "dark" ? logoDark : logo}
                 alt="Image"
@@ -311,7 +326,7 @@ const ProjectContainer = () => {
                 </div>
               )}
 
-              <div>
+              <div className="w-full">
                 <div>
                   <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
                     {userData?.videomins ?? 5}
@@ -348,15 +363,17 @@ const ProjectContainer = () => {
 
               {userData?.usertype === "free" ? (
                 <>
-                  <div className="bg-[#FFFFFF] p-1 text-[#007BFF] flex gap-1 font-semibold text-[14px]">
-                    <Image src={iIcon} width={20} height={20} />
-                    <span>Never run out of mins switch to Premium</span>
+                  <div className="bg-[#FFFFFF] p-3  flex gap-2 item-center justify-center ">
+                    <Image src={iIcon} className="w-[24px] h-[24px] mt-2" />
+                    <span className="text-[#007BFF] flex gap-1 font-semibold text-[14px]">
+                      Never run out of mins switch to Premium
+                    </span>
                   </div>
                 </>
               ) : (
                 <>
                   <div className="bg-[#FFFFFF] p-2 flex gap-2 font-bold">
-                    <Image src={timeIcon} width={24} height={24} />
+                    <Image src={timeIcon} className="w-[24px] h-[24px]" />
                     <span className="text-[#9898A8]">valid till</span>{" "}
                     <span className="text-[#007BFF]">
                       {userData?.validity ?? 10}
@@ -368,7 +385,7 @@ const ProjectContainer = () => {
           </div>
         </div>
       </div>
-      <div className="flex flex-col md:items-start items-center md:justify-start w-full bg-[#F7F7F7]">
+      <div className="flex flex-col md:items-start items-center md:justify-start w-full md:bg-[#F7F7F7] md:p-0 p-2">
         {/* {userData?.usertype === "free" || userData === null ? (
           <div className="flex items-center gap-2 bg-[#F1F7FF] dark:bg-[#29292B] w-fit mt-[10px] ml-auto mr-auto py-3 px-5 rounded-xl max-w-[92vw]">
             <span>
@@ -398,7 +415,7 @@ const ProjectContainer = () => {
             <h1 className="text-[20px] font-[#000000]">
               Hello {userData ? userData.name : "User"}👋🏼,
             </h1>
-            <div className="flex items-center border rounded-[24px]">
+            <div className="flex items-center border rounded-[24px] p-[6px]">
               {userData ? (
                 <div className="px-1">
                   <Image
@@ -416,16 +433,90 @@ const ProjectContainer = () => {
               )}
               <IoIosArrowDown
                 className=" text-stone-600"
-                // onClick={handleClickLogoutBtn}
+                onClick={handleClickLogoutBtn}
               />
             </div>
+            <BasePopup id={id} open={open} anchor={anchor}>
+              <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
+                <div className="border-b border-b-[#F4F4F4] py-1">
+                  <div>
+                    <span className="font-semibold mr-2 text-stone-800 dark:text-stone-100">
+                      {userData ? userData.videomins : 5}
+                    </span>
+                    <span className="text-stone-600 dark:text-stone-300">
+                      mins remaining
+                    </span>
+                  </div>
+
+                  {userData?.usertype === "free" ? (
+                    <div className="w-full bg-[#F4F4F4] rounded-full h-2 m-2">
+                      <div
+                        className={`h-2 rounded-full ${
+                          userData
+                            ? userData.videomins <= 2
+                              ? "bg-red-500"
+                              : "bg-[#00BE13]"
+                            : "bg-[#00BE13]"
+                        }`}
+                        style={{
+                          width: `${
+                            userData
+                              ? userData.videomins === 0
+                                ? 0
+                                : userData.videomins <= 1
+                                ? 33 * userData.videomins
+                                : userData.videomins <= 2
+                                ? 33 + 33 * (userData.videomins - 1)
+                                : 66 + 34 * (userData.videomins - 2)
+                              : 0
+                          }%`,
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    <>
+                      <div className="w-full bg-[#F4F4F4rounded-full h-2 mt-2">
+                        <div
+                          className={`h-2 rounded-full ${getBackgroundColor(
+                            userData?.videomins
+                          )}`}
+                          style={{
+                            width: `${getDynamicWidth(userData?.videomins)}%`,
+                          }}
+                        />
+                      </div>
+                    </>
+                  )}
+
+                  {userData?.usertype === "premium" && (
+                    <>
+                      <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
+                        <span className="text-[#9898A8] ">valid till</span>
+                        {"  "}
+                        <span className="text-[#007BFF]">
+                          {userData ? userData.validity : 10}
+                        </span>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <Link
+                  href="/"
+                  className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
+                  onClick={handleLogout}
+                >
+                  <p>Logout</p>
+                  <Image src={arrow} alt="logout" />
+                </Link>
+              </div>
+            </BasePopup>
           </div>
         </div>
         <div className="flex flex-col md:items-start w-full items-center min-h-full md:mt-5 mt-[16px] md:px-16">
-         
           <div
             className={`hidden md:block bg-white rounded-3xl border-2 border-dotted border-gray-300 w-full items-center mb-8 ${
-              isDragging ? "border-blue-500 bg-blue-50" : ""
+              isDragging ? "border-blue bg-blue-50" : ""
             }`}
             onDragEnter={handleDragEnter}
             onDragLeave={handleDragLeave}
@@ -442,14 +533,14 @@ const ProjectContainer = () => {
                       alt="video"
                     />
                   </div>
-                  <p className="mt-1 text-sm">
+                  <p className="mt-1 text-[16px]">
                     Drag and drop video or{" "}
                     <span className="text-[#0A7BFF]">browse</span>
                   </p>
                 </label>
               </div>
               <p className="text-[14px] mt-1 text-gray-600 dark:text-[#9898A8]">
-                MP4, MOV formats accepted.
+                9:16 & MP4,MOV formats accepted
               </p>
             </div>
           </div>

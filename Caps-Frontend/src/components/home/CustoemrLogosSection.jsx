@@ -85,7 +85,27 @@ export default function CustomerLogosSection() {
                 key={language.name}
                 className="flex flex-row items-center gap-2 md:text-[20px] text-[12px] font-bold bg-white px-5 md:py-[10px] py-2 md:mx-4 mx-2 rounded-lg md:rounded-[12px]"
               >
-                <span>{language.logo}</span>
+                {language.isMultipleImages ? (
+                  // For Hinglish, display multiple images
+                  <div className="flex flex-row gap-1">
+                    {language.logo.map((imgSrc, index) => (
+                      <div key={index} className="flex items-center">
+                        <Image src={imgSrc} className="w-6 h-6" />
+                        {index < language.logo.length - 1 && <span>+</span>}
+                      </div>
+                    ))}
+                  </div>
+                ) : language.isImage ? (
+                  // For single-image languages (English, Hindi)
+                  <Image
+                    src={language.logo}
+                    alt={language.name}
+                    className="w-6 h-6"
+                  />
+                ) : (
+                  // For languages with emoji logos
+                  <span>{language.logo}</span>
+                )}
                 <span>{language.name}</span>
               </div>
             ))}
@@ -99,15 +119,18 @@ export default function CustomerLogosSection() {
 const languagesWithLogos = [
   {
     name: "Hinglish",
-    logo: "🐅",
+    logo: [Usflag, Inflag],
+    isMultipleImages: true,
   },
   {
     name: "English",
-    logo: "🇺🇸",
+    logo: Usflag,
+    isImage: true,
   },
   {
     name: "Hindi",
-    logo: "🐅",
+    logo: Inflag,
+    isImage: true,
   },
   {
     name: "Bengali",

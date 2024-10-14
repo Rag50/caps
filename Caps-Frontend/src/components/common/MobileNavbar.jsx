@@ -130,7 +130,7 @@ const MobileNavbar = ({
               </div>
             )}
 
-            <div>
+            <div className="w-full">
               <div>
                 <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
                   {userData?.videomins ?? 5}

@@ -36,7 +36,7 @@ import { sidebarContext } from "@/app/layout";
 import DownloadIconAsset from "../../assets/icon/Download.png";
 import useAppStore from "@/store";
 import VideoCaptionComponents from "./VideoCaptionComponents";
-import CaptionStack from "./VerticalScrollingCards"
+import CaptionStack from "./VerticalScrollingCards";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
@@ -592,7 +592,7 @@ const EditVideoPlayer = ({ videoData }) => {
                     </div>
                   ) : (
                     <>
-                      {/* <div className="overflow-y-auto max-h-[300px]"></div>
+                      <div className="overflow-y-auto max-h-[300px]"></div>
                       {captions?.map((caption, index) => (
                         <VideoCaptionComponents
                           key={index}
@@ -606,8 +606,8 @@ const EditVideoPlayer = ({ videoData }) => {
                           currentTime={currentTime}
                         />
                       ))}
-                      <div /> */}
-                      <div className="h-[200px]">
+                      <div />
+                      {/* <div className="h-[200px]">
                         <CaptionStack
                           captions={captions}
                           currentCaptionIndex={currentCaption}
@@ -620,7 +620,7 @@ const EditVideoPlayer = ({ videoData }) => {
                           }}
                           currentTime={currentTime}
                         />
-                      </div>
+                      </div> */}
                     </>
                   )}
                 </div>
