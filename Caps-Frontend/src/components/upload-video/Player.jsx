@@ -69,7 +69,7 @@ const Slider = styled.input`
   width: 90%;
 `;
 
-const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
+const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [captions, setCaptions] = useState(transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -186,7 +186,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
   const [showfreepopup, setshowfreepopup] = useState(false);
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showRefresh, setshowRefresh] = useState(false);
-
+  const [ispremium, setIspremium] = useState(false);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
     const scaleMax = isMobile ? 280 : 400;
@@ -298,6 +298,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
           save,
           keyS3,
           transcriptions: captionsToSend,
+          isOneword,
         }
       );
 
@@ -478,6 +479,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
     }
   };
   useEffect(() => {
+    if (userData) {
+      if (userData.usertype == "premium") {
+        setIspremium(true);
+      }
+    }
+
     if (showExportpopup) {
       document.body.style.overflow = "hidden";
     } else {
@@ -589,8 +596,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                 </div>
                 <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
                   <div className="flex flex-col justify-center dark:text-[#DEDEE0] items-center self-stretch w-full min-h-[73px] text-[#757575]">
-                    Your video will be stored for 24 hours in your folders so
-                    you can make any edits later.
+                    Your video will be stored for{" "}
+                    {ispremium ? "24 hours" : "07 days"} in your folders so you
+                    can make any edits later.
                   </div>
                 </div>
                 <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
@@ -884,7 +892,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                   {videoOptionSession === "Style" ? (
                     <>
                       {/* for desktopview */}
-                      <div className="">
+                      <div className="w-full">
                         <div className="md:flex hidden gap-2 ml-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                           {addoptionsStyle.map((item, index) => (
                             <div
@@ -900,7 +908,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                             </div>
                           ))}
                         </div>
-                        <div className="ml-2 md:flex hidden mb-2">
+                        <div className="ml-2 hidden md:block  w-full mb-2">
                           {styleoption === "Position" ? (
                             <>
                               <Slider
@@ -909,7 +917,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
                                 max="100"
                                 value={PositionsliderValue}
                                 onChange={(e) => handleSliderChange("y", e)}
-                                
                               />
                               {/* <SliderNew
                                 value={PositionsliderValue}
@@ -1073,7 +1080,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3 }) => {
               </>
             }
 
-            <div className="block sm:hidden h-20"></div>
+            <div className="md:h-20"></div>
           </div>{" "}
         </div>
       </div>

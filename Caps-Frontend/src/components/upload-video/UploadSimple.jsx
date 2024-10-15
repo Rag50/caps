@@ -27,6 +27,7 @@ const UploadSimple = () => {
   const [keys3, setKeys3] = useState(null);
   const [showUploadError, setShowUploadError] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
+  const [isOneword, setisOneword] = useState(true);
   const { user } = useContext(sidebarContext);
   const { userData } = useUserData(user?.uid);
   const { theme } = useTheme();
@@ -55,10 +56,11 @@ const UploadSimple = () => {
     if (!file) return;
     setShowConfirmationDialog(false);
     setShowProgressDialog(true);
-   
+
     const formData = new FormData();
     formData.append("video", file);
     formData.append("SelectedLang", selectedLan);
+    formData.append("WordLimit", isOneword);
     console.log(formData)
     if (userData) {
       formData.append("userdata", JSON.stringify(userData));
@@ -96,13 +98,13 @@ const UploadSimple = () => {
     setShowUploadError(false);
     sessionStorage.removeItem("video");
   };
-  
+
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
     const isFacebook = userAgent.includes("FB");
     const isEdge = userAgent.includes("Edg"); // Check for Edge browser
-    if (/android/i.test(userAgent) && (isInstagram || isFacebook )) {
+    if (/android/i.test(userAgent) && (isInstagram || isFacebook)) {
       // Create a download link and auto-click
       setShowBottomSheet(true);
       return;
@@ -154,6 +156,7 @@ const UploadSimple = () => {
           srt={srt}
           raw={raw}
           keyS3={keys3}
+          isOneword={isOneword}
         />
       ) : (
         <UploadUi
@@ -169,6 +172,7 @@ const UploadSimple = () => {
           setShowProgressDialog={setShowProgressDialog}
           handleRadioChange={handleRadioChange}
           userData={userData}
+          setisOneword={setisOneword}
         />
       )}
     </div>

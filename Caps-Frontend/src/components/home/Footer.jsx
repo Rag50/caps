@@ -216,3 +216,31 @@ function IconButton({ children, onClick }) {
         </div>
       </div> */
 }
+
+//theme toggle buttons
+
+{
+  /* <div className="flex items-center justify-center space-x-2 p-2  rounded-full">
+        <span className="text-white font-medium cursor-pointer">Preferences</span>
+        <div className="flex items-center space-x-2 bg-black p-1 rounded-full">
+          <button
+            className={`p-2 rounded-full ${theme === 'dark' ? 'bg-gray-600' : ''}`}
+            onClick={() => setTheme('dark')}
+          >
+            <Image src={theme == "light" ? MoonF : Moon} className="h-7 w-7" />
+          </button>
+          <button
+            className={`p-2 rounded-full ${theme === 'light' ? 'bg-gray-600' : ''}`}
+            onClick={() => setTheme('light')}
+          >
+            <Image src={theme == "light" ? SunF : Sun} className="h-7 w-7" />
+          </button>
+          <button
+            className={`p-2 rounded-full ${theme === 'system' ? 'bg-gray-600' : ''}`}
+            onClick={() => setTheme('system')}
+          >
+            <Image src={theme == "light" ? DeskF : Desk} className="h-7 w-7" />
+          </button>
+        </div>
+      </div> */
+}

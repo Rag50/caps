@@ -10,7 +10,7 @@ import editDark from "../../assets/icon/editdark.svg";
 import emojiDark from "../../assets/icon/emojidark.svg";
 import editHoverDark from "../../assets/icon/edithoverdark.svg";
 import emojiHoverDark from "../../assets/icon/emojihoverdark.svg";
-import EmojiPicker from "emoji-picker-react";
+import Picker from "emoji-picker-react";
 import { IoClose } from "react-icons/io5";
 import ReactDOM from "react-dom";
 import { useIsMobile } from "@/hooks/useMediaQuery";
@@ -50,13 +50,12 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
         <IoClose />
       </button>
       <Picker
-        data={data}
-        onEmojiSelect={onEmojiClick}
+        onEmojiClick={onEmojiClick}
+        height={isMobile ? 350 : 450}
+        width={isMobile ? 250 : 350}
+        searchDisabled={true}
+        emojiStyle="Apple"
         theme={theme === "dark" ? "dark" : "light"}
-        set="google"
-        previewPosition="none"
-        skinTonePosition="none"
-        maxFrequentRows={0}
       />
     </div>,
     document.body // Render in body to avoid DOM hierarchy issues
@@ -119,8 +118,8 @@ const VideoCaptionComponents = ({
   };
 
   // Function to handle emoji click
-  const onEmojiClick = (emoji) => {
-    const newValue = editedValue + emoji.native;
+  const onEmojiClick = (emojiObject) => {
+    const newValue = editedValue + emojiObject.emoji;
     setEditedValue(newValue);
     updateCaptionValue(newValue);
     setShowEmojiPicker(false);
