@@ -140,7 +140,7 @@ export default function ProjectContainer() {
 
   const renderSidebar = () => (
     <div className="hidden md:block">
-      <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-around duration-300 p-5 pl-7 sm:pl-15">
+      <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-between duration-300 p-5 pl-7 sm:pl-15">
         <div className="text-black flex justify-between items-center">
           <Link href="/" className="">
             <Image
@@ -396,7 +396,7 @@ export default function ProjectContainer() {
         <div>
           <h2 className="text-xl font-semibold mb-4">Previous Edits</h2>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-6">
-            {showSkeleton ? renderSkeletons(5) : renderVideos(videos.slice(5))}
+            {showSkeleton ? renderSkeletons(5) : renderVideos(videos.slice(5,10))}
           </div>
         </div>
       )}
