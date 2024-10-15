@@ -187,7 +187,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [showfreepopup, setshowfreepopup] = useState(false);
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showRefresh, setshowRefresh] = useState(false);
-  const [ispremium, setIspremium] =useState(false);
+  const [ispremium, setIspremium] = useState(false);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
     const scaleMax = isMobile ? 280 : 400;
@@ -480,10 +480,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   };
   useEffect(() => {
-    if(userData.usertype == "premium"){
-      setIspremium(true)
+    if (userData) {
+      if (userData.usertype == "premium") {
+        setIspremium(true);
+      }
     }
-   
+
     if (showExportpopup) {
       document.body.style.overflow = "hidden";
     } else {
@@ -595,8 +597,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 </div>
                 <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
                   <div className="flex flex-col justify-center dark:text-[#DEDEE0] items-center self-stretch w-full min-h-[73px] text-[#757575]">
-                    Your video will be stored for {ispremium ? "24 hours" : "07 days"} in your folders so
-                    you can make any edits later.
+                    Your video will be stored for{" "}
+                    {ispremium ? "24 hours" : "07 days"} in your folders so you
+                    can make any edits later.
                   </div>
                 </div>
                 <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
