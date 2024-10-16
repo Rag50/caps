@@ -66,7 +66,7 @@ function EditVideo() {
     <>
       <div>
         {loading ? (
-          <>
+          <div className="hidden md:flex">
             <div className="flex gap-4 justify-center mt-10">
               <Skeleton
                 variant="rounded"
@@ -131,6 +131,32 @@ function EditVideo() {
                 }}
               />
             </div>
+            <div className="md:hidden flex flex-col">
+              <Skeleton
+                variant="rounded"
+                width={300}
+                height={200}
+                className="rounded-xl"
+                sx={{
+                  background:
+                    theme === "dark"
+                      ? "linear-gradient(270.3deg, #384DA2FF 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
+                      : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                }}
+              />
+              <Skeleton
+                variant="rounded"
+                width={300}
+                height={100}
+                className="rounded-xl"
+                sx={{
+                  background:
+                    theme === "dark"
+                      ? "linear-gradient(270.3deg, #466BFFFF 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
+                      : "linear-gradient(270.3deg, #1A43E8FF 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                }}
+              />
+            </div>
             <div className="hidden sm:flex justify-center items-center place-items-end h-full mt-5 sm:mt-12 mb-5 gap-5 text-sm font-light">
               <Link
                 href={"/terms-and-conditions"}
@@ -146,7 +172,7 @@ function EditVideo() {
                 Privacy Policy
               </Link>
             </div>
-          </>
+          </div>
         ) : error ? (
           <p>{error}</p> // Show error if any
         ) : videoData ? (
