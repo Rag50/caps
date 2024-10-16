@@ -140,7 +140,7 @@ export default function ProjectContainer() {
 
   const downloadVideo = useCallback(
     async (videoId) => {
-      console.log(videoId)
+      console.log(videoId);
       try {
         const userRef = doc(db, "users", user.uid);
         const videoDocRef = doc(userRef, "videos", videoId);
@@ -148,7 +148,6 @@ export default function ProjectContainer() {
 
         if (videoDoc.exists()) {
           setVideoData(videoDoc.data());
-        
         } else {
           console.log("Video not found");
         }
@@ -156,12 +155,10 @@ export default function ProjectContainer() {
         console.error("Error fetching video data: ", err);
         console.log("Failed to fetch video data");
       }
-
-      
     },
     [user]
   );
-  
+
   const renderSidebar = () => (
     <div className="hidden md:block">
       <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-between duration-300 p-5 pl-7 sm:pl-15">
@@ -254,15 +251,19 @@ export default function ProjectContainer() {
 
   const renderUserTypeInfo = () =>
     userData?.usertype === "free" ? (
-      <div className="bg-[#FFFFFF] p-3 flex gap-2 item-center justify-center">
-        <Image src={iIcon} className="w-[24px] h-[24px] mt-2" alt="Info Icon" />
+      <div className="bg-[#FFFFFF] p-3 flex gap-2 item-center justify-center w-full rounded-lg">
+        <Image src={iIcon} className="w-[20px] h-[20px] mt-2" alt="Info Icon" />
         <span className="text-[#007BFF] flex gap-1 font-semibold text-[14px]">
           Never run out of mins switch to Premium
         </span>
       </div>
     ) : (
-      <div className="bg-[#FFFFFF] p-2 flex gap-2 font-bold">
-        <Image src={timeIcon} className="w-[24px] h-[24px]" alt="Time Icon" />
+      <div className="bg-[#FFFFFF] p-2 flex gap-2 font-bold w-full rounded-lg">
+        <Image
+          src={timeIcon}
+          className="w-[20px] h-[20px] mt-1"
+          alt="Time Icon"
+        />
         <span className="text-[#9898A8]">valid till</span>{" "}
         <span className="text-[#007BFF]">{userData?.validity ?? 10}</span>
       </div>
@@ -360,56 +361,91 @@ export default function ProjectContainer() {
 
   const renderSearchBar = () => (
     <div className="flex justify-between items-center min-w-[280px] w-full">
-      <div className="flex justify-start w-full sm:justify-start items-center gap-2">
-        <input
-          className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 p-2 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
-          placeholder="Search by name"
-          style={
-            theme === "dark"
-              ? {
-                  border: "1px solid",
-                  borderImageSource:
-                    "linear-gradient(180deg, #343236 0%, #38343F 100%)",
-                }
-              : { border: "1px solid #D4D4D4" }
-          }
-        />
-        <div
-          className="rounded bg-white dark:bg-[#29292B] p-[6px]"
-          style={
-            theme === "dark"
-              ? { boxShadow: "-13px 8px 18px 0px #FFFFFF29 inset" }
-              : {}
-          }
-        >
-          <Image
-            className="w-10 md:w-8 p-1"
-            src={serachIcon}
-            alt="search"
-            style={theme === "dark" ? { filter: "invert(1)" } : {}}
+      <div className="flex justify-between w-full sm:justify-between items-center gap-2">
+        <div className="flex w-full gap-2">
+          <input
+            className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 p-2 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
+            placeholder="Search by name"
+            style={
+              theme === "dark"
+                ? {
+                    border: "1px solid",
+                    borderImageSource:
+                      "linear-gradient(180deg, #343236 0%, #38343F 100%)",
+                  }
+                : { border: "1px solid #D4D4D4" }
+            }
           />
+          <div
+            className="rounded-lg bg-white justify-center items-center dark:bg-[#29292B] p-[6px]"
+            style={
+              theme === "dark"
+                ? { boxShadow: "-13px 8px 18px 0px #FFFFFF29 inset" }
+                : {}
+            }
+          >
+            <Image
+              className="w-10 md:w-8 h-full p-1"
+              src={serachIcon}
+              alt="search"
+              style={theme === "dark" ? { filter: "invert(1)" } : {}}
+            />
+          </div>
+          <div
+            className="rounded-lg bg-white dark:bg-[#29292B] p-[6px]"
+            style={
+              theme === "dark"
+                ? { boxShadow: "-13px  8px 18px 0px #FFFFFF29 inset" }
+                : {}
+            }
+          >
+            <Image
+              className="w-10 md:w-8 h-full p-1"
+              src={filterIcons}
+              alt="filter"
+              style={theme === "dark" ? { filter: "invert(1)" } : {}}
+            />
+          </div>
         </div>
-        <div
-          className="rounded bg-white dark:bg-[#29292B] p-[6px]"
-          style={
-            theme === "dark"
-              ? { boxShadow: "-13px  8px 18px 0px #FFFFFF29 inset" }
-              : {}
-          }
-        >
-          <Image
-            className="w-10 md:w-8 p-1"
-            src={filterIcons}
-            alt="filter"
-            style={theme === "dark" ? { filter: "invert(1)" } : {}}
-          />
-        </div>
+        <Link className="w-fit h-fit hidden md:flex ml-20" href="/upload-video">
+          <div
+            className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
+            style={
+              theme === "dark"
+                ? {
+                    background: "#FFFFFF08",
+                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                    border: "1px solid #373739",
+                  }
+                : {
+                    background: "#1F1F1F",
+                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                  }
+            }
+          >
+            <div>
+              <Lottie
+                options={{
+                  loop: true,
+                  autoplay: true,
+                  animationData: animationData,
+                  rendererSettings: {
+                    preserveAspectRatio: "xMidYMid slice",
+                  },
+                }}
+                height={24}
+                width={24}
+              />
+            </div>
+            <h1 className="text-white ml-2">Upload New video</h1>
+          </div>
+        </Link>
       </div>
     </div>
   );
 
   const renderVideoGrid = () => (
-    <div className="space-y-8">
+    <div className="space-y-8 w-full">
       <div>
         <h2 className="text-xl font-semibold mb-4">Latest Edits</h2>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-6">
@@ -517,10 +553,10 @@ export default function ProjectContainer() {
       {renderSidebar()}
       <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full md:p-0 p-2">
         {renderHeader()}
-        <div className="flex flex-col md:items-start w-full items-center min-h-full md:mt-5 mt-[16px] md:px-16">
-          {renderDragDropArea()}
+        <div className="flex flex-col md:items-start w-full items-center min-h-full md:mt-5 mt-[16px] md:px-11">
+          {/* {renderDragDropArea()} */}
           {renderSearchBar()}
-          <div className="mt-[10px] ">
+          <div className="mt-[20px] ">
             {/* <h1 className="font-semibold pt-[20px]">Latest Edits</h1> */}
             {renderVideoGrid()}
           </div>

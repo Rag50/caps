@@ -245,7 +245,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           sendWelcomeEmail(user.displayName, user.email);
         }
       } catch (error) {
-        console.error("Error signing up with Google: ", error );
+        console.error("Error signing up with Google: ", error);
         return;
       }
     }
