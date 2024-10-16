@@ -39,9 +39,21 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 const menuItems = [
-  { icon: "📁", label: "My Videos", href: "/projects" },
-  { icon: "🎟️", label: "Fuel Mins", href: "/pricing" },
-  { icon: "❓", label: "Help", href: "/feedback" },
+  {
+    icon: "https://capsaistore.blob.core.windows.net/capsaiassets/folderIcon.png",
+    label: "My Videos",
+    href: "/projects",
+  },
+  {
+    icon: "https://capsaistore.blob.core.windows.net/capsaiassets/fuelMinIcon.png",
+    label: "Fuel Mins",
+    href: "/pricing",
+  },
+  {
+    icon: "https://capsaistore.blob.core.windows.net/capsaiassets/helpIcon.png",
+    label: "Help",
+    href: "/feedback",
+  },
 ];
 
 export default function ProjectContainer() {
@@ -161,31 +173,40 @@ export default function ProjectContainer() {
 
   const renderSidebar = () => (
     <div className="hidden md:block">
-      <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-between duration-300 p-5 pl-7 sm:pl-15">
-        <div className="text-black flex justify-between items-center">
-          <Link href="/" className="">
-            <Image
-              width={120}
-              height={60}
-              src={theme === "dark" ? logoDark : logo}
-              alt="Logo"
-            />
-          </Link>
-        </div>
-        <div className="flex flex-col">
-          <ul className="py-8">
-            {menuItems.map((item, index) => (
-              <li key={index}>
-                <Link
-                  href={item.href}
-                  className="flex items-center mt-2 p-3 hover:text-black hover:font-bold rounded-[8px] text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
-                >
-                  <span className="mr-3 text-xl">{item.icon}</span>
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-between p-5 pl-7 sm:pl-15">
+        <div className="">
+          <div className="text-black flex justify-between items-center">
+            <Link href="/" className="">
+              <Image
+                width={120}
+                height={60}
+                src={theme === "dark" ? logoDark : logo}
+                alt="Logo"
+              />
+            </Link>
+          </div>
+          <div className="flex flex-col mt-[64px]">
+            <ul className="">
+              {menuItems.map((item, index) => (
+                <li key={index}>
+                  <Link
+                    href={item.href}
+                    className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
+                  >
+                    {item.icon && (
+                      <Image
+                        src={item.icon}
+                        alt="Item Icon"
+                        width={24} // Replace with your desired width
+                        height={24} // Replace with your desired height
+                      />
+                    )}
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         {renderUserInfo()}
       </div>
@@ -229,13 +250,13 @@ export default function ProjectContainer() {
   );
 
   const renderProgressBar = () => (
-    <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+    <div className="w-full bg-[#C9E3CB] rounded-full h-2 mt-2">
       <div
         className={`h-2 rounded-full ${
           userData?.usertype === "free"
             ? userData?.videomins <= 2
               ? "bg-red-500"
-              : "bg-[#00BE13]"
+              : "bg-[#2E7D32]"
             : getBackgroundColor(userData?.videomins)
         }`}
         style={{
@@ -258,21 +279,21 @@ export default function ProjectContainer() {
         </span>
       </div>
     ) : (
-      <div className="bg-[#FFFFFF] p-2 flex gap-2 font-bold w-full rounded-lg">
+      <div className="bg-[#FFFFFF] p-3 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
         <Image
           src={timeIcon}
           className="w-[20px] h-[20px] mt-1"
           alt="Time Icon"
         />
-        <span className="text-[#9898A8]">valid till</span>{" "}
-        <span className="text-[#007BFF]">{userData?.validity ?? 10}</span>
+        <span className="text-[#9898A8] mt-1">valid till</span>{" "}
+        <span className="text-[#007BFF]  mt-1">{userData?.validity ?? 10}</span>
       </div>
     );
 
   const renderHeader = () => (
     <div className="hidden md:block w-full">
-      <div className="flex flex-row justify-between w-full py-5 px-11 bg-white">
-        <h1 className="text-[20px] font-[#000000]">
+      <div className="flex flex-row justify-between w-full py-4 px-11 bg-white item-center">
+        <h1 className="text-[20px] font-[#000000] text-center item-center p-1">
           Hello {userData ? userData.name : "User"}👋🏼,
         </h1>
         <div className="flex items-center border rounded-[24px] p-[6px]">
@@ -364,7 +385,7 @@ export default function ProjectContainer() {
       <div className="flex justify-between w-full sm:justify-between items-center gap-2">
         <div className="flex w-full gap-2">
           <input
-            className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 p-2 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
+            className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 py-2 px-6 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
             placeholder="Search by name"
             style={
               theme === "dark"
@@ -445,14 +466,14 @@ export default function ProjectContainer() {
   );
 
   const renderVideoGrid = () => (
-    <div className="space-y-8 w-full">
+    <div className="space-y-8 w-full p-2">
       <div>
         <h2 className="text-xl font-semibold mb-4">Latest Edits</h2>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-6">
-          {showSkeleton ? renderSkeletons(5) : renderVideos(videos.slice(0, 5))}
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-6 overflow-y-auto h-full">
+          {showSkeleton ? renderSkeletons(5) : renderVideos(videos)}
         </div>
       </div>
-      {videos.length > 5 && (
+      {/* {videos.length > 5 && (
         <div>
           <h2 className="text-xl font-semibold mb-4">Previous Edits</h2>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-6">
@@ -461,7 +482,7 @@ export default function ProjectContainer() {
               : renderVideos(videos.slice(5, 10))}
           </div>
         </div>
-      )}
+      )} */}
     </div>
   );
   const renderSkeletons = (count) =>
@@ -551,18 +572,20 @@ export default function ProjectContainer() {
   return (
     <div className="flex flex-row md:items-start md:justify-start justify-center md:bg-[#F7F7F7]">
       {renderSidebar()}
+      <div className="bg-[#F0F0F0] p-[1px] h-[100vh]" />
       <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full md:p-0 p-2">
         {renderHeader()}
-        <div className="flex flex-col md:items-start w-full items-center min-h-full md:mt-5 mt-[16px] md:px-11">
+        <div className="hidden md:flex bg-[#F0F0F0] p-[1px] w-full" />
+        <div className="flex flex-col md:items-start w-full items-center min-h-full md:pt-11 mt-[16px] md:mt-0 md:px-11">
           {/* {renderDragDropArea()} */}
           {renderSearchBar()}
-          <div className="mt-[20px] ">
+          <div className="mt-[20px]">
             {/* <h1 className="font-semibold pt-[20px]">Latest Edits</h1> */}
             {renderVideoGrid()}
           </div>
         </div>
         {renderMobileUploadButton()}
-        <div className="h-[230px]"></div>
+        {/* <div className="h-[230px]"></div> */}
       </div>
     </div>
   );
@@ -581,7 +604,7 @@ function formatDate(timestamp) {
 function getBackgroundColor(videomins) {
   const width = getDynamicWidth(videomins);
   if (width < 30) return "bg-red-500";
-  return "bg-[#00BE13]";
+  return "bg-[#2E7D32]";
 }
 
 function getDynamicWidth(videomins) {
