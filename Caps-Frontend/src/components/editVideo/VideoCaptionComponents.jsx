@@ -168,7 +168,7 @@ const VideoCaptionComponents = ({
               ? renderImage({ dark: editHoverDark, light: editHower }, editIcon)
               : renderImage({ dark: editDark, light: editIcon }, editIcon)}
           </span>
-          <span
+          {/* <span
             className="dark:hover:bg-black hover:bg-white duration-300 rounded text-stone-800 cursor-pointer"
             onClick={toggleEmojiPicker}
           >
@@ -178,7 +178,7 @@ const VideoCaptionComponents = ({
                   emojiicon
                 )
               : renderImage({ dark: emojiDark, light: emojiicon }, emojiicon)}
-          </span>
+          </span> */}
         </div>
       </div>
 

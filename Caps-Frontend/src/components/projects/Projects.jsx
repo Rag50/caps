@@ -26,7 +26,7 @@ const Project = ({
   return (
     <div>
       <div className="">
-        <video className="w-[165px] h-[136px] object-cover rounded-lg">
+        <video className="w-full h-full object-cover rounded-lg">
           <source src={videoUrl} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
@@ -66,7 +66,7 @@ const Project = ({
                   <div className="border-t border-gray-200" />
                   {/* <Link href="/projects"> */}
                   <button
-                    // onClick={downloadVideo}
+                    onClick={downloadVideo}
                     className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                   >
                     <Image

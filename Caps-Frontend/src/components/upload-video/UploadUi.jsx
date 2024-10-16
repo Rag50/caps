@@ -176,7 +176,7 @@ const UplooadUi = ({
                 {/* change here */}
                 <div className="overlay-container">
                   <div className="overlay"></div>
-                  <div className="confirmation-dialog  p-6 absolute bg-white dark:!bg-[#1D1C20]">
+                  <div className="confirmation-dialog  px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]">
                     <form
                       onSubmit={confirmUpload}
                       className="flex flex-col gap-1 rounded-xl py-1 px-1"

@@ -130,7 +130,7 @@ const MobileNavbar = ({
               </div>
             )}
 
-            <div>
+            <div className="w-full">
               <div>
                 <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
                   {userData?.videomins ?? 5}
@@ -211,7 +211,7 @@ const MobileNavbar = ({
         />
       )}
 
-      <div
+      {/* <div
         className={`${
           loggedIn ? "" : "pt-56"
         } flex items-center justify-center space-x-2 px-2 rounded-full w-fit`}
@@ -234,7 +234,7 @@ const MobileNavbar = ({
             <Image src={theme == "dark" ? SunF : Sun} className="h-6 w-6" />
           </button>
         </div>
-      </div>
+      </div> */}
       <Link
         href="/"
         className="flex items-center gap-3 justify-center border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
