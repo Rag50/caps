@@ -24,9 +24,9 @@ const Project = ({
   //   deleteVideo();
   // };
   return (
-    <div>
+    <div className="">
       <div className="">
-        <video className="w-full h-full object-cover rounded-lg">
+        <video className="w-full h-[136px] object-cover rounded-lg">
           <source src={videoUrl} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
