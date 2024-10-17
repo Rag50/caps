@@ -212,20 +212,18 @@ const UplooadUi = ({
                         ))}
                       </div>
                       <hr class="border-t border-[#E6E6E6] " />
-                      <div className="mt-2"> 
-                    
-                      <Button
-                        name={"Proceed"}
-                        onClick={confirmUpload}
-                        wfull={true}
-                        buttonColor={
-                          theme === "dark"
-                            ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                            : "bg-black"
-                        }
-                      />    
+                      <div className="mt-2">
+                        <Button
+                          name={"Proceed"}
+                          onClick={confirmUpload}
+                          wfull={true}
+                          buttonColor={
+                            theme === "dark"
+                              ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                              : "bg-black"
+                          }
+                        />
                       </div>
-                      
                     </form>
                   </div>
                 </div>
@@ -346,11 +344,12 @@ const UplooadUi = ({
                         </p>
                       </label>
                     </div>
-                    <p className="text-sm mt-1 text-gray-600 dark:text-[#9898A8]">
-                      MP4, MOV formats accepted.
+                    <p className="md:text-4 text-[14px] mt-1 md:px-14 text-gray-600 dark:text-[#9898A8]">
+                      Accepted formats: MP4 and MOV, with a 9:16 aspect ratio
+                      supported.
                     </p>
                     <div
-                      className="mt-2 dark:bg-[#29292B]"
+                      className="mt-4 md:mt-2 dark:bg-[#29292B]"
                       style={{
                         display: "inline",
                         padding: "10px",

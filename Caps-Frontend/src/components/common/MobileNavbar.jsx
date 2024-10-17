@@ -25,11 +25,21 @@ const MobileNavbar = ({
 }) => {
   const { systemTheme, theme, setTheme } = useTheme();
   const menuItems = [
-    { icon: "📁", label: "My Videos", href: "/projects" },
-    // { icon: "📊", label: "Dashboard", href: "/" },
-    { icon: "🎟️", label: "Fuel Mins", href: "/pricing" },
-    // { icon: "🎁", label: "Refer & Earn", href: "/refer" },
-    { icon: "❓", label: "Help", href: "/feedback" },
+    {
+      icon: "https://capsaistore.blob.core.windows.net/capsaiassets/folderIcon.png",
+      label: "My Videos",
+      href: "/projects",
+    },
+    {
+      icon: "https://capsaistore.blob.core.windows.net/capsaiassets/fuelMinIcon.png",
+      label: "Fuel Mins",
+      href: "/pricing",
+    },
+    {
+      icon: "https://capsaistore.blob.core.windows.net/capsaiassets/helpIcon.png",
+      label: "Help",
+      href: "/feedback",
+    },
   ];
   return (
     <div
@@ -68,14 +78,21 @@ const MobileNavbar = ({
           <Link href="/feedback" className=" w-fit">
             Feedback
           </Link> */}
-          <ul className="py-8">
+          <ul className="">
             {menuItems.map((item, index) => (
               <li key={index}>
                 <Link
                   href={item.href}
-                  className="flex items-center  mt-2 p-3 hover:text-black hover:font-bold rounded-[8px] text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
+                  className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
                 >
-                  <span className="mr-3 text-xl">{item.icon}</span>
+                  {item.icon && (
+                    <Image
+                      src={item.icon}
+                      alt="Item Icon"
+                      width={24} // Replace with your desired width
+                      height={24} // Replace with your desired height
+                    />
+                  )}
                   <span>{item.label}</span>
                 </Link>
               </li>
@@ -93,14 +110,21 @@ const MobileNavbar = ({
           {/* <Link href="/features" className=" w-fit">
                     How it Works
                   </Link> */}
-          <ul className="py-4">
+          <ul className="">
             {menuItems.map((item, index) => (
               <li key={index}>
                 <Link
                   href={item.href}
-                  className="flex items-center p-3 rounded-[8px] text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
+                  className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
                 >
-                  <span className="mr-3 text-xl">{item.icon}</span>
+                  {item.icon && (
+                    <Image
+                      src={item.icon}
+                      alt="Item Icon"
+                      width={24} // Replace with your desired width
+                      height={24} // Replace with your desired height
+                    />
+                  )}
                   <span>{item.label}</span>
                 </Link>
               </li>
@@ -111,13 +135,13 @@ const MobileNavbar = ({
 
       {loggedIn ? (
         <div
-          className=" w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
+          className="w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
           style={{
             background:
               "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
           }}
         >
-          <div className="h-full flex flex-col justify-center gap-4  items-start ">
+          <div className="h-full flex flex-col justify-center gap-4 items-start">
             {userData && (
               <div
                 className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
@@ -140,48 +164,49 @@ const MobileNavbar = ({
                 </span>
               </div>
 
-              {userData?.usertype === "free" ? (
-                <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                  <div
-                    className={`h-2 rounded-full ${
-                      userData?.videomins <= 2 ? "bg-red-500" : "bg-[#00BE13]"
-                    }`}
-                    style={{
-                      width: `${getBackgroundColor(userData?.videomins)}%`,
-                    }}
-                  />
-                </div>
-              ) : (
-                <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-                  <div
-                    className={`h-2 rounded-full ${getBackgroundColor(
-                      userData?.videomins
-                    )}`}
-                    style={{
-                      width: `${getDynamicWidth(userData?.videomins)}%`,
-                    }}
-                  />
-                </div>
-              )}
+              <div className="w-full bg-[#a5a8a5] rounded-full h-2 mt-2">
+                <div
+                  className={`h-2 rounded-full ${
+                    userData?.usertype === "free"
+                      ? userData?.videomins <= 2
+                        ? "bg-red-500"
+                        : "bg-[#2E7D32]"
+                      : getBackgroundColor(userData?.videomins)
+                  }`}
+                  style={{
+                    width: `${
+                      userData?.usertype === "free"
+                        ? getBackgroundColor(userData?.videomins)
+                        : getDynamicWidth(userData?.videomins)
+                    }%`,
+                  }}
+                />
+              </div>
             </div>
 
             {userData?.usertype === "free" ? (
-              <>
-                <div className="bg-[#FFFFFF] p-1 text-[#007BFF] flex gap-1 font-semibold text-[14px]">
-                  <Image src={iIcon} width={20} height={20} />
-                  <span>Never run out of mins switch to Premium</span>
-                </div>
-              </>
+              <div className="bg-[#FFFFFF] p-3 flex gap-2 item-center justify-center w-full rounded-lg">
+                <Image
+                  src={iIcon}
+                  className="w-[20px] h-[20px] mt-2"
+                  alt="Info Icon"
+                />
+                <span className="text-[#007BFF] flex gap-1 font-semibold text-[14px]">
+                  Never run out of mins switch to Premium
+                </span>
+              </div>
             ) : (
-              <>
-                <div className="bg-[#FFFFFF] p-2 flex gap-2 font-bold">
-                  <Image src={timeIcon} width={24} height={24} />
-                  <span className="text-[#9898A8]">valid till</span>{" "}
-                  <span className="text-[#007BFF]">
-                    {userData?.validity ?? 10}
-                  </span>
-                </div>
-              </>
+              <div className="bg-[#FFFFFF] p-3 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
+                <Image
+                  src={timeIcon}
+                  className="w-[20px] h-[20px] mt-1"
+                  alt="Time Icon"
+                />
+                <span className="text-[#9898A8] mt-1">valid till</span>{" "}
+                <span className="text-[#007BFF]  mt-1">
+                  {userData?.validity ?? 10}
+                </span>
+              </div>
             )}
 
             {/* <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
