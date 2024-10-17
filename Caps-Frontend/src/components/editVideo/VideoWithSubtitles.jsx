@@ -25,8 +25,8 @@ const VideoWithSubtitles = ({
   const isMobile = useIsMobile();
   // console.log("srt for videoPlayer", captions);
   const isTablet = useIsTablet();
-  const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.5);
+  const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(false);
   const [progressbar, setProgressbar] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -41,7 +41,7 @@ const VideoWithSubtitles = ({
     );
   }
   const handleProgress = ({ playedSeconds }) => {
-    
+
     updateCurrentSubtitle(playedSeconds);
   };
 
@@ -58,6 +58,15 @@ const VideoWithSubtitles = ({
     );
     onProgress(playedSeconds);
     setCurrentSubtitle(current ? current.value : "");
+  };
+
+
+  const handleSeek = () => {
+    setPlaying(true);
+  };
+
+  const handlePause = () => {
+    setPlaying(false);
   };
 
   useEffect(() => {
@@ -83,11 +92,13 @@ const VideoWithSubtitles = ({
           className="rounded-[18px] overflow-hidden"
           url={videoUrl}
           controls={true}
-          playing={false}
+          playing={playing}
           ref={playerRef}
           onProgress={handleProgress}
           width={isMobile ? "240px" : isTablet ? "" : "318px"}
           height={isMobile ? "430px" : isTablet ? "500px" : "564px"}
+          onSeek={handleSeek}
+          onPause={handlePause}
           progressInterval={10}
         />
       </div>
