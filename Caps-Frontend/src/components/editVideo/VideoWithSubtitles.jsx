@@ -45,6 +45,19 @@ const VideoWithSubtitles = ({
     updateCurrentSubtitle(playedSeconds);
   };
 
+
+
+  const isMobileOrMac = () => /iPhone|iPad|iPod|Android|Macintosh/i.test(navigator.userAgent);
+
+  const handleSeek = () => {
+    if (isMobileOrMac()) {
+
+      setPlaying(true);
+    } else {
+      setPlaying(true);
+    }
+  }
+
   const updateCurrentSubtitle = (playedSeconds) => {
     if (!captions.length) return;
     const duration = playerRef.current ? playerRef.current.getDuration() : 1;
@@ -61,7 +74,7 @@ const VideoWithSubtitles = ({
   };
 
 
-  const handleSeek = () => {
+  const handlePlay = () => {
     setPlaying(true);
   };
 
@@ -77,6 +90,14 @@ const VideoWithSubtitles = ({
 
     updateCurrentSubtitle(currentTime);
   }, [captions]);
+
+  useEffect(() => {
+
+    if (isMobileOrMac() && playerRef.current) {
+      playerRef.current.seekTo(playerRef.current.getCurrentTime(), 'seconds');
+    }
+  }, [playing]);
+
   const increaseVolume = () => {
     setVolume((prevVolume) => Math.min(prevVolume + 0.1, 1));
   };
@@ -97,8 +118,9 @@ const VideoWithSubtitles = ({
           onProgress={handleProgress}
           width={isMobile ? "240px" : isTablet ? "" : "318px"}
           height={isMobile ? "430px" : isTablet ? "500px" : "564px"}
-          onSeek={handleSeek}
-          onPause={handlePause}
+          onSeek={handleSeek} // Resume playback on seek
+          onPause={handlePause} // Update the playing state when paused
+          onPlay={handlePlay} // Ensure video plays
           progressInterval={10}
         />
       </div>
