@@ -181,7 +181,7 @@ function EditVideo() {
             <EditVideoPlayer videoData={videoData} />
           </>
         ) : (
-          <p>No video data found.</p> // Fallback if no data is found
+          <p>No video data found. </p> // Fallback if no data is found
         )}
       </div>
     </>
