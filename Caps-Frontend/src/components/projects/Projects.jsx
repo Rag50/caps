@@ -40,7 +40,7 @@ const Project = ({
           <div className="relative inline-block text-left">
             <button
               onClick={toggleDropdown}
-              className=" rounded-full hover:bg-gray-200 focus:outline-none"
+              className=" rounded-full hover:bg-gray-200 focus:outline-none "
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
             >
               <Image src={doticon} alt="dot icon" className="" />
