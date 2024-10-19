@@ -45,7 +45,7 @@ const MobileNavbar = ({
     <div
       className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
-                flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-around duration-300 p-5 pl-7 sm:pl-15`}
+                flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-between duration-300 p-5 pl-7 sm:pl-15`}
     >
       <div className="text-black flex justify-between items-center">
         <Link href="/" className=" ">
@@ -225,15 +225,17 @@ const MobileNavbar = ({
           </div>
         </div>
       ) : (
-        <Button
-          name={"Get Started"}
-          buttonColor={
-            theme === "dark"
-              ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-              : "bg-black"
-          }
-          onClick={() => router.push("/login")}
-        />
+        <div className="">
+          <Button
+            name={"Get Started"}
+            buttonColor={
+              theme === "dark"
+                ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                : "bg-black"
+            }
+            onClick={() => router.push("/login")}
+          />
+        </div>
       )}
 
       {/* <div
@@ -262,7 +264,7 @@ const MobileNavbar = ({
       </div> */}
       <Link
         href="/"
-        className="flex items-center gap-3 justify-center border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
+        className="flex items-center gap-3 mb-10 justify-center border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
         onClick={handleLogout}
       >
         <h2 className="font-bold">Logout</h2>

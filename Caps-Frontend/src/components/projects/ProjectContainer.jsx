@@ -127,7 +127,10 @@ export default function ProjectContainer() {
     setOpen((prev) => !prev);
     setAnchor(event.currentTarget);
   }, []);
-
+  const handleMouseLeave = useCallback(() => {
+    setOpen(false); // Close the dropdown menu
+    setAnchor(null); // Reset the anchor element
+  }, []);
   const handleLogout = useCallback(() => {
     signOut(auth);
   }, []);
@@ -296,34 +299,39 @@ export default function ProjectContainer() {
         <h1 className="text-[20px] font-[#000000] text-center item-center p-1">
           Hello {userData ? userData.name : "User"}👋🏼,
         </h1>
-        <div className="flex items-center border rounded-[24px] p-[6px]">
-          {userData ? (
-            <div className="px-1">
-              <Image
-                width={25}
-                height={25}
-                src={userData.image}
-                alt="User"
-                className="rounded-full object-cover"
-              />
-            </div>
-          ) : (
-            <div className="font-semibold py-1 px-2 text-white rounded-full">
-              <h1>C</h1>
-            </div>
-          )}
-          <IoIosArrowDown
-            className="text-stone-600"
-            onClick={handleClickLogoutBtn}
-          />
-        </div>
-        <BasePopup
-          id={open ? "simple-popup" : undefined}
-          open={open}
-          anchor={anchor}
+        <div
+          onMouseEnter={handleClickLogoutBtn}
+          onMouseLeave={handleMouseLeave}
         >
-          <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
-            <div className="border-b border-b-[#F4F4F4] py-1">
+          <div className="flex items-center border rounded-[24px] p-[6px]">
+            {userData ? (
+              <div className="px-1">
+                <Image
+                  width={25}
+                  height={25}
+                  src={userData.image}
+                  alt="User"
+                  className="rounded-full object-cover"
+                />
+              </div>
+            ) : (
+              <div className="font-semibold py-1 px-2 text-white rounded-full">
+                <h1>C</h1>
+              </div>
+            )}
+            <IoIosArrowDown
+              className="text-stone-600"
+              onClick={handleClickLogoutBtn}
+            />
+          </div>
+          <BasePopup
+            id={open ? "simple-popup" : undefined}
+            open={open}
+            anchor={anchor}
+            placement="bottom-start"
+          >
+            <div className="items-center shadow-md rounded-[12px] bg-white dark:bg-[#29292B] p-5 w-60">
+              {/* <div className="border-b border-b-[#F4F4F4] py-1">
               {userData?.usertype === "premium" && (
                 <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
                   <span className="text-[#9898A8]">valid till</span>{" "}
@@ -332,17 +340,18 @@ export default function ProjectContainer() {
                   </span>
                 </div>
               )}
+            </div> */}
+              <Link
+                href="/"
+                className="flex justify-center item-center   gap-3  border border-stone-300 rounded-full p-3 text-stone-700 dark:text-stone-400"
+                onClick={handleLogout}
+              >
+                <p>Logout</p>
+                <Image src={arrow} alt="logout" className="w-4 h-4 mt-[5px]" />
+              </Link>
             </div>
-            <Link
-              href="/"
-              className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
-              onClick={handleLogout}
-            >
-              <p>Logout</p>
-              <Image src={arrow} alt="logout" />
-            </Link>
-          </div>
-        </BasePopup>
+          </BasePopup>
+        </div>
       </div>
     </div>
   );
@@ -466,23 +475,13 @@ export default function ProjectContainer() {
   );
 
   const renderVideoGrid = () => (
-    <div className="space-y-8 w-full p-2">
+    <div className="space-y-8 w-full">
       <div>
-        <h2 className="text-xl font-semibold mb-4">Latest Edits</h2>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-6 overflow-y-auto h-full">
+        <h2 className="text-xl font-semibold mb-4 text-left">Latest Edits</h2>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full">
           {showSkeleton ? renderSkeletons(5) : renderVideos(videos)}
         </div>
       </div>
-      {/* {videos.length > 5 && (
-        <div>
-          <h2 className="text-xl font-semibold mb-4">Previous Edits</h2>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-6">
-            {showSkeleton
-              ? renderSkeletons(5)
-              : renderVideos(videos.slice(5, 10))}
-          </div>
-        </div>
-      )} */}
     </div>
   );
   const renderSkeletons = (count) =>
@@ -576,7 +575,7 @@ export default function ProjectContainer() {
       <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full md:p-0 p-2">
         {renderHeader()}
         <div className="hidden md:flex bg-[#F0F0F0] p-[1px] w-full" />
-        <div className="flex flex-col md:items-start w-full items-center min-h-full md:pt-11 mt-[16px] md:mt-0 md:px-11">
+        <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-11 mt-[16px] md:mt-0 md:px-11">
           {/* {renderDragDropArea()} */}
           {renderSearchBar()}
           <div className="mt-[20px]">
