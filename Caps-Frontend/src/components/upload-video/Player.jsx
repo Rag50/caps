@@ -179,18 +179,21 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     // Galaxy,
     // CREAM,
   ];
-  const [position, setPosition] = useState({ x: 0, y: isMobile ? 140 : 170 });
-  const [Fontsize, setFontsize] = useState(isMobile ? 24 : 30);
+
+  const [position, setPosition] = useState({ x: 0, y: isMobile ? 120 : 130 });
+  const [Fontsize, setFontsize] = useState(isMobile ? 30 : 22);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showRefresh, setshowRefresh] = useState(false);
   const [ispremium, setIspremium] = useState(false);
+  console.log(position);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
     const scaleMax = isMobile ? 280 : 400;
     const scaledValue = (sliderValue / 100) * scaleMax;
+
     setPosition({ ...position, [axis]: scaledValue });
   };
 
@@ -216,7 +219,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   };
 
-  // console.log("y position", position.y);
   const handleExportPopup = ({}) => {
     setshowExportpopup(true);
   };
@@ -843,7 +845,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                           <div
                             key={index}
                             onClick={() => handleOptionClick(item)}
-                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
+                            className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold   ${
                               item === videoOptionSession
                                 ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
                                 : "font-normal text-[#757575] py-1.5 px-4"

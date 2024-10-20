@@ -330,7 +330,7 @@ export default function ProjectContainer() {
             anchor={anchor}
             placement="bottom-start"
           >
-            <div className="items-center shadow-md rounded-[12px] bg-white dark:bg-[#29292B] p-5 w-60">
+            <div className="items-center shadow-lg rounded-[12px] bg-white dark:bg-[#29292B] p-5 w-60">
               {/* <div className="border-b border-b-[#F4F4F4] py-1">
               {userData?.usertype === "premium" && (
                 <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
