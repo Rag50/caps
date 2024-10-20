@@ -67,13 +67,7 @@ const VideoWithSubtitles = ({
     updateCurrentSubtitle(currentTime);
   }, [captions]);
 
-  const increaseVolume = () => {
-    setVolume((prevVolume) => Math.min(prevVolume + 0.1, 1));
-  };
-
-  const decreaseVolume = () => {
-    setVolume((prevVolume) => Math.max(prevVolume - 0.1, 0));
-  };
+  
 
   const handleSeek = () => {
     setPlaying(true);
