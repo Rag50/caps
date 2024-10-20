@@ -29,7 +29,7 @@ const VideoWithSubtitles = ({
   const [muted, setMuted] = useState(false);
   const [progressbar, setProgressbar] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
-
+ 
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");

@@ -66,7 +66,7 @@ function EditVideo() {
     <>
       <div>
         {loading ? (
-          <div className="hidden md:flex">
+          <div className="hidden md:flex  flex-col">
             <div className="flex gap-4 justify-center mt-10">
               <Skeleton
                 variant="rounded"
