@@ -49,19 +49,19 @@ const Project = ({
             {isOpen && (
               <div className="absolute right-4 mt-3 w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
                 <div className="p-[14px] flex flex-col gap-[10px]">
-                  <Link href={`/edit-video?id=${projectid}`}>
-                    <button
-                      onClick={console.log("clov")}
-                      className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
-                    >
-                      <Image
-                        src={editicon}
-                        alt="dot icon"
-                        className="ml-1 mr-2 h-[18px] w-[18px]"
-                      />
-                      Edit
-                    </button>
-                  </Link>
+                  {/* <Link href={`/edit-video?id=${projectid}`}> */}
+                  <button
+                    onClick={hadleEditvideo}
+                    className="flex items-center p-[3px] w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
+                  >
+                    <Image
+                      src={editicon}
+                      alt="dot icon"
+                      className="ml-1 mr-2 h-[18px] w-[18px]"
+                    />
+                    Edit
+                  </button>
+                  {/* </Link> */}
                   {/* className="flex items-center px-4 py-2 w-full text-sm text-gray-700 hover:bg-gray-100" */}
                   <div className="border-t border-gray-200" />
                   {/* <Link href="/projects"> */}

@@ -2,7 +2,7 @@
 import React, { useContext, useState, useEffect } from "react";
 import axios from "axios";
 import UploadUi from "./UploadUi";
-import Player from "./Player";
+import Player from "../editVideo/Player";
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
 import UploadFailed from "./common/uploadFailed";
@@ -11,8 +11,8 @@ import Image from "next/image";
 import BottomSheet from "../common/bottomsheet";
 import { useTheme } from "next-themes";
 import TopRightNotification from "../common/topnotification";
-import { useRouter } from 'next/navigation'
-import { useVideoContext } from "../../context/videoContext"
+import { useRouter } from "next/navigation";
+import { useVideoContext } from "../../context/videoContext";
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
@@ -33,8 +33,8 @@ const UploadSimple = () => {
   const { user } = useContext(sidebarContext);
   const { userData } = useUserData(user?.uid);
   const { theme } = useTheme();
-  const router = useRouter()
-  const { setVideoData } = useVideoContext()
+  const router = useRouter();
+  const { setVideoData } = useVideoContext();
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
@@ -87,6 +87,7 @@ const UploadSimple = () => {
       setLang(response.data.lang);
       setKeys3(response.data.key);
 
+      console.log();
       setVideoData({
         inputFile: response.data.inputFile,
         transcription: response.data.transcription,
@@ -94,11 +95,11 @@ const UploadSimple = () => {
         srt: response.data.srt,
         lang: response.data.lang,
         key: response.data.key,
-        isOneword: isOneword
-      })
+        isOneword: isOneword,
+      });
 
       //// Redirect to the edit page without passing data in the URL
-      router.push('/edit')
+      router.push("/edit-video");
     } catch (error) {
       console.error("Error uploading file:", error);
       setShowUploadError(true);

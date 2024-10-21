@@ -1,9 +1,12 @@
-import EditVideo from "../../components/editVideo/editVideo";
-
+"use client";
+import Edit from "../../components/edit/edit";
+import { useSearchParams } from "next/navigation";
+import React, { useContext, useState, useEffect } from "react";
 const page = () => {
+ 
   return (
     <>
-      <EditVideo />
+     <Edit/>
     </>
   );
 };

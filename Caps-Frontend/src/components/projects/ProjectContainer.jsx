@@ -24,7 +24,8 @@ import useUserData from "@/hooks/useUserData";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 import { app } from "../../utils/firebaseConfig";
 import animationData from "../../assets/exportanimation.json";
-
+import { useRouter } from "next/navigation";
+import { useVideoContext } from "../../context/videoContext";
 import videoIcon from "../../assets/video/video-icon-black.png";
 import videoIconDark from "../../components/upload-video/video-icon-dark.svg";
 import serachIcon from "./search-icon.svg";
@@ -63,10 +64,12 @@ export default function ProjectContainer() {
   const [isDragging, setIsDragging] = useState(false);
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState(null);
-  const [VideoData, setVideoData] = useState(null);
+  // const [VideoData, setVideoData] = useState(null);
   const isMobile = useIsMobile();
   const user = auth.currentUser;
   const { userData, loading, error } = useUserData(user?.uid);
+  const router = useRouter();
+  const { setVideoData } = useVideoContext();
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -134,6 +137,48 @@ export default function ProjectContainer() {
   const handleLogout = useCallback(() => {
     signOut(auth);
   }, []);
+
+  const hadleEditvideo = useCallback(async (videoId) => {
+    console.log("adssdas");
+    try {
+      const user = auth.currentUser;
+      if (user && videoId) {
+        console.log(
+          `Fetching video data for user: ${user.uid}, video ID: ${videoId}`
+        );
+        const videoDocRef = doc(db, "users", user.uid, "videos", videoId);
+
+        // Fetch the document
+        const docSnap = await getDoc(videoDocRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          console.log("Fetched video data:", data); // Debugging log
+
+          setVideoData({
+            inputFile: data.videoUrl,
+            transcription: data.transcriptions,
+            raw: data.transcriptions,
+            srt: data.srt,
+            lang: data.lang,
+            key: data.key,
+            isOneword: "true",
+          });
+
+          console.log("VideoData", data);
+          router.push("/edit-video");
+        } else {
+          console.log("No such document!");
+          // setError("No such document!");
+          setVideoData(null);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching video:", error);
+      // setError("Error fetching video.");
+    } finally {
+      // setLoading(false); // Stop loading after fetching is done
+    }
+  });
 
   const deleteVideo = useCallback(
     async (videoId) => {
@@ -506,6 +551,7 @@ export default function ProjectContainer() {
         videoUrl={video.videoUrl}
         createdAt={formatDate(video.createdAt)}
         projectid={video.id}
+        hadleEditvideo={() => hadleEditvideo(video.id)}
         deleteVideo={() => deleteVideo(video.id)}
         videoindex={index}
         downloadVideo={() => downloadVideo(video.id)}
