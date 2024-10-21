@@ -58,7 +58,7 @@ const planData = [
         mins: 20,
       },
       {
-        feature: "Valid till 20 Days",
+        feature: "Valid till 30 Days",
 
         typeImage: available,
         type: "Available",
@@ -101,7 +101,7 @@ const planData = [
         mins: 40,
       },
       {
-        feature: "Valid till 20 Days",
+        feature: "Valid till 30 Days",
         typeImage: available,
         type: "Available",
       },
@@ -143,7 +143,7 @@ const planData = [
         mins: 70,
       },
       {
-        feature: "Valid till 30 Days",
+        feature: "Valid till 45 Days",
         typeImage: available,
         type: "Available",
       },
@@ -185,7 +185,7 @@ const planData = [
         mins: 110,
       },
       {
-        feature: "Valid till 30 Days",
+        feature: "Valid till 45 Days",
         typeImage: available,
         type: "Available",
       },
