@@ -21,6 +21,7 @@ import { ThemeProvider } from "next-themes";
 import SidebarMenu from "../components/common/SidebarMenu";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
+import { VideoProvider } from "../context/videoContext";
 const inter = Inter({ subsets: ["latin"] });
 
 // Removed Export For Using State
@@ -164,11 +165,10 @@ export default function RootLayout({ children, pageProps }) {
     }
   }, []);
 
- 
   const hideNavbarRoutes = ["/projects"]; // Updated to /projects
   console.log("router.pathname", pathname);
   const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
-  
+
   return (
     <html lang="en">
       <head>
@@ -207,46 +207,48 @@ export default function RootLayout({ children, pageProps }) {
         key={refresh}
       >
         <div className="animation-container"></div>
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <SessionProvider session={pageProps?.session}>
-            <sidebarContext.Provider
-              value={{
-                open,
-                setOpen,
-                loggedIn,
-                setLoggedIn,
-                user,
-                video,
-                setVideo,
-              }}
-            >
-              {" "}
-              <Toaster />
-              {open && (
-                <div
-                  className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
-                  onClick={() => setOpen(false)}
-                ></div>
-              )}
-              <SidebarMenu
-                open={open}
-                setOpen={setOpen}
-                loggedIn={loggedIn}
-                userData={userData}
-                theme={theme}
-                handleLogout={handleLogout}
-                router={router}
-              />
-              {/* {loggedIn ? <Adpopup /> : <div></div>} */}
-              {!shouldHideNavbar && <Navbar />}
-              {/* <Navbar /> */}
-              <div className="">
-                <div className="w-full h-1px bg-[#29292B]"></div>
-              </div>
-              {children}
-            </sidebarContext.Provider>
-          </SessionProvider>
-        </ThemeProvider>
+        <VideoProvider>
+          <ThemeProvider attribute="class" defaultTheme="light">
+            <SessionProvider session={pageProps?.session}>
+              <sidebarContext.Provider
+                value={{
+                  open,
+                  setOpen,
+                  loggedIn,
+                  setLoggedIn,
+                  user,
+                  video,
+                  setVideo,
+                }}
+              >
+                {" "}
+                <Toaster />
+                {open && (
+                  <div
+                    className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
+                    onClick={() => setOpen(false)}
+                  ></div>
+                )}
+                <SidebarMenu
+                  open={open}
+                  setOpen={setOpen}
+                  loggedIn={loggedIn}
+                  userData={userData}
+                  theme={theme}
+                  handleLogout={handleLogout}
+                  router={router}
+                />
+                {/* {loggedIn ? <Adpopup /> : <div></div>} */}
+                {!shouldHideNavbar && <Navbar />}
+                {/* <Navbar /> */}
+                <div className="">
+                  <div className="w-full h-1px bg-[#29292B]"></div>
+                </div>
+                {children}
+              </sidebarContext.Provider>
+            </SessionProvider>
+          </ThemeProvider>{" "}
+        </VideoProvider>
       </body>
     </html>
   );
