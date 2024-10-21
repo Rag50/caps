@@ -81,7 +81,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   // console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[1]);
   const [styleoption, setstyleoption] = useState(
-    sessionStorage.getItem("styleoption") || addoptionsStyle[0]
+    addoptionsStyle[0]
   );
 
   const captionStyles = useAppStore((state) => state?.captionStyles);
@@ -895,7 +895,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     <>
                       {/* for desktopview */}
                       <div className="w-full">
-                        <div className="md:flex hidden gap-2 ml-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
+                        <div className="flex gap-2 ml-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                           {addoptionsStyle.map((item, index) => (
                             <div
                               key={index}
@@ -910,7 +910,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                             </div>
                           ))}
                         </div>
-                        <div className="ml-2 hidden md:block  w-full mb-2">
+                        <div className="ml-2  w-full mb-2">
                           {styleoption === "Position" ? (
                             <>
                               <Slider
@@ -968,7 +968,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     </>
                   ) : videoOptionSession === "Shade" ? (
                     <div className="space-y-1">
-                      <div className="md:hidden flex gap-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
+                      {/* <div className="md:hidden flex gap-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
                         {addoptionsStyle.map((item, index) => (
                           <div
                             key={index}
@@ -982,8 +982,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                             {item}
                           </div>
                         ))}
-                      </div>
-                      <div className="md:hidden ">
+                      </div> */}
+                      {/* <div className="md:hidden ">
                         {styleoption === "Position" ? (
                           <>
                             <Slider
@@ -1005,7 +1005,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                             />
                           </>
                         )}
-                      </div>
+                      </div> */}
                       <div
                         className="hidden md:flex mt-[4px] h-14 w-[310px] m-2 rounded-md bg-white  items-center justify-center"
                         style={{

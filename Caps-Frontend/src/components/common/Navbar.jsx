@@ -95,6 +95,9 @@ export default function Navbar() {
       case "/edit-video":
         setRouteText("Edit Video");
         break;
+      case "/edit":
+        setRouteText("Edit Video");
+        break;
       default:
         setRouteText("");
     }
@@ -405,7 +408,7 @@ export default function Navbar() {
                 <IoMenu />
               </button>
             </>
-          ) : pathname === "/edit-video" ? (
+          ) : pathname==="/edit" || pathname === "/edit-video" ? (
             <>
               <button
                 onClick={() => setOpen((prev) => !prev)}

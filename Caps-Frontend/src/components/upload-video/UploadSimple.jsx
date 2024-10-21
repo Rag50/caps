@@ -11,6 +11,8 @@ import Image from "next/image";
 import BottomSheet from "../common/bottomsheet";
 import { useTheme } from "next-themes";
 import TopRightNotification from "../common/topnotification";
+import { useRouter } from 'next/navigation'
+import { useVideoContext } from "../../context/videoContext"
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
@@ -31,7 +33,8 @@ const UploadSimple = () => {
   const { user } = useContext(sidebarContext);
   const { userData } = useUserData(user?.uid);
   const { theme } = useTheme();
-
+  const router = useRouter()
+  const { setVideoData } = useVideoContext()
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
@@ -61,12 +64,12 @@ const UploadSimple = () => {
     formData.append("video", file);
     formData.append("SelectedLang", selectedLan);
     formData.append("WordLimit", isOneword);
-    console.log(formData)
+    console.log(formData);
     if (userData) {
       formData.append("userdata", JSON.stringify(userData));
       formData.append("uid", user?.uid);
     }
-    console.log(formData)
+    console.log(formData);
     try {
       const response = await axios.post(
         "https://captioncraftbackend.lol/api/process-video",
@@ -83,6 +86,19 @@ const UploadSimple = () => {
       setSrt(response.data.srt);
       setLang(response.data.lang);
       setKeys3(response.data.key);
+
+      setVideoData({
+        inputFile: response.data.inputFile,
+        transcription: response.data.transcription,
+        raw: response.data.rawData,
+        srt: response.data.srt,
+        lang: response.data.lang,
+        key: response.data.key,
+        isOneword: isOneword
+      })
+
+      //// Redirect to the edit page without passing data in the URL
+      router.push('/edit')
     } catch (error) {
       console.error("Error uploading file:", error);
       setShowUploadError(true);
@@ -144,37 +160,23 @@ const UploadSimple = () => {
 
   return (
     <div>
-      {/* <BottomSheet isVisible={showBottomSheet} theme={theme} /> */}
       <TopRightNotification isVisible={showBottomSheet} />
       {showUploadError && renderUploadErrorPopup()}
-      {inputfile ? (
-        <Player
-          transcriptions={transcription}
-          inputVideo={inputfile}
-          formData={"hindi"}
-          openPercentage={false}
-          srt={srt}
-          raw={raw}
-          keyS3={keys3}
-          isOneword={isOneword}
-        />
-      ) : (
-        <UploadUi
-          handleFileChange={handleFileChange}
-          handleUpload={handleUpload}
-          confirmUpload={confirmUpload}
-          file={file}
-          videoPreview={videoPreview}
-          showVideo={showVideo}
-          showConfirmationDialog={showConfirmationDialog}
-          setShowConfirmationDialog={setShowConfirmationDialog}
-          showProgressDialog={showProgressDialog}
-          setShowProgressDialog={setShowProgressDialog}
-          handleRadioChange={handleRadioChange}
-          userData={userData}
-          setisOneword={setisOneword}
-        />
-      )}
+      <UploadUi
+        handleFileChange={handleFileChange}
+        handleUpload={handleUpload}
+        confirmUpload={confirmUpload}
+        file={file}
+        videoPreview={videoPreview}
+        showVideo={showVideo}
+        showConfirmationDialog={showConfirmationDialog}
+        setShowConfirmationDialog={setShowConfirmationDialog}
+        showProgressDialog={showProgressDialog}
+        setShowProgressDialog={setShowProgressDialog}
+        handleRadioChange={handleRadioChange}
+        userData={userData}
+        setisOneword={setisOneword}
+      />
     </div>
   );
 };
