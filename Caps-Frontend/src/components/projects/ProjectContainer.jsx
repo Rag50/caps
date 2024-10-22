@@ -7,6 +7,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import Skeleton from "@mui/material/Skeleton";
 import Lottie from "react-lottie";
+import axios from "axios";
 import {
   collection,
   doc,
@@ -17,14 +18,17 @@ import {
 } from "firebase/firestore";
 import { getAuth, signOut } from "firebase/auth";
 import { useTheme } from "next-themes";
-
+import toast from "react-hot-toast";
 import Button from "../common/Button";
+import CustomToast from "../editVideo/common/toast";
+import SuccessToast from "../editVideo/common/donetoast";
 import Project from "./Projects";
 import useUserData from "@/hooks/useUserData";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 import { app } from "../../utils/firebaseConfig";
 import animationData from "../../assets/exportanimation.json";
-
+import { useRouter } from "next/navigation";
+import { useVideoContext } from "../../context/videoContext";
 import videoIcon from "../../assets/video/video-icon-black.png";
 import videoIconDark from "../../components/upload-video/video-icon-dark.svg";
 import serachIcon from "./search-icon.svg";
@@ -63,10 +67,12 @@ export default function ProjectContainer() {
   const [isDragging, setIsDragging] = useState(false);
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState(null);
-  const [VideoData, setVideoData] = useState(null);
+  // const [VideoData, setVideoData] = useState(null);
   const isMobile = useIsMobile();
   const user = auth.currentUser;
   const { userData, loading, error } = useUserData(user?.uid);
+  const router = useRouter();
+  const { setVideoData } = useVideoContext();
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -135,6 +141,47 @@ export default function ProjectContainer() {
     signOut(auth);
   }, []);
 
+  const hadleEditvideo = useCallback(async (videoId) => {
+    console.log("adssdas");
+    try {
+      const user = auth.currentUser;
+      if (user && videoId) {
+        console.log(
+          `Fetching video data for user: ${user.uid}, video ID: ${videoId}`
+        );
+        const videoDocRef = doc(db, "users", user.uid, "videos", videoId);
+
+        // Fetch the document
+        const docSnap = await getDoc(videoDocRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          // console.log("Fetched video data:", data); // Debugging log
+
+          setVideoData({
+            inputFile: data.videoUrl,
+            transcription: data.transcriptions,
+            raw: data.transcriptions,
+            srt: data.srt,
+            lang: data.lang,
+            key: data.key,
+            isOneword: "true",
+          });
+
+          router.push("/edit-video");
+        } else {
+          console.log("No such document!");
+          // setError("No such document!");
+          setVideoData(null);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching video:", error);
+      // setError("Error fetching video.");
+    } finally {
+      // setLoading(false); // Stop loading after fetching is done
+    }
+  });
+
   const deleteVideo = useCallback(
     async (videoId) => {
       try {
@@ -162,7 +209,68 @@ export default function ProjectContainer() {
         const videoDoc = await getDoc(videoDocRef);
 
         if (videoDoc.exists()) {
-          setVideoData(videoDoc.data());
+          // setVideoData(videoDoc.data());
+          console.log("Video not found", videoDoc.data());
+          const loadingToastId = toast.custom(<CustomToast />, {
+            duration: Infinity,
+          });
+          try {
+            // console.log("Captions:", captions);
+            // console.log("Transcriptions:", transcriptions);
+
+            const captionsToSend = videoDoc.data().transcriptions;
+            const font = videoDoc.data().fontadded;
+            const srtUrl = videoDoc.data().srt;
+            let inputVideo = videoDoc.data().videoUrl;
+            const uid = user?.uid;
+            const save = "false";
+            const isOneword = "false";
+            const response = await axios.post(
+              //`${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
+              `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
+              {
+                inputVideo,
+                Fontsize,
+                srtUrl,
+                font,
+                color: selectedfontcolor,
+                xPosition,
+                yPosition,
+                userData,
+                uid,
+                save,
+                keyS3,
+                transcriptions: captionsToSend,
+                isOneword,
+              }
+            );
+
+            let vid = response.data.videoUrl;
+
+            console.log(" setShowWelcome(true)", showWelcome);
+            let playvid = vid.replace(
+              "http://localhost:3000",
+              "https://captioncraftbackend.lol"
+            );
+            inputVideo = playvid;
+            await downloadMp4FileFromUrl(inputVideo);
+            toast.dismiss(loadingToastId);
+            toast.custom(<SuccessToast />);
+
+            // if (userdata.videomins <= 1) {
+            //   sendCreditsRefuleemail(userData.name, userData.email);
+            // }
+          } catch (error) {
+            console.error("Error customizing subtitles: ", error);
+            // setShowWelcome(false);
+            // const loadingToastId = toast.custom(<CustomToast />, {
+            //   id: loadingToastId,
+            // });
+            // alert("Failed to customize subtitles");
+          } finally {
+            // setShowWelcome(false);
+            toast.dismiss(loadingToastId);
+          }
         } else {
           console.log("Video not found");
         }
@@ -173,6 +281,24 @@ export default function ProjectContainer() {
     },
     [user]
   );
+  const downloadMp4FileFromUrl = async (url) => {
+    try {
+      const response = await fetch(url);
+      const mp4Data = await response.arrayBuffer();
+      const file = new Blob([mp4Data], { type: "video/mp4" });
+
+      const element = document.createElement("a");
+      element.href = URL.createObjectURL(file);
+      element.download = "video-" + Date.now() + ".mp4";
+
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    } catch (error) {
+      console.error("Error downloading the MP4 file:", error);
+      setShowWelcome(false);
+    }
+  };
 
   const renderSidebar = () => (
     <div className="hidden md:block">
@@ -506,6 +632,7 @@ export default function ProjectContainer() {
         videoUrl={video.videoUrl}
         createdAt={formatDate(video.createdAt)}
         projectid={video.id}
+        hadleEditvideo={() => hadleEditvideo(video.id)}
         deleteVideo={() => deleteVideo(video.id)}
         videoindex={index}
         downloadVideo={() => downloadVideo(video.id)}

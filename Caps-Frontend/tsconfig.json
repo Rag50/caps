@@ -1,10 +1,6 @@
 {
   "compilerOptions": {
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
@@ -35,7 +31,7 @@
     ".next/types/**/*.ts",
     "**/*.ts",
     "**/*.tsx",
-    "src/app/edit/page.jsx",
+    "src/app/edit-video/page.jsx",
     "src/components/EditVideo/CaptionControls.jsx",
     "src/components/EditVideo/CaptionControlView.jsx",
     "src/components/EditVideo/VideoPreview.jsx",
@@ -45,9 +41,9 @@
     "src/components/HomePageSteps/ProcessingModal.jsx",
     "src/components/SubscribeModal/SubscribeModal.jsx",
     "src/components/UploadVideoButton.jsx",
-    "src/hooks/useAuth.js"
-, "src/hooks/toast.jsx", "src/hooks/search.js"  ],
-  "exclude": [
-    "node_modules"
-  ]
+    "src/hooks/useAuth.js",
+    "src/hooks/toast.jsx",
+    "src/hooks/search.js"
+  ],
+  "exclude": ["node_modules"]
 }
