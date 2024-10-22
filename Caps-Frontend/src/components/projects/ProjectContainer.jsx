@@ -7,6 +7,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import Skeleton from "@mui/material/Skeleton";
 import Lottie from "react-lottie";
+import axios from "axios";
 import {
   collection,
   doc,
@@ -17,8 +18,10 @@ import {
 } from "firebase/firestore";
 import { getAuth, signOut } from "firebase/auth";
 import { useTheme } from "next-themes";
-
+import toast from "react-hot-toast";
 import Button from "../common/Button";
+import CustomToast from "../editVideo/common/toast";
+import SuccessToast from "../editVideo/common/donetoast";
 import Project from "./Projects";
 import useUserData from "@/hooks/useUserData";
 import { useIsMobile } from "@/hooks/useMediaQuery";
@@ -152,7 +155,7 @@ export default function ProjectContainer() {
         const docSnap = await getDoc(videoDocRef);
         if (docSnap.exists()) {
           const data = docSnap.data();
-         // console.log("Fetched video data:", data); // Debugging log
+          // console.log("Fetched video data:", data); // Debugging log
 
           setVideoData({
             inputFile: data.videoUrl,
@@ -164,7 +167,6 @@ export default function ProjectContainer() {
             isOneword: "true",
           });
 
-        
           router.push("/edit-video");
         } else {
           console.log("No such document!");
@@ -207,7 +209,68 @@ export default function ProjectContainer() {
         const videoDoc = await getDoc(videoDocRef);
 
         if (videoDoc.exists()) {
-          setVideoData(videoDoc.data());
+          // setVideoData(videoDoc.data());
+          console.log("Video not found", videoDoc.data());
+          const loadingToastId = toast.custom(<CustomToast />, {
+            duration: Infinity,
+          });
+          try {
+            // console.log("Captions:", captions);
+            // console.log("Transcriptions:", transcriptions);
+
+            const captionsToSend = videoDoc.data().transcriptions;
+            const font = videoDoc.data().fontadded;
+            const srtUrl = videoDoc.data().srt;
+            let inputVideo = videoDoc.data().videoUrl;
+            const uid = user?.uid;
+            const save = "false";
+            const isOneword = "false";
+            const response = await axios.post(
+              //`${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
+              `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
+              {
+                inputVideo,
+                Fontsize,
+                srtUrl,
+                font,
+                color: selectedfontcolor,
+                xPosition,
+                yPosition,
+                userData,
+                uid,
+                save,
+                keyS3,
+                transcriptions: captionsToSend,
+                isOneword,
+              }
+            );
+
+            let vid = response.data.videoUrl;
+
+            console.log(" setShowWelcome(true)", showWelcome);
+            let playvid = vid.replace(
+              "http://localhost:3000",
+              "https://captioncraftbackend.lol"
+            );
+            inputVideo = playvid;
+            await downloadMp4FileFromUrl(inputVideo);
+            toast.dismiss(loadingToastId);
+            toast.custom(<SuccessToast />);
+
+            // if (userdata.videomins <= 1) {
+            //   sendCreditsRefuleemail(userData.name, userData.email);
+            // }
+          } catch (error) {
+            console.error("Error customizing subtitles: ", error);
+            // setShowWelcome(false);
+            // const loadingToastId = toast.custom(<CustomToast />, {
+            //   id: loadingToastId,
+            // });
+            // alert("Failed to customize subtitles");
+          } finally {
+            // setShowWelcome(false);
+            toast.dismiss(loadingToastId);
+          }
         } else {
           console.log("Video not found");
         }
@@ -218,6 +281,24 @@ export default function ProjectContainer() {
     },
     [user]
   );
+  const downloadMp4FileFromUrl = async (url) => {
+    try {
+      const response = await fetch(url);
+      const mp4Data = await response.arrayBuffer();
+      const file = new Blob([mp4Data], { type: "video/mp4" });
+
+      const element = document.createElement("a");
+      element.href = URL.createObjectURL(file);
+      element.download = "video-" + Date.now() + ".mp4";
+
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    } catch (error) {
+      console.error("Error downloading the MP4 file:", error);
+      setShowWelcome(false);
+    }
+  };
 
   const renderSidebar = () => (
     <div className="hidden md:block">

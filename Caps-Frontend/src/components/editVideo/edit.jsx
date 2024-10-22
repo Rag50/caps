@@ -3,6 +3,7 @@
 import  Player  from "./player";
 import React, { useContext, useState, useEffect } from "react";
 import { useVideoContext } from "../../context/videoContext";
+
 const Edit = () => {
   const { videoData } = useVideoContext();
   const [lang, setLang] = useState("hindi");
@@ -26,7 +27,7 @@ const Edit = () => {
   }
   // console.log("videoData.transcription", videoData);
   return (
-    <div className="flex justify-center items-center pt-3 md:pt-0">
+    <div className="flex justify-center items-center pt-3 md:pt-5">
       <Player
         inputVideo={videoData.inputFile}
         transcriptions={videoData.transcription}
