@@ -1,6 +1,6 @@
 "use client";
 
-import Player from "./Player";
+import  Player  from "./player";
 import React, { useContext, useState, useEffect } from "react";
 import { useVideoContext } from "../../context/videoContext";
 const Edit = () => {
@@ -9,7 +9,7 @@ const Edit = () => {
   const [isOneword, setIsOneword] = useState(true);
   // useEffect(() => {
   //   if (videoData) {
-  //     setLang(videoData.lang);
+  //     setLang(videoData.lang);/
   //     setIsOneword(videoData.isOneword);
   //   } else {
   //     // If there's no video data, redirect back to the upload page

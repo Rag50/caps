@@ -2,7 +2,7 @@
 import React, { useContext, useState, useEffect } from "react";
 import axios from "axios";
 import UploadUi from "./UploadUi";
-import Player from "../editVideo/Player";
+
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
 import UploadFailed from "./common/uploadFailed";
