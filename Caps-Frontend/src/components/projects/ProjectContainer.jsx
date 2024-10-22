@@ -152,7 +152,7 @@ export default function ProjectContainer() {
         const docSnap = await getDoc(videoDocRef);
         if (docSnap.exists()) {
           const data = docSnap.data();
-          console.log("Fetched video data:", data); // Debugging log
+         // console.log("Fetched video data:", data); // Debugging log
 
           setVideoData({
             inputFile: data.videoUrl,
@@ -164,7 +164,7 @@ export default function ProjectContainer() {
             isOneword: "true",
           });
 
-          console.log("VideoData", data);
+        
           router.push("/edit-video");
         } else {
           console.log("No such document!");

@@ -57,6 +57,7 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import BottomAppBar from "./bottomAppBar";
 const captionsData = [
   { start: "0.00", end: "0.15", value: "Success is everywhere" },
   { start: "0.16", end: "0.31", value: "Success is everywhere" },
@@ -186,7 +187,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showRefresh, setshowRefresh] = useState(false);
   const [ispremium, setIspremium] = useState(false);
-  console.log(position);
+  
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
     const scaleMax = isMobile ? 280 : 400;
@@ -813,8 +814,14 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             {
               <>
                 {/* bottomappbar */}
+                {/* <BottomAppBar
+                  isMobile={isMobile}
+                  videoOptionSession={videoOptionSession}
+                  handleOptionClick={handleOptionClick}
+                  handleExportPopup={handleExportPopup}
+                  theme={theme}
+                /> */}
                 <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
-                  {/* Gradient */}
                   <div className="h-20 fixed bottom-0 left-0 w-full -z-10">
                     <div
                       style={{
@@ -854,15 +861,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                         ))}
                       </div>
 
-                      {/* <div className="flex justify-center items-center m-1 py-2 px-7 bg-[#000000] rounded-[22px]">
-                        <button onClick={handleExportPopup}>
-                          <Image
-                            src={DownloadIconAsset}
-                            width={10}
-                            height={10}
-                          />
-                        </button>
-                      </div> */}
                       <button onClick={handleExportPopup}>
                         <div
                           className="flex justify-center items-center py-3 px-6 bg-black rounded-[30px]"

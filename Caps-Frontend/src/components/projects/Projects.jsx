@@ -11,6 +11,7 @@ const Project = ({
   videoUrl,
   createdAt,
   deleteVideo,
+  hadleEditvideo,
   downloadVideo,
   videoindex,
 }) => {

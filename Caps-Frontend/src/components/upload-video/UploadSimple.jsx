@@ -64,12 +64,12 @@ const UploadSimple = () => {
     formData.append("video", file);
     formData.append("SelectedLang", selectedLan);
     formData.append("WordLimit", isOneword);
-    console.log(formData);
+    // console.log(formData);
     if (userData) {
       formData.append("userdata", JSON.stringify(userData));
       formData.append("uid", user?.uid);
     }
-    console.log(formData);
+    // console.log(formData);
     try {
       const response = await axios.post(
         "https://captioncraftbackend.lol/api/process-video",
@@ -87,7 +87,6 @@ const UploadSimple = () => {
       setLang(response.data.lang);
       setKeys3(response.data.key);
 
-      console.log();
       setVideoData({
         inputFile: response.data.inputFile,
         transcription: response.data.transcription,
