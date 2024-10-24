@@ -10,7 +10,8 @@ const CustomToast = () => {
         border: "1px solid #f6ccf7",
         borderImageSlice: 1,
         borderWidth: "1px",
-        boxShadow: "0px 16px 32px -12px rgba(45, 54, 67, 0.07)",
+        boxShadow:
+          " 0px 10px 30px -5px rgba(0, 0, 0, 0.1), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)",
         padding: "10px",
         borderRadius: "12px",
       }}
