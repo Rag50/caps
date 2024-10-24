@@ -14,7 +14,7 @@ import { sidebarContext } from "@/app/layout";
 import { useContext } from "react";
 import toast from "react-hot-toast";
 import { useTheme } from "next-themes";
-
+import ErrorToast from "./common/failedToast";
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -48,6 +48,8 @@ const UplooadUi = ({
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   const [styleoption, setstyleoption] = useState(optionSubtitle[0]);
+  const [isLimitExceeded, setIsLimitExceeded] = useState(false);
+
   const handleFileClick = () => {
     if (!loggedIn) {
       window.location.href = "/login"; // Adjust the URL based on your routing setup
@@ -97,18 +99,27 @@ const UplooadUi = ({
           const allowedDurationInSeconds = userData.videomins * 60;
           if (duration < allowedDurationInSeconds) {
             handleFileChange(event);
+            setIsLimitExceeded(false);
           } else {
             setgetPremium(true);
+            toast.custom(<ErrorToast />);
+            setIsLimitExceeded(true);
           }
         } else {
-          const nonLoggedInLimit = 180; // 3 minutes in seconds
+          const nonLoggedInLimit = 120; // 2 minutes in seconds
           if (duration <= nonLoggedInLimit) {
             handleFileChange(event);
+            setIsLimitExceeded(false);
           } else {
-            alert(
-              "Non-logged in users can only upload videos up to 3 minutes long. Please log in for longer videos."
-            );
+            // alert(
+            //   "Non-logged in users can only upload videos up to 3 minutes long. Please log in for longer videos."
+            // );
             event.target.value = "";
+            setIsLimitExceeded(true); // Set red border when limit exceeded
+            toast.custom(<ErrorToast />);
+            setTimeout(() => {
+              setIsLimitExceeded(false); // Remove red border after 4 seconds
+            }, 4000);
           }
         }
       };
@@ -162,6 +173,9 @@ const UplooadUi = ({
                 style={{
                   ...videoStyle,
                   ...(window.innerWidth >= 768 ? videoStyleDesktop : {}),
+
+                  aspectRatio: "9 / 16", // Enforce the reel format (portrait video)
+                  objectFit: "cover", // Ensures the video covers the entire area
                 }}
                 className="object-cover rounded-3xl"
                 controls
@@ -325,7 +339,11 @@ const UplooadUi = ({
               />
               <label htmlFor="video-upload" className="w-full cursor-pointer">
                 <div
-                  className={`flex justify-center rounded-lg h-[355px] border border-dashed border-gray-900/25 px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] w-full sm:m-0 m-5 mobile-only-styles`}
+                  className={`flex justify-center rounded-lg h-[355px] border ${
+                    isLimitExceeded
+                      ? "border-dashed border-red-500" // Apply red border if limit exceeded
+                      : "border-dashed border-gray-900/25"
+                  } px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] w-full sm:m-0 m-5 mobile-only-styles`}
                   // style={(theme === "dark") ? { border: "3.06px solid", borderImageSource: "linear-gradient(180deg, #343236 0%, #38343F 100%)" } : {}}
                 >
                   <div className="text-center  flex flex-col items-center">
@@ -346,7 +364,7 @@ const UplooadUi = ({
                     </div>
                     <p className="md:text-4 text-[14px] mt-1 md:px-14 text-gray-600 dark:text-[#9898A8]">
                       Accepted formats: MP4 and MOV, with a 9:16 aspect ratio
-                      supported.
+                      supported only.
                     </p>
                     <div
                       className="mt-4 md:mt-2 dark:bg-[#29292B]"
