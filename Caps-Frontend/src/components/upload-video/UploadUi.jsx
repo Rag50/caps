@@ -90,37 +90,53 @@ const UplooadUi = ({
 
       videoElement.onloadedmetadata = function () {
         const duration = videoElement.duration;
-        console.log("Video duration: " + duration + " seconds");
+        const videoWidth = videoElement.videoWidth;
+        const videoHeight = videoElement.videoHeight;
 
-        // Release the object URL
-        URL.revokeObjectURL(url);
-        if (loggedIn) {
-          console.log("minutes reamining", userData.videomins);
-          const allowedDurationInSeconds = userData.videomins * 60;
-          if (duration < allowedDurationInSeconds) {
-            handleFileChange(event);
-            setIsLimitExceeded(false);
+        console.log("Video duration: " + duration + " seconds");
+        console.log("Video resolution: " + videoWidth + "x" + videoHeight);
+
+        // Check if the video resolution matches the reel video resolution (1080x1920)
+        if (videoWidth === 1080 && videoHeight === 1920) {
+          // Release the object URL
+          URL.revokeObjectURL(url);
+
+          if (loggedIn) {
+            console.log("minutes remaining", userData.videomins);
+            const allowedDurationInSeconds = userData.videomins * 60;
+            if (duration < allowedDurationInSeconds) {
+              handleFileChange(event);
+              setIsLimitExceeded(false);
+            } else {
+              setgetPremium(true);
+              toast.custom(<ErrorToast />);
+              setIsLimitExceeded(true);
+            }
           } else {
-            setgetPremium(true);
-            toast.custom(<ErrorToast />);
-            setIsLimitExceeded(true);
+            const nonLoggedInLimit = 180; // 2 minutes in seconds
+            if (duration <= nonLoggedInLimit) {
+              handleFileChange(event);
+              setIsLimitExceeded(false);
+            } else {
+              event.target.value = "";
+              setIsLimitExceeded(true); // Set red border when limit exceeded
+              toast.error(
+                "Please upload a video with size limit 3 min or less,"
+              );
+              setTimeout(() => {
+                setIsLimitExceeded(false); // Remove red border after 4 seconds
+              }, 4000);
+            }
           }
         } else {
-          const nonLoggedInLimit = 120; // 2 minutes in seconds
-          if (duration <= nonLoggedInLimit) {
-            handleFileChange(event);
-            setIsLimitExceeded(false);
-          } else {
-            // alert(
-            //   "Non-logged in users can only upload videos up to 3 minutes long. Please log in for longer videos."
-            // );
-            event.target.value = "";
-            setIsLimitExceeded(true); // Set red border when limit exceeded
-            toast.custom(<ErrorToast />);
-            setTimeout(() => {
-              setIsLimitExceeded(false); // Remove red border after 4 seconds
-            }, 4000);
-          }
+          // Handle invalid resolution case
+          event.target.value = "";
+          setIsLimitExceeded(true); // Set red border for resolution mismatch
+
+          toast.custom(<ErrorToast />);
+          setTimeout(() => {
+            setIsLimitExceeded(false); // Remove red border after 4 seconds
+          }, 4000);
         }
       };
     }
