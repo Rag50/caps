@@ -1,6 +1,5 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import BlogList from "./common/BlogList";
 import client from "../../sanity";
 import { NextSeo } from "next-seo";
 const BlogListPage = () => {
