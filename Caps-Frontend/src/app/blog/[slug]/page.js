@@ -1,11 +1,11 @@
-// d:/caps/Caps-Frontend/src/app/blogs/[slug]/page.js
 "use client";
 import React, { useEffect, useState } from "react";
 import client from "../../../sanity";
 import BlockContent from "@sanity/block-content-to-react";
 import serializers from "../../../BlockContent";
-import { PortableText } from '@portabletext/react';
-const BlogContentPage = ({ params }) => {
+import { PortableText } from "@portabletext/react";
+import BlogContentPage from "../../../components/blogs/BlogsContentPage";
+const BlogContent = ({ params }) => {
   const [blog, setBlog] = useState(null);
   const { slug } = params; // Access the slug from params
 
@@ -28,19 +28,10 @@ const BlogContentPage = ({ params }) => {
   if (!blog) return <div>Loading...</div>;
 
   return (
-    <div>
-      <h1>{blog.title}</h1>
-      {blog.image && blog.image.asset && (
-        <img
-          src={blog.image.asset.url}
-          alt={blog.title}
-          style={{ width: "100%", height: "auto" }}
-        />
-      )}
-      <p>Published on: {new Date(blog.publishedAt).toLocaleDateString()}</p>
-      <PortableText value={blog.body} />
-    </div>
+    <>
+      <BlogContentPage slug={slug} />
+    </>
   );
 };
 
-export default BlogContentPage;
+export default BlogContent;
