@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import client from "../../sanity";
 import { PortableText } from "@portabletext/react";
-
+import Image from "next/image";
+import { urlFor } from "../../imageUrlBuilder";
 const BlogContentPage = ({ slug }) => {
   const [blog, setBlog] = useState(null);
   useEffect(() => {
@@ -21,20 +22,47 @@ const BlogContentPage = ({ slug }) => {
       fetchBlog();
     }
   }, [slug]);
-
+  const components = {
+    block: {
+      h1: ({ children }) => (
+        <h1 className="text-[36px] font-bold mb-5">{children}</h1>
+      ),
+      h2: ({ children }) => (
+        <h2 className="text-[32px] font-semibold mb-4">{children}</h2>
+      ),
+      h3: ({ children }) => (
+        <h3 className="text-xl font-medium mb-3">{children}</h3>
+      ),
+      normal: ({ children }) => <p className="text-[18px] mb-3">{children}</p>,
+    },
+    list: {
+      bullet: ({ children }) => (
+        <ul className="list-disc pl-5 mb-2">{children}</ul>
+      ),
+    },
+    listItem: {
+      bullet: ({ children }) => <li className="mb-1">{children}</li>,
+    },
+  };
   if (!blog) return <div>Loading...</div>;
   return (
-    <div>
-      <h1>{blog.title}</h1>
-      {blog.image && blog.image.asset && (
-        <img
-          src={blog.image.asset.url}
-          alt={blog.title}
-          style={{ width: "100%", height: "auto" }}
-        />
-      )}
-      <p>Published on: {new Date(blog.publishedAt).toLocaleDateString()}</p>
-      <PortableText value={blog.body}/>
+    <div className="flex justify-around ">
+      <div>dsfsfds</div>
+      <article className="w-1/2">
+        <h1>{blog.title}</h1>
+        {blog.image && (
+          <Image
+            src={urlFor(blog.image).url()} // Use the URL builder here
+            alt={blog.title}
+            // layout="responsive"
+            width={50}
+            height={50}
+          />
+        )}
+        <p>Published on: {new Date(blog.publishedAt).toLocaleDateString()}</p>
+        <PortableText value={blog.body} components={components} />
+      </article>
+      <div>dsfsfds</div>
     </div>
   );
 };
