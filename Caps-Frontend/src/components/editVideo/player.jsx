@@ -58,14 +58,7 @@ import {
 } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import BottomAppBar from "./bottomAppBar";
-const captionsData = [
-  { start: "0.00", end: "0.15", value: "Success is everywhere" },
-  { start: "0.16", end: "0.31", value: "Success is everywhere" },
-  { start: "0.32", end: "0.47", value: "Success is everywhere" },
-  { start: "0.48", end: "1.03", value: "Success is everywhere" },
-  { start: "1.04", end: "1.19", value: "Success is everywhere" },
-  { start: "1.20", end: "1.35", value: "Success is everywhere" },
-];
+
 const Slider = styled.input`
   width: 90%;
 `;
@@ -96,8 +89,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
-  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
+  //{ x: 0, y: isMobile ? 120 : 130 }
   const handleFontClick = (index) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
@@ -187,7 +180,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showRefresh, setshowRefresh] = useState(false);
   const [ispremium, setIspremium] = useState(false);
-  
+
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
     const scaleMax = isMobile ? 280 : 400;
@@ -497,6 +490,19 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       document.body.style.overflow = "auto";
     };
   }, [showExportpopup]);
+
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [videoResolution, setVideoResolution] = useState("9:16"); // Default resolution
+  const resolutions = ["9:16", "16:9"]; // List of resolutions
+
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const selectResolution = (resolution) => {
+    setVideoResolution(resolution);
+    setIsDropdownOpen(false);
+  };
   return (
     <div>
       {showRefresh && (
@@ -785,6 +791,44 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 />
                 <span>Export</span>
               </Link>
+              <div className="relative inline-block">
+                <div
+                  className="border rounded-full p-2 flex items-center cursor-pointer"
+                  onClick={toggleDropdown}
+                >
+                  <span>{videoResolution}</span>
+                  {/* Dropdown Arrow */}
+                  <svg
+                    className={`w-4 h-4 ml-2 transform transition-transform ${
+                      isDropdownOpen ? "rotate-180" : "rotate-0"
+                    }`}
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </div>
+                {isDropdownOpen && (
+                  <ul className="absolute left-0 mt-2 w-full bg-white border rounded-lg shadow-lg z-10">
+                    {resolutions.map((res) => (
+                      <li
+                        key={res}
+                        className="p-2 hover:bg-gray-100 cursor-pointer"
+                        onClick={() => selectResolution(res)}
+                      >
+                        {res}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </div>
           </div>
           {/* made */}
@@ -808,6 +852,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   setCurrentCaption(currentTime);
                   setCurrentTime(currentTime);
                 }}
+                videoResolution={videoResolution}
               />
               {/* </div> */}
             </div>
