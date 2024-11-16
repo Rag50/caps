@@ -62,6 +62,9 @@ importers:
       '@sanity/client':
         specifier: ^6.22.2
         version: 6.22.2
+      '@sanity/image-url':
+        specifier: ^1.0.2
+        version: 1.1.0
       '@swc/helpers':
         specifier: ^0.5.13
         version: 0.5.13
@@ -92,6 +95,9 @@ importers:
       framework7-react:
         specifier: ^8.3.4
         version: 8.3.4
+      groq:
+        specifier: ^3.62.2
+        version: 3.64.1
       gsap:
         specifier: ^3.12.5
         version: 3.12.5
@@ -1601,6 +1607,10 @@ packages:
     resolution: {integrity: sha512-CAmQZnj+KM7FSEYiWlIGDit072syicYuAw0w7R2ctMzHiZ4p9mE/g6dBnYqrqFUrw2J+GpJgPt+RVspKP8vdqA==}
     engines: {node: '>=10.0.0'}
 
+  '@sanity/image-url@1.1.0':
+    resolution: {integrity: sha512-JHumVRxzzaZAJyOimntdukA9TjjzsJiaiq/uUBdTknMLCNvtM6KQ5OCp6W5fIdY78uyFxtQjz+MPXwK8WBIxWg==}
+    engines: {node: '>=10.0.0'}
+
   '@semantic-ui-react/event-stack@3.1.3':
     resolution: {integrity: sha512-FdTmJyWvJaYinHrKRsMLDrz4tTMGdFfds299Qory53hBugiDvGC0tEJf+cHsi5igDwWb/CLOgOiChInHwq8URQ==}
     peerDependencies:
@@ -2673,6 +2683,10 @@ packages:
 
   graphemer@1.4.0:
     resolution: {integrity: sha512-EtKwoO6kxCL9WO5xipiHTZlSzBm7WLT627TqC/uVRd0HKmq8NXyebnNYxDoBi7wt8eTWrUrKXCOVaFq9x1kgag==}
+
+  groq@3.64.1:
+    resolution: {integrity: sha512-djxsUGG9GqCggVnLhIjHUX083lA3+Nvd8Gd8ueHZCxY5Z7yP66W6Yzm9QC5/+1LQ3XaSr3Nt40pUyLYdyf6f6w==}
+    engines: {node: '>=18'}
 
   gsap@3.12.5:
     resolution: {integrity: sha512-srBfnk4n+Oe/ZnMIOXt3gT605BX9x5+rh/prT2F1SsNJsU1XuMiP0E2aptW481OnonOGACZWBqseH5Z7csHxhQ==}
@@ -6361,6 +6375,8 @@ snapshots:
 
   '@sanity/image-url@0.140.22': {}
 
+  '@sanity/image-url@1.1.0': {}
+
   '@semantic-ui-react/event-stack@3.1.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       exenv: 1.2.2
@@ -7704,6 +7720,8 @@ snapshots:
   graceful-fs@4.2.11: {}
 
   graphemer@1.4.0: {}
+
+  groq@3.64.1: {}
 
   gsap@3.12.5: {}
 
