@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState, useRef } from "react";
 import videoIcon from "../../assets/video/video-icon.png";
 import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
@@ -503,6 +503,62 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setVideoResolution(resolution);
     setIsDropdownOpen(false);
   };
+
+  const canvasRef = useRef(null); // Reference to the canvas for capturing frames
+  const [clips, setClips] = useState([]); // State to store clip information with thumbnails
+  const videoRef = useRef(null);
+  // Define the clip data (start times and durations)
+  const clipDefinitions = [
+    { id: 1, startTime: 5, label: "Clip 1" },
+    { id: 2, startTime: 15, label: "Clip 2" },
+    { id: 3, startTime: 25, label: "Clip 3" },
+  ];
+
+  // Generate thumbnails dynamically from the video
+  useEffect(() => {
+    const generateThumbnails = async () => {
+      if (!videoRef.current || !canvasRef.current) return;
+
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+      const context = canvas.getContext("2d");
+
+      // Generate a thumbnail for each clip
+      const generatedClips = await Promise.all(
+        clipDefinitions.map((clip) => {
+          return new Promise((resolve) => {
+            // Set the video's current time to the clip's start time
+            video.currentTime = clip.startTime;
+
+            // Wait for the video to update its frame
+            video.onseeked = () => {
+              // Draw the current frame to the canvas
+              context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+              // Convert the canvas content to a thumbnail URL
+              const thumbnail = canvas.toDataURL("image/jpeg");
+
+              // Resolve the clip with the generated thumbnail
+              resolve({ ...clip, thumbnail });
+            };
+          });
+        })
+      );
+
+      setClips(generatedClips); // Update the clips state with thumbnails
+    };
+
+    generateThumbnails();
+  }, []);
+
+  // Handle clip click to seek the video
+  const handleClipClick = (startTime) => {
+    if (videoRef.current) {
+      videoRef.current.currentTime = startTime;
+      videoRef.current.play();
+    }
+  };
+
   return (
     <div>
       {showRefresh && (
@@ -840,6 +896,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </div> */}
             <div className="inline-flex justify-center md:justify-end">
               <VideoWithSubtitles
+                ref={videoRef}
                 videoUrl={inputVideo}
                 srtUrl={srt}
                 captions={captions}
@@ -1123,8 +1180,46 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               </>
             }
 
+            
+
             <div className="md:h-20"></div>
           </div>{" "}
+          {/* Hidden canvas for generating thumbnails */}
+          <canvas
+              ref={canvasRef}
+              width="160"
+              height="90"
+              style={{ display: "none" }}
+            ></canvas>
+
+            {/* Clip list with generated thumbnails */}
+            <div style={{ display: "flex", marginTop: "20px", gap: "10px" }}>
+            asdda
+              {clips.map((clip) => (
+                <div
+                  key={clip.id}
+                  onClick={() => handleClipClick(clip.startTime)}
+                  style={{
+                    cursor: "pointer",
+                    textAlign: "center",
+                    width: "100px",
+                    border: "1px solid #ccc",
+                    borderRadius: "5px",
+                    padding: "5px",
+                  }}
+                >
+                  <img
+                    src={clip.thumbnail}
+                    alt={clip.label}
+                    style={{ width: "100%", borderRadius: "5px" }}
+                  />
+                  <p style={{ fontSize: "33px", marginTop: "5px" }}>
+                    {clip.label}
+                  </p>
+                </div>
+              ))}
+              =
+            </div>
         </div>
       </div>
     </div>

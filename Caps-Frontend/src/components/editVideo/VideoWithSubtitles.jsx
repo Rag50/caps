@@ -3,6 +3,7 @@ import ReactPlayer from "react-player";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 
 const VideoWithSubtitles = ({
+  playerRef,
   videoUrl,
   style,
   selectedfontcolor,
@@ -13,7 +14,7 @@ const VideoWithSubtitles = ({
   videoResolution,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
-  const playerRef = useRef(null);
+ // const playerRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const [playing, setPlaying] = useState(false);
@@ -49,12 +50,12 @@ const VideoWithSubtitles = ({
     setCurrentSubtitle(current ? current.value : "");
   };
 
-  useEffect(() => {
-    const currentTime = playerRef.current
-      ? playerRef.current.getCurrentTime()
-      : 0;
-    updateCurrentSubtitle(currentTime);
-  }, [captions]);
+  // useEffect(() => {
+  //   const currentTime = playerRef.current
+  //     ? playerRef.current.getCurrentTime()
+  //     : 0;
+  //   updateCurrentSubtitle(currentTime);
+  // }, [captions]);
 
   const handleSeek = () => {
     setPlaying(true);
