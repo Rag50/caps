@@ -546,9 +546,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     This video includes a watermark. To remove it, switch to{" "}
                     <a
                       href="/pricing"
-                      className="text-blue-500 font-semibold hover:underline"
+                      className="text-blue-500 font-semibold hover:underline "
                     >
-                      CapsAI Premium
+                      CapsAI Premium 
                     </a>
                     .
                   </span>
