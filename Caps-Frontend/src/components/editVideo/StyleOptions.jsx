@@ -15,8 +15,8 @@ const StyleOptions = ({
   handleFontClick,
 }) => {
   return (
-    <div className="">
-      <div className="flex gap-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
+    <div className="w-full">
+      <div className="flex gap-2 ml-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
         {addoptionsStyle.map((item, index) => (
           <div
             key={index}
@@ -31,39 +31,53 @@ const StyleOptions = ({
           </div>
         ))}
       </div>
-      <div className="">
+      <div className="ml-2  w-full mb-2">
         {styleoption === "Position" ? (
-          <label>
+          <>
             <Slider
               type="range"
-              min="10"
+              min="30"
               max="100"
               value={PositionsliderValue}
               onChange={(e) => handleSliderChange("y", e)}
             />
-          </label>
+            {/* <SliderNew
+                                value={PositionsliderValue}
+                                onChange={(newValue) =>
+                                  handleSliderChange("y", newValue)
+                                } // Use the new value directly
+                                min={30}
+                                max={100}
+                              /> */}
+          </>
         ) : (
-          <div>
-            <label>
-              <Slider
-                type="range"
-                min="40"
-                max="100"
-                value={FontSizesliderValue}
-                onChange={(e) => handleFontSizeSliderChange(e)}
-              />
-            </label>
-          </div>
+          <>
+            <Slider
+              type="range"
+              min="40"
+              max="100"
+              value={FontSizesliderValue}
+              onChange={(e) => handleFontSizeSliderChange(e)}
+            />
+            {/* <SliderNew
+                                value={FontSizesliderValue}
+                                onChange={(newValue) =>
+                                  handleFontSizeSliderChange(newValue)
+                                }
+                                min="40"
+                                max="100"
+                              /> */}
+          </>
         )}
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-1 grid-cols-3 mt-2 ">
+      <div className="grid sm:grid-cols-2 grid-cols-3  gap-2">
         {fonts.map((font, index) => (
           <div key={index} onClick={() => handleFontClick(index)}>
             <Image
               src={font}
               alt={`font${index}`}
-              className="w-28 h-12 sm:w-36 sm:h-16 object-cover"
+              className="w-28 h-12 sm:w-36 sm:h-16 object-cover  md:ml-2"
             />
           </div>
         ))}

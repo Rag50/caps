@@ -10,7 +10,6 @@ const BottomAppBar = ({
 }) => {
   return (
     <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
-      {/* Gradient */}
       <div className="h-20 fixed bottom-0 left-0 w-full -z-10">
         <div
           style={{
@@ -39,10 +38,10 @@ const BottomAppBar = ({
               <div
                 key={index}
                 onClick={() => handleOptionClick(item)}
-                className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold cursor-pointer ${
+                className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold   ${
                   item === videoOptionSession
                     ? "bg-white shadow py-1.5 px-4 rounded-full font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                    : "font-normal text-[#757575]"
+                    : "font-normal text-[#757575] py-1.5 px-4"
                 }`}
               >
                 {item}
@@ -50,15 +49,6 @@ const BottomAppBar = ({
             ))}
           </div>
 
-          {/* <div className="flex justify-center items-center m-1 py-2 px-7 bg-[#000000] rounded-[22px]">
-                        <button onClick={handleExportPopup}>
-                          <Image
-                            src={DownloadIconAsset}
-                            width={10}
-                            height={10}
-                          />
-                        </button>
-                      </div> */}
           <button onClick={handleExportPopup}>
             <div
               className="flex justify-center items-center py-3 px-6 bg-black rounded-[30px]"
