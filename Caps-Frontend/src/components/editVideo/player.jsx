@@ -296,6 +296,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           keyS3,
           transcriptions: captionsToSend,
           isOneword,
+          videoResolution,
         }
       );
 
@@ -496,7 +497,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [videoResolution, setVideoResolution] = useState("9:16"); // Default resolution
-  const resolutions = ["9:16", "16:9"]; // List of resolutions
+  const resolutions = ["9:16", "1:1", "16:9"]; // List of resolutions
 
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
@@ -551,7 +552,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     This video includes a watermark. To remove it, switch to{" "}
                     <a
                       href="/pricing"
-                      className="text-blue-500 font-semibold hover:underline"
+                      className="text-blue-500 font-semibold hover:underline "
                     >
                       CapsAI Premium
                     </a>
