@@ -77,7 +77,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const router = useRouter();
   let { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-  // console.log(user);
   let { userData, loading, error } = useUserData(user?.uid);
   // console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[1]);
@@ -96,7 +95,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
-  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [captionSounds, setCaptionSounds] = useState({});
 
   const handleFontClick = (index) => {
     const style = captionStyles.find(
@@ -113,6 +112,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     // console.log(color, "set color");
     setselectedfontcolor(color);
     // setColor(color);
+  };
+
+  const updateCaptionSound = (index, sound) => {
+    setCaptionSounds((prevSounds) => ({
+      ...prevSounds,
+      [index]: sound, // Assign sound to the caption index
+    }));
   };
 
   const reloadPage = () => {
@@ -187,7 +193,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showRefresh, setshowRefresh] = useState(false);
   const [ispremium, setIspremium] = useState(false);
-  
+  console.log("captionSounds", captionSounds);
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
     const scaleMax = isMobile ? 280 : 400;
@@ -1055,6 +1061,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                             handleEdit(index, newValue, "text");
                           }}
                           currentTime={currentTime}
+                          updateCaptionSound={updateCaptionSound}
                         />
                       ))}
                       {/* <div className="md:hidden overflow-hidden h-[200px] w-full flex flex-row">

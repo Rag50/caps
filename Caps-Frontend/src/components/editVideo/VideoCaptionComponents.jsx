@@ -64,20 +64,20 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   );
 };
 
-const SoundPicker = ({ onClose,onSoundClick }) => {
+const SoundPicker = ({ onClose, onSoundClick }) => {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
   const sounds = [
-    "🔘 Click",
-    "🎏 Whoosh",
-    "🔔 Ding",
-    "🛠 Short Riser",
-    "💰 Money",
-    "💬 Pop",
-    "🌊 Deep Whoosh",
-    "💥 Grand Hit",
-    "🖇 Staple",
-    "💻 Typing",
+    { name: "Click", emoji: "🔘" },
+    { name: "Whoosh", emoji: "🎏" },
+    { name: "Ding", emoji: "🔔" },
+    { name: "Short Riser", emoji: "🛠" },
+    { name: "Money", emoji: "💰" },
+    { name: "Pop", emoji: "💬" },
+    { name: "Deep Whoosh", emoji: "🌊" },
+    { name: "Grand Hit", emoji: "💥" },
+    { name: "Staple", emoji: "🖇" },
+    { name: "Typing", emoji: "💻" },
   ];
   const popupStyle = {
     position: "fixed",
@@ -95,33 +95,40 @@ const SoundPicker = ({ onClose,onSoundClick }) => {
 
   const closeButtonStyle = {
     position: "absolute",
-    top: "10px",
-    right: "10px",
+    top: "0px",
+    right: "0px",
     background: "transparent",
     border: "none",
     cursor: "pointer",
+    padding: "4px",
     fontSize: "22px",
     color: `${theme === "dark" ? "#F4F1F1FF" : "#0C0B0BFF"}`,
   };
   return ReactDOM.createPortal(
     <div style={{ ...popupStyle }}>
-      <div className="max-w-sm mx-auto bg-white rounded-lg shadow-md p-3">
-        <div className="grid grid-cols-2 gap-0 text-center">
-          {sounds.map((sound, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-center p-2 text-sm font-semibold border border-gray-200 text-[#0E0E0E]"
-            >
-              {sound}
-            </div>
-          ))}
-        </div>
-        <button
-          className="mt-3 w-full flex items-center justify-center p-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200"
-          onClick={onSoundClick}
-        >
-          <span className="mr-2">🗑</span> Remove sound
+      <div className="">
+        <button onClick={onClose} style={closeButtonStyle} className="">
+          <IoClose />
         </button>
+        <div className="max-w-sm mx-auto bg-white rounded-lg shadow-md p-3">
+          <div className="grid grid-cols-2 gap-0 text-center">
+            {sounds.map((sound, index) => (
+              <div
+                key={index}
+                className="flex items-center justify-center p-2 text-sm font-semibold border border-gray-200 text-[#0E0E0E] cursor-pointer"
+                onClick={() => onSoundClick(sound.name)}
+              >
+                {sound.emoji} {sound.name}
+              </div>
+            ))}
+          </div>
+          <button
+            className="mt-3 w-full flex items-center justify-center p-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200"
+            onClick={() => onSoundClick("")}
+          >
+            <span className="mr-2">🗑</span> Remove sound
+          </button>
+        </div>
       </div>
     </div>,
     document.body // Render in body to avoid DOM hierarchy issues
@@ -134,6 +141,7 @@ const VideoCaptionComponents = ({
   current,
   item,
   updateCaptionValue,
+  updateCaptionSound,
   currentTime,
 }) => {
   const { theme } = useTheme();
@@ -144,7 +152,7 @@ const VideoCaptionComponents = ({
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [showSoundPicker, setShowSoundPicker] = useState(false);
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
-
+  const [selectedSound, setSelectedSound] = useState(null);
   // Function to convert time format (provided earlier)
   function convertTimeFormat(time) {
     const [hours, minutes, seconds] = time.split(":");
@@ -191,17 +199,23 @@ const VideoCaptionComponents = ({
     updateCaptionValue(newValue);
     setShowEmojiPicker(false);
   };
-  const onSoundClick = () => {
+  const onSoundClick = (sound) => {
+    updateCaptionSound(indexValue, sound); // Update sound for the caption
     setShowSoundPicker(false);
   };
   const toggleSoundPicker = (event) => {
-    const rect = event.target.getBoundingClientRect();
-    setPickerPosition({
-      top: rect.bottom + window.scrollY,
-      left: rect.left + window.scrollX,
-    });
-    setShowSoundPicker(!showEmojiPicker);
+    if (showSoundPicker) {
+      setShowSoundPicker(false);
+    } else {
+      const rect = event.target.getBoundingClientRect();
+      setPickerPosition({
+        top: rect.bottom + window.scrollY,
+        left: rect.left + window.scrollX,
+      });
+      setShowSoundPicker(true);
+    }
   };
+
   // Toggle the emoji picker and set its position
   const toggleEmojiPicker = (event) => {
     const rect = event.target.getBoundingClientRect();
@@ -246,18 +260,18 @@ const VideoCaptionComponents = ({
               : renderImage({ dark: editDark, light: editIcon }, editIcon)}
           </span>
           <span
-            className="dark:hover:bg-black bg-white duration-300 rounded text-stone-800 cursor-pointer"
+            className="dark:hover:bg-black bg-white  duration-300 rounded  text-stone-800 cursor-pointer"
             onClick={toggleSoundPicker}
           >
-            {current === indexValue
-              ? renderImage(
-                  { dark: soundvectorHover, light: soundvectorHover },
-                  soundvectorHover
-                )
-              : renderImage(
-                  { dark: soundvector, light: soundvector },
-                  soundvector
-                )}
+            {current === indexValue ? (
+              <Image
+                className="w-8 h-8 p-1"
+                src={soundvectorHover}
+                alt="edit"
+              />
+            ) : (
+              <Image className="w-8 h-8 p-1" src={soundvector} alt="edit" />
+            )}
           </span>
           <span
             className="dark:hover:bg-black hover:bg-white duration-300 rounded text-stone-800 cursor-pointer"
@@ -297,7 +311,10 @@ const VideoCaptionComponents = ({
         />
       )}
       {showSoundPicker && (
-        <SoundPicker onClose={() => setShowSoundPicker(false)} onSoundClick={onSoundClick} />
+        <SoundPicker
+          onClose={() => setShowSoundPicker(false)}
+          onSoundClick={onSoundClick}
+        />
       )}
     </div>
   );
