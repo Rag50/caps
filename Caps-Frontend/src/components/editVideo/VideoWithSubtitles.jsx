@@ -1,36 +1,25 @@
 import React, { useState, useEffect, useRef } from "react";
 import ReactPlayer from "react-player";
-import { Player } from 'video-react';
-import srtParser2 from "srt-parser-2";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-import { CiPause1 } from "react-icons/ci";
-import { CiPlay1 } from "react-icons/ci";
-import { CiVolumeMute } from "react-icons/ci";
-import { GoUnmute } from "react-icons/go";
-import { ImVolumeIncrease } from "react-icons/im";
-import { ImVolumeDecrease } from "react-icons/im";
-import { duration } from "@mui/material";
 
 const VideoWithSubtitles = ({
   videoUrl,
-  srtUrl,
   style,
   selectedfontcolor,
   captions,
   position,
   fontsize,
   onProgress,
+  videoResolution,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const playerRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const [playing, setPlaying] = useState(false);
-  const [volume, setVolume] = useState(0.5);
-  const [muted, setMuted] = useState(false);
   const [progressbar, setProgressbar] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
- 
+
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -61,33 +50,43 @@ const VideoWithSubtitles = ({
   };
 
   useEffect(() => {
-
     const currentTime = playerRef.current
       ? playerRef.current.getCurrentTime()
       : 0;
     updateCurrentSubtitle(currentTime);
   }, [captions]);
 
-  
-
   const handleSeek = () => {
     setPlaying(true);
   };
+
+  // Parse videoResolution to calculate width and height
+  const calculateDimensions = () => {
+    const [widthRatio, heightRatio] = videoResolution
+      .split(":")
+      .map(Number);
+    let width = isMobile ? 264 : 320; // Set default width for mobile and desktop
+    let height = (width * heightRatio) / widthRatio; // Calculate height based on aspect ratio
+    return { width, height };
+  };
+
+  const { width, height } = calculateDimensions();
 
   return (
     <div style={{ position: "relative" }}>
       <div className="rounded-md">
         <ReactPlayer
-          className="rounded-[18px] overflow-hidden"
+          className="rounded-[18px] overflow-hidden "
           url={videoUrl}
           controls={true}
           playing={playing}
           ref={playerRef}
           onProgress={handleProgress}
-          width={isMobile ? "240px" : isTablet ? "" : "318px"}
-          height={isMobile ? "430px" : isTablet ? "500px" : "564px"}
+          width={`${width}px`}
+          height={`${height}px`}
           progressInterval={10}
           onSeek={handleSeek}
+          style={{ objectFit: "cover" }}
         />
       </div>
       <div
