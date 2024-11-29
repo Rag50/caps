@@ -64,7 +64,7 @@ function CaptionTrack({
               }px`,
               top: "8px",
             }}
-            onClick={() => onCaptionClick(parseTime(caption.timeStart))}
+           // onClick={() => onCaptionClick(parseTime(caption.timeStart))}
           >
             <div className="px-2 py-1 text-xs text-black truncate items-center ">
               {caption.value}

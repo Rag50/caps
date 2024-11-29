@@ -128,7 +128,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const updateCaptionSound = (index, sound) => {
     setCaptionSounds((prevSounds) => ({
       ...prevSounds,
-      [index]: sound, 
+      [index]: sound,
     }));
   };
 
@@ -1216,4 +1216,3 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 export default Player;
 const addOptions = ["Captions", "Style", "Shade"];
 const addoptionsStyle = ["Position", "Font Size"];
-

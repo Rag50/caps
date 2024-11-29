@@ -67,6 +67,8 @@ import FramePreviews from "./FramePreviews";
 import Timeline from "./timeline";
 import { secondsToPixels } from "../../utils/time";
 import { Play, Pause } from "lucide-react";
+import logoDark from "../../assets/logo-dark.svg";
+import logo from "../../assets/logo.svg";
 const Slider = styled.input`
   width: 90%;
 `;
@@ -708,81 +710,116 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       )}
 
       {/* ediotor */}
-      <div className="bg-[#F7F7F7] flex h-screen justify-between">
-        {/* caption edit section*/}
-        <div className="w-1/3 border-r border-border p-8 bg-[#FFFFFF] mx-8 my-[10px] rounded-xl">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex w-full justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-[6px] p-1.5">
-              {addOptions?.map((item, index) => (
-                <div
-                  key={index}
-                  onClick={() => handleOptionClick(item)}
-                  className={`w-full h-10 flex justify-center items-center rounded-[12px] font-semibold   ${
-                    item === videoOptionSession
-                      ? "bg-white shadow py-1.5 px-4  font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                      : "font-normal text-[#757575] py-1.5 px-4"
-                  }`}
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-            <div
-              className="p-2 border-[2px] rounded-lg"
-              style={{
-                borderImageSource:
-                  "linear-gradient(240.02deg, #FFDD00 -22.43%, #FFCC0C -7.7%, #FFA82E 7.39%, #FF7F5B 45.96%, #8320F7 95.7%, #250944 135.08%)",
-                borderImageSlice: 1,
-              }}
+
+      <div className="bg-[#F7F7F7] flex flex-col h-screen justify-between">
+        <div className="flex items-center justify-between p-3 bg-white border-b">
+          <div className="text-black flex justify-between items-center">
+            <Link href="/" className="">
+              <Image
+                width={120}
+                height={60}
+                src={theme === "dark" ? logoDark : logo}
+                alt="Logo"
+              />
+            </Link>
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={reloadPage}
+              className=" py-2 px-4 rounded-[10px] text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#B0B0B0] dark:border-[#1D1C20] font-medium"
+            >
+              Upload new
+            </button>
+            <Link
+              href=""
+              onClick={handleExportPopup}
+              className=" flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
             >
               <Image
-                src={
-                  "https://capsaistore.blob.core.windows.net/capsaiassets/Union.svg"
-                }
-                className="min-w-full h-[30px] "
-                width={30} // Set the actual width of the image
-                height={30} // Set the actual height of the image
-                alt="Union Icon"
-              />{" "}
-            </div>
+                src={videoIcon}
+                alt="video"
+                className=" w-4"
+                style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+              />
+              <span>Export</span>
+            </Link>
           </div>
-          <div
-            className="mt-5 overflow-y-scroll dark:bg-[#1D1C20]  md:dark:border-[#1D1C20] rounded-xl max-h-[200px] sm:max-h-[564px]  "
-            style={{
-              scrollbarWidth: "none" /* For Firefox */,
-              msOverflowStyle: "none" /* For Internet Explorer and Edge */,
-            }}
-          >
-            {videoOptionSession === "Style" ? (
-              <>
-                {/* for desktopview */}
-                <div className="w-full">
-                  <div className="flex gap-2 ml-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
-                    {addoptionsStyle.map((item, index) => (
-                      <div
-                        key={index}
-                        onClick={() => handleOptionchangeforstyle(item)}
-                        className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
-                          item === styleoption
-                            ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
-                            : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
-                        }`}
-                      >
-                        {item}
-                      </div>
-                    ))}
+        </div>
+        <div className="flex">
+          {/* caption edit section*/}
+          <div className="w-1/3 border-r border-border p-8 bg-[#FFFFFF] mx-8 my-[10px] rounded-xl">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex w-full justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-[6px] p-1.5">
+                {addOptions?.map((item, index) => (
+                  <div
+                    key={index}
+                    onClick={() => handleOptionClick(item)}
+                    className={`w-full h-10 flex justify-center items-center rounded-[12px] font-semibold   ${
+                      item === videoOptionSession
+                        ? "bg-white shadow py-1.5 px-4  font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
+                        : "font-normal text-[#757575] py-1.5 px-4"
+                    }`}
+                  >
+                    {item}
                   </div>
-                  <div className="ml-2  w-full mb-2">
-                    {styleoption === "Position" ? (
-                      <>
-                        <Slider
-                          type="range"
-                          min="30"
-                          max="100"
-                          value={PositionsliderValue}
-                          onChange={(e) => handleSliderChange("y", e)}
-                        />
-                        {/* <SliderNew
+                ))}
+              </div>
+              <div
+                className="p-2 border-[2px] rounded-lg"
+                style={{
+                  borderImageSource:
+                    "linear-gradient(240.02deg, #FFDD00 -22.43%, #FFCC0C -7.7%, #FFA82E 7.39%, #FF7F5B 45.96%, #8320F7 95.7%, #250944 135.08%)",
+                  borderImageSlice: 1,
+                }}
+              >
+                <Image
+                  src={
+                    "https://capsaistore.blob.core.windows.net/capsaiassets/Union.svg"
+                  }
+                  className="min-w-full h-[30px] "
+                  width={30} // Set the actual width of the image
+                  height={30} // Set the actual height of the image
+                  alt="Union Icon"
+                />{" "}
+              </div>
+            </div>
+            <div
+              className="mt-5 overflow-y-scroll dark:bg-[#1D1C20]  md:dark:border-[#1D1C20] rounded-xl max-h-[200px] sm:max-h-[564px]  "
+              style={{
+                scrollbarWidth: "none" /* For Firefox */,
+                msOverflowStyle: "none" /* For Internet Explorer and Edge */,
+              }}
+            >
+              {videoOptionSession === "Style" ? (
+                <>
+                  {/* for desktopview */}
+                  <div className="w-full">
+                    <div className="flex gap-2 ml-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
+                      {addoptionsStyle.map((item, index) => (
+                        <div
+                          key={index}
+                          onClick={() => handleOptionchangeforstyle(item)}
+                          className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
+                            item === styleoption
+                              ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
+                              : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
+                          }`}
+                        >
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                    <div className="ml-2  w-full mb-2">
+                      {styleoption === "Position" ? (
+                        <>
+                          <Slider
+                            type="range"
+                            min="30"
+                            max="100"
+                            value={PositionsliderValue}
+                            onChange={(e) => handleSliderChange("y", e)}
+                          />
+                          {/* <SliderNew
                                 value={PositionsliderValue}
                                 onChange={(newValue) =>
                                   handleSliderChange("y", newValue)
@@ -790,17 +827,17 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                                 min={30}
                                 max={100}
                               /> */}
-                      </>
-                    ) : (
-                      <>
-                        <Slider
-                          type="range"
-                          min="40"
-                          max="100"
-                          value={FontSizesliderValue}
-                          onChange={(e) => handleFontSizeSliderChange(e)}
-                        />
-                        {/* <SliderNew
+                        </>
+                      ) : (
+                        <>
+                          <Slider
+                            type="range"
+                            min="40"
+                            max="100"
+                            value={FontSizesliderValue}
+                            onChange={(e) => handleFontSizeSliderChange(e)}
+                          />
+                          {/* <SliderNew
                                 value={FontSizesliderValue}
                                 onChange={(newValue) =>
                                   handleFontSizeSliderChange(newValue)
@@ -808,109 +845,149 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                                 min="40"
                                 max="100"
                               /> */}
-                      </>
-                    )}
-                  </div>
+                        </>
+                      )}
+                    </div>
 
-                  <div className="grid sm:grid-cols-2 grid-cols-3  gap-2">
-                    {fonts.map((font, index) => (
-                      <div key={index} onClick={() => handleFontClick(index)}>
-                        <Image
-                          src={font}
-                          alt={`font${index}`}
-                          className="w-28 h-12 sm:w-36 sm:h-16 object-cover  md:ml-2"
-                        />
-                      </div>
-                    ))}
+                    <div className="grid sm:grid-cols-2 grid-cols-3  gap-2">
+                      {fonts.map((font, index) => (
+                        <div key={index} onClick={() => handleFontClick(index)}>
+                          <Image
+                            src={font}
+                            alt={`font${index}`}
+                            className="w-28 h-12 sm:w-36 sm:h-16 object-cover  md:ml-2"
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </>
-            ) : (
-              <>
-                {captions?.map((caption, index) => (
-                  <VideoCaptionComponents
-                    key={index}
-                    indexValue={index}
-                    setCurrentCaption={setCurrentCaption}
-                    current={currentCaption}
-                    item={caption}
-                    updateCaptionValue={(newValue) => {
-                      console.log(index);
-                      handleEdit(index, newValue, "text");
-                    }}
-                    currentTime={currentTime}
-                  />
-                ))}
-              </>
-            )}
-          </div>
-        </div>
-        <div className="w-2/3 flex flex-col">
-          <div className="flex-1 flex items-center justify-center">
-            <VideoWithSubtitles
-              // ref={videoRef}
-              videoUrl={inputVideo}
-              srtUrl={srt}
-              captions={captions}
-              style={selectedStyle}
-              selectedfontcolor={selectedfontcolor}
-              position={position}
-              fontsize={Fontsize}
-              onProgress={(currentTime) => {
-                setCurrentCaption(currentTime);
-                setCurrentTime(currentTime);
-              }}
-              videoResolution={videoResolution}
-              setDuration={setDuration}
-              setIsPlaying={setIsPlaying}
-            />{" "}
-          </div>
-          <div className="flex items-center justify-center gap-2">
-            <div className="font-semibold">{currentTime.toFixed(1)}</div>
-            <button
-              variant="secondary"
-              size="icon"
-              onClick={isPlaying ? pause : play}
-              className="bg-white/10 hover:bg-white/20"
-            >
-              {isPlaying ? (
-                <Pause className="w-4 h-4" />
+                </>
               ) : (
-                <Play className="w-4 h-4" />
+                <>
+                  {captions?.map((caption, index) => (
+                    <VideoCaptionComponents
+                      key={index}
+                      indexValue={index}
+                      setCurrentCaption={setCurrentCaption}
+                      current={currentCaption}
+                      item={caption}
+                      updateCaptionValue={(newValue) => {
+                        console.log(index);
+                        handleEdit(index, newValue, "text");
+                      }}
+                      currentTime={currentTime}
+                    />
+                  ))}
+                </>
               )}
-            </button>
-            <div className="text-[#898B92]">{duration.toFixed(1)}</div>
+            </div>
           </div>
+          <div className="w-2/3 flex flex-col my-[10px] gap-2">
+            <div className="flex items-center justify-center">
+              <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
+                {["9:16", "1:1", "16:9"].map((resolution) => (
+                  <div
+                    key={resolution}
+                    className={`p-2 ${
+                      videoResolution === resolution
+                        ? "bg-[#F0F0F0]"
+                        : "bg-white"
+                    }`}
+                    onClick={() => selectResolution(resolution)}
+                  >
+                    <div
+                      className={`rounded border-2 ${
+                        videoResolution === resolution
+                          ? "border-blue-500"
+                          : "border-[#B0B0B0] hover:border-gray-300"
+                      }`}
+                      style={{
+                        width:
+                          resolution === "1:1"
+                            ? "14px"
+                            : resolution === "9:16"
+                            ? "14px"
+                            : "20px",
+                        height:
+                          resolution === "1:1"
+                            ? "14px"
+                            : resolution === "9:16"
+                            ? "20px"
+                            : "14px",
+                      }}
+                      aria-label={`${resolution} aspect ratio`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
 
-          <div className="bg-white  p-4 rounded-lg">
-            <div className="overflow-x-hidden" ref={scrollContainerRef}>
-              <div
-                className=""
-                ref={timelineContainerRef}
-                style={{
-                  width: `${Math.max(duration * pixelsPerSecond, 1000)}px`,
+            <div className="flex-1 flex items-center justify-center">
+              <VideoWithSubtitles
+                // ref={videoRef}
+                videoUrl={inputVideo}
+                srtUrl={srt}
+                captions={captions}
+                style={selectedStyle}
+                selectedfontcolor={selectedfontcolor}
+                position={position}
+                fontsize={Fontsize}
+                onProgress={(currentTime) => {
+                  setCurrentCaption(currentTime);
+                  setCurrentTime(currentTime);
                 }}
+                videoResolution={videoResolution}
+                setDuration={setDuration}
+                setIsPlaying={setIsPlaying}
+              />{" "}
+            </div>
+            <div className="flex items-center justify-center gap-2">
+              <div className="font-semibold">{currentTime.toFixed(1)}</div>
+              <button
+                variant="secondary"
+                size="icon"
+                onClick={isPlaying ? pause : play}
+                className="bg-white/10 hover:bg-white/20"
               >
-                <Timeline
-                  duration={duration}
-                  currentTime={currentTime}
-                  onSeek={seek}
-                  pixelsPerSecond={pixelsPerSecond}
-                />{" "}
-                <CaptionTrack
-                  captions={captions}
-                  currentTime={currentTime}
-                  duration={duration}
-                  onSeek={seek}
-                  pixelsPerSecond={pixelsPerSecond}
-                />
-                <FramePreviews
-                  videoSrc={inputVideo}
-                  duration={duration}
-                  currentTime={currentTime}
-                  pixelsPerSecond={pixelsPerSecond}
-                  onSeek={seek}
-                />
+                {isPlaying ? (
+                  <Pause className="w-4 h-4" />
+                ) : (
+                  <Play className="w-4 h-4" />
+                )}
+              </button>
+              <div className="text-[#898B92]">{duration.toFixed(1)}</div>
+            </div>
+
+            <div className="bg-white  p-4 rounded-lg">
+              <div className="overflow-x-hidden" ref={scrollContainerRef}>
+                <div
+                  className=""
+                  ref={timelineContainerRef}
+                  style={{
+                    width: `${Math.max(duration * pixelsPerSecond, 1000)}px`,
+                  }}
+                >
+                  {/* <Timeline
+                    duration={duration}
+                    currentTime={currentTime}
+                    onSeek={seek}
+                    pixelsPerSecond={pixelsPerSecond}
+                  />{" "} */}
+                  <CaptionTrack
+                    captions={captions}
+                    currentTime={currentTime}
+                    duration={duration}
+                    onSeek={seek}
+                    pixelsPerSecond={pixelsPerSecond}
+                  />
+                  <FramePreviews
+                    videoSrc={inputVideo}
+                    duration={duration}
+                    currentTime={currentTime}
+                    pixelsPerSecond={pixelsPerSecond}
+                    onSeek={seek}
+                  />
+                </div>
               </div>
             </div>
           </div>

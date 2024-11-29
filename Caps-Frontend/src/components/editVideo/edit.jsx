@@ -4,7 +4,7 @@ import Player from "./editor";
 import React, { useContext, useState, useEffect } from "react";
 import { useVideoContext } from "../../context/videoContext";
 
-const Edit = () => {
+export default function Edit() {
   const { videoData } = useVideoContext();
   const [lang, setLang] = useState("hindi");
   const [isOneword, setIsOneword] = useState(true);
@@ -39,6 +39,6 @@ const Edit = () => {
       />
     </div>
   );
-};
+}
 
-export default Edit;
+// export default Edit;

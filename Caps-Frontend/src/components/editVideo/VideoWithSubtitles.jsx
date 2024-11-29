@@ -3,7 +3,8 @@
 import React, { useRef, useState, useEffect, forwardRef } from "react";
 import ReactPlayer from "react-player";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-
+import videojs from "video.js";
+import "video.js/dist/video-js.css";
 const VideoWithSubtitles = ({
   videoUrl,
   style,
@@ -14,8 +15,7 @@ const VideoWithSubtitles = ({
   onProgress,
   videoResolution,
   setDuration,
-  setIsPlaying
-
+  setIsPlaying,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const isMobile = useIsMobile();
@@ -58,19 +58,35 @@ const VideoWithSubtitles = ({
   // };
 
   const calculateDimensions = () => {
-    const [widthRatio, heightRatio] = videoResolution.split(":").map(Number);
-    let width = isMobile ? 220 : 257;
-    let height = (width * heightRatio) / widthRatio;
-    return { width, height };
+    switch (videoResolution) {
+      case "9:16":
+        return { width: 257, height: 467 };
+      case "1:1":
+        return { width: 401, height: 401 };
+      case "16:9":
+        return { width: 640, height: 360.69 };
+      default:
+        // Fallback to dynamically calculate dimensions
+        const [widthRatio, heightRatio] = videoResolution
+          .split(":")
+          .map(Number);
+        let width = isMobile ? 220 : 257;
+        let height = (width * heightRatio) / widthRatio;
+        return { width, height };
+    }
   };
 
   const { width, height } = calculateDimensions();
 
   return (
-    <div style={{ position: "relative" }}>
-      <div className="rounded-md">
+    <div
+      style={{
+        position: "relative",
+      }}
+    >
+      <div className="rounded-md ">
         <ReactPlayer
-          className="rounded-[18px] overflow-hidden"
+          className=" rounded-[18px] overflow-hidden "
           url={videoUrl}
           controls={true}
           playing={playing}
@@ -80,9 +96,8 @@ const VideoWithSubtitles = ({
           height={`${height}px`}
           progressInterval={10}
           onSeek={() => setPlaying(true)}
-          // style={{ objectFit: "cover" }}
-
           onDuration={(duration) => setDuration(duration)}
+          playsInline={true}
         />
       </div>
       <div

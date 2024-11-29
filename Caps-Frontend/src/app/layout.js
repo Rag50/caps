@@ -165,7 +165,7 @@ export default function RootLayout({ children, pageProps }) {
     }
   }, []);
 
-  const hideNavbarRoutes = ["/projects"]; // Updated to /projects
+  const hideNavbarRoutes = ["/projects", "/edit-video"]; // Updated to /projects
   // console.log("router.pathname", pathname);
   const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
 
