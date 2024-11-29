@@ -200,7 +200,8 @@ const VideoCaptionComponents = ({
     setShowEmojiPicker(false);
   };
   const onSoundClick = (sound) => {
-    updateCaptionSound(indexValue, sound); // Update sound for the caption
+    console.log("timeStart", timeStart);
+    updateCaptionSound(timeStart, sound); // Update sound for the caption
     setShowSoundPicker(false);
   };
   const toggleSoundPicker = (event) => {
