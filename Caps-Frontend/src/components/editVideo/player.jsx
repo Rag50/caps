@@ -104,8 +104,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
-  // const videoRef = useRef(null);
-  // const canvasRef = useRef(null);
+  const [captionSounds, setCaptionSounds] = useState({});
+
   //{ x: 0, y: isMobile ? 120 : 130 }
   const pixelsPerSecond = 100;
   const handleFontClick = (index) => {
@@ -123,6 +123,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     // console.log(color, "set color");
     setselectedfontcolor(color);
     // setColor(color);
+  };
+
+  const updateCaptionSound = (index, sound) => {
+    setCaptionSounds((prevSounds) => ({
+      ...prevSounds,
+      [index]: sound, 
+    }));
   };
 
   const reloadPage = () => {
@@ -197,7 +204,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showRefresh, setshowRefresh] = useState(false);
   const [ispremium, setIspremium] = useState(false);
-
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
     const scaleMax = isMobile ? 280 : 400;
@@ -1140,6 +1146,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                             handleEdit(index, newValue, "text");
                           }}
                           currentTime={currentTime}
+                          updateCaptionSound={updateCaptionSound}
                         />
                       ))}
                       {/* <div className="md:hidden overflow-hidden h-[200px] w-full flex flex-row">
@@ -1210,38 +1217,3 @@ export default Player;
 const addOptions = ["Captions", "Style", "Shade"];
 const addoptionsStyle = ["Position", "Font Size"];
 
-// const PrettoSlider = styled(Slider)(() => ({
-//   color: "#000000",
-//   height: 10,
-
-//   "& .MuiSlider-track": {
-//     border: "none",
-//     backgroundColor: "#E8E8E8", // Set a light gray color for the selected track
-//   },
-//   "& .MuiSlider-thumb": {
-//     height: 24,
-//     width: 24,
-//     backgroundColor: "#fff", // White thumb
-//     border: "4px solid #000", // Black border for the thumb
-//     borderRadius: "50%", // Make the thumb circular
-//     "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
-//       boxShadow: "0 0 0 0.3rem rgba(0, 0, 0, 0.3)", // Shadow for focus/hover states
-//     },
-//     "&::before": {
-//       display: "none", // Hide the default browser tooltip
-//     },
-//   },
-// }));
-
-// const SliderNew = ({ value, onChange, min, max }) => {
-//   return (
-//     <PrettoSlider
-//       track={false}
-//       value={value}
-//       min={min}
-//       max={max}
-//       step={1}
-//       onChange={(e, newValue) => onChange(newValue)} // Pass newValue directly
-//     />
-//   );
-// };
