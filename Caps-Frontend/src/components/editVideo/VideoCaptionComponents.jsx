@@ -74,7 +74,7 @@ const SoundPicker = ({ onClose, onSoundClick }) => {
     { name: "Short Riser", emoji: "🛠" },
     { name: "Money", emoji: "💰" },
     { name: "Pop", emoji: "💬" },
-    { name: "Deep Whoosh", emoji: "🌊" },
+    { name: "DeepWhoosh", emoji: "🌊" },
     { name: "Grand Hit", emoji: "💥" },
     { name: "Staple", emoji: "🖇" },
     { name: "Typing", emoji: "💻" },
@@ -201,7 +201,7 @@ const VideoCaptionComponents = ({
   };
   const onSoundClick = (sound) => {
     console.log("timeStart", timeStart);
-    updateCaptionSound(timeStart, sound); // Update sound for the caption
+    updateCaptionSound(timeStart * 1000, sound); // Update sound for the caption
     setShowSoundPicker(false);
   };
   const toggleSoundPicker = (event) => {
