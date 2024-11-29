@@ -43,7 +43,7 @@ import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import FontStyleComponent from "../video/common/FontStyleComp";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
-
+import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
@@ -61,6 +61,11 @@ import BottomAppBar from "./bottomAppBar";
 import StyleOptions from "./StyleOptions";
 import ShadeOptions from "./ShadeOptions";
 import VideoTimeline from "./videotimeline";
+import { useVideoState } from "../../hooks/useVideoState";
+import CaptionTrack from "./captiontrack";
+import FramePreviews from "./FramePreviews";
+import Timeline from "./timeline";
+import { secondsToPixels } from "../../utils/time";
 const Slider = styled.input`
   width: 90%;
 `;
@@ -68,11 +73,19 @@ const Slider = styled.input`
 const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [captions, setCaptions] = useState(transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
+  // const [currentTime, setCurrentTime] = useState(0);
   const router = useRouter();
+  const {
+    currentTime,
+    setCurrentTime,
+    play,
+    pause,
+    seek,
+    duration,
+    setDuration,
+  } = useVideoState();
   let { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-  // console.log(user);
   let { userData, loading, error } = useUserData(user?.uid);
   // console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[1]);
@@ -91,9 +104,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
-  const videoRef = useRef(null);
-  const canvasRef = useRef(null);
+  // const videoRef = useRef(null);
+  // const canvasRef = useRef(null);
   //{ x: 0, y: isMobile ? 120 : 130 }
+  const pixelsPerSecond = 100;
   const handleFontClick = (index) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
@@ -507,9 +521,27 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setVideoResolution(resolution);
     setIsDropdownOpen(false);
   };
+  const scrollContainerRef = useRef < HTMLDivElement > null;
+  const timelineContainerRef = useRef < HTMLDivElement > null;
 
-  
+  useEffect(() => {
+    const scrollContainer = scrollContainerRef.current;
+    const timelineContainer = timelineContainerRef.current;
 
+    if (!scrollContainer || !timelineContainer) return;
+
+    const containerWidth = scrollContainer.clientWidth;
+    const totalWidth = timelineContainer.scrollWidth;
+    const currentPosition = secondsToPixels(currentTime, pixelsPerSecond);
+    const scrollPosition = currentPosition - containerWidth / 2;
+
+    if (
+      currentPosition > containerWidth / 2 &&
+      currentPosition < totalWidth - containerWidth / 2
+    ) {
+      scrollContainer.scrollLeft = scrollPosition;
+    }
+  }, [currentTime, pixelsPerSecond]);
   return (
     <div>
       {showRefresh && (
@@ -738,7 +770,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       )} */}
 
       {/* player */}
-      <div className="flex scroll- relative w-full h-full justify-center  items-center">
+      <div className="flex scroll-relative w-full h-full justify-between items-around">
         {displayColorPicker ? (
           <div style={{ position: "absolute", zIndex: "2" }}>
             <div
@@ -847,7 +879,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </div> */}
             <div className="inline-flex justify-center md:justify-end">
               <VideoWithSubtitles
-                ref={videoRef}
+                // ref={videoRef}
                 videoUrl={inputVideo}
                 srtUrl={srt}
                 captions={captions}
@@ -856,11 +888,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 position={position}
                 fontsize={Fontsize}
                 onProgress={(currentTime) => {
-                  // console.log("time in player", currentTime);
                   setCurrentCaption(currentTime);
                   setCurrentTime(currentTime);
                 }}
                 videoResolution={videoResolution}
+                setDuration={setDuration}
               />
               {/* </div> */}
             </div>
@@ -1131,12 +1163,43 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               </>
             }
 
-            
-
-            <div className="md:h-20"></div>
+            {/* <div className="md:h-20"></div> */}
           </div>{" "}
-    
-          <VideoTimeline videoUrl={inputVideo} videoRef={videoRef}  currentTime={currentTime}  />
+          <div className="bg-black p-2 rounded-lg">
+            <div
+              className="overflow-x-auto"
+              // ref={scrollContainerRef}
+            >
+              <div
+                className=""
+                // ref={timelineContainerRef}
+                style={{
+                  width: `${Math.max(duration * pixelsPerSecond, 1000)}px`,
+                }}
+              >
+                <Timeline
+                  duration={duration}
+                  currentTime={currentTime}
+                  onSeek={seek}
+                  pixelsPerSecond={pixelsPerSecond}
+                />{" "}
+                <CaptionTrack
+                  captions={captions}
+                  currentTime={currentTime}
+                  duration={duration}
+                  onSeek={seek}
+                  pixelsPerSecond={pixelsPerSecond}
+                />
+                <FramePreviews
+                  videoSrc={inputVideo}
+                  duration={duration}
+                  currentTime={currentTime}
+                  pixelsPerSecond={pixelsPerSecond}
+                  onSeek={seek}
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1147,38 +1210,38 @@ export default Player;
 const addOptions = ["Captions", "Style", "Shade"];
 const addoptionsStyle = ["Position", "Font Size"];
 
-const PrettoSlider = styled(Slider)(() => ({
-  color: "#000000",
-  height: 10,
+// const PrettoSlider = styled(Slider)(() => ({
+//   color: "#000000",
+//   height: 10,
 
-  "& .MuiSlider-track": {
-    border: "none",
-    backgroundColor: "#E8E8E8", // Set a light gray color for the selected track
-  },
-  "& .MuiSlider-thumb": {
-    height: 24,
-    width: 24,
-    backgroundColor: "#fff", // White thumb
-    border: "4px solid #000", // Black border for the thumb
-    borderRadius: "50%", // Make the thumb circular
-    "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
-      boxShadow: "0 0 0 0.3rem rgba(0, 0, 0, 0.3)", // Shadow for focus/hover states
-    },
-    "&::before": {
-      display: "none", // Hide the default browser tooltip
-    },
-  },
-}));
+//   "& .MuiSlider-track": {
+//     border: "none",
+//     backgroundColor: "#E8E8E8", // Set a light gray color for the selected track
+//   },
+//   "& .MuiSlider-thumb": {
+//     height: 24,
+//     width: 24,
+//     backgroundColor: "#fff", // White thumb
+//     border: "4px solid #000", // Black border for the thumb
+//     borderRadius: "50%", // Make the thumb circular
+//     "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
+//       boxShadow: "0 0 0 0.3rem rgba(0, 0, 0, 0.3)", // Shadow for focus/hover states
+//     },
+//     "&::before": {
+//       display: "none", // Hide the default browser tooltip
+//     },
+//   },
+// }));
 
-const SliderNew = ({ value, onChange, min, max }) => {
-  return (
-    <PrettoSlider
-      track={false}
-      value={value}
-      min={min}
-      max={max}
-      step={1}
-      onChange={(e, newValue) => onChange(newValue)} // Pass newValue directly
-    />
-  );
-};
+// const SliderNew = ({ value, onChange, min, max }) => {
+//   return (
+//     <PrettoSlider
+//       track={false}
+//       value={value}
+//       min={min}
+//       max={max}
+//       step={1}
+//       onChange={(e, newValue) => onChange(newValue)} // Pass newValue directly
+//     />
+//   );
+// };

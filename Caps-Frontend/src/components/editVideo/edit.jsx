@@ -1,6 +1,6 @@
 "use client";
 
-import  Player  from "./player";
+import Player from "./editor";
 import React, { useContext, useState, useEffect } from "react";
 import { useVideoContext } from "../../context/videoContext";
 
@@ -27,7 +27,7 @@ const Edit = () => {
   }
   // console.log("videoData.transcription", videoData);
   return (
-    <div className="flex justify-center items-center pt-3 md:pt-5">
+    <div className="">
       <Player
         inputVideo={videoData.inputFile}
         transcriptions={videoData.transcription}

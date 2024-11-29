@@ -139,7 +139,7 @@ const VideoCaptionComponents = ({
     <div
       ref={containerRef}
       onClick={() => setCurrentCaption(indexValue)}
-      className={`flex flex-col justify-between gap-2 border border-stone-200 dark:border-[#44475AB2] rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
+      className={`flex flex-col justify-between gap-2 rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
         isActive
           ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
           : current === indexValue
