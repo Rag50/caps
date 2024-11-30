@@ -104,7 +104,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
-  const [captionSounds, setCaptionSounds] = useState({});
+  const [captionSounds, setCaptionSounds] = useState([]);
 
   //{ x: 0, y: isMobile ? 120 : 130 }
   const pixelsPerSecond = 100;
@@ -125,13 +125,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     // setColor(color);
   };
 
-  const updateCaptionSound = (index, sound) => {
-    setCaptionSounds((prevSounds) => ({
-      ...prevSounds,
-      [index]: sound,
-    }));
+  const updateCaptionSound = (timestamp, sound) => {
+    const formattedFile = sound.endsWith(".mp3") ? sound : `${sound}.mp3`;
+    setCaptionSounds((prev) => [...prev, { sound: formattedFile, timestamp }]);
   };
 
+  console.log("captionSounds", captionSounds);
   const reloadPage = () => {
     window.location.reload();
   };

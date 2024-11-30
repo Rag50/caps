@@ -745,9 +745,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </Link>
           </div>
         </div>
-        <div className="flex">
+
+        <div className="flex flex-row justify-between">
           {/* caption edit section*/}
-          <div className="w-1/3 border-r border-border p-8 bg-[#FFFFFF] mx-8 my-[10px] rounded-xl">
+          <div className="w-[600px] border-r border-border p-8 bg-[#FFFFFF] mx-8 my-[10px] rounded-xl">
             <div className="flex items-center justify-between gap-3">
               <div className="flex w-full justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-[6px] p-1.5">
                 {addOptions?.map((item, index) => (
@@ -794,62 +795,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 <>
                   {/* for desktopview */}
                   <div className="w-full">
-                    <div className="flex gap-2 ml-2 py-1 bg-[#F0F0F0] dark:bg-black mb-3 rounded-full  justify-center md:w-[180px] w-[150px] item-center md:text-[16px] text-[13px]">
-                      {addoptionsStyle.map((item, index) => (
-                        <div
-                          key={index}
-                          onClick={() => handleOptionchangeforstyle(item)}
-                          className={`rounded-full justify-center py-0.5 font-semibold cursor-pointer ${
-                            item === styleoption
-                              ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-2 py-2 rounded-full font-semibold text-stone-900 dark:text-white"
-                              : "font-medium py-2 px-2 text-stone-800 dark:text-[#9898A8]"
-                          }`}
-                        >
-                          {item}
-                        </div>
-                      ))}
-                    </div>
-                    <div className="ml-2  w-full mb-2">
-                      {styleoption === "Position" ? (
-                        <>
-                          <Slider
-                            type="range"
-                            min="30"
-                            max="100"
-                            value={PositionsliderValue}
-                            onChange={(e) => handleSliderChange("y", e)}
-                          />
-                          {/* <SliderNew
-                                value={PositionsliderValue}
-                                onChange={(newValue) =>
-                                  handleSliderChange("y", newValue)
-                                } // Use the new value directly
-                                min={30}
-                                max={100}
-                              /> */}
-                        </>
-                      ) : (
-                        <>
-                          <Slider
-                            type="range"
-                            min="40"
-                            max="100"
-                            value={FontSizesliderValue}
-                            onChange={(e) => handleFontSizeSliderChange(e)}
-                          />
-                          {/* <SliderNew
-                                value={FontSizesliderValue}
-                                onChange={(newValue) =>
-                                  handleFontSizeSliderChange(newValue)
-                                }
-                                min="40"
-                                max="100"
-                              /> */}
-                        </>
-                      )}
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 grid-cols-3  gap-2">
+                    <div className="grid  grid-cols-3  gap-2">
                       {fonts.map((font, index) => (
                         <div key={index} onClick={() => handleFontClick(index)}>
                           <Image
@@ -882,7 +828,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               )}
             </div>
           </div>
-          <div className="w-2/3 flex flex-col my-[10px] gap-2">
+
+          {/* videoPreivw */}
+          <div className="w-1/2 flex flex-col my-[10px] mx-6 gap-2">
             <div className="flex items-center justify-center">
               <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
@@ -922,7 +870,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               </div>
             </div>
 
-            <div className="flex-1 flex items-center justify-center">
+            <div className="flex min-h-[467px] items-center justify-center">
               <VideoWithSubtitles
                 // ref={videoRef}
                 videoUrl={inputVideo}
@@ -967,12 +915,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     width: `${Math.max(duration * pixelsPerSecond, 1000)}px`,
                   }}
                 >
-                  {/* <Timeline
+                  <Timeline
                     duration={duration}
                     currentTime={currentTime}
                     onSeek={seek}
                     pixelsPerSecond={pixelsPerSecond}
-                  />{" "} */}
+                  />{" "}
                   <CaptionTrack
                     captions={captions}
                     currentTime={currentTime}
