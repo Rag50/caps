@@ -16,11 +16,12 @@ const VideoWithSubtitles = ({
   videoResolution,
   setDuration,
   setIsPlaying,
+  isPlaying,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
-  const [playing, setPlaying] = useState(false);
+  // const [playing, setPlaying] = useState(false);
   const [progressbar, setProgressbar] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const videoRef = useRef(null);
@@ -89,15 +90,20 @@ const VideoWithSubtitles = ({
           className=" rounded-[18px] overflow-hidden "
           url={videoUrl}
           controls={true}
-          playing={playing}
+          playing={isPlaying}
           ref={videoRef}
           onProgress={handleProgress}
           width={`${width}px`}
           height={`${height}px`}
           progressInterval={10}
-          onSeek={() => setPlaying(true)}
+          onSeek={() => setIsPlaying(true)}
           onDuration={(duration) => setDuration(duration)}
           playsInline={true}
+          style={{
+            objectFit: "fill", // Corrected camelCase property name
+              height:'100%',
+              width:'100%'
+          }}
         />
       </div>
       <div

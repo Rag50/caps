@@ -5,11 +5,11 @@ import {
   secondsToPixels,
 } from "../../utils/time";
 
-function Timeline({ duration, currentTime, onSeek, pixelsPerSecond = 100 }) {
+function Timeline({ duration, currentTime, onSeek, pixelsPerSecond = 10 }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const width = Math.max(duration * pixelsPerSecond, 2000);
-  
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;

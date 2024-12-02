@@ -6,49 +6,33 @@ import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
 import LoginFooter from "../auth/LoginFooter";
 import VideoCaptionComponents from "./VideoCaptionComponents";
-import CaptionStack from "./VerticalScrollingCards";
-import DownloadIconAsset from "../../assets/icon/Download.png";
-import flexi from "../../assets/video/fontsImages/1.png";
-import solar from "../../assets/video/fontsImages/2.png";
-import glitz from "../../assets/video/fontsImages/3.png";
-import glow from "../../assets/video/fontsImages/4.png";
-import frost from "../../assets/video/fontsImages/5.png";
-import aqua from "../../assets/video/fontsImages/6.png";
-import italic from "../../assets/video/fontsImages/7.png";
-import lush from "../../assets/video/fontsImages/8.png";
-import drips from "../../assets/video/fontsImages/9.png";
-import sunny from "../../assets/video/fontsImages/10.png";
-import anime from "../../assets/video/fontsImages/11.png";
-import rgal from "../../assets/video/fontsImages/12.png";
-import flare from "../../assets/video/fontsImages/17.png";
-import chill from "../../assets/video/fontsImages/14.png";
-import CREAM from "../../assets/video/fontsImages/15.png";
-import Galaxy from "../../assets/video/fontsImages/16.png";
+import Popupcomponent from "./common/Popup";
 import foldericon from "../../assets/icon/folderImage.png";
 import iIcon from "../../assets/icon/iIcon.png";
-import rgbImage from "../../assets/video/rgb.png";
+import DownloadIconAsset from "../../assets/icon/Download.png";
+import { FaClosedCaptioning } from "react-icons/fa";
 import { useTheme } from "next-themes";
 import VideoWithSubtitles from "./VideoWithSubtitles";
+import VideoStyleComponent from "./videoStyle";
 import styled from "styled-components";
-import { ChromePicker } from "react-color";
-import { SketchPicker } from "react-color";
+import BottomSheet from "./common/BottomSheet";
+import CaptionContent from "./captionContent";
+import TopOptionsBar from "./topptionBar";
 import axios from "axios";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-import Lottie from "react-lottie";
-import animationData from "../../assets/exportanimation.json";
-import doneanimation from "../../assets/doneanimation.json";
+
 import useUserData from "@/hooks/useUserData";
 import { sidebarContext } from "@/app/layout";
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
-import FontStyleComponent from "../video/common/FontStyleComp";
+
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
-import { ScrollArea, ScrollBar } from "../ui/scroll-area";
+
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
-import { BiCloset } from "react-icons/bi";
 import { IoClose } from "react-icons/io5";
+import { Palette } from "lucide-react";
 import { app } from "../../utils/firebaseConfig";
 import {
   getAdditionalUserInfo,
@@ -57,14 +41,11 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import BottomAppBar from "./bottomAppBar";
-import StyleOptions from "./StyleOptions";
-import ShadeOptions from "./ShadeOptions";
-import VideoTimeline from "./videotimeline";
+
 import { useVideoState } from "../../hooks/useVideoState";
 import CaptionTrack from "./captiontrack";
 import FramePreviews from "./FramePreviews";
-import Timeline from "./timeline";
+
 import { secondsToPixels } from "../../utils/time";
 import { Play, Pause } from "lucide-react";
 import logoDark from "../../assets/logo-dark.svg";
@@ -76,7 +57,7 @@ const Slider = styled.input`
 const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [captions, setCaptions] = useState(transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
-  // const [currentTime, setCurrentTime] = useState(0);
+
   const router = useRouter();
   const {
     currentTime,
@@ -93,7 +74,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     useContext(sidebarContext);
   let { userData, loading, error } = useUserData(user?.uid);
   // console.log(userData);
-  const [videoOptionSession, setVideoOptionSession] = useState(addOptions[1]);
+  const [videoOptionSession, setVideoOptionSession] = useState(addOptions[0]);
   const [styleoption, setstyleoption] = useState(addoptionsStyle[0]);
 
   const captionStyles = useAppStore((state) => state?.captionStyles);
@@ -145,28 +126,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const handleClose = () => {
     setDisplayColorPicker(false);
   };
-  // const handleDelete = (index) => {
-  //   const updatedCaptions = captions.filter((_, i) => i !== index);
-  //   setCaptions(updatedCaptions);
-  // };
-  // const handleEdit = (index) => {
-  //   const newvalue = prompt("Edit caption value:", captions[index].value);
-  //   if (newvalue !== null) {
-  //     const updatedCaptions = captions.map((caption, i) =>
-  //       i === index ? { ...caption, value: newvalue } : caption
-  //     );
-  //     setCaptions(updatedCaptions);
-  //   }
-  // };
-  // const handleAdd = () => {
-  //   const start = prompt("Enter start time (e.g., 1.36):");
-  //   const end = prompt("Enter end time (e.g., 1.51):");
-  //   const value = prompt("Enter caption value:");
-  //   if (start && end && value) {
-  //     const newCaption = { start, end, value };
-  //     setCaptions([...captions, newCaption]);
-  //   }
-  // };
   const handleOptionClick = (item) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
@@ -175,24 +134,24 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setstyleoption(item);
     sessionStorage.setItem("styleoption", item);
   };
-  const fonts = [
-    flexi,
-    solar,
-    glitz,
-    glow,
-    frost,
-    aqua,
-    italic,
-    lush,
-    drips,
-    sunny,
-    anime,
-    rgal,
-    // flare,
-    // chill,
-    // Galaxy,
-    // CREAM,
-  ];
+  // const fonts = [
+  //   flexi,
+  //   solar,
+  //   glitz,
+  //   glow,
+  //   frost,
+  //   aqua,
+  //   italic,
+  //   lush,
+  //   drips,
+  //   sunny,
+  //   anime,
+  //   rgal,
+  //   // flare,
+  //   // chill,
+  //   // Galaxy,
+  //   // CREAM,
+  // ];
 
   const [position, setPosition] = useState({ x: 0, y: isMobile ? 120 : 130 });
   const [Fontsize, setFontsize] = useState(isMobile ? 30 : 22);
@@ -202,6 +161,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [showExportpopup, setshowExportpopup] = useState(false);
   const [showRefresh, setshowRefresh] = useState(false);
   const [ispremium, setIspremium] = useState(false);
+  const [captionSounds, setCaptionSounds] = useState([]);
 
   const handleSliderChange = (axis, event) => {
     const sliderValue = parseInt(event.target.value, 10);
@@ -239,6 +199,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
   const convertRange = (value, oldMin, oldMax, newMin, newMax) => {
     return ((value - oldMin) / (oldMax - oldMin)) * (newMax - newMin) + newMin;
+  };
+
+  const updateCaptionSound = (timestamp, sound) => {
+    const formattedFile = sound.endsWith(".mp3")
+      ? sound
+      : `MainSounds/${sound}.mp3`;
+    setCaptionSounds((prev) => [...prev, { file: formattedFile, timestamp }]);
   };
   const handleExportClick = async (saveCond) => {
     if (!user) {
@@ -316,6 +283,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           transcriptions: captionsToSend,
           isOneword,
           videoResolution,
+          soundEffects: captionSounds,
         }
       );
 
@@ -547,6 +515,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       scrollContainer.scrollLeft = scrollPosition;
     }
   }, [currentTime, pixelsPerSecond]);
+
+  // Inside Player component, add this state
+  const [isBottomSheetOpen, setBottomSheetOpen] = useState(false);
   return (
     <div>
       {showRefresh && (
@@ -712,7 +683,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       {/* ediotor */}
 
       <div className="bg-[#F7F7F7] flex flex-col h-screen justify-between">
-        <div className="flex items-center justify-between p-3 bg-white border-b">
+        <div className="hidden md:flex items-center justify-between p-3 bg-white border-b">
           <div className="text-black flex justify-between items-center">
             <Link href="/" className="">
               <Image
@@ -746,92 +717,111 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           </div>
         </div>
 
-        <div className="flex flex-row justify-between">
+        <div className="flex flex-row justify-evenly">
           {/* caption edit section*/}
-          <div className="w-[600px] border-r border-border p-8 bg-[#FFFFFF] mx-8 my-[10px] rounded-xl">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex w-full justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-[6px] p-1.5">
-                {addOptions?.map((item, index) => (
-                  <div
-                    key={index}
-                    onClick={() => handleOptionClick(item)}
-                    className={`w-full h-10 flex justify-center items-center rounded-[12px] font-semibold   ${
-                      item === videoOptionSession
-                        ? "bg-white shadow py-1.5 px-4  font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
-                        : "font-normal text-[#757575] py-1.5 px-4"
-                    }`}
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-              <div
-                className="p-2 border-[2px] rounded-lg"
-                style={{
-                  borderImageSource:
-                    "linear-gradient(240.02deg, #FFDD00 -22.43%, #FFCC0C -7.7%, #FFA82E 7.39%, #FF7F5B 45.96%, #8320F7 95.7%, #250944 135.08%)",
-                  borderImageSlice: 1,
-                }}
-              >
-                <Image
-                  src={
-                    "https://capsaistore.blob.core.windows.net/capsaiassets/Union.svg"
-                  }
-                  className="min-w-full h-[30px] "
-                  width={30} // Set the actual width of the image
-                  height={30} // Set the actual height of the image
-                  alt="Union Icon"
-                />{" "}
-              </div>
-            </div>
-            <div
-              className="mt-5 overflow-y-scroll dark:bg-[#1D1C20]  md:dark:border-[#1D1C20] rounded-xl max-h-[200px] sm:max-h-[564px]  "
-              style={{
-                scrollbarWidth: "none" /* For Firefox */,
-                msOverflowStyle: "none" /* For Internet Explorer and Edge */,
-              }}
-            >
-              {videoOptionSession === "Style" ? (
-                <>
-                  {/* for desktopview */}
-                  <div className="w-full">
-                    <div className="grid  grid-cols-3  gap-2">
-                      {fonts.map((font, index) => (
-                        <div key={index} onClick={() => handleFontClick(index)}>
-                          <Image
-                            src={font}
-                            alt={`font${index}`}
-                            className="w-28 h-12 sm:w-36 sm:h-16 object-cover  md:ml-2"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <>
-                  {captions?.map((caption, index) => (
-                    <VideoCaptionComponents
-                      key={index}
-                      indexValue={index}
-                      setCurrentCaption={setCurrentCaption}
-                      current={currentCaption}
-                      item={caption}
-                      updateCaptionValue={(newValue) => {
-                        console.log(index);
-                        handleEdit(index, newValue, "text");
-                      }}
-                      currentTime={currentTime}
-                    />
-                  ))}
-                </>
-              )}
-            </div>
+          <div className="hidden md:flex flex-col w-[600px] max-h-screen  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
+            <TopOptionsBar
+              addOptions={addOptions}
+              videoOptionSession={videoOptionSession}
+              handleOptionClick={handleOptionClick}
+            />
+            <CaptionContent
+              videoOptionSession={videoOptionSession}
+              handleFontClick={handleFontClick}
+              handleClickd={handleClickd}
+              handleColorChange={handleColorChange}
+              captions={captions}
+              setCurrentCaption={setCurrentCaption}
+              currentCaption={currentCaption}
+              handleEdit={handleEdit}
+              currentTime={currentTime}
+              updateCaptionSound={updateCaptionSound}
+            />
           </div>
 
+          {/* Mobile Bottom Sheet */}
+          <BottomSheet
+            isOpen={isBottomSheetOpen}
+            onClose={() => setBottomSheetOpen(false)}
+          >
+            <div className=" flex-col  w-full border-r border-border p-1 bg-[#FFFFFF]  rounded-xl ">
+              <TopOptionsBar
+                addOptions={addOptions}
+                videoOptionSession={videoOptionSession}
+                handleOptionClick={handleOptionClick}
+              />
+              <CaptionContent
+                videoOptionSession={videoOptionSession}
+                handleFontClick={handleFontClick}
+                handleClickd={handleClickd}
+                handleColorChange={handleColorChange}
+                captions={captions}
+                setCurrentCaption={setCurrentCaption}
+                currentCaption={currentCaption}
+                handleEdit={handleEdit}
+                currentTime={currentTime}
+                updateCaptionSound={updateCaptionSound}
+              />
+            </div>
+          </BottomSheet>
+          <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
+            <div className="h-20 fixed bottom-0 left-0 w-full -z-10">
+              <div
+                style={{
+                  opacity: "32%",
+                  content: '""',
+                  position: "absolute",
+                  top: "-10px",
+                  left: "-10px",
+                  right: "-10px",
+                  bottom: "-10px",
+                  background:
+                    "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+                  borderRadius: "12px",
+                  filter: "blur(4px)",
+                }}
+              />
+            </div>
+
+            <div className="bg-white dark:bg-[#121214] h-17 flex justify-between items-center shadow-lg py-4">
+              <div className="w-full flex px-2 justify-between ">
+                <div className="flex justify-between items-center gap-1 rounded-full py-2 px-2">
+                  {addOptions?.map((item, index) => (
+                    <div
+                      key={index}
+                      onClick={() => setBottomSheetOpen(true)}
+                      className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold gap-1 `}
+                    >
+                      {index == 1 ? <Palette /> : <FaClosedCaptioning />}
+                      {item}
+                    </div>
+                  ))}
+                </div>
+
+                <div
+                  className="p-2 border-[2px] rounded-lg"
+                  style={{
+                    borderImageSource:
+                      "linear-gradient(240.02deg, #FFDD00 -22.43%, #FFCC0C -7.7%, #FFA82E 7.39%, #FF7F5B 45.96%, #8320F7 95.7%, #250944 135.08%)",
+                    borderImageSlice: 1,
+                  }}
+                >
+                  <Image
+                    src={
+                      "https://capsaistore.blob.core.windows.net/capsaiassets/Union.svg"
+                    }
+                    className="min-w-full h-[30px] "
+                    width={30} // Set the actual width of the image
+                    height={30} // Set the actual height of the image
+                    alt="Union Icon"
+                  />{" "}
+                </div>
+              </div>
+            </div>
+          </div>
           {/* videoPreivw */}
-          <div className="w-1/2 flex flex-col my-[10px] mx-6 gap-2">
-            <div className="flex items-center justify-center">
+          <div className="md:w-1/2 w-full flex flex-col my-[10px] mr-8 gap-2">
+            <div className="hidden md:flex  items-center justify-center">
               <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
@@ -887,6 +877,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 videoResolution={videoResolution}
                 setDuration={setDuration}
                 setIsPlaying={setIsPlaying}
+                isPlaying={isPlaying}
               />{" "}
             </div>
             <div className="flex items-center justify-center gap-2">
@@ -894,7 +885,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               <button
                 variant="secondary"
                 size="icon"
-                onClick={isPlaying ? pause : play}
+                onClick={() => setIsPlaying(!isPlaying)}
                 className="bg-white/10 hover:bg-white/20"
               >
                 {isPlaying ? (
@@ -906,21 +897,21 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               <div className="text-[#898B92]">{duration.toFixed(1)}</div>
             </div>
 
-            <div className="bg-white  p-4 rounded-lg">
+            <div className="bg-whiterounded-lg">
               <div className="overflow-x-hidden" ref={scrollContainerRef}>
                 <div
                   className=""
                   ref={timelineContainerRef}
                   style={{
-                    width: `${Math.max(duration * pixelsPerSecond, 1000)}px`,
+                    width: `${Math.max(duration * pixelsPerSecond, 2000)}px`,
                   }}
                 >
-                  <Timeline
+                  {/* <Timeline
                     duration={duration}
                     currentTime={currentTime}
                     onSeek={seek}
                     pixelsPerSecond={pixelsPerSecond}
-                  />{" "}
+                  />{" "} */}
                   <CaptionTrack
                     captions={captions}
                     currentTime={currentTime}
@@ -934,6 +925,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     currentTime={currentTime}
                     pixelsPerSecond={pixelsPerSecond}
                     onSeek={seek}
+                    captionlength={captions.length}
                   />
                 </div>
               </div>

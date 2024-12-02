@@ -9,13 +9,13 @@ function CaptionTrack({
   captions,
   currentTime,
   duration,
-  pixelsPerSecond = 100,
+  pixelsPerSecond = 300,
   onCaptionClick,
 }) {
-  const width = Math.max(duration * pixelsPerSecond, 1000);
+  const width = Math.max(duration * pixelsPerSecond, 100);
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
-
+  // console.log("captions length",captions.length)
   const frameInterval = 1; // Generate a frame every second
 
   useEffect(() => {

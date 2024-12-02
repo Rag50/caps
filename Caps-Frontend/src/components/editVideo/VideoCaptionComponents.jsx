@@ -74,7 +74,7 @@ const SoundPicker = ({ onClose, onSoundClick }) => {
     { name: "Short Riser", emoji: "🛠" },
     { name: "Money", emoji: "💰" },
     { name: "Pop", emoji: "💬" },
-    { name: "Deep Whoosh", emoji: "🌊" },
+    { name: "DeepWhoosh", emoji: "🌊" },
     { name: "Grand Hit", emoji: "💥" },
     { name: "Staple", emoji: "🖇" },
     { name: "Typing", emoji: "💻" },
@@ -201,7 +201,7 @@ const VideoCaptionComponents = ({
   };
   const onSoundClick = (sound) => {
     console.log("timeStart", timeStart);
-    updateCaptionSound(timeStart, sound); // Update sound for the caption
+    updateCaptionSound(timeStart * 1000, sound); // Update sound for the caption
     setShowSoundPicker(false);
   };
   const toggleSoundPicker = (event) => {
@@ -231,20 +231,20 @@ const VideoCaptionComponents = ({
     <div
       ref={containerRef}
       onClick={() => setCurrentCaption(indexValue)}
-      className={`flex flex-col justify-between gap-2 rounded-md py-3 px-3 cursor-pointer hover:bg-stone-200 duration-300 ${
+      className={`flex flex-col justify-between gap-2 rounded-md py-3 px-3 cursor-pointer border hover:bg-stone-200 duration-300 ${
         isActive
           ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
           : current === indexValue
           ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
-          : "bg-white dark:bg-transparent"
+          : "bg-white border-[#F7F7F7] dark:bg-transparent"
       } mb-3`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`px-3 pt-1 pb-1 font-medium duration-300 rounded-full ${
+          className={`px-3 pt-1 pb-1 font-medium duration-300  rounded-full ${
             isActive
-              ? "bg-[#ffffff] dark:bg-[#44475AB2]"
-              : "bg-[#F5F5F5] dark:bg-transparent"
+              ? "bg-[#ffffff] text-black   dark:bg-[#44475AB2]"
+              : "bg-[#B0B0B01A] text-[#B0B0B0] dark:bg-transparent"
           }`}
           style={{ fontSize: "12px" }}
         >
@@ -261,7 +261,9 @@ const VideoCaptionComponents = ({
               : renderImage({ dark: editDark, light: editIcon }, editIcon)}
           </span> */}
           <span
-            className="dark:hover:bg-black bg-white  duration-300 rounded  text-stone-800 cursor-pointer"
+            className={`dark:hover:bg-black  duration-300 rounded  text-stone-800 cursor-pointer ${
+              isActive ? "bg-white" : "bg-[#B0B0B01A]"
+            }`}
             onClick={toggleSoundPicker}
           >
             {current === indexValue ? (
@@ -275,7 +277,9 @@ const VideoCaptionComponents = ({
             )}
           </span>
           <span
-            className="dark:hover:bg-black hover:bg-white duration-300 rounded text-stone-800 cursor-pointer"
+            className={`dark:hover:bg-black  duration-300 rounded  text-stone-800 cursor-pointer ${
+              isActive ? "bg-white" : "bg-[#B0B0B01A]"
+            }`}
             onClick={toggleEmojiPicker}
           >
             {current === indexValue
@@ -299,7 +303,10 @@ const VideoCaptionComponents = ({
             maxLength={25}
           />
         ) : (
-          <span className="text-stone-800 dark:text-[#F7F7F7] px-3 font-semibold" onClick={editMode ? handleSaveClick : handleEditClick} >
+          <span
+            className="text-stone-800 dark:text-[#F7F7F7] px-3 font-semibold"
+            onClick={editMode ? handleSaveClick : handleEditClick}
+          >
             {editedValue}
           </span>
         )}
@@ -314,6 +321,7 @@ const VideoCaptionComponents = ({
       )}
       {showSoundPicker && (
         <SoundPicker
+          position={pickerPosition} // Pass the dynamic position
           onClose={() => setShowSoundPicker(false)}
           onSoundClick={onSoundClick}
         />

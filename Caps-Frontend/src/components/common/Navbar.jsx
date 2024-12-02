@@ -100,7 +100,9 @@ export default function Navbar() {
         <Image src={theme === "light" ? SunF : Sun} className="h-6 w-6" />
       </button>
       <button
-        className={`p-1 rounded-full ${theme === "light" ? "bg-[#000000]" : ""}`}
+        className={`p-1 rounded-full ${
+          theme === "light" ? "bg-[#000000]" : ""
+        }`}
         onClick={() => setTheme("light")}
       >
         <Image src={theme === "dark" ? SunF : Sun} className="h-6 w-6" />
@@ -157,6 +159,29 @@ export default function Navbar() {
             <button onClick={() => setOpen((prev) => !prev)} className="p-2">
               <IoMenu />
             </button>
+          </>
+        ) : pathname === "/edit" || pathname === "/edit-video" ? (
+          <>
+            <button
+              onClick={() => setOpen((prev) => !prev)}
+              className="p-2 border border-slate-400 rounded-full text-2xl"
+            >
+              <IoMenu />
+            </button>
+            <div className="">
+              <Link
+                href="/upload-video"
+                className=" p-3 rounded-[8px] text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 font-semibold text-xs"
+              >
+                Upload new
+              </Link>
+              <Link
+                href="/upload-video"
+                className="ml-2 py-3 px-4 rounded-[8px]  text-white bg-black dark:bg-[#1D1C20] border border-stone-300 font-semibold text-xs"
+              >
+                Export
+              </Link>
+            </div>
           </>
         ) : (
           <>
