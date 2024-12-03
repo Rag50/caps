@@ -75,8 +75,8 @@ const PricingPlan = ({ plandata }) => {
 
   const redirect = () => {
     window.location.reload();
-    router.push('/projects');
-  }
+    router.push("/projects");
+  };
 
   const verifyPayment = async (orderId) => {
     try {
@@ -113,7 +113,6 @@ const PricingPlan = ({ plandata }) => {
     }
   };
 
-
   const handleClick = async (e) => {
     if (!loggedIn) {
       window.location.href = "/login";
@@ -140,14 +139,14 @@ const PricingPlan = ({ plandata }) => {
               "transactions"
             );
 
-            const days = currentPlan.validity
+            const days = currentPlan.validity;
             const expiry = calculateExpiryDate(days);
 
             await addDoc(transactionsRef, {
               amountpaid: selectedPrice,
               plan: currentPlan,
               orderId: orderId,
-              packvalidtill: expiry
+              packvalidtill: expiry,
             });
 
             const userDocRef = doc(db, "users", user?.uid);
@@ -183,7 +182,6 @@ const PricingPlan = ({ plandata }) => {
   // console.log("currentPlan", currentPlan);
   return (
     <div className=" relative w-fit ">
-
       {paymentSuccess && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
           <div className="bg-white rounded-xl shadow-lg p-6 text-center w-96 relative">
@@ -217,9 +215,7 @@ const PricingPlan = ({ plandata }) => {
             </button>
           </div>
         </div>
-
       )}
-
 
       {paymentFailure && (
         <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-black bg-opacity-50 z-50">
@@ -236,8 +232,8 @@ const PricingPlan = ({ plandata }) => {
         </div>
       )}
       <div
-        className={`bg-gradient-to-r from-[#fec3ff] via-[#fed09c] to-[#f69589]  
-            rounded-xl px-[3px] py-[2px] flex relative `}
+        className={`border border-[#F0F0F0]
+            rounded-[14px] px-[3px] py-[2px] flex relative `}
       >
         <div className="rounded-[13px] py-6 px-7 bg-white dark:bg-[#1A191D] flex flex-col gap-5">
           <div className="flex flex-col gap-[17px]">
@@ -277,8 +273,8 @@ const PricingPlan = ({ plandata }) => {
           <div className="w-full">
             <button
               onClick={handleClick}
-              className={`w-full h-[40px] p-[10px]  border-2 border-[#16B639] text-white bg-[#16B639]
-             font-semibold  rounded-full py-1`}
+              className={`w-full h-[40px] p-[10px]  text-white bg-[#2CC46D]
+             font-semibold  rounded-[10px] py-1`}
               style={{
                 fontFamily: "Gilroy",
                 fontSize: "16px",
@@ -310,8 +306,8 @@ const PricingPlan = ({ plandata }) => {
                       index === 0 && theme === "dark"
                         ? "#29292B"
                         : index === 0
-                          ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
-                          : "",
+                        ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
+                        : "",
                   }}
                 >
                   <div>
@@ -319,10 +315,11 @@ const PricingPlan = ({ plandata }) => {
                   </div>
                   <div>
                     <span
-                      className={`text-base ${type === "Information"
-                        ? "text-[#A8A8A8] dark:text-[#9898A8]"
-                        : "text-[#6B6B6B] dark:text-[#757575]"
-                        } ${index === 0 ? "text-black dark:text-white" : ""}`}
+                      className={`text-base ${
+                        type === "Information"
+                          ? "text-[#A8A8A8] dark:text-[#9898A8]"
+                          : "text-[#6B6B6B] dark:text-[#757575]"
+                      } ${index === 0 ? "text-black dark:text-white" : ""}`}
                     >
                       {index === 0 ? (
                         <>
@@ -370,7 +367,7 @@ const PricingPlan = ({ plandata }) => {
         </div>
       </div>
 
-      <style jsx>{`
+      {/* <style jsx>{`
         .div {
           border-radius: 14.802px;
           background-color: #000;
@@ -384,9 +381,9 @@ const PricingPlan = ({ plandata }) => {
           align: right;
           width: 21px;
           height: 21px;
-          border: 4px solid rgba(255, 255, 255, 1);
+        
         }
-      `}</style>
+      `}</style> */}
     </div>
   );
 };

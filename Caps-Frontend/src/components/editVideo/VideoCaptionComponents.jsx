@@ -22,17 +22,16 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
   const popupStyle = {
-    position: "fixed",
-    top: "50%",
-    left: "50%",
-    transform: "translate(-50%, -50%)", // Center the picker
+    position: "absolute",
+    top: `${position.top}px`,
+    left: `${position.left}px`,
     zIndex: 1000,
     backgroundColor: `${theme === "dark" ? "#333333" : "#ffffff"}`,
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
     padding: "25px",
     borderRadius: "10px",
     width: "fit-content",
-    maxWidth: "90vw", // Ensure it doesn't overflow the screen on mobile
+    maxWidth: "90vw",
   };
 
   const closeButtonStyle = {
@@ -64,7 +63,7 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   );
 };
 
-const SoundPicker = ({ onClose, onSoundClick }) => {
+const SoundPicker = ({ position, onClose, onSoundClick }) => {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
   const sounds = [
@@ -80,17 +79,15 @@ const SoundPicker = ({ onClose, onSoundClick }) => {
     { name: "Typing", emoji: "💻" },
   ];
   const popupStyle = {
-    position: "fixed",
-    top: "50%",
-    left: "50%",
-    transform: "translate(-50%, -50%)", // Center the picker
+    position: "absolute",
+    top: `${position.top}px`,
+    left: `${position.left}px`,
     zIndex: 1000,
     backgroundColor: `${theme === "dark" ? "#333333" : "#ffffff"}`,
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
-
     borderRadius: "10px",
     width: "fit-content",
-    maxWidth: "90vw", // Ensure it doesn't overflow the screen on mobile
+    maxWidth: "90vw",
   };
 
   const closeButtonStyle = {
@@ -204,27 +201,26 @@ const VideoCaptionComponents = ({
     updateCaptionSound(timeStart * 1000, sound); // Update sound for the caption
     setShowSoundPicker(false);
   };
+  const toggleEmojiPicker = (event) => {
+    const rect = event.target.getBoundingClientRect();
+    setPickerPosition({
+      top: rect.bottom + window.scrollY + 10, // Add some margin below the button
+      left: rect.left + window.scrollX - 350, // Adjust alignment
+    });
+    setShowEmojiPicker(!showEmojiPicker);
+  };
+
   const toggleSoundPicker = (event) => {
     if (showSoundPicker) {
       setShowSoundPicker(false);
     } else {
       const rect = event.target.getBoundingClientRect();
       setPickerPosition({
-        top: rect.bottom + window.scrollY,
-        left: rect.left + window.scrollX,
+        top: rect.bottom + window.scrollY + 10, // Add some margin below the button
+        left: rect.left + window.scrollX - 250, // Adjust alignment
       });
       setShowSoundPicker(true);
     }
-  };
-
-  // Toggle the emoji picker and set its position
-  const toggleEmojiPicker = (event) => {
-    const rect = event.target.getBoundingClientRect();
-    setPickerPosition({
-      top: rect.bottom + window.scrollY,
-      left: rect.left + window.scrollX,
-    });
-    setShowEmojiPicker(!showEmojiPicker);
   };
 
   return (
@@ -233,15 +229,15 @@ const VideoCaptionComponents = ({
       onClick={() => setCurrentCaption(indexValue)}
       className={`flex flex-col justify-between gap-2 rounded-md py-3 px-3 cursor-pointer border hover:bg-stone-200 duration-300 ${
         isActive
-          ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
+          ? "bg-[#F0F0F0] border-[#F7F7F7] dark:bg-[#44475AB2]"
           : current === indexValue
-          ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
+          ? "bg-[#F0F0F0] border-[#F7F7F7] dark:bg-[#44475AB2]"
           : "bg-white border-[#F7F7F7] dark:bg-transparent"
       } mb-3`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`px-3 pt-1 pb-1 font-medium duration-300  rounded-full ${
+          className={`px-3 pt-1 pb-1 font-medium duration-300  rounded-[4px] ${
             isActive
               ? "bg-[#ffffff] text-black   dark:bg-[#44475AB2]"
               : "bg-[#B0B0B01A] text-[#B0B0B0] dark:bg-transparent"
@@ -297,7 +293,6 @@ const VideoCaptionComponents = ({
           <input
             type="text"
             value={editedValue}
-           
             onChange={saveEdit}
             className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1 px-2 rounded"
             maxLength={25}

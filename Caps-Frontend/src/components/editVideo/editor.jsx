@@ -25,7 +25,7 @@ import useUserData from "@/hooks/useUserData";
 import { sidebarContext } from "@/app/layout";
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
-
+//import Slider from "@mui/material/Slider";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 
 import toast from "react-hot-toast";
@@ -47,7 +47,7 @@ import CaptionTrack from "./captiontrack";
 import FramePreviews from "./FramePreviews";
 
 import { secondsToPixels } from "../../utils/time";
-import { Play, Pause } from "lucide-react";
+import { Play, Pause, Volume1 } from "lucide-react";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
 const Slider = styled.input`
@@ -516,8 +516,18 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   }, [currentTime, pixelsPerSecond]);
 
-  // Inside Player component, add this state
   const [isBottomSheetOpen, setBottomSheetOpen] = useState(false);
+
+  const [isSliderOpen, setIsSliderOpen] = useState(false);
+  const [volume, setVolume] = useState(50);
+
+  const toggleSlider = () => {
+    setIsSliderOpen(!isSliderOpen);
+  };
+
+  const handleVolumeChange = (e) => {
+    setVolume(e.target.value);
+  };
   return (
     <div>
       {showRefresh && (
@@ -682,7 +692,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
       {/* ediotor */}
 
-      <div className="bg-[#F7F7F7] flex flex-col h-screen justify-between">
+      <div className="bg-[#F7F7F7] flex flex-col max-h-screen">
+        {/* navbar */}
         <div className="hidden md:flex items-center justify-between p-3 bg-white border-b">
           <div className="text-black flex justify-between items-center">
             <Link href="/" className="">
@@ -701,8 +712,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             >
               Upload new
             </button>
-            <Link
-              href=""
+            <div
               onClick={handleExportPopup}
               className=" flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
             >
@@ -713,13 +723,24 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 style={{ filter: theme === "dark" ? "invert(1)" : "" }}
               />
               <span>Export</span>
+            </div>
+            <Link
+              href="/projects"
+              className="p-[10px] rounded-[10px] text-white dark:text-black bg-white border border-[#F0F0F0] font-semibold"
+            >
+              <Image
+                src="https://capsaistore.blob.core.windows.net/capsaiassets/FolderIcon.svg"
+                alt="folder Icon"
+                width={24}
+                height={24}
+              />
             </Link>
           </div>
         </div>
 
-        <div className="flex flex-row justify-evenly">
+        <div className="flex justify-between md:pl-8">
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col w-[600px] max-h-screen  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
+          <div className="hidden md:flex flex-col w-[600px] max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -764,8 +785,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               />
             </div>
           </BottomSheet>
+
+          {/* bottom app bar */}
           <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
-            <div className="h-20 fixed bottom-0 left-0 w-full -z-10">
+            <div className="h-19 fixed bottom-0 left-0 w-full -z-10">
               <div
                 style={{
                   opacity: "32%",
@@ -783,22 +806,25 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               />
             </div>
 
-            <div className="bg-white dark:bg-[#121214] h-17 flex justify-between items-center shadow-lg py-4">
-              <div className="w-full flex px-2 justify-between ">
-                <div className="flex justify-between items-center gap-1 rounded-full py-2 px-2">
-                  {addOptions?.map((item, index) => (
+            <div className="bg-white h-17 py-2">
+              <div className="flex justify-between items-center rounded-full py-2 px-6">
+                {addOptions.map((option, index) => (
+                  <React.Fragment key={index}>
                     <div
-                      key={index}
                       onClick={() => setBottomSheetOpen(true)}
-                      className={`w-32 h-10 flex justify-center items-center rounded-full font-semibold gap-1 `}
+                      className="w-32 h-10 flex justify-center items-center gap-2 rounded-full font-semibold text-[#00000099]"
                     >
-                      {index == 1 ? <Palette /> : <FaClosedCaptioning />}
-                      {item}
+                      {index === 0 ? <FaClosedCaptioning /> : <Palette />}
+                      {option}
                     </div>
-                  ))}
-                </div>
+                    {index === 0 && (
+                      <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9]"></div>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
 
-                <div
+              {/* <div
                   className="p-2 border-[2px] rounded-lg"
                   style={{
                     borderImageSource:
@@ -815,12 +841,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     height={30} // Set the actual height of the image
                     alt="Union Icon"
                   />{" "}
-                </div>
-              </div>
+                </div> */}
             </div>
           </div>
+
           {/* videoPreivw */}
-          <div className="md:w-1/2 w-full flex flex-col my-[10px] mr-8 gap-2">
+
+          <div className="md:w-[900px] w-full flex flex-col my-[10px] md:gap-1 gap-8">
             <div className="hidden md:flex  items-center justify-center">
               <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
@@ -862,7 +889,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
             <div className="flex min-h-[467px] items-center justify-center">
               <VideoWithSubtitles
-                // ref={videoRef}
                 videoUrl={inputVideo}
                 srtUrl={srt}
                 captions={captions}
@@ -878,55 +904,172 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 setDuration={setDuration}
                 setIsPlaying={setIsPlaying}
                 isPlaying={isPlaying}
-              />{" "}
-            </div>
-            <div className="flex items-center justify-center gap-2">
-              <div className="font-semibold">{currentTime.toFixed(1)}</div>
-              <button
-                variant="secondary"
-                size="icon"
-                onClick={() => setIsPlaying(!isPlaying)}
-                className="bg-white/10 hover:bg-white/20"
-              >
-                {isPlaying ? (
-                  <Pause className="w-4 h-4" />
-                ) : (
-                  <Play className="w-4 h-4" />
-                )}
-              </button>
-              <div className="text-[#898B92]">{duration.toFixed(1)}</div>
+                setPosition={setPosition}
+              />
             </div>
 
-            <div className="bg-whiterounded-lg">
-              <div className="overflow-x-hidden" ref={scrollContainerRef}>
-                <div
-                  className=""
-                  ref={timelineContainerRef}
-                  style={{
-                    width: `${Math.max(duration * pixelsPerSecond, 2000)}px`,
-                  }}
-                >
-                  {/* <Timeline
-                    duration={duration}
-                    currentTime={currentTime}
-                    onSeek={seek}
-                    pixelsPerSecond={pixelsPerSecond}
-                  />{" "} */}
-                  <CaptionTrack
-                    captions={captions}
-                    currentTime={currentTime}
-                    duration={duration}
-                    onSeek={seek}
-                    pixelsPerSecond={pixelsPerSecond}
-                  />
-                  <FramePreviews
-                    videoSrc={inputVideo}
-                    duration={duration}
-                    currentTime={currentTime}
-                    pixelsPerSecond={pixelsPerSecond}
-                    onSeek={seek}
-                    captionlength={captions.length}
-                  />
+            <div className="bg-[#FFFFFF] md:pt-6 md:px-6">
+              <div className="flex items-center justify-between p-2">
+                <div className="">
+                  <div className="relative inline-block">
+                    <div
+                      className="border rounded-full p-2 flex items-center cursor-pointer"
+                      onClick={toggleDropdown}
+                    >
+                      {/* Selected Resolution Box */}
+                      <div
+                        className={`rounded border-2 ${
+                          videoResolution === "1:1"
+                            ? "border-blue-500"
+                            : videoResolution === "9:16"
+                            ? "border-blue-500"
+                            : "border-[#B0B0B0]"
+                        }`}
+                        style={{
+                          width:
+                            videoResolution === "1:1"
+                              ? "14px"
+                              : videoResolution === "9:16"
+                              ? "14px"
+                              : "20px",
+                          height:
+                            videoResolution === "1:1"
+                              ? "14px"
+                              : videoResolution === "9:16"
+                              ? "20px"
+                              : "14px",
+                          marginRight: "8px",
+                        }}
+                      />
+
+                      {/* Dropdown Arrow */}
+                      <svg
+                        className={`w-4 h-4 ml-2 transform transition-transform ${
+                          isDropdownOpen ? "rotate-180" : "rotate-0"
+                        }`}
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </div>
+                    {isDropdownOpen && (
+                      <div className="absolute left-0 bottom-full mb-2 w-full bg-white border items-center rounded-lg shadow-lg z-10">
+                        {resolutions.map((resolution) => (
+                          <div
+                            key={resolution}
+                            className={`p-2 ${
+                              videoResolution === resolution
+                                ? "bg-[#F0F0F0]"
+                                : "bg-white"
+                            } cursor-pointer`}
+                            onClick={() => selectResolution(resolution)}
+                          >
+                            <div
+                              className={`rounded border-2 ${
+                                videoResolution === resolution
+                                  ? "border-blue-500"
+                                  : "border-[#B0B0B0] hover:border-gray-300"
+                              }`}
+                              style={{
+                                width:
+                                  resolution === "1:1"
+                                    ? "14px"
+                                    : resolution === "9:16"
+                                    ? "14px"
+                                    : "20px",
+                                height:
+                                  resolution === "1:1"
+                                    ? "14px"
+                                    : resolution === "9:16"
+                                    ? "20px"
+                                    : "14px",
+                              }}
+                              aria-label={`${resolution} aspect ratio`}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className="flex  items-center justify-between gap-2">
+                  <div className="font-semibold">{currentTime.toFixed(1)}</div>
+                  <button
+                    variant="secondary"
+                    size="icon"
+                    onClick={() => setIsPlaying(!isPlaying)}
+                    className="bg-white/10 hover:bg-white/20"
+                  >
+                    {isPlaying ? (
+                      <Pause className="w-4 h-4" />
+                    ) : (
+                      <Play className="w-4 h-4" />
+                    )}
+                  </button>
+                  <div className="text-[#898B92]">{duration.toFixed(1)}</div>
+                </div>
+                <div className="relative">
+                  {/* Conditional Slider */}
+                  {/* {isSliderOpen && (
+                    <div
+                      className="absolute -top-24 left-0 bg-white border border-gray-300 p-2 rounded shadow-md flex flex-col items-center"
+                      style={{ zIndex: 10 }}
+                    >
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={volume}
+                        //onChange={handleVolumeChange}
+                        className="h-24 w-2 rotate-[-180deg] appearance-none bg-black rounded-full"
+                      />
+                    
+                    </div>
+                  )} */}
+
+                  {/* Main Button */}
+                  <div
+                    className="border p-1 border-[#F0F0F0] cursor-pointer"
+                    onClick={toggleSlider}
+                  >
+                    <Volume1 />
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-lg">
+                <div className="overflow-x-hidden" ref={scrollContainerRef}>
+                  <div
+                    className=""
+                    ref={timelineContainerRef}
+                    style={{
+                      width: `${Math.max(duration * pixelsPerSecond, 2000)}px`,
+                    }}
+                  >
+                    <CaptionTrack
+                      captions={captions}
+                      currentTime={currentTime}
+                      duration={duration}
+                      onSeek={seek}
+                      pixelsPerSecond={pixelsPerSecond}
+                    />
+                    <FramePreviews
+                      videoSrc={inputVideo}
+                      duration={duration}
+                      currentTime={currentTime}
+                      pixelsPerSecond={pixelsPerSecond}
+                      onSeek={seek}
+                      captionlength={captions.length}
+                    />
+                  </div>
                 </div>
               </div>
             </div>

@@ -1,10 +1,8 @@
-// VideoWithSubtitles.jsx
-
-import React, { useRef, useState, useEffect, forwardRef } from "react";
+import React, { useRef, useState } from "react";
 import ReactPlayer from "react-player";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-import videojs from "video.js";
-import "video.js/dist/video-js.css";
+import planData from "../../data/planData";
+import Plan from "../pricing/PricingPlan";
 const VideoWithSubtitles = ({
   videoUrl,
   style,
@@ -19,12 +17,15 @@ const VideoWithSubtitles = ({
   isPlaying,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
-  const isMobile = useIsMobile();
-  const isTablet = useIsTablet();
-  // const [playing, setPlaying] = useState(false);
   const [progressbar, setProgressbar] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [subtitlePositionY, setSubtitlePositionY] = useState(position.y || 50);
+  const [isDraggingSubtitle, setIsDraggingSubtitle] = useState(false);
   const videoRef = useRef(null);
+  const isMobile = useIsMobile();
+  const isTablet = useIsTablet();
+  let isDragging = false;
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -54,10 +55,6 @@ const VideoWithSubtitles = ({
     setCurrentSubtitle(current ? current.value : "");
   };
 
-  // const handleSeek = () => {
-  //   setPlaying(true);
-  // };
-
   const calculateDimensions = () => {
     switch (videoResolution) {
       case "9:16":
@@ -67,7 +64,6 @@ const VideoWithSubtitles = ({
       case "16:9":
         return { width: 640, height: 360.69 };
       default:
-        // Fallback to dynamically calculate dimensions
         const [widthRatio, heightRatio] = videoResolution
           .split(":")
           .map(Number);
@@ -75,6 +71,29 @@ const VideoWithSubtitles = ({
         let height = (width * heightRatio) / widthRatio;
         return { width, height };
     }
+  };
+  const handleMouseDown = (event) => {
+    isDragging = true;
+    setIsDraggingSubtitle(true);
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseup", handleMouseUp);
+  };
+
+  const handleMouseMove = (event) => {
+    if (isDragging) {
+      const videoBounds = videoRef.current.wrapper.getBoundingClientRect();
+      const newY = event.clientY - videoBounds.top;
+      if (newY >= 0 && newY <= videoBounds.height) {
+        setSubtitlePositionY(newY);
+      }
+    }
+  };
+
+  const handleMouseUp = () => {
+    isDragging = false;
+    setIsDraggingSubtitle(false);
+    document.removeEventListener("mousemove", handleMouseMove);
+    document.removeEventListener("mouseup", handleMouseUp);
   };
 
   const { width, height } = calculateDimensions();
@@ -85,11 +104,11 @@ const VideoWithSubtitles = ({
         position: "relative",
       }}
     >
-      <div className="rounded-md ">
+      <div className="rounded-md">
         <ReactPlayer
-          className=" rounded-[18px] overflow-hidden "
+          className="rounded-[18px] overflow-hidden"
           url={videoUrl}
-          controls={true}
+          controls={false}
           playing={isPlaying}
           ref={videoRef}
           onProgress={handleProgress}
@@ -100,27 +119,85 @@ const VideoWithSubtitles = ({
           onDuration={(duration) => setDuration(duration)}
           playsInline={true}
           style={{
-            objectFit: "fill", // Corrected camelCase property name
-              height:'100%',
-              width:'100%'
+            objectFit: "fill",
+            height: "100%",
+            width: "100%",
           }}
         />
+        {/* Logo Overlay */}
+        <div
+          style={{
+            position: "absolute",
+            top: "50px",
+            right: "25px",
+            zIndex: 2,
+            cursor: "pointer",
+          }}
+          onClick={() => setIsPopupOpen(true)}
+        >
+          <img
+            src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png" // Replace with your logo path
+            alt="Logo"
+            style={{ width: "70px", height: "30px" }}
+          />
+        </div>
       </div>
+
+      {/* Subtitle Overlay */}
       <div
         style={{
           ...style,
           position: "absolute",
-          bottom: position.y,
+          top: subtitlePositionY,
           fontSize: fontsize,
           color: selectedfontcolor || style.color,
           left: "50%",
           transform: "translateX(-50%)",
           textAlign: "center",
           padding: "0 10px",
+          border: isDraggingSubtitle ? "2px  #ED0707FF" : "none",
+          cursor: "pointer",
         }}
+        onMouseDown={handleMouseDown}
       >
         {currentSubtitle}
       </div>
+
+      {/* Popup */}
+      {isPopupOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
+            <button
+              className="absolute -right-4 -top-4 flex h-8 w-8 items-center justify-center rounded-[10px] border bg-white shadow-lg"
+              onClick={() => setIsPopupOpen(false)}
+            >
+              X
+            </button>
+            <div className="">
+              <div className="py-4 px-2 text-center text-[18px] font-bold">
+                Go premium and say goodbye to watermarks
+              </div>
+              <Plan plandata={planData} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Popup Overlay */}
+      {isPopupOpen && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            zIndex: 9,
+          }}
+          onClick={() => setIsPopupOpen(false)}
+        ></div>
+      )}
     </div>
   );
 };

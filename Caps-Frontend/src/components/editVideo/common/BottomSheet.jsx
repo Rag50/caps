@@ -26,16 +26,16 @@ const BottomSheet = ({ isOpen, onClose, children }) => {
           <div className="w-full flex justify-center">
             <span className="w-10 h-1 bg-gray-300 dark:bg-gray-600 rounded-lg"></span>
           </div>
-          <button
-            className="absolute right-4 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
-            onClick={onClose}
-          >
-            ✕
-          </button>
+            {/* <button
+              className="absolute right-4 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
+              onClick={onClose}
+            >
+              ✕
+            </button> */}
         </div>
 
         {/* Content */}
-        <div className="overflow-y-auto">
+        <div className="overflow-y-auto p-2">
           {children}
         </div>
       </motion.div>
