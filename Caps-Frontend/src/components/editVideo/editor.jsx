@@ -47,9 +47,6 @@ import { secondsToPixels } from "../../utils/time";
 import { Play, Pause, Volume1 } from "lucide-react";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
-const Slider = styled.input`
-  width: 90%;
-`;
 
 const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [captions, setCaptions] = useState(transcriptions);
