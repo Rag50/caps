@@ -5,16 +5,13 @@ import videoIcon from "../../assets/video/video-icon.png";
 import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
 import LoginFooter from "../auth/LoginFooter";
-import VideoCaptionComponents from "./VideoCaptionComponents";
-import Popupcomponent from "./common/Popup";
+
 import foldericon from "../../assets/icon/folderImage.png";
 import iIcon from "../../assets/icon/iIcon.png";
-import DownloadIconAsset from "../../assets/icon/Download.png";
 import { FaClosedCaptioning } from "react-icons/fa";
 import { useTheme } from "next-themes";
 import VideoWithSubtitles from "./VideoWithSubtitles";
-import VideoStyleComponent from "./videoStyle";
-import styled from "styled-components";
+
 import BottomSheet from "./common/BottomSheet";
 import CaptionContent from "./captionContent";
 import TopOptionsBar from "./topptionBar";
