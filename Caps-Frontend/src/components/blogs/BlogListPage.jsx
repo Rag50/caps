@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import client from "../../sanity";
-import { NextSeo } from "next-seo";
+// import { NextSeo } from "next-seo";
 import Link from "next/link";
 import Image from "next/image";
 import { urlFor } from "../../imageUrlBuilder";
@@ -48,12 +48,12 @@ const BlogListPage = () => {
               <p className="text-[16px]">
                 Published on: {new Date(blog.publishedAt).toLocaleDateString()}
               </p>
-              <div className="absolute inset-0 bg-black bg-opacity-75 text-white flex items-center justify-center opacity-0 transition-opacity duration-300 hover:opacity-100">
+              {/* <div className="absolute inset-0 bg-black bg-opacity-75 text-white flex items-center justify-center opacity-0 transition-opacity duration-300 hover:opacity-100">
                 <div className="p-4">
                   <BlockContent blocks={blog.body} />{" "}
-                  {/* Render the body content */}
+                 
                 </div>
-              </div>
+              </div> */}
             </Link>
           </div>
         ))}
