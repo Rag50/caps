@@ -97,47 +97,45 @@ const UplooadUi = ({
         console.log("Video resolution: " + videoWidth + "x" + videoHeight);
 
         // Check if the video resolution matches the reel video resolution (1080x1920)
-        if (videoWidth === 1080 && videoHeight === 1920) {
-          // Release the object URL
-          URL.revokeObjectURL(url);
+        // if (videoWidth === 1080 && videoHeight === 1920) {
+        // Release the object URL
+        URL.revokeObjectURL(url);
 
-          if (loggedIn) {
-            console.log("minutes remaining", userData.videomins);
-            const allowedDurationInSeconds = userData.videomins * 60;
-            if (duration < allowedDurationInSeconds) {
-              handleFileChange(event);
-              setIsLimitExceeded(false);
-            } else {
-              setgetPremium(true);
-              toast.custom(<ErrorToast />);
-              setIsLimitExceeded(true);
-            }
+        if (loggedIn) {
+          console.log("minutes remaining", userData.videomins);
+          const allowedDurationInSeconds = userData.videomins * 60;
+          if (duration < allowedDurationInSeconds) {
+            handleFileChange(event);
+            setIsLimitExceeded(false);
           } else {
-            const nonLoggedInLimit = 180; // 2 minutes in seconds
-            if (duration <= nonLoggedInLimit) {
-              handleFileChange(event);
-              setIsLimitExceeded(false);
-            } else {
-              event.target.value = "";
-              setIsLimitExceeded(true); // Set red border when limit exceeded
-              toast.error(
-                "Please upload a video with size limit 3 min or less,"
-              );
-              setTimeout(() => {
-                setIsLimitExceeded(false); // Remove red border after 4 seconds
-              }, 4000);
-            }
+            setgetPremium(true);
+            toast.custom(<ErrorToast />);
+            setIsLimitExceeded(true);
           }
         } else {
-          // Handle invalid resolution case
-          event.target.value = "";
-          setIsLimitExceeded(true); // Set red border for resolution mismatch
-
-          toast.custom(<ErrorToast />);
-          setTimeout(() => {
-            setIsLimitExceeded(false); // Remove red border after 4 seconds
-          }, 4000);
+          const nonLoggedInLimit = 180; // 2 minutes in seconds
+          if (duration <= nonLoggedInLimit) {
+            handleFileChange(event);
+            setIsLimitExceeded(false);
+          } else {
+            event.target.value = "";
+            setIsLimitExceeded(true); // Set red border when limit exceeded
+            toast.error("Please upload a video with size limit 3 min or less,");
+            setTimeout(() => {
+              setIsLimitExceeded(false); // Remove red border after 4 seconds
+            }, 4000);
+          }
         }
+        // } else {
+        //   // Handle invalid resolution case
+        //   event.target.value = "";
+        //   setIsLimitExceeded(true); // Set red border for resolution mismatch
+
+        //   toast.custom(<ErrorToast />);
+        //   setTimeout(() => {
+        //     setIsLimitExceeded(false); // Remove red border after 4 seconds
+        //   }, 4000);
+        // }
       };
     }
   };

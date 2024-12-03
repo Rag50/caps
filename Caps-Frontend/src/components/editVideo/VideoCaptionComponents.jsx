@@ -10,6 +10,8 @@ import editDark from "../../assets/icon/editdark.svg";
 import emojiDark from "../../assets/icon/emojidark.svg";
 import editHoverDark from "../../assets/icon/edithoverdark.svg";
 import emojiHoverDark from "../../assets/icon/emojihoverdark.svg";
+import soundvectorHover from "../../assets/icon/soundHover.svg";
+import soundvector from "../../assets/icon/sound.svg";
 import Picker from "emoji-picker-react";
 import { IoClose } from "react-icons/io5";
 import ReactDOM from "react-dom";
@@ -62,12 +64,84 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   );
 };
 
+const SoundPicker = ({ onClose, onSoundClick }) => {
+  const { theme } = useTheme();
+  const isMobile = useIsMobile();
+  const sounds = [
+    { name: "Click", emoji: "🔘" },
+    { name: "Whoosh", emoji: "🎏" },
+    { name: "Ding", emoji: "🔔" },
+    { name: "Short Riser", emoji: "🛠" },
+    { name: "Money", emoji: "💰" },
+    { name: "Pop", emoji: "💬" },
+    { name: "DeepWhoosh", emoji: "🌊" },
+    { name: "Grand Hit", emoji: "💥" },
+    { name: "Staple", emoji: "🖇" },
+    { name: "Typing", emoji: "💻" },
+  ];
+  const popupStyle = {
+    position: "fixed",
+    top: "50%",
+    left: "50%",
+    transform: "translate(-50%, -50%)", // Center the picker
+    zIndex: 1000,
+    backgroundColor: `${theme === "dark" ? "#333333" : "#ffffff"}`,
+    boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+
+    borderRadius: "10px",
+    width: "fit-content",
+    maxWidth: "90vw", // Ensure it doesn't overflow the screen on mobile
+  };
+
+  const closeButtonStyle = {
+    position: "absolute",
+    top: "0px",
+    right: "0px",
+    background: "transparent",
+    border: "none",
+    cursor: "pointer",
+    padding: "4px",
+    fontSize: "22px",
+    color: `${theme === "dark" ? "#F4F1F1FF" : "#0C0B0BFF"}`,
+  };
+  return ReactDOM.createPortal(
+    <div style={{ ...popupStyle }}>
+      <div className="">
+        <button onClick={onClose} style={closeButtonStyle} className="">
+          <IoClose />
+        </button>
+        <div className="max-w-sm mx-auto bg-white rounded-lg shadow-md p-3">
+          <div className="grid grid-cols-2 gap-0 text-center">
+            {sounds.map((sound, index) => (
+              <div
+                key={index}
+                className="flex items-center justify-center p-2 text-sm font-semibold border border-gray-200 text-[#0E0E0E] cursor-pointer"
+                onClick={() => onSoundClick(sound.name)}
+              >
+                {sound.emoji} {sound.name}
+              </div>
+            ))}
+          </div>
+          <button
+            className="mt-3 w-full flex items-center justify-center p-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200"
+            onClick={() => onSoundClick("")}
+          >
+            <span className="mr-2">🗑</span> Remove sound
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body // Render in body to avoid DOM hierarchy issues
+  );
+};
+
 const VideoCaptionComponents = ({
   indexValue,
   setCurrentCaption,
   current,
   item,
   updateCaptionValue,
+  updateCaptionSound,
   currentTime,
 }) => {
   const { theme } = useTheme();
@@ -76,8 +150,9 @@ const VideoCaptionComponents = ({
   const inputRef = useRef(null);
   const containerRef = useRef(null);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [showSoundPicker, setShowSoundPicker] = useState(false);
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
-
+  const [selectedSound, setSelectedSound] = useState(null);
   // Function to convert time format (provided earlier)
   function convertTimeFormat(time) {
     const [hours, minutes, seconds] = time.split(":");
@@ -124,6 +199,23 @@ const VideoCaptionComponents = ({
     updateCaptionValue(newValue);
     setShowEmojiPicker(false);
   };
+  const onSoundClick = (sound) => {
+    console.log("timeStart", timeStart);
+    updateCaptionSound(timeStart * 1000, sound); // Update sound for the caption
+    setShowSoundPicker(false);
+  };
+  const toggleSoundPicker = (event) => {
+    if (showSoundPicker) {
+      setShowSoundPicker(false);
+    } else {
+      const rect = event.target.getBoundingClientRect();
+      setPickerPosition({
+        top: rect.bottom + window.scrollY,
+        left: rect.left + window.scrollX,
+      });
+      setShowSoundPicker(true);
+    }
+  };
 
   // Toggle the emoji picker and set its position
   const toggleEmojiPicker = (event) => {
@@ -169,6 +261,20 @@ const VideoCaptionComponents = ({
               : renderImage({ dark: editDark, light: editIcon }, editIcon)}
           </span>
           <span
+            className="dark:hover:bg-black bg-white  duration-300 rounded  text-stone-800 cursor-pointer"
+            onClick={toggleSoundPicker}
+          >
+            {current === indexValue ? (
+              <Image
+                className="w-8 h-8 p-1"
+                src={soundvectorHover}
+                alt="edit"
+              />
+            ) : (
+              <Image className="w-8 h-8 p-1" src={soundvector} alt="edit" />
+            )}
+          </span>
+          <span
             className="dark:hover:bg-black hover:bg-white duration-300 rounded text-stone-800 cursor-pointer"
             onClick={toggleEmojiPicker}
           >
@@ -205,6 +311,12 @@ const VideoCaptionComponents = ({
           onEmojiClick={onEmojiClick}
         />
       )}
+      {showSoundPicker && (
+        <SoundPicker
+          onClose={() => setShowSoundPicker(false)}
+          onSoundClick={onSoundClick}
+        />
+      )}
     </div>
   );
 };
@@ -212,7 +324,7 @@ const renderImage = (images, fallbackImage) => {
   const { theme } = useTheme();
   return (
     <Image
-      className="w-8"
+      className="w-8 h-8"
       src={theme === "dark" ? images.dark : images.light}
       alt="edit"
     />
