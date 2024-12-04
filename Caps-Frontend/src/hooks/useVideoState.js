@@ -4,6 +4,7 @@ export function useVideoState() {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolume] = useState(1); // Default volume is 1 (100%)
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const play = useCallback(() => {
@@ -27,6 +28,14 @@ export function useVideoState() {
     }
   }, []);
 
+  const changeVolume = useCallback((value) => {
+    if (videoRef.current) {
+      const clampedValue = Math.min(Math.max(value, 0), 1); // Ensure volume is between 0 and 1
+      videoRef.current.volume = clampedValue;
+      setVolume(clampedValue);
+    }
+  }, []);
+
   return {
     videoRef,
     currentTime,
@@ -35,8 +44,11 @@ export function useVideoState() {
     setDuration,
     isPlaying,
     setIsPlaying,
+    volume,
+    setVolume,
     play,
     pause,
-    seek
+    seek,
+    changeVolume
   };
 }

@@ -86,6 +86,8 @@ const UploadSimple = () => {
       setSrt(response.data.srt);
       setLang(response.data.lang);
       setKeys3(response.data.key);
+      //// Redirect to the edit page without passing data in the URL
+      router.push("/edit-video");
 
       setVideoData({
         inputFile: response.data.inputFile,
@@ -96,9 +98,6 @@ const UploadSimple = () => {
         key: response.data.key,
         isOneword: isOneword,
       });
-
-      //// Redirect to the edit page without passing data in the URL
-      router.push("/edit-video");
     } catch (error) {
       console.error("Error uploading file:", error);
       setShowUploadError(true);

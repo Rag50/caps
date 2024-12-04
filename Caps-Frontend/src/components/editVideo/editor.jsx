@@ -63,6 +63,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     seek,
     duration,
     setDuration,
+    volume,
+    setVolume,
   } = useVideoState();
   let { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
@@ -512,16 +514,23 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
   const [isBottomSheetOpen, setBottomSheetOpen] = useState(false);
 
-  const [isSliderOpen, setIsSliderOpen] = useState(false);
-  const [volume, setVolume] = useState(50);
+  const [isSliderVisible, setIsSliderVisible] = useState(false);
+  // const [volume, setVolume] = useState(1); // Initial volume (1 is 100%)
 
   const toggleSlider = () => {
-    setIsSliderOpen(!isSliderOpen);
+    console.log(isSliderVisible);
+    setIsSliderVisible(!isSliderVisible);
   };
 
   const handleVolumeChange = (e) => {
-    setVolume(e.target.value);
+    const newVolume = parseFloat(e.target.value);
+    setVolume(newVolume);
+
+    // if (videoRef?.current) {
+    //   videoRef.current.volume = newVolume;
+    // }
   };
+  const [isLoading, setIsLoading] = useState(true);
   return (
     <div>
       {showRefresh && (
@@ -882,6 +891,18 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </div>
 
             <div className="flex min-h-[467px] items-center justify-center">
+              {isLoading && (
+                <div
+                  className="animate-pulse bg-gray-300 rounded m-1"
+                  style={{
+                    width: "220px",
+                    height: "430px",
+                    background:
+                      "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+                    animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                  }}
+                />
+              )}
               <VideoWithSubtitles
                 videoUrl={inputVideo}
                 srtUrl={srt}
@@ -899,102 +920,101 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 setIsPlaying={setIsPlaying}
                 isPlaying={isPlaying}
                 setPosition={setPosition}
+                volume={volume}
+                setVolume={setVolume}
+                onLoadedMetadata={() => setIsLoading(false)} // Called when video metadata (like duration) is loaded
+                onError={() => setIsLoading(false)}
               />
             </div>
 
-            <div className="bg-[#FFFFFF] md:pt-6 md:px-6">
-              <div className="flex items-center justify-between p-2">
-                <div className="">
-                  <div className="relative inline-block">
+            <div className="bg-[#FFFFFF] md:pt-3 md:px-6">
+              <div className="flex items-center justify-between p-2 md:justify-around">
+                {/* Resolution Dropdown */}
+                <div className="relative inline-block">
+                  <button
+                    className="md:hidden border rounded-full p-2 flex items-center cursor-pointer"
+                    onClick={toggleDropdown}
+                  >
+                    {/* Selected Resolution Box */}
                     <div
-                      className="border rounded-full p-2 flex items-center cursor-pointer"
-                      onClick={toggleDropdown}
-                    >
-                      {/* Selected Resolution Box */}
-                      <div
-                        className={`rounded border-2 ${
+                      className={`rounded border-2 ${
+                        videoResolution === "1:1" || videoResolution === "9:16"
+                          ? "border-blue-500"
+                          : "border-[#B0B0B0]"
+                      }`}
+                      style={{
+                        width:
+                          videoResolution === "1:1" ||
+                          videoResolution === "9:16"
+                            ? "14px"
+                            : "20px",
+                        height:
                           videoResolution === "1:1"
-                            ? "border-blue-500"
+                            ? "14px"
                             : videoResolution === "9:16"
-                            ? "border-blue-500"
-                            : "border-[#B0B0B0]"
-                        }`}
-                        style={{
-                          width:
-                            videoResolution === "1:1"
-                              ? "14px"
-                              : videoResolution === "9:16"
-                              ? "14px"
-                              : "20px",
-                          height:
-                            videoResolution === "1:1"
-                              ? "14px"
-                              : videoResolution === "9:16"
-                              ? "20px"
-                              : "14px",
-                          marginRight: "8px",
-                        }}
+                            ? "20px"
+                            : "14px",
+                        marginRight: "8px",
+                      }}
+                    />
+                    {/* Dropdown Arrow */}
+                    <svg
+                      className={`w-4 h-4 ml-2 transform transition-transform ${
+                        isDropdownOpen ? "rotate-180" : "rotate-0"
+                      }`}
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M19 9l-7 7-7-7"
                       />
-
-                      {/* Dropdown Arrow */}
-                      <svg
-                        className={`w-4 h-4 ml-2 transform transition-transform ${
-                          isDropdownOpen ? "rotate-180" : "rotate-0"
-                        }`}
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
-                    </div>
-                    {isDropdownOpen && (
-                      <div className="absolute left-0 bottom-full mb-2 w-full bg-white border items-center rounded-lg shadow-lg z-10">
-                        {resolutions.map((resolution) => (
+                    </svg>
+                  </button>
+                  {isDropdownOpen && (
+                    <div className="absolute left-0 bottom-full mb-2 w-full bg-white border items-center rounded-lg shadow-lg z-10">
+                      {resolutions.map((resolution) => (
+                        <div
+                          key={resolution}
+                          className={`p-2 ${
+                            videoResolution === resolution
+                              ? "bg-[#F0F0F0]"
+                              : "bg-white"
+                          } cursor-pointer`}
+                          onClick={() => selectResolution(resolution)}
+                        >
                           <div
-                            key={resolution}
-                            className={`p-2 ${
+                            className={`rounded border-2 ${
                               videoResolution === resolution
-                                ? "bg-[#F0F0F0]"
-                                : "bg-white"
-                            } cursor-pointer`}
-                            onClick={() => selectResolution(resolution)}
-                          >
-                            <div
-                              className={`rounded border-2 ${
-                                videoResolution === resolution
-                                  ? "border-blue-500"
-                                  : "border-[#B0B0B0] hover:border-gray-300"
-                              }`}
-                              style={{
-                                width:
-                                  resolution === "1:1"
-                                    ? "14px"
-                                    : resolution === "9:16"
-                                    ? "14px"
-                                    : "20px",
-                                height:
-                                  resolution === "1:1"
-                                    ? "14px"
-                                    : resolution === "9:16"
-                                    ? "20px"
-                                    : "14px",
-                              }}
-                              aria-label={`${resolution} aspect ratio`}
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                                ? "border-blue-500"
+                                : "border-[#B0B0B0] hover:border-gray-300"
+                            }`}
+                            style={{
+                              width:
+                                resolution === "1:1" || resolution === "9:16"
+                                  ? "14px"
+                                  : "20px",
+                              height:
+                                resolution === "1:1"
+                                  ? "14px"
+                                  : resolution === "9:16"
+                                  ? "20px"
+                                  : "14px",
+                            }}
+                            aria-label={`${resolution} aspect ratio`}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <div className="flex  items-center justify-between gap-2">
+
+                {/* Playback Controls */}
+                <div className="flex items-center justify-around gap-2">
                   <div className="font-semibold">{currentTime.toFixed(1)}</div>
                   <button
                     variant="secondary"
@@ -1010,32 +1030,46 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   </button>
                   <div className="text-[#898B92]">{duration.toFixed(1)}</div>
                 </div>
-                <div className="relative">
-                  {/* Conditional Slider */}
-                  {/* {isSliderOpen && (
-                    <div
-                      className="absolute -top-24 left-0 bg-white border border-gray-300 p-2 rounded shadow-md flex flex-col items-center"
-                      style={{ zIndex: 10 }}
-                    >
-                      <input
-                        type="range"
-                        min="0"
-                        max="100"
-                        value={volume}
-                        //onChange={handleVolumeChange}
-                        className="h-24 w-2 rotate-[-180deg] appearance-none bg-black rounded-full"
-                      />
-                    
-                    </div>
-                  )} */}
 
-                  {/* Main Button */}
+                {/* Volume Control */}
+                <div className="relative">
                   <div
                     className="border p-1 border-[#F0F0F0] cursor-pointer"
                     onClick={toggleSlider}
                   >
                     <Volume1 />
                   </div>
+                  {/* Slider */}
+                  {isSliderVisible && (
+                    <div
+                      className="absolute top-0 left-10 transform  bg-white p-2 rounded shadow-lg"
+                      style={{ width: "40px", height: "120px" }}
+                    >
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value={volume}
+                        onChange={handleVolumeChange}
+                        className="volume-slider"
+                        style={{
+                          transform: "rotate(-90deg)",
+                          transformOrigin: "bottom left",
+                          position: "absolute",
+                          bottom: "100%",
+                          left: "-20px",
+                          width: "150px",
+                          appearance: "none",
+                          background: "#000",
+                          height: "8px",
+                          borderRadius: "5px",
+                          outline: "none",
+                          cursor: "pointer",
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
 

@@ -3,6 +3,7 @@ import ReactPlayer from "react-player";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
+import TextLayer from "./common/textlayer"; 
 const VideoWithSubtitles = ({
   videoUrl,
   style,
@@ -15,6 +16,9 @@ const VideoWithSubtitles = ({
   setDuration,
   setIsPlaying,
   isPlaying,
+  volume,
+  setVolume,
+  onLoadedMetadata
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const [progressbar, setProgressbar] = useState(0);
@@ -22,10 +26,12 @@ const VideoWithSubtitles = ({
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [subtitlePositionY, setSubtitlePositionY] = useState(position.y || 50);
   const [isDraggingSubtitle, setIsDraggingSubtitle] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
   const videoRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
-  let isDragging = false;
+
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -72,8 +78,9 @@ const VideoWithSubtitles = ({
         return { width, height };
     }
   };
+
   const handleMouseDown = (event) => {
-    isDragging = true;
+    setIsDragging(true);
     setIsDraggingSubtitle(true);
     document.addEventListener("mousemove", handleMouseMove);
     document.addEventListener("mouseup", handleMouseUp);
@@ -82,15 +89,16 @@ const VideoWithSubtitles = ({
   const handleMouseMove = (event) => {
     if (isDragging) {
       const videoBounds = videoRef.current.wrapper.getBoundingClientRect();
-      const newY = event.clientY - videoBounds.top;
-      if (newY >= 0 && newY <= videoBounds.height) {
+      const newY =
+        ((event.clientY - videoBounds.top) / videoBounds.height) * 100;
+      if (newY >= 0 && newY <= 100) {
         setSubtitlePositionY(newY);
       }
     }
   };
 
   const handleMouseUp = () => {
-    isDragging = false;
+    setIsDragging(false);
     setIsDraggingSubtitle(false);
     document.removeEventListener("mousemove", handleMouseMove);
     document.removeEventListener("mouseup", handleMouseUp);
@@ -104,13 +112,14 @@ const VideoWithSubtitles = ({
         position: "relative",
       }}
     >
-      <div className="rounded-md">
+      <div className="">
         <ReactPlayer
-          className="rounded-[18px] overflow-hidden"
+          className=" overflow-hidden"
           url={videoUrl}
           controls={false}
           playing={isPlaying}
           ref={videoRef}
+          volume={volume}
           onProgress={handleProgress}
           width={`${width}px`}
           height={`${height}px`}
@@ -118,12 +127,14 @@ const VideoWithSubtitles = ({
           onSeek={() => setIsPlaying(true)}
           onDuration={(duration) => setDuration(duration)}
           playsInline={true}
-          style={{
-            objectFit: "fill",
-            height: "100%",
-            width: "100%",
-          }}
+          onReady={onLoadedMetadata}
+          // style={{
+          //   objectFit: "fill",
+          //   height: "100%",
+          //   width: "100%",
+          // }}
         />
+
         {/* Logo Overlay */}
         <div
           style={{
@@ -136,7 +147,7 @@ const VideoWithSubtitles = ({
           onClick={() => setIsPopupOpen(true)}
         >
           <img
-            src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png" // Replace with your logo path
+            src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
             alt="Logo"
             style={{ width: "70px", height: "30px" }}
           />
@@ -162,6 +173,21 @@ const VideoWithSubtitles = ({
       >
         {currentSubtitle}
       </div>
+      {/* <TextLayer
+        id="subtitle-layer"
+        content={currentSubtitle}
+        editable={true}
+        style={{
+          position: "absolute",
+          top: `${position.y || 50}%`,
+          fontSize: fontsize,
+          color: selectedfontcolor || style.color,
+          left: "50%",
+          transform: "translateX(-50%)",
+          textAlign: "center",
+          padding: "0 10px",
+        }}
+      /> */}
 
       {/* Popup */}
       {isPopupOpen && (

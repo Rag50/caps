@@ -142,9 +142,10 @@ export default function ProjectContainer() {
   }, []);
 
   const hadleEditvideo = useCallback(async (videoId) => {
-    console.log("adssdas");
+    router.push("/edit-video");
     try {
       const user = auth.currentUser;
+     
       if (user && videoId) {
         console.log(
           `Fetching video data for user: ${user.uid}, video ID: ${videoId}`
@@ -167,7 +168,7 @@ export default function ProjectContainer() {
             isOneword: "true",
           });
 
-          router.push("/edit-video");
+         
         } else {
           console.log("No such document!");
           // setError("No such document!");
@@ -177,8 +178,6 @@ export default function ProjectContainer() {
     } catch (error) {
       console.error("Error fetching video:", error);
       // setError("Error fetching video.");
-    } finally {
-      // setLoading(false); // Stop loading after fetching is done
     }
   });
 
