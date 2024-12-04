@@ -12,7 +12,8 @@ function FramePreviews({
 }) {
   const containerRef = useRef(null);
   const [frames, setFrames] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragPosition, setDragPosition] = useState(0);
   const frameHeight = 56;
 
   // Function to extract frames
@@ -40,10 +41,7 @@ function FramePreviews({
           );
 
           ctx.drawImage(video, 0, 0, pixelsPerSecond, frameHeight);
-          frameUrls.push({
-            src: canvas.toDataURL("image/jpeg", 0.5),
-            timestamp: time,
-          });
+          frameUrls.push(canvas.toDataURL("image/jpeg", 0.5));
         }
         resolve(frameUrls);
       };
@@ -52,78 +50,97 @@ function FramePreviews({
 
   useEffect(() => {
     if (videoSrc) {
-      setIsLoading(true);
       const frameCount = Math.max(10, captionlength);
       extractFrames(videoSrc, frameCount).then((frameUrls) => {
-        setFrames(frameUrls);
-        setIsLoading(false);
+        setFrames(
+          frameUrls.map((src, index) => ({
+            src,
+            timestamp: (index / frameCount) * duration,
+          }))
+        );
       });
     }
-  }, [videoSrc, duration, pixelsPerSecond, captionlength]);
+  }, [videoSrc, duration, pixelsPerSecond]);
 
-  const handlePreviewClick = (e) => {
-    if (!containerRef.current) return;
+  const handleMouseDown = (e) => {
+    setIsDragging(true);
+    e.preventDefault(); // Prevent unwanted default behaviors
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDragging || !containerRef.current) return;
+
     const rect = containerRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left + containerRef.current.scrollLeft;
-    const time = x / pixelsPerSecond;
-    if (time >= 0 && time <= duration) {
-      onSeek(time);
+
+    // Ensure the drag position stays within bounds
+    const time = Math.max(0, Math.min(x / pixelsPerSecond, duration));
+    setDragPosition(x);
+    onSeek(time);
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  // Attach global listeners for dragging
+  useEffect(() => {
+    if (isDragging) {
+      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mouseup", handleMouseUp);
+    } else {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
     }
-  };
-  const renderLoadingBoxes = () => {
-    const boxCount = 15;
-    return Array(boxCount)
-      .fill()
-      .map((_, index) => (
-        <div
-          key={index}
-          className="animate-pulse bg-gray-300 rounded m-1"
-          style={{
-            width: `${pixelsPerSecond - 4}px`,
-            height: `${frameHeight - 4}px`,
-          }}
-        />
-      ));
-  };
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isDragging]);
+
+  useEffect(() => {
+    // Sync the black line position with the currentTime prop
+    setDragPosition(secondsToPixels(currentTime, pixelsPerSecond));
+  }, [currentTime, pixelsPerSecond]);
+
   return (
     <div
       ref={containerRef}
       className="relative overflow-x-auto"
       style={{ height: `${frameHeight}px` }}
-      onClick={handlePreviewClick}
     >
       <div
         className="flex"
         style={{
           width: `${Math.max(duration * pixelsPerSecond, 1000)}px`,
           height: `${frameHeight}px`,
-          backgroundColor: "#F5F5F5",
+          backgroundColor: "#F5F5F5FF",
         }}
       >
-        {isLoading
-          ? renderLoadingBoxes()
-          : frames.map((frame, index) => (
-              <div
-                key={index}
-                style={{
-                  width: `${pixelsPerSecond}px`,
-                  height: `${frameHeight}px`,
-                  position: "relative",
-                  borderRight: "1px solid rgba(255, 255, 255, 0.1)",
-                }}
-              >
-                <img
-                  src={frame.src}
-                  alt={`Frame ${index}`}
-                  className="w-full h-full object-cover"
-                  style={{ imageRendering: "crisp-edges" }}
-                />
-              </div>
-            ))}
+        {frames.map((frame, index) => (
+          <div
+            key={index}
+            style={{
+              width: `${pixelsPerSecond}px`,
+              height: `${frameHeight}px`,
+              position: "relative",
+              borderRight: "1px solid rgba(255, 255, 255, 0.1)",
+            }}
+          >
+            <img
+              src={frame.src}
+              alt={`Frame ${index}`}
+              className="w-full h-full object-cover"
+              style={{ imageRendering: "crisp-edges" }}
+            />
+          </div>
+        ))}
       </div>
       <div
-        className="absolute top-0 w-0.5 h-full bg-black pointer-events-none"
-        style={{ left: `${secondsToPixels(currentTime, pixelsPerSecond)}px` }}
+        className="absolute top-0 w-0.5 h-full bg-black cursor-pointer"
+        style={{ left: `${dragPosition}px` }}
+        onMouseDown={handleMouseDown}
       />
     </div>
   );
@@ -135,7 +152,6 @@ FramePreviews.propTypes = {
   currentTime: PropTypes.number.isRequired,
   pixelsPerSecond: PropTypes.number.isRequired,
   onSeek: PropTypes.func.isRequired,
-  captionlength: PropTypes.number.isRequired,
 };
 
 export default FramePreviews;
