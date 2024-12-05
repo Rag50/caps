@@ -1,23 +1,33 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import {
   formatTimestamp,
   pixelsToSeconds,
   secondsToPixels,
 } from "../../utils/time";
-
+import Image from "next/image";
+import useTimelineControls from "../../hooks/useTimelineControls";
 function CaptionTrack({
   captions,
   currentTime,
   duration,
   pixelsPerSecond = 300,
   onCaptionClick,
+  setCurrentTime,
+  onSeek,
 }) {
-  const width = Math.max(duration * pixelsPerSecond, 100);
+
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
-  // console.log("captions length",captions.length)
-  const frameInterval = 1; // Generate a frame every second
+  const timelineControls = useTimelineControls(containerRef, {
+    currentTime,
+    duration,
+    pixelsPerSecond,
+    onSeek,
+    setCurrentTime
+  });
 
+  const { dragPosition, handleStart } = timelineControls;
+  
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -25,10 +35,7 @@ function CaptionTrack({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Clear canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Draw timeline ruler
     ctx.strokeStyle = "#4B5563";
     ctx.fillStyle = "#9CA3AF";
     ctx.textAlign = "center";
@@ -52,13 +59,69 @@ function CaptionTrack({
   const measureTextWidth = (text) => {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
-    ctx.font = "14px Inter"; // Match the font size used in the captions
+    ctx.font = "14px Inter";
     return ctx.measureText(text).width;
   };
 
+  // const handleStart = (e) => {
+  //   setIsDragging(true);
+  //   e.preventDefault();
+  // };
+
+  // const handleMove = (e) => {
+  //   if (!isDragging || !containerRef.current) return;
+
+  //   const rect = containerRef.current.getBoundingClientRect();
+  //   const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  //   const x = clientX - rect.left + containerRef.current.scrollLeft;
+
+  //   const time = Math.max(0, Math.min(x / pixelsPerSecond, duration));
+
+  //   // Throttle the update
+  //   if (Math.abs(time - lastTime) > 0.05) { // Only update if the change is significant
+  //     setDragPosition(x);
+  //     setCurrentTime(time);
+  //     onSeek(time);
+  //     setLastTime(time);
+  //   }
+  // };
+
+  // const handleEnd = () => {
+  //   setIsDragging(false);
+  // };
+
+  // useEffect(() => {
+  //   const handleMouseMove = (e) => {
+  //     requestAnimationFrame(() => handleMove(e)); // Use requestAnimationFrame for smoother updates
+  //   };
+
+  //   if (isDragging) {
+  //     window.addEventListener("mousemove", handleMouseMove);
+  //     window.addEventListener("mouseup", handleEnd);
+  //     window.addEventListener("touchmove", handleMouseMove, { passive: false });
+  //     window.addEventListener("touchend", handleEnd);
+  //   } else {
+  //     window.removeEventListener("mousemove", handleMouseMove);
+  //     window.removeEventListener("mouseup", handleEnd);
+  //     window.removeEventListener("touchmove", handleMouseMove);
+  //     window.removeEventListener("touchend", handleEnd);
+  //   }
+
+  //   return () => {
+  //     window.removeEventListener("mousemove", handleMouseMove);
+  //     window.removeEventListener("mouseup", handleEnd);
+  //     window.removeEventListener("touchmove", handleMouseMove);
+  //     window.removeEventListener("touchend", handleEnd);
+  //   };
+  // }, [isDragging]);
+
+  // useEffect(() => {
+  //   setDragPosition(secondsToPixels(currentTime, pixelsPerSecond));
+  // }, [currentTime, pixelsPerSecond]);
+
   return (
-    <div className="relative w-full overflow-x-hidden" ref={containerRef}>
-      <div className="relative w-full gap-1" style={{ height: "40px" }}>
+    <div className="relative w-full overflow-x-hidden p-3" ref={containerRef}>
+      <div className="relative w-full" style={{ height: "40px" }}>
         {captions.map((caption) => {
           const textWidth = measureTextWidth(caption.value);
           const captionStart = parseTime(caption.timeStart) * pixelsPerSecond;
@@ -73,7 +136,7 @@ function CaptionTrack({
                 width: `${Math.max(
                   captionEnd - captionStart,
                   textWidth + 10
-                )}px`, // Ensures box is wide enough for text
+                )}px`,
                 top: "8px",
               }}
               onClick={() =>
@@ -88,9 +151,24 @@ function CaptionTrack({
         })}
       </div>
       <div
-        className="absolute top-0 w-0.5 h-full bg-black pointer-events-none"
-        style={{ left: `${secondsToPixels(currentTime, pixelsPerSecond)}px` }}
+        className="absolute top-0 w-1 h-full bg-black pointer-events-none"
+        style={{ left: `${dragPosition}px` }}
+        onMouseDown={handleStart}
+        onTouchStart={handleStart}
       />
+      <div
+        className="absolute top-0 bottom-0 w-4 h-4 left-0 border-t-black"
+        style={{ left: `${dragPosition - 6}px` }}
+        onMouseDown={handleStart}
+        onTouchStart={handleStart}
+      >
+        <Image
+          src="https://capsaistore.blob.core.windows.net/capsaiassets/Polygon 1.svg"
+          alt="capsai"
+          width={30}
+          height={30}
+        />
+      </div>
     </div>
   );
 }

@@ -359,7 +359,7 @@ const PricingPlan = ({ plandata }) => {
         </div>
       </div>
 
-      <div className=" absolute -top-3 w-full flex items-center justify-center left-0 right-0 ">
+      <div className=" md:flex hidden absolute -top-3 w-full  items-center justify-center left-0 right-0 ">
         <div className=" rounded-full w-fit text-center px-6 py-1 bg-[#FFEBE8] font-bold text-sm ">
           <div className="bg-gradient-to-r from-[#D100D5] via-[#FF9820] to-[#FF371E]  bg-clip-text text-transparent">
             {currentPlan.Creator}

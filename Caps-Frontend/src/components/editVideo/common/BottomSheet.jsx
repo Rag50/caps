@@ -35,7 +35,7 @@ const BottomSheet = ({ isOpen, onClose, children }) => {
         </div>
 
         {/* Content */}
-        <div className="overflow-y-auto p-2">
+        <div className=" p-2">
           {children}
         </div>
       </motion.div>

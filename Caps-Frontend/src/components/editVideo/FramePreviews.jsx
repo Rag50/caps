@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { secondsToPixels } from "../../utils/time";
-
+import useTimelineControls from "../../hooks/useTimelineControls";
 function FramePreviews({
   videoSrc,
   duration,
@@ -9,13 +9,21 @@ function FramePreviews({
   pixelsPerSecond,
   onSeek,
   captionlength,
+  setCurrentTime,
 }) {
   const containerRef = useRef(null);
   const [frames, setFrames] = useState([]);
-  const [isDragging, setIsDragging] = useState(false);
-  const [dragPosition, setDragPosition] = useState(0);
   const frameHeight = 56;
+  const [isLoading, setIsLoading] = useState(true);
+  const timelineControls = useTimelineControls(containerRef, {
+    currentTime,
+    duration,
+    pixelsPerSecond,
+    onSeek,
+    setCurrentTime,
+  });
 
+  const { dragPosition, handleStart } = timelineControls;
   // Function to extract frames
   const extractFrames = async (videoUrl, frameCount) => {
     const video = document.createElement("video");
@@ -50,8 +58,10 @@ function FramePreviews({
 
   useEffect(() => {
     if (videoSrc) {
+      setIsLoading(true);
       const frameCount = Math.max(10, captionlength);
       extractFrames(videoSrc, frameCount).then((frameUrls) => {
+        setIsLoading(false);
         setFrames(
           frameUrls.map((src, index) => ({
             src,
@@ -62,48 +72,21 @@ function FramePreviews({
     }
   }, [videoSrc, duration, pixelsPerSecond]);
 
-  const handleMouseDown = (e) => {
-    setIsDragging(true);
-    e.preventDefault(); // Prevent unwanted default behaviors
+  const renderLoadingBoxes = () => {
+    const boxCount = 15;
+    return Array(boxCount)
+      .fill()
+      .map((_, index) => (
+        <div
+          key={index}
+          className="animate-pulse bg-gray-300 rounded m-1"
+          style={{
+            width: `${pixelsPerSecond - 4}px`,
+            height: `${frameHeight - 4}px`,
+          }}
+        />
+      ));
   };
-
-  const handleMouseMove = (e) => {
-    if (!isDragging || !containerRef.current) return;
-
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left + containerRef.current.scrollLeft;
-
-    // Ensure the drag position stays within bounds
-    const time = Math.max(0, Math.min(x / pixelsPerSecond, duration));
-    setDragPosition(x);
-    onSeek(time);
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-  };
-
-  // Attach global listeners for dragging
-  useEffect(() => {
-    if (isDragging) {
-      window.addEventListener("mousemove", handleMouseMove);
-      window.addEventListener("mouseup", handleMouseUp);
-    } else {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-    }
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-    };
-  }, [isDragging]);
-
-  useEffect(() => {
-    // Sync the black line position with the currentTime prop
-    setDragPosition(secondsToPixels(currentTime, pixelsPerSecond));
-  }, [currentTime, pixelsPerSecond]);
-
   return (
     <div
       ref={containerRef}
@@ -118,29 +101,32 @@ function FramePreviews({
           backgroundColor: "#F5F5F5FF",
         }}
       >
-        {frames.map((frame, index) => (
-          <div
-            key={index}
-            style={{
-              width: `${pixelsPerSecond}px`,
-              height: `${frameHeight}px`,
-              position: "relative",
-              borderRight: "1px solid rgba(255, 255, 255, 0.1)",
-            }}
-          >
-            <img
-              src={frame.src}
-              alt={`Frame ${index}`}
-              className="w-full h-full object-cover"
-              style={{ imageRendering: "crisp-edges" }}
-            />
-          </div>
-        ))}
+        {isLoading
+          ? renderLoadingBoxes()
+          : frames.map((frame, index) => (
+              <div
+                key={index}
+                style={{
+                  width: `${pixelsPerSecond}px`,
+                  height: `${frameHeight}px`,
+                  position: "relative",
+                  borderRight: "1px solid rgba(255, 255, 255, 0.1)",
+                }}
+              >
+                <img
+                  src={frame.src}
+                  alt={`Frame ${index}`}
+                  className="w-full h-full object-cover"
+                  style={{ imageRendering: "crisp-edges" }}
+                />
+              </div>
+            ))}
       </div>
       <div
-        className="absolute top-0 w-0.5 h-full bg-black cursor-pointer"
+        className="absolute top-0 w-1 h-full bg-black cursor-pointer"
         style={{ left: `${dragPosition}px` }}
-        onMouseDown={handleMouseDown}
+        onMouseDown={handleStart}
+        onTouchStart={handleStart}
       />
     </div>
   );

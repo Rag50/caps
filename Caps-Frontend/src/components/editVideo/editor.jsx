@@ -352,17 +352,22 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   };
 
-  const handleProgress = ({ playedSeconds }) => {
-    setCurrentTime(playedSeconds);
-    const currentIndex = captions.findIndex(
-      (caption) =>
-        playedSeconds >= caption.startSeconds &&
-        playedSeconds <= caption.endSeconds
-    );
-    if (currentIndex !== -1) {
-      setCurrentCaption(currentIndex);
-    }
+  // const handleProgress = ({ playedSeconds }) => {
+  //   setCurrentTime(playedSeconds);
+  //   const currentIndex = captions.findIndex(
+  //     (caption) =>
+  //       playedSeconds >= caption.startSeconds &&
+  //       playedSeconds <= caption.endSeconds
+  //   );
+  //   if (currentIndex !== -1) {
+  //     setCurrentCaption(currentIndex);
+  //   }
+  // };
+  const handleSeek = (time) => {
+    setCurrentTime(time);
+    seek(time); // This will trigger the video to seek
   };
+  
 
   const sendCreditsRefuleemail = async (userName, email) => {
     try {
@@ -709,12 +714,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </Link>
           </div>
           <div className="flex gap-2">
-            <button
-              onClick={reloadPage}
+            <Link href="/upload-video"
+              // onClick={reloadPage}
               className=" py-2 px-4 rounded-[10px] text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#B0B0B0] dark:border-[#1D1C20] font-medium"
             >
               Upload new
-            </button>
+            </Link>
             <div
               onClick={handleExportPopup}
               className=" flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
@@ -768,7 +773,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             isOpen={isBottomSheetOpen}
             onClose={() => setBottomSheetOpen(false)}
           >
-            <div className=" flex-col  w-full border-r border-border p-1 bg-[#FFFFFF]  rounded-xl ">
+            <div className=" flex-col  w-full border-r border-border p-1 bg-[#FFFFFF]  rounded-xl overflow-y-auto">
               <TopOptionsBar
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}
@@ -814,7 +819,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 {addOptions.map((option, index) => (
                   <React.Fragment key={index}>
                     <div
-                      onClick={() => setBottomSheetOpen(true)}
+                      onClick={() => {
+                        setBottomSheetOpen(true);
+                        handleOptionClick(option);
+                      }}
                       className="w-32 h-10 flex justify-center items-center gap-2 rounded-full font-semibold text-[#00000099]"
                     >
                       {index === 0 ? <FaClosedCaptioning /> : <Palette />}
@@ -913,7 +921,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 fontsize={Fontsize}
                 onProgress={(currentTime) => {
                   setCurrentCaption(currentTime);
-                  setCurrentTime(currentTime);
+                  // setCurrentTime(currentTime);
                 }}
                 videoResolution={videoResolution}
                 setDuration={setDuration}
@@ -924,10 +932,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 setVolume={setVolume}
                 onLoadedMetadata={() => setIsLoading(false)} // Called when video metadata (like duration) is loaded
                 onError={() => setIsLoading(false)}
+                setCurrentTime={setCurrentTime}
+                currentTime={currentTime}
+                seek={seek}
               />
             </div>
 
-            <div className="bg-[#FFFFFF] md:pt-3 md:px-6">
+            <div className="bg-[#FFFFFF] md:pt-3 md:px-6 px-[14px]">
               <div className="flex items-center justify-between p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">
@@ -1086,15 +1097,17 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                       captions={captions}
                       currentTime={currentTime}
                       duration={duration}
-                      onSeek={seek}
+                      onSeek={handleSeek}
                       pixelsPerSecond={pixelsPerSecond}
+                      setCurrentTime={setCurrentTime}
                     />
                     <FramePreviews
                       videoSrc={inputVideo}
                       duration={duration}
                       currentTime={currentTime}
+                      setCurrentTime={setCurrentTime}
                       pixelsPerSecond={pixelsPerSecond}
-                      onSeek={seek}
+                      onSeek={handleSeek}
                       captionlength={captions.length}
                     />
                   </div>
