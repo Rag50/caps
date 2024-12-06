@@ -47,38 +47,6 @@ export default function Hero() {
             </div>
           </div>
         </div>
-        {/* <style jsx>{`
-          @keyframes slide {
-            0% {
-              transform: translateX(0%);
-            }
-            100% {
-              transform: translateX(-50%);
-            }
-          }
-
-          .text-slider {
-            animation: slide 10s linear infinite;
-            white-space: nowrap;
-          }
-
-          .gradient-text {
-            background: linear-gradient(to right, #d100d5, #ff9820, #ff371e);
-            -webkit-background-clip: text;
-            color: transparent;
-            font-family: Anton, sans-serif;
-          }
-
-          .overlay {
-            background: linear-gradient(
-              to right,
-              white 0%,
-              rgba(255, 255, 255, 0) 10%,
-              rgba(255, 255, 255, 0) 90%,
-              white 100%
-            );
-          }
-        `}</style> */}
       </div>
       <div className="mt-5 ">
         <h1
@@ -110,10 +78,7 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* <div className="hidden md:flex md:text-lg text-secondary dark:text-[#9898A8] text-center px-5">
-          <h3>Capsai offers fast and accurate AI-powered subtitle{" "} </h3> 
-          <h3>{ "  "}generation for your videos.</h3>
-        </div> */}
+      
       </div>
 
       <div className="mt-10 flex  flex-col lg:flex-row justify-center items-center md:gap-6 gap-2">

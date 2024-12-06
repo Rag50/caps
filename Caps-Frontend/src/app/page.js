@@ -21,6 +21,7 @@ import languageSupport from "../assets/home/languageSupport.svg";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
+import CTAfooter from "@/components/home/CTAfooter";
 export default function Home() {
   const { data: session } = useSession();
   const { theme } = useTheme();
@@ -116,7 +117,6 @@ export default function Home() {
           <div className="flex flex-col mt-10 py-10 justify-center items-end">
             <LogoListOfCompanys />
             <Image
-             
               src={languageSupport}
               alt="Image"
               className="md:mr-12 mr-4 md:w-[316px] md:h-[65px] w-[180px] h-[35px]"
@@ -138,7 +138,7 @@ export default function Home() {
                 How it works
               </div>
             </div>
-            <HowitworksSection />
+            <HowitworksSection bgimageget={""} isHome={true} />
           </div>
 
           <div
@@ -172,6 +172,9 @@ export default function Home() {
             </div> */}
           </div>
         </div>
+      </div>
+      <div className="md:px-20 px-4 mb-20">
+        <CTAfooter />
       </div>
 
       <footer>

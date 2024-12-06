@@ -34,7 +34,7 @@ const nextConfig = {
     ];
   },
   images: {
-    domains: ['lh3.googleusercontent.com', 'res.cloudinary.com','capsaistore.blob.core.windows.net'],
+    domains: ['lh3.googleusercontent.com', 'cdn.sanity.io','capsaistore.blob.core.windows.net'],
   },
   webpack(config, { isServer }) {
     if (!isServer) {
