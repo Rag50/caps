@@ -19,7 +19,7 @@ export default function Footer() {
   return (
     <>
       {/* mobile footer */}
-      <div className="md:hidden flex flex-col gap-8 bg-[#1D1C20] text-white py-20">
+      <div className="md:hidden flex flex-col justify-center items-center gap-8 bg-[#1D1C20] text-white py-20">
         <button className="flex justify-center">
           <Image width={140} height={140} src={logoDark} alt="Image" />
         </button>
@@ -62,7 +62,13 @@ export default function Footer() {
             className="w-[250px] h-full m-auto mt-2"
           />
         </div>
-
+        <div className="flex flex-col item-center justify-center text-center gap-1">
+          <Link href={"/auto-subtitle-generator"}>
+            Subtitles in any language
+          </Link>
+          <Link href={"/auto-subtitle-generator"}>AI Podcast Editor</Link>
+          <Link href={"/blog"}>Blogs</Link>
+        </div>
         <div className="flex justify-center items-center gap-5 mb-2 text-sm font-light">
           <Link
             href={"/terms-and-conditions"}

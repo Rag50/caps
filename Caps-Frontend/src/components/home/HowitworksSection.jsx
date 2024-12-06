@@ -67,7 +67,7 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
       <div className="md:max-w-full max-w-[335px] md:mt-8 mt-6 ">
         <div className="">
           <div
-            className="flex justify-between overflow-x-auto md:space-x-9  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory"
+            className="flex  overflow-x-auto md:space-x-9  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory"
             ref={scrollContainerRef}
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
@@ -103,7 +103,13 @@ const Card1 = ({}) => {
           alt={`profile`}
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
         />
-        <div className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
+        <div
+          className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold"
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: "italic",
+          }}
+        >
           <h1 className="">Upload Your</h1>
           <h1 className="">video</h1>
         </div>
@@ -141,7 +147,13 @@ const Card2 = ({ bgimage, numberimage, title }) => {
           alt={`profile`}
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
         />
-        <div className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
+        <div
+          className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold"
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: "italic",
+          }}
+        >
           <h1 className="">Choose Subtitle Language</h1>
         </div>
       </div>
@@ -165,7 +177,13 @@ const Card3 = ({ bgimage, numberimage, title, height, width }) => {
           alt={`profile`}
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
         />
-        <div className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold">
+        <div
+          className="w-[194px] md:w-full  md:text-[30px] text-[18px] text-[#3B3E42] font-semibold"
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: "italic",
+          }}
+        >
           <h1 className="">Subtitles Added Successfully</h1>
         </div>
       </div>
