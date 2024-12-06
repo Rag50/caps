@@ -2,13 +2,13 @@ import { sidebarContext } from "@/app/layout";
 import { useEffect, useState, useRef } from "react";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
-
-export default function HowitworksSection() {
+const HowitworksSection = ({ bgimageget, isHome }) => {
   const { theme } = useTheme();
   const scrollContainerRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [bgimage, setbgimage] = useState(bgimageget);
 
   const checkScrollButtons = () => {
     const container = scrollContainerRef.current;
@@ -19,6 +19,7 @@ export default function HowitworksSection() {
       );
     }
   };
+
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 640); // Adjust this breakpoint as needed
@@ -38,37 +39,35 @@ export default function HowitworksSection() {
       );
     };
   }, []);
-  const scroll = (direction) => {
-    const container = scrollContainerRef.current;
-    const scrollAmount = isMobile
-      ? container.offsetWidth
-      : container.offsetWidth * 0.8;
-    if (direction === "left") {
-      container.scrollBy({ left: -scrollAmount, behavior: "smooth" });
-    } else {
-      container.scrollBy({ left: scrollAmount, behavior: "smooth" });
-    }
-  };
+
   return (
     <div className="item-center ">
-      <div className="md:mt-4 mt-2 text-center">
-        <h1
-          className="text-[20px] md:text-[42px]  text-slate-800 dark:text-[#EDEDED]"
-          style={{ fontFamily: "Anton, sans-serif" }}
-        >
-          Create viral reel in{" "}
-          <span
-            className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
+      {isHome ? (
+        <div className="md:mt-4 mt-2 text-center">
+          <h1
+            className="text-[20px] md:text-[42px]  text-slate-800 dark:text-[#EDEDED]"
             style={{ fontFamily: "Anton, sans-serif" }}
           >
-            3 steps
-          </span>
-        </h1>
-      </div>
+            Create viral reel in{" "}
+            <span
+              className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
+              style={{ fontFamily: "Anton, sans-serif" }}
+            >
+              3 steps
+            </span>
+          </h1>
+        </div>
+      ) : (
+        <div className="text-center text-[15px]  md:mt-[20px] text-[#020617] mt-[10px] md:text-2xl font-semibold md:px-[282px]">
+          From short Reels to lengthy courses, add Hindi subtitles to all your
+          videos with 3 easy steps
+        </div>
+      )}
+
       <div className="md:max-w-full max-w-[335px] md:mt-8 mt-6 ">
         <div className="">
           <div
-            className="flex overflow-x-auto md:space-x-9  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory"
+            className="flex justify-between overflow-x-auto md:space-x-9  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory"
             ref={scrollContainerRef}
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
@@ -76,7 +75,7 @@ export default function HowitworksSection() {
             <Card1 />
 
             {/* card 2 */}
-            <Card2 />
+            <Card2 bgimage={bgimage} />
             {/* card 3 */}
 
             <Card3 />
@@ -85,8 +84,8 @@ export default function HowitworksSection() {
       </div>
     </div>
   );
-}
-
+};
+export default HowitworksSection;
 const Card1 = ({}) => {
   return (
     <div
@@ -132,13 +131,7 @@ const Card2 = ({ bgimage, numberimage, title }) => {
       }}
     >
       <div className="md:w-[260px] md:h-[245px] w-[153px] h-[142px]">
-        <img
-          src={
-            "https://capsaistore.blob.core.windows.net/capsaiassets/Group 1686554440.png"
-          }
-          alt={`profile`}
-          className="object-cover"
-        />
+        <img src={bgimage} alt={`profile`} className="object-cover" />
       </div>
       <div className="flex gap-5 item-center w-full">
         <img

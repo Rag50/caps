@@ -15,7 +15,6 @@ import { FaLinkedinIn } from "react-icons/fa6";
 
 export default function Footer() {
   // const [theme, setTheme] = useState('light');
-  const { systemTheme, theme, setTheme } = useTheme();
 
   return (
     <>
