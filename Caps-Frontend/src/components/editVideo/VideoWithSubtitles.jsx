@@ -114,14 +114,14 @@ const VideoWithSubtitles = ({
   };
 
   // useEffect(() => {
-  
-     
+
+
   //     // Seek to current time
   //     if (videoRef.current) {
   //       console.log("setIsPlaying", isPlaying);
   //       videoRef.current.seekTo(currentTime, "seconds");
   //     }
-  
+
   // }, [currentTime]);
 
   //console.log("currentTime", currentTime);
@@ -132,46 +132,52 @@ const VideoWithSubtitles = ({
         position: "relative",
       }}
     >
-      <div className="">
-        <ReactPlayer
-          className=" overflow-hidden"
-          url={videoUrl}
-          controls={false}
-          playing={isPlaying}
-          ref={videoRef}
-          volume={volume}
-          onProgress={handleProgress}
-          width={`${width}px`}
-          height={`${height}px`}
-          progressInterval={10}
-          onDuration={(duration) => setDuration(duration)}
-          playsInline={true}
-          onReady={onLoadedMetadata}
 
-          // style={{
-          //   objectFit: "fill",
-          //   height: "100%",
-          //   width: "100%",
-          // }}
+      <ReactPlayer
+        className=" overflow-hidden"
+        url={videoUrl}
+        controls={false}
+        playing={isPlaying}
+        ref={videoRef}
+        volume={volume}
+        onProgress={handleProgress}
+        width={`${width}px`}
+        height={`${height}px`}
+        progressInterval={10}
+        onDuration={(duration) => setDuration(duration)}
+        playsInline={true}
+        onReady={onLoadedMetadata}
+
+        config={{
+          file: {
+            attributes: {
+              style: {
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+              },
+            },
+          },
+        }}
+      />
+
+      <div
+        style={{
+          position: "absolute",
+          top: "50px",
+          right: "25px",
+          zIndex: 2,
+          cursor: "pointer",
+        }}
+        onClick={() => setIsPopupOpen(true)}
+      >
+        <img
+          src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
+          alt="Logo"
+          style={{ width: "70px", height: "30px" }}
         />
-
-        <div
-          style={{
-            position: "absolute",
-            top: "50px",
-            right: "25px",
-            zIndex: 2,
-            cursor: "pointer",
-          }}
-          onClick={() => setIsPopupOpen(true)}
-        >
-          <img
-            src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
-            alt="Logo"
-            style={{ width: "70px", height: "30px" }}
-          />
-        </div>
       </div>
+
 
       {/* Subtitle Overlay */}
       <div
@@ -188,7 +194,7 @@ const VideoWithSubtitles = ({
           border: isDraggingSubtitle ? "2px  #ED0707FF" : "none",
           cursor: "pointer",
         }}
-       // onMouseDown={handleMouseDown}
+      // onMouseDown={handleMouseDown}
       >
         {currentSubtitle}
       </div>
