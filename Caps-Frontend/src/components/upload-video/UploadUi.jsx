@@ -139,6 +139,7 @@ const UplooadUi = ({
       };
     }
   };
+
   const handleOptionSubtitleLength = (item) => {
     setstyleoption(item);
     if (item == "One Word") {

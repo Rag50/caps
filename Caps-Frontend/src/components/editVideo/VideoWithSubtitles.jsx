@@ -115,7 +115,6 @@ const VideoWithSubtitles = ({
 
   // useEffect(() => {
 
-
   //     // Seek to current time
   //     if (videoRef.current) {
   //       console.log("setIsPlaying", isPlaying);
@@ -132,7 +131,6 @@ const VideoWithSubtitles = ({
         position: "relative",
       }}
     >
-
       <ReactPlayer
         className=" overflow-hidden"
         url={videoUrl}
@@ -147,7 +145,6 @@ const VideoWithSubtitles = ({
         onDuration={(duration) => setDuration(duration)}
         playsInline={true}
         onReady={onLoadedMetadata}
-
         config={{
           file: {
             attributes: {
@@ -178,7 +175,6 @@ const VideoWithSubtitles = ({
         />
       </div>
 
-
       {/* Subtitle Overlay */}
       <div
         style={{
@@ -194,7 +190,7 @@ const VideoWithSubtitles = ({
           border: isDraggingSubtitle ? "2px  #ED0707FF" : "none",
           cursor: "pointer",
         }}
-      // onMouseDown={handleMouseDown}
+        // onMouseDown={handleMouseDown}
       >
         {currentSubtitle}
       </div>

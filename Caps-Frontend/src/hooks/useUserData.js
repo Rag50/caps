@@ -32,7 +32,7 @@ const useUserData = (userId) => {
                 console.log('No such user document!');
             }
             
-           // console.log(combinedData);
+            // console.log(combinedData);
             // Fetch the first transaction document from the transactions collection
             const transactionsRef = collection(db, `users/${userId}/transactions`);
             const transactionQuery = query(transactionsRef, limit(1));
@@ -63,7 +63,7 @@ const useUserData = (userId) => {
                     
                     // Now you can store the formatted date
                     combinedData = { ...combinedData, validity: formattedDate };
-                    //console.log("combinedData", combinedData);
+                    // console.log("combinedData", combinedData);
                 // } else {
                 //     console.log('No plan or validity found in the first transaction!');
                 // }
