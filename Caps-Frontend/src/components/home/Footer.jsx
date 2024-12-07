@@ -24,7 +24,13 @@ export default function Footer() {
           <Image width={140} height={140} src={logoDark} alt="Image" />
         </button>
 
-        <h1 className=" text-center md:text-3xl text-2xl">
+        <h1
+          className=" text-center md:text-3xl text-2xl md:px-0 px-10"
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: "italic",
+          }}
+        >
           Save around hundreds of hours with CapsAI
         </h1>
 
@@ -62,7 +68,7 @@ export default function Footer() {
             className="w-[250px] h-full m-auto mt-2"
           />
         </div>
-        <div className="flex flex-col item-center justify-center text-center gap-1">
+        <div className="flex flex-col mb-6 item-center justify-center text-center gap-[24px]">
           <Link href={"/auto-subtitle-generator"}>
             Subtitles in any language
           </Link>
@@ -140,33 +146,61 @@ export default function Footer() {
                   <FaLinkedin />
                 </IconButton>
               </div>
-              <div className="text-[14px] justify-between flex flex-col items-end">
-                {/* <Link
-              href={"/terms-and-conditions"}
-              className="hover:text-secondary duration-300 py-2.5"
-            >
-              About Us
-            </Link> */}
+              <div className="flex gap-5">
+                <div className="text-[14px] justify-between flex flex-col items-end">
+                  <Link
+                    href={"/blog"}
+                    className="hover:text-secondary duration-300 py-2.5"
+                  >
+                    Blogs
+                  </Link>
 
-                <Link
-                  href={"/terms-and-conditions"}
-                  className="hover:text-secondary duration-300 py-2.5"
-                >
-                  Contact Us
-                </Link>
+                  <Link
+                    href={"/"}
+                    className="hover:text-secondary duration-300 py-2.5"
+                  >
+                    AI Podcast Editor
+                  </Link>
+                  <Link
+                    href={"/"}
+                    className="hover:text-secondary duration-300 py-2.5"
+                  >
+                    For LinkedIn growth
+                  </Link>
+                  <Link
+                    href={"/auto-subtitle-generator"}
+                    className="hover:text-secondary duration-300 py-2.5"
+                  >
+                    Subtitles in any language
+                  </Link>
+                </div>
+                <div className="text-[14px] flex flex-col items-end">
+                  <Link
+                    href={"/"}
+                    className="hover:text-secondary duration-300 py-2.5"
+                  >
+                    About Us
+                  </Link>
+                  <Link
+                    href={"/"}
+                    className="hover:text-secondary duration-300 py-2.5"
+                  >
+                    Contact Us
+                  </Link>
 
-                <Link
-                  href={"/terms-and-conditions"}
-                  className="hover:text-secondary duration-300 py-2.5"
-                >
-                  Privacy Polic
-                </Link>
-                <Link
-                  href={"/terms-and-conditions"}
-                  className="hover:text-secondary duration-300 py-2.5"
-                >
-                  Terms & Conditions
-                </Link>
+                  <Link
+                    href={"/terms-and-conditions"}
+                    className="hover:text-secondary duration-300 py-2.5"
+                  >
+                    Privacy policy
+                  </Link>
+                  <Link
+                    href={"/terms-and-conditions"}
+                    className="hover:text-secondary duration-300 py-2.5"
+                  >
+                    Terms & Conditions
+                  </Link>
+                </div>
               </div>
             </div>
           </div>{" "}

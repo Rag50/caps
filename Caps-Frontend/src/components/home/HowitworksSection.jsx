@@ -8,7 +8,10 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
-  const [bgimage, setbgimage] = useState(bgimageget);
+  const [bgimage, setbgimage] = useState(
+    bgimageget ||
+      "https://capsaistore.blob.core.windows.net/capsaiassets/Group%201686554440.png"
+  );
 
   const checkScrollButtons = () => {
     const container = scrollContainerRef.current;
@@ -136,7 +139,7 @@ const Card2 = ({ bgimage, numberimage, title }) => {
           "linear-gradient(128.03deg, #FFF5FF 10.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
       }}
     >
-      <div className="md:w-[260px] md:h-[245px] w-[153px] h-[142px]">
+      <div className="md:w-[265px] md:h-[255px] w-[153px] h-[142px]">
         <img src={bgimage} alt={`profile`} className="object-cover" />
       </div>
       <div className="flex gap-5 item-center w-full">

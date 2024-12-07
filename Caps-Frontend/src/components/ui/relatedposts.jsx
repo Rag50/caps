@@ -60,7 +60,7 @@ const RelatedPosts = ({ blogs, blogId }) => {
         >
           Related Posts
         </div>
-        <Link href={"/"} className="underline text-[14px] md:text-[18px]">
+        <Link href={"/auto-subtitle-generator"} className="underline text-[14px] md:text-[18px]">
           View all
         </Link>
       </div>

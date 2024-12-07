@@ -29,8 +29,9 @@ const ReaderPage = ({ blog }) => {
     <div className="md:mt-10 mt-[100px]">
       <div className="flex flex-col item-center justify-center md:gap-[100px] gap-[50px] md:px-[120px] px-4">
         <div className="flex md:flex-row flex-col  justify-between gap-12">
-          <div className="md:w-1/2 w-full ">
-            <div className="flex flex-col justify-center  md:items-start items-center bg-white">
+          <div className="md:w-1/2 w-full flex flex-col justify-between">
+            <div></div>
+            <div className="flex flex-col justify-center md:items-start items-center bg-white">
               <div
                 className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
                   isMobile ? "w-[193px]" : "w-[256px]"
@@ -49,13 +50,13 @@ const ReaderPage = ({ blog }) => {
                 </div>
               </div>
               <div
-                className="md:text-[42px] text-[32px] font-normal mt-[18px]"
+                className="md:text-[42px] text-[29px] text-center md:text-start font-normal mt-[18px]"
                 style={{ fontFamily: "Anton, sans-serif" }}
               >
                 Easily add {blog.Language} subtitles
                 <br /> to any video
               </div>
-              <div className="md:text-[16px] text-[14px] text-[#5F6062] mt-[18px]">
+              <div className="md:text-[16px] text-center md:text-start text-[14px] text-[#5F6062] mt-[18px]">
                 Capsai offers fast and accurate AI-powered <br />
                 subtitle generation for your videos.
               </div>
@@ -63,6 +64,7 @@ const ReaderPage = ({ blog }) => {
                 <ButtonUI buttonname={`Generate ${blog.Language} Subtitles`} />
               </div>
             </div>
+            <div></div>
           </div>
           <div className="md:w-1/2 w-full">
             <div className="flex py-4 md:py-0 rounded-3xl justify-center items-center bg-[linear-gradient(282.98deg,_rgba(231,_255,_238,_0.6)_2.46%,_rgba(229,_234,_255,_0.6)_51.52%,_rgba(251,_230,_243,_0.6)_95.11%)]">
@@ -72,7 +74,7 @@ const ReaderPage = ({ blog }) => {
                   alt={blog.title}
                   width={isMobile ? 240 : 386}
                   height={isMobile ? 222 : 400}
-                  className="w-[240px] h-[222px] md:w-[386px] md:h-[400px]"
+                  className="w-[240px] h-full md:w-[386px] md:h-full"
                 />
               )}
             </div>
