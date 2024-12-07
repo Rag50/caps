@@ -16,7 +16,7 @@ const CTAfooter = ({}) => {
       <div className="absolute right-0 bottom-1 md:top-12 md:bottom-auto">
         <Image
           src={
-           "https://capsaistore.blob.core.windows.net/capsaiassets/images/image11.svg"
+            "https://capsaistore.blob.core.windows.net/capsaiassets/images/image11.svg"
           }
           height={100}
           width={isMobile ? 100 : 260}
@@ -26,7 +26,6 @@ const CTAfooter = ({}) => {
         <Image
           src={
             "https://capsaistore.blob.core.windows.net/capsaiassets/image1.svg"
-            
           }
           height={100}
           width={isMobile ? 100 : 260}
