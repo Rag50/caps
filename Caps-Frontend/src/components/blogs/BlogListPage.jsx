@@ -6,15 +6,15 @@ import client from "../../sanity";
 import Link from "next/link";
 import Image from "next/image";
 import { urlFor } from "../../imageUrlBuilder";
-import BlockContent from "@sanity/block-content-to-react"; // Import BlockContent
 
 const BlogListPage = () => {
   const [blogs, setBlogs] = useState([]);
   const [tabname, settabname] = useState(tabs[0].name);
   useEffect(() => {
     const fetchBlogs = async () => {
-      const query = `*[_type == "Fetures"]{_id, title, slug, publishedAt,titleImage}`;
+      const query = `*[_type == "post"]{_id, title, slug, publishedAt, image}`;
       try {
+        console.log(query);
         const result = await client.fetch(query);
         setBlogs(result);
       } catch (error) {
@@ -24,6 +24,7 @@ const BlogListPage = () => {
 
     fetchBlogs();
   }, []);
+
   console.log("blogs", blogs);
   return (
     <div className="flex flex-col justify-center items-center mt-[42px]">
@@ -53,22 +54,22 @@ const BlogListPage = () => {
         {blogs.map((blog) => (
           <div
             key={blog._id}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 "
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[42px]"
           >
             <Link
               href={`/blog/${blog.slug.current}`}
-              className="w-[372px] h-[302px]"
+              className="w-[372px] h-full flex flex-col gap-5 "
             >
-              {blog.titleImage && (
+              {blog.image && (
                 <Image
-                  src={urlFor(blog.titleImage).url()}
+                  src={urlFor(blog.image).url()}
                   alt={blog.title}
-                  className="w-full h-auto"
+                  className="w-[372px] h-[200px]"
                   width={350}
                   height={200}
                 />
               )}
-              <div>
+              <div className="text-[14px] text-[#B0B0B0]">
                 {new Date(blog.publishedAt).toLocaleDateString("en-US", {
                   month: "short",
                   day: "2-digit",

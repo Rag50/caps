@@ -60,7 +60,10 @@ const RelatedPosts = ({ blogs, blogId }) => {
         >
           Related Posts
         </div>
-        <Link href={"/auto-subtitle-generator"} className="underline text-[14px] md:text-[18px]">
+        <Link
+          href={"/auto-subtitle-generator"}
+          className="underline text-[14px] md:text-[18px]"
+        >
           View all
         </Link>
       </div>
@@ -83,15 +86,14 @@ const RelatedPosts = ({ blogs, blogId }) => {
                       href={`/auto-subtitle-generator/${blog.Language}`}
                       className=""
                     >
-                      {blog.titleImage && (
-                        <Image
-                          src={urlFor(blog.titleImage).url()}
-                          alt={blog.title}
-                          className="w-full h-auto"
-                          width={350}
-                          height={200}
-                        />
-                      )}
+                      <Image
+                        src={urlFor(blog.titleImage || blog.image).url()}
+                        alt={blog.title}
+                        className="w-full h-[200px]"
+                        width={350}
+                        height={200}
+                      />
+
                       <div className="text-[#B0B0B0] text-[14px] mt-[10px]">
                         {new Date(blog.publishedAt).toLocaleDateString(
                           "en-US",

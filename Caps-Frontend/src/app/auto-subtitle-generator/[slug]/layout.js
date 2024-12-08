@@ -7,8 +7,8 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: `${slug} Video Subtitle Generator | Capsai`,
       description: `Generate accurate ${slug} subtitles for your videos`,
-      type: 'article'
-    }
+      type: "article",
+    },
   };
 }
 

@@ -12,7 +12,7 @@ const nextConfig = {
   },
   // reactStrictMode: true, // Will cause double rendering evreytime in dev mode. see more here: https://github.com/react-bootstrap/react-bootstrap/issues/6084#issuecomment-938898791
   compiler: {},
-
+  trailingSlash: false,
   experimental: {
     proxyTimeout: 100000 * 120,
   },
