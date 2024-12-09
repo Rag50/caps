@@ -259,7 +259,7 @@ const VideoCaptionComponents = ({
               : renderImage({ dark: editDark, light: editIcon }, editIcon)}
           </span> */}
           <span
-            className={`  duration-300 rounded  text-stone-800 cursor-pointer  ${
+            className={`  duration-300 rounded p-1 text-stone-800 cursor-pointer  ${
               isActive || isHovered || current === indexValue
                 ? "bg-[#ffffff] "
                 : "bg-[#B0B0B01A] "
@@ -270,13 +270,10 @@ const VideoCaptionComponents = ({
             {current === indexValue
               ? renderImage(
                   { dark: soundvectorHover, light: soundvectorHover },
-                  soundvectorHover
+                  true
                 )
               : //soundvector
-                renderImage(
-                  { dark: soundvector, light: soundvector },
-                  soundvector
-                )}
+                renderImage({ dark: soundvector, light: soundvector }, true)}
           </span>
           <span
             className={`  duration-300 rounded  text-stone-800 cursor-pointer  ${
@@ -290,9 +287,9 @@ const VideoCaptionComponents = ({
             {current === indexValue
               ? renderImage(
                   { dark: emojiHoverDark, light: editemojiHower },
-                  emojiicon
+                  false
                 )
-              : renderImage({ dark: emojiDark, light: emojiicon }, emojiicon)}
+              : renderImage({ dark: emojiDark, light: emojiicon }, false)}
           </span>
         </div>
       </div>
@@ -303,12 +300,12 @@ const VideoCaptionComponents = ({
             type="text"
             value={editedValue}
             onChange={saveEdit}
-            className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1 px-2 rounded"
+            className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1  rounded"
             maxLength={25}
           />
         ) : (
           <span
-            className="text-stone-800 dark:text-[#F7F7F7] px-3 font-semibold"
+            className="text-stone-800 dark:text-[#F7F7F7]font-semibold"
             onClick={editMode ? handleSaveClick : handleEditClick}
           >
             {editedValue}
@@ -333,11 +330,11 @@ const VideoCaptionComponents = ({
     </div>
   );
 };
-const renderImage = (images, fallbackImage) => {
+const renderImage = (images, issound) => {
   const { theme } = useTheme();
   return (
     <Image
-      className="w-8 h-8"
+      className={`${issound ? "w-6 h-6" : "w-8 h-8"}`}
       src={theme === "dark" ? images.dark : images.light}
       alt="edit capsai"
     />

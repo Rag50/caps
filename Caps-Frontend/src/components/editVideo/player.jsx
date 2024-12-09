@@ -126,7 +126,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   };
 
   const updateCaptionSound = (timestamp, sound) => {
-    const formattedFile = sound.endsWith(".mp3") ? sound : `MainSounds/${sound}.mp3`;
+    const formattedFile = sound.endsWith(".mp3")
+      ? sound
+      : `MainSounds/${sound}.mp3`;
     setCaptionSounds((prev) => [...prev, { file: formattedFile, timestamp }]);
   };
 
@@ -316,7 +318,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           transcriptions: captionsToSend,
           isOneword,
           videoResolution,
-          soundEffects: captionSounds
+          soundEffects: captionSounds,
         }
       );
 

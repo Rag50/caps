@@ -48,12 +48,17 @@ const VideoStyleComponent = ({
   const captionColors = useAppStore((state) => state.captionColors);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
+  const [selectedFont, setSelectedFont] = useState(0);
+  const handleFontSelect = (index) => {
+    setSelectedFont(index);
+    handleFontClick(index); // Optional: Call the parent function with the selected index
+  };
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <div className=" text-black">Select caption style</div>
 
-        <div className="flex flex-wrap justify-between md:gap-5 gap-3 md:grid-cols-3 grid-cols-2">
+        <div className="flex flex-wrap justify-between gap-3 md:grid-cols-3 grid-cols-2">
           {fonts.map((font, index) => (
             <div key={index}>
               <Image
@@ -61,8 +66,10 @@ const VideoStyleComponent = ({
                 alt={`font${index}`}
                 width={100}
                 height={100}
-                className="md:w-[150px] w-[110px] h-16 "
-                onClick={() => handleFontClick(index)}
+                className={`${
+                  selectedFont === index ? "border-[4px] border-black" : ""
+                } md:w-[161px] w-[100px] md:h-[74px] h-[50px] rounded-[10px]`}
+                onClick={() => handleFontSelect(index)}
               />
             </div>
           ))}

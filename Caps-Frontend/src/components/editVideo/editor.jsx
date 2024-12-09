@@ -748,7 +748,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
         <div className="flex justify-between px-8">
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col w-[650px] max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
+          <div className="hidden md:flex flex-col w-full max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -858,7 +858,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
           {/* videoPreivw */}
 
-          <div className="md:w-[850px] w-full flex flex-col my-[10px] md:gap-1 gap-8">
+          <div className="md:w-[800px] w-full flex flex-col my-[10px] md:gap-1 gap-8">
             <div className="hidden md:flex  items-center justify-center">
               <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
