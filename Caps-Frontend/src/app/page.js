@@ -105,13 +105,40 @@ export default function Home() {
 
   return (
     <div>
-      <div className="md:mx-24 lg:mx-32 md:mb-16 mb-0">
-        <header className="mt-20 md:mb-0 mb-0 flex flex-col justify-center items-center">
-          <Hero />
-          <ImageList />
+      <div className="relative">
+        <div className="absolute right-0 top-0 ">
+          <Image
+            src={
+              "https://capsaistore.blob.core.windows.net/capsaiassets/images/image11.svg"
+            }
+            className="md:w-[286px] md:h-[175px]"
+            height={100}
+            width={isMobile ? 100 : 285}
+          />
+        </div>
+        <div className="absolute left-0 bottom-0">
+          <Image
+            src={
+              "https://capsaistore.blob.core.windows.net/capsaiassets/image1.svg"
+            }
+            height={100}
+            width={isMobile ? 100 : 285}
+            className="md:w-[286px] md:h-[160px]"
+          />
+        </div>
+        <header className="md:mx-24 lg:mx-32 md:mb-5 mb-0 mt-20 ">
+          <header className="mt-20 md:mb-0 mb-0 flex flex-col justify-center items-center">
+            <Hero />
+            {/* <ImageList /> */}
+          </header>
         </header>
       </div>
-
+      <header className="md:mx-24 lg:mx-32 md:mb-16 mb-0 ">
+        <header className="mt-5 md:mb-0 mb-0 flex flex-col justify-center items-center">
+          {/* <Hero /> */}
+          <ImageList />
+        </header>
+      </header>
       <div className="dark:bg-[#121214]">
         <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
           <div className="flex flex-col mt-10 py-10 justify-center items-end">

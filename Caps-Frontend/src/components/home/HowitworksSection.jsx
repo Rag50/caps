@@ -103,7 +103,7 @@ const Card1 = ({}) => {
           src={
             "https://capsaistore.blob.core.windows.net/capsaiassets/1%20(2).png"
           }
-          alt={`profile`}
+          alt={"1"}
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
         />
         <div
@@ -122,7 +122,7 @@ const Card1 = ({}) => {
           src={
             "https://capsaistore.blob.core.windows.net/capsaiassets/Group%201686554467.png"
           }
-          alt={`profile`}
+          alt={"video subtitl generation step 1"}
           className="object-cover"
         />
       </div>
@@ -140,14 +140,18 @@ const Card2 = ({ bgimage, numberimage, title }) => {
       }}
     >
       <div className="md:w-[265px] md:h-[255px] w-[153px] h-[142px]">
-        <img src={bgimage} alt={`profile`} className="object-cover" />
+        <img
+          src={bgimage}
+          alt="video subtitl generation step 2"
+          className="object-cover"
+        />
       </div>
       <div className="flex gap-5 item-center w-full">
         <img
           src={
             "https://capsaistore.blob.core.windows.net/capsaiassets/2%20(1).png"
           }
-          alt={`profile`}
+          alt="1"
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
         />
         <div
@@ -195,7 +199,7 @@ const Card3 = ({ bgimage, numberimage, title, height, width }) => {
           src={
             "https://capsaistore.blob.core.windows.net/capsaiassets/Frame%201686554468%20(1)%201.png"
           }
-          alt={`profile`}
+          alt="video subtitl generation step 3"
           className="object-cover"
         />
       </div>
