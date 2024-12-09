@@ -367,7 +367,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setCurrentTime(time);
     seek(time); // This will trigger the video to seek
   };
-  
 
   const sendCreditsRefuleemail = async (userName, email) => {
     try {
@@ -714,7 +713,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </Link>
           </div>
           <div className="flex gap-2">
-            <Link href="/upload-video"
+            <Link
+              href="/upload-video"
               // onClick={reloadPage}
               className=" py-2 px-4 rounded-[10px] text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#B0B0B0] dark:border-[#1D1C20] font-medium"
             >
@@ -746,9 +746,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           </div>
         </div>
 
-        <div className="flex justify-between md:pl-8">
+        <div className="flex justify-between px-8">
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col w-[600px] max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
+          <div className="hidden md:flex flex-col w-[650px] max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -858,13 +858,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
           {/* videoPreivw */}
 
-          <div className="md:w-[900px] w-full flex flex-col my-[10px] md:gap-1 gap-8">
+          <div className="md:w-[850px] w-full flex flex-col my-[10px] md:gap-1 gap-8">
             <div className="hidden md:flex  items-center justify-center">
               <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
                     key={resolution}
-                    className={`p-2 ${
+                    className={`p-2 rounded ${
                       videoResolution === resolution
                         ? "bg-[#F0F0F0]"
                         : "bg-white"

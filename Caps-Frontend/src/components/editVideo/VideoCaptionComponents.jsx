@@ -150,6 +150,8 @@ const VideoCaptionComponents = ({
   const [showSoundPicker, setShowSoundPicker] = useState(false);
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
   const [selectedSound, setSelectedSound] = useState(null);
+  const [isHovered, setIsHovered] = useState(false);
+
   // Function to convert time format (provided earlier)
   function convertTimeFormat(time) {
     const [hours, minutes, seconds] = time.split(":");
@@ -226,21 +228,21 @@ const VideoCaptionComponents = ({
   return (
     <div
       ref={containerRef}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       onClick={() => setCurrentCaption(indexValue)}
-      className={`flex flex-col justify-between gap-2 rounded-md py-3 px-3 cursor-pointer border hover:bg-stone-200 duration-300 ${
-        isActive
+      className={`flex flex-col justify-between gap-2 rounded-md py-3 px-3 cursor-pointer border duration-300 ${
+        isActive || isHovered || current === indexValue
           ? "bg-[#F0F0F0] border-[#F7F7F7] dark:bg-[#44475AB2]"
-          : current === indexValue
-          ? "bg-[#F0F0F0] border-[#F7F7F7] dark:bg-[#44475AB2]"
-          : "bg-white border-[#F7F7F7] dark:bg-transparent"
+          : "bg-white border-[#F7F7F7] "
       } mb-3`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`px-3 pt-1 pb-1 font-medium duration-300  rounded-[4px] ${
-            isActive
-              ? "bg-[#ffffff] text-black   dark:bg-[#44475AB2]"
-              : "bg-[#B0B0B01A] text-[#B0B0B0] dark:bg-transparent"
+          className={`px-3 pt-1 pb-1  font-medium duration-300  rounded-[4px] ${
+            isActive || isHovered || current === indexValue
+              ? "bg-[#ffffff] text-black"
+              : "bg-[#B0B0B01A] text-[#B0B0B0]"
           }`}
           style={{ fontSize: "12px" }}
         >
@@ -257,25 +259,32 @@ const VideoCaptionComponents = ({
               : renderImage({ dark: editDark, light: editIcon }, editIcon)}
           </span> */}
           <span
-            className={`dark:hover:bg-black  duration-300 rounded  text-stone-800 cursor-pointer ${
-              isActive ? "bg-white" : "bg-[#B0B0B01A]"
-            }`}
+            className={`  duration-300 rounded  text-stone-800 cursor-pointer  ${
+              isActive || isHovered || current === indexValue
+                ? "bg-[#ffffff] "
+                : "bg-[#B0B0B01A] "
+            }
+`}
             onClick={toggleSoundPicker}
           >
-            {current === indexValue ? (
-              <Image
-                className="w-8 h-8 p-1"
-                src={soundvectorHover}
-                alt="edit"
-              />
-            ) : (
-              <Image className="w-8 h-8 p-1" src={soundvector} alt="edit" />
-            )}
+            {current === indexValue
+              ? renderImage(
+                  { dark: soundvectorHover, light: soundvectorHover },
+                  soundvectorHover
+                )
+              : //soundvector
+                renderImage(
+                  { dark: soundvector, light: soundvector },
+                  soundvector
+                )}
           </span>
           <span
-            className={`dark:hover:bg-black  duration-300 rounded  text-stone-800 cursor-pointer ${
-              isActive ? "bg-white" : "bg-[#B0B0B01A]"
-            }`}
+            className={`  duration-300 rounded  text-stone-800 cursor-pointer  ${
+              isActive || isHovered || current === indexValue
+                ? "bg-[#ffffff] text-black"
+                : "bg-[#B0B0B01A]"
+            }
+`}
             onClick={toggleEmojiPicker}
           >
             {current === indexValue
@@ -330,7 +339,7 @@ const renderImage = (images, fallbackImage) => {
     <Image
       className="w-8 h-8"
       src={theme === "dark" ? images.dark : images.light}
-      alt="edit"
+      alt="edit capsai"
     />
   );
 };

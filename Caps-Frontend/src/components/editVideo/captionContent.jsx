@@ -16,8 +16,7 @@ const CaptionContent = ({
   updateCaptionSound,
 }) => {
   return (
-    <div className="mt-5 rounded-xl max-h-full overflow-y-auto scrollbar-none ms-scrollbar-none">
-
+    <div className="mt-5 rounded-xl max-h-full overflow-y-auto scrollbar-hidden">
       {videoOptionSession === "Style" ? (
         <VideoStyleComponent
           handleFontClick={handleFontClick}
@@ -42,6 +41,15 @@ const CaptionContent = ({
           ))}
         </div>
       )}
+      <style jsx>{`
+        .scrollbar-hidden::-webkit-scrollbar {
+          display: none;
+        }
+        .scrollbar-hidden {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
     </div>
   );
 };

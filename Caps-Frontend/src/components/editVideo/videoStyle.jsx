@@ -28,18 +28,18 @@ const VideoStyleComponent = ({
   handleColorChange,
 }) => {
   const fonts = [
-    flexi,
-    solar,
-    glitz,
-    glow,
-    frost,
-    aqua,
-    italic,
-    lush,
-    drips,
-    sunny,
-    anime,
-    rgal,
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Bam.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Zap.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzz.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Pop.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Ice.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Wave.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Shine.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Glow.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Slime.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzzy.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Clash.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Tilt.png",
     // flare,
     // chill,
     // Galaxy,
@@ -53,13 +53,15 @@ const VideoStyleComponent = ({
       <div className="flex flex-col gap-2">
         <div className=" text-black">Select caption style</div>
 
-        <div className="flex flex-wrap justify-between md:gap-5 gap-3 grid-cols-3 ">
+        <div className="flex flex-wrap justify-between md:gap-5 gap-3 md:grid-cols-3 grid-cols-2">
           {fonts.map((font, index) => (
             <div key={index}>
               <Image
                 src={font}
                 alt={`font${index}`}
-                className="md:w-[165px] w-[110px] h-16 "
+                width={100}
+                height={100}
+                className="md:w-[150px] w-[110px] h-16 "
                 onClick={() => handleFontClick(index)}
               />
             </div>

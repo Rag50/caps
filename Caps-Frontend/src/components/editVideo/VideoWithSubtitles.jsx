@@ -78,30 +78,30 @@ const VideoWithSubtitles = ({
     }
   };
 
-  // const handleMouseDown = (event) => {
-  //   setIsDragging(true);
-  //   setIsDraggingSubtitle(true);
-  //   document.addEventListener("mousemove", handleMouseMove);
-  //   document.addEventListener("mouseup", handleMouseUp);
-  // };
+  const handleMouseDown = (event) => {
+    setIsDragging(true);
+    setIsDraggingSubtitle(true);
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseup", handleMouseUp);
+  };
 
-  // const handleMouseMove = (event) => {
-  //   if (isDragging) {
-  //     const videoBounds = videoRef.current.wrapper.getBoundingClientRect();
-  //     const newY =
-  //       ((event.clientY - videoBounds.top) / videoBounds.height) * 100;
-  //     if (newY >= 0 && newY <= 100) {
-  //       setSubtitlePositionY(newY);
-  //     }
-  //   }
-  // };
+  const handleMouseMove = (event) => {
+    if (isDragging) {
+      const videoBounds = videoRef.current.wrapper.getBoundingClientRect();
+      const newY =
+        ((event.clientY - videoBounds.top) / videoBounds.height) * 100;
+      if (newY >= 0 && newY <= 100) {
+        setSubtitlePositionY(newY);
+      }
+    }
+  };
 
-  // const handleMouseUp = () => {
-  //   setIsDragging(false);
-  //   setIsDraggingSubtitle(false);
-  //   document.removeEventListener("mousemove", handleMouseMove);
-  //   document.removeEventListener("mouseup", handleMouseUp);
-  // };
+  const handleMouseUp = () => {
+    setIsDragging(false);
+    setIsDraggingSubtitle(false);
+    document.removeEventListener("mousemove", handleMouseMove);
+    document.removeEventListener("mouseup", handleMouseUp);
+  };
 
   const { width, height } = calculateDimensions();
 
@@ -190,7 +190,7 @@ const VideoWithSubtitles = ({
           border: isDraggingSubtitle ? "2px  #ED0707FF" : "none",
           cursor: "pointer",
         }}
-        // onMouseDown={handleMouseDown}
+        onMouseDown={handleMouseDown}
       >
         {currentSubtitle}
       </div>
