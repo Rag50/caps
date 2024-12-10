@@ -239,7 +239,9 @@ export default function RootLayout({ children, pageProps }) {
                   router={router}
                 />
                 {/* {loggedIn ? <Adpopup /> : <div></div>} */}
-                {!shouldHideNavbar && <Navbar />}
+                {!shouldHideNavbar && (
+                  <Navbar/>
+                )}
                 {/* <Navbar /> */}
                 <div className="">
                   <div className="w-full h-1px bg-[#29292B]"></div>
