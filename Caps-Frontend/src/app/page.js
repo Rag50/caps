@@ -106,7 +106,7 @@ export default function Home() {
   return (
     <div>
       {" "}
-      <div className="pt-20 w-full bg-[linear-gradient(282.98deg,rgba(231,255,238,0.4)_2.46%,rgba(229,234,255,0.4)_51.52%,rgba(251,230,243,0.4)_95.11%)]">
+      <div className="md:pt-20 pt-1 w-full bg-[linear-gradient(282.98deg,rgba(231,255,238,0.4)_2.46%,rgba(229,234,255,0.4)_51.52%,rgba(251,230,243,0.4)_95.11%)]">
         <div className=" w-full h-full">
           {/* Hero Section */}
           <div className="relative">
@@ -114,8 +114,8 @@ export default function Home() {
             <Image
               src="https://capsaistore.blob.core.windows.net/capsaiassets/images/image11.svg"
               alt="Top Decoration"
-              className="absolute top-0 right-0 md:w-[286px] md:h-[175px]"
-              width={isMobile ? 100 : 285}
+              className="absolute top-0 right-0 md:block hidden md:w-[286px] md:h-[175px]"
+              width={285}
               height={100}
             />
 
@@ -123,10 +123,11 @@ export default function Home() {
             <Image
               src="https://capsaistore.blob.core.windows.net/capsaiassets/image1.svg"
               alt="Bottom Decoration"
-              className="absolute bottom-0 left-0 md:w-[286px] md:h-[160px]"
-              width={isMobile ? 100 : 285}
+              className="absolute bottom-0 left-0 md:block hidden md:w-[286px] md:h-[160px]"
+              width={285}
               height={100}
             />
+
             <Hero />
           </div>
 

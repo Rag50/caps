@@ -42,6 +42,10 @@ export default function Hero() {
           <div className="flex  justify-center items-center">
             <div
               className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold md:text-[18px] text-[14px] `}
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontStyle: "italic",
+              }}
             >
               Free Subtitle Tool
             </div>
@@ -61,12 +65,15 @@ export default function Hero() {
         >
           with{" "}
           <span
-            className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
-            style={{ fontFamily: "Anton, sans-serif" }}
+            className="bg-gradient-to-r md:text-[64px] text-[36px] bg-clip-text text-transparent font-bold from-[#D100D5] via-[#FF9820] to-[#FF371E]"
+            style={{
+              fontFamily: "'Playfair Display', serif",
+              fontStyle: "italic",
+            }}
           >
             AI Subtitles!
           </span>
-          <span className=" text-3xl md:text-5xl mb-1">✨ </span>
+          {/* <span className=" text-3xl md:text-5xl mb-1">✨ </span> */}
         </h1>
       </div>
 
@@ -77,8 +84,6 @@ export default function Hero() {
             your videos.
           </p>
         </div>
-
-      
       </div>
 
       <div className="mt-10 flex  flex-col lg:flex-row justify-center items-center md:gap-6 gap-2">
