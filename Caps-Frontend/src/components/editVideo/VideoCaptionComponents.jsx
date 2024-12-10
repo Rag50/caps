@@ -231,15 +231,15 @@ const VideoCaptionComponents = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => setCurrentCaption(indexValue)}
-      className={`flex flex-col justify-between gap-2 rounded-md py-3 px-3 cursor-pointer border duration-300 ${
+      className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] border-[#F7F7F7] cursor-pointer border duration-300 ${
         isActive || isHovered || current === indexValue
-          ? "bg-[#F0F0F0] border-[#F7F7F7] dark:bg-[#44475AB2]"
-          : "bg-white border-[#F7F7F7] "
-      } mb-3`}
+          ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
+          : "bg-white"
+      } md:mb-3 mb-[10px]`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`px-3 pt-1 pb-1  font-medium duration-300  rounded-[4px] ${
+          className={`md:px-3 md:py-1 py-1 px-[5px]  font-medium duration-300  rounded-[4px] ${
             isActive || isHovered || current === indexValue
               ? "bg-[#ffffff] text-black"
               : "bg-[#B0B0B01A] text-[#B0B0B0]"
@@ -263,8 +263,7 @@ const VideoCaptionComponents = ({
               isActive || isHovered || current === indexValue
                 ? "bg-[#ffffff] "
                 : "bg-[#B0B0B01A] "
-            }
-`}
+            }`}
             onClick={toggleSoundPicker}
           >
             {current === indexValue
@@ -280,8 +279,7 @@ const VideoCaptionComponents = ({
               isActive || isHovered || current === indexValue
                 ? "bg-[#ffffff] text-black"
                 : "bg-[#B0B0B01A]"
-            }
-`}
+            }`}
             onClick={toggleEmojiPicker}
           >
             {current === indexValue
@@ -300,12 +298,12 @@ const VideoCaptionComponents = ({
             type="text"
             value={editedValue}
             onChange={saveEdit}
-            className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1  rounded"
+            className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1"
             maxLength={25}
           />
         ) : (
           <span
-            className="text-stone-800 dark:text-[#F7F7F7]font-semibold"
+            className="text-stone-800 dark:text-[#F7F7F7] font-semibold"
             onClick={editMode ? handleSaveClick : handleEditClick}
           >
             {editedValue}

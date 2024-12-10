@@ -31,7 +31,7 @@ const metadata = {
 };
 
 export const sidebarContext = createContext();
-
+export const ExportContext = createContext();
 const auth = getAuth(app);
 
 export default function RootLayout({ children, pageProps }) {
@@ -168,6 +168,8 @@ export default function RootLayout({ children, pageProps }) {
   const hideNavbarRoutes = ["/projects", "/edit-video"]; // Updated to /projects
   // console.log("router.pathname", pathname);
   const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
+// Add this state/function for export handling
+const [handleExportFunction, setHandleExportFunction] = useState(null);
 
   return (
     <html lang="en">
@@ -221,30 +223,34 @@ export default function RootLayout({ children, pageProps }) {
                   setVideo,
                 }}
               >
-                {" "}
-                <Toaster />
-                {open && (
-                  <div
-                    className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
-                    onClick={() => setOpen(false)}
-                  ></div>
-                )}
-                <SidebarMenu
-                  open={open}
-                  setOpen={setOpen}
-                  loggedIn={loggedIn}
-                  userData={userData}
-                  theme={theme}
-                  handleLogout={handleLogout}
-                  router={router}
-                />
-                {/* {loggedIn ? <Adpopup /> : <div></div>} */}
-                {!shouldHideNavbar && <Navbar />}
-                {/* <Navbar /> */}
-                <div className="">
-                  <div className="w-full h-1px bg-[#29292B]"></div>
-                </div>
-                {children}
+                <ExportContext.Provider
+                  value={{ handleExportFunction, setHandleExportFunction }}
+                >
+                  {" "}
+                  <Toaster />
+                  {open && (
+                    <div
+                      className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
+                      onClick={() => setOpen(false)}
+                    ></div>
+                  )}
+                  <SidebarMenu
+                    open={open}
+                    setOpen={setOpen}
+                    loggedIn={loggedIn}
+                    userData={userData}
+                    theme={theme}
+                    handleLogout={handleLogout}
+                    router={router}
+                  />
+                  {/* {loggedIn ? <Adpopup /> : <div></div>} */}
+                  {!shouldHideNavbar && <Navbar />}
+                  {/* <Navbar /> */}
+                  <div className="">
+                    <div className="w-full h-1px bg-[#29292B]"></div>
+                  </div>
+                  {children}
+                </ExportContext.Provider>
               </sidebarContext.Provider>
             </SessionProvider>
           </ThemeProvider>{" "}

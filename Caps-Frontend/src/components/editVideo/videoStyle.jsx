@@ -54,7 +54,7 @@ const VideoStyleComponent = ({
     handleFontClick(index); // Optional: Call the parent function with the selected index
   };
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 ">
       <div className="flex flex-col gap-2">
         <div className=" text-black">Select caption style</div>
 
@@ -85,10 +85,10 @@ const VideoStyleComponent = ({
         </div>
       </div>
       <div className="flex justify-between  grid-cols-3 ">
-        {captionColors.slice(0, 3).map(({ color }) => (
+        {captionColors.slice(0, 4).map(({ color }) => (
           <div
             key={color}
-            className="w-[105px] md:w-[140px] h-[30 px] md:h-[50px] rounded-md "
+            className="w-[80px] md:w-[140px] h-[36px] md:h-[50px] rounded-md "
             style={{ backgroundColor: color }}
             onClick={() => handleColorChange(color)}
           />

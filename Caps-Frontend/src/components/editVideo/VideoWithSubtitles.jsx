@@ -31,7 +31,7 @@ const VideoWithSubtitles = ({
   const [subtitlePositionY, setSubtitlePositionY] = useState(position.y || 50);
   const [isDraggingSubtitle, setIsDraggingSubtitle] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-
+  const [isHovered, setIsHovered] = useState(false);
   const videoRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -61,20 +61,39 @@ const VideoWithSubtitles = ({
   };
 
   const calculateDimensions = () => {
-    switch (videoResolution) {
-      case "9:16":
-        return { width: 257, height: 467 };
-      case "1:1":
-        return { width: 401, height: 401 };
-      case "16:9":
-        return { width: 640, height: 360.69 };
-      default:
-        const [widthRatio, heightRatio] = videoResolution
-          .split(":")
-          .map(Number);
-        let width = isMobile ? 220 : 257;
-        let height = (width * heightRatio) / widthRatio;
-        return { width, height };
+    if (isMobile) {
+      switch (videoResolution) {
+        case "9:16":
+          return { width: 222.33, height: 395.25 }; // Maintaining aspect ratio
+        case "1:1":
+          return { width: 324, height: 324 };
+        case "16:9":
+          return { width: 340, height: 191.25 }; // Maintaining aspect ratio
+        default:
+          const [widthRatio, heightRatio] = videoResolution
+            .split(":")
+            .map(Number);
+          let width = 324; // Default mobile width
+          let height = (width * heightRatio) / widthRatio;
+          return { width, height };
+      }
+    } else {
+      // Existing desktop/tablet dimensions
+      switch (videoResolution) {
+        case "9:16":
+          return { width: 257, height: 467 };
+        case "1:1":
+          return { width: 401, height: 401 };
+        case "16:9":
+          return { width: 640, height: 360.69 };
+        default:
+          const [widthRatio, heightRatio] = videoResolution
+            .split(":")
+            .map(Number);
+          let width = 257;
+          let height = (width * heightRatio) / widthRatio;
+          return { width, height };
+      }
     }
   };
 
@@ -124,7 +143,30 @@ const VideoWithSubtitles = ({
   // }, [currentTime]);
 
   //console.log("currentTime", currentTime);
-
+  const subtitleStyle = {
+    position: "absolute",
+    top: `${subtitlePositionY}%`,
+    left: "50%",
+    transform: "translateX(-50%)",
+    width: "80%", // Adjust as needed
+    textAlign: "center",
+    fontSize: fontsize || "16px",
+    color: selectedfontcolor || style.color || "#ffffff",
+    fontFamily: style.fontFamily || "Arial",
+    fontWeight: style.fontWeight || "normal",
+    lineHeight: style.lineHeight || "normal",
+    letterSpacing: style.letterSpacing || "normal",
+    WebkitTextStroke: style.borderWidth
+      ? `${style.borderWidth}px ${style.borderColor || "#000000"}`
+      : "none",
+    paintOrder: "stroke fill",
+    textShadow: style.boxShadow
+      ? `${style.boxShadow.x}px ${style.boxShadow.y}px ${style.boxShadow.blur}px ${style.boxShadow.color}`
+      : "2px 2px 4px rgba(0,0,0,0.5)", // Default text shadow
+    pointerEvents: isDraggingSubtitle ? "auto" : "none",
+    userSelect: "none",
+    opacity: style.opacity !== undefined ? style.opacity / 100 : 1,
+  };
   return (
     <div
       style={{
@@ -157,7 +199,7 @@ const VideoWithSubtitles = ({
           },
         }}
       />
-
+      {/* watermark */}
       <div
         style={{
           position: "absolute",
@@ -167,12 +209,23 @@ const VideoWithSubtitles = ({
           cursor: "pointer",
         }}
         onClick={() => setIsPopupOpen(true)}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
-        <img
-          src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
-          alt="Logo"
-          style={{ width: "70px", height: "30px" }}
-        />
+        {" "}
+        {/* Hover text */}
+        <div className="border-transparent border-2 hover:border-[#96FF02] ">
+          <img
+            src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
+            alt="Logo"
+            style={{ width: "70px", height: "30px" }}
+          />
+        </div>
+        {isHovered && (
+          <div className="text-[#96FF02] text-[8px]">
+            Remove Watermark
+          </div>
+        )}
       </div>
 
       {/* Subtitle Overlay */}
@@ -190,25 +243,9 @@ const VideoWithSubtitles = ({
           border: isDraggingSubtitle ? "2px  #ED0707FF" : "none",
           cursor: "pointer",
         }}
-        onMouseDown={handleMouseDown}
       >
         {currentSubtitle}
       </div>
-      {/* <TextLayer
-        id="subtitle-layer"
-        content={currentSubtitle}
-        editable={true}
-        style={{
-          position: "absolute",
-          top: `${position.y || 50}%`,
-          fontSize: fontsize,
-          color: selectedfontcolor || style.color,
-          left: "50%",
-          transform: "translateX(-50%)",
-          textAlign: "center",
-          padding: "0 10px",
-        }}
-      /> */}
 
       {/* Popup */}
       {isPopupOpen && (

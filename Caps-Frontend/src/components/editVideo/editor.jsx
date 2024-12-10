@@ -38,11 +38,13 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import { ExportContext } from "@/app/layout";
 
 import { useVideoState } from "../../hooks/useVideoState";
 import CaptionTrack from "./captiontrack";
 import FramePreviews from "./FramePreviews";
-
+import Slider from "@mui/material/Slider";
+import { Box } from "@mui/material";
 import { secondsToPixels } from "../../utils/time";
 import { Play, Pause, Volume1 } from "lucide-react";
 import logoDark from "../../assets/logo-dark.svg";
@@ -68,6 +70,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   } = useVideoState();
   let { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
+  const { setHandleExportFunction } = useContext(ExportContext);
+
   let { userData, loading, error } = useUserData(user?.uid);
   // console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[0]);
@@ -90,6 +94,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   // const canvasRef = useRef(null);
   //{ x: 0, y: isMobile ? 120 : 130 }
   const pixelsPerSecond = 60;
+
+  useEffect(() => {
+    setHandleExportFunction(() => handleExportClick);
+    return () => setHandleExportFunction(null);
+  }, []);
+
   const handleFontClick = (index) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
@@ -746,9 +756,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           </div>
         </div>
 
-        <div className="flex justify-between px-8">
+        <div className="flex justify-between md:px-8">
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col w-full max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
+          <div className="hidden md:flex flex-col w-full max-h-[750px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -773,7 +783,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             isOpen={isBottomSheetOpen}
             onClose={() => setBottomSheetOpen(false)}
           >
-            <div className=" flex-col  w-full border-r border-border p-1 bg-[#FFFFFF]  rounded-xl overflow-y-auto">
+            <div className="flex-1 px-3 w-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl">
               <TopOptionsBar
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}
@@ -795,8 +805,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           </BottomSheet>
 
           {/* bottom app bar */}
-          <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
-            <div className="h-19 fixed bottom-0 left-0 w-full -z-10">
+          <div
+            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${
+              isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
+            }`}
+          >
+            <div className="h-19 fixed bottom-0 left-0 w-full z-40">
               <div
                 style={{
                   opacity: "32%",
@@ -834,25 +848,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   </React.Fragment>
                 ))}
               </div>
-
-              {/* <div
-                  className="p-2 border-[2px] rounded-lg"
-                  style={{
-                    borderImageSource:
-                      "linear-gradient(240.02deg, #FFDD00 -22.43%, #FFCC0C -7.7%, #FFA82E 7.39%, #FF7F5B 45.96%, #8320F7 95.7%, #250944 135.08%)",
-                    borderImageSlice: 1,
-                  }}
-                >
-                  <Image
-                    src={
-                      "https://capsaistore.blob.core.windows.net/capsaiassets/Union.svg"
-                    }
-                    className="min-w-full h-[30px] "
-                    width={30} // Set the actual width of the image
-                    height={30} // Set the actual height of the image
-                    alt="Union Icon"
-                  />{" "}
-                </div> */}
             </div>
           </div>
 
@@ -1050,33 +1045,37 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   >
                     <Volume1 />
                   </div>
+
                   {/* Slider */}
                   {isSliderVisible && (
                     <div
-                      className="absolute top-0 left-10 transform  bg-white p-2 rounded shadow-lg"
+                      className="absolute top-1 left-15  bg-white  p-2 rounded shadow-2xl"
                       style={{ width: "40px", height: "120px" }}
                     >
-                      <input
-                        type="range"
-                        min="0"
-                        max="1"
-                        step="0.01"
+                      <Slider
                         value={volume}
                         onChange={handleVolumeChange}
-                        className="volume-slider"
-                        style={{
-                          transform: "rotate(-90deg)",
-                          transformOrigin: "bottom left",
+                        orientation="vertical"
+                        min={0}
+                        max={1}
+                        step={0.01}
+                        aria-labelledby="volume-slider"
+                        sx={{
+                          transformOrigin: "bottom ",
                           position: "absolute",
                           bottom: "100%",
                           left: "-20px",
-                          width: "150px",
-                          appearance: "none",
-                          background: "#000",
-                          height: "8px",
-                          borderRadius: "5px",
-                          outline: "none",
-                          cursor: "pointer",
+                          "& .MuiSlider-rail": {
+                            background: "#000000",
+                            height: 8,
+                          },
+                          "& .MuiSlider-thumb": {
+                            backgroundColor: "#000",
+                            borderRadius: "50%",
+                            width: 12,
+                            height: 12,
+                            border: "2px solid #000000",
+                          },
                         }}
                       />
                     </div>

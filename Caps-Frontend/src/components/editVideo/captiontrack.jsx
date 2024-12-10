@@ -10,7 +10,7 @@ function CaptionTrack({
   captions,
   currentTime,
   duration,
-  pixelsPerSecond = 300,
+  pixelsPerSecond,
   onCaptionClick,
   setCurrentTime,
   onSeek,

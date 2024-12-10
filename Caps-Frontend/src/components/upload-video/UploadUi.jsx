@@ -216,7 +216,7 @@ const UplooadUi = ({
                         </h1>
                       </div>
 
-                      <div className="flex flex-col h-[250px]">
+                      <div className="flex flex-col h-[300px]">
                         <RadioPositionEnd onRadioChange={handleRadioChange} />
                       </div>
 

@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import ReactDOM from "react-dom";
-
+import GradientBorderBox from "../ui/GradientBorderBox";
 const AIeditorPopUp = ({ position, onClose }) => {
   const { theme } = useTheme();
 
@@ -30,40 +30,46 @@ const AIeditorPopUp = ({ position, onClose }) => {
             title: "Add Auto Emojis",
             description: "Add playful emojis",
             iconSrc:
-              "https://capsaistore.blob.core.windows.net/capsaiassets/Vector.svg",
+              "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803.png",
           },
           {
             title: "Add Sound Effects",
             description: "Sync with sound effects",
             iconSrc:
-              "https://capsaistore.blob.core.windows.net/capsaiassets/Union1.svg",
+              "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803 (1).png",
           },
         ].map((item, index) => (
           <div key={index} className="flex gap-3 justify-between">
-            <div className="flex gap-1">
-              <div
-                className="p-[2px] rounded-[4px]"
-                style={{
-                  background:
-                    "linear-gradient(240.02deg, #FFDD00 -22.43%, #FFCC0C -7.7%, #FFA82E 7.39%, #FF7F5B 45.96%, #8320F7 95.7%, #250944 135.08%)",
-                }}
-              >
-                <div className="rounded-[4px] bg-white p-2">
+            <div className="flex gap-3">
+              {/* <GradientBorderBox>
+                {" "}
+                <div className="rounded-[4px] bg-white p-1">
                   <Image
                     src={item.iconSrc}
-                    className="min-w-full"
-                    width={30}
+                    className="w-full"
+                    width={20}
                     height={20}
                     alt={`${item.title} Icon`}
                   />
                 </div>
-              </div>
+              </GradientBorderBox> */}
+              <Image
+                src={item.iconSrc}
+                className="w-[36px] h-[36px]"
+                width={36}
+                height={30}
+                alt="Union Icon"
+              />
               <div className="flex flex-col">
-                <div className="font-bold text-sm">{item.title}</div>
-                <div className="font-normal text-sm">{item.description}</div>
+                <div className="font-bold text-[13px] text-[#000000]">
+                  {item.title}
+                </div>
+                <div className="font-normal text-[#B0B0B0] text-[12px]">
+                  {item.description}
+                </div>
               </div>
             </div>
-            <div className="bg-[#F0F0F0] p-2 text-[#B0B0B0] rounded-md items-center justify-center">
+            <div className="bg-[#F0F0F0] p-2 text-[#B0B0B0] border border-[#F0F0F0] rounded-md items-center justify-center">
               Coming Soon
             </div>
           </div>
@@ -73,6 +79,7 @@ const AIeditorPopUp = ({ position, onClose }) => {
     document.body // Render in body to avoid DOM hierarchy issues
   );
 };
+
 const TopOptionsBar = ({
   addOptions,
   videoOptionSession,
@@ -105,7 +112,7 @@ const TopOptionsBar = ({
           </div>
         ))}
       </div>
-      <div
+      {/* <div
         className="p-2 rounded-[4px]"
         style={{
           background:
@@ -130,7 +137,32 @@ const TopOptionsBar = ({
             alt="Union Icon"
           />
         </div>
-      </div>
+      </div> */}
+
+      {/* <GradientBorderBox>
+        <div onClick={toggleEmojiPicker} className="rounded-[4px] bg-white p-1">
+          <Image
+            src={
+              "https://capsaistore.blob.core.windows.net/capsaiassets/Union.svg"
+            }
+            className="w-full"
+            width={30}
+            height={30}
+            alt="Union Icon"
+          />
+        </div>
+      </GradientBorderBox> */}
+      {/* https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803.png */}
+      <Image
+        src={
+          "https://capsaistore.blob.core.windows.net/capsaiassets/images/frame.png"
+        }
+        className="w-[36px] h-[36px] md:w-[44px] md:h-[44px]"
+        width={44}
+        height={44}
+        alt="ai editor"
+        onClick={toggleEmojiPicker}
+      />
       {showAIeditorPicker && (
         <AIeditorPopUp
           position={pickerPosition}
