@@ -81,18 +81,19 @@ export default function Login({ type, api }) {
 
   const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-  const handleEmailLogin = () => {
+  const handleEmailLogin = async () => {
     if (!validateEmail(email)) {
       setError("Please enter a valid email address.");
       return;
     }
     setIsLoading(true);
-    // Simulate API call
-    setTimeout(() => {
+
+    try {
+      const response = await axios.post("/api/sendVerificationCode-email-auth", { email });
       setIsLoading(false);
-      setOtpsent(true);
-      alert("Verification code sent to your email.");
-    }, 2000);
+    } catch (error) {
+      setMessage("Failed to send verification code.");
+    }
   };
 
   const handleVerify = (otp) => {
@@ -138,11 +139,10 @@ export default function Login({ type, api }) {
               {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
               <button
                 onClick={handleEmailLogin}
-                className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${
-                  isLoading
-                    ? "opacity-50 pointer-events-none"
-                    : "hover:opacity-80"
-                }`}
+                className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${isLoading
+                  ? "opacity-50 pointer-events-none"
+                  : "hover:opacity-80"
+                  }`}
                 disabled={isLoading}
               >
                 {isLoading ? "Sending..." : "Send Verification Code"}
@@ -263,9 +263,8 @@ const OTPComponent = ({ onVerify, resendOTP, email }) => {
         </div>
         <button
           onClick={handleVerify}
-          className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${
-            isLoading ? "opacity-50 pointer-events-none" : "hover:opacity-80"
-          }`}
+          className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${isLoading ? "opacity-50 pointer-events-none" : "hover:opacity-80"
+            }`}
           disabled={isLoading}
         >
           {isLoading ? "Verifying..." : "Submit"}
