@@ -1,16 +1,19 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import ReactPlayer from "react-player";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import TextLayer from "./common/textlayer";
 import { Close } from "@mui/icons-material";
+
+import SubtitleText from "./common/subtitletext";
 const VideoWithSubtitles = ({
   videoUrl,
   style,
   selectedfontcolor,
   captions,
   position,
+  setPosition,
   fontsize,
   onProgress,
   videoResolution,
@@ -28,14 +31,14 @@ const VideoWithSubtitles = ({
 
   // const [currentTime, setCurrentTime] = useState(0);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [subtitlePositionY, setSubtitlePositionY] = useState(position.y || 50);
+  // const [subtitlePositionY, setSubtitlePositionY] = useState(position.y || 50);
   const [isDraggingSubtitle, setIsDraggingSubtitle] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const videoRef = useRef(null);
   const isMobile = useIsMobile();
-  const isTablet = useIsTablet();
-
+  const [isInternalSeeking, setIsInternalSeeking] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -47,126 +50,102 @@ const VideoWithSubtitles = ({
     );
   }
 
+  // Handle seeking
+  // const handleSeek = useCallback((time) => {
+  //   if (videoRef.current) {
+  //     setIsInternalSeeking(true);
+  //     videoRef.current.seekTo(time, "seconds");
+  //     setTimeout(() => setIsInternalSeeking(false), 100);
+  //   }
+  // }, []);
+
+  // // Update when currentTime changes
+  // useEffect(() => {
+  //   if (!isInternalSeeking && videoRef.current) {
+  //     handleSeek(currentTime);
+  //   }
+  // }, [currentTime]);
+
+  const handleProgress = ({ playedSeconds }) => {
+    if (!isInternalSeeking) {
+      updateCurrentSubtitle(playedSeconds);
+    }
+  };
+
   const updateCurrentSubtitle = (playedSeconds) => {
-    if (!captions.length) return;
-    const duration = videoRef.current ? videoRef.current.getDuration() : 1;
+    if (!captions.length || isInternalSeeking) return;
+
     setCurrentTime(playedSeconds);
     const current = captions.find(
       (sub) =>
         playedSeconds >= formatTimeToSeconds(sub.timeStart) &&
         playedSeconds <= formatTimeToSeconds(sub.timeEnd)
     );
-    onProgress(playedSeconds);
+    onProgress?.(playedSeconds);
     setCurrentSubtitle(current ? current.value : "");
   };
 
+  // Update handleProgress to only call setCurrentTime if not seeking
+  // Handle play state changes
+  useEffect(() => {
+    if (videoRef.current && isReady) {
+      try {
+        const player = videoRef.current.getInternalPlayer();
+        if (player) {
+          if (isPlaying) {
+            const playPromise = player.play();
+            if (playPromise !== undefined) {
+              playPromise
+                .then(() => {
+                  console.log("Playback started");
+                })
+                .catch((error) => {
+                  console.error("Playback error:", error);
+                  setIsPlaying(false);
+                });
+            }
+          } else {
+            player.pause();
+          }
+        }
+      } catch (error) {
+        console.error("Player control error:", error);
+      }
+    }
+  }, [isPlaying, isReady]);
+
   const calculateDimensions = () => {
-    if (isMobile) {
-      switch (videoResolution) {
-        case "9:16":
-          return { width: 222.33, height: 395.25 }; // Maintaining aspect ratio
-        case "1:1":
-          return { width: 324, height: 324 };
-        case "16:9":
-          return { width: 340, height: 191.25 }; // Maintaining aspect ratio
-        default:
-          const [widthRatio, heightRatio] = videoResolution
-            .split(":")
-            .map(Number);
-          let width = 324; // Default mobile width
-          let height = (width * heightRatio) / widthRatio;
-          return { width, height };
-      }
-    } else {
-      // Existing desktop/tablet dimensions
-      switch (videoResolution) {
-        case "9:16":
-          return { width: 257, height: 467 };
-        case "1:1":
-          return { width: 401, height: 401 };
-        case "16:9":
-          return { width: 640, height: 360.69 };
-        default:
-          const [widthRatio, heightRatio] = videoResolution
-            .split(":")
-            .map(Number);
-          let width = 257;
-          let height = (width * heightRatio) / widthRatio;
-          return { width, height };
-      }
+    const resolutions = {
+      "9:16": {
+        mobile: { width: 222, height: 396 },
+        desktop: { width: 257, height: 467 },
+      },
+      "1:1": {
+        mobile: { width: 324, height: 324 },
+        desktop: { width: 401, height: 401 },
+      },
+      "16:9": {
+        mobile: { width: 340, height: 191.25 },
+        desktop: { width: 640, height: 360.69 },
+      },
+    };
+
+    const defaultWidth = isMobile ? 324 : 257;
+
+    if (resolutions[videoResolution]) {
+      return isMobile
+        ? resolutions[videoResolution].mobile
+        : resolutions[videoResolution].desktop;
     }
-  };
 
-  const handleMouseDown = (event) => {
-    setIsDragging(true);
-    setIsDraggingSubtitle(true);
-    document.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseup", handleMouseUp);
-  };
+    const [widthRatio, heightRatio] = videoResolution.split(":").map(Number);
+    const height = (defaultWidth * heightRatio) / widthRatio;
 
-  const handleMouseMove = (event) => {
-    if (isDragging) {
-      const videoBounds = videoRef.current.wrapper.getBoundingClientRect();
-      const newY =
-        ((event.clientY - videoBounds.top) / videoBounds.height) * 100;
-      if (newY >= 0 && newY <= 100) {
-        setSubtitlePositionY(newY);
-      }
-    }
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-    setIsDraggingSubtitle(false);
-    document.removeEventListener("mousemove", handleMouseMove);
-    document.removeEventListener("mouseup", handleMouseUp);
+    return { width: defaultWidth, height };
   };
 
   const { width, height } = calculateDimensions();
 
-  // Update handleProgress to only call setCurrentTime if not seeking
-  const handleProgress = ({ playedSeconds }) => {
-    if (!isDragging) {
-      // Only update time if not currently dragging
-      updateCurrentSubtitle(playedSeconds);
-    }
-  };
-
-  // useEffect(() => {
-
-  //     // Seek to current time
-  //     if (videoRef.current) {
-  //       console.log("setIsPlaying", isPlaying);
-  //       videoRef.current.seekTo(currentTime, "seconds");
-  //     }
-
-  // }, [currentTime]);
-
-  //console.log("currentTime", currentTime);
-  const subtitleStyle = {
-    position: "absolute",
-    top: `${subtitlePositionY}%`,
-    left: "50%",
-    transform: "translateX(-50%)",
-    width: "80%", // Adjust as needed
-    textAlign: "center",
-    fontSize: fontsize || "16px",
-    color: selectedfontcolor || style.color || "#ffffff",
-    fontFamily: style.fontFamily || "Arial",
-    fontWeight: style.fontWeight || "normal",
-    lineHeight: style.lineHeight || "normal",
-    letterSpacing: style.letterSpacing || "normal",
-    WebkitTextStroke: style.borderWidth
-      ? `${style.borderWidth}px ${style.borderColor || "#000000"}`
-      : "none",
-    paintOrder: "stroke fill",
-    textShadow: style.boxShadow
-      ? `${style.boxShadow.x}px ${style.boxShadow.y}px ${style.boxShadow.blur}px ${style.boxShadow.color}`
-      : "2px 2px 4px rgba(0,0,0,0.5)", // Default text shadow
-    pointerEvents: isDraggingSubtitle ? "auto" : "none",
-    userSelect: "none",
-    opacity: style.opacity !== undefined ? style.opacity / 100 : 1,
-  };
   return (
     <div
       style={{
@@ -174,7 +153,7 @@ const VideoWithSubtitles = ({
       }}
     >
       <ReactPlayer
-        className=" overflow-hidden"
+        className="overflow-hidden"
         url={videoUrl}
         controls={false}
         playing={isPlaying}
@@ -186,7 +165,22 @@ const VideoWithSubtitles = ({
         progressInterval={10}
         onDuration={(duration) => setDuration(duration)}
         playsInline={true}
-        onReady={onLoadedMetadata}
+        onReady={() => {
+          setIsReady(true);
+          onLoadedMetadata?.();
+        }}
+        onPlay={() => {
+          setIsPlaying(true);
+        }}
+        onPause={() => {
+          setIsPlaying(false);
+        }}
+        onEnded={() => {
+          setIsPlaying(false);
+        }}
+        onError={(error) => {
+          setIsPlaying(false);
+        }}
         config={{
           file: {
             attributes: {
@@ -196,6 +190,8 @@ const VideoWithSubtitles = ({
                 objectFit: "cover",
               },
             },
+            forceVideo: true,
+            forceAudio: true,
           },
         }}
       />
@@ -222,30 +218,21 @@ const VideoWithSubtitles = ({
           />
         </div>
         {isHovered && (
-          <div className="text-[#96FF02] text-[8px]">
-            Remove Watermark
-          </div>
+          <div className="text-[#96FF02] text-[8px]">Remove Watermark</div>
         )}
       </div>
 
       {/* Subtitle Overlay */}
-      <div
-        style={{
-          ...style,
-          position: "absolute",
-          top: subtitlePositionY,
-          fontSize: fontsize,
-          color: selectedfontcolor || style.color,
-          left: "50%",
-          transform: "translateX(-50%)",
-          textAlign: "center",
-          padding: "0 10px",
-          border: isDraggingSubtitle ? "2px  #ED0707FF" : "none",
-          cursor: "pointer",
-        }}
-      >
-        {currentSubtitle}
-      </div>
+      <SubtitleText
+        style={style}
+        position={position}
+        setPosition={setPosition}
+        fontsize={fontsize}
+        selectedfontcolor={selectedfontcolor}
+        isDraggingSubtitle={isDraggingSubtitle}
+        currentSubtitle={currentSubtitle}
+        videoHeight={height}
+      />
 
       {/* Popup */}
       {isPopupOpen && (

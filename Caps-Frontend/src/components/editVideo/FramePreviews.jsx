@@ -20,7 +20,7 @@ function FramePreviews({
     duration,
     pixelsPerSecond,
     onSeek,
-    setCurrentTime,
+    setCurrentTime
   });
 
   const { dragPosition, handleStart } = timelineControls;

@@ -173,7 +173,7 @@ const VideoCaptionComponents = ({
     if (isActive && containerRef.current) {
       containerRef.current.scrollIntoView({
         behavior: "smooth",
-        block: "start",
+        block: "end", 
       });
     }
   }, [isActive]);
@@ -231,7 +231,7 @@ const VideoCaptionComponents = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => setCurrentCaption(indexValue)}
-      className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] border-[#F7F7F7] cursor-pointer border duration-300 ${
+      className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] border-[#F7F7F7] cursor-pointer border ${
         isActive || isHovered || current === indexValue
           ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
           : "bg-white"
@@ -239,7 +239,7 @@ const VideoCaptionComponents = ({
     >
       <div className="flex items-center justify-between">
         <div
-          className={`md:px-3 md:py-1 py-1 px-[5px]  font-medium duration-300  rounded-[4px] ${
+          className={`md:px-3 md:py-1 py-1 px-[5px]  font-medium  rounded-[4px] ${
             isActive || isHovered || current === indexValue
               ? "bg-[#ffffff] text-black"
               : "bg-[#B0B0B01A] text-[#B0B0B0]"

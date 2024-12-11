@@ -107,14 +107,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     console.log("Selected Style:", style);
     setSelectedStyle(style);
     setselectedfontcolor(captionStyles[index]["style"]["color"]);
-
-    // console.log(style);
   };
-  //console.log("Selected Style State:", JSON.stringify(selectedStyle, null, 2));
+
   const handleColorChange = (color) => {
-    // console.log(color, "set color");
     setselectedfontcolor(color);
-    // setColor(color);
   };
 
   const reloadPage = () => {
@@ -124,42 +120,25 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const handleClickd = () => {
     setDisplayColorPicker(!displayColorPicker);
   };
-  const handleChangeComplete = (color) => {
-    // console.log(color, "set hex");
-    setselectedfontcolor(color.hex);
-    handleColorChange(color.hex);
-  };
-  const handleClose = () => {
-    setDisplayColorPicker(false);
-  };
+  // const handleChangeComplete = (color) => {
+  //   // console.log(color, "set hex");
+  //   setselectedfontcolor(color.hex);
+  //   handleColorChange(color.hex);
+  // };
+  // const handleClose = () => {
+  //   setDisplayColorPicker(false);
+  // };
   const handleOptionClick = (item) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
-  const handleOptionchangeforstyle = (item) => {
-    setstyleoption(item);
-    sessionStorage.setItem("styleoption", item);
-  };
-  // const fonts = [
-  //   flexi,
-  //   solar,
-  //   glitz,
-  //   glow,
-  //   frost,
-  //   aqua,
-  //   italic,
-  //   lush,
-  //   drips,
-  //   sunny,
-  //   anime,
-  //   rgal,
-  //   // flare,
-  //   // chill,
-  //   // Galaxy,
-  //   // CREAM,
-  // ];
+  // const handleOptionchangeforstyle = (item) => {
+  //   setstyleoption(item);
+  //   sessionStorage.setItem("styleoption", item);
+  // };
 
-  const [position, setPosition] = useState({ x: 0, y: isMobile ? 120 : 130 });
+  const [position, setPosition] = useState(50);
+
   const [Fontsize, setFontsize] = useState(isMobile ? 30 : 22);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
@@ -169,24 +148,21 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [ispremium, setIspremium] = useState(false);
   const [captionSounds, setCaptionSounds] = useState([]);
 
-  const handleSliderChange = (axis, event) => {
-    const sliderValue = parseInt(event.target.value, 10);
-    const scaleMax = isMobile ? 280 : 400;
-    const scaledValue = (sliderValue / 100) * scaleMax;
+  // const handleSliderChange = (axis, event) => {
+  //   const sliderValue = parseInt(event.target.value, 10);
+  //   const scaleMax = isMobile ? 280 : 400;
+  //   const scaledValue = (sliderValue / 100) * scaleMax;
 
-    setPosition({ ...position, [axis]: scaledValue });
-  };
-
-  const PositionsliderValue = isMobile
-    ? (position.y / 280) * 100
-    : (position.y / 400) * 100;
+  //   setPosition({ ...position, [axis]: scaledValue });
+  // };
 
   const FontSizesliderValue = (Fontsize / 42) * 100;
-  const handleFontSizeSliderChange = (event) => {
-    const fontsizeslidervalue = parseInt(event.target.value, 10);
-    const SizeValue = (fontsizeslidervalue / 100) * 42;
-    setFontsize(SizeValue);
-  };
+  // const handleFontSizeSliderChange = (event) => {
+  //   const fontsizeslidervalue = parseInt(event.target.value, 10);
+  //   const SizeValue = (fontsizeslidervalue / 100) * 42;
+  //   setFontsize(SizeValue);
+  // };
+
   const auth = getAuth(app);
   const db = getFirestore(app);
   const handelExportType = (condition) => {
@@ -203,9 +179,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setshowExportpopup(true);
   };
 
-  const convertRange = (value, oldMin, oldMax, newMin, newMax) => {
-    return ((value - oldMin) / (oldMax - oldMin)) * (newMax - newMin) + newMin;
-  };
+  // const convertRange = (value, oldMin, oldMax, newMin, newMax) => {
+  //   return ((value - oldMin) / (oldMax - oldMin)) * (newMax - newMin) + newMin;
+  // };
 
   const updateCaptionSound = (timestamp, sound) => {
     const formattedFile = sound.endsWith(".mp3")
@@ -244,8 +220,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     let save = saveCond;
     // event.preventDefault();
     const xPosition = "45.6";
-    let positionY = position.y;
-    let yPosition = convertRange(positionY, 0, 400, 20, 270);
+    let yPosition = position;
+    //let yPosition = convertRange(positionY, 0, 400, 20, 270);
     //let yPosition = position.y;
     const font = selectedStyle;
     // console.log("font", font);
@@ -853,7 +829,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
           {/* videoPreivw */}
 
-          <div className="md:w-[800px] w-full flex flex-col my-[10px] md:gap-1 gap-8">
+          <div className="md:w-[800px] w-full flex flex-col my-[10px] md:gap-1 gap-3">
             <div className="hidden md:flex  items-center justify-center">
               <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
@@ -893,7 +869,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               </div>
             </div>
 
-            <div className="flex min-h-[467px] items-center justify-center">
+            <div className="flex md:min-h-[467px] min-h-[400px] items-center justify-center">
               {isLoading && (
                 <div
                   className="animate-pulse bg-gray-300 rounded m-1"
@@ -1023,15 +999,17 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 <div className="flex items-center justify-around gap-2">
                   <div className="font-semibold">{currentTime.toFixed(1)}</div>
                   <button
-                    variant="secondary"
-                    size="icon"
-                    onClick={() => setIsPlaying(!isPlaying)}
-                    className="bg-white/10 hover:bg-white/20"
+                    type="button"
+                    onClick={() => {
+                      console.log("Toggle play state");
+                      setIsPlaying((prev) => !prev);
+                    }}
+                    className="bg-white/10 hover:bg-white/20 p-2 rounded-full cursor-pointer focus:outline-none"
                   >
                     {isPlaying ? (
-                      <Pause className="w-4 h-4" />
+                      <Pause className="w-5 h-5" />
                     ) : (
-                      <Play className="w-4 h-4" />
+                      <Play className="w-5 h-5" />
                     )}
                   </button>
                   <div className="text-[#898B92]">{duration.toFixed(1)}</div>
@@ -1083,7 +1061,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 </div>
               </div>
 
-              <div className="bg-white rounded-lg">
+              <div className="bg-white">
                 <div className="overflow-x-hidden" ref={scrollContainerRef}>
                   <div
                     className=""
