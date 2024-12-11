@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 import client from "../../../sanity";
 import ReaderPage from "../../../components/auto-subtitle-generator/readerpage";
 import Footer from "../../../components/home/Footer";
+
+
 const readerpage = ({ params }) => {
   const [blog, setBlog] = useState(null);
   const { slug } = params;
@@ -24,7 +26,12 @@ const readerpage = ({ params }) => {
     }
   }, [slug]);
 
-  if (!blog) return <div>Loading...</div>;
+  if (!blog)
+    return (
+      <div role="alert" className="loading-state">
+        Loading...
+      </div>
+    );
   return (
     <div>
       <ReaderPage blog={blog} />

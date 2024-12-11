@@ -105,13 +105,38 @@ export default function Home() {
 
   return (
     <div>
-      <div className="md:mx-24 lg:mx-32 md:mb-16 mb-0">
-        <header className="mt-20 md:mb-0 mb-0 flex flex-col justify-center items-center">
-          <Hero />
-          <ImageList />
-        </header>
-      </div>
+      {" "}
+      <div className="md:pt-20 pt-1 w-full bg-[linear-gradient(282.98deg,rgba(231,255,238,0.4)_2.46%,rgba(229,234,255,0.4)_51.52%,rgba(251,230,243,0.4)_95.11%)]">
+        <div className=" w-full h-full">
+          {/* Hero Section */}
+          <div className="relative">
+            {/* Top Right Image */}
+            <Image
+              src="https://capsaistore.blob.core.windows.net/capsaiassets/images/image11.svg"
+              alt="Top Decoration"
+              className="absolute top-0 right-0 md:block hidden md:w-[286px] md:h-[175px]"
+              width={285}
+              height={100}
+            />
 
+            {/* Bottom Left Image */}
+            <Image
+              src="https://capsaistore.blob.core.windows.net/capsaiassets/image1.svg"
+              alt="Bottom Decoration"
+              className="absolute bottom-0 left-0 md:block hidden md:w-[286px] md:h-[160px]"
+              width={285}
+              height={100}
+            />
+
+            <Hero />
+          </div>
+
+          {/* Image List Section */}
+          <div className="mt-5 md:mx-24 lg:mx-32 flex flex-col items-center">
+            <ImageList />
+          </div>
+        </div>
+      </div>
       <div className="dark:bg-[#121214]">
         <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
           <div className="flex flex-col mt-10 py-10 justify-center items-end">
@@ -176,7 +201,6 @@ export default function Home() {
       <div className="md:px-20 px-4 mb-20">
         <CTAfooter />
       </div>
-
       <footer>
         <Footer />
       </footer>

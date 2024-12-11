@@ -140,7 +140,7 @@ export default function Navbar() {
   const id = open ? "simple-popup" : undefined;
 
   return (
-    <>
+    <div className="w-full bg-[linear-gradient(282.98deg,_rgba(231,_255,_238,_0.4)_2.46%,_rgba(229,_234,_255,_0.4)_51.52%,_rgba(251,_230,_243,_0.4)_95.11%)]">
       <div className="relative flex justify-between items-center md:py-3 md:px-20 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
           <Link href="/" className=" hidden md:flex">
@@ -408,7 +408,7 @@ export default function Navbar() {
                 <IoMenu />
               </button>
             </>
-          ) : pathname==="/edit" || pathname === "/edit-video" ? (
+          ) : pathname === "/edit" || pathname === "/edit-video" ? (
             <>
               <button
                 onClick={() => setOpen((prev) => !prev)}
@@ -464,7 +464,7 @@ export default function Navbar() {
         handleLogout={handleLogout}
         router={router}
       />
-    </>
+    </div>
   );
 }
 function getBackgroundColor(videomins) {
