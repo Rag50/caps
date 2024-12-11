@@ -871,7 +871,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </div>
 
             <div className="flex md:min-h-[467px] min-h-[400px] items-center justify-center">
-              {isLoading && (
+              {/* {isLoading && (
                 <div
                   className="animate-pulse bg-gray-300 rounded m-1"
                   style={{
@@ -882,7 +882,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
                   }}
                 />
-              )}
+              )} */}
               <VideoWithSubtitles
                 videoUrl={inputVideo}
                 srtUrl={srt}
@@ -911,7 +911,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </div>
 
             <div className="bg-[#FFFFFF] md:pt-3 md:px-6 px-[14px]">
-              <div className="flex items-center justify-between p-2 md:justify-around">
+              <div className="flex items-center justify-between gap-10 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">
                   <button
@@ -1019,7 +1019,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 {/* Volume Control */}
                 <div className="relative">
                   <div
-                    className="border p-1 border-[#F0F0F0] cursor-pointer"
+                    className="border p-1 ml-7 border-[#F0F0F0] cursor-pointer"
                     onClick={toggleSlider}
                   >
                     <Volume1 />
