@@ -52,6 +52,8 @@ export default function Navbar() {
 
   const { userData, loading, error } = useUserData(user?.uid);
   const { handleExportFunction } = useContext(ExportContext);
+
+  
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
@@ -441,6 +443,7 @@ export default function Navbar() {
                     }
                     alt="Image"
                     className="w-[18px] h-[18px] mt-1"
+                    onClick={handleExportClick}
                   />{" "}
                   Export
                 </div>

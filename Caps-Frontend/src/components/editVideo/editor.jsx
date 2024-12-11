@@ -11,7 +11,8 @@ import iIcon from "../../assets/icon/iIcon.png";
 import { FaClosedCaptioning } from "react-icons/fa";
 import { useTheme } from "next-themes";
 import VideoWithSubtitles from "./VideoWithSubtitles";
-
+import { FaPlay } from "react-icons/fa";
+import { FaPause } from "react-icons/fa";
 import BottomSheet from "./common/BottomSheet";
 import CaptionContent from "./captionContent";
 import TopOptionsBar from "./topptionBar";
@@ -1007,9 +1008,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     className="bg-white/10 hover:bg-white/20 p-2 rounded-full cursor-pointer focus:outline-none"
                   >
                     {isPlaying ? (
-                      <Pause className="w-5 h-5" />
+                      <FaPause className="w-5 h-5" />
                     ) : (
-                      <Play className="w-5 h-5" />
+                      <FaPlay className="w-5 h-5" />
                     )}
                   </button>
                   <div className="text-[#898B92]">{duration.toFixed(1)}</div>

@@ -88,31 +88,20 @@ const VideoWithSubtitles = ({
   // Update handleProgress to only call setCurrentTime if not seeking
   // Handle play state changes
   useEffect(() => {
-    if (videoRef.current && isReady) {
-      try {
-        const player = videoRef.current.getInternalPlayer();
-        if (player) {
-          if (isPlaying) {
-            const playPromise = player.play();
-            if (playPromise !== undefined) {
-              playPromise
-                .then(() => {
-                  console.log("Playback started");
-                })
-                .catch((error) => {
-                  console.error("Playback error:", error);
-                  setIsPlaying(false);
-                });
-            }
-          } else {
-            player.pause();
-          }
-        }
-      } catch (error) {
-        console.error("Player control error:", error);
+    if (videoRef.current && !isDragging) {
+      setIsInternalSeeking(true);
+      videoRef.current.seekTo(currentTime, "seconds");
+      // Resume playback after seeking if it was playing
+      if (isPlaying) {
+        const timeoutId = setTimeout(() => {
+          setIsInternalSeeking(false);
+        }, 100); // Small delay to ensure seek completes
+        return () => clearTimeout(timeoutId);
+      } else {
+        setIsInternalSeeking(false);
       }
     }
-  }, [isPlaying, isReady]);
+  }, [currentTime, isDragging]);
 
   const calculateDimensions = () => {
     const resolutions = {
@@ -165,21 +154,11 @@ const VideoWithSubtitles = ({
         progressInterval={10}
         onDuration={(duration) => setDuration(duration)}
         playsInline={true}
-        onReady={() => {
-          setIsReady(true);
-          onLoadedMetadata?.();
-        }}
-        onPlay={() => {
-          setIsPlaying(true);
-        }}
-        onPause={() => {
-          setIsPlaying(false);
-        }}
-        onEnded={() => {
-          setIsPlaying(false);
-        }}
-        onError={(error) => {
-          setIsPlaying(false);
+        onSeek={() => {
+          setIsInternalSeeking(false);
+          if (isPlaying) {
+            setIsPlaying(true);
+          }
         }}
         config={{
           file: {
@@ -191,7 +170,6 @@ const VideoWithSubtitles = ({
               },
             },
             forceVideo: true,
-            forceAudio: true,
           },
         }}
       />

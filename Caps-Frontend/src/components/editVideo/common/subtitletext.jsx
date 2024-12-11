@@ -9,7 +9,6 @@ const SubtitleText = ({
   isDraggingSubtitle,
   currentSubtitle,
   videoHeight,
-
 }) => {
   //const [position, setPosition] = useState(position);
   const [isDragging, setIsDragging] = useState(false);
@@ -80,7 +79,6 @@ const SubtitleText = ({
     };
   }, [isDragging]);
 
-
   return (
     <div
       ref={textRef}
@@ -100,7 +98,16 @@ const SubtitleText = ({
       onMouseDown={handleMouseDown}
       onTouchStart={handleTouchStart}
     >
-      <div className="relative group border-2 border-transparent hover:border-[#8781FF]">
+      <div
+        className="relative group border-2 border-transparent hover:border-[#8781FF]"
+        data-hovered="false"
+        onTouchStart={(e) =>
+          e.currentTarget.setAttribute("data-hovered", "true")
+        }
+        onTouchEnd={(e) =>
+          e.currentTarget.setAttribute("data-hovered", "false")
+        }
+      >
         {currentSubtitle}
 
         {/* Decorative Circles */}
@@ -112,7 +119,7 @@ const SubtitleText = ({
         ].map((position, index) => (
           <div
             key={`circle-${index}`}
-            className={`absolute ${position} w-4 h-4 bg-white border border-[#C5C7CD] rounded-full opacity-0 group-hover:opacity-100 transition-opacity`}
+            className={`absolute ${position} w-4 h-4 bg-white border border-[#C5C7CD] rounded-full opacity-0 group-hover:opacity-100 [data-hovered='true']:opacity-100 transition-opacity`}
           ></div>
         ))}
 
@@ -120,7 +127,7 @@ const SubtitleText = ({
         {["-left-0.5", "-right-0.5"].map((position, index) => (
           <div
             key={`bar-${index}`}
-            className={`absolute top-1/2 ${position} -translate-y-1/2 h-6 w-1 bg-white border border-[#C5C7CD] rounded-full opacity-0 group-hover:opacity-100 transition-opacity`}
+            className={`absolute top-1/2 ${position} -translate-y-1/2 h-6 w-1 bg-white border border-[#C5C7CD] rounded-full opacity-0 group-hover:opacity-100 [data-hovered='true']:opacity-100 transition-opacity`}
           ></div>
         ))}
       </div>
