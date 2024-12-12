@@ -81,6 +81,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [selectedFont, setSelectedFont] = useState(null);
+
   // const [color, setColor] = useState("#FFFFFFFF");
   const [selectedfontcolor, setselectedfontcolor] = useState(
     captionStyles[9]["style"]["color"]
@@ -88,6 +89,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   // console.log("captionstyle color", captionStyles[10]['style']['color'])
   const [selectedStyle, setSelectedStyle] = useState(captionStyles[9]["style"]);
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
+  const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
@@ -700,6 +702,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </Link>
           </div>
           <div className="flex gap-2">
+            {/*               onClick={handleExportPopup}
+              className=" flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
+ */}
             <Link
               href="/upload-video"
               // onClick={reloadPage}
@@ -708,8 +713,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               Upload new
             </Link>
             <div
-              onClick={handleExportPopup}
-              className=" flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
+              onClick={() => setisexportDropdownOpen(!isexportDropdownOpen)}
+              className="relative flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
             >
               <Image
                 src={videoIcon}
@@ -717,7 +722,43 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 className=" w-4"
                 style={{ filter: theme === "dark" ? "invert(1)" : "" }}
               />
+              <span></span>
+
               <span>Export</span>
+              <svg
+                className={`w-4 h-4 ml-2 transform transition-transform ${
+                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                }`}
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+              {isexportDropdownOpen && (
+                <div className="absolute right-0 top-12 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
+                  <div className="flex flex-col gap-[20px] text-center">
+                    <div
+                      className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
+                      onClick={handleExportPopup}
+                    >
+                      With watermark
+                    </div>
+                    <Link
+                      className="bg-[#2CC46D] px-[31px] py-[10px] text-white rounded-[6px] cursor-pointer"
+                      href={"/pricing"}
+                    >
+                      Remove Watermark
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
             <Link
               href="/projects"
