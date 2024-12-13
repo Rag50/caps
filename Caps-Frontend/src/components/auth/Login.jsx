@@ -10,18 +10,23 @@ import { useRouter } from "next/navigation";
 import LoginFooter from "./LoginFooter";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { v4 as uuidv4 } from 'uuid';
 import {
   getAuth,
   signInWithPopup,
   GoogleAuthProvider,
   getAdditionalUserInfo,
+  signInWithCustomToken,
+  onAuthStateChanged,
+  fetchSignInMethodsForEmail
 } from "firebase/auth";
-import { getFirestore, doc, setDoc } from "firebase/firestore";
+import { getFirestore, doc, setDoc, collection, query, where, getDocs } from "firebase/firestore";
 import { app } from "../../utils/firebaseConfig";
 import axios from "axios";
 import { useTheme } from "next-themes";
 import BottomSheet from "../common/bottomsheet";
 import TopRightNotification from "../common/topnotification";
+import { getuid } from "process";
 export default function Login({ type, api }) {
   const router = useRouter();
   const auth = getAuth(app);
@@ -31,6 +36,7 @@ export default function Login({ type, api }) {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [Otpsent, setOtpsent] = useState(false);
+  let uid = '';
   // const handleSignIn = (provider) => {
   //   signIn(provider, { callbackUrl: `/upload-video` });
   // };
@@ -66,7 +72,7 @@ export default function Login({ type, api }) {
         "https://captioncraftbackend.lol/api/send-welcome-email",
         {
           email,
-          userName,
+          userName, l
         }
       );
     } catch (error) {
@@ -81,6 +87,16 @@ export default function Login({ type, api }) {
 
   const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
+  function generateRandomUserId(length = 28) {
+    const chars =
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let randomId = '';
+    for (let i = 0; i < length; i++) {
+      randomId += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return randomId;
+  }
+
   const handleEmailLogin = async () => {
     if (!validateEmail(email)) {
       setError("Please enter a valid email address.");
@@ -89,23 +105,66 @@ export default function Login({ type, api }) {
     setIsLoading(true);
 
     try {
-      const response = await axios.post("/api/sendVerificationCode-email-auth", { email });
+      const response = await axios.post("http://localhost:3000/api/sendVerificationCode-email-auth", { email });
       setIsLoading(false);
+      setOtpsent(true);
     } catch (error) {
       setMessage("Failed to send verification code.");
     }
   };
 
-  const handleVerify = (otp) => {
-    const otpValue = otp.join("");
-    if (otpValue.length === 4) {
-      // Mock OTP validation
-      console.log("OTP Verified:", otpValue);
-      router.push("/upload-video"); // Navigate to the upload video page
+  const handleVerify = async (otp) => {
+    console.log(typeof (otp));
+    const code = Number(otp);
+    uid = generateRandomUserId();
+
+    try {
+      const response = await axios.post("http://localhost:3000/api/verifyCode-email-auth", { email, code, uid });
+      const customToken = response.data.token;
+
+      checkUser();
+
+      await signInWithCustomToken(auth, customToken);
+    } catch (error) {
+      console.log("Invalid code. Please try again.");
+    }
+    router.push("/upload-video"); // Navigate to the upload video page
+
+  };
+
+  function isGmail(email) {
+    const regex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    return regex.test(email);
+  }
+
+  const checkUser = async () => {
+
+    // Check Firestore for user's email
+    const usersRef = collection(db, "users"); // Replace "users" with your collection name
+    const q = query(usersRef, where("email", "==", email));
+    const querySnapshot = await getDocs(q);
+
+    if (!querySnapshot.empty) {
+      console.log('User exists in the database but is not signed in.');
+      let val = isGmail(email);
+      if (val) {
+        alert("OFF");
+      }
     } else {
-      alert("Please enter all 4 digits of the OTP.");
+      const userDoc = await setDoc(doc(db, "users", email), {
+        name: email.split("@")[0],
+        email: email,
+        username: email.split("@")[0],
+        image: 'https://api.dicebear.com/9.x/pixel-art/png',
+        usertype: "free",
+        videomins: 3,
+      });
+      let name = email.split("@")[0];
+
+      sendWelcomeEmail(name, email);
     }
   };
+
   return (
     <div className="flex justify-center items-center mt-40 p-[18px] md:p-0">
       <div
