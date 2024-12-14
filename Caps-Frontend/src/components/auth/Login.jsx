@@ -105,7 +105,7 @@ export default function Login({ type, api }) {
     setIsLoading(true);
 
     try {
-      const response = await axios.post("http://localhost:3000/api/sendVerificationCode-email-auth", { email });
+      const response = await axios.post("https://captioncraftbackend.lol/api/sendVerificationCode-email-auth", { email });
       setIsLoading(false);
       setOtpsent(true);
     } catch (error) {
@@ -119,7 +119,7 @@ export default function Login({ type, api }) {
     uid = generateRandomUserId();
 
     try {
-      const response = await axios.post("http://localhost:3000/api/verifyCode-email-auth", { email, code, uid });
+      const response = await axios.post("https://captioncraftbackend.lol/api/verifyCode-email-auth", { email, code, uid });
       const customToken = response.data.token;
 
       checkUser();
