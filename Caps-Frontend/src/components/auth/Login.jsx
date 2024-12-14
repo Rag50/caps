@@ -102,7 +102,7 @@ export default function Login({ type, api }) {
       setError("Please enter a valid email address.");
       return;
     }
-    setIsLoading(true);
+    setIsLoading(true); 
 
     try {
       const response = await axios.post("https://captioncraftbackend.lol/api/sendVerificationCode-email-auth", { email });
