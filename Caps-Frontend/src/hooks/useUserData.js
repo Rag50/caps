@@ -21,6 +21,7 @@ const useUserData = (userId) => {
 
         try {
             // Fetch the user document
+            console.log('user-id-emai', userId);
             const userDocRef = doc(db, 'users', userId);
             const userDocSnap = await getDoc(userDocRef);
 
@@ -31,7 +32,7 @@ const useUserData = (userId) => {
             } else {
                 console.log('No such user document!');
             }
-            
+
             // console.log(combinedData);
             // Fetch the first transaction document from the transactions collection
             const transactionsRef = collection(db, `users/${userId}/transactions`);
@@ -44,26 +45,26 @@ const useUserData = (userId) => {
 
                 // Extract the `validity` field from the "plan" map
                 // if (transactionData) {
-                    const validity = transactionData.packvalidtill;
-                    const seconds = validity.seconds;
-                    const nanoseconds = validity.nanoseconds;
-                    
-                    // Convert to milliseconds by adding seconds and nanoseconds (in milliseconds)
-                    const milliseconds = seconds * 1000 + nanoseconds / 1e6;
-                    
-                    // Create a new Date object
-                    const validityDate = new Date(milliseconds);
-                    
-                    // Format the date as 'DD/MM/YYYY'
-                    const day = String(validityDate.getUTCDate()).padStart(2, '0');
-                    const month = String(validityDate.getUTCMonth() + 1).padStart(2, '0'); // Months are zero-indexed
-                    const year = validityDate.getUTCFullYear();
-                    
-                    const formattedDate = `${day}/${month}/${year}`;
-                    
-                    // Now you can store the formatted date
-                    combinedData = { ...combinedData, validity: formattedDate };
-                    // console.log("combinedData", combinedData);
+                const validity = transactionData.packvalidtill;
+                const seconds = validity.seconds;
+                const nanoseconds = validity.nanoseconds;
+
+                // Convert to milliseconds by adding seconds and nanoseconds (in milliseconds)
+                const milliseconds = seconds * 1000 + nanoseconds / 1e6;
+
+                // Create a new Date object
+                const validityDate = new Date(milliseconds);
+
+                // Format the date as 'DD/MM/YYYY'
+                const day = String(validityDate.getUTCDate()).padStart(2, '0');
+                const month = String(validityDate.getUTCMonth() + 1).padStart(2, '0'); // Months are zero-indexed
+                const year = validityDate.getUTCFullYear();
+
+                const formattedDate = `${day}/${month}/${year}`;
+
+                // Now you can store the formatted date
+                combinedData = { ...combinedData, validity: formattedDate };
+                // console.log("combinedData", combinedData);
                 // } else {
                 //     console.log('No plan or validity found in the first transaction!');
                 // }
