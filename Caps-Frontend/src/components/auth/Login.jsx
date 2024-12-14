@@ -116,7 +116,7 @@ export default function Login({ type, api }) {
   const handleVerify = async (otp) => {
     console.log(typeof (otp));
     const code = Number(otp);
-    uid = generateRandomUserId();
+    uid = generateRandomUserId(); 
 
     try {
       const response = await axios.post("https://captioncraftbackend.lol/api/verifyCode-email-auth", { email, code, uid });
