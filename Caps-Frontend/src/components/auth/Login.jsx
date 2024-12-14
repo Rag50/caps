@@ -35,7 +35,7 @@ export default function Login({ type, api }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [Otpsent, setOtpsent] = useState(false);
+  const [Otpsent, setOtpsent] = useState(false); 
   let uid = '';
   // const handleSignIn = (provider) => {
   //   signIn(provider, { callbackUrl: `/upload-video` });
