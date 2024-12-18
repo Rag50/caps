@@ -5,7 +5,7 @@ import videoIcon from "../../assets/video/video-icon.png";
 import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
 import LoginFooter from "../auth/LoginFooter";
-
+import { Close } from "@mui/icons-material";
 import foldericon from "../../assets/icon/folderImage.png";
 import iIcon from "../../assets/icon/iIcon.png";
 import { FaClosedCaptioning } from "react-icons/fa";
@@ -18,7 +18,8 @@ import CaptionContent from "./captionContent";
 import TopOptionsBar from "./topptionBar";
 import axios from "axios";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-
+import planData from "../../data/planData";
+import Plan from "../pricing/PricingPlan";
 import useUserData from "@/hooks/useUserData";
 import { sidebarContext } from "@/app/layout";
 import { useRouter } from "next/navigation";
@@ -90,6 +91,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [selectedStyle, setSelectedStyle] = useState(captionStyles[9]["style"]);
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
@@ -750,12 +752,31 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     >
                       With watermark
                     </div>
-                    <Link
+                    <div
                       className="bg-[#2CC46D] px-[31px] py-[10px] text-white rounded-[6px] cursor-pointer"
-                      href={"/pricing"}
+                      onClick={() => setIsPopupOpen(true)}
                     >
                       Remove Watermark
-                    </Link>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {isPopupOpen && (
+                <div className="fixed inset-0 z-50 flex flex-col gap-3  items-center justify-center bg-black/50 p-4">
+                  <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
+                    <div className="">
+                      <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold">
+                        Go premium and say goodbye to watermarks
+                      </div>
+                      <Plan plandata={planData} />
+                    </div>
+                  </div>
+                  <div
+                    className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
+                    onClick={() => setIsPopupOpen(false)}
+                  >
+                    Close
+                    <Close className="pt-1" />
                   </div>
                 </div>
               )}
@@ -781,6 +802,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
               handleOptionClick={handleOptionClick}
+              isBottomSheetOpen={isBottomSheetOpen}
             />
             <CaptionContent
               videoOptionSession={videoOptionSession}
@@ -806,6 +828,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}
                 handleOptionClick={handleOptionClick}
+                isBottomSheetOpen={isBottomSheetOpen}
               />
               <CaptionContent
                 videoOptionSession={videoOptionSession}
@@ -828,7 +851,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
             }`}
           >
-            <div className="h-19 fixed bottom-0 left-0 w-full z-40">
+            {/* <div className="h-19 fixed bottom-0 left-0 w-full z-40">
               <div
                 style={{
                   opacity: "32%",
@@ -844,7 +867,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   filter: "blur(4px)",
                 }}
               />
-            </div>
+            </div> */}
 
             <div className="bg-white h-17 py-2">
               <div className="flex justify-between items-center rounded-full py-2 px-6">
@@ -932,6 +955,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 selectedfontcolor={selectedfontcolor}
                 position={position}
                 fontsize={Fontsize}
+                setFontsize={setFontsize}
                 onProgress={(currentTime) => {
                   setCurrentCaption(currentTime);
                   // setCurrentTime(currentTime);
@@ -951,7 +975,27 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               />
             </div>
 
-            <div className="bg-[#FFFFFF] md:pt-3 md:px-6 px-[14px]">
+            {/* controls */}
+            <div className="relative  bg-[#FFFFFF] md:pt-3 md:px-6 px-[14px]">
+              {/* Gradient overlay - only visible on mobile */}
+              <div className="relative md:hidden">
+                <div
+                  style={{
+                    opacity: "32%",
+                    content: '""',
+                    position: "absolute",
+                    top: "-10px",
+                    left: "-10px",
+                    right: "-10px",
+                    height: "10px",
+                    background:
+                      "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+                    borderRadius: "12px",
+                    filter: "blur(4px)",
+                    zIndex: "10",
+                  }}
+                />
+              </div>
               <div className="flex items-center justify-between gap-10 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">
@@ -1143,3 +1187,37 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 export default Player;
 const addOptions = ["Captions", "Style"];
 const addoptionsStyle = ["Position", "Font Size"];
+const Popup = ({
+  title,
+  description,
+  children,
+  show,
+  onClose,
+  icon,
+  className = "",
+}) => {
+  if (!show) return null;
+
+  return (
+    <div className="flex justify-center items-center fixed inset-0 w-full h-full z-50">
+      <div className="absolute inset-0 bg-black bg-opacity-50 z-40" />
+      <div
+        className={`relative rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 ${className}`}
+      >
+        <div className="flex justify-between items-center">
+          {icon && <Image src={icon} width={22} height={22} />}
+          {title && <h1 className="text-[20px] font-semibold ml-2">{title}</h1>}
+          <button onClick={onClose} className="ml-auto">
+            <IoClose className="w-[33px] h-[33px]" />
+          </button>
+        </div>
+        {description && (
+          <p className="text-sm mt-2 mb-4 text-gray-600 dark:text-[#DEDEE0]">
+            {description}
+          </p>
+        )}
+        <div>{children}</div>
+      </div>
+    </div>
+  );
+};

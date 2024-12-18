@@ -71,6 +71,7 @@ export default function RootLayout({ children, pageProps }) {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         setLoggedIn(true);
+        console.log('email-user' , user)
         setUser(user);
       } else {
         setLoggedIn(false);

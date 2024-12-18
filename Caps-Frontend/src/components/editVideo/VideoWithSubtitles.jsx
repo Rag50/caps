@@ -26,6 +26,7 @@ const VideoWithSubtitles = ({
   setCurrentTime,
   onLoadedMetadata,
   seek,
+  setFontsize,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
 
@@ -39,6 +40,7 @@ const VideoWithSubtitles = ({
   const isMobile = useIsMobile();
   const [isInternalSeeking, setIsInternalSeeking] = useState(false);
   const [isReady, setIsReady] = useState(false);
+
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -67,7 +69,8 @@ const VideoWithSubtitles = ({
   // }, [currentTime]);
 
   const handleProgress = ({ playedSeconds }) => {
-    if (!isInternalSeeking) {
+    if (!isDragging) {
+      // Only update time if not currently dragging
       updateCurrentSubtitle(playedSeconds);
     }
   };
@@ -87,21 +90,21 @@ const VideoWithSubtitles = ({
 
   // Update handleProgress to only call setCurrentTime if not seeking
   // Handle play state changes
-  useEffect(() => {
-    if (videoRef.current && !isDragging) {
-      setIsInternalSeeking(true);
-      videoRef.current.seekTo(currentTime, "seconds");
-      // Resume playback after seeking if it was playing
-      if (isPlaying) {
-        const timeoutId = setTimeout(() => {
-          setIsInternalSeeking(false);
-        }, 100); // Small delay to ensure seek completes
-        return () => clearTimeout(timeoutId);
-      } else {
-        setIsInternalSeeking(false);
-      }
-    }
-  }, [currentTime, isDragging]);
+  // useEffect(() => {
+  //   if (videoRef.current && !isDragging) {
+  //     setIsInternalSeeking(true);
+  //     videoRef.current.seekTo(currentTime, "seconds");
+  //     // Resume playback after seeking if it was playing
+  //     if (isPlaying) {
+  //       const timeoutId = setTimeout(() => {
+  //         setIsInternalSeeking(false);
+  //       }, 100); // Small delay to ensure seek completes
+  //       return () => clearTimeout(timeoutId);
+  //     } else {
+  //       setIsInternalSeeking(false);
+  //     }
+  //   }
+  // }, [currentTime, isDragging]);
 
   const calculateDimensions = () => {
     const resolutions = {
@@ -206,10 +209,12 @@ const VideoWithSubtitles = ({
         position={position}
         setPosition={setPosition}
         fontsize={fontsize}
+        setFontsize={setFontsize}
         selectedfontcolor={selectedfontcolor}
         isDraggingSubtitle={isDraggingSubtitle}
         currentSubtitle={currentSubtitle}
         videoHeight={height}
+        videoWidth={width}
       />
 
       {/* Popup */}

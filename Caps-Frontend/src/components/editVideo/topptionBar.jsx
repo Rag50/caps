@@ -84,9 +84,17 @@ const TopOptionsBar = ({
   addOptions,
   videoOptionSession,
   handleOptionClick,
+  isBottomSheetOpen,
 }) => {
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
   const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
+
+  // Add useEffect to watch isBottomSheetOpen changes
+  useEffect(() => {
+    // Close AIeditorPopUp when bottom sheet opens or closes
+    setShowAIeditorPicker(false);
+  }, [isBottomSheetOpen]);
+
   const toggleEmojiPicker = (event) => {
     const rect = event.target.getBoundingClientRect();
     setPickerPosition({
@@ -163,11 +171,11 @@ const TopOptionsBar = ({
         alt="ai editor"
         onClick={toggleEmojiPicker}
       />
-      {showAIeditorPicker && (
+      {/* Only show AIeditorPopUp if both conditions are met */}
+      {isBottomSheetOpen && showAIeditorPicker && (
         <AIeditorPopUp
           position={pickerPosition}
-          onClose={() => setShowEmojiPicker(false)}
-          // onEmojiClick={onEmojiClick}
+          onClose={() => setShowAIeditorPicker(false)}
         />
       )}
     </div>
