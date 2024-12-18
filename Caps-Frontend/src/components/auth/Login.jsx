@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import LoginFooter from "./LoginFooter";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4 } from "uuid";
 import {
   getAuth,
   signInWithPopup,
@@ -18,9 +18,17 @@ import {
   getAdditionalUserInfo,
   signInWithCustomToken,
   onAuthStateChanged,
-  fetchSignInMethodsForEmail
+  fetchSignInMethodsForEmail,
 } from "firebase/auth";
-import { getFirestore, doc, setDoc, collection, query, where, getDocs } from "firebase/firestore";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+} from "firebase/firestore";
 import { app } from "../../utils/firebaseConfig";
 import axios from "axios";
 import { useTheme } from "next-themes";
@@ -35,8 +43,9 @@ export default function Login({ type, api }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [Otpsent, setOtpsent] = useState(false); 
-  let uid = '';
+  const [Otpsent, setOtpsent] = useState(false);
+  const [isPreviouslyLoggedIn, setisPreviouslyLoggedIn] = useState(false);
+  let uid = "";
   // const handleSignIn = (provider) => {
   //   signIn(provider, { callbackUrl: `/upload-video` });
   // };
@@ -72,7 +81,8 @@ export default function Login({ type, api }) {
         "https://captioncraftbackend.lol/api/send-welcome-email",
         {
           email,
-          userName, l
+          userName,
+          l,
         }
       );
     } catch (error) {
@@ -89,8 +99,8 @@ export default function Login({ type, api }) {
 
   function generateRandomUserId(length = 28) {
     const chars =
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    let randomId = '';
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let randomId = "";
     for (let i = 0; i < length; i++) {
       randomId += chars.charAt(Math.floor(Math.random() * chars.length));
     }
@@ -102,10 +112,13 @@ export default function Login({ type, api }) {
       setError("Please enter a valid email address.");
       return;
     }
-    setIsLoading(true); 
+    setIsLoading(true);
 
     try {
-      const response = await axios.post("https://captioncraftbackend.lol/api/sendVerificationCode-email-auth", { email });
+      const response = await axios.post(
+        "https://captioncraftbackend.lol/api/sendVerificationCode-email-auth",
+        { email }
+      );
       setIsLoading(false);
       setOtpsent(true);
     } catch (error) {
@@ -114,22 +127,24 @@ export default function Login({ type, api }) {
   };
 
   const handleVerify = async (otp) => {
-    console.log(typeof (otp));
+    console.log(typeof otp);
     const code = Number(otp);
-    uid = generateRandomUserId(); 
+    uid = generateRandomUserId();
 
     try {
-      const response = await axios.post("https://captioncraftbackend.lol/api/verifyCode-email-auth", { email, code, uid });
+      const response = await axios.post(
+        "https://captioncraftbackend.lol/api/verifyCode-email-auth",
+        { email, code, uid }
+      );
       const customToken = response.data.token;
 
       checkUser();
 
-      await signInWithCustomToken(auth, customToken);
+      //await signInWithCustomToken(auth, customToken);
     } catch (error) {
       console.log("Invalid code. Please try again.");
     }
-    router.push("/upload-video"); // Navigate to the upload video page
-
+    //router.push("/upload-video"); // Navigate to the upload video page
   };
 
   function isGmail(email) {
@@ -138,78 +153,54 @@ export default function Login({ type, api }) {
   }
 
   const checkUser = async () => {
-
     // Check Firestore for user's email
     const usersRef = collection(db, "users"); // Replace "users" with your collection name
     const q = query(usersRef, where("email", "==", email));
     const querySnapshot = await getDocs(q);
 
     if (!querySnapshot.empty) {
-      console.log('User exists in the database but is not signed in.');
+      console.log("User exists in the database but is not signed in.");
       let val = isGmail(email);
-      if (val) {
-        alert("OFF");
-      }
+      // if (val) {
+      //   alert("OFF");
+      // }
+      setisPreviouslyLoggedIn(true);
     } else {
       const userDoc = await setDoc(doc(db, "users", email), {
         name: email.split("@")[0],
         email: email,
         username: email.split("@")[0],
-        image: 'https://api.dicebear.com/9.x/pixel-art/png',
+        image: "https://api.dicebear.com/9.x/pixel-art/png",
         usertype: "free",
         videomins: 3,
       });
       let name = email.split("@")[0];
-
+      router.push("/upload-video");
       sendWelcomeEmail(name, email);
     }
   };
 
   return (
-    <div className="flex justify-center items-center mt-40 p-[18px] md:p-0">
-      <div
-        className="p-4 sm:p-6 border-2 border-tertiary shadow-md dark:shadow-sm shadow-gray-300 dark:bg-[#1D1C20] rounded-[14px] w-full max-w-[453px]"
-        style={{ fontFamily: "Anton, sans-serif" }}
-      >
-        {" "}
-        {Otpsent ? (
-          <>
-            <OTPComponent email={email} onVerify={handleVerify} />
-          </>
-        ) : (
-          <>
-            <div
-              className="text-center mt-3 text-[28px] text-gray-700 dark:text-white"
-              style={{ fontFamily: "Anton, sans-serif" }}
-            >
-              One Click Away
-            </div>
-            <div className="text-center mt-4 md:text-[18px] text-[16px] text-gray-700 dark:text-white">
-              Explore without limits – It’s free and easy!
-            </div>
-            <div className="flex flex-col gap-4 mt-4 mb-4">
-              <TextField
-                type="email"
-                value={email}
-                onChange={handleEmailChange}
-                placeholder="Enter Email"
-                aria-label="Email Input"
-              />
-              {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
-              <button
-                onClick={handleEmailLogin}
-                className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${isLoading
-                  ? "opacity-50 pointer-events-none"
-                  : "hover:opacity-80"
-                  }`}
-                disabled={isLoading}
+    <>
+      {isPreviouslyLoggedIn && (
+        <div className="fixed inset-0 z-50 flex flex-col gap-3  items-center justify-center bg-black/50 p-4">
+          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-[42px] sm:w-[450px]  bg-white">
+            <div className="flex flex-col items-center gap-5">
+              <div
+                className=" px-2 text-center text-[28px]"
+                style={{ fontFamily: "Anton, sans-serif" }}
               >
-                {isLoading ? "Sending..." : "Send Verification Code"}
-              </button>
-              <div className="text-center text-[#7D7D7D] text-[18px]">Or</div>
+                Looks like your email is already linked to an account!
+              </div>
+              <div className="text-center text-[#6B6B6B]">
+                You’ve previously logged in with this email using Google. Simply
+                login again..
+              </div>
+              <hr style={{ border: "1px normal #f4f4f4", width: "100%" }} />
+
               <button
                 onClick={handleSignup}
-                className="border border-[#1F87FC] rounded-[43px] flex justify-center items-center gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
+                className="w-full border border-[#1F87FC] rounded-[43px] flex justify-center items-center gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
                 aria-label="Sign in with Google"
               >
                 <Image
@@ -221,11 +212,81 @@ export default function Login({ type, api }) {
                 />
                 Continue with Google
               </button>
+              <div
+                className="text-black-500 cursor-pointer "
+                onClick={() => {
+                  setisPreviouslyLoggedIn(false);
+                  setOtpsent(false);
+                }}
+              >
+                Continue different email
+              </div>
             </div>
-          </>
-        )}
+          </div>
+        </div>
+      )}
+      <div className="flex justify-center items-center mt-40 p-[18px] md:p-0">
+        <div
+          className="p-4 sm:p-6 border-2 border-tertiary shadow-md dark:shadow-sm shadow-gray-300 dark:bg-[#1D1C20] rounded-[14px] w-full max-w-[453px]"
+          style={{ fontFamily: "Anton, sans-serif" }}
+        >
+          {" "}
+          {Otpsent ? (
+            <>
+              <OTPComponent email={email} onVerify={handleVerify} />
+            </>
+          ) : (
+            <>
+              <div
+                className="text-center mt-3 text-[28px] text-gray-700 dark:text-white"
+                style={{ fontFamily: "Anton, sans-serif" }}
+              >
+                One Click Away
+              </div>
+              <div className="text-center mt-4 md:text-[18px] text-[16px] text-gray-700 dark:text-white">
+                Explore without limits – It’s free and easy!
+              </div>
+              <div className="flex flex-col gap-4 mt-4 mb-4">
+                <TextField
+                  type="email"
+                  value={email}
+                  onChange={handleEmailChange}
+                  placeholder="Enter Email"
+                  aria-label="Email Input"
+                />
+                {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
+                <button
+                  onClick={handleEmailLogin}
+                  className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${
+                    isLoading
+                      ? "opacity-50 pointer-events-none"
+                      : "hover:opacity-80"
+                  }`}
+                  disabled={isLoading}
+                >
+                  {isLoading ? "Sending..." : "Send Verification Code"}
+                </button>
+                <div className="text-center text-[#7D7D7D] text-[18px]">Or</div>
+                <button
+                  onClick={handleSignup}
+                  className="border border-[#1F87FC] rounded-[43px] flex justify-center items-center gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
+                  aria-label="Sign in with Google"
+                >
+                  <Image
+                    src={googleIcon}
+                    className="bg-white rounded-full p-0.5"
+                    alt="Google Icon"
+                    width={20}
+                    height={20}
+                  />
+                  Continue with Google
+                </button>
+              </div>
+            </>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -322,8 +383,9 @@ const OTPComponent = ({ onVerify, resendOTP, email }) => {
         </div>
         <button
           onClick={handleVerify}
-          className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${isLoading ? "opacity-50 pointer-events-none" : "hover:opacity-80"
-            }`}
+          className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${
+            isLoading ? "opacity-50 pointer-events-none" : "hover:opacity-80"
+          }`}
           disabled={isLoading}
         >
           {isLoading ? "Verifying..." : "Submit"}
