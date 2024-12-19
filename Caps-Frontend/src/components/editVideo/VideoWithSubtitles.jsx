@@ -27,9 +27,8 @@ const VideoWithSubtitles = ({
   onLoadedMetadata,
   seek,
   setFontsize,
-  setPlayed,
-  videoRef,
-  handelseekbar
+
+  handelseekbar,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
 
@@ -42,7 +41,7 @@ const VideoWithSubtitles = ({
   const isMobile = useIsMobile();
   const [isInternalSeeking, setIsInternalSeeking] = useState(false);
   const [isReady, setIsReady] = useState(false);
-
+  const videoRef = useRef(null);
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -54,29 +53,18 @@ const VideoWithSubtitles = ({
     );
   }
 
-  // Handle seeking
-  // const handleSeek = useCallback((time) => {
-  //   if (videoRef.current) {
-  //     setIsInternalSeeking(true);
-  //     videoRef.current.seekTo(time, "seconds");
-  //     setTimeout(() => setIsInternalSeeking(false), 100);
-  //   }
-  // }, []);
-
-  // // Update when currentTime changes
-  // useEffect(() => {
-  //   if (!isInternalSeeking && videoRef.current) {
-  //     handleSeek(currentTime);
-  //   }
-  // }, [currentTime]);
-
   const handleProgress = ({ playedSeconds }) => {
-    setPlayed(playedSeconds);
+    setCurrentTime(playedSeconds);
     if (!isDragging) {
       // Only update time if not currently dragging
       updateCurrentSubtitle(playedSeconds);
     }
   };
+  useEffect(() => {
+    if (videoRef.current && !isPlaying) {
+      videoRef.current.seekTo(currentTime, "seconds");
+    }
+  }, [currentTime]);
 
   const updateCurrentSubtitle = (playedSeconds) => {
     if (!captions.length || isInternalSeeking) return;
@@ -90,7 +78,6 @@ const VideoWithSubtitles = ({
     onProgress?.(playedSeconds);
     setCurrentSubtitle(current ? current.value : "");
   };
-
 
   // Update handleProgress to only call setCurrentTime if not seeking
   // Handle play state changes
@@ -161,7 +148,12 @@ const VideoWithSubtitles = ({
         progressInterval={10}
         onDuration={(duration) => setDuration(duration)}
         playsInline={true}
-        onSeek={handelseekbar}
+        onSeek={() => {
+          setIsInternalSeeking(false);
+          if (isPlaying) {
+            setIsPlaying(true);
+          }
+        }}
         config={{
           file: {
             attributes: {
