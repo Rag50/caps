@@ -27,6 +27,9 @@ const VideoWithSubtitles = ({
   onLoadedMetadata,
   seek,
   setFontsize,
+  setPlayed,
+  videoRef,
+  handelseekbar
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
 
@@ -36,7 +39,6 @@ const VideoWithSubtitles = ({
   const [isDraggingSubtitle, setIsDraggingSubtitle] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const videoRef = useRef(null);
   const isMobile = useIsMobile();
   const [isInternalSeeking, setIsInternalSeeking] = useState(false);
   const [isReady, setIsReady] = useState(false);
@@ -69,6 +71,7 @@ const VideoWithSubtitles = ({
   // }, [currentTime]);
 
   const handleProgress = ({ playedSeconds }) => {
+    setPlayed(playedSeconds);
     if (!isDragging) {
       // Only update time if not currently dragging
       updateCurrentSubtitle(playedSeconds);
@@ -87,6 +90,7 @@ const VideoWithSubtitles = ({
     onProgress?.(playedSeconds);
     setCurrentSubtitle(current ? current.value : "");
   };
+
 
   // Update handleProgress to only call setCurrentTime if not seeking
   // Handle play state changes
@@ -157,12 +161,7 @@ const VideoWithSubtitles = ({
         progressInterval={10}
         onDuration={(duration) => setDuration(duration)}
         playsInline={true}
-        onSeek={() => {
-          setIsInternalSeeking(false);
-          if (isPlaying) {
-            setIsPlaying(true);
-          }
-        }}
+        onSeek={handelseekbar}
         config={{
           file: {
             attributes: {
