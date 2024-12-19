@@ -116,6 +116,8 @@ export default function Navbar() {
   const homepath = pathname === "/";
   const UploadvideoPath = pathname === "/upload-video";
   const editVideoPath = pathname === "edit-video";
+  const isHomePage = pathname === "/";
+
   // useEffect(() => {
   //   const handleStorageChange = () => {
   //     setVideo(sessionStorage.getItem("video") || "");
@@ -150,7 +152,13 @@ export default function Navbar() {
   const id = open ? "simple-popup" : undefined;
 
   return (
-    <div className="w-full bg-[linear-gradient(282.98deg,_rgba(231,_255,_238,_0.4)_2.46%,_rgba(229,_234,_255,_0.4)_51.52%,_rgba(251,_230,_243,_0.4)_95.11%)]">
+    <div
+      className={`w-full ${
+        isHomePage
+          ? "bg-[linear-gradient(282.98deg,_rgba(231,_255,_238,_0.4)_2.46%,_rgba(229,_234,_255,_0.4)_51.52%,_rgba(251,_230,_243,_0.4)_95.11%)]"
+          : "bg-white"
+      }`}
+    >
       <div className="relative flex justify-between items-center md:py-3 md:px-20 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
           <Link href="/" className=" hidden md:flex">
