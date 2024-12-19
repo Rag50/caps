@@ -81,7 +81,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
   const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
+  const [played, setPlayed] = useState(0); // Store the played progress
   const [selectedFont, setSelectedFont] = useState(null);
+  const videoRef = useRef(null);
 
   // const [color, setColor] = useState("#FFFFFFFF");
   const [selectedfontcolor, setselectedfontcolor] = useState(
@@ -180,7 +182,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   };
 
-  const handleExportPopup = ({}) => {
+  const handleExportPopup = ({ }) => {
     setshowExportpopup(true);
   };
 
@@ -359,6 +361,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     seek(time); // This will trigger the video to seek
   };
 
+  const handelseekbar = (e) => {
+    const newValue = parseFloat(e.target.value);
+    setPlayed(newValue)
+    videoRef.current.seekTo(newValue, "fraction");
+  }
+
   const sendCreditsRefuleemail = async (userName, email) => {
     try {
       const response = await axios.post(
@@ -373,10 +381,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   };
 
-  const handelePopupForFreeuser = ({}) => {
+  const handelePopupForFreeuser = ({ }) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({}) => {
+  const handlwnavigationtoPricing = ({ }) => {
     setshowfreepopup(true);
   };
 
@@ -728,9 +736,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
               <span>Export</span>
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform ${
-                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
-                }`}
+                className={`w-4 h-4 ml-2 transform transition-transform ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                  }`}
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -847,9 +854,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
           {/* bottom app bar */}
           <div
-            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${
-              isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
-            }`}
+            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
+              }`}
           >
             {/* <div className="h-19 fixed bottom-0 left-0 w-full z-40">
               <div
@@ -900,32 +906,30 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
                     key={resolution}
-                    className={`p-2 rounded ${
-                      videoResolution === resolution
-                        ? "bg-[#F0F0F0]"
-                        : "bg-white"
-                    }`}
+                    className={`p-2 rounded ${videoResolution === resolution
+                      ? "bg-[#F0F0F0]"
+                      : "bg-white"
+                      }`}
                     onClick={() => selectResolution(resolution)}
                   >
                     <div
-                      className={`rounded border-2 ${
-                        videoResolution === resolution
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0] hover:border-gray-300"
-                      }`}
+                      className={`rounded border-2 ${videoResolution === resolution
+                        ? "border-blue-500"
+                        : "border-[#B0B0B0] hover:border-gray-300"
+                        }`}
                       style={{
                         width:
                           resolution === "1:1"
                             ? "14px"
                             : resolution === "9:16"
-                            ? "14px"
-                            : "20px",
+                              ? "14px"
+                              : "20px",
                         height:
                           resolution === "1:1"
                             ? "14px"
                             : resolution === "9:16"
-                            ? "20px"
-                            : "14px",
+                              ? "20px"
+                              : "14px",
                       }}
                       aria-label={`${resolution} aspect ratio`}
                     />
@@ -966,6 +970,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 isPlaying={isPlaying}
                 setPosition={setPosition}
                 volume={volume}
+                setPlayed={setPlayed}
+                videoRef={videoRef}
+                handelseekbar={handelseekbar}
                 setVolume={setVolume}
                 onLoadedMetadata={() => setIsLoading(false)} // Called when video metadata (like duration) is loaded
                 onError={() => setIsLoading(false)}
@@ -977,203 +984,215 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
             {/* controls */}
             <div className="relative  bg-[#FFFFFF] md:pt-3 md:px-6 px-[14px]">
-              {/* Gradient overlay - only visible on mobile */}
-              <div className="relative md:hidden">
-                <div
-                  style={{
-                    opacity: "32%",
-                    content: '""',
-                    position: "absolute",
-                    top: "-10px",
-                    left: "-10px",
-                    right: "-10px",
-                    height: "10px",
-                    background:
-                      "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-                    borderRadius: "12px",
-                    filter: "blur(4px)",
-                    zIndex: "10",
-                  }}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-10 p-2 md:justify-around">
-                {/* Resolution Dropdown */}
-                <div className="relative inline-block">
-                  <button
-                    className="md:hidden border rounded-full p-2 flex items-center cursor-pointer"
-                    onClick={toggleDropdown}
-                  >
-                    {/* Selected Resolution Box */}
-                    <div
-                      className={`rounded border-2 ${
-                        videoResolution === "1:1" || videoResolution === "9:16"
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0]"
+            <div className="w-full flex items-center mt-4">
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.01}
+                value={played}
+                onChange={(e) => handelseekbar(e)}
+                className="w-full cursor-pointer"
+              />
+              <span className="ml-2 text-sm">
+                {Math.floor(played * duration)}/{Math.floor(duration)}s
+              </span>
+            </div>
+            {/* Gradient overlay - only visible on mobile */}
+            <div className="relative md:hidden">
+              <div
+                style={{
+                  opacity: "32%",
+                  content: '""',
+                  position: "absolute",
+                  top: "-10px",
+                  left: "-10px",
+                  right: "-10px",
+                  height: "10px",
+                  background:
+                    "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+                  borderRadius: "12px",
+                  filter: "blur(4px)",
+                  zIndex: "10",
+                }}
+              />
+            </div>
+            <div className="flex items-center justify-between gap-10 p-2 md:justify-around">
+              {/* Resolution Dropdown */}
+              <div className="relative inline-block">
+                <button
+                  className="md:hidden border rounded-full p-2 flex items-center cursor-pointer"
+                  onClick={toggleDropdown}
+                >
+                  {/* Selected Resolution Box */}
+                  <div
+                    className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
+                      ? "border-blue-500"
+                      : "border-[#B0B0B0]"
                       }`}
-                      style={{
-                        width:
-                          videoResolution === "1:1" ||
+                    style={{
+                      width:
+                        videoResolution === "1:1" ||
                           videoResolution === "9:16"
-                            ? "14px"
-                            : "20px",
-                        height:
-                          videoResolution === "1:1"
-                            ? "14px"
-                            : videoResolution === "9:16"
+                          ? "14px"
+                          : "20px",
+                      height:
+                        videoResolution === "1:1"
+                          ? "14px"
+                          : videoResolution === "9:16"
                             ? "20px"
                             : "14px",
-                        marginRight: "8px",
-                      }}
-                    />
-                    {/* Dropdown Arrow */}
-                    <svg
-                      className={`w-4 h-4 ml-2 transform transition-transform ${
-                        isDropdownOpen ? "rotate-180" : "rotate-0"
+                      marginRight: "8px",
+                    }}
+                  />
+                  {/* Dropdown Arrow */}
+                  <svg
+                    className={`w-4 h-4 ml-2 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
                       }`}
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </button>
-                  {isDropdownOpen && (
-                    <div className="absolute left-0 bottom-full mb-2 w-full bg-white border items-center rounded-lg shadow-lg z-10">
-                      {resolutions.map((resolution) => (
-                        <div
-                          key={resolution}
-                          className={`p-2 ${
-                            videoResolution === resolution
-                              ? "bg-[#F0F0F0]"
-                              : "bg-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </button>
+                {isDropdownOpen && (
+                  <div className="absolute left-0 bottom-full mb-2 w-full bg-white border items-center rounded-lg shadow-lg z-10">
+                    {resolutions.map((resolution) => (
+                      <div
+                        key={resolution}
+                        className={`p-2 ${videoResolution === resolution
+                          ? "bg-[#F0F0F0]"
+                          : "bg-white"
                           } cursor-pointer`}
-                          onClick={() => selectResolution(resolution)}
-                        >
-                          <div
-                            className={`rounded border-2 ${
-                              videoResolution === resolution
-                                ? "border-blue-500"
-                                : "border-[#B0B0B0] hover:border-gray-300"
+                        onClick={() => selectResolution(resolution)}
+                      >
+                        <div
+                          className={`rounded border-2 ${videoResolution === resolution
+                            ? "border-blue-500"
+                            : "border-[#B0B0B0] hover:border-gray-300"
                             }`}
-                            style={{
-                              width:
-                                resolution === "1:1" || resolution === "9:16"
-                                  ? "14px"
-                                  : "20px",
-                              height:
-                                resolution === "1:1"
-                                  ? "14px"
-                                  : resolution === "9:16"
+                          style={{
+                            width:
+                              resolution === "1:1" || resolution === "9:16"
+                                ? "14px"
+                                : "20px",
+                            height:
+                              resolution === "1:1"
+                                ? "14px"
+                                : resolution === "9:16"
                                   ? "20px"
                                   : "14px",
-                            }}
-                            aria-label={`${resolution} aspect ratio`}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Playback Controls */}
-                <div className="flex items-center justify-around gap-2">
-                  <div className="font-semibold">{currentTime.toFixed(1)}</div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      console.log("Toggle play state");
-                      setIsPlaying((prev) => !prev);
-                    }}
-                    className="bg-white/10 hover:bg-white/20 p-2 rounded-full cursor-pointer focus:outline-none"
-                  >
-                    {isPlaying ? (
-                      <FaPause className="w-5 h-5" />
-                    ) : (
-                      <FaPlay className="w-5 h-5" />
-                    )}
-                  </button>
-                  <div className="text-[#898B92]">{duration.toFixed(1)}</div>
-                </div>
-
-                {/* Volume Control */}
-                <div className="relative">
-                  <div
-                    className="border p-1 ml-7 border-[#F0F0F0] cursor-pointer"
-                    onClick={toggleSlider}
-                  >
-                    <Volume1 />
+                          }}
+                          aria-label={`${resolution} aspect ratio`}
+                        />
+                      </div>
+                    ))}
                   </div>
-
-                  {/* Slider */}
-                  {isSliderVisible && (
-                    <div
-                      className="absolute top-1 left-15  bg-white  p-2 rounded shadow-2xl"
-                      style={{ width: "40px", height: "120px" }}
-                    >
-                      <Slider
-                        value={volume}
-                        onChange={handleVolumeChange}
-                        orientation="vertical"
-                        min={0}
-                        max={1}
-                        step={0.01}
-                        aria-labelledby="volume-slider"
-                        sx={{
-                          transformOrigin: "bottom ",
-                          position: "absolute",
-                          bottom: "100%",
-                          left: "-20px",
-                          "& .MuiSlider-rail": {
-                            background: "#000000",
-                            height: 8,
-                          },
-                          "& .MuiSlider-thumb": {
-                            backgroundColor: "#000",
-                            borderRadius: "50%",
-                            width: 12,
-                            height: 12,
-                            border: "2px solid #000000",
-                          },
-                        }}
-                      />
-                    </div>
-                  )}
-                </div>
+                )}
               </div>
 
-              <div className="bg-white">
-                <div className="overflow-x-hidden" ref={scrollContainerRef}>
+              {/* Playback Controls */}
+              <div className="flex items-center justify-around gap-2">
+                {/* <div className="font-semibold">{currentTime.toFixed(1)}</div> */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    console.log("Toggle play state");
+                    setIsPlaying((prev) => !prev);
+                  }}
+                  className="bg-white/10 hover:bg-white/20 p-2 rounded-full cursor-pointer focus:outline-none"
+                >
+                  {isPlaying ? (
+                    <FaPause className="w-5 h-5" />
+                  ) : (
+                    <FaPlay className="w-5 h-5" />
+                  )}
+                </button>
+                <div className="text-[#898B92]">{duration.toFixed(1)}</div>
+              </div>
+
+
+
+
+              {/* Volume Control */}
+              <div className="relative">
+                <div
+                  className="border p-1 ml-7 border-[#F0F0F0] cursor-pointer"
+                  onClick={toggleSlider}
+                >
+                  <Volume1 />
+                </div>
+
+                {/* Slider */}
+                {isSliderVisible && (
                   <div
-                    className=""
-                    ref={timelineContainerRef}
-                    style={{
-                      width: `${Math.max(duration * pixelsPerSecond, 2000)}px`,
-                    }}
+                    className="absolute top-1 left-15  bg-white  p-2 rounded shadow-2xl"
+                    style={{ width: "40px", height: "120px" }}
                   >
-                    <CaptionTrack
-                      captions={captions}
-                      currentTime={currentTime}
-                      duration={duration}
-                      onSeek={handleSeek}
-                      pixelsPerSecond={pixelsPerSecond}
-                      setCurrentTime={setCurrentTime}
-                    />
-                    <FramePreviews
-                      videoSrc={inputVideo}
-                      duration={duration}
-                      currentTime={currentTime}
-                      setCurrentTime={setCurrentTime}
-                      pixelsPerSecond={pixelsPerSecond}
-                      onSeek={handleSeek}
-                      captionlength={captions.length}
+                    <Slider
+                      value={volume}
+                      onChange={handleVolumeChange}
+                      orientation="vertical"
+                      min={0}
+                      max={1}
+                      step={0.01}
+                      aria-labelledby="volume-slider"
+                      sx={{
+                        transformOrigin: "bottom ",
+                        position: "absolute",
+                        bottom: "100%",
+                        left: "-20px",
+                        "& .MuiSlider-rail": {
+                          background: "#000000",
+                          height: 8,
+                        },
+                        "& .MuiSlider-thumb": {
+                          backgroundColor: "#000",
+                          borderRadius: "50%",
+                          width: 12,
+                          height: 12,
+                          border: "2px solid #000000",
+                        },
+                      }}
                     />
                   </div>
+                )}
+              </div>
+            </div>
+
+            <div className="bg-white">
+              <div className="overflow-x-hidden" ref={scrollContainerRef}>
+                <div
+                  className=""
+                  ref={timelineContainerRef}
+                  style={{
+                    width: `${Math.max(duration * pixelsPerSecond, 2000)}px`,
+                  }}
+                >
+                  <CaptionTrack
+                    captions={captions}
+                    currentTime={currentTime}
+                    duration={duration}
+                    onSeek={handleSeek}
+                    pixelsPerSecond={pixelsPerSecond}
+                    setCurrentTime={setCurrentTime}
+                  />
+                  <FramePreviews
+                    videoSrc={inputVideo}
+                    duration={duration}
+                    currentTime={currentTime}
+                    setCurrentTime={setCurrentTime}
+                    pixelsPerSecond={pixelsPerSecond}
+                    onSeek={handleSeek}
+                    captionlength={captions.length}
+                  />
                 </div>
               </div>
             </div>
@@ -1181,6 +1200,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
         </div>
       </div>
     </div>
+    </div >
   );
 };
 
