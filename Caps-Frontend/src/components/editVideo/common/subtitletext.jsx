@@ -1,4 +1,3 @@
-// SubtitleText.jsx
 import React, { useState, useEffect, useRef } from "react";
 
 const SubtitleText = ({
@@ -43,7 +42,7 @@ const SubtitleText = ({
     words.forEach((word, wordIndex) => {
       // Test if adding this word exceeds the width
       tempElement.textContent = currentLine + (currentLine ? ' ' : '') + word;
-      
+
       if (tempElement.offsetWidth <= maxWidth) {
         // Word fits in current line
         currentLine += (currentLine ? ' ' : '') + word;
@@ -58,11 +57,11 @@ const SubtitleText = ({
         // Handle long words that need character wrapping
         if (word.length > 0) {
           let currentWordPart = '';
-          
+
           // Split word into characters and build parts that fit
           for (let i = 0; i < word.length; i++) {
             tempElement.textContent = currentWordPart + word[i];
-            
+
             if (tempElement.offsetWidth <= maxWidth) {
               // Character fits in current part
               currentWordPart += word[i];
@@ -75,7 +74,7 @@ const SubtitleText = ({
               currentWordPart = word[i];
             }
           }
-          
+
           // Add any remaining characters
           if (currentWordPart) {
             currentLine = currentWordPart;
@@ -93,71 +92,95 @@ const SubtitleText = ({
     setTextLines(lines);
   };
 
-  // Update text wrapping when width, font size, or subtitle changes
   useEffect(() => {
     wrapText();
   }, [containerWidth, fontsize, currentSubtitle]);
 
-  const handleMouseDown = (e) => {
+  const handleStart = (e) => {
     if (e.target.classList.contains("resize-handle")) return;
+
+    const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+
     setIsDragging(true);
-    setStartY(e.clientY);
+    setStartY(clientY);
     setOffsetY(position);
+
+    // Prevent default browser behavior
     e.preventDefault();
   };
 
   const handleResizeStart = (e, handle) => {
+    const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+    const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+
     setIsResizing(true);
-    setStartX(e.clientX);
-    setStartY(e.clientY);
+    setStartX(clientX);
+    setStartY(clientY);
     setStartSize(containerWidth);
     setActiveHandle(handle);
+
+    e.preventDefault();
+  };
+
+  const handleMove = (e) => {
+    if (!isDragging) return;
+
+    const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+    const deltaY = clientY - startY;
+    const newPosition = offsetY + deltaY;
+    const maxY = videoHeight - (textRef.current?.offsetHeight || 0);
+    const boundedPosition = Math.max(0, Math.min(newPosition, maxY));
+
+    setPosition(boundedPosition);
     e.preventDefault();
   };
 
   const handleResizeMove = (e) => {
     if (!isResizing || !activeHandle) return;
 
-    const deltaX = e.clientX - startX;
-    const deltaY = e.clientY - startY;
+    const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+    const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+
+    const deltaX = clientX - startX;
+    const deltaY = clientY - startY;
 
     if (activeHandle.type === 'corner') {
       // Handle corner resizing for font size
       const diagonal = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
       const scaleFactor = 0.15;
       let sizeDelta = 0;
-      
+
       if (activeHandle.position.includes("top")) {
         if (activeHandle.position.includes("left")) {
-          sizeDelta = (deltaX < 0 && deltaY < 0) ? diagonal * scaleFactor : 
-                     (deltaX > 0 && deltaY > 0) ? -diagonal * scaleFactor : 0;
+          sizeDelta = (deltaX < 0 && deltaY < 0) ? diagonal * scaleFactor :
+            (deltaX > 0 && deltaY > 0) ? -diagonal * scaleFactor : 0;
         } else {
-          sizeDelta = (deltaX > 0 && deltaY < 0) ? diagonal * scaleFactor : 
-                     (deltaX < 0 && deltaY > 0) ? -diagonal * scaleFactor : 0;
+          sizeDelta = (deltaX > 0 && deltaY < 0) ? diagonal * scaleFactor :
+            (deltaX < 0 && deltaY > 0) ? -diagonal * scaleFactor : 0;
         }
       } else {
         if (activeHandle.position.includes("left")) {
-          sizeDelta = (deltaX < 0 && deltaY > 0) ? diagonal * scaleFactor : 
-                     (deltaX > 0 && deltaY < 0) ? -diagonal * scaleFactor : 0;
+          sizeDelta = (deltaX < 0 && deltaY > 0) ? diagonal * scaleFactor :
+            (deltaX > 0 && deltaY < 0) ? -diagonal * scaleFactor : 0;
         } else {
-          sizeDelta = (deltaX > 0 && deltaY > 0) ? diagonal * scaleFactor : 
-                     (deltaX < 0 && deltaY < 0) ? -diagonal * scaleFactor : 0;
+          sizeDelta = (deltaX > 0 && deltaY > 0) ? diagonal * scaleFactor :
+            (deltaX < 0 && deltaY < 0) ? -diagonal * scaleFactor : 0;
         }
       }
       const newFontSize = Math.max(12, Math.min(72, fontsize + sizeDelta));
       setFontsize(newFontSize);
     } else if (activeHandle.type === 'side') {
       let widthDelta = 0;
-      
+
       if (activeHandle.position.includes("left")) {
         widthDelta = -deltaX * 2;
       } else {
         widthDelta = deltaX * 2;
       }
-      
+
       const minWidth = Math.min(200, videoWidth * 0.2);
       const maxWidth = videoWidth - 40;
-      
+
       const newWidth = Math.max(minWidth, Math.min(maxWidth, startSize + widthDelta));
       setContainerWidth(newWidth);
     }
@@ -165,17 +188,7 @@ const SubtitleText = ({
     e.preventDefault();
   };
 
-  const handleMouseMove = (e) => {
-    if (!isDragging) return;
-    const deltaY = e.clientY - startY;
-    const newPosition = offsetY + deltaY;
-    const maxY = videoHeight - (textRef.current?.offsetHeight || 0);
-    const boundedPosition = Math.max(0, Math.min(newPosition, maxY));
-    setPosition(boundedPosition);
-    e.preventDefault();
-  };
-
-  const handleMouseUp = () => {
+  const handleEnd = () => {
     setIsDragging(false);
     setIsResizing(false);
     setActiveHandle(null);
@@ -183,15 +196,21 @@ const SubtitleText = ({
 
   useEffect(() => {
     if (isDragging || isResizing) {
-      window.addEventListener("mousemove", isResizing ? handleResizeMove : handleMouseMove);
-      window.addEventListener("mouseup", handleMouseUp);
-    }
+      const moveHandler = isResizing ? handleResizeMove : handleMove;
 
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mousemove", handleResizeMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-    };
+      // Add both mouse and touch event listeners
+      window.addEventListener("mousemove", moveHandler);
+      window.addEventListener("touchmove", moveHandler, { passive: false });
+      window.addEventListener("mouseup", handleEnd);
+      window.addEventListener("touchend", handleEnd);
+
+      return () => {
+        window.removeEventListener("mousemove", moveHandler);
+        window.removeEventListener("touchmove", moveHandler);
+        window.removeEventListener("mouseup", handleEnd);
+        window.removeEventListener("touchend", handleEnd);
+      };
+    }
   }, [isDragging, isResizing, activeHandle]);
 
   return (
@@ -211,22 +230,22 @@ const SubtitleText = ({
         color: selectedfontcolor || style.color,
         cursor: isDragging ? "grabbing" : "grab",
         userSelect: "none",
-        lineHeight: "1.2", // Add line height for better readability
+        touchAction: "none", // Prevent browser touch actions
+        lineHeight: "1.2",
       }}
-      onMouseDown={handleMouseDown}
+      onMouseDown={handleStart}
+      onTouchStart={handleStart}
     >
-      <div 
+      <div
         ref={contentRef}
         className="relative group border-2 border-transparent hover:border-[#8781FF]"
       >
-        {/* Render text lines */}
         {textLines.map((line, index) => (
           <div key={index} className="whitespace-pre-wrap">
             {line}
           </div>
         ))}
 
-        {/* Resize handles */}
         {[
           { position: "top-left", x: -1, y: -1, type: "corner" },
           { position: "top-right", x: 1, y: -1, type: "corner" },
@@ -236,15 +255,15 @@ const SubtitleText = ({
           <div
             key={corner.position}
             className={`resize-handle absolute w-4 h-4 bg-white border border-[#C5C7CD] rounded-full 
-              opacity-0 group-hover:opacity-100 cursor-nwse-resize hover:border-[#8781FF]
-              ${corner.position.includes("top") ? "-top-2" : "-bottom-2"} 
-              ${corner.position.includes("left") ? "-left-1" : "-right-1"}
-              group/handle`}
+                opacity-0 group-hover:opacity-100 cursor-nwse-resize hover:border-[#8781FF]
+                ${corner.position.includes("top") ? "-top-2" : "-bottom-2"} 
+                ${corner.position.includes("left") ? "-left-1" : "-right-1"}
+                group/handle`}
             onMouseDown={(e) => handleResizeStart(e, corner)}
+            onTouchStart={(e) => handleResizeStart(e, corner)}
           />
         ))}
 
-        {/* Side handles */}
         {[
           { position: "-left-0.5", type: "side" },
           { position: "-right-0.5", type: "side" }
@@ -252,9 +271,10 @@ const SubtitleText = ({
           <div
             key={`bar-${index}`}
             className={`absolute top-1/2 ${side.position} -translate-y-1/2 h-6 w-1 
-              bg-white border border-[#C5C7CD] rounded-full opacity-0 group-hover:opacity-100 
-              transition-opacity cursor-ew-resize`}
+                bg-white border border-[#C5C7CD] rounded-full opacity-0 group-hover:opacity-100 
+                transition-opacity cursor-ew-resize`}
             onMouseDown={(e) => handleResizeStart(e, side)}
+            onTouchStart={(e) => handleResizeStart(e, side)}
           />
         ))}
       </div>
