@@ -1164,7 +1164,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               </div>
 
               <div className="bg-white">
-                <div className="overflow-x-hidden" ref={scrollContainerRef}>
+                <div className="overflow-x-hidden " ref={scrollContainerRef}>
                   <div
                     className=""
                     ref={timelineContainerRef}
