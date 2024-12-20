@@ -15,6 +15,7 @@ import { useContext } from "react";
 import toast from "react-hot-toast";
 import { useTheme } from "next-themes";
 import ErrorToast from "./common/failedToast";
+import { Close } from "@mui/icons-material";
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -26,7 +27,7 @@ const UplooadUi = ({
   showConfirmationDialog,
   setShowConfirmationDialog,
   handleRadioChange,
-  userData,
+  userData,setShowVideo,
   setisOneword,
 }) => {
   const { theme } = useTheme();
@@ -79,7 +80,9 @@ const UplooadUi = ({
       setCount(1); // Reset count
     }
   }, [showProgressDialog, count]);
-
+  const reloadPage = () => {
+    window.location.reload();
+  };
   const checklimit = (event) => {
     const file = event.target.files[0];
     if (file) {
@@ -205,10 +208,18 @@ const UplooadUi = ({
                 {/* change here */}
                 <div className="overlay-container">
                   <div className="overlay"></div>
-                  <div className="confirmation-dialog  px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]">
+                  <div className="confirmation-dialog  gap-1 px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]  items-end">
+                    <div
+                      className="bg-[#F4F4F4] p-1 rounded-[6px] absolute top-2 right-2 cursor-pointer "
+                     
+                      onClick={()=>reloadPage()}
+                    >
+                      {" "}
+                      <Close className="" />
+                    </div>
                     <form
                       onSubmit={confirmUpload}
-                      className="flex flex-col gap-1 rounded-xl py-1 px-1"
+                      className="flex flex-col gap-1 rounded-xl py-2 px-1 mt-2"
                     >
                       <div className="w-full mb-[10px]">
                         <h1 className="text-[#5A5961] dark:text-[#9898A8]">

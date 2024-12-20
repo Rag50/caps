@@ -45,6 +45,7 @@ import { ExportContext } from "@/app/layout";
 import { useVideoState } from "../../hooks/useVideoState";
 import CaptionTrack from "./captiontrack";
 import FramePreviews from "./FramePreviews";
+
 import Slider from "@mui/material/Slider";
 import { Box } from "@mui/material";
 import { secondsToPixels } from "../../utils/time";
@@ -358,12 +359,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     seek(time); // This will trigger the video to seek
   };
 
-  const handelseekbar = (e) => {
-    const newValue = parseFloat(e.target.value);
-    setCurrentTime(newValue);
-    videoRef.current.seekTo(newValue, "fraction");
-  };
-
   const sendCreditsRefuleemail = async (userName, email) => {
     try {
       const response = await axios.post(
@@ -531,6 +526,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     // }
   };
   const [isLoading, setIsLoading] = useState(true);
+
   return (
     <div>
       {showRefresh && (
@@ -972,8 +968,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 setPosition={setPosition}
                 volume={volume}
                 // setPlayed={setPlayed}
-                videoRef={videoRef}
-                handelseekbar={handelseekbar}
+
                 setVolume={setVolume}
                 onLoadedMetadata={() => setIsLoading(false)} // Called when video metadata (like duration) is loaded
                 onError={() => setIsLoading(false)}

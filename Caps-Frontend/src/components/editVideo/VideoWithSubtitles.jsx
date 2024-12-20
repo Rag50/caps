@@ -28,7 +28,7 @@ const VideoWithSubtitles = ({
   seek,
   setFontsize,
 
-  handelseekbar,
+ 
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
 
@@ -60,8 +60,10 @@ const VideoWithSubtitles = ({
       updateCurrentSubtitle(playedSeconds);
     }
   };
+
   useEffect(() => {
     if (videoRef.current && !isPlaying) {
+      console.log(currentTime)
       videoRef.current.seekTo(currentTime, "seconds");
     }
   }, [currentTime]);
@@ -148,12 +150,12 @@ const VideoWithSubtitles = ({
         progressInterval={10}
         onDuration={(duration) => setDuration(duration)}
         playsInline={true}
-        onSeek={() => {
-          setIsInternalSeeking(false);
-          if (isPlaying) {
-            setIsPlaying(true);
-          }
-        }}
+        // onSeek={() => {
+        //   setIsInternalSeeking(false);
+        //   if (isPlaying) {
+        //     setIsPlaying(true);
+        //   }
+        // }}
         config={{
           file: {
             attributes: {
