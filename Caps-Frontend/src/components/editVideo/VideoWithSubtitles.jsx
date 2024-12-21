@@ -5,7 +5,7 @@ import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import TextLayer from "./common/textlayer";
 import { Close } from "@mui/icons-material";
-
+import { isMobile } from "react-device-detect";
 import SubtitleText from "./common/subtitletext";
 const VideoWithSubtitles = ({
   videoUrl,
@@ -27,8 +27,6 @@ const VideoWithSubtitles = ({
   onLoadedMetadata,
   seek,
   setFontsize,
-
- 
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
 
@@ -62,11 +60,11 @@ const VideoWithSubtitles = ({
   };
 
   useEffect(() => {
-    if (videoRef.current && !isPlaying) {
-      console.log(currentTime)
+    if (!isMobile && videoRef.current && !isPlaying) {
+      console.log("Seeking to:", currentTime);
       videoRef.current.seekTo(currentTime, "seconds");
     }
-  }, [currentTime]);
+  }, [currentTime, isPlaying]);
 
   const updateCurrentSubtitle = (playedSeconds) => {
     if (!captions.length || isInternalSeeking) return;
@@ -103,7 +101,7 @@ const VideoWithSubtitles = ({
     const resolutions = {
       "9:16": {
         mobile: { width: 222, height: 396 },
-        desktop: { width: 257, height: 467 },
+        desktop: { width: 257, height: 420 },
       },
       "1:1": {
         mobile: { width: 324, height: 324 },

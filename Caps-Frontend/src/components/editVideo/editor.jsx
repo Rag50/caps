@@ -52,11 +52,11 @@ import { secondsToPixels } from "../../utils/time";
 import { Play, Pause, Volume1 } from "lucide-react";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
-
+import useTimelineControls from "../../hooks/useTimelineControls";
 const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [captions, setCaptions] = useState(transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
-
+  const containerRef = useRef(null);
   const router = useRouter();
   const {
     currentTime,
@@ -526,6 +526,65 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     // }
   };
   const [isLoading, setIsLoading] = useState(true);
+  // const timelineControls = useTimelineControls(scrollContainerRef, {
+  //   currentTime,
+  //   duration,
+  //   pixelsPerSecond,
+
+  //   setCurrentTime,
+  // });
+
+  const currentTimeRef = useRef(null);
+
+  // Use the existing hook for dragging
+  const { dragPosition, handleStart, isDragging } = useTimelineControls(
+    containerRef,
+    { currentTime, duration, pixelsPerSecond, setCurrentTime }
+  );
+
+  // Update currentTime on scroll (ignoring drag to avoid conflicts)
+  useEffect(() => {
+    function handleScroll() {
+      if (isDragging) return;
+
+      if (!containerRef.current) return;
+      const scrollLeft = containerRef.current.scrollLeft;
+      const timeValue = scrollLeft / pixelsPerSecond;
+
+      // Only update if within duration
+      if (timeValue >= 0 && timeValue <= duration) {
+        setCurrentTime(timeValue);
+      }
+    }
+
+    const el = containerRef.current;
+    el?.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      el?.removeEventListener("scroll", handleScroll);
+    };
+  }, [isDragging, duration, pixelsPerSecond, setCurrentTime]);
+
+  // Keep scroll in sync if currentTime changes externally
+  useEffect(() => {
+    if (!isDragging && containerRef.current) {
+      containerRef.current.scrollLeft = secondsToPixels(
+        currentTime,
+        pixelsPerSecond
+      );
+    }
+  }, [currentTime, isDragging, pixelsPerSecond]);
+
+  const totalWidth = duration * pixelsPerSecond;
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (container) {
+      // Scroll the container to center the current time
+      const currentTimePosition = currentTime * pixelsPerSecond;
+      container.scrollLeft = currentTimePosition - container.clientWidth / 2;
+    }
+  }, [currentTime, pixelsPerSecond]);
 
   return (
     <div>
@@ -796,9 +855,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           </div>
         </div>
 
-        <div className="flex justify-between md:px-8">
+        <div className="flex justify-between md:pl-8">
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col w-full max-h-[750px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
+          <div className="hidden md:flex flex-col w-full max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -935,7 +994,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               </div>
             </div>
 
-            <div className="flex md:min-h-[467px] min-h-[400px] items-center justify-center">
+            <div className="flex md:max-h-[420px] min-h-[400px] items-center justify-center">
               {/* {isLoading && (
                 <div
                   className="animate-pulse bg-gray-300 rounded m-1"
@@ -979,7 +1038,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </div>
 
             {/* controls */}
-            <div className="relative  bg-[#FFFFFF] md:pt-3 md:px-6 px-[14px]">
+            <div className="relative  bg-[#FFFFFF] md:pt-3 md:pl-6 pl-[14px]">
               {/* <div className="w-full flex items-center mt-4">
                 <input
                   type="range"
@@ -1104,14 +1163,14 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   <button
                     type="button"
                     onClick={() => {
-                      setIsPlaying((prev) => !prev);
+                      setIsPlaying(!isPlaying);
                     }}
                     className="bg-white/10 hover:bg-white/20 p-2 rounded-full cursor-pointer focus:outline-none"
                   >
                     {isPlaying ? (
-                      <FaPause className="w-5 h-5" />
+                      <FaPause className="w-4 h-4" />
                     ) : (
-                      <FaPlay className="w-5 h-5" />
+                      <FaPlay className="w-4 h-4" />
                     )}
                   </button>
                   <div className="text-[#898B92]">{duration.toFixed(1)}</div>
@@ -1120,17 +1179,25 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 {/* Volume Control */}
                 <div className="relative">
                   <div
-                    className="border p-1 ml-7 border-[#F0F0F0] cursor-pointer"
+                    className="border p-[6px] ml-10 rounded-[4px]  border-[#F0F0F0] bg-white  cursor-pointer "
                     onClick={toggleSlider}
                   >
-                    <Volume1 />
+                    <Image
+                      src={
+                        "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon.svg"
+                      }
+                      className="w-[17px] h-[17px]"
+                      height={16}
+                      width={24}
+                      alt="volume icon"
+                    />
                   </div>
 
                   {/* Slider */}
                   {isSliderVisible && (
                     <div
-                      className="absolute top-1 left-15  bg-white  p-2 rounded shadow-2xl"
-                      style={{ width: "40px", height: "120px" }}
+                      className="absolute bottom-8 right-0 border rounded  bg-white py-2  shadow-xl"
+                      style={{ width: "30px", height: "125px" }}
                     >
                       <Slider
                         value={volume}
@@ -1141,20 +1208,20 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                         step={0.01}
                         aria-labelledby="volume-slider"
                         sx={{
-                          transformOrigin: "bottom ",
-                          position: "absolute",
-                          bottom: "100%",
-                          left: "-20px",
-                          "& .MuiSlider-rail": {
+                          "& .MuiSlider-track": {
                             background: "#000000",
                             height: 8,
+                            border: "none",
                           },
                           "& .MuiSlider-thumb": {
-                            backgroundColor: "#000",
+                            backgroundColor: "#000000",
                             borderRadius: "50%",
-                            width: 12,
-                            height: 12,
-                            border: "2px solid #000000",
+                            width: 8,
+                            height: 8,
+                            border: "1px solid #000000",
+                          },
+                          "& .MuiSlider-rail": {
+                            backgroundColor: "#4A494D",
                           },
                         }}
                       />
@@ -1163,10 +1230,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 </div>
               </div>
 
-              <div className="bg-white">
+              <div className="bg-white ">
                 <div className="overflow-x-hidden " ref={scrollContainerRef}>
                   <div
-                    className=""
+                    className="bg-transperant "
                     ref={timelineContainerRef}
                     style={{
                       width: `${Math.max(duration * pixelsPerSecond, 2000)}px`,
@@ -1191,6 +1258,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     />
                   </div>
                 </div>
+                <div
+                  className="absolute bottom-0 w-[70px] h-[80px] right-0"
+                  style={{
+                    background: "linear-gradient(to right, transparent, white)",
+                    pointerEvents: "none",
+                  }}
+                />
               </div>
             </div>
           </div>

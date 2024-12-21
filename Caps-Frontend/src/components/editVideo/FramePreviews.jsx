@@ -13,14 +13,14 @@ function FramePreviews({
 }) {
   const containerRef = useRef(null);
   const [frames, setFrames] = useState([]);
-  const frameHeight = 56;
+  const frameHeight = 48;
   const [isLoading, setIsLoading] = useState(true);
   const timelineControls = useTimelineControls(containerRef, {
     currentTime,
     duration,
     pixelsPerSecond,
     onSeek,
-    setCurrentTime
+    setCurrentTime,
   });
 
   const { dragPosition, handleStart } = timelineControls;
@@ -116,7 +116,7 @@ function FramePreviews({
                 <img
                   src={frame.src}
                   alt={`Frame ${index}`}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover rounded"
                   style={{ imageRendering: "crisp-edges" }}
                 />
               </div>
@@ -124,7 +124,7 @@ function FramePreviews({
       </div>
       <div
         className="absolute top-0 w-1 h-full bg-black cursor-pointer"
-        style={{ left: `${dragPosition}px` }}
+        style={{ left: `${dragPosition + 5}px` }}
         onMouseDown={handleStart}
         onTouchStart={handleStart}
       />

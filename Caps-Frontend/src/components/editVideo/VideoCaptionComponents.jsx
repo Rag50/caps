@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useTheme } from "next-themes";
 
 import editIcon from "../../assets/icon/edit3.png";
-import emojiicon from "../../assets/icon/editemoji.png";
+
 import editHower from "../../assets/icon/edithover.png";
 import editemojiHower from "../../assets/icon/editemojiHover.png";
 import editDark from "../../assets/icon/editdark.svg";
@@ -17,7 +17,10 @@ import { IoClose } from "react-icons/io5";
 import ReactDOM from "react-dom";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 // Popup component that uses ReactDOM.createPortal
-
+const emojiicon =
+  "https://capsaistore.blob.core.windows.net/capsaiassets/icons/emojiicon.svg";
+const emojiHover =
+  "https://capsaistore.blob.core.windows.net/capsaiassets/icons/emojiHover.svg";
 const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
@@ -173,7 +176,7 @@ const VideoCaptionComponents = ({
     if (isActive && containerRef.current) {
       containerRef.current.scrollIntoView({
         behavior: "smooth",
-        block: "end", 
+        block: "end",
       });
     }
   }, [isActive]);
@@ -283,11 +286,8 @@ const VideoCaptionComponents = ({
             onClick={toggleEmojiPicker}
           >
             {current === indexValue
-              ? renderImage(
-                  { dark: emojiHoverDark, light: editemojiHower },
-                  false
-                )
-              : renderImage({ dark: emojiDark, light: emojiicon }, false)}
+              ? renderImage({ dark: emojiHover, light: emojiHover }, false)
+              : renderImage({ dark: emojiicon, light: emojiicon }, false)}
           </span>
         </div>
       </div>
@@ -332,9 +332,11 @@ const renderImage = (images, issound) => {
   const { theme } = useTheme();
   return (
     <Image
-      className={`${issound ? "w-6 h-6" : "w-8 h-8"}`}
+      className={`${issound ? "w-6 h-6" : "w-8 h-8 p-1"} `}
       src={theme === "dark" ? images.dark : images.light}
       alt="edit capsai"
+      width={20}
+      height={20}
     />
   );
 };

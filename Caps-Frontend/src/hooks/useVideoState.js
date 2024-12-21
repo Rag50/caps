@@ -11,13 +11,13 @@ export function useVideoState() {
   const play = useCallback(() => {
     if (videoRef.current) {
       videoRef.current.play();
-      console.log("Playing...");
+      
       setIsPlaying(true);
     }
   }, []);
 
   const togglePlay = useCallback(() => {
-    console.log("Toggling play state from:", isPlaying);
+  
     setIsPlaying((prev) => !prev);
   }, [isPlaying]);
 
