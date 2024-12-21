@@ -13,7 +13,6 @@ function CaptionTrack({
   pixelsPerSecond,
   onCaptionClick,
   setCurrentTime,
-  onSeek,
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -21,7 +20,7 @@ function CaptionTrack({
     currentTime,
     duration,
     pixelsPerSecond,
-    onSeek,
+
     setCurrentTime,
   });
 
@@ -151,13 +150,13 @@ function CaptionTrack({
       </div>
       <div
         className="absolute top-0 w-1 h-full bg-black pointer-events-none"
-        style={{ left: `${dragPosition+5}px` }}
+        style={{ left: `${dragPosition + 5}px` }}
         onMouseDown={handleStart}
         onTouchStart={handleStart}
       />
       <div
         className="absolute top-0 bottom-0 w-4 h-4 left-0 border-t-black"
-        style={{ left: `${dragPosition+5 - 6}px` }}
+        style={{ left: `${dragPosition + 5 - 6}px` }}
         onMouseDown={handleStart}
         onTouchStart={handleStart}
       >

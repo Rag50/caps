@@ -71,7 +71,7 @@ export default function RootLayout({ children, pageProps }) {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         setLoggedIn(true);
-        console.log('email-user' , user)
+        console.log("email-user", user);
         setUser(user);
       } else {
         setLoggedIn(false);
@@ -169,8 +169,8 @@ export default function RootLayout({ children, pageProps }) {
   const hideNavbarRoutes = ["/projects", "/edit-video"]; // Updated to /projects
   // console.log("router.pathname", pathname);
   const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
-// Add this state/function for export handling
-const [handleExportFunction, setHandleExportFunction] = useState(null);
+  // Add this state/function for export handling
+  const [handleExportFunction, setHandleExportFunction] = useState(null);
 
   return (
     <html lang="en">

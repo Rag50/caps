@@ -71,6 +71,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     volume,
     setVolume,
   } = useVideoState();
+
   let { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   const { setHandleExportFunction } = useContext(ExportContext);
@@ -343,22 +344,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   };
 
-  // const handleProgress = ({ playedSeconds }) => {
-  //   setCurrentTime(playedSeconds);
-  //   const currentIndex = captions.findIndex(
-  //     (caption) =>
-  //       playedSeconds >= caption.startSeconds &&
-  //       playedSeconds <= caption.endSeconds
-  //   );
-  //   if (currentIndex !== -1) {
-  //     setCurrentCaption(currentIndex);
-  //   }
-  // };
-  const handleSeek = (time) => {
-    setCurrentTime(time);
-    seek(time); // This will trigger the video to seek
-  };
-
   const sendCreditsRefuleemail = async (userName, email) => {
     try {
       const response = await axios.post(
@@ -513,7 +498,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   // const [volume, setVolume] = useState(1); // Initial volume (1 is 100%)
 
   const toggleSlider = () => {
-    console.log(isSliderVisible);
     setIsSliderVisible(!isSliderVisible);
   };
 
@@ -855,7 +839,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           </div>
         </div>
 
-        <div className="flex justify-between md:pl-8">
+        <div className="flex justify-between md:pl-8 pl-0">
           {/* caption edit section*/}
           <div className="hidden md:flex flex-col w-full max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
             <TopOptionsBar
@@ -1038,7 +1022,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </div>
 
             {/* controls */}
-            <div className="relative  bg-[#FFFFFF] md:pt-3 md:pl-6 pl-[14px]">
+            <div className="relative  bg-[#FFFFFF] md:pt-3 md:pl-6 pl-[14px] md:pr-0 pr-[14px] ">
               {/* <div className="w-full flex items-center mt-4">
                 <input
                   type="range"
@@ -1054,7 +1038,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               </span>
               </div> */}
               {/* Gradient overlay - only visible on mobile */}
-              <div className="relative md:hidden">
+              {/* <div className="relative md:hidden">
                 <div
                   style={{
                     opacity: "32%",
@@ -1071,12 +1055,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     zIndex: "10",
                   }}
                 />
-              </div>
+              </div> */}
               <div className="flex items-center justify-between gap-10 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">
                   <button
-                    className="md:hidden border rounded-full p-2 flex items-center cursor-pointer"
+                    className="md:hidden border rounded-[4px] p-2 flex items-center cursor-pointer"
                     onClick={toggleDropdown}
                   >
                     {/* Selected Resolution Box */}
@@ -1179,7 +1163,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 {/* Volume Control */}
                 <div className="relative">
                   <div
-                    className="border p-[6px] ml-10 rounded-[4px]  border-[#F0F0F0] bg-white  cursor-pointer "
+                    className="border p-[6px] md:ml-10 ml-0 rounded-[4px]  border-[#F0F0F0] bg-white  cursor-pointer "
                     onClick={toggleSlider}
                   >
                     <Image
@@ -1195,10 +1179,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
                   {/* Slider */}
                   {isSliderVisible && (
-                    <div
-                      className="absolute bottom-8 right-0 border rounded  bg-white py-2  shadow-xl"
-                      style={{ width: "30px", height: "125px" }}
-                    >
+                    <div className="absolute bottom-8 -right-1 md:right-0  w-30 h-[125px] border rounded  bg-white py-2  shadow-xl">
                       <Slider
                         value={volume}
                         onChange={handleVolumeChange}
@@ -1243,7 +1224,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                       captions={captions}
                       currentTime={currentTime}
                       duration={duration}
-                      onSeek={handleSeek}
                       pixelsPerSecond={pixelsPerSecond}
                       setCurrentTime={setCurrentTime}
                     />
@@ -1253,7 +1233,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                       currentTime={currentTime}
                       setCurrentTime={setCurrentTime}
                       pixelsPerSecond={pixelsPerSecond}
-                      onSeek={handleSeek}
                       captionlength={captions.length}
                     />
                   </div>

@@ -68,7 +68,7 @@ export default function Navbar() {
 
   const handleExportClick = () => {
     if (handleExportFunction) {
-      handleExportFunction(false); // Pass false for not saving
+      handleExportFunction(false); 
     }
   };
 

@@ -7,7 +7,6 @@ const useTimelineControls = (containerRef, {
   currentTime,
   duration,
   pixelsPerSecond,
-  onSeek,
   setCurrentTime
 }) => {
   const [isDragging, setIsDragging] = useState(false);
@@ -36,11 +35,11 @@ const useTimelineControls = (containerRef, {
     // Only update if change is significant
     if (Math.abs(time - lastTimeRef.current) > 0.05) {
       setDragPosition(x);
+     
       setCurrentTime(time);
-      onSeek(time);
       lastTimeRef.current = time;
     }
-  }, [isDragging, pixelsPerSecond, duration, onSeek, setCurrentTime]);
+  }, [isDragging, pixelsPerSecond, duration,  setCurrentTime]);
 
   const handleEnd = () => {
     setIsDragging(false);

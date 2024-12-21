@@ -1,12 +1,11 @@
-import React, { useRef, useState, useEffect, useCallback } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import ReactPlayer from "react-player";
-import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
-import TextLayer from "./common/textlayer";
 import { Close } from "@mui/icons-material";
-import { isMobile } from "react-device-detect";
 import SubtitleText from "./common/subtitletext";
+
 const VideoWithSubtitles = ({
   videoUrl,
   style,
@@ -29,17 +28,14 @@ const VideoWithSubtitles = ({
   setFontsize,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
-
-  // const [currentTime, setCurrentTime] = useState(0);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  // const [subtitlePositionY, setSubtitlePositionY] = useState(position.y || 50);
   const [isDraggingSubtitle, setIsDraggingSubtitle] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const isMobile = useIsMobile();
   const [isInternalSeeking, setIsInternalSeeking] = useState(false);
-  const [isReady, setIsReady] = useState(false);
   const videoRef = useRef(null);
+
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -52,22 +48,29 @@ const VideoWithSubtitles = ({
   }
 
   const handleProgress = ({ playedSeconds }) => {
-    setCurrentTime(playedSeconds);
-    if (!isDragging) {
-      // Only update time if not currently dragging
+   setCurrentTime(playedSeconds);
+    // if (!isDragging) {
+      // console.log("playedSeconds",playedSeconds)
       updateCurrentSubtitle(playedSeconds);
-    }
+    // }
   };
 
   useEffect(() => {
-    if (!isMobile && videoRef.current && !isPlaying) {
-      console.log("Seeking to:", currentTime);
-      videoRef.current.seekTo(currentTime, "seconds");
+    //console.log("before Seeking to:", currentTime);
+    if ( videoRef.current && !isPlaying) {
+      try {
+        //console.log("Seeking to:", currentTime);
+        videoRef.current.seekTo(currentTime, "seconds");
+      } catch (error) {
+       // console.error("Error seeking video:", error);
+      }
     }
   }, [currentTime, isPlaying]);
 
   const updateCurrentSubtitle = (playedSeconds) => {
     if (!captions.length || isInternalSeeking) return;
+
+   
 
     setCurrentTime(playedSeconds);
     const current = captions.find(
@@ -78,24 +81,6 @@ const VideoWithSubtitles = ({
     onProgress?.(playedSeconds);
     setCurrentSubtitle(current ? current.value : "");
   };
-
-  // Update handleProgress to only call setCurrentTime if not seeking
-  // Handle play state changes
-  // useEffect(() => {
-  //   if (videoRef.current && !isDragging) {
-  //     setIsInternalSeeking(true);
-  //     videoRef.current.seekTo(currentTime, "seconds");
-  //     // Resume playback after seeking if it was playing
-  //     if (isPlaying) {
-  //       const timeoutId = setTimeout(() => {
-  //         setIsInternalSeeking(false);
-  //       }, 100); // Small delay to ensure seek completes
-  //       return () => clearTimeout(timeoutId);
-  //     } else {
-  //       setIsInternalSeeking(false);
-  //     }
-  //   }
-  // }, [currentTime, isDragging]);
 
   const calculateDimensions = () => {
     const resolutions = {
@@ -148,12 +133,6 @@ const VideoWithSubtitles = ({
         progressInterval={10}
         onDuration={(duration) => setDuration(duration)}
         playsInline={true}
-        // onSeek={() => {
-        //   setIsInternalSeeking(false);
-        //   if (isPlaying) {
-        //     setIsPlaying(true);
-        //   }
-        // }}
         config={{
           file: {
             attributes: {
@@ -180,9 +159,7 @@ const VideoWithSubtitles = ({
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {" "}
-        {/* Hover text */}
-        <div className="border-transparent border-2 hover:border-[#96FF02] ">
+        <div className="border-transparent border-2 hover:border-[#96FF02]">
           <img
             src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
             alt="Logo"
@@ -210,7 +187,7 @@ const VideoWithSubtitles = ({
 
       {/* Popup */}
       {isPopupOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col gap-3  items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-50 flex flex-col gap-3 items-center justify-center bg-black/50 p-4">
           <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
             <div className="">
               <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold">
@@ -220,7 +197,7 @@ const VideoWithSubtitles = ({
             </div>
           </div>
           <div
-            className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
+            className="w-[102px] h-[45px] bg-black rounded-[6px] text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
             onClick={() => setIsPopupOpen(false)}
           >
             Close

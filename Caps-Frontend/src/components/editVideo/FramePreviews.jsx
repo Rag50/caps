@@ -19,7 +19,7 @@ function FramePreviews({
     currentTime,
     duration,
     pixelsPerSecond,
-    onSeek,
+    
     setCurrentTime,
   });
 
