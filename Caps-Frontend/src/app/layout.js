@@ -71,7 +71,7 @@ export default function RootLayout({ children, pageProps }) {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         setLoggedIn(true);
-        console.log('email-user' , user)
+        console.log("email-user", user);
         setUser(user);
       } else {
         setLoggedIn(false);
@@ -166,7 +166,15 @@ export default function RootLayout({ children, pageProps }) {
     }
   }, []);
 
-  const hideNavbarRoutes = ["/projects"]; // Updated to /projects
+  const hideNavbarRoutes = [
+    "/projects",
+    "/workspace",
+    "/workspace/projects",
+    "/workspace/help",
+    "/workspace/pricing",
+    "/workspace/dashboard",
+    "/workspace/referEarn",
+  ]; // Updated to /projects
   // console.log("router.pathname", pathname);
   const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
 
@@ -240,9 +248,7 @@ export default function RootLayout({ children, pageProps }) {
                   router={router}
                 />
                 {/* {loggedIn ? <Adpopup /> : <div></div>} */}
-                {!shouldHideNavbar && (
-                  <Navbar/>
-                )}
+                {!shouldHideNavbar && <Navbar />}
                 {/* <Navbar /> */}
                 <div className="">
                   <div className="w-full h-1px bg-[#29292B]"></div>
