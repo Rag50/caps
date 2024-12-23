@@ -1,16 +1,17 @@
-name: Deploy Caps-Frontend to Azure Static Web Apps
+name: Deploy Caps-Frontend to Azure App Service
 
 on:
   push:
     branches:
-      - main # Deploy production on main branch
+      - main # Deploy production when main branch is updated
   pull_request:
     branches:
-      - testing # Deploy testing branch to preview environment
+      - testing # Test deployment on testing branch
 
 jobs:
-  build_and_deploy_job:
+  build-and-deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -18,7 +19,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '18' # Ensure the correct Node.js version
+          node-version: '18' # Replace with your Node.js version
 
       - name: Install dependencies
         working-directory: Caps-Frontend
@@ -28,9 +29,9 @@ jobs:
         working-directory: Caps-Frontend
         run: npm run build
 
-      - name: Deploy to Azure
-        uses: Azure/static-web-apps-deploy@v1
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v2
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          app_location: "Caps-Frontend"
-          output_location: "Caps-Frontend/build"
+          app-name: 'caps-frontend-app' # Name of your Azure App Service
+          slot-name: 'production' # Default slot
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
