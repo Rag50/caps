@@ -52,7 +52,7 @@ jobs:
           name: node-app
 
       - name: Unzip artifact for deployment
-        run: unzip Caps-Frontend/release.zip  # Unzip the artifact from Caps-Frontend
+        run: unzip release.zip  # Unzip the artifact (no need for Caps-Frontend/ prefix)
 
       - name: Login to Azure
         uses: azure/login@v2
@@ -67,4 +67,4 @@ jobs:
         with:
           app-name: 'CapsAI'
           slot-name: 'Production'
-          package: "Caps-Frontend"  # Specify the folder to deploy
+          package: "."  # Deploy the contents of the unzipped folder
