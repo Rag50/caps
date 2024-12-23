@@ -29,7 +29,7 @@ const BottomAppBar = ({
         />
       </div>
 
-      <div className="bg-white dark:bg-[#121214] h-17 flex justify-center items-center shadow-lg py-4">
+      <div className="bg-white  dark:bg-[#121214] h-17 flex justify-center items-center shadow-lg py-4">
         <div className="w-[350px] flex gap-4">
           <div
             className="flex justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-full py-2 px-2"
