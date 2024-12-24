@@ -1,4 +1,4 @@
-name: Build and Deploy Node.js App to Azure Web App - CapsAI
+name: Build and deploy Node.js app to Azure Web App - CapsAI-production
 
 on:
   push:
@@ -13,26 +13,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set working directory to Caps-Frontend
+        working-directory: ./Caps-Frontend
+        run: echo "Switched to Caps-Frontend folder"
+
       - name: Set up Node.js version
         uses: actions/setup-node@v3
         with:
-          node-version: '20.x'
+          node-version: '18.x'
 
-      - name: Install dependencies and build
+      - name: npm install, build, and test
+        working-directory: ./Caps-Frontend
         run: |
-          cd Caps-Frontend
           npm install
-          npm run build
+          npm run build --if-present
+          npm run test --if-present
 
       - name: Zip artifact for deployment
-        run: |
-          cd Caps-Frontend
-          zip -r ../release.zip ./*
+        working-directory: ./Caps-Frontend
+        run: zip -r ../release.zip ./*
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
-          name: caps-frontend-artifact
+          name: node-app
           path: release.zip
 
   deploy:
@@ -42,28 +46,28 @@ jobs:
       name: 'Production'
       url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
     permissions:
-      id-token: write # Required for requesting the JWT
+      id-token: write #This is required for requesting the JWT
 
     steps:
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
-          name: caps-frontend-artifact
+          name: node-app
 
       - name: Unzip artifact for deployment
         run: unzip release.zip
-
+      
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_921D9D025FE24A23BC28D9AA5BEFAEDD }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_C7D81A85780B458FB1678EC2E7CD9F90 }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_66D836AB5D3E449C9299502BD8366685 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_9D551D050C534D58B626987682E892DD }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_47B7C0CD15314547AFA5919E21618439 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_D00A183B5E5B49BEBEF5D63544D69B9A }}
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
-          app-name: 'CapsAI'
+          app-name: 'CapsAI-production'
           slot-name: 'Production'
-          package: 'release.zip'
+          package: .
