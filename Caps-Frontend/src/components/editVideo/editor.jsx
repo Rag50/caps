@@ -153,7 +153,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [showRefresh, setshowRefresh] = useState(false);
   const [ispremium, setIspremium] = useState(false);
   const [captionSounds, setCaptionSounds] = useState([]);
-  const videoRef = useRef(null);
+  const audioRef = useRef(null);
+  const [lastPlayedTimestamp, setLastPlayedTimestamp] = useState(null);
   // const handleSliderChange = (axis, event) => {
   //   const sliderValue = parseInt(event.target.value, 10);
   //   const scaleMax = isMobile ? 280 : 400;
@@ -188,28 +189,62 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   // const convertRange = (value, oldMin, oldMax, newMin, newMax) => {
   //   return ((value - oldMin) / (oldMax - oldMin)) * (newMax - newMin) + newMin;
   // };
+  useEffect(() => {
+    captionSounds.forEach((sound) => {
+      console.log(sound.file);
+      const audio = new Audio(sound.file); // Preload audio files
+      audio.load();
+    });
+  }, [captionSounds]);
+
+  const playSound = (file) => {
+    if (audioRef.current) {
+      audioRef.current.pause(); // Pause any previous audio
+      audioRef.current.src = file; // Set new audio source
+      audioRef.current.play(); // Play the sound
+    } else {
+      const audio = new Audio(file); // Fallback if no ref exists
+      audio.play(); // Play the sound
+    }
+  };
 
   const updateCaptionSound = (timestamp, sound) => {
     const formattedFile = sound.endsWith(".mp3")
       ? sound
-      : `MainSounds/${sound}.mp3`;
+      : `../../assets/sounds/${sound}.mp3`;
 
     setCaptionSounds((prev) => {
-      const existingIndex = prev.findIndex(
-        (item) => item.timestamp === timestamp
+      const updatedCaptions = prev.map((item) =>
+        item.timestamp === timestamp ? { ...item, file: formattedFile } : item
       );
-      if (existingIndex !== -1) {
-        // If timestamp already exists, update the sound
-        const updatedCaptions = [...prev];
-        updatedCaptions[existingIndex].file = formattedFile;
-        return updatedCaptions;
+
+      // If the timestamp doesn't exist, add a new entry
+      if (!updatedCaptions.find((item) => item.timestamp === timestamp)) {
+        updatedCaptions.push({ file: formattedFile, timestamp });
       }
-      // If timestamp doesn't exist, add a new entry
-      return [...prev, { file: formattedFile, timestamp }];
+
+      // Check if currentTime matches and play the sound if it's not already played
+      if (currentTime === timestamp && timestamp !== lastPlayedTimestamp) {
+        setLastPlayedTimestamp(timestamp);
+        playSound(formattedFile); // Play the sound for this timestamp
+      }
+
+      return updatedCaptions;
     });
   };
-
   console.log(captionSounds);
+  useEffect(() => {
+    // Check if currentTime matches any timestamp and play the associated sound
+    const soundToPlay = captionSounds.find(
+      (item) => Math.abs(item.timestamp - currentTime) < 0.5
+    ); // Allowing a small tolerance
+    if (soundToPlay ) {
+      setLastPlayedTimestamp(soundToPlay.timestamp);
+      playSound(soundToPlay.file);
+      console.log("first", soundToPlay.file);
+    }
+  }, [currentTime, captionSounds, lastPlayedTimestamp]);
+
   const handleExportClick = async (saveCond) => {
     if (!user) {
       const provider = new GoogleAuthProvider();

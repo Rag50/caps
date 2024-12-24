@@ -1,15 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
-
-import editIcon from "../../assets/icon/edit3.png";
-
-import editHower from "../../assets/icon/edithover.png";
-import editemojiHower from "../../assets/icon/editemojiHover.png";
-import editDark from "../../assets/icon/editdark.svg";
-import emojiDark from "../../assets/icon/emojidark.svg";
-import editHoverDark from "../../assets/icon/edithoverdark.svg";
-import emojiHoverDark from "../../assets/icon/emojihoverdark.svg";
 import soundvectorHover from "../../assets/icon/soundHover.svg";
 import soundvector from "../../assets/icon/sound.svg";
 import Picker from "emoji-picker-react";
@@ -263,7 +254,7 @@ const VideoCaptionComponents = ({
               : renderImage({ dark: editDark, light: editIcon }, editIcon)}
           </span> */}
           <span
-            className={`  duration-300 rounded p-1 text-stone-800 cursor-pointer  ${
+            className={`duration-300 rounded p-1 w-8 text-stone-800 cursor-pointer  ${
               isActive || isHovered || current === indexValue
                 ? "bg-[#ffffff] "
                 : "bg-[#B0B0B01A] "
@@ -271,7 +262,7 @@ const VideoCaptionComponents = ({
             onClick={toggleSoundPicker}
           >
             {selectedSound ? (
-              <span className="text-lg">{selectedSound}</span> // Display the emoji
+              <span className="">{selectedSound}</span> // Display the emoji
             ) : current === indexValue ? (
               renderImage(
                 { dark: soundvectorHover, light: soundvectorHover },
