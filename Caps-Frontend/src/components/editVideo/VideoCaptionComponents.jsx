@@ -65,22 +65,22 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
     document.body // Render in body to avoid DOM hierarchy issues
   );
 };
-
+const sounds = [
+  { name: "Click", emoji: "🔘" },
+  { name: "Whoosh", emoji: "🎏" },
+  { name: "Ding", emoji: "🔔" },
+  { name: "Short Riser", emoji: "🛠" },
+  { name: "Money", emoji: "💰" },
+  { name: "Pop", emoji: "💬" },
+  { name: "DeepWhoosh", emoji: "🌊" },
+  { name: "Grand Hit", emoji: "💥" },
+  { name: "Staple", emoji: "🖇" },
+  { name: "Typing", emoji: "💻" },
+];
 const SoundPicker = ({ position, onClose, onSoundClick }) => {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
-  const sounds = [
-    { name: "Click", emoji: "🔘" },
-    { name: "Whoosh", emoji: "🎏" },
-    { name: "Ding", emoji: "🔔" },
-    { name: "Short Riser", emoji: "🛠" },
-    { name: "Money", emoji: "💰" },
-    { name: "Pop", emoji: "💬" },
-    { name: "DeepWhoosh", emoji: "🌊" },
-    { name: "Grand Hit", emoji: "💥" },
-    { name: "Staple", emoji: "🖇" },
-    { name: "Typing", emoji: "💻" },
-  ];
+
   const popupStyle = {
     position: "absolute",
     top: `${position.top}px`,
@@ -144,7 +144,6 @@ const VideoCaptionComponents = ({
   updateCaptionSound,
   currentTime,
 }) => {
-  const { theme } = useTheme();
   const [editMode, setEditMode] = useState(false);
   const [editedValue, setEditedValue] = useState(item.value);
   const inputRef = useRef(null);
@@ -203,7 +202,9 @@ const VideoCaptionComponents = ({
   };
   const onSoundClick = (sound) => {
     console.log("timeStart", timeStart);
-    updateCaptionSound(timeStart * 1000, sound); // Update sound for the caption
+    const selectedEmoji = sounds.find((s) => s.name === sound)?.emoji || null; // Find the emoji for the selected sound
+    setSelectedSound(selectedEmoji);
+    updateCaptionSound(timeStart, sound); // Update sound for the caption
     setShowSoundPicker(false);
   };
   const toggleEmojiPicker = (event) => {
@@ -269,13 +270,16 @@ const VideoCaptionComponents = ({
             }`}
             onClick={toggleSoundPicker}
           >
-            {current === indexValue
-              ? renderImage(
-                  { dark: soundvectorHover, light: soundvectorHover },
-                  true
-                )
-              : //soundvector
-                renderImage({ dark: soundvector, light: soundvector }, true)}
+            {selectedSound ? (
+              <span className="text-lg">{selectedSound}</span> // Display the emoji
+            ) : current === indexValue ? (
+              renderImage(
+                { dark: soundvectorHover, light: soundvectorHover },
+                true
+              )
+            ) : (
+              renderImage({ dark: soundvector, light: soundvector }, true)
+            )}
           </span>
           <span
             className={`  duration-300 rounded  text-stone-800 cursor-pointer  ${

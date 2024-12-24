@@ -193,8 +193,23 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     const formattedFile = sound.endsWith(".mp3")
       ? sound
       : `MainSounds/${sound}.mp3`;
-    setCaptionSounds((prev) => [...prev, { file: formattedFile, timestamp }]);
+
+    setCaptionSounds((prev) => {
+      const existingIndex = prev.findIndex(
+        (item) => item.timestamp === timestamp
+      );
+      if (existingIndex !== -1) {
+        // If timestamp already exists, update the sound
+        const updatedCaptions = [...prev];
+        updatedCaptions[existingIndex].file = formattedFile;
+        return updatedCaptions;
+      }
+      // If timestamp doesn't exist, add a new entry
+      return [...prev, { file: formattedFile, timestamp }];
+    });
   };
+
+  console.log(captionSounds);
   const handleExportClick = async (saveCond) => {
     if (!user) {
       const provider = new GoogleAuthProvider();
