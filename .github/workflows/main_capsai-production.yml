@@ -15,7 +15,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-
+      
+      - name: Change to Caps-Frontend directory
+        working-directory: ./Caps-Frontend
+        run: echo "Switched to Caps-Frontend folder"
+        
       - name: Set up Node.js version
         uses: actions/setup-node@v3
         with:
