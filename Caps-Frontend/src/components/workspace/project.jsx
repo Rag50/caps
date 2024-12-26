@@ -1,0 +1,203 @@
+"use client";
+import React, { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useTheme } from "next-themes";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  getFirestore,
+  deleteDoc,
+} from "firebase/firestore";
+import { getAuth, signOut } from "firebase/auth";
+import { app } from "../../utils/firebaseConfig";
+import useUserData from "@/hooks/useUserData";
+import serachIcon from "./icons/search-icon.svg";
+import filterIcons from "./icons/filter-icons.svg";
+import Lottie from "react-lottie";
+import animationData from "../../assets/exportanimation.json";
+import Skeleton from "@mui/material/Skeleton";
+import ProjectContainer from "./projectcontainer";
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const Project = ({}) => {
+  const { theme } = useTheme();
+  const [showSkeleton, setShowSkeleton] = useState(true);
+  const [videos, setVideos] = useState([]);
+  const user = auth.currentUser;
+  const { userData, loading, error } = useUserData(user?.uid);
+  useEffect(() => {
+    const fetchVideos = async () => {
+      try {
+        if (user) {
+          const userRef = doc(db, "users", user.uid);
+          const videosCollectionRef = collection(userRef, "videos");
+          const videosSnapshot = await getDocs(videosCollectionRef);
+          const videosList = videosSnapshot.docs.map((doc) => ({
+            id: doc.id,
+            ...doc.data(),
+          }));
+          const sortedVideosList = videosList.sort(
+            (a, b) => b.createdAt.toDate() - a.createdAt.toDate()
+          );
+          setVideos(sortedVideosList);
+        }
+      } catch (error) {
+        console.error("Error fetching videos: ", error);
+      } finally {
+        setShowSkeleton(false);
+      }
+    };
+
+    const timer = setTimeout(() => {
+      fetchVideos();
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, [user]);
+  const renderSearchBar = () => (
+    <div className="flex justify-between items-center min-w-[280px] w-full">
+      <div className="flex justify-between w-full sm:justify-between items-center gap-2">
+        <div className="flex w-full gap-2">
+          <input
+            className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 py-2 px-6 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
+            placeholder="Search by name"
+            style={
+              theme === "dark"
+                ? {
+                    border: "1px solid",
+                    borderImageSource:
+                      "linear-gradient(180deg, #343236 0%, #38343F 100%)",
+                  }
+                : { border: "1px solid #D4D4D4" }
+            }
+          />
+          <div
+            className="rounded-lg bg-white justify-center items-center dark:bg-[#29292B] p-[6px]"
+            style={
+              theme === "dark"
+                ? { boxShadow: "-13px 8px 18px 0px #FFFFFF29 inset" }
+                : {}
+            }
+          >
+            <Image
+              className="w-10 md:w-8 h-full p-1"
+              src={serachIcon}
+              alt="search"
+              style={theme === "dark" ? { filter: "invert(1)" } : {}}
+            />
+          </div>
+          <div
+            className="rounded-lg bg-white dark:bg-[#29292B] p-[6px]"
+            style={
+              theme === "dark"
+                ? { boxShadow: "-13px  8px 18px 0px #FFFFFF29 inset" }
+                : {}
+            }
+          >
+            <Image
+              className="w-10 md:w-8 h-full p-1"
+              src={filterIcons}
+              alt="filter"
+              style={theme === "dark" ? { filter: "invert(1)" } : {}}
+            />
+          </div>
+        </div>
+        <Link className="w-fit h-fit hidden md:flex ml-20" href="/upload-video">
+          <div
+            className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
+            style={
+              theme === "dark"
+                ? {
+                    background: "#FFFFFF08",
+                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                    border: "1px solid #373739",
+                  }
+                : {
+                    background: "#1F1F1F",
+                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                  }
+            }
+          >
+            <div>
+              <Lottie
+                options={{
+                  loop: true,
+                  autoplay: true,
+                  animationData: animationData,
+                  rendererSettings: {
+                    preserveAspectRatio: "xMidYMid slice",
+                  },
+                }}
+                height={24}
+                width={24}
+              />
+            </div>
+            <h1 className="text-white ml-2">Upload New video</h1>
+          </div>
+        </Link>
+      </div>
+    </div>
+  );
+  const renderVideoGrid = () => (
+    <div className="space-y-8 w-full">
+      <div>
+        <h2 className="text-xl font-semibold mb-4 text-left">Latest Edits</h2>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full">
+          {showSkeleton ? renderSkeletons(5) : renderVideos(videos)}
+        </div>
+      </div>
+    </div>
+  );
+  const renderVideos = (videoList) =>
+    videoList.map((video, index) => (
+      <ProjectContainer
+        key={video.id}
+        videoUrl={video.videoUrl}
+        createdAt={formatDate(video.createdAt)}
+        projectid={video.id}
+        hadleEditvideo={() => hadleEditvideo(video.id)}
+        deleteVideo={() => deleteVideo(video.id)}
+        videoindex={index}
+        downloadVideo={() => downloadVideo(video.id)}
+      />
+    ));
+  const renderSkeletons = (count) =>
+    [...Array(count)].map((_, index) => (
+      <div key={index} className="w-[165px] h-[169px]">
+        <Skeleton
+          className="w-full h-full rounded-lg"
+          style={{
+            background:
+              theme === "dark"
+                ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
+                : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
+          }}
+        />
+      </div>
+    ));
+  return (
+    <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-11 mt-[16px] md:mt-0 md:px-11">
+      {/* {renderDragDropArea()} */}
+      {renderSearchBar()}
+      <div className="mt-[20px]">
+        {/* <h1 className="font-semibold pt-[20px]">Latest Edits</h1> */}
+        {renderVideoGrid()}
+      </div>
+    </div>
+  );
+};
+
+export default Project;
+function formatDate(timestamp) {
+  const date = new Date(
+    timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000
+  );
+  const day = date.getDate().toString().padStart(2, "0");
+  const month = (date.getMonth() + 1).toString().padStart(2, "0");
+  const year = date.getFullYear().toString().slice(-2);
+  return `${day}/${month}/${year}`;
+}

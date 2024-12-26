@@ -149,7 +149,7 @@ export default function Navbar() {
           : "bg-white"
       }`}
     >
-      <div className="relative flex justify-between items-center md:py-3 md:px-20 md:pt-8 md:mb-[0px] mb-[60px]">
+      <div className="relative  flex justify-between items-center md:py-3 md:px-20 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
           <Link href="/" className=" hidden md:flex">
             <Image
