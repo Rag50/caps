@@ -11,13 +11,12 @@ export function useVideoState() {
   const play = useCallback(() => {
     if (videoRef.current) {
       videoRef.current.play();
-      
+
       setIsPlaying(true);
     }
   }, []);
 
   const togglePlay = useCallback(() => {
-  
     setIsPlaying((prev) => !prev);
   }, [isPlaying]);
 
@@ -33,6 +32,7 @@ export function useVideoState() {
     if (videoRef.current) {
       videoRef.current.currentTime = time;
       setIsSeeking(true);
+      console.log("time", time);
       setCurrentTime(time);
       // Reset seeking state after a small delay
       setTimeout(() => setIsSeeking(false), 100);

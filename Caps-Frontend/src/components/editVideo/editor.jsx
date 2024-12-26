@@ -24,7 +24,7 @@ import useUserData from "@/hooks/useUserData";
 import { sidebarContext } from "@/app/layout";
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
-//import Slider from "@mui/material/Slider";
+
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 
 import toast from "react-hot-toast";
@@ -558,6 +558,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     //   videoRef.current.volume = newVolume;
     // }
   };
+
+  const handletimechange = (e) => {
+    const newtime = e.target.value;
+    console.log("newtime",newtime)
+    setCurrentTime(newtime);
+  };
   const [isLoading, setIsLoading] = useState(true);
   // const timelineControls = useTimelineControls(scrollContainerRef, {
   //   currentTime,
@@ -567,58 +573,58 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   //   setCurrentTime,
   // });
 
-  const currentTimeRef = useRef(null);
+  // const currentTimeRef = useRef(null);
 
-  // Use the existing hook for dragging
-  const { dragPosition, handleStart, isDragging } = useTimelineControls(
-    containerRef,
-    { currentTime, duration, pixelsPerSecond, setCurrentTime }
-  );
+  // // Use the existing hook for dragging
+  // const { dragPosition, handleStart, isDragging } = useTimelineControls(
+  //   containerRef,
+  //   { currentTime, duration, pixelsPerSecond, setCurrentTime }
+  // );
 
-  // Update currentTime on scroll (ignoring drag to avoid conflicts)
-  useEffect(() => {
-    function handleScroll() {
-      if (isDragging) return;
+  // // Update currentTime on scroll (ignoring drag to avoid conflicts)
+  // useEffect(() => {
+  //   function handleScroll() {
+  //     if (isDragging) return;
 
-      if (!containerRef.current) return;
-      const scrollLeft = containerRef.current.scrollLeft;
-      const timeValue = scrollLeft / pixelsPerSecond;
+  //     if (!containerRef.current) return;
+  //     const scrollLeft = containerRef.current.scrollLeft;
+  //     const timeValue = scrollLeft / pixelsPerSecond;
 
-      // Only update if within duration
-      if (timeValue >= 0 && timeValue <= duration) {
-        console.log(timeValue);
-        setCurrentTime(timeValue);
-      }
-    }
+  //     // Only update if within duration
+  //     if (timeValue >= 0 && timeValue <= duration) {
+  //       console.log(timeValue);
+  //       setCurrentTime(timeValue);
+  //     }
+  //   }
 
-    const el = containerRef.current;
-    el?.addEventListener("scroll", handleScroll, { passive: true });
+  //   const el = containerRef.current;
+  //   el?.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () => {
-      el?.removeEventListener("scroll", handleScroll);
-    };
-  }, [isDragging, duration, pixelsPerSecond, setCurrentTime]);
+  //   return () => {
+  //     el?.removeEventListener("scroll", handleScroll);
+  //   };
+  // }, [isDragging, duration, pixelsPerSecond, setCurrentTime]);
 
-  // Keep scroll in sync if currentTime changes externally
-  useEffect(() => {
-    if (!isDragging && containerRef.current) {
-      containerRef.current.scrollLeft = secondsToPixels(
-        currentTime,
-        pixelsPerSecond
-      );
-    }
-  }, [currentTime, isDragging, pixelsPerSecond]);
+  // // Keep scroll in sync if currentTime changes externally
+  // useEffect(() => {
+  //   if (!isDragging && containerRef.current) {
+  //     containerRef.current.scrollLeft = secondsToPixels(
+  //       currentTime,
+  //       pixelsPerSecond
+  //     );
+  //   }
+  // }, [currentTime, isDragging, pixelsPerSecond]);
 
-  const totalWidth = duration * pixelsPerSecond;
+  // const totalWidth = duration * pixelsPerSecond;
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (container) {
-      // Scroll the container to center the current time
-      const currentTimePosition = currentTime * pixelsPerSecond;
-      container.scrollLeft = currentTimePosition - container.clientWidth / 2;
-    }
-  }, [currentTime, pixelsPerSecond]);
+  // useEffect(() => {
+  //   const container = containerRef.current;
+  //   if (container) {
+  //     // Scroll the container to center the current time
+  //     const currentTimePosition = currentTime * pixelsPerSecond;
+  //     container.scrollLeft = currentTimePosition - container.clientWidth / 2;
+  //   }
+  // }, [currentTime, pixelsPerSecond]);
 
   return (
     <div>
@@ -891,7 +897,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
         <div className="flex justify-between md:pl-8 pl-0">
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col w-full max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
+          <div className="hidden md:flex flex-col md:w-[700px] w-full max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -964,6 +970,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </div> */}
 
             <div className="bg-white h-17 py-2">
+              <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9]"></div>
               <div className="flex justify-between items-center rounded-full py-2 px-6">
                 {addOptions.map((option, index) => (
                   <React.Fragment key={index}>
@@ -988,7 +995,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
           {/* videoPreivw */}
 
-          <div className="md:w-[800px] w-full flex flex-col my-[10px] md:gap-1 gap-3">
+          <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-1 gap-3">
             <div className="hidden md:flex  items-center justify-center">
               <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
@@ -1072,7 +1079,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </div>
 
             {/* controls */}
-            <div className="relative  bg-[#FFFFFF] md:pt-3 md:pl-6 pl-[14px] md:pr-0 pr-[14px] ">
+            <div className="relative h-full  bg-[#ffffff] md:pt-3 md:pl-6 pl-[14px] md:pr-0 pr-[14px] ">
               {/* <div className="w-full flex items-center mt-4">
                 <input
                   type="range"
@@ -1106,6 +1113,40 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   }}
                 />
               </div> */}
+              <div className="w-full p-2">
+                <Slider
+                  value={currentTime}
+                  onChange={handletimechange}
+                  min={0}
+                  max={duration}
+                  step={0.1}
+                  aria-labelledby="volume-slider"
+                  sx={{
+                    color: "#000000",
+                    height: 20,
+                    border: "none",
+                    "& .MuiSlider-track": {
+                      background: "#000000",
+                      border: "none",
+                    },
+                    "& .MuiSlider-thumb": {
+                      height: 28,
+                      width: 28,
+                      backgroundColor: "#000000",
+                      border: "4px solid white",
+                      "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
+                        boxShadow: "inherit",
+                      },
+                      "&::before": {
+                        display: "none",
+                      },
+                    },
+                    "& .MuiSlider-rail": {
+                      backgroundColor: "#d3d3d3",
+                    },
+                  }}
+                />
+              </div>
               <div className="flex items-center justify-between gap-10 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">
@@ -1295,7 +1336,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   }}
                 />
               </div> */}
-              <TimelineComponent
+              {/* <TimelineComponent
                 captions={captions}
                 currentTime={currentTime}
                 duration={duration}
@@ -1303,7 +1344,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 setCurrentTime={setCurrentTime}
                 inputVideo={inputVideo}
                 isPlaying={isPlaying}
-              />
+              /> */}
             </div>
           </div>
         </div>
@@ -1364,9 +1405,13 @@ const TimelineComponent = ({
   useEffect(() => {
     const scrollContainer = scrollRef.current;
     if (scrollContainer && containerWidth > 0) {
-      const markerPosition = currentTime * pixelsPerSecond;
+      const markerPosition = currentTime * pixelsPerSecond * 2;
       const timelineWidth = duration * pixelsPerSecond;
-
+      console.log(
+        "markerPosition  timelineWidth",
+        markerPosition,
+        timelineWidth
+      );
       let scrollLeft = 0;
 
       if (timelineWidth <= containerWidth) {
@@ -1382,7 +1427,7 @@ const TimelineComponent = ({
         const maxScrollLeft = timelineWidth - containerWidth;
         scrollLeft = Math.min(Math.max(scrollLeft, 0), maxScrollLeft);
       }
-
+      // console.log("scrollLeft", scrollLeft);
       // Scroll the container smoothly
       scrollContainer.scrollTo({
         left: scrollLeft,
@@ -1409,6 +1454,10 @@ const TimelineComponent = ({
   if (timelineWidth <= containerWidth) {
     timelineStyle.margin = "0 auto";
   }
+  const markerRef = useRef(null);
+
+  // Generate an array of numbers from 0 to duration
+  const numbers = Array.from({ length: duration + 1 }, (_, i) => i);
 
   return (
     <div className="relative w-full h-[150px] overflow-hidden">
@@ -1422,7 +1471,7 @@ const TimelineComponent = ({
           style={{ width: `${containerWidth / 2}px` }}
           className="flex-shrink-0"
         />
-        <div style={timelineStyle} className="flex flex-col">
+        <div style={timelineStyle} className="flex flex-col left-1/2">
           {/* Timeline content goes here */}
           <CaptionTrack
             captions={captions}

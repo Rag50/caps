@@ -35,7 +35,7 @@ const useTimelineControls = (containerRef, {
     // Only update if change is significant
     if (Math.abs(time - lastTimeRef.current) > 0.05) {
       setDragPosition(x);
-     
+      console.log("time",time)
       setCurrentTime(time);
       lastTimeRef.current = time;
     }

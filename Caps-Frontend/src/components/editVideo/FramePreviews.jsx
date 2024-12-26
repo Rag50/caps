@@ -59,7 +59,7 @@ function FramePreviews({
   useEffect(() => {
     if (videoSrc) {
       setIsLoading(true);
-      const frameCount = Math.max(15, (captionlength/3)*2);
+      const frameCount = Math.max(15, captionlength);
       extractFrames(videoSrc, frameCount).then((frameUrls) => {
         setIsLoading(false);
         setFrames(
@@ -95,7 +95,7 @@ function FramePreviews({
 
   return (
     <div
-     // ref={containerRef}
+      // ref={containerRef}
       className={``}
       style={{ height: `${frameHeight}px` }}
       // onMouseDown={handleStart}
