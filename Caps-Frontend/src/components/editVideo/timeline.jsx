@@ -1,84 +1,47 @@
-import React, { useRef, useEffect } from "react";
-import {
-  formatTimestamp,
-  pixelsToSeconds,
-  secondsToPixels,
-} from "../../utils/time";
+import React, { useContext, useEffect, useState, useRef } from "react";
 
-function Timeline({ duration, currentTime, onSeek, pixelsPerSecond = 10 }) {
-  const canvasRef = useRef(null);
+
+function Timeline({ duration, currentTime, pixelsPerSecond }) {
   const containerRef = useRef(null);
-  const width = Math.max(duration * pixelsPerSecond, 2000);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    // Debugging
-    console.log("Duration:", duration);
-    console.log("Pixels per second:", pixelsPerSecond);
-    console.log("Canvas width:", width);
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Draw timeline ruler
-    ctx.strokeStyle = "#4B5563";
-    ctx.fillStyle = "#9CA3AF";
-    ctx.textAlign = "center";
-    ctx.font = "10px Inter";
-
-    for (let i = 0; i <= duration; i++) {
-      const x = i * pixelsPerSecond;
-      const height = i % 5 === 0 ? 15 : 10;
-
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
-      ctx.stroke();
-
-      if (i % 5 === 0) {
-        ctx.fillText(formatTimestamp(i), x, 25);
-      }
+    if (containerRef.current) {
+      const scrollPosition =
+        (currentTime / duration) * (pixelsPerSecond * duration) -
+        containerRef.current.clientWidth / 2;
+      containerRef.current.scrollLeft = Math.max(scrollPosition, 0);
     }
-  }, [duration, pixelsPerSecond]);
-
-  const handleTimelineClick = (e) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left + containerRef.current.scrollLeft;
-    const time = pixelsToSeconds(x, pixelsPerSecond);
-    if (time >= 0 && time <= duration) {
-      onSeek(time);
-    }
-  };
+  }, [currentTime, duration, pixelsPerSecond]);
 
   return (
-    <div
-      className="relative w-full overflow-x-hidden bg-gray"
-      ref={containerRef}
-    >
+    <div ref={containerRef} className="relative w-full overflow-x-auto">
       <div
         className="relative"
-        style={{ width: `${width}px` }}
-        ref={containerRef}
+        style={{ width: `${pixelsPerSecond * duration}px`, height: "50px" }}
       >
-        <canvas
-          ref={canvasRef}
-          width={width}
-          height={30}
-          className="block w-full"
-          onClick={handleTimelineClick}
-        />
         <div
-          className="absolute top-0 w-0.5 h-full bg-black  pointer-events-none"
-          style={{ left: `${secondsToPixels(currentTime, pixelsPerSecond)}px` }}
+          className="absolute top-0 w-1 h-full bg-black"
+          style={{ left: "50%", transform: "translateX(-50%)" }}
         />
+        {Array.from({ length: Math.ceil(duration) }).map((_, index) => (
+          <div
+            key={index}
+            className="absolute top-0 h-full"
+            style={{
+              left: `${index * pixelsPerSecond}px`,
+              width: `${pixelsPerSecond}px`,
+              borderLeft: "1px solid #ddd",
+            }}
+          >
+            <span className="text-xs absolute -bottom-3 left-1/2 transform -translate-x-1/2">
+              {index}s
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
-export default Timeline;
+
+export default Timeline;  

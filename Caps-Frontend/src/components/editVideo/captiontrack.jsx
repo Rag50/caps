@@ -25,7 +25,18 @@ function CaptionTrack({
   });
 
   const { dragPosition, handleStart } = timelineControls;
-
+  const [videopresent, setvideopresent] = useState(0);
+  useEffect(() => {
+    setvideopresent((currentTime / duration) * 100);
+  }, [currentTime]);
+  useEffect(() => {
+    if (containerRef.current) {
+      const scrollPosition =
+        (videopresent / 100) *
+        (containerRef.current.scrollWidth - containerRef.current.clientWidth);
+      containerRef.current.scrollLeft = scrollPosition;
+    }
+  }, [videopresent]);
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -61,64 +72,11 @@ function CaptionTrack({
     return ctx.measureText(text).width;
   };
 
-  // const handleStart = (e) => {
-  //   setIsDragging(true);
-  //   e.preventDefault();
-  // };
-
-  // const handleMove = (e) => {
-  //   if (!isDragging || !containerRef.current) return;
-
-  //   const rect = containerRef.current.getBoundingClientRect();
-  //   const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  //   const x = clientX - rect.left + containerRef.current.scrollLeft;
-
-  //   const time = Math.max(0, Math.min(x / pixelsPerSecond, duration));
-
-  //   // Throttle the update
-  //   if (Math.abs(time - lastTime) > 0.05) { // Only update if the change is significant
-  //     setDragPosition(x);
-  //     setCurrentTime(time);
-  //     onSeek(time);
-  //     setLastTime(time);
-  //   }
-  // };
-
-  // const handleEnd = () => {
-  //   setIsDragging(false);
-  // };
-
-  // useEffect(() => {
-  //   const handleMouseMove = (e) => {
-  //     requestAnimationFrame(() => handleMove(e)); // Use requestAnimationFrame for smoother updates
-  //   };
-
-  //   if (isDragging) {
-  //     window.addEventListener("mousemove", handleMouseMove);
-  //     window.addEventListener("mouseup", handleEnd);
-  //     window.addEventListener("touchmove", handleMouseMove, { passive: false });
-  //     window.addEventListener("touchend", handleEnd);
-  //   } else {
-  //     window.removeEventListener("mousemove", handleMouseMove);
-  //     window.removeEventListener("mouseup", handleEnd);
-  //     window.removeEventListener("touchmove", handleMouseMove);
-  //     window.removeEventListener("touchend", handleEnd);
-  //   }
-
-  //   return () => {
-  //     window.removeEventListener("mousemove", handleMouseMove);
-  //     window.removeEventListener("mouseup", handleEnd);
-  //     window.removeEventListener("touchmove", handleMouseMove);
-  //     window.removeEventListener("touchend", handleEnd);
-  //   };
-  // }, [isDragging]);
-
-  // useEffect(() => {
-  //   setDragPosition(secondsToPixels(currentTime, pixelsPerSecond));
-  // }, [currentTime, pixelsPerSecond]);
-
   return (
-    <div className="relative w-full overflow-x-hidden  p-3" ref={containerRef}>
+    <div
+      className="w-full  p-3"
+      //ref={containerRef}
+    >
       <div className="relative w-full" style={{ height: "40px" }}>
         {captions.map((caption) => {
           const textWidth = measureTextWidth(caption.value);
@@ -148,7 +106,7 @@ function CaptionTrack({
           );
         })}
       </div>
-      <div
+      {/* <div
         className="absolute top-0 w-1 h-full bg-black pointer-events-none"
         style={{ left: `${dragPosition + 5}px` }}
         onMouseDown={handleStart}
@@ -166,7 +124,7 @@ function CaptionTrack({
           width={30}
           height={30}
         />
-      </div>
+      </div> */}
     </div>
   );
 }

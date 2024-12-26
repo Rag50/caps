@@ -19,7 +19,7 @@ function FramePreviews({
     currentTime,
     duration,
     pixelsPerSecond,
-    
+
     setCurrentTime,
   });
 
@@ -59,7 +59,7 @@ function FramePreviews({
   useEffect(() => {
     if (videoSrc) {
       setIsLoading(true);
-      const frameCount = Math.max(10, captionlength);
+      const frameCount = Math.max(15, (captionlength/3)*2);
       extractFrames(videoSrc, frameCount).then((frameUrls) => {
         setIsLoading(false);
         setFrames(
@@ -87,11 +87,19 @@ function FramePreviews({
         />
       ));
   };
+  const [videopresent, setvideopresent] = useState(0);
+  useEffect(() => {
+    setvideopresent((currentTime / duration) * 100);
+  }, [currentTime]);
+  //console.log(videopresent);
+
   return (
     <div
-      ref={containerRef}
-      className="relative overflow-x-auto"
+     // ref={containerRef}
+      className={``}
       style={{ height: `${frameHeight}px` }}
+      // onMouseDown={handleStart}
+      //   onTouchStart={handleStart}
     >
       <div
         className="flex"
@@ -122,12 +130,12 @@ function FramePreviews({
               </div>
             ))}
       </div>
-      <div
+      {/* <div
         className="absolute top-0 w-1 h-full bg-black cursor-pointer"
         style={{ left: `${dragPosition + 5}px` }}
         onMouseDown={handleStart}
         onTouchStart={handleStart}
-      />
+      /> */}
     </div>
   );
 }

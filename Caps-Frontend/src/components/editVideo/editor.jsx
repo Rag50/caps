@@ -53,6 +53,7 @@ import { Play, Pause, Volume1 } from "lucide-react";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
 import useTimelineControls from "../../hooks/useTimelineControls";
+import Timeline from "./timeline";
 const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [captions, setCaptions] = useState(transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
@@ -61,8 +62,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const {
     currentTime,
     setCurrentTime,
-    play,
-    pause,
     isPlaying,
     setIsPlaying,
     seek,
@@ -232,13 +231,13 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       return updatedCaptions;
     });
   };
-  console.log(captionSounds);
+  // console.log(captionSounds);
   useEffect(() => {
     // Check if currentTime matches any timestamp and play the associated sound
     const soundToPlay = captionSounds.find(
       (item) => Math.abs(item.timestamp - currentTime) < 0.5
     ); // Allowing a small tolerance
-    if (soundToPlay ) {
+    if (soundToPlay) {
       setLastPlayedTimestamp(soundToPlay.timestamp);
       playSound(soundToPlay.file);
       console.log("first", soundToPlay.file);
@@ -587,6 +586,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
       // Only update if within duration
       if (timeValue >= 0 && timeValue <= duration) {
+        console.log(timeValue);
         setCurrentTime(timeValue);
       }
     }
@@ -1261,7 +1261,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 </div>
               </div>
 
-              <div className="bg-white ">
+              {/* <div className="bg-white ">
                 <div className="overflow-x-hidden " ref={scrollContainerRef}>
                   <div
                     className="bg-transperant "
@@ -1294,7 +1294,16 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     pointerEvents: "none",
                   }}
                 />
-              </div>
+              </div> */}
+              <TimelineComponent
+                captions={captions}
+                currentTime={currentTime}
+                duration={duration}
+                pixelsPerSecond={pixelsPerSecond}
+                setCurrentTime={setCurrentTime}
+                inputVideo={inputVideo}
+                isPlaying={isPlaying}
+              />
             </div>
           </div>
         </div>
@@ -1306,37 +1315,138 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 export default Player;
 const addOptions = ["Captions", "Style"];
 const addoptionsStyle = ["Position", "Font Size"];
-const Popup = ({
-  title,
-  description,
-  children,
-  show,
-  onClose,
-  icon,
-  className = "",
+
+const TimelineComponent = ({
+  captions,
+  setCurrentTime,
+  currentTime,
+  duration,
+  pixelsPerSecond,
+  inputVideo,
+  isPlaying,
 }) => {
-  if (!show) return null;
+  const scrollRef = useRef(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+
+  // Update container width on mount and when the window resizes
+  useEffect(() => {
+    const scrollContainer = scrollRef.current;
+
+    const updateContainerWidth = () => {
+      if (scrollContainer) {
+        setContainerWidth(scrollContainer.clientWidth);
+      }
+    };
+
+    updateContainerWidth();
+
+    window.addEventListener("resize", updateContainerWidth);
+
+    return () => {
+      window.removeEventListener("resize", updateContainerWidth);
+    };
+  }, []);
+
+  // Effect to update container width on mount and on window resize
+  useEffect(() => {
+    const handleResize = () => {
+      if (scrollRef.current) {
+        setContainerWidth(scrollRef.current.offsetWidth);
+      }
+    };
+
+    handleResize(); // Set initial width
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Scroll the timeline to keep the marker aligned with currentTime
+  useEffect(() => {
+    const scrollContainer = scrollRef.current;
+    if (scrollContainer && containerWidth > 0) {
+      const markerPosition = currentTime * pixelsPerSecond;
+      const timelineWidth = duration * pixelsPerSecond;
+
+      let scrollLeft = 0;
+
+      if (timelineWidth <= containerWidth) {
+        // Timeline is shorter than container width
+        // No need to scroll; center the timeline if you prefer
+        scrollLeft = 0;
+      } else {
+        // Timeline is wider than container width
+        // Scroll so that the marker is centered
+        scrollLeft = markerPosition - containerWidth / 2;
+
+        // Ensure scrollLeft is within scrollable bounds
+        const maxScrollLeft = timelineWidth - containerWidth;
+        scrollLeft = Math.min(Math.max(scrollLeft, 0), maxScrollLeft);
+      }
+
+      // Scroll the container smoothly
+      scrollContainer.scrollTo({
+        left: scrollLeft,
+        behavior: "smooth",
+      });
+    }
+  }, [currentTime, duration, pixelsPerSecond, containerWidth]);
+  // Handle manual scroll
+
+  const timelineWidth = duration * pixelsPerSecond;
+
+  // Style for the timeline bar
+  const timelineStyle = {
+    position: "relative",
+    width: timelineWidth,
+    height: "150px",
+  };
+
+  if (timelineWidth <= containerWidth) {
+    timelineStyle.margin = "0 auto";
+  }
+
+  // Center the timeline if it's shorter than the container
+  if (timelineWidth <= containerWidth) {
+    timelineStyle.margin = "0 auto";
+  }
 
   return (
-    <div className="flex justify-center items-center fixed inset-0 w-full h-full z-50">
-      <div className="absolute inset-0 bg-black bg-opacity-50 z-40" />
+    <div className="relative w-full h-[150px] overflow-hidden">
+      {/* Scrollable timeline container */}
       <div
-        className={`relative rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 ${className}`}
+        style={{ overflowX: "auto" }}
+        ref={scrollRef}
+        className=" bg-transperant"
       >
-        <div className="flex justify-between items-center">
-          {icon && <Image src={icon} width={22} height={22} />}
-          {title && <h1 className="text-[20px] font-semibold ml-2">{title}</h1>}
-          <button onClick={onClose} className="ml-auto">
-            <IoClose className="w-[33px] h-[33px]" />
-          </button>
-        </div>
-        {description && (
-          <p className="text-sm mt-2 mb-4 text-gray-600 dark:text-[#DEDEE0]">
-            {description}
-          </p>
-        )}
-        <div>{children}</div>
+        <div
+          style={{ width: `${containerWidth / 2}px` }}
+          className="flex-shrink-0"
+        />
+        <div style={timelineStyle} className="flex flex-col">
+          {/* Timeline content goes here */}
+          <CaptionTrack
+            captions={captions}
+            currentTime={currentTime}
+            duration={duration}
+            pixelsPerSecond={pixelsPerSecond}
+            setCurrentTime={setCurrentTime}
+          />
+          <FramePreviews
+            videoSrc={inputVideo}
+            duration={duration}
+            currentTime={currentTime}
+            setCurrentTime={setCurrentTime}
+            pixelsPerSecond={pixelsPerSecond}
+            captionlength={captions.length}
+          />{" "}
+          <div
+            style={{ width: `${containerWidth / 2}px` }}
+            className="flex-shrink-0"
+          />
+        </div>{" "}
       </div>
+      {/* Fixed marker */}
+      <div className="pointer-events-none absolute top-0 left-1/2 w-[2px] -translate-x-1/2 h-full bg-black" />
     </div>
   );
 };

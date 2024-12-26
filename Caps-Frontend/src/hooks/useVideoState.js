@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback } from "react";
 
 export function useVideoState() {
-  const [currentTime, setCurrentTime] = useState(0.2);
+  const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(1); // Default volume is 1 (100%)

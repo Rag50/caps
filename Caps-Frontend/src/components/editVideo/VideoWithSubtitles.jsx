@@ -48,7 +48,7 @@ const VideoWithSubtitles = ({
   }
 
   const handleProgress = ({ playedSeconds }) => {
-   setCurrentTime(playedSeconds);
+   //setCurrentTime(playedSeconds);
     // if (!isDragging) {
       // console.log("playedSeconds",playedSeconds)
       updateCurrentSubtitle(playedSeconds);
@@ -57,12 +57,12 @@ const VideoWithSubtitles = ({
 
   useEffect(() => {
     //console.log("before Seeking to:", currentTime);
-    if ( videoRef.current && !isPlaying) {
+    if ( videoRef.current && !isPlaying ) {
       try {
-        //console.log("Seeking to:", currentTime);
+        console.log("Seeking to:", currentTime);
         videoRef.current.seekTo(currentTime, "seconds");
       } catch (error) {
-       // console.error("Error seeking video:", error);
+       console.error("Error seeking video:", error);
       }
     }
   }, [currentTime, isPlaying]);
