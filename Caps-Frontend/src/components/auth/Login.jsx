@@ -140,11 +140,11 @@ export default function Login({ type, api }) {
 
       checkUser();
 
-      //await signInWithCustomToken(auth, customToken);
+      await signInWithCustomToken(auth, customToken);
     } catch (error) {
       console.log("Invalid code. Please try again.");
     }
-    //router.push("/upload-video"); // Navigate to the upload video page
+    router.push("/upload-video"); // Navigate to the upload video page
   };
 
   function isGmail(email) {
@@ -161,10 +161,9 @@ export default function Login({ type, api }) {
     if (!querySnapshot.empty) {
       console.log("User exists in the database but is not signed in.");
       let val = isGmail(email);
-      // if (val) {
-      //   alert("OFF");
-      // }
-      setisPreviouslyLoggedIn(true);
+      if (val) {
+        setisPreviouslyLoggedIn(true);
+      }
     } else {
       const userDoc = await setDoc(doc(db, "users", email), {
         name: email.split("@")[0],
@@ -257,11 +256,10 @@ export default function Login({ type, api }) {
                 {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
                 <button
                   onClick={handleEmailLogin}
-                  className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${
-                    isLoading
-                      ? "opacity-50 pointer-events-none"
-                      : "hover:opacity-80"
-                  }`}
+                  className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${isLoading
+                    ? "opacity-50 pointer-events-none"
+                    : "hover:opacity-80"
+                    }`}
                   disabled={isLoading}
                 >
                   {isLoading ? "Sending..." : "Send Verification Code"}
@@ -383,9 +381,8 @@ const OTPComponent = ({ onVerify, resendOTP, email }) => {
         </div>
         <button
           onClick={handleVerify}
-          className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${
-            isLoading ? "opacity-50 pointer-events-none" : "hover:opacity-80"
-          }`}
+          className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${isLoading ? "opacity-50 pointer-events-none" : "hover:opacity-80"
+            }`}
           disabled={isLoading}
         >
           {isLoading ? "Verifying..." : "Submit"}
