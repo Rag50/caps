@@ -1,6 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import ReactPlayer from "react-player";
-import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
+import { useIsMobile } from "@/hooks/useMediaQuery";
+import planData from "../../data/planData";
+import Plan from "../pricing/PricingPlan";
+import { Close } from "@mui/icons-material";
+import SubtitleText from "./common/subtitletext";
 
 const VideoWithSubtitles = ({
   videoUrl,
@@ -8,17 +12,30 @@ const VideoWithSubtitles = ({
   selectedfontcolor,
   captions,
   position,
+  setPosition,
   fontsize,
   onProgress,
   videoResolution,
+  setDuration,
+  setIsPlaying,
+  isPlaying,
+  volume,
+  setVolume,
+  currentTime,
+  setCurrentTime,
+  onLoadedMetadata,
+  seek,
+  setFontsize,
+  setYPosition,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
-  const playerRef = useRef(null);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [isDraggingSubtitle, setIsDraggingSubtitle] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const isMobile = useIsMobile();
-  const isTablet = useIsTablet();
-  const [playing, setPlaying] = useState(false);
-  const [progressbar, setProgressbar] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
+  const [isInternalSeeking, setIsInternalSeeking] = useState(false);
+  const videoRef = useRef(null);
 
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
@@ -32,78 +49,185 @@ const VideoWithSubtitles = ({
   }
 
   const handleProgress = ({ playedSeconds }) => {
+    setCurrentTime(playedSeconds);
+    // if (!isDragging) {
+    // console.log("playedSeconds",playedSeconds)
     updateCurrentSubtitle(playedSeconds);
+    // }
   };
 
+  useEffect(() => {
+    console.log("before Seeking to:", currentTime);
+    if (videoRef.current && !isPlaying) {
+      try {
+        console.log("Seeking to:", currentTime);
+        videoRef.current.seekTo(currentTime, "seconds");
+      } catch (error) {
+        console.error("Error seeking video:", error);
+      }
+    }
+  }, [currentTime, isPlaying]);
+
   const updateCurrentSubtitle = (playedSeconds) => {
-    if (!captions.length) return;
-    const duration = playerRef.current ? playerRef.current.getDuration() : 1;
-    setProgressbar((playedSeconds / duration) * 100);
+    if (!captions.length || isInternalSeeking) return;
+
     setCurrentTime(playedSeconds);
     const current = captions.find(
       (sub) =>
         playedSeconds >= formatTimeToSeconds(sub.timeStart) &&
         playedSeconds <= formatTimeToSeconds(sub.timeEnd)
     );
-    onProgress(playedSeconds);
+    onProgress?.(playedSeconds);
     setCurrentSubtitle(current ? current.value : "");
   };
 
-  useEffect(() => {
-    const currentTime = playerRef.current
-      ? playerRef.current.getCurrentTime()
-      : 0;
-    updateCurrentSubtitle(currentTime);
-  }, [captions]);
-
-  const handleSeek = () => {
-    setPlaying(true);
-  };
-
-  // Parse videoResolution to calculate width and height
   const calculateDimensions = () => {
-    const [widthRatio, heightRatio] = videoResolution
-      .split(":")
-      .map(Number);
-    let width = isMobile ? 264 : 320; // Set default width for mobile and desktop
-    let height = (width * heightRatio) / widthRatio; // Calculate height based on aspect ratio
-    return { width, height };
+    const resolutions = {
+      "9:16": {
+        mobile: { width: 222, height: 396 },
+        desktop: { width: 257, height: 420 },
+      },
+      "1:1": {
+        mobile: { width: 324, height: 324 },
+        desktop: { width: 401, height: 401 },
+      },
+      "16:9": {
+        mobile: { width: 340, height: 191.25 },
+        desktop: { width: 640, height: 360.69 },
+      },
+    };
+
+    const defaultWidth = isMobile ? 324 : 257;
+
+    if (resolutions[videoResolution]) {
+      return isMobile
+        ? resolutions[videoResolution].mobile
+        : resolutions[videoResolution].desktop;
+    }
+
+    const [widthRatio, heightRatio] = videoResolution.split(":").map(Number);
+    const height = (defaultWidth * heightRatio) / widthRatio;
+
+    return { width: defaultWidth, height };
   };
 
   const { width, height } = calculateDimensions();
+  //const videoWidth = 1280; // Width of the video in the ffmpeg command
+  const videoHeight = 1280; // Height of the video in the ffmpeg command
 
+  useEffect(() => {
+    setYPosition((position / height) * videoHeight);
+  }, [position]);
+
+  
   return (
-    <div style={{ position: "relative" }}>
-      <div className="rounded-md">
-        <ReactPlayer
-          className="rounded-[18px] overflow-hidden "
-          url={videoUrl}
-          controls={true}
-          playing={playing}
-          ref={playerRef}
-          onProgress={handleProgress}
-          width={`${width}px`}
-          height={`${height}px`}
-          progressInterval={10}
-          onSeek={handleSeek}
-          style={{ objectFit: "cover" }}
-        />
-      </div>
+    <div
+      style={{
+        position: "relative",
+      }}
+    >
+      <ReactPlayer
+        className="overflow-hidden"
+        url={videoUrl}
+        controls={false}
+        playing={isPlaying}
+        ref={videoRef}
+        volume={volume}
+        onProgress={handleProgress}
+        width={`${width}px`}
+        height={`${height}px`}
+        progressInterval={10}
+        onDuration={(duration) => setDuration(duration)}
+        playsInline={true}
+        config={{
+          file: {
+            attributes: {
+              style: {
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+              },
+            },
+            forceVideo: true,
+          },
+        }}
+      />
+      {/* watermark */}
       <div
         style={{
-          ...style,
           position: "absolute",
-          bottom: position.y,
-          fontSize: fontsize,
-          color: selectedfontcolor || style.color,
-          left: "50%",
-          transform: "translateX(-50%)",
-          textAlign: "center",
-          padding: "0 10px",
+          top: "50px",
+          right: "25px",
+          zIndex: 2,
+          cursor: "pointer",
         }}
+        onClick={() => setIsPopupOpen(true)}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
-        {currentSubtitle}
+        <div className="border-transparent border-2 hover:border-[#96FF02]">
+          <img
+            src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
+            alt="Logo"
+            style={{ width: "70px", height: "30px" }}
+          />
+        </div>
+        {isHovered && (
+          <div className="text-[#96FF02] text-[8px]">Remove Watermark</div>
+        )}
       </div>
+
+      {/* Subtitle Overlay */}
+      <SubtitleText
+        style={style}
+        position={position}
+        setPosition={setPosition}
+        fontsize={fontsize}
+        setFontsize={setFontsize}
+        selectedfontcolor={selectedfontcolor}
+        isDraggingSubtitle={isDraggingSubtitle}
+        currentSubtitle={currentSubtitle}
+        videoHeight={height}
+        videoWidth={width}
+        setYPosition={setYPosition}
+      />
+
+      {/* Popup */}
+      {isPopupOpen && (
+        <div className="fixed inset-0 z-50 flex flex-col gap-3 items-center justify-center bg-black/50 p-4">
+          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
+            <div className="">
+              <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold">
+                Go premium and say goodbye to watermarks
+              </div>
+              <Plan plandata={planData} />
+            </div>
+          </div>
+          <div
+            className="w-[102px] h-[45px] bg-black rounded-[6px] text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
+            onClick={() => setIsPopupOpen(false)}
+          >
+            Close
+            <Close className="pt-1" />
+          </div>
+        </div>
+      )}
+
+      {/* Popup Overlay */}
+      {isPopupOpen && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            zIndex: 9,
+          }}
+          onClick={() => setIsPopupOpen(false)}
+        ></div>
+      )}
     </div>
   );
 };

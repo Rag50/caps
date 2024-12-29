@@ -10,10 +10,6 @@ import logo from "../../assets/logo.svg";
 import logoDark from "../../assets/logo-dark.svg";
 import logo1 from "../../assets/logo1.png";
 import logoutArrow from "../../assets/icon/logoutArrow.png";
-import Sun from "../../assets/Frame-1.svg";
-import Moon from "../../assets/Frame-3.svg";
-import SunF from "../../assets/Frame-1-fade.svg";
-import MoonF from "../../assets/Frame-3-fade.svg";
 import { IoMenu } from "../common/Icons";
 import { sidebarContext } from "../../app/layout";
 import Link from "next/link";
@@ -32,15 +28,22 @@ import {
   getAuth,
 } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
-
+import { ExportContext } from "../../context/exportContext";
 import MobileNavbar from "./MobileNavbar";
 
 const auth = getAuth(app);
 
 export default function Navbar() {
-  const { systemTheme, theme, setTheme } = useTheme();
+  const { theme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
+  const { handleExportFunction } = useContext(ExportContext);
+
+  const handleExportButtonClick = () => {
+    if (handleExportFunction) {
+      handleExportFunction(false);
+    }
+  };
   // const { setOpen, loggedIn, setLoggedIn, user, video } =
   //   useContext(sidebarContext);
   const { loggedIn, user } = useContext(sidebarContext);
@@ -51,6 +54,7 @@ export default function Navbar() {
   }, [pathname]);
 
   const { userData, loading, error } = useUserData(user?.uid);
+
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
@@ -62,6 +66,13 @@ export default function Navbar() {
       return;
     }
   }, []);
+
+  // const handleExportClick = () => {
+  //   if (handleExportFunction) {
+  //     handleExportFunction(false);
+  //   }
+  // };
+
   // console.log("userData", userData);
 
   // Initialize video state with a default value
@@ -105,7 +116,7 @@ export default function Navbar() {
 
   const homepath = pathname === "/";
   const UploadvideoPath = pathname === "/upload-video";
-  const editVideoPath = pathname === "edit-video";
+  const editVideoPath = pathname === "/edit-video";
   const isHomePage = pathname === "/";
 
   // useEffect(() => {
@@ -169,10 +180,10 @@ export default function Navbar() {
             {loggedIn ? (
               <>
                 <Link
-                  href="/projects"
+                  href="/workspace/projects"
                   className="text-secondary dark:text-[#EDEDED]"
                 >
-                  My Projects
+                  Workspace
                 </Link>
                 <Link
                   href="/feedback"
@@ -424,12 +435,28 @@ export default function Navbar() {
               >
                 <IoMenu />
               </button>
-              <Link
-                href="/upload-video"
-                className=" py-2 px-4 rounded-full text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 font-medium"
-              >
-                Upload new
-              </Link>
+
+              <div className="flex gap-3">
+                <Link
+                  href="/upload-video"
+                  className=" py-2 px-4 rounded-[8px] text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 font-medium"
+                >
+                  Upload new
+                </Link>
+                <div className="flex gap-2 py-2 px-4 rounded-[8px] text-white bg-[#1D1C20]  font-medium">
+                  <Image
+                    width={18}
+                    height={18}
+                    src={
+                      "https://capsaistore.blob.core.windows.net/capsaiassets/icons/exporticon.png"
+                    }
+                    alt="Image"
+                    className="w-[18px] h-[18px] mt-1"
+                    onClick={handleExportButtonClick}
+                  />{" "}
+                  Export
+                </div>
+              </div>
             </>
           ) : (
             <>

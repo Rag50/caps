@@ -1,6 +1,6 @@
 
 const page = () => {
-    return <div>referEarn</div>;
+    return <div className="text-center">Comming soon.....</div>;
   };
   
   export default page;

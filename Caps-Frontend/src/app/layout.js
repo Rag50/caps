@@ -4,14 +4,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SessionProvider, useSession } from "next-auth/react";
 import Navbar from "../components/common/Navbar";
-import Adpopup from "../components/common/adpopup";
 import { createContext, useCallback, useEffect, useState } from "react";
-import Button from "../components/common/Button";
 import { useRouter, usePathname } from "next/navigation";
-// import UploadVideoButton from "../components/UploadVideoButton";
-import Link from "next/link";
-import logoMenu from "../assets/common/logo_menu.png";
-import Image from "next/image";
 import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
 import { app } from "../utils/firebaseConfig";
 import { Toaster } from "react-hot-toast";
@@ -22,9 +16,9 @@ import SidebarMenu from "../components/common/SidebarMenu";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
 import { VideoProvider } from "../context/videoContext";
+import { ExportProvider } from "../context/exportContext";
 const inter = Inter({ subsets: ["latin"] });
 
-// Removed Export For Using State
 const metadata = {
   title: "Caps AI",
   description: "Free AI Subtitle Generator",
@@ -125,7 +119,7 @@ export default function RootLayout({ children, pageProps }) {
 
         if (!redirected && pathname === "/") {
           sessionStorage.setItem("redirected", "true");
-          router.push("/projects");
+          router.push("/workspace/projects");
         }
       } else {
         setLoggedIn(false);
@@ -159,7 +153,7 @@ export default function RootLayout({ children, pageProps }) {
   useEffect(() => {
     if (loggedIn && window.location.hostname === "capsai.co") {
       // Redirect logged-in users to app.capsai.co
-      router.push(`https://app.capsai.co/projects`);
+      router.push(`https://app.capsai.co/workspace/projects`);
     } else if (!loggedIn && window.location.hostname === "app.capsai.co") {
       // Redirect logged-out users to capsai.co
       router.push(`https://capsai.co`);
@@ -169,6 +163,7 @@ export default function RootLayout({ children, pageProps }) {
   const hideNavbarRoutes = [
     "/projects",
     "/workspace",
+    "/edit-video",
     "/workspace/projects",
     "/workspace/help",
     "/workspace/pricing",
@@ -177,6 +172,8 @@ export default function RootLayout({ children, pageProps }) {
   ]; // Updated to /projects
   // console.log("router.pathname", pathname);
   const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
+  // Add this state/function for export handling
+  const [handleExportFunction, setHandleExportFunction] = useState(null);
 
   return (
     <html lang="en">
@@ -216,48 +213,50 @@ export default function RootLayout({ children, pageProps }) {
         key={refresh}
       >
         <div className="animation-container"></div>
-        <VideoProvider>
-          <ThemeProvider attribute="class" defaultTheme="light">
-            <SessionProvider session={pageProps?.session}>
-              <sidebarContext.Provider
-                value={{
-                  open,
-                  setOpen,
-                  loggedIn,
-                  setLoggedIn,
-                  user,
-                  video,
-                  setVideo,
-                }}
-              >
-                {" "}
-                <Toaster />
-                {open && (
-                  <div
-                    className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
-                    onClick={() => setOpen(false)}
-                  ></div>
-                )}
-                <SidebarMenu
-                  open={open}
-                  setOpen={setOpen}
-                  loggedIn={loggedIn}
-                  userData={userData}
-                  theme={theme}
-                  handleLogout={handleLogout}
-                  router={router}
-                />
-                {/* {loggedIn ? <Adpopup /> : <div></div>} */}
-                {!shouldHideNavbar && <Navbar />}
-                {/* <Navbar /> */}
-                <div className="">
-                  <div className="w-full h-1px bg-[#29292B]"></div>
-                </div>
-                {children}
-              </sidebarContext.Provider>
-            </SessionProvider>
-          </ThemeProvider>{" "}
-        </VideoProvider>
+        <ExportProvider>
+          <VideoProvider>
+            <ThemeProvider attribute="class" defaultTheme="light">
+              <SessionProvider session={pageProps?.session}>
+                <sidebarContext.Provider
+                  value={{
+                    open,
+                    setOpen,
+                    loggedIn,
+                    setLoggedIn,
+                    user,
+                    video,
+                    setVideo,
+                  }}
+                >
+                  {" "}
+                  <Toaster />
+                  {open && (
+                    <div
+                      className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
+                      onClick={() => setOpen(false)}
+                    ></div>
+                  )}
+                  <SidebarMenu
+                    open={open}
+                    setOpen={setOpen}
+                    loggedIn={loggedIn}
+                    userData={userData}
+                    theme={theme}
+                    handleLogout={handleLogout}
+                    router={router}
+                  />
+                  {/* {loggedIn ? <Adpopup /> : <div></div>} */}
+                  {!shouldHideNavbar && <Navbar />}
+                  {/* <Navbar /> */}
+                  <div className="">
+                    <div className="w-full h-1px bg-[#29292B]"></div>
+                  </div>
+                  {children}
+                </sidebarContext.Provider>
+              </SessionProvider>
+            </ThemeProvider>{" "}
+          </VideoProvider>{" "}
+        </ExportProvider>
       </body>
     </html>
   );

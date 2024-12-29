@@ -49,9 +49,14 @@ const menuItems = [
 const AppSideBar = () => {
   const { theme } = useTheme();
   const user = auth.currentUser;
-  console.log(user?.uid);
+
   const { userData } = useUserData(user?.uid);
-  console.log(userData);
+
+  const [selectedItem, setSelectedItem] = useState(null);
+
+  const handleMenuItemClick = (index) => {
+    setSelectedItem(index);
+  };
   const renderUserInfo = () => (
     <div
       className="w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
@@ -148,7 +153,12 @@ const AppSideBar = () => {
                   <li key={index}>
                     <Link
                       href={item.href}
-                      className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
+                      onClick={() => handleMenuItemClick(index)}
+                      className={`flex items-center p-4 rounded-[8px] gap-4 ${
+                        selectedItem === index
+                          ? "text-black font-bold bg-[#F5F5F5] dark:bg-gray-800"
+                          : "text-gray-700 hover:text-black hover:font-bold hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
+                      }`}
                     >
                       {item.icon && (
                         <Image
