@@ -40,7 +40,6 @@ export default function Navbar() {
   const { handleExportFunction } = useContext(ExportContext);
 
   const handleExportButtonClick = () => {
-    console.log("first")
     if (handleExportFunction) {
       handleExportFunction(false);
     }
