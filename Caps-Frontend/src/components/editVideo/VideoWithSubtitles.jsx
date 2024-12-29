@@ -26,6 +26,7 @@ const VideoWithSubtitles = ({
   onLoadedMetadata,
   seek,
   setFontsize,
+  setYPosition,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -48,29 +49,27 @@ const VideoWithSubtitles = ({
   }
 
   const handleProgress = ({ playedSeconds }) => {
-   setCurrentTime(playedSeconds);
+    setCurrentTime(playedSeconds);
     // if (!isDragging) {
-      // console.log("playedSeconds",playedSeconds)
-      updateCurrentSubtitle(playedSeconds);
+    // console.log("playedSeconds",playedSeconds)
+    updateCurrentSubtitle(playedSeconds);
     // }
   };
 
   useEffect(() => {
     console.log("before Seeking to:", currentTime);
-    if ( videoRef.current && !isPlaying ) {
+    if (videoRef.current && !isPlaying) {
       try {
         console.log("Seeking to:", currentTime);
         videoRef.current.seekTo(currentTime, "seconds");
       } catch (error) {
-       console.error("Error seeking video:", error);
+        console.error("Error seeking video:", error);
       }
     }
   }, [currentTime, isPlaying]);
 
   const updateCurrentSubtitle = (playedSeconds) => {
     if (!captions.length || isInternalSeeking) return;
-
-   
 
     setCurrentTime(playedSeconds);
     const current = captions.find(
@@ -113,7 +112,14 @@ const VideoWithSubtitles = ({
   };
 
   const { width, height } = calculateDimensions();
+  //const videoWidth = 1280; // Width of the video in the ffmpeg command
+  const videoHeight = 1280; // Height of the video in the ffmpeg command
 
+  useEffect(() => {
+    setYPosition((position / height) * videoHeight);
+  }, [position]);
+
+  
   return (
     <div
       style={{
@@ -183,6 +189,7 @@ const VideoWithSubtitles = ({
         currentSubtitle={currentSubtitle}
         videoHeight={height}
         videoWidth={width}
+        setYPosition={setYPosition}
       />
 
       {/* Popup */}

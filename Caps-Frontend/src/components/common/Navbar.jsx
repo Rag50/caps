@@ -10,10 +10,6 @@ import logo from "../../assets/logo.svg";
 import logoDark from "../../assets/logo-dark.svg";
 import logo1 from "../../assets/logo1.png";
 import logoutArrow from "../../assets/icon/logoutArrow.png";
-import Sun from "../../assets/Frame-1.svg";
-import Moon from "../../assets/Frame-3.svg";
-import SunF from "../../assets/Frame-1-fade.svg";
-import MoonF from "../../assets/Frame-3-fade.svg";
 import { IoMenu } from "../common/Icons";
 import { sidebarContext } from "../../app/layout";
 import Link from "next/link";
@@ -32,15 +28,23 @@ import {
   getAuth,
 } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
-import { ExportContext } from "@/app/layout";
+import { ExportContext } from "../../context/exportContext";
 import MobileNavbar from "./MobileNavbar";
 
 const auth = getAuth(app);
 
 export default function Navbar() {
-  const { systemTheme, theme, setTheme } = useTheme();
+  const { theme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
+  const { handleExportFunction } = useContext(ExportContext);
+
+  const handleExportButtonClick = () => {
+    console.log("first")
+    if (handleExportFunction) {
+      handleExportFunction(false);
+    }
+  };
   // const { setOpen, loggedIn, setLoggedIn, user, video } =
   //   useContext(sidebarContext);
   const { loggedIn, user } = useContext(sidebarContext);
@@ -51,9 +55,7 @@ export default function Navbar() {
   }, [pathname]);
 
   const { userData, loading, error } = useUserData(user?.uid);
-  const { handleExportFunction } = useContext(ExportContext);
 
-  
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
@@ -66,11 +68,11 @@ export default function Navbar() {
     }
   }, []);
 
-  const handleExportClick = () => {
-    if (handleExportFunction) {
-      handleExportFunction(false); 
-    }
-  };
+  // const handleExportClick = () => {
+  //   if (handleExportFunction) {
+  //     handleExportFunction(false);
+  //   }
+  // };
 
   // console.log("userData", userData);
 
@@ -115,7 +117,7 @@ export default function Navbar() {
 
   const homepath = pathname === "/";
   const UploadvideoPath = pathname === "/upload-video";
-  const editVideoPath = pathname === "edit-video";
+  const editVideoPath = pathname === "/edit-video";
   const isHomePage = pathname === "/";
 
   // useEffect(() => {
@@ -159,7 +161,7 @@ export default function Navbar() {
           : "bg-white"
       }`}
     >
-      <div className="relative flex justify-between items-center md:py-3 md:px-20 md:pt-8 md:mb-[0px] mb-[60px]">
+      <div className="relative  flex justify-between items-center md:py-3 md:px-20 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
           <Link href="/" className=" hidden md:flex">
             <Image
@@ -179,10 +181,10 @@ export default function Navbar() {
             {loggedIn ? (
               <>
                 <Link
-                  href="/projects"
+                  href="/workspace/projects"
                   className="text-secondary dark:text-[#EDEDED]"
                 >
-                  My Projects
+                  Workspace
                 </Link>
                 <Link
                   href="/feedback"
@@ -451,7 +453,7 @@ export default function Navbar() {
                     }
                     alt="Image"
                     className="w-[18px] h-[18px] mt-1"
-                    onClick={handleExportClick}
+                    onClick={handleExportButtonClick}
                   />{" "}
                   Export
                 </div>

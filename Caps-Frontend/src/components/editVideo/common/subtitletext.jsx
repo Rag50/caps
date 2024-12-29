@@ -11,6 +11,7 @@ const SubtitleText = ({
   videoHeight,
   videoWidth,
   setFontsize,
+  setYPosition
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -132,6 +133,7 @@ const SubtitleText = ({
     const boundedPosition = Math.max(0, Math.min(newPosition, maxY));
 
     setPosition(boundedPosition);
+    
     e.preventDefault();
   };
 
