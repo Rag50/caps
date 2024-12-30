@@ -71,10 +71,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setVolume,
   } = useVideoState();
 
-  let {  user } =
-    useContext(sidebarContext);
+  let { user } = useContext(sidebarContext);
   //const { setHandleExportFunction } = useContext(ExportContext);
-
+  
   let { userData, loading, error } = useUserData(user?.uid);
   // console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[0]);
@@ -103,7 +102,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const { setHandleExportFunction } = useContext(ExportContext);
 
   useEffect(() => {
-    setHandleExportFunction(() => handleExportClick);
+    setHandleExportFunction(() => handleExportClick(false));
     return () => setHandleExportFunction(null);
   }, []);
 
@@ -163,7 +162,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
   //   setPosition({ ...position, [axis]: scaledValue });
   // };
- 
+
   const FontSizesliderValue = (Fontsize / 42) * 100;
   // const handleFontSizeSliderChange = (event) => {
   //   const fontsizeslidervalue = parseInt(event.target.value, 10);
@@ -246,8 +245,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   }, [currentTime, captionSounds, lastPlayedTimestamp]);
 
+
+
   const handleExportClick = async (saveCond) => {
-    console.log("saveCond", saveCond);
+    console.log("userData", userData);
     if (!user) {
       const provider = new GoogleAuthProvider();
       try {
@@ -278,9 +279,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     let save = saveCond;
     // event.preventDefault();
     const xPosition = "45.6";
-    //let yPosition = position;
-    //let yPosition = convertRange(positionY, 0, 400, 20, 270);
-    //let yPosition = position.y;
     const font = selectedStyle;
     // console.log("font", font);
     const uid = user?.uid;
@@ -292,7 +290,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     //   router.push("/");
     //   return;
     // }
-    // console.log(yPosition, "position");
 
     let srtUrl = srt;
     // Show a loading toast
@@ -339,9 +336,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       toast.dismiss(loadingToastId);
       toast.custom(<SuccessToast />);
       setShowDone(true);
-      // if (userdata.videomins <= 1) {
-      //   sendCreditsRefuleemail(userData.name, userData.email);
-      // }
+      if (userdata.videomins <= 1) {
+        sendCreditsRefuleemail(userData.name, userData.email);
+      }
     } catch (error) {
       console.error("Error customizing subtitles: ", error);
       setShowWelcome(false);
@@ -572,278 +569,303 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   return (
-   
-      <div>
-        {showRefresh && (
-          <>
-            <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-              <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-              <div className="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-                <div className=" flex flex-col items-center">
-                  <div className="flex justify-between items-center  text-sm font-semibold ">
-                    <div className="flex items-center justify-between text-[20px] ">
-                      <Image src={foldericon} width={22} height={22} />
-                      <h1 className="ml-[10px]">Save Your Video</h1>
-                    </div>
-                    <button onClick={() => setshowRefresh(false)}>
-                      <IoClose className="ml-[70px] w-[33px] h-[33px]" />
-                    </button>
-                  </div>
-                  <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
-                    <div className="flex flex-col justify-center dark:text-[#DEDEE0] items-center self-stretch w-full min-h-[73px] text-[#757575]">
-                      Your video will be stored for 24 hours in your folders so
-                      you can make any edits later.
-                    </div>
-                  </div>
-                  <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
-                  <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
-                    <button onClick={() => handelExportType(true)}>
-                      <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
-                        Save & Export
-                      </div>
-                    </button>
-                    <button onClick={() => handelExportType(false)}>
-                      <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] bg-black rounded-[32px] w-[140px]">
-                        Export Anyway
-                      </div>
-                    </button>
-                  </div>
-                  <div className="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
-                    <Image src={iIcon} width={30} height={30} />
-                    <span>
-                      This video includes a watermark. To remove it, switch to{" "}
-                      <a
-                        href="/pricing"
-                        className="text-blue-500 font-semibold hover:underline "
-                      >
-                        CapsAI Premium
-                      </a>
-                      .
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-        {showExportpopup && (
-          <div className="flex justify-center items-center absolute inset-0 w-full h-full bg-black bg-opacity-50 z-50">
-            <div className="fixed inset-0 w-full h-full bg-black bg-opacity-0 z-50"></div>
-            {!user ? (
-              <div
-                className="p-4 sm:p-6 border-2 shadow-md bg-white dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px] md:w-[453px] lg:w-[453px]"
-                style={{ fontFamily: "Anton, sans-serif" }}
-              >
-                <div
-                  className="text-center mt-3 text-[28px] font-bold text-gray-700 dark:text-white"
-                  style={{ fontFamily: "Anton, sans-serif" }}
-                >
-                  One Click Away
-                </div>
-                <div className="text-center mt-4 md:text-[18px] text-[16px] text-gray-700 dark:text-white">
-                  Sign in to export your video and enjoy free subtitle
-                  customization!
-                </div>
-                <div className="flex flex-col gap-5 mt-4 mb-4 w-full">
-                  <div className="flex justify-center">
-                    <button
-                      onClick={handleGoogleSignIn()} // Correctly call the function here
-                      className="border border-[#1F87FC] rounded-full flex gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
-                    >
-                      {" "}
-                      <Image src={googleIcon} width={22} height={22} />
-                      Continue with Google
-                    </button>
-                  </div>
-                </div>
-                <LoginFooter />
-              </div>
-            ) : (
-              <div className="w-[346px] h-auto rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-                <div className="flex flex-col items-center justify-center">
-                  <div className="flex justify-between items-center text-sm font-semibold">
-                    <div className="flex items-center justify-between text-[20px]">
-                      <Image src={foldericon} width={22} height={22} />
-                      <h1 className="ml-[10px]">Save Your Video</h1>
-                    </div>
-                    <button onClick={() => setshowExportpopup(false)}>
-                      <IoClose className="ml-[70px] w-[33px] h-[33px]" />
-                    </button>
-                  </div>
-                  <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
-                    <div className="flex flex-col justify-center dark:text-[#DEDEE0] items-center self-stretch w-full min-h-[73px] text-[#757575]">
-                      Your video will be stored for{" "}
-                      {ispremium ? "24 hours" : "07 days"} in your folders so
-                      you can make any edits later.
-                    </div>
-                  </div>
-                  <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
-                  <div className="flex justify-between item-center gap-[20px] mt-3 text-sm">
-                    <button onClick={() => handelExportType(true)}>
-                      <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
-                        Save & Export
-                      </div>
-                    </button>
-                    <button onClick={() => handelExportType(false)}>
-                      <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] bg-black rounded-[32px] w-[140px]">
-                        Export Anyway
-                      </div>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-        {showfreepopup && (
+    <div>
+      {showRefresh && (
+        <>
           <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
             <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div className="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
+            <div className="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
               <div className=" flex flex-col items-center">
-                <Image src={freeuserPopupImg} width={100} height={90} />
-                <div className="flex flex-col items-center mt-5 w-full">
-                  <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
-                    <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
-                      Unlock with CapsAI Premium
-                    </div>
-                    <div className="mt-3.5 text-sm text-center text-black">
-                      Plans starting at just Rs{" "}
-                      <span className="text-lg font-semibold text-black">
-                        29{" "}
-                      </span>
-                      no monthly <br />
-                      subscription burden Pay as you Go!
-                    </div>
+                <div className="flex justify-between items-center  text-sm font-semibold ">
+                  <div className="flex items-center justify-between text-[20px] ">
+                    <Image src={foldericon} width={22} height={22} />
+                    <h1 className="ml-[10px]">Save Your Video</h1>
+                  </div>
+                  <button onClick={() => setshowRefresh(false)}>
+                    <IoClose className="ml-[70px] w-[33px] h-[33px]" />
+                  </button>
+                </div>
+                <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
+                  <div className="flex flex-col justify-center dark:text-[#DEDEE0] items-center self-stretch w-full min-h-[73px] text-[#757575]">
+                    Your video will be stored for 24 hours in your folders so
+                    you can make any edits later.
                   </div>
                 </div>
-
-                <div className="flex gap-3.5 items-center mt-5 text-sm">
-                  <button onClick={handelePopupForFreeuser}>
-                    <div className="gap-1.5 self-stretch px-10 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
-                      Use free
+                <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
+                <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
+                  <button onClick={() => handelExportType(true)}>
+                    <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
+                      Save & Export
                     </div>
                   </button>
-                  <button>
-                    <div className="gap-1.5 self-stretch px-6 py-3 my-auto font-semibold text-center text-white bg-black rounded-[32px] w-[135px]">
-                      Get Premium
+                  <button onClick={() => handelExportType(false)}>
+                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] bg-black rounded-[32px] w-[140px]">
+                      Export Anyway
+                    </div>
+                  </button>
+                </div>
+                <div className="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                  <Image src={iIcon} width={30} height={30} />
+                  <span>
+                    This video includes a watermark. To remove it, switch to{" "}
+                    <a
+                      href="/pricing"
+                      className="text-blue-500 font-semibold hover:underline "
+                    >
+                      CapsAI Premium
+                    </a>
+                    .
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+      {showExportpopup && (
+        <div className="flex justify-center items-center absolute inset-0 w-full h-full bg-black bg-opacity-50 z-50">
+          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-0 z-50"></div>
+          {!user ? (
+            <div
+              className="p-4 sm:p-6 border-2 shadow-md bg-white dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px] md:w-[453px] lg:w-[453px]"
+              style={{ fontFamily: "Anton, sans-serif" }}
+            >
+              <div
+                className="text-center mt-3 text-[28px] font-bold text-gray-700 dark:text-white"
+                style={{ fontFamily: "Anton, sans-serif" }}
+              >
+                One Click Away
+              </div>
+              <div className="text-center mt-4 md:text-[18px] text-[16px] text-gray-700 dark:text-white">
+                Sign in to export your video and enjoy free subtitle
+                customization!
+              </div>
+              <div className="flex flex-col gap-5 mt-4 mb-4 w-full">
+                <div className="flex justify-center">
+                  <button
+                    onClick={handleGoogleSignIn()} // Correctly call the function here
+                    className="border border-[#1F87FC] rounded-full flex gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
+                  >
+                    {" "}
+                    <Image src={googleIcon} width={22} height={22} />
+                    Continue with Google
+                  </button>
+                </div>
+              </div>
+              <LoginFooter />
+            </div>
+          ) : (
+            <div className="w-[346px] h-auto rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
+              <div className="flex flex-col items-center justify-center">
+                <div className="flex justify-between items-center text-sm font-semibold">
+                  <div className="flex items-center justify-between text-[20px]">
+                    <Image src={foldericon} width={22} height={22} />
+                    <h1 className="ml-[10px]">Save Your Video</h1>
+                  </div>
+                  <button onClick={() => setshowExportpopup(false)}>
+                    <IoClose className="ml-[70px] w-[33px] h-[33px]" />
+                  </button>
+                </div>
+                <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
+                  <div className="flex flex-col justify-center dark:text-[#DEDEE0] items-center self-stretch w-full min-h-[73px] text-[#757575]">
+                    Your video will be stored for{" "}
+                    {ispremium ? "24 hours" : "07 days"} in your folders so you
+                    can make any edits later.
+                  </div>
+                </div>
+                <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
+                <div className="flex justify-between item-center gap-[20px] mt-3 text-sm">
+                  <button onClick={() => handelExportType(true)}>
+                    <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
+                      Save & Export
+                    </div>
+                  </button>
+                  <button onClick={() => handelExportType(false)}>
+                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] bg-black rounded-[32px] w-[140px]">
+                      Export Anyway
                     </div>
                   </button>
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
+      )}
+      {showfreepopup && (
+        <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+          <div className="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
+            <div className=" flex flex-col items-center">
+              <Image src={freeuserPopupImg} width={100} height={90} />
+              <div className="flex flex-col items-center mt-5 w-full">
+                <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
+                  <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
+                    Unlock with CapsAI Premium
+                  </div>
+                  <div className="mt-3.5 text-sm text-center text-black">
+                    Plans starting at just Rs{" "}
+                    <span className="text-lg font-semibold text-black">
+                      29{" "}
+                    </span>
+                    no monthly <br />
+                    subscription burden Pay as you Go!
+                  </div>
+                </div>
+              </div>
 
-        {/* ediotor */}
-
-        <div className="bg-[#F7F7F7] flex flex-col max-h-screen">
-          {/* navbar */}
-          <div className="hidden md:flex items-center justify-between p-3 bg-white border-b">
-            <div className="text-black flex justify-between items-center">
-              <Link href="/" className="">
-                <Image
-                  width={120}
-                  height={60}
-                  src={theme === "dark" ? logoDark : logo}
-                  alt="Logo"
-                />
-              </Link>
+              <div className="flex gap-3.5 items-center mt-5 text-sm">
+                <button onClick={handelePopupForFreeuser}>
+                  <div className="gap-1.5 self-stretch px-10 py-3 my-auto font-medium text-black bg-white border border-[#A8A8A8] rounded-[32px]">
+                    Use free
+                  </div>
+                </button>
+                <button>
+                  <div className="gap-1.5 self-stretch px-6 py-3 my-auto font-semibold text-center text-white bg-black rounded-[32px] w-[135px]">
+                    Get Premium
+                  </div>
+                </button>
+              </div>
             </div>
-            <div className="flex gap-2">
-              {/*               onClick={handleExportPopup}
+          </div>
+        </div>
+      )}
+
+      {/* ediotor */}
+
+      <div className="bg-[#F7F7F7] flex flex-col max-h-screen">
+        {/* navbar */}
+        <div className="hidden md:flex items-center justify-between p-3 bg-white border-b">
+          <div className="text-black flex justify-between items-center">
+            <Link href="/" className="">
+              <Image
+                width={120}
+                height={60}
+                src={theme === "dark" ? logoDark : logo}
+                alt="Logo"
+              />
+            </Link>
+          </div>
+          <div className="flex gap-2">
+            {/*               onClick={handleExportPopup}
               className=" flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
  */}
-              <Link
-                href="/upload-video"
-                // onClick={reloadPage}
-                className=" py-2 px-4 rounded-[10px] text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#B0B0B0] dark:border-[#1D1C20] font-medium"
-              >
-                Upload new
-              </Link>
-              <div
-                onClick={() => setisexportDropdownOpen(!isexportDropdownOpen)}
-                className="relative flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
-              >
-                <Image
-                  src={videoIcon}
-                  alt="video"
-                  className=" w-4"
-                  style={{ filter: theme === "dark" ? "invert(1)" : "" }}
-                />
-                <span></span>
+            <Link
+              href="/upload-video"
+              // onClick={reloadPage}
+              className=" py-2 px-4 rounded-[10px] text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#B0B0B0] dark:border-[#1D1C20] font-medium"
+            >
+              Upload new
+            </Link>
+            <div
+              onClick={() => setisexportDropdownOpen(!isexportDropdownOpen)}
+              className="relative flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
+            >
+              <Image
+                src={videoIcon}
+                alt="video"
+                className=" w-4"
+                style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+              />
+              <span></span>
 
-                <span>Export</span>
-                <svg
-                  className={`w-4 h-4 ml-2 transform transition-transform ${
-                    isexportDropdownOpen ? "rotate-180" : "rotate-0"
-                  }`}
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-                {isexportDropdownOpen && (
-                  <div className="absolute right-0 top-12 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
-                    <div className="flex flex-col gap-[20px] text-center">
-                      <div
-                        className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
-                        onClick={handleExportPopup}
-                      >
-                        With watermark
-                      </div>
-                      <div
-                        className="bg-[#2CC46D] px-[31px] py-[10px] text-white rounded-[6px] cursor-pointer"
-                        onClick={() => setIsPopupOpen(true)}
-                      >
-                        Remove Watermark
-                      </div>
-                    </div>
-                  </div>
-                )}
-                {isPopupOpen && (
-                  <div className="fixed inset-0 z-50 flex flex-col gap-3  items-center justify-center bg-black/50 p-4">
-                    <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
-                      <div className="">
-                        <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold">
-                          Go premium and say goodbye to watermarks
-                        </div>
-                        <Plan plandata={planData} />
-                      </div>
+              <span>Export</span>
+              <svg
+                className={`w-4 h-4 ml-2 transform transition-transform ${
+                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                }`}
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+              {isexportDropdownOpen && (
+                <div className="absolute right-0 top-12 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
+                  <div className="flex flex-col gap-[20px] text-center">
+                    <div
+                      className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
+                      onClick={handleExportPopup}
+                    >
+                      With watermark
                     </div>
                     <div
-                      className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
-                      onClick={() => setIsPopupOpen(false)}
+                      className="bg-[#2CC46D] px-[31px] py-[10px] text-white rounded-[6px] cursor-pointer"
+                      onClick={() => setIsPopupOpen(true)}
                     >
-                      Close
-                      <Close className="pt-1" />
+                      Remove Watermark
                     </div>
                   </div>
-                )}
-              </div>
-              <Link
-                href="/projects"
-                className="p-[10px] rounded-[10px] text-white dark:text-black bg-white border border-[#F0F0F0] font-semibold"
-              >
-                <Image
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/FolderIcon.svg"
-                  alt="folder Icon"
-                  width={24}
-                  height={24}
-                />
-              </Link>
+                </div>
+              )}
+              {isPopupOpen && (
+                <div className="fixed inset-0 z-50 flex flex-col gap-3  items-center justify-center bg-black/50 p-4">
+                  <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
+                    <div className="">
+                      <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold">
+                        Go premium and say goodbye to watermarks
+                      </div>
+                      <Plan plandata={planData} />
+                    </div>
+                  </div>
+                  <div
+                    className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
+                    onClick={() => setIsPopupOpen(false)}
+                  >
+                    Close
+                    <Close className="pt-1" />
+                  </div>
+                </div>
+              )}
             </div>
+            <Link
+              href="/projects"
+              className="p-[10px] rounded-[10px] text-white dark:text-black bg-white border border-[#F0F0F0] font-semibold"
+            >
+              <Image
+                src="https://capsaistore.blob.core.windows.net/capsaiassets/FolderIcon.svg"
+                alt="folder Icon"
+                width={24}
+                height={24}
+              />
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex justify-between md:pl-8 pl-0">
+          {/* caption edit section*/}
+          <div className="hidden md:flex flex-col md:w-[700px] w-full max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
+            <TopOptionsBar
+              addOptions={addOptions}
+              videoOptionSession={videoOptionSession}
+              handleOptionClick={handleOptionClick}
+              isBottomSheetOpen={isBottomSheetOpen}
+            />
+            <CaptionContent
+              videoOptionSession={videoOptionSession}
+              handleFontClick={handleFontClick}
+              handleClickd={handleClickd}
+              handleColorChange={handleColorChange}
+              captions={captions}
+              setCurrentCaption={setCurrentCaption}
+              currentCaption={currentCaption}
+              handleEdit={handleEdit}
+              currentTime={currentTime}
+              updateCaptionSound={updateCaptionSound}
+            />
           </div>
 
-          <div className="flex justify-between md:pl-8 pl-0">
-            {/* caption edit section*/}
-            <div className="hidden md:flex flex-col md:w-[700px] w-full max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
+          {/* Mobile Bottom Sheet */}
+          <BottomSheet
+            isOpen={isBottomSheetOpen}
+            onClose={() => setBottomSheetOpen(false)}
+          >
+            <div className="flex-1 px-3 w-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl">
               <TopOptionsBar
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}
@@ -863,41 +885,15 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 updateCaptionSound={updateCaptionSound}
               />
             </div>
+          </BottomSheet>
 
-            {/* Mobile Bottom Sheet */}
-            <BottomSheet
-              isOpen={isBottomSheetOpen}
-              onClose={() => setBottomSheetOpen(false)}
-            >
-              <div className="flex-1 px-3 w-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl">
-                <TopOptionsBar
-                  addOptions={addOptions}
-                  videoOptionSession={videoOptionSession}
-                  handleOptionClick={handleOptionClick}
-                  isBottomSheetOpen={isBottomSheetOpen}
-                />
-                <CaptionContent
-                  videoOptionSession={videoOptionSession}
-                  handleFontClick={handleFontClick}
-                  handleClickd={handleClickd}
-                  handleColorChange={handleColorChange}
-                  captions={captions}
-                  setCurrentCaption={setCurrentCaption}
-                  currentCaption={currentCaption}
-                  handleEdit={handleEdit}
-                  currentTime={currentTime}
-                  updateCaptionSound={updateCaptionSound}
-                />
-              </div>
-            </BottomSheet>
-
-            {/* bottom app bar */}
-            <div
-              className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${
-                isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
-              }`}
-            >
-              {/* <div className="h-19 fixed bottom-0 left-0 w-full z-40">
+          {/* bottom app bar */}
+          <div
+            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${
+              isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
+            }`}
+          >
+            {/* <div className="h-19 fixed bottom-0 left-0 w-full z-40">
               <div
                 style={{
                   opacity: "32%",
@@ -915,74 +911,74 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               />
             </div> */}
 
-              <div className="bg-white h-17 py-2">
-                <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9]"></div>
-                <div className="flex justify-between items-center rounded-full py-2 px-6">
-                  {addOptions.map((option, index) => (
-                    <React.Fragment key={index}>
-                      <div
-                        onClick={() => {
-                          setBottomSheetOpen(true);
-                          handleOptionClick(option);
-                        }}
-                        className="w-32 h-10 flex justify-center items-center gap-2 rounded-full font-semibold text-[#00000099]"
-                      >
-                        {index === 0 ? <FaClosedCaptioning /> : <Palette />}
-                        {option}
-                      </div>
-                      {index === 0 && (
-                        <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9]"></div>
-                      )}
-                    </React.Fragment>
-                  ))}
-                </div>
+            <div className="bg-white h-17 py-2">
+              <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9]"></div>
+              <div className="flex justify-between items-center rounded-full py-2 px-6">
+                {addOptions.map((option, index) => (
+                  <React.Fragment key={index}>
+                    <div
+                      onClick={() => {
+                        setBottomSheetOpen(true);
+                        handleOptionClick(option);
+                      }}
+                      className="w-32 h-10 flex justify-center items-center gap-2 rounded-full font-semibold text-[#00000099]"
+                    >
+                      {index === 0 ? <FaClosedCaptioning /> : <Palette />}
+                      {option}
+                    </div>
+                    {index === 0 && (
+                      <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9]"></div>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* videoPreivw */}
+
+          <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
+            <div className="hidden md:flex  items-center justify-center">
+              <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
+                {["9:16", "1:1", "16:9"].map((resolution) => (
+                  <div
+                    key={resolution}
+                    className={`p-2 rounded ${
+                      videoResolution === resolution
+                        ? "bg-[#F0F0F0]"
+                        : "bg-white"
+                    }`}
+                    onClick={() => selectResolution(resolution)}
+                  >
+                    <div
+                      className={`rounded border-2 ${
+                        videoResolution === resolution
+                          ? "border-blue-500"
+                          : "border-[#B0B0B0] hover:border-gray-300"
+                      }`}
+                      style={{
+                        width:
+                          resolution === "1:1"
+                            ? "14px"
+                            : resolution === "9:16"
+                            ? "14px"
+                            : "20px",
+                        height:
+                          resolution === "1:1"
+                            ? "14px"
+                            : resolution === "9:16"
+                            ? "20px"
+                            : "14px",
+                      }}
+                      aria-label={`${resolution} aspect ratio`}
+                    />
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* videoPreivw */}
-
-            <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
-              <div className="hidden md:flex  items-center justify-center">
-                <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
-                  {["9:16", "1:1", "16:9"].map((resolution) => (
-                    <div
-                      key={resolution}
-                      className={`p-2 rounded ${
-                        videoResolution === resolution
-                          ? "bg-[#F0F0F0]"
-                          : "bg-white"
-                      }`}
-                      onClick={() => selectResolution(resolution)}
-                    >
-                      <div
-                        className={`rounded border-2 ${
-                          videoResolution === resolution
-                            ? "border-blue-500"
-                            : "border-[#B0B0B0] hover:border-gray-300"
-                        }`}
-                        style={{
-                          width:
-                            resolution === "1:1"
-                              ? "14px"
-                              : resolution === "9:16"
-                              ? "14px"
-                              : "20px",
-                          height:
-                            resolution === "1:1"
-                              ? "14px"
-                              : resolution === "9:16"
-                              ? "20px"
-                              : "14px",
-                        }}
-                        aria-label={`${resolution} aspect ratio`}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex min-h-[420px]  items-center justify-center">
-                {/* {isLoading && (
+            <div className="flex min-h-[420px]  items-center justify-center">
+              {/* {isLoading && (
                 <div
                   className="animate-pulse bg-gray-300 rounded m-1"
                   style={{
@@ -994,37 +990,37 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   }}
                 />
               )} */}
-                <VideoWithSubtitles
-                  videoUrl={inputVideo}
-                  srtUrl={srt}
-                  captions={captions}
-                  style={selectedStyle}
-                  selectedfontcolor={selectedfontcolor}
-                  position={position}
-                  fontsize={Fontsize}
-                  setFontsize={setFontsize}
-                  onProgress={(currentTime) => {
-                    setCurrentCaption(currentTime);
-                  }}
-                  videoResolution={videoResolution}
-                  setDuration={setDuration}
-                  setIsPlaying={setIsPlaying}
-                  isPlaying={isPlaying}
-                  setPosition={setPosition}
-                  volume={volume}
-                  setVolume={setVolume}
-                  onLoadedMetadata={() => setIsLoading(false)}
-                  onError={() => setIsLoading(false)}
-                  setCurrentTime={setCurrentTime}
-                  currentTime={currentTime}
-                  seek={seek}
-                  setYPosition={setYPosition}
-                />
-              </div>
+              <VideoWithSubtitles
+                videoUrl={inputVideo}
+                srtUrl={srt}
+                captions={captions}
+                style={selectedStyle}
+                selectedfontcolor={selectedfontcolor}
+                position={position}
+                fontsize={Fontsize}
+                setFontsize={setFontsize}
+                onProgress={(currentTime) => {
+                  setCurrentCaption(currentTime);
+                }}
+                videoResolution={videoResolution}
+                setDuration={setDuration}
+                setIsPlaying={setIsPlaying}
+                isPlaying={isPlaying}
+                setPosition={setPosition}
+                volume={volume}
+                setVolume={setVolume}
+                onLoadedMetadata={() => setIsLoading(false)}
+                onError={() => setIsLoading(false)}
+                setCurrentTime={setCurrentTime}
+                currentTime={currentTime}
+                seek={seek}
+                setYPosition={setYPosition}
+              />
+            </div>
 
-              {/* controls */}
-              <div className="relative h-full  bg-[#ffffff] md:pt-3 md:pl-6 pl-[14px] md:pr-0 pr-[14px] ">
-                {/* <div className="w-full flex items-center mt-4">
+            {/* controls */}
+            <div className="relative h-full  bg-[#ffffff] md:pt-3 md:pl-6 pl-[14px] md:pr-0 pr-[14px] ">
+              {/* <div className="w-full flex items-center mt-4">
                 <input
                   type="range"
                   min={0}
@@ -1038,8 +1034,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 {Math.floor(played * duration)}/{Math.floor(duration)}s
               </span>
               </div> */}
-                {/* Gradient overlay - only visible on mobile */}
-                {/* <div className="relative md:hidden">
+              {/* Gradient overlay - only visible on mobile */}
+              {/* <div className="relative md:hidden">
                 <div
                   style={{
                     opacity: "32%",
@@ -1057,199 +1053,196 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   }}
                 />
               </div> */}
-                <div className="w-full p-2">
-                  <Slider
-                    value={currentTime}
-                    onChange={handletimechange}
-                    min={0}
-                    max={duration}
-                    step={0.1}
-                    aria-labelledby="volume-slider"
-                    sx={{
-                      color: "#000000",
-                      height: 20,
+              <div className="w-full p-2">
+                <Slider
+                  value={currentTime}
+                  onChange={handletimechange}
+                  min={0}
+                  max={duration}
+                  step={0.1}
+                  aria-labelledby="volume-slider"
+                  sx={{
+                    color: "#000000",
+                    height: 20,
+                    border: "none",
+                    "& .MuiSlider-track": {
+                      background: "#000000",
                       border: "none",
-                      "& .MuiSlider-track": {
-                        background: "#000000",
-                        border: "none",
+                    },
+                    "& .MuiSlider-thumb": {
+                      height: 28,
+                      width: 28,
+                      backgroundColor: "#000000",
+                      border: "4px solid white",
+                      "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
+                        boxShadow: "inherit",
                       },
-                      "& .MuiSlider-thumb": {
-                        height: 28,
-                        width: 28,
-                        backgroundColor: "#000000",
-                        border: "4px solid white",
-                        "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
-                          boxShadow: "inherit",
-                        },
-                        "&::before": {
-                          display: "none",
-                        },
+                      "&::before": {
+                        display: "none",
                       },
-                      "& .MuiSlider-rail": {
-                        backgroundColor: "#d3d3d3",
-                      },
-                    }}
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-10 p-2 md:justify-around">
-                  {/* Resolution Dropdown */}
-                  <div className="relative inline-block">
-                    <button
-                      className="md:hidden border rounded-[4px] p-2 flex items-center cursor-pointer"
-                      onClick={toggleDropdown}
-                    >
-                      {/* Selected Resolution Box */}
-                      <div
-                        className={`rounded border-2 ${
+                    },
+                    "& .MuiSlider-rail": {
+                      backgroundColor: "#d3d3d3",
+                    },
+                  }}
+                />
+              </div>
+              <div className="flex items-center justify-between gap-10 p-2 md:justify-around">
+                {/* Resolution Dropdown */}
+                <div className="relative inline-block">
+                  <button
+                    className="md:hidden border rounded-[4px] p-2 flex items-center cursor-pointer"
+                    onClick={toggleDropdown}
+                  >
+                    {/* Selected Resolution Box */}
+                    <div
+                      className={`rounded border-2 ${
+                        videoResolution === "1:1" || videoResolution === "9:16"
+                          ? "border-blue-500"
+                          : "border-[#B0B0B0]"
+                      }`}
+                      style={{
+                        width:
                           videoResolution === "1:1" ||
                           videoResolution === "9:16"
-                            ? "border-blue-500"
-                            : "border-[#B0B0B0]"
-                        }`}
-                        style={{
-                          width:
-                            videoResolution === "1:1" ||
-                            videoResolution === "9:16"
-                              ? "14px"
-                              : "20px",
-                          height:
-                            videoResolution === "1:1"
-                              ? "14px"
-                              : videoResolution === "9:16"
-                              ? "20px"
-                              : "14px",
-                          marginRight: "8px",
-                        }}
-                      />
-                      {/* Dropdown Arrow */}
-                      <svg
-                        className={`w-4 h-4 ml-2 transform transition-transform ${
-                          isDropdownOpen ? "rotate-180" : "rotate-0"
-                        }`}
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
-                    </button>
-                    {isDropdownOpen && (
-                      <div className="absolute left-0 bottom-full mb-2 w-full bg-white border items-center rounded-lg shadow-lg z-10">
-                        {resolutions.map((resolution) => (
-                          <div
-                            key={resolution}
-                            className={`p-2 ${
-                              videoResolution === resolution
-                                ? "bg-[#F0F0F0]"
-                                : "bg-white"
-                            } cursor-pointer`}
-                            onClick={() => selectResolution(resolution)}
-                          >
-                            <div
-                              className={`rounded border-2 ${
-                                videoResolution === resolution
-                                  ? "border-blue-500"
-                                  : "border-[#B0B0B0] hover:border-gray-300"
-                              }`}
-                              style={{
-                                width:
-                                  resolution === "1:1" || resolution === "9:16"
-                                    ? "14px"
-                                    : "20px",
-                                height:
-                                  resolution === "1:1"
-                                    ? "14px"
-                                    : resolution === "9:16"
-                                    ? "20px"
-                                    : "14px",
-                              }}
-                              aria-label={`${resolution} aspect ratio`}
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Playback Controls */}
-                  <div className="flex items-center justify-around gap-2">
-                    <div className="font-semibold">
-                      {currentTime.toFixed(1)}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsPlaying(!isPlaying);
+                            ? "14px"
+                            : "20px",
+                        height:
+                          videoResolution === "1:1"
+                            ? "14px"
+                            : videoResolution === "9:16"
+                            ? "20px"
+                            : "14px",
+                        marginRight: "8px",
                       }}
-                      className="bg-white/10 hover:bg-white/20 p-2 rounded-full cursor-pointer focus:outline-none"
+                    />
+                    {/* Dropdown Arrow */}
+                    <svg
+                      className={`w-4 h-4 ml-2 transform transition-transform ${
+                        isDropdownOpen ? "rotate-180" : "rotate-0"
+                      }`}
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
                     >
-                      {isPlaying ? (
-                        <FaPause className="w-4 h-4" />
-                      ) : (
-                        <FaPlay className="w-4 h-4" />
-                      )}
-                    </button>
-                    <div className="text-[#898B92]">{duration.toFixed(1)}</div>
-                  </div>
-
-                  {/* Volume Control */}
-                  <div className="relative">
-                    <div
-                      className="border p-[6px] md:ml-10 ml-0 rounded-[4px]  border-[#F0F0F0] bg-white  cursor-pointer "
-                      onClick={toggleSlider}
-                    >
-                      <Image
-                        src={
-                          "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon.svg"
-                        }
-                        className="w-[17px] h-[17px]"
-                        height={16}
-                        width={24}
-                        alt="volume icon"
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M19 9l-7 7-7-7"
                       />
+                    </svg>
+                  </button>
+                  {isDropdownOpen && (
+                    <div className="absolute left-0 bottom-full mb-2 w-full bg-white border items-center rounded-lg shadow-lg z-10">
+                      {resolutions.map((resolution) => (
+                        <div
+                          key={resolution}
+                          className={`p-2 ${
+                            videoResolution === resolution
+                              ? "bg-[#F0F0F0]"
+                              : "bg-white"
+                          } cursor-pointer`}
+                          onClick={() => selectResolution(resolution)}
+                        >
+                          <div
+                            className={`rounded border-2 ${
+                              videoResolution === resolution
+                                ? "border-blue-500"
+                                : "border-[#B0B0B0] hover:border-gray-300"
+                            }`}
+                            style={{
+                              width:
+                                resolution === "1:1" || resolution === "9:16"
+                                  ? "14px"
+                                  : "20px",
+                              height:
+                                resolution === "1:1"
+                                  ? "14px"
+                                  : resolution === "9:16"
+                                  ? "20px"
+                                  : "14px",
+                            }}
+                            aria-label={`${resolution} aspect ratio`}
+                          />
+                        </div>
+                      ))}
                     </div>
-
-                    {/* Slider */}
-                    {isSliderVisible && (
-                      <div className="absolute bottom-8 -right-1 md:right-0  w-30 h-[125px] border rounded  bg-white py-2  shadow-xl">
-                        <Slider
-                          value={volume}
-                          onChange={handleVolumeChange}
-                          orientation="vertical"
-                          min={0}
-                          max={1}
-                          step={0.01}
-                          aria-labelledby="volume-slider"
-                          sx={{
-                            "& .MuiSlider-track": {
-                              background: "#000000",
-                              height: 8,
-                              border: "none",
-                            },
-                            "& .MuiSlider-thumb": {
-                              backgroundColor: "#000000",
-                              borderRadius: "50%",
-                              width: 8,
-                              height: 8,
-                              border: "1px solid #000000",
-                            },
-                            "& .MuiSlider-rail": {
-                              backgroundColor: "#4A494D",
-                            },
-                          }}
-                        />
-                      </div>
-                    )}
-                  </div>
+                  )}
                 </div>
 
-                {/* <div className="bg-white ">
+                {/* Playback Controls */}
+                <div className="flex items-center justify-around gap-2">
+                  <div className="font-semibold">{currentTime.toFixed(1)}</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsPlaying(!isPlaying);
+                    }}
+                    className="bg-white/10 hover:bg-white/20 p-2 rounded-full cursor-pointer focus:outline-none"
+                  >
+                    {isPlaying ? (
+                      <FaPause className="w-4 h-4" />
+                    ) : (
+                      <FaPlay className="w-4 h-4" />
+                    )}
+                  </button>
+                  <div className="text-[#898B92]">{duration.toFixed(1)}</div>
+                </div>
+
+                {/* Volume Control */}
+                <div className="relative">
+                  <div
+                    className="border p-[6px] md:ml-10 ml-0 rounded-[4px]  border-[#F0F0F0] bg-white  cursor-pointer "
+                    onClick={toggleSlider}
+                  >
+                    <Image
+                      src={
+                        "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon.svg"
+                      }
+                      className="w-[17px] h-[17px]"
+                      height={16}
+                      width={24}
+                      alt="volume icon"
+                    />
+                  </div>
+
+                  {/* Slider */}
+                  {isSliderVisible && (
+                    <div className="absolute bottom-8 -right-1 md:right-0  w-30 h-[125px] border rounded  bg-white py-2  shadow-xl">
+                      <Slider
+                        value={volume}
+                        onChange={handleVolumeChange}
+                        orientation="vertical"
+                        min={0}
+                        max={1}
+                        step={0.01}
+                        aria-labelledby="volume-slider"
+                        sx={{
+                          "& .MuiSlider-track": {
+                            background: "#000000",
+                            height: 8,
+                            border: "none",
+                          },
+                          "& .MuiSlider-thumb": {
+                            backgroundColor: "#000000",
+                            borderRadius: "50%",
+                            width: 8,
+                            height: 8,
+                            border: "1px solid #000000",
+                          },
+                          "& .MuiSlider-rail": {
+                            backgroundColor: "#4A494D",
+                          },
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* <div className="bg-white ">
                 <div className="overflow-x-hidden " ref={scrollContainerRef}>
                   <div
                     className="bg-transperant "
@@ -1283,7 +1276,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   }}
                 />
               </div> */}
-                {/* <TimelineComponent
+              {/* <TimelineComponent
                 captions={captions}
                 currentTime={currentTime}
                 duration={duration}
@@ -1292,12 +1285,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 inputVideo={inputVideo}
                 isPlaying={isPlaying}
               /> */}
-              </div>
             </div>
           </div>
         </div>
       </div>
-    
+    </div>
   );
 };
 

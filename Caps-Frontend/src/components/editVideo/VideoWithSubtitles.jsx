@@ -113,13 +113,12 @@ const VideoWithSubtitles = ({
 
   const { width, height } = calculateDimensions();
   //const videoWidth = 1280; // Width of the video in the ffmpeg command
-  const videoHeight = 1280; // Height of the video in the ffmpeg command
+  const videoHeight = 280; // Height of the video in the ffmpeg command
 
   useEffect(() => {
-    setYPosition((position / height) * videoHeight);
+    setYPosition(videoHeight - (position / height) * videoHeight);
   }, [position]);
 
-  
   return (
     <div
       style={{
