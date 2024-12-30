@@ -249,7 +249,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
 
   const handleExportClick = async (saveCond) => {
-    console.log("userData", userData);
+
     if (!user) {
       const provider = new GoogleAuthProvider();
       try {
