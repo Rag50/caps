@@ -14,6 +14,7 @@ const BottomSheet = ({ isVisible, onClose ,theme}) => {
             <Image
               src={theme === "dark" ? logoDark : logo}
               className="w-full h-[30px]"
+             
             />
           </div>
           <h2 className="text-[24px] font-bold text-black-400 font-anton dark:text-white">
