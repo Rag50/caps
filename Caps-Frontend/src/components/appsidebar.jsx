@@ -16,6 +16,7 @@ import { useTheme } from "next-themes";
 import logoDark from "../assets/logo-dark.svg";
 import logo from "../assets/logo.svg";
 import timeIcon from "../assets/Vector.png";
+import iIcon from "../assets/vectoe2.png"
 const db = getFirestore(app);
 const auth = getAuth(app);
 
