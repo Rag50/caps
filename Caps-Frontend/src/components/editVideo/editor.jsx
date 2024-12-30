@@ -72,8 +72,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   } = useVideoState();
 
   let { user } = useContext(sidebarContext);
-  //const { setHandleExportFunction } = useContext(ExportContext);
-  
+
   let { userData, loading, error } = useUserData(user?.uid);
   // console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[0]);
@@ -101,16 +100,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
   const { setHandleExportFunction } = useContext(ExportContext);
 
-  useEffect(() => {
-    setHandleExportFunction(() => handleExportClick(false));
-    return () => setHandleExportFunction(null);
-  }, []);
-
   const handleFontClick = (index) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
     )?.style;
-    console.log("Selected Style:", style);
+    // console.log("Selected Style:", style);
     setSelectedStyle(style);
     setselectedfontcolor(captionStyles[index]["style"]["color"]);
   };
@@ -143,7 +137,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   //   sessionStorage.setItem("styleoption", item);
   // };
 
-  const [position, setPosition] = useState(50);
+  const [position, setPosition] = useState(300);
   const [yPosition, setYPosition] = useState(50);
   const [Fontsize, setFontsize] = useState(isMobile ? 30 : 22);
   const [showWelcome, setShowWelcome] = useState(false);
@@ -172,6 +166,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
   const auth = getAuth(app);
   const db = getFirestore(app);
+
   const handelExportType = (condition) => {
     // console.log("IN IT");
     // console.log(condition, "COND");
@@ -245,10 +240,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   }, [currentTime, captionSounds, lastPlayedTimestamp]);
 
-
-
   const handleExportClick = async (saveCond) => {
-    console.log("userData", userData);
+    
     if (!user) {
       const provider = new GoogleAuthProvider();
       try {
@@ -567,7 +560,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setCurrentTime(newtime);
   };
   const [isLoading, setIsLoading] = useState(true);
-
+  useEffect(() => {
+    setHandleExportFunction(() => handleExportClick(false));
+    return () => setHandleExportFunction(null);
+  }, [handleExportClick, setHandleExportFunction]);
   return (
     <div>
       {showRefresh && (
@@ -839,7 +835,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
         <div className="flex justify-between md:pl-8 pl-0">
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col md:w-[700px] w-full max-h-[650px]  border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
+          <div className="hidden md:flex flex-col md:w-[700px] w-full h-[calc(100vh-78px)] border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}

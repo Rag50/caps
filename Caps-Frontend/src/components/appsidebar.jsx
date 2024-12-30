@@ -16,7 +16,7 @@ import { useTheme } from "next-themes";
 import logoDark from "../assets/logo-dark.svg";
 import logo from "../assets/logo.svg";
 import timeIcon from "../assets/Vector.png";
-import iIcon from "../assets/vectoe2.png"
+import iIcon from "../assets/vectoe2.png";
 const db = getFirestore(app);
 const auth = getAuth(app);
 
@@ -26,21 +26,21 @@ const menuItems = [
     label: "My Videos",
     href: "/workspace/projects",
   },
-  {
-    icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/dashboardIcon.svg",
-    label: "Dashboard",
-    href: "/workspace/dashboard",
-  },
+  // {
+  //   icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/dashboardIcon.svg",
+  //   label: "Dashboard",
+  //   href: "/workspace/dashboard",
+  // },
   {
     icon: "https://capsaistore.blob.core.windows.net/capsaiassets/fuelMinIcon.png",
     label: "Fuel Mins",
     href: "/workspace/pricing",
   },
-  {
-    icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
-    label: "Refer & Earn",
-    href: "/workspace/referEarn",
-  },
+  // {
+  //   icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
+  //   label: "Refer & Earn",
+  //   href: "/workspace/referEarn",  
+  // },
   {
     icon: "https://capsaistore.blob.core.windows.net/capsaiassets/helpIcon.png",
     label: "Help",
