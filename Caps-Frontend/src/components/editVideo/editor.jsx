@@ -99,7 +99,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
   const pixelsPerSecond = 60;
 
-  const { handleExportFunctionRef } = useContext(ExportContext);
+  // const { handleExportFunctionRef } = useContext(ExportContext);
 
   const handleFontClick = (index) => {
     const style = captionStyles.find(
@@ -562,16 +562,16 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setCurrentTime(newtime);
   };
   const [isLoading, setIsLoading] = useState(true);
-  useEffect(() => {
-    if (handleExportFunctionRef) {
-      handleExportFunctionRef.current = handleExportClick;
-    }
-    return () => {
-      if (handleExportFunctionRef) {
-        handleExportFunctionRef.current = null;
-      }
-    };
-  }, [handleExportClick, handleExportFunctionRef]);
+  // useEffect(() => {
+  //   if (handleExportFunctionRef) {
+  //     handleExportFunctionRef.current = handleExportClick;
+  //   }
+  //   return () => {
+  //     if (handleExportFunctionRef) {
+  //       handleExportFunctionRef.current = null;
+  //     }
+  //   };
+  // }, [handleExportClick, handleExportFunctionRef]);
   
   return (
     <div>

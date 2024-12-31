@@ -37,14 +37,14 @@ export default function Navbar() {
   const { theme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
-  const { handleExportFunctionRef } = useContext(ExportContext);
+  // const { handleExportFunctionRef } = useContext(ExportContext);
 
-  const handleExportButtonClick = () => {
-    if (handleExportFunctionRef.current) {
-      console.log("first")
-      handleExportFunctionRef.current(false);
-    }
-  };
+  // const handleExportButtonClick = () => {
+  //   if (handleExportFunctionRef.current) {
+  //     console.log("first")
+  //     handleExportFunctionRef.current(false);
+  //   }
+  // };
   // const { setOpen, loggedIn, setLoggedIn, user, video } =
   //   useContext(sidebarContext);
   const { loggedIn, user } = useContext(sidebarContext);
