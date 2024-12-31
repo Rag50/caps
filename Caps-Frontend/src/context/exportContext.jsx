@@ -1,12 +1,12 @@
-import { createContext, useState } from "react";
+import { createContext, useRef } from "react";
 
 export const ExportContext = createContext(null);
 
 export function ExportProvider({ children }) {
-  const [handleExportFunction, setHandleExportFunction] = useState(null);
+  const handleExportFunctionRef = useRef(null);
 
   return (
-    <ExportContext.Provider value={{ handleExportFunction, setHandleExportFunction }}>
+    <ExportContext.Provider alue={{ handleExportFunctionRef }}>
       {children}
     </ExportContext.Provider>
   );

@@ -253,6 +253,7 @@ export default function RootLayout({ children, pageProps }) {
     </html>
   );
 }
+
 function getBackgroundColor(videomins) {
   const width = getDynamicWidth(videomins);
   if (width < 30) return "bg-red-500";

@@ -37,12 +37,12 @@ export default function Navbar() {
   const { theme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
-  const { handleExportFunction } = useContext(ExportContext);
+  const { handleExportFunctionRef } = useContext(ExportContext);
 
   const handleExportButtonClick = () => {
-    console.log("first")
-    if (handleExportFunction) {
-      handleExportFunction(false);
+    if (handleExportFunctionRef.current) {
+      console.log("first")
+      handleExportFunctionRef.current(false);
     }
   };
   // const { setOpen, loggedIn, setLoggedIn, user, video } =
