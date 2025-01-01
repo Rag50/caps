@@ -16,7 +16,7 @@ const CaptionContent = ({
   updateCaptionSound,
 }) => {
   return (
-    <div className="mt-5 rounded-xl max-h-full overflow-y-auto scrollbar-hidden">
+    <div className="mt-5 rounded-t-xl max-h-full overflow-y-auto scrollbar-hidden">
       {videoOptionSession === "Style" ? (
         <VideoStyleComponent
           handleFontClick={handleFontClick}

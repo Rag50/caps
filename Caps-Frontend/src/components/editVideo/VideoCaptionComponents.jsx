@@ -166,7 +166,7 @@ const VideoCaptionComponents = ({
     if (isActive && containerRef.current) {
       containerRef.current.scrollIntoView({
         behavior: "smooth",
-      block: "center",
+        block: "center",
       });
     }
   }, [isActive]);
@@ -253,7 +253,7 @@ const VideoCaptionComponents = ({
               ? renderImage({ dark: editHoverDark, light: editHower }, editIcon)
               : renderImage({ dark: editDark, light: editIcon }, editIcon)}
           </span> */}
-          <span
+          {/* <span
             className={`duration-300 rounded p-1 w-8 text-stone-800 cursor-pointer  ${
               isActive || isHovered || current === indexValue
                 ? "bg-[#ffffff] "
@@ -271,7 +271,7 @@ const VideoCaptionComponents = ({
             ) : (
               renderImage({ dark: soundvector, light: soundvector }, true)
             )}
-          </span>
+          </span> */}
           <span
             className={`  duration-300 rounded  text-stone-800 cursor-pointer  ${
               isActive || isHovered || current === indexValue
