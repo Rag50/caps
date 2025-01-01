@@ -163,6 +163,7 @@ export default function RootLayout({ children, pageProps }) {
   const hideNavbarRoutes = [
     "/projects",
     "/workspace",
+  
     "/edit-video",
     "/workspace/projects",
     "/workspace/help",
@@ -206,49 +207,50 @@ export default function RootLayout({ children, pageProps }) {
       >
         <div className="animation-container"></div>
         {/* <ExportProvider> */}
-        <VideoProvider>
-          <ThemeProvider attribute="class" defaultTheme="light">
-            <SessionProvider session={pageProps?.session}>
-              <sidebarContext.Provider
-                value={{
-                  open,
-                  setOpen,
-                  loggedIn,
-                  setLoggedIn,
-                  user,
-                  video,
-                  setVideo,
-                }}
-              >
-                {" "}
-                <Toaster />
-                {open && (
-                  <div
-                    className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
-                    onClick={() => setOpen(false)}
-                  ></div>
-                )}
-                <SidebarMenu
-                  open={open}
-                  setOpen={setOpen}
-                  loggedIn={loggedIn}
-                  userData={userData}
-                  theme={theme}
-                  handleLogout={handleLogout}
-                  router={router}
-                />
-                {/* {loggedIn ? <Adpopup /> : <div></div>} */}
-                {!shouldHideNavbar && <Navbar />}
-                {/* <Navbar /> */}
-                <div className="">
-                  <div className="w-full h-1px bg-[#29292B]"></div>
-                </div>
-                {children}
-              </sidebarContext.Provider>
-            </SessionProvider>
-          </ThemeProvider>{" "}
-        </VideoProvider>{" "}
-        {/* </ExportProvider> */}
+        <ExportProvider>
+          <VideoProvider>
+            <ThemeProvider attribute="class" defaultTheme="light">
+              <SessionProvider session={pageProps?.session}>
+                <sidebarContext.Provider
+                  value={{
+                    open,
+                    setOpen,
+                    loggedIn,
+                    setLoggedIn,
+                    user,
+                    video,
+                    setVideo,
+                  }}
+                >
+                  {" "}
+                  <Toaster />
+                  {open && (
+                    <div
+                      className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
+                      onClick={() => setOpen(false)}
+                    ></div>
+                  )}
+                  <SidebarMenu
+                    open={open}
+                    setOpen={setOpen}
+                    loggedIn={loggedIn}
+                    userData={userData}
+                    theme={theme}
+                    handleLogout={handleLogout}
+                    router={router}
+                  />
+                  {/* {loggedIn ? <Adpopup /> : <div></div>} */}
+                  {!shouldHideNavbar && <Navbar />}
+                  {/* <Navbar /> */}
+                  <div className="">
+                    <div className="w-full h-1px bg-[#29292B]"></div>
+                  </div>
+                  {children}
+                </sidebarContext.Provider>
+              </SessionProvider>
+            </ThemeProvider>{" "}
+          </VideoProvider>{" "}
+        </ExportProvider>
       </body>
     </html>
   );

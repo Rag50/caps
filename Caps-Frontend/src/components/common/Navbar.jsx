@@ -28,7 +28,7 @@ import {
   getAuth,
 } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
-import { ExportContext } from "../../context/exportContext";
+import { useExportContext } from "../../context/exportContext";
 import MobileNavbar from "./MobileNavbar";
 
 const auth = getAuth(app);
@@ -37,16 +37,7 @@ export default function Navbar() {
   const { theme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
-  // const { handleExportFunctionRef } = useContext(ExportContext);
 
-  // const handleExportButtonClick = () => {
-  //   if (handleExportFunctionRef.current) {
-  //     console.log("first")
-  //     handleExportFunctionRef.current(false);
-  //   }
-  // };
-  // const { setOpen, loggedIn, setLoggedIn, user, video } =
-  //   useContext(sidebarContext);
   const { loggedIn, user } = useContext(sidebarContext);
   const [open, setOpen] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
@@ -55,7 +46,7 @@ export default function Navbar() {
   }, [pathname]);
 
   const { userData, loading, error } = useUserData(user?.uid);
-
+  const { exportData, setExportData, processExportData } = useExportContext();
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
@@ -67,21 +58,6 @@ export default function Navbar() {
       return;
     }
   }, []);
-
-  // const handleExportClick = () => {
-  //   if (handleExportFunction) {
-  //     handleExportFunction(false);
-  //   }
-  // };
-
-  // console.log("userData", userData);
-
-  // Initialize video state with a default value
-
-  // useEffect(() => {
-  //   setVideo(sessionStorage.getItem("video") || "");
-  //   console.log(video);
-  // }, [video]);
 
   const [routeText, setRouteText] = useState("");
   useEffect(() => {
@@ -139,13 +115,10 @@ export default function Navbar() {
 
   const [anchor, setAnchor] = useState(null);
 
-  // const handleClickLogoutBtn = useCallback(
-  //   (event) => {
-  //     console.log(event);
-  //     setAnchor(anchor ? null : event.currentTarget);
-  //   },
-  //   [anchor]
-  // );
+  const handleexport = () => {
+    const result = processExportData();
+    console.log(result);
+  };
   const handleClickLogoutBtn = (event) => {
     setOpen(!open);
     setAnchor(event.currentTarget);
@@ -385,24 +358,6 @@ export default function Navbar() {
             )}
           </div>
         </>
-        {/* {(homepath || UploadvideoPath) && (
-        <div className="md:hidden">
-          <Link href="/" className="">
-            <Image width={100} src={logo} alt="Image" />
-          </Link>
-        </div>
-      )}
-      {/* {mobileNavbar} *
-      {(homepath || UploadvideoPath) && (
-        <div className="md:hidden flex items-center gap-2">
-          <button
-            onClick={() => setOpen((prev) => !prev)}
-            className="p-2 border border-slate-400 rounded-full text-2xl"
-          >
-            <IoMenu />
-          </button>
-        </div>
-      )} */}
         <div
           className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden bg-white dark:bg-[#121214] border-b dark:border-[#48484C] border-[#d5d5d5] w-full px-5 py-[10px]`}
         >
@@ -444,7 +399,10 @@ export default function Navbar() {
                 >
                   Upload new
                 </Link>
-                <div className="flex gap-2 py-2 px-4 rounded-[8px] text-white bg-[#1D1C20]  font-medium">
+                <div
+                  className="flex gap-2 py-2 px-4 rounded-[8px] text-white bg-[#1D1C20]  font-medium"
+                  //onClick={handleexport}
+                >
                   <Image
                     width={18}
                     height={18}
@@ -453,7 +411,6 @@ export default function Navbar() {
                     }
                     alt="Image"
                     className="w-[18px] h-[18px] mt-1"
-                    onClick={handleExportButtonClick}
                   />{" "}
                   Export
                 </div>
@@ -480,16 +437,6 @@ export default function Navbar() {
             </>
           )}
         </div>
-        {/* {editVideoPath && (
-        <div className="flex md:hidden items-center gap-2 ml-auto">
-          <Link
-            href="/upload-video"
-            className="py-2 px-4 rounded-full text-stone-700 bg-white border border-stone-300 font-medium"
-          >
-            Upload new
-          </Link>
-        </div>
-      )} */}
       </div>
       <MobileNavbar
         open={open}

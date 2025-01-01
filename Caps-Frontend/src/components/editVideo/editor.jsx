@@ -582,7 +582,19 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   // }, [handleExportClick, handleExportFunctionRef]);
 
   return (
-    <div>
+    <div className="realative">
+      <div
+        className="absolute top-2 right-0 z-50 md:hidden text-transparent bg-transparent  break-words"
+        onClick={() => {
+          if (ispremium) {
+            handleExportPopup(); // Call your function here
+          } else {
+            setisexportDropdownOpen(!isexportDropdownOpen);
+          }
+        }}
+      >
+        Export fffffffffffffff
+      </div>
       {showRefresh && (
         <>
           <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
@@ -745,8 +757,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
       {/* ediotor */}
 
-      <div className="bg-[#F7F7F7] flex flex-col max-h-screen">
+      <div className=" bg-[#F7F7F7] flex flex-col max-h-screen">
         {/* navbar */}
+
         <div className="hidden md:flex items-center justify-between p-3 bg-white border-b">
           <div className="text-black flex justify-between items-center">
             <Link href="/" className="">
@@ -758,10 +771,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               />
             </Link>
           </div>
+
           <div className="flex gap-2">
-            {/*               onClick={handleExportPopup}
-              className=" flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
- */}
             <Link
               href="/upload-video"
               // onClick={reloadPage}
@@ -771,8 +782,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </Link>
             <div
               onClick={() => {
-                console.log("ispremium", ispremium);
-                console.log("userData.usertype", userData.usertype);
                 if (ispremium) {
                   handleExportPopup(); // Call your function here
                 } else {
@@ -787,7 +796,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 className=" w-4"
                 style={{ filter: theme === "dark" ? "invert(1)" : "" }}
               />
-              <span></span>
 
               <span>Export</span>
               <svg
