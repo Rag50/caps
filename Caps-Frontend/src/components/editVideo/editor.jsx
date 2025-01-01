@@ -494,7 +494,6 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   }, [userData]);
   useEffect(() => {
     if (userData) {
-      console.log(userData, "userData");
       if (userData.usertype === "premium") {
         setIspremium(true);
       }
@@ -582,9 +581,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   // }, [handleExportClick, handleExportFunctionRef]);
 
   return (
-    <div className="realative">
+    <div className="relative ">
       <div
-        className="absolute top-2 right-0 z-50 md:hidden text-transparent bg-transparent  break-words"
+        className="absolute -top-10 right-5 z-50 md:hidden text-transparent bg-transparent   break-words"
+        style={{ pointerEvents: "auto" }}
         onClick={() => {
           if (ispremium) {
             handleExportPopup(); // Call your function here
@@ -593,7 +593,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           }
         }}
       >
-        Export fffffffffffffff
+        Exportfffffffffff
       </div>
       {showRefresh && (
         <>

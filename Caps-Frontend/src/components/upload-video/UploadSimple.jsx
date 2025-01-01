@@ -98,11 +98,12 @@ const UploadSimple = () => {
         isOneword: isOneword,
       });
       router.push("/edit-video");
-      setShowProgressDialog(false);
+      
     } catch (error) {
       console.error("Error uploading file:", error);
       setShowUploadError(true);
     } finally {
+      setShowProgressDialog(false);
     }
   };
 
