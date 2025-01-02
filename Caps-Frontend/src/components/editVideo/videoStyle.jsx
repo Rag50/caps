@@ -2,25 +2,6 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import useAppStore from "@/store";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-
-//images ../../assets/video/fontsImages/1.png
-import flexi from "../../assets/video/fontsImages/1.png";
-import solar from "../../assets/video/fontsImages/2.png";
-import glitz from "../../assets/video/fontsImages/3.png";
-import glow from "../../assets/video/fontsImages/4.png";
-import frost from "../../assets/video/fontsImages/5.png";
-import aqua from "../../assets/video/fontsImages/6.png";
-import italic from "../../assets/video/fontsImages/7.png";
-import lush from "../../assets/video/fontsImages/8.png";
-import drips from "../../assets/video/fontsImages/9.png";
-import sunny from "../../assets/video/fontsImages/10.png";
-import anime from "../../assets/video/fontsImages/11.png";
-import rgal from "../../assets/video/fontsImages/12.png";
-import flare from "../../assets/video/fontsImages/17.png";
-import chill from "../../assets/video/fontsImages/14.png";
-import CREAM from "../../assets/video/fontsImages/15.png";
-import Galaxy from "../../assets/video/fontsImages/16.png";
-import foldericon from "../../assets/icon/folderImage.png";
 import rgbImage from "../../assets/video/rgb.png";
 const VideoStyleComponent = ({
   handleFontClick,
