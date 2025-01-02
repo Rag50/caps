@@ -9,11 +9,11 @@ import {
   getFirestore,
   deleteDoc,
 } from "firebase/firestore";
-import { getAuth, signOut } from "firebase/auth";
+import { getAuth } from "firebase/auth";
 import { app } from "../utils/firebaseConfig";
 import useUserData from "@/hooks/useUserData";
 import { useTheme } from "next-themes";
-import logoDark from "../assets/logo-dark.svg";
+import logoDark from "../assets/logo-dark.svg";  
 import logo from "../assets/logo.svg";
 import timeIcon from "../assets/Vector.png";
 import iIcon from "../assets/vectoe2.png";
@@ -117,7 +117,7 @@ const AppSideBar = () => {
   const renderUserTypeInfo = () =>
     userData?.usertype === "free" ? (
       <div className="bg-[#FFFFFF] p-3 flex gap-2 item-center justify-center w-full rounded-lg">
-        <Image src={iIcon} className="w-[20px] h-[20px] mt-2" alt="Info Icon" />
+        <Image src={timeIcon} className="w-[20px] h-[20px] mt-2" alt="Info Icon" />
         <span className="text-[#007BFF] flex gap-1 font-semibold text-[14px]">
           Never run out of mins switch to Premium
         </span>

@@ -24,7 +24,7 @@ import useUserData from "@/hooks/useUserData";
 import { sidebarContext } from "@/app/layout";
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
-
+import { SketchPicker } from "react-color";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 
 import toast from "react-hot-toast";
@@ -117,7 +117,15 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const reloadPage = () => {
     window.location.reload();
   };
+  const handleClose = () => {
+    setDisplayColorPicker(false);
+  };
 
+  const handleChangeComplete = (color) => {
+    // console.log(color, "set hex");
+    setselectedfontcolor(color.hex);
+    handleColorChange(color.hex);
+  };
   const handleClickd = () => {
     setDisplayColorPicker(!displayColorPicker);
   };
@@ -608,6 +616,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       >
         Exportfffffffffff
       </div>
+
       {showRefresh && (
         <>
           <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
@@ -880,6 +889,32 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
         </div>
 
         <div className="flex justify-between md:pl-8 pl-0">
+          {displayColorPicker ? (
+            <div
+              style={{
+                position: "fixed",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                zIndex: "2",
+              }}
+            >
+              <div
+                style={{
+                  position: "fixed",
+                  top: "0px",
+                  right: "0px",
+                  bottom: "0px",
+                  left: "0px",
+                }}
+                onClick={handleClose}
+              />
+              <SketchPicker
+                color={selectedfontcolor || "#ffffff"}
+                onChange={handleChangeComplete}
+              />
+            </div>
+          ) : null}
           {/* caption edit section*/}
           <div className="hidden md:flex flex-col md:w-[700px] w-full h-[calc(100vh-80px)] border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-t-xl ">
             <TopOptionsBar
