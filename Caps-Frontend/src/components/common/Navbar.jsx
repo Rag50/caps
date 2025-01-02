@@ -287,11 +287,12 @@ export default function Navbar() {
                       {userData?.usertype === "premium" && (
                         <>
                           <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
-                            <span className="text-[#9898A8] ">valid till</span>
+                            {/* <span className="text-[#9898A8] ">valid till</span>
                             {"  "}
                             <span className="text-[#007BFF]">
                               {userData ? userData.validity : 10}
-                            </span>
+                            </span> */}
+                            <span>Increse Limit</span>
                           </div>
                         </>
                       )}

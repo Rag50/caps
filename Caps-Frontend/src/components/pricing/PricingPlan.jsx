@@ -311,7 +311,14 @@ const PricingPlan = ({ plandata }) => {
                   }}
                 >
                   <div>
-                    <Image src={typeImage} width={14} height={14} alt={type} />
+                    {index !== 1 && (
+                      <Image
+                        src={typeImage}
+                        width={14}
+                        height={14}
+                        alt={type}
+                      />
+                    )}
                   </div>
                   <div>
                     <span
@@ -331,7 +338,7 @@ const PricingPlan = ({ plandata }) => {
                       ) : index === 1 ? (
                         <>
                           <div className="dark:text-[#C1C1D5] text-[#6B6B6B]">
-                            {feature.split(/(\d+)/).map((part, idx) =>
+                            {/* {feature.split(/(\d+)/).map((part, idx) =>
                               /\d+/.test(part) ? (
                                 <span
                                   key={idx}
@@ -342,7 +349,7 @@ const PricingPlan = ({ plandata }) => {
                               ) : (
                                 part
                               )
-                            )}
+                            )} */}
                           </div>
                         </>
                       ) : (

@@ -413,8 +413,9 @@ export default function ProjectContainer() {
           className="w-[20px] h-[20px] mt-1"
           alt="Time Icon"
         />
-        <span className="text-[#9898A8] mt-1">valid till</span>{" "}
-        <span className="text-[#007BFF]  mt-1">{userData?.validity ?? 10}</span>
+        {/* <span className="text-[#9898A8] mt-1">valid till</span>{" "}
+        <span className="text-[#007BFF]  mt-1">{userData?.validity ?? 10}</span> */}
+        <span className="text-[#9898A8] mt-1">Increse Limit</span>
       </div>
     );
 

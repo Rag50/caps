@@ -1061,7 +1061,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             </div>
 
             {/* controls */}
-            <div className="relative h-full  bg-[#ffffff] md:pt-3 md:pl-6 pl-[14px] md:pr-0 pr-[14px] ">
+            <div className="relative h-full  bg-[#ffffff] md:pt-3 pt-0 px-2 ">
               {/* <div className="w-full flex items-center mt-4">
                 <input
                   type="range"
@@ -1102,6 +1102,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   min={0}
                   max={duration}
                   step={0.1}
+                  disabled={isPlaying}
                   aria-labelledby="volume-slider"
                   sx={{
                     color: "#000000",

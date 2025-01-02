@@ -39,7 +39,7 @@ const menuItems = [
   // {
   //   icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
   //   label: "Refer & Earn",
-  //   href: "/workspace/referEarn",  
+  //   href: "/workspace/referEarn",
   // },
   {
     icon: "https://capsaistore.blob.core.windows.net/capsaiassets/helpIcon.png",
@@ -129,8 +129,9 @@ const AppSideBar = () => {
           className="w-[20px] h-[20px] mt-1"
           alt="Time Icon"
         />
-        <span className="text-[#9898A8] mt-1">valid till</span>{" "}
-        <span className="text-[#007BFF]  mt-1">{userData?.validity ?? 10}</span>
+        {/* <span className="text-[#9898A8] mt-1">valid till</span>{" "}
+        <span className="text-[#007BFF]  mt-1">{userData?.validity ?? 10}</span> */}
+        <Link className="text-[#9898A8] mt-1" href={"/workspace/pricing"}>Increse Limit</Link>
       </div>
     );
   return (
