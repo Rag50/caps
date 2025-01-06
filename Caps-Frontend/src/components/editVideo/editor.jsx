@@ -607,7 +607,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
         Exportfffffffffff
       </div>
       {isexportDropdownOpen && (
-        <div className="absolute right-0 top-0 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
+        <div className="md:hidden flex absolute right-0 top-0 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
           <div className="flex flex-col gap-[20px] text-center">
             <div
               className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"

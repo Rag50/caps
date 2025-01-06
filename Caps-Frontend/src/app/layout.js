@@ -155,7 +155,7 @@ export default function RootLayout({ children, pageProps }) {
     const isCapsaiCo = currentHost === "capsai.co";
     const isAppCapsaiCo = currentHost === "app.capsai.co";
 
-    if (loggedIn && isCapsaiCo) {
+    if (loggedIn) {
       const targetPath = isMobile ? "/projects" : "/workspace/projects";
       router.push(`https://app.capsai.co${targetPath}`);
     } else if (!loggedIn && isAppCapsaiCo) {
