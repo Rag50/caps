@@ -48,7 +48,7 @@ const SidebarMenu = ({
       <div className="mt-[50px] flex flex-col gap-7">
         {loggedIn ? (
           <>
-            <Link href="/projects">My folder</Link>
+            <Link href="/workspace/projects">My folder</Link>
             <Link href="/pricing">Increase min</Link>
             <Link href="/feedback">Feedback</Link>
           </>

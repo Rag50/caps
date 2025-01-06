@@ -28,7 +28,7 @@ const MobileNavbar = ({
     {
       icon: "https://capsaistore.blob.core.windows.net/capsaiassets/folderIcon.png",
       label: "My Videos",
-      href: "/projects",
+      href: "/workspace/projects",
     },
     {
       icon: "https://capsaistore.blob.core.windows.net/capsaiassets/fuelMinIcon.png",

@@ -251,7 +251,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   }, [currentTime, captionSounds, lastPlayedTimestamp]);
 
   const handleExportClick = async (saveCond) => {
-    console.log("userData", userData);
+    console.log("clicked");
     if (!user) {
       const provider = new GoogleAuthProvider();
       try {
@@ -593,23 +593,15 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       <div
         className="absolute -top-10 right-5 z-50 md:hidden overflow-hidden text-transparent bg-transparent break-words"
         style={{ pointerEvents: "auto", userSelect: "none" }}
-        onClick={() => {
-          if (ispremium) {
-            handleExportPopup(); // Call your function here
-            console.log("ispremium");
-          } else {
-            setisexportDropdownOpen(!isexportDropdownOpen);
-            console.log("isexportDropdownOpen");
-          }
-          //console.log("clicked");
-        }}
+        onClick={() => handelExportType(true)}
         // onTouchStart={(e) => {
         //   e.stopPropagation();
         //   if (ispremium) {
         //     handleExportPopup(); // Call your function here
         //     console.log("ispremium");
         //   } else {
-        //     setisexportDropdownOpen(!isexportDropdownOpen);
+        //     // setisexportDropdownOpen(!isexportDropdownOpen);
+        //     handleExportClick(true);
         //     console.log("ispremium");
         //   }
         // }}
@@ -875,7 +867,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               )}
             </div>
             <Link
-              href="/projects"
+              href="/workspace/projects"
               className="p-[10px] rounded-[10px] text-white dark:text-black bg-white border border-[#F0F0F0] font-semibold"
             >
               <Image

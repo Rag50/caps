@@ -134,6 +134,7 @@ const VideoCaptionComponents = ({
   updateCaptionValue,
   updateCaptionSound,
   currentTime,
+  captions,
 }) => {
   const [editMode, setEditMode] = useState(false);
   const [editedValue, setEditedValue] = useState(item.value);
@@ -200,10 +201,13 @@ const VideoCaptionComponents = ({
   };
   const toggleEmojiPicker = (event) => {
     const rect = event.target.getBoundingClientRect();
+    const screenHeight = window.height;
+    const screenWidth = window.width;
     setPickerPosition({
       top: rect.bottom + window.scrollY + 10, // Add some margin below the button
       left: rect.left + window.scrollX - 350, // Adjust alignment
     });
+    console.log("pickerPosition", pickerPosition);
     setShowEmojiPicker(!showEmojiPicker);
   };
 
@@ -307,11 +311,13 @@ const VideoCaptionComponents = ({
       </div>
 
       {showEmojiPicker && (
-        <EmojiPickerPopup
-          position={pickerPosition}
-          onClose={() => setShowEmojiPicker(false)}
-          onEmojiClick={onEmojiClick}
-        />
+        <div style={{ position: "absolute", bottom: "100%" }}>
+          <EmojiPickerPopup
+            position={pickerPosition}
+            onClose={() => setShowEmojiPicker(false)}
+            onEmojiClick={onEmojiClick}
+          />
+        </div>
       )}
       {showSoundPicker && (
         <SoundPicker
