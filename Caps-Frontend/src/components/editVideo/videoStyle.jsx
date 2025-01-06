@@ -30,10 +30,13 @@ const VideoStyleComponent = ({
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const [selectedFont, setSelectedFont] = useState(0);
+  const [selectedColor, setSelectedColor] = useState("");
+
   const handleFontSelect = (index) => {
     setSelectedFont(index);
     handleFontClick(index); // Optional: Call the parent function with the selected index
   };
+
   return (
     <div className="flex flex-col gap-4 ">
       <div className="flex flex-col gap-2">
@@ -62,16 +65,29 @@ const VideoStyleComponent = ({
           className="flex  h-14 w-full rounded-md bg-white  "
           onClick={handleClickd}
         >
-          <Image src={rgbImage} alt="rgbImage" className="w-full" />
+          <Image
+            src={
+              "https://capsaistore.blob.core.windows.net/capsaiassets/images/rgbBG.png"
+            }
+            width={200}
+            height={80}
+            alt="rgbImage"
+            className="w-full "
+          />
         </div>
       </div>
       <div className="flex justify-between  grid-cols-3 ">
         {captionColors.slice(0, 4).map(({ color }) => (
           <div
             key={color}
-            className="w-[80px] md:w-[140px] h-[36px] md:h-[50px] rounded-md "
+            className={`w-[80px] md:w-[140px] h-[36px] md:h-[50px] rounded-md ${
+              selectedColor === color ? "border-[3px] border-black" : ""
+            }`}
             style={{ backgroundColor: color }}
-            onClick={() => handleColorChange(color)}
+            onClick={() => {
+              handleColorChange(color);
+              setSelectedColor(color);
+            }}
           />
         ))}
       </div>

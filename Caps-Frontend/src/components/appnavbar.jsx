@@ -34,9 +34,9 @@ const AppNavBar = () => {
     setAnchor(null); // Reset the anchor element
   }, []);
 
-   const handleLogout = useCallback(() => {
-      signOut(auth);
-    }, []);
+  const handleLogout = useCallback(() => {
+    signOut(auth);
+  }, []);
   return (
     <div className="hidden md:block w-full">
       <div className="flex flex-row justify-between w-full py-4 px-11 bg-white item-center">
@@ -64,7 +64,9 @@ const AppNavBar = () => {
               </div>
             )}
             <IoIosArrowDown
-              className="text-stone-600"
+              className={`text-stone-600 transform transition-transform duration-300 ${
+                open ? "rotate-180" : ""
+              }`}
               onClick={handleClickLogoutBtn}
             />
           </div>

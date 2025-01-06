@@ -60,7 +60,6 @@ const VideoWithSubtitles = ({
     console.log("before Seeking to:", currentTime);
     if (videoRef.current && !isPlaying) {
       try {
-        console.log("Seeking to:", currentTime);
         videoRef.current.seekTo(currentTime, "seconds");
       } catch (error) {
         console.error("Error seeking video:", error);
@@ -126,11 +125,11 @@ const VideoWithSubtitles = ({
       }}
     >
       <ReactPlayer
+        ref={videoRef}
         className="overflow-hidden"
         url={videoUrl}
         controls={false}
         playing={isPlaying}
-        ref={videoRef}
         volume={volume}
         onProgress={handleProgress}
         width={`${width}px`}
