@@ -6,9 +6,6 @@ import Player from "./editor";
 
 export default function Edit() {
   const { videoData } = useVideoContext();
-  const [lang, setLang] = useState("hindi");
-  const [isOneword, setIsOneword] = useState(true);
-
   // Handle missing video data with a loading skeleton
   if (!videoData) {
     const skeletonStyle = {

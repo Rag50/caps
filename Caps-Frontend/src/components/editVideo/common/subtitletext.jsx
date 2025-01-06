@@ -235,7 +235,6 @@ const SubtitleText = ({
       };
     }
   }, [isDragging, isResizing, activeHandle]);
-  console.log("style", style);
   return (
     <div
       ref={textRef}

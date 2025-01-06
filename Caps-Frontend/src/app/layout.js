@@ -151,19 +151,22 @@ export default function RootLayout({ children, pageProps }) {
 
   //  redirection to loggedIn
   useEffect(() => {
-    if (loggedIn && window.location.hostname === "capsai.co") {
-      // Redirect logged-in users to app.capsai.co
-      router.push(`https://app.capsai.co/workspace/projects`);
-    } else if (!loggedIn && window.location.hostname === "app.capsai.co") {
-      // Redirect logged-out users to capsai.co
-      router.push(`https://capsai.co`);
+    const currentHost = window.location.hostname;
+    const isCapsaiCo = currentHost === "capsai.co";
+    const isAppCapsaiCo = currentHost === "app.capsai.co";
+
+    if (loggedIn && isCapsaiCo) {
+      const targetPath = isMobile ? "/projects" : "/workspace/projects";
+      router.push(`https://app.capsai.co${targetPath}`);
+    } else if (!loggedIn && isAppCapsaiCo) {
+      router.push("https://capsai.co");
     }
-  }, []);
+  }, [loggedIn, router]);
 
   const hideNavbarRoutes = [
     "/projects",
     "/workspace",
-  
+
     "/edit-video",
     "/workspace/projects",
     "/workspace/help",
