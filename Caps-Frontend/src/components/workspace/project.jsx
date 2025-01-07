@@ -12,6 +12,7 @@ import {
   deleteDoc,
 } from "firebase/firestore";
 import { getAuth, signOut } from "firebase/auth";
+import { useRouter } from "next/navigation";
 import { app } from "../../utils/firebaseConfig";
 import useUserData from "@/hooks/useUserData";
 import serachIcon from "./icons/search-icon.svg";
@@ -29,6 +30,64 @@ const Project = ({}) => {
   const [videos, setVideos] = useState([]);
   const user = auth.currentUser;
   const { userData, loading, error } = useUserData(user?.uid);
+  const router = useRouter();
+
+  const hadleEditvideo = useCallback(async (videoId) => {
+    router.push("/edit-video");
+    try {
+      const user = auth.currentUser;
+
+      if (user && videoId) {
+        console.log(
+          `Fetching video data for user: ${user.uid}, video ID: ${videoId}`
+        );
+        const videoDocRef = doc(db, "users", user.uid, "videos", videoId);
+
+        // Fetch the document
+        const docSnap = await getDoc(videoDocRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          // console.log("Fetched video data:", data); // Debugging log
+
+          setVideoData({
+            inputFile: data.videoUrl,
+            transcription: data.transcriptions,
+            raw: data.transcriptions,
+            srt: data.srt,
+            lang: data.lang,
+            key: data.key,
+            isOneword: "true",
+          });
+        } else {
+          console.log("No such document!");
+          // setError("No such document!");
+          setVideoData(null);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching video:", error);
+      // setError("Error fetching video.");
+    }
+  });
+
+  const deleteVideo = useCallback(
+    async (videoId) => {
+      try {
+        if (user) {
+          const userRef = doc(db, "users", user.uid);
+          const videoDocRef = doc(userRef, "videos", videoId);
+          await deleteDoc(videoDocRef);
+          setVideos((prevVideos) =>
+            prevVideos.filter((video) => video.id !== videoId)
+          );
+        }
+      } catch (error) {
+        console.error("Error deleting video: ", error);
+      }
+    },
+    [user]
+  );
+
   useEffect(() => {
     const fetchVideos = async () => {
       try {

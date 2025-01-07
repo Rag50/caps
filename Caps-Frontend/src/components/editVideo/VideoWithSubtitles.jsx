@@ -55,12 +55,17 @@ const VideoWithSubtitles = ({
     updateCurrentSubtitle(playedSeconds);
     // }
   };
-
+  const debounceSeek = useRef(null);
   useEffect(() => {
     console.log("before Seeking to:", currentTime);
     if (videoRef.current && !isPlaying) {
       try {
-        videoRef.current.seekTo(currentTime, "seconds");
+        if (debounceSeek.current) clearTimeout(debounceSeek.current);
+        debounceSeek.current = setTimeout(() => {
+          if (videoRef.current) {
+            videoRef.current.seekTo(currentTime, "seconds");
+          }
+        }, 300);
       } catch (error) {
         console.error("Error seeking video:", error);
       }
