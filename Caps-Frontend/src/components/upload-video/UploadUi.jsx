@@ -27,7 +27,8 @@ const UplooadUi = ({
   showConfirmationDialog,
   setShowConfirmationDialog,
   handleRadioChange,
-  userData,setShowVideo,
+  userData,
+  setShowVideo,
   setisOneword,
 }) => {
   const { theme } = useTheme();
@@ -211,8 +212,7 @@ const UplooadUi = ({
                   <div className="confirmation-dialog  gap-1 px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]  items-end">
                     <div
                       className="bg-[#F4F4F4] p-1 rounded-[6px] absolute top-2 right-2 cursor-pointer "
-                     
-                      onClick={()=>reloadPage()}
+                      onClick={() => reloadPage()}
                     >
                       {" "}
                       <Close className="" />
@@ -427,7 +427,7 @@ const UplooadUi = ({
             color: #0a7bff;
           }
           .confirmation-dialog {
-            top: 150px;
+            top: px;
             width: 360px;
 
             border-radius: 18px;
@@ -465,7 +465,7 @@ const UplooadUi = ({
             height: 100vh;
             top: 0;
             left: 0;
-            z-index: 1000;
+            z-index: 999;
           }
           .overlay {
             position: fixed;

@@ -155,10 +155,12 @@ export default function RootLayout({ children, pageProps }) {
     const isCapsaiCo = currentHost === "capsai.co";
     const isAppCapsaiCo = currentHost === "app.capsai.co";
 
-    if (loggedIn ) {
+    if (loggedIn) {
       const targetPath = isMobile ? "/projects" : "/workspace/projects";
-      router.push(`https://app.capsai.co${targetPath}`);
+      router.push(`https://capsai.co${targetPath}`);
+      router.push(`http://localhost:3004${targetPath}`);
     } else if (!loggedIn && isAppCapsaiCo) {
+      router.push("http://localhost:3004");
       router.push("https://capsai.co");
     }
   }, []);
@@ -166,7 +168,6 @@ export default function RootLayout({ children, pageProps }) {
   const hideNavbarRoutes = [
     "/projects",
     "/workspace",
-
     "/edit-video",
     "/workspace/projects",
     "/workspace/help",
