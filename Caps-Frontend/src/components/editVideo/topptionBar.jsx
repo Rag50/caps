@@ -9,7 +9,7 @@ const AIeditorPopUp = ({ position, onClose }) => {
   const popupStyle = {
     position: "absolute",
     top: `${position.top}px`,
-    left: `${position.left}px`,
+    left: `22px`,
     zIndex: 1000,
     backgroundColor: `${theme === "dark" ? "#333333" : "#ffffff"}`,
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",

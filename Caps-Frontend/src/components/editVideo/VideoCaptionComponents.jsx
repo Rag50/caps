@@ -17,9 +17,9 @@ const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   const isMobile = useIsMobile();
   const popupStyle = {
     position: "absolute",
-    top: `200px`,
-    left: `250px`,
-    zIndex: 1000,
+    top: isMobile ? `30%` : `250px`,
+    left: isMobile ? `50px` : `100px`,
+    zIndex: 80,
     backgroundColor: `${theme === "dark" ? "#333333" : "#ffffff"}`,
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
     padding: "25px",

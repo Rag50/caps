@@ -904,19 +904,38 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 top: "50%",
                 left: "50%",
                 transform: "translate(-50%, -50%)",
-                zIndex: "2",
+                zIndex: "90",
               }}
             >
               <div
                 style={{
                   position: "fixed",
-                  top: "0px",
+                  top: "1px",
                   right: "0px",
                   bottom: "0px",
                   left: "0px",
                 }}
                 onClick={handleClose}
-              />
+              />{" "}
+              <button
+                style={{
+                  position: "absolute",
+                  top: "-10px",
+                  right: "-10px",
+                  background: "black",
+                  color: "white",
+                  border: "none",
+                  borderRadius: "50%",
+                  width: "30px",
+                  height: "30px",
+                  fontSize: "16px",
+                  cursor: "pointer",
+                  zIndex: 91,
+                }}
+                onClick={handleClose}
+              >
+                ✕
+              </button>
               <SketchPicker
                 color={selectedfontcolor || "#ffffff"}
                 onChange={handleChangeComplete}
