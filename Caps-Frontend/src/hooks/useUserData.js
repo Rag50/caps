@@ -8,7 +8,7 @@ const useUserData = (userId) => {
     const [userData, setUserData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-
+     
     const fetchUserData = useCallback(async () => {
         if (!userId) {
             setLoading(false);
@@ -21,7 +21,7 @@ const useUserData = (userId) => {
 
         try {
             // Fetch the user document
-            console.log('user-id-emai', userId);
+          //  console.log('user-id-emai', userId);
             const userDocRef = doc(db, 'users', userId);
             const userDocSnap = await getDoc(userDocRef);
 
