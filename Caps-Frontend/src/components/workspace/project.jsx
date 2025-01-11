@@ -238,14 +238,74 @@ const Project = ({}) => {
         />
       </div>
     ));
-  return (
-    <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-11 mt-[16px] md:mt-0 md:px-11">
-      {/* {renderDragDropArea()} */}
-      {renderSearchBar()}
-      <div className="mt-[20px]">
-        {/* <h1 className="font-semibold pt-[20px]">Latest Edits</h1> */}
-        {renderVideoGrid()}
+
+  const renderMobileUploadButton = () => (
+    <>
+      <div className="md:hidden h-20 fixed bottom-0 left-0 w-full">
+        <div
+          style={{
+            opacity: "32%",
+            content: '""',
+            position: "absolute",
+            top: "-10px",
+            left: "-10px",
+            right: "-10px",
+            bottom: "-10px",
+            background:
+              "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
+            borderRadius: "12px",
+            filter: "blur(4px)",
+          }}
+        />
       </div>
+      <div className="fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4">
+        <Link className="w-fit h-fit" href="/upload-video">
+          <div
+            className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
+            style={
+              theme === "dark"
+                ? {
+                    background: "#FFFFFF08",
+                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                    border: "1px solid #373739",
+                  }
+                : {
+                    background: "#1F1F1F",
+                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                  }
+            }
+          >
+            <div>
+              <Lottie
+                options={{
+                  loop: true,
+                  autoplay: true,
+                  animationData: animationData,
+                  rendererSettings: {
+                    preserveAspectRatio: "xMidYMid slice",
+                  },
+                }}
+                height={24}
+                width={24}
+              />
+            </div>
+            <h1 className="text-white ml-2">Upload New video</h1>
+          </div>
+        </Link>
+      </div>
+    </>
+  );
+  return (
+    <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full md:p-0 p-2">
+      <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-11 mt-[16px] md:mt-0 md:px-11">
+        {/* {renderDragDropArea()} */}
+        {renderSearchBar()}
+        <div className="mt-[20px]">
+          {/* <h1 className="font-semibold pt-[20px]">Latest Edits</h1> */}
+          {renderVideoGrid()}
+        </div>
+      </div>
+      {renderMobileUploadButton()}
     </div>
   );
 };

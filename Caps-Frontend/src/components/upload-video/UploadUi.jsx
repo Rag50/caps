@@ -47,6 +47,7 @@ const UplooadUi = ({
   const [count, setCount] = useState(1);
   const [isCounting, setIsCounting] = useState(true);
   const [getPremium, setgetPremium] = useState(false);
+  const [usertype, setUsertype] = useState("free");
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   const [styleoption, setstyleoption] = useState(optionSubtitle[0]);
@@ -112,7 +113,6 @@ const UplooadUi = ({
             handleFileChange(event);
             setIsLimitExceeded(false);
           } else {
-            setgetPremium(true);
             toast.custom(<ErrorToast />);
             setIsLimitExceeded(true);
           }
@@ -152,6 +152,13 @@ const UplooadUi = ({
       setisOneword(false);
     }
   };
+
+  useEffect(() => {
+    if (userData?.usertype === "premium") {
+      setUsertype("premium");
+    }
+  }, [userData]);
+
   return (
     <>
       {/* <BottomSheet isVisible={showBottomSheet} theme={theme} />
@@ -350,8 +357,9 @@ const UplooadUi = ({
                 Upload your video
               </h1>
               <p className="text-secondary dark:text-[#9898A8]">
-                Upload size limit 3 min or less, ensure that video you upload
-                shall match the selected language{" "}
+                {usertype === "premium"
+                  ? " Ensure that video you upload shall match the selected language & has no bg noise"
+                  : "Upload size limit 3min or less, ensure that video you upload shall match the selected language "}
               </p>
             </div>
 
