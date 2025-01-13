@@ -26,6 +26,8 @@ import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import { SketchPicker } from "react-color";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
+import Lottie from "react-lottie";
+import animationData from "../../assets/exportanimation.json";
 
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
@@ -577,17 +579,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setCurrentTime(newtime);
   };
   const [isLoading, setIsLoading] = useState(true);
-  // useEffect(() => {
-  //   if (handleExportFunctionRef) {
-  //     handleExportFunctionRef.current = handleExportClick;
-  //   }
-  //   return () => {
-  //     if (handleExportFunctionRef) {
-  //       handleExportFunctionRef.current = null;
-  //     }
-  //   };
-  // }, [handleExportClick, handleExportFunctionRef]);
-
+  const [Aiemoji, setAiemoji] = useState(false);
+  const AIEmojiHadler = () => {
+    setAiemoji(true);
+    console.log("AIEmojiHadler");
+  };
   return (
     <div className="relative ">
       <div
@@ -949,19 +945,45 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               videoOptionSession={videoOptionSession}
               handleOptionClick={handleOptionClick}
               isBottomSheetOpen={isBottomSheetOpen}
+              AIEmojiHadler={AIEmojiHadler}
             />
-            <CaptionContent
-              videoOptionSession={videoOptionSession}
-              handleFontClick={handleFontClick}
-              handleClickd={handleClickd}
-              handleColorChange={handleColorChange}
-              captions={captions}
-              setCurrentCaption={setCurrentCaption}
-              currentCaption={currentCaption}
-              handleEdit={handleEdit}
-              currentTime={currentTime}
-              updateCaptionSound={updateCaptionSound}
-            />
+            {Aiemoji ? (
+              <div className="h-full flex justify-center items-center">
+                <div className="p-3 flex flex-col w-[200px] text-center justify-center items-center bg-slate-100 shadow-xl">
+                  <div>
+                    {" "}
+                    <Lottie
+                      options={{
+                        loop: true,
+                        autoplay: true,
+                        animationData: animationData,
+                        rendererSettings: {
+                          preserveAspectRatio: "xMidYMid slice",
+                        },
+                      }}
+                      height={33}
+                      width={33}
+                    />
+                  </div>
+                  <div>Smart Processing in Progress...</div>{" "}
+                </div>{" "}
+              </div>
+            ) : (
+              <>
+                <CaptionContent
+                  videoOptionSession={videoOptionSession}
+                  handleFontClick={handleFontClick}
+                  handleClickd={handleClickd}
+                  handleColorChange={handleColorChange}
+                  captions={captions}
+                  setCurrentCaption={setCurrentCaption}
+                  currentCaption={currentCaption}
+                  handleEdit={handleEdit}
+                  currentTime={currentTime}
+                  updateCaptionSound={updateCaptionSound}
+                />
+              </>
+            )}
           </div>
 
           {/* Mobile Bottom Sheet */}
@@ -969,25 +991,51 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             isOpen={isBottomSheetOpen}
             onClose={() => setBottomSheetOpen(false)}
           >
-            <div className="flex-1 px-3 w-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl">
+            <div className="flex-1 px-3 w-full  h-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl">
               <TopOptionsBar
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}
                 handleOptionClick={handleOptionClick}
                 isBottomSheetOpen={isBottomSheetOpen}
+                AIEmojiHadler={AIEmojiHadler}
               />
-              <CaptionContent
-                videoOptionSession={videoOptionSession}
-                handleFontClick={handleFontClick}
-                handleClickd={handleClickd}
-                handleColorChange={handleColorChange}
-                captions={captions}
-                setCurrentCaption={setCurrentCaption}
-                currentCaption={currentCaption}
-                handleEdit={handleEdit}
-                currentTime={currentTime}
-                updateCaptionSound={updateCaptionSound}
-              />
+              {Aiemoji ? (
+                <div className="h-full flex justify-center items-center">
+                  <div className="p-3 flex flex-col w-[200px] text-center justify-center items-center bg-slate-100 shadow-xl">
+                    <div>
+                      {" "}
+                      <Lottie
+                        options={{
+                          loop: true,
+                          autoplay: true,
+                          animationData: animationData,
+                          rendererSettings: {
+                            preserveAspectRatio: "xMidYMid slice",
+                          },
+                        }}
+                        height={33}
+                        width={33}
+                      />
+                    </div>
+                    <div>Smart Processing in Progress...</div>{" "}
+                  </div>{" "}
+                </div>
+              ) : (
+                <>
+                  <CaptionContent
+                    videoOptionSession={videoOptionSession}
+                    handleFontClick={handleFontClick}
+                    handleClickd={handleClickd}
+                    handleColorChange={handleColorChange}
+                    captions={captions}
+                    setCurrentCaption={setCurrentCaption}
+                    currentCaption={currentCaption}
+                    handleEdit={handleEdit}
+                    currentTime={currentTime}
+                    updateCaptionSound={updateCaptionSound}
+                  />
+                </>
+              )}
             </div>
           </BottomSheet>
 

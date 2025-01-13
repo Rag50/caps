@@ -3,13 +3,14 @@ import Image from "next/image";
 import { useTheme } from "next-themes";
 import ReactDOM from "react-dom";
 import GradientBorderBox from "../ui/GradientBorderBox";
-const AIeditorPopUp = ({ position, onClose }) => {
+import { isMobile } from "react-device-detect";
+const AIeditorPopUp = ({ position, onClose, AIEmojiHadler }) => {
   const { theme } = useTheme();
 
   const popupStyle = {
     position: "absolute",
     top: `${position.top}px`,
-    left: `22px`,
+    left: `${isMobile ? "50%" : position.left}px`,
     zIndex: 1000,
     backgroundColor: `${theme === "dark" ? "#333333" : "#ffffff"}`,
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
@@ -29,18 +30,20 @@ const AIeditorPopUp = ({ position, onClose }) => {
           {
             title: "Add Auto Emojis",
             description: "Add playful emojis",
+            cta: "Add Emojis",
             iconSrc:
               "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803.png",
           },
           {
             title: "Add Sound Effects",
             description: "Sync with sound effects",
+            cta: "comming soon",
             iconSrc:
               "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803 (1).png",
           },
         ].map((item, index) => (
           <div key={index} className="flex gap-3 justify-between">
-            <div className="flex gap-3">
+            <div className="flex gap-2">
               {/* <GradientBorderBox>
                 {" "}
                 <div className="rounded-[4px] bg-white p-1">
@@ -69,8 +72,15 @@ const AIeditorPopUp = ({ position, onClose }) => {
                 </div>
               </div>
             </div>
-            <div className="bg-[#F0F0F0] p-2 text-[#B0B0B0] border border-[#F0F0F0] rounded-md items-center justify-center">
-              Coming Soon
+            <div
+              className={`${
+                item.cta === "comming soon"
+                  ? "bg-[#F0F0F0] text-[#B0B0B0]"
+                  : "bg-[#ffffff] text-black"
+              } p-1  border border-[#F0F0F0] rounded-md items-center justify-center`}
+              onClick={item.cta === "comming soon" ? null : AIEmojiHadler}
+            >
+              {item.cta === "comming soon" ? <>Comming soon</> : <>Add Emoji</>}
             </div>
           </div>
         ))}
@@ -85,6 +95,7 @@ const TopOptionsBar = ({
   videoOptionSession,
   handleOptionClick,
   isBottomSheetOpen,
+  AIEmojiHadler,
 }) => {
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
   const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
@@ -120,47 +131,6 @@ const TopOptionsBar = ({
           </div>
         ))}
       </div>
-      {/* <div
-        className="p-2 rounded-[4px]"
-        style={{
-          background:
-            "linear-gradient(240.02deg, #FFDD00 -22.43%, #FFCC0C -7.7%, #FFA82E 7.39%, #FF7F5B 45.96%, #8320F7 95.7%, #250944 135.08%)",
-          padding: "2px", // Space for the gradient
-        }}
-      >
-        <div
-          className="rounded-[4px] bg-white"
-          style={{
-            padding: "8px", // Adjust inner content padding
-          }}
-          onClick={toggleEmojiPicker}
-        >
-          <Image
-            src={
-              "https://capsaistore.blob.core.windows.net/capsaiassets/Union.svg"
-            }
-            className="min-w-full"
-            width={30}
-            height={20}
-            alt="Union Icon"
-          />
-        </div>
-      </div> */}
-
-      {/* <GradientBorderBox>
-        <div onClick={toggleEmojiPicker} className="rounded-[4px] bg-white p-1">
-          <Image
-            src={
-              "https://capsaistore.blob.core.windows.net/capsaiassets/Union.svg"
-            }
-            className="w-full"
-            width={30}
-            height={30}
-            alt="Union Icon"
-          />
-        </div>
-      </GradientBorderBox> */}
-      {/* https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803.png */}
       <Image
         src={
           "https://capsaistore.blob.core.windows.net/capsaiassets/images/frame.png"
@@ -171,11 +141,14 @@ const TopOptionsBar = ({
         alt="ai editor"
         onClick={toggleEmojiPicker}
       />
-      {/* Only show AIeditorPopUp if both conditions are met */}
-      {isBottomSheetOpen && showAIeditorPicker && (
+      {((isBottomSheetOpen && isMobile) || showAIeditorPicker) && (
         <AIeditorPopUp
           position={pickerPosition}
           onClose={() => setShowAIeditorPicker(false)}
+          AIEmojiHadler={() => {
+            AIEmojiHadler();
+            setShowAIeditorPicker(false);
+          }}
         />
       )}
     </div>
