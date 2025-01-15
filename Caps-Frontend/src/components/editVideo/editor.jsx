@@ -1055,7 +1055,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           {/* bottom app bar */}
           <div
             className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 ${
-              isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
+              isBottomSheetOpen ? " translate-y-full" : "translate-y-0"
             }`}
           >
             {/* <div className="h-19 fixed bottom-0 left-0 w-full z-40">
