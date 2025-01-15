@@ -1,6 +1,10 @@
 {
   "compilerOptions": {
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
@@ -19,12 +23,23 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@/constants/*": ["src/constants/*"],
-      "@/store/*": ["src/store/*"],
-      "@/components/*": ["src/components/*"],
-      "@/routes/*": ["src/routes/*"],
-      "@/*": ["src/*"]
-    }
+      "@/constants/*": [
+        "src/constants/*"
+      ],
+      "@/store/*": [
+        "src/store/*"
+      ],
+      "@/components/*": [
+        "src/components/*"
+      ],
+      "@/routes/*": [
+        "src/routes/*"
+      ],
+      "@/*": [
+        "src/*"
+      ]
+    },
+    "target": "ES2017"
   },
   "include": [
     "next-env.d.ts",
@@ -45,5 +60,7 @@
     "src/hooks/toast.jsx",
     "src/hooks/search.js"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

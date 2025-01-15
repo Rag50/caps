@@ -115,7 +115,7 @@ const SubtitleText = ({
   const handleResizeStart = (e, handle) => {
     const clientX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
     const clientY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
-
+         
     setIsResizing(true);
     setStartX(clientX);
     setStartY(clientY);
@@ -218,8 +218,8 @@ const SubtitleText = ({
   };
 
   useEffect(() => {
-    if (isDragging || isResizing) {
-      const moveHandler = isResizing ? handleResizeMove : handleMove;
+    if (isDragging ) {
+      const moveHandler = handleResizeMove;
 
       // Add both mouse and touch event listeners
       window.addEventListener("mousemove", moveHandler);
@@ -235,6 +235,7 @@ const SubtitleText = ({
       };
     }
   }, [isDragging, isResizing, activeHandle]);
+
   return (
     <div
       ref={textRef}
@@ -265,7 +266,7 @@ const SubtitleText = ({
         {textLines.map((line, index) => (
           <div
             key={index}
-            className="whitespace-pre-wrap"
+            //className="whitespace-pre-wrap"
             style={{ ...style, color: selectedfontcolor || style.color }}
           >
             {line}

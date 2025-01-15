@@ -26,6 +26,8 @@ import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import { SketchPicker } from "react-color";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
+import Lottie from "react-lottie";
+import animationData from "../../assets/exportanimation.json";
 
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
@@ -412,10 +414,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   };
 
-  const handelePopupForFreeuser = ({}) => {
+  const handelePopupForFreeuser = ({ }) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({}) => {
+  const handlwnavigationtoPricing = ({ }) => {
     setshowfreepopup(true);
   };
 
@@ -577,16 +579,24 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setCurrentTime(newtime);
   };
   const [isLoading, setIsLoading] = useState(true);
-  // useEffect(() => {
-  //   if (handleExportFunctionRef) {
-  //     handleExportFunctionRef.current = handleExportClick;
-  //   }
-  //   return () => {
-  //     if (handleExportFunctionRef) {
-  //       handleExportFunctionRef.current = null;
-  //     }
-  //   };
-  // }, [handleExportClick, handleExportFunctionRef]);
+  const [Aiemoji, setAiemoji] = useState(false);
+  const AIEmojiHadler = async () => {
+    setAiemoji(true);
+    const captionsToSend = captions;
+    const response = await axios.post(
+      // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}aiemoji-sync`,
+      `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}aiemoji-sync`,
+      {
+        transcriptions: captionsToSend,
+      }
+    );
+
+    let updatedtransciptions = response.data.transcriptions;
+
+    setCaptions(updatedtransciptions);
+
+    setAiemoji(false);
+  };
 
   return (
     <div className="relative ">
@@ -829,9 +839,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
               <span>Export</span>
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform ${
-                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
-                }`}
+                className={`w-4 h-4 ml-2 transform transition-transform ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                  }`}
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -949,19 +958,45 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               videoOptionSession={videoOptionSession}
               handleOptionClick={handleOptionClick}
               isBottomSheetOpen={isBottomSheetOpen}
+              AIEmojiHadler={AIEmojiHadler}
             />
-            <CaptionContent
-              videoOptionSession={videoOptionSession}
-              handleFontClick={handleFontClick}
-              handleClickd={handleClickd}
-              handleColorChange={handleColorChange}
-              captions={captions}
-              setCurrentCaption={setCurrentCaption}
-              currentCaption={currentCaption}
-              handleEdit={handleEdit}
-              currentTime={currentTime}
-              updateCaptionSound={updateCaptionSound}
-            />
+            {Aiemoji ? (
+              <div className="h-full flex justify-center items-center">
+                <div className="p-3 flex flex-col w-[200px] text-center justify-center items-center bg-slate-100 shadow-xl">
+                  <div>
+                    {" "}
+                    <Lottie
+                      options={{
+                        loop: true,
+                        autoplay: true,
+                        animationData: animationData,
+                        rendererSettings: {
+                          preserveAspectRatio: "xMidYMid slice",
+                        },
+                      }}
+                      height={33}
+                      width={33}
+                    />
+                  </div>
+                  <div>Smart Processing in Progress...</div>{" "}
+                </div>{" "}
+              </div>
+            ) : (
+              <>
+                <CaptionContent
+                  videoOptionSession={videoOptionSession}
+                  handleFontClick={handleFontClick}
+                  handleClickd={handleClickd}
+                  handleColorChange={handleColorChange}
+                  captions={captions}
+                  setCurrentCaption={setCurrentCaption}
+                  currentCaption={currentCaption}
+                  handleEdit={handleEdit}
+                  currentTime={currentTime}
+                  updateCaptionSound={updateCaptionSound}
+                />
+              </>
+            )}
           </div>
 
           {/* Mobile Bottom Sheet */}
@@ -969,32 +1004,58 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
             isOpen={isBottomSheetOpen}
             onClose={() => setBottomSheetOpen(false)}
           >
-            <div className="flex-1 px-3 w-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl">
+            <div className="flex-1 px-3 w-full  h-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl">
               <TopOptionsBar
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}
                 handleOptionClick={handleOptionClick}
                 isBottomSheetOpen={isBottomSheetOpen}
+                AIEmojiHadler={AIEmojiHadler}
               />
-              <CaptionContent
-                videoOptionSession={videoOptionSession}
-                handleFontClick={handleFontClick}
-                handleClickd={handleClickd}
-                handleColorChange={handleColorChange}
-                captions={captions}
-                setCurrentCaption={setCurrentCaption}
-                currentCaption={currentCaption}
-                handleEdit={handleEdit}
-                currentTime={currentTime}
-                updateCaptionSound={updateCaptionSound}
-              />
+              {Aiemoji ? (
+                <div className="h-full flex justify-center items-center">
+                  <div className="p-3 flex flex-col w-[200px] text-center justify-center items-center bg-slate-100 shadow-xl">
+                    <div>
+                      {" "}
+                      <Lottie
+                        options={{
+                          loop: true,
+                          autoplay: true,
+                          animationData: animationData,
+                          rendererSettings: {
+                            preserveAspectRatio: "xMidYMid slice",
+                          },
+                        }}
+                        height={33}
+                        width={33}
+                      />
+                    </div>
+                    <div>Smart Processing in Progress...</div>{" "}
+                  </div>{" "}
+                </div>
+              ) : (
+                <>
+                  <CaptionContent
+                    videoOptionSession={videoOptionSession}
+                    handleFontClick={handleFontClick}
+                    handleClickd={handleClickd}
+                    handleColorChange={handleColorChange}
+                    captions={captions}
+                    setCurrentCaption={setCurrentCaption}
+                    currentCaption={currentCaption}
+                    handleEdit={handleEdit}
+                    currentTime={currentTime}
+                    updateCaptionSound={updateCaptionSound}
+                  />
+                </>
+              )}
             </div>
           </BottomSheet>
 
           {/* bottom app bar */}
           <div
-            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${
-              isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
+            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 ${
+              isBottomSheetOpen ? " translate-y-full" : "translate-y-0"
             }`}
           >
             {/* <div className="h-19 fixed bottom-0 left-0 w-full z-40">
@@ -1047,32 +1108,30 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
                     key={resolution}
-                    className={`p-2 rounded ${
-                      videoResolution === resolution
-                        ? "bg-[#F0F0F0]"
-                        : "bg-white"
-                    }`}
+                    className={`p-2 rounded ${videoResolution === resolution
+                      ? "bg-[#F0F0F0]"
+                      : "bg-white"
+                      }`}
                     onClick={() => selectResolution(resolution)}
                   >
                     <div
-                      className={`rounded border-2 ${
-                        videoResolution === resolution
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0] hover:border-gray-300"
-                      }`}
+                      className={`rounded border-2 ${videoResolution === resolution
+                        ? "border-blue-500"
+                        : "border-[#B0B0B0] hover:border-gray-300"
+                        }`}
                       style={{
                         width:
                           resolution === "1:1"
                             ? "14px"
                             : resolution === "9:16"
-                            ? "14px"
-                            : "20px",
+                              ? "14px"
+                              : "20px",
                         height:
                           resolution === "1:1"
                             ? "14px"
                             : resolution === "9:16"
-                            ? "20px"
-                            : "14px",
+                              ? "20px"
+                              : "14px",
                       }}
                       aria-label={`${resolution} aspect ratio`}
                     />
@@ -1179,12 +1238,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                       width: 28,
                       backgroundColor: "#000000",
                       border: "4px solid white",
-                      "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
-                        boxShadow: "inherit",
-                      },
-                      "&::before": {
-                        display: "none",
-                      },
+                      boxShadow: "0px 4px 8px rgba(0,0,0,0.5)",
                     },
                     "& .MuiSlider-rail": {
                       backgroundColor: "#d3d3d3",
@@ -1201,31 +1255,29 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   >
                     {/* Selected Resolution Box */}
                     <div
-                      className={`rounded border-2 ${
-                        videoResolution === "1:1" || videoResolution === "9:16"
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0]"
-                      }`}
+                      className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
+                        ? "border-blue-500"
+                        : "border-[#B0B0B0]"
+                        }`}
                       style={{
                         width:
                           videoResolution === "1:1" ||
-                          videoResolution === "9:16"
+                            videoResolution === "9:16"
                             ? "14px"
                             : "20px",
                         height:
                           videoResolution === "1:1"
                             ? "14px"
                             : videoResolution === "9:16"
-                            ? "20px"
-                            : "14px",
+                              ? "20px"
+                              : "14px",
                         marginRight: "8px",
                       }}
                     />
                     {/* Dropdown Arrow */}
                     <svg
-                      className={`w-4 h-4 ml-2 transform transition-transform ${
-                        isDropdownOpen ? "rotate-180" : "rotate-0"
-                      }`}
+                      className={`w-4 h-4 ml-2 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
+                        }`}
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
@@ -1244,19 +1296,17 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                       {resolutions.map((resolution) => (
                         <div
                           key={resolution}
-                          className={`p-2 ${
-                            videoResolution === resolution
-                              ? "bg-[#F0F0F0]"
-                              : "bg-white"
-                          } cursor-pointer`}
+                          className={`p-2 ${videoResolution === resolution
+                            ? "bg-[#F0F0F0]"
+                            : "bg-white"
+                            } cursor-pointer`}
                           onClick={() => selectResolution(resolution)}
                         >
                           <div
-                            className={`rounded border-2 ${
-                              videoResolution === resolution
-                                ? "border-blue-500"
-                                : "border-[#B0B0B0] hover:border-gray-300"
-                            }`}
+                            className={`rounded border-2 ${videoResolution === resolution
+                              ? "border-blue-500"
+                              : "border-[#B0B0B0] hover:border-gray-300"
+                              }`}
                             style={{
                               width:
                                 resolution === "1:1" || resolution === "9:16"
@@ -1266,8 +1316,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                                 resolution === "1:1"
                                   ? "14px"
                                   : resolution === "9:16"
-                                  ? "20px"
-                                  : "14px",
+                                    ? "20px"
+                                    : "14px",
                             }}
                             aria-label={`${resolution} aspect ratio`}
                           />
