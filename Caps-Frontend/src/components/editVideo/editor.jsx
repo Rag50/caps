@@ -1041,7 +1041,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
           {/* bottom app bar */}
           <div
-            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${
+            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 ${
               isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
             }`}
           >
@@ -1227,12 +1227,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                       width: 28,
                       backgroundColor: "#000000",
                       border: "4px solid white",
-                      "&:focus, &:hover, &.Mui-active, &.Mui-focusVisible": {
-                        boxShadow: "inherit",
-                      },
-                      "&::before": {
-                        display: "none",
-                      },
+                      boxShadow: "0px 4px 8px rgba(0,0,0,0.5)",
                     },
                     "& .MuiSlider-rail": {
                       backgroundColor: "#d3d3d3",
