@@ -414,10 +414,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     }
   };
 
-  const handelePopupForFreeuser = ({}) => {
+  const handelePopupForFreeuser = ({ }) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({}) => {
+  const handlwnavigationtoPricing = ({ }) => {
     setshowfreepopup(true);
   };
 
@@ -580,10 +580,24 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   };
   const [isLoading, setIsLoading] = useState(true);
   const [Aiemoji, setAiemoji] = useState(false);
-  const AIEmojiHadler = () => {
+  const AIEmojiHadler = async () => {
     setAiemoji(true);
-    console.log("AIEmojiHadler");
+    const captionsToSend = captions;
+    const response = await axios.post(
+      // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}aiemoji-sync`,
+      `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}aiemoji-sync`,
+      {
+        transcriptions: captionsToSend,
+      }
+    );
+
+    let updatedtransciptions = response.data.transcriptions;
+
+    setCaptions(updatedtransciptions);
+
+    setAiemoji(false);
   };
+
   return (
     <div className="relative ">
       <div
@@ -825,9 +839,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
               <span>Export</span>
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform ${
-                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
-                }`}
+                className={`w-4 h-4 ml-2 transform transition-transform ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                  }`}
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -1095,32 +1108,30 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
                     key={resolution}
-                    className={`p-2 rounded ${
-                      videoResolution === resolution
-                        ? "bg-[#F0F0F0]"
-                        : "bg-white"
-                    }`}
+                    className={`p-2 rounded ${videoResolution === resolution
+                      ? "bg-[#F0F0F0]"
+                      : "bg-white"
+                      }`}
                     onClick={() => selectResolution(resolution)}
                   >
                     <div
-                      className={`rounded border-2 ${
-                        videoResolution === resolution
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0] hover:border-gray-300"
-                      }`}
+                      className={`rounded border-2 ${videoResolution === resolution
+                        ? "border-blue-500"
+                        : "border-[#B0B0B0] hover:border-gray-300"
+                        }`}
                       style={{
                         width:
                           resolution === "1:1"
                             ? "14px"
                             : resolution === "9:16"
-                            ? "14px"
-                            : "20px",
+                              ? "14px"
+                              : "20px",
                         height:
                           resolution === "1:1"
                             ? "14px"
                             : resolution === "9:16"
-                            ? "20px"
-                            : "14px",
+                              ? "20px"
+                              : "14px",
                       }}
                       aria-label={`${resolution} aspect ratio`}
                     />
@@ -1244,31 +1255,29 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   >
                     {/* Selected Resolution Box */}
                     <div
-                      className={`rounded border-2 ${
-                        videoResolution === "1:1" || videoResolution === "9:16"
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0]"
-                      }`}
+                      className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
+                        ? "border-blue-500"
+                        : "border-[#B0B0B0]"
+                        }`}
                       style={{
                         width:
                           videoResolution === "1:1" ||
-                          videoResolution === "9:16"
+                            videoResolution === "9:16"
                             ? "14px"
                             : "20px",
                         height:
                           videoResolution === "1:1"
                             ? "14px"
                             : videoResolution === "9:16"
-                            ? "20px"
-                            : "14px",
+                              ? "20px"
+                              : "14px",
                         marginRight: "8px",
                       }}
                     />
                     {/* Dropdown Arrow */}
                     <svg
-                      className={`w-4 h-4 ml-2 transform transition-transform ${
-                        isDropdownOpen ? "rotate-180" : "rotate-0"
-                      }`}
+                      className={`w-4 h-4 ml-2 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
+                        }`}
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
@@ -1287,19 +1296,17 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                       {resolutions.map((resolution) => (
                         <div
                           key={resolution}
-                          className={`p-2 ${
-                            videoResolution === resolution
-                              ? "bg-[#F0F0F0]"
-                              : "bg-white"
-                          } cursor-pointer`}
+                          className={`p-2 ${videoResolution === resolution
+                            ? "bg-[#F0F0F0]"
+                            : "bg-white"
+                            } cursor-pointer`}
                           onClick={() => selectResolution(resolution)}
                         >
                           <div
-                            className={`rounded border-2 ${
-                              videoResolution === resolution
-                                ? "border-blue-500"
-                                : "border-[#B0B0B0] hover:border-gray-300"
-                            }`}
+                            className={`rounded border-2 ${videoResolution === resolution
+                              ? "border-blue-500"
+                              : "border-[#B0B0B0] hover:border-gray-300"
+                              }`}
                             style={{
                               width:
                                 resolution === "1:1" || resolution === "9:16"
@@ -1309,8 +1316,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                                 resolution === "1:1"
                                   ? "14px"
                                   : resolution === "9:16"
-                                  ? "20px"
-                                  : "14px",
+                                    ? "20px"
+                                    : "14px",
                             }}
                             aria-label={`${resolution} aspect ratio`}
                           />
