@@ -4,7 +4,7 @@ import videoIcon from "../../assets/video/video-icon-black.png";
 import videoIconDark from "./video-icon-dark.svg";
 import Image from "next/image";
 import Button from "../common/Button";
-
+import { isMobile } from "react-device-detect";
 import RadioPositionEnd from "../../layout/video/LanguagePopup";
 import LottieAnimation from "../common/LottieAnimation";
 import loader from "../../assets/loader.gif";
@@ -35,8 +35,8 @@ const UplooadUi = ({
 
   const videoStyle = {
     maxWidth: "100%",
-    height: "564",
-    width: "317px",
+    maxHeight: "100%",
+    height: "564px",
   };
 
   const videoStyleDesktop = {
@@ -113,7 +113,7 @@ const UplooadUi = ({
             handleFileChange(event);
             setIsLimitExceeded(false);
           } else {
-            toast.custom(<ErrorToast />);
+            // toast.custom(<ErrorToast />);
             setIsLimitExceeded(true);
           }
         } else {
@@ -158,7 +158,8 @@ const UplooadUi = ({
       setUsertype("premium");
     }
   }, [userData]);
-
+  const [videoWidth, setVideoWidth] = useState(0);
+  const [videoHeight, setVideoHeight] = useState(0);
   return (
     <>
       {/* <BottomSheet isVisible={showBottomSheet} theme={theme} />
@@ -191,25 +192,60 @@ const UplooadUi = ({
           </div>
         </div>
       )}
+      {isLimitExceeded && (
+        <div>
+          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+            <div className="w-80 p-5 border-2 border-gray-300 dark:border-[#29292B] rounded-2xl text-center shadow-lg bg-white dark:bg-[#1D1C20] z-50">
+              <div className="mb-3 flex justify-center">
+                <Image
+                  src={
+                    "https://capsaistore.blob.core.windows.net/capsaiassets/images/fuelLimit.png"
+                  }
+                  className="w-[135px] h-[112px]"
+                />
+              </div>
+              <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
+                Fuel your minutes
+              </h2>
+              <p className="text-sm text-gray-500 dark:text-[#D0D0DA] mb-4">
+                Refuel your minutes and unlock endless subtitle generation!
+              </p>
+              <Link
+                className="bg-black dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] text-white py-2 px-4 w-full block rounded-full text-base hover:bg-gray-800 transition duration-300"
+                href={"/workspace/pricing"}
+              >
+                Get more Minutes
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="py-5 sm:py-15 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
         {showVideo ? (
           <div className="">
-            <div className="flex justify-center md:w-auto">
+            <div className="flex justify-center md:w-auto items-center">
               <video
-                style={{
-                  ...videoStyle,
-                  ...(window.innerWidth >= 768 ? videoStyleDesktop : {}),
-
-                  aspectRatio: "9 / 16", // Enforce the reel format (portrait video)
-                  objectFit: "cover", // Ensures the video covers the entire area
-                }}
                 className="object-cover rounded-3xl"
-                controls
+                style={{
+                  width:
+                    videoWidth === 1080 && videoHeight === 1920
+                      ? "317px"
+                      : isMobile ? "100%" : "600px",
+                  height:
+                    videoWidth === 1080 && videoHeight === 1920
+                      ? "564px"
+                      : isMobile ? "240px" : "400px",
+                }}
+                onLoadedMetadata={(e) => {
+                  const video = e.target;
+                  setVideoWidth(video.videoWidth);
+                  setVideoHeight(video.videoHeight);
+                }}
               >
                 <source src={videoPreview} type="video/mp4" />
                 Your browser does not support the video tag .
               </video>
-              {/* </div> */}
             </div>
             {showConfirmationDialog && (
               <>
@@ -397,8 +433,8 @@ const UplooadUi = ({
                       </label>
                     </div>
                     <p className="md:text-4 text-[14px] mt-1 md:px-14 text-gray-600 dark:text-[#9898A8]">
-                      Accepted formats: MP4 and MOV, with a 9:16 aspect ratio
-                      supported only.
+                      Accepted formats: MP4 and MOV, with a 9:16, 16:9 & 1:1
+                      aspect ratios.
                     </p>
                     <div
                       className="mt-4 md:mt-2 dark:bg-[#29292B]"
