@@ -141,7 +141,7 @@ const TopOptionsBar = ({
         alt="ai editor"
         onClick={toggleEmojiPicker}
       />
-      {((isBottomSheetOpen && isMobile) || showAIeditorPicker) && (
+      {(((showAIeditorPicker && isBottomSheetOpen) && isMobile) || showAIeditorPicker) && (
         <AIeditorPopUp
           position={pickerPosition}
           onClose={() => setShowAIeditorPicker(false)}
