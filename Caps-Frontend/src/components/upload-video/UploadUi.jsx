@@ -233,7 +233,7 @@ const UplooadUi = ({
           <div className="">
             <div className="flex justify-center md:w-auto items-center">
               <video
-                className="object-cover rounded-3xl"
+                className="object-cover rounded-3xl "
                 style={{
                   width: "600px",
                   height: "400px",
