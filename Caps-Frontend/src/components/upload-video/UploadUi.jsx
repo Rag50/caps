@@ -107,27 +107,30 @@ const UplooadUi = ({
         URL.revokeObjectURL(url);
 
         if (loggedIn) {
-          console.log("minutes remaining", userData.videomins);
           const allowedDurationInSeconds = userData.videomins * 60;
+          const usertype = userData.usertype;
           if (duration < allowedDurationInSeconds) {
             handleFileChange(event);
             setIsLimitExceeded(false);
           } else {
-            // toast.custom(<ErrorToast />);
-            setIsLimitExceeded(true);
+            if (usertype == "premium") {
+              setIsLimitExceeded(true);
+            } else {
+              setgetPremium(true);
+            }
           }
         } else {
           const nonLoggedInLimit = 180; // 2 minutes in seconds
           if (duration <= nonLoggedInLimit) {
             handleFileChange(event);
-            setIsLimitExceeded(false);
+            setIsLimitExceeded(true);
           } else {
             event.target.value = "";
-            setIsLimitExceeded(true); // Set red border when limit exceeded
-            toast.error("Please upload a video with size limit 3 min or less,");
-            setTimeout(() => {
-              setIsLimitExceeded(false); // Remove red border after 4 seconds
-            }, 4000);
+            //setIsLimitExceeded(true); // Set red border when limit exceeded
+            toast.custom(<ErrorToast />);
+            // setTimeout(() => {
+            //   setIsLimitExceeded(false); // Remove red border after 4 seconds
+            // }, 4000);
           }
         }
         // } else {
@@ -160,6 +163,7 @@ const UplooadUi = ({
   }, [userData]);
   const [videoWidth, setVideoWidth] = useState(0);
   const [videoHeight, setVideoHeight] = useState(0);
+  const [ratio, setRatio] = useState("1:1");
   return (
     <>
       {/* <BottomSheet isVisible={showBottomSheet} theme={theme} />
@@ -202,7 +206,10 @@ const UplooadUi = ({
                   src={
                     "https://capsaistore.blob.core.windows.net/capsaiassets/images/fuelLimit.png"
                   }
-                  className="w-[135px] h-[112px]"
+                  width={83}
+                  height={102}
+                  alt="fuelLimit"
+                  className="w-[83px] h-[102px]"
                 />
               </div>
               <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
@@ -228,19 +235,14 @@ const UplooadUi = ({
               <video
                 className="object-cover rounded-3xl"
                 style={{
-                  width:
-                    videoWidth === 1080 && videoHeight === 1920
-                      ? "317px"
-                      : isMobile ? "100%" : "600px",
-                  height:
-                    videoWidth === 1080 && videoHeight === 1920
-                      ? "564px"
-                      : isMobile ? "240px" : "400px",
+                  width: "600px",
+                  height: "400px",
                 }}
                 onLoadedMetadata={(e) => {
                   const video = e.target;
                   setVideoWidth(video.videoWidth);
                   setVideoHeight(video.videoHeight);
+                  
                 }}
               >
                 <source src={videoPreview} type="video/mp4" />

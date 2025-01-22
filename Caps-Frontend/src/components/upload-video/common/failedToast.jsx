@@ -19,7 +19,7 @@ const FailedToast = () => {
         width={15}
         height={15}
       />
-      9:16 aspect ratio supported only
+      The video size exceeds 3 minutes
     </div>
   );
 };

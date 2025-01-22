@@ -960,10 +960,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               handleOptionClick={handleOptionClick}
               isBottomSheetOpen={isBottomSheetOpen}
               AIEmojiHadler={AIEmojiHadler}
+              Aiemoji={Aiemoji}
             />
             {Aiemoji ? (
               <div className="h-full flex justify-center items-center">
-                <div className="p-3 flex flex-col w-[200px] text-center justify-center items-center bg-slate-100 shadow-xl">
+                <div className="px-4 py-6 flex flex-col w-[200px] text-center justify-center items-center bg-white border-[#F0F0F0] border-[1px] shadow-xl rounded-[10px]">
                   <div>
                     {" "}
                     <Lottie
@@ -1015,7 +1016,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
               />
               {Aiemoji ? (
                 <div className="h-full flex justify-center items-center">
-                  <div className="p-3 flex flex-col w-[200px] text-center justify-center items-center bg-[#FFFFFF] rounded-lg shadow-xl border border-[#F0F0F0]">
+                  <div className="px-4 py-6 flex flex-col w-[200px] text-center justify-center items-center bg-white border-[#F0F0F0] border-[1px] shadow-xl rounded-[10px]">
                     <div>
                       {" "}
                       <Lottie
@@ -1030,7 +1031,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                         height={33}
                         width={33}
                       />
-                    </div>
+                    </div>    
                     <div>Smart Processing in Progress...</div>{" "}
                   </div>{" "}
                 </div>

@@ -4,25 +4,25 @@ import { useTheme } from "next-themes";
 import ReactDOM from "react-dom";
 import GradientBorderBox from "../ui/GradientBorderBox";
 import { isMobile } from "react-device-detect";
-const AIeditorPopUp = ({ position, onClose, AIEmojiHadler }) => {
+const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
   const { theme } = useTheme();
 
   const popupStyle = {
     position: "absolute",
     top: `${position.top}px`,
-    left: `${isMobile ? "50%" : position.left}px`,
+    left: `${isMobile ? "50%" : 390}px`,
     zIndex: 1000,
     backgroundColor: `${theme === "dark" ? "#333333" : "#ffffff"}`,
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-    padding: "16px",
+    padding: "12px",
     borderRadius: "10px",
     width: "fit-content",
     maxWidth: "90vw",
   };
 
   return ReactDOM.createPortal(
-    <div style={{ ...popupStyle }}>
-      <div className="flex flex-col gap-4">
+    <div style={popupStyle}>
+      <div className="flex flex-col gap-3">
         <div className="text-sm font-bold">
           How can AI make your subtitles better?
         </div>
@@ -37,25 +37,13 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler }) => {
           {
             title: "Add Sound Effects",
             description: "Sync with sound effects",
-            cta: "comming soon",
+            cta: "coming soon",
             iconSrc:
               "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803 (1).png",
           },
         ].map((item, index) => (
-          <div key={index} className="flex gap-3 justify-between">
-            <div className="flex gap-2">
-              {/* <GradientBorderBox>
-                {" "}
-                <div className="rounded-[4px] bg-white p-1">
-                  <Image
-                    src={item.iconSrc}
-                    className="w-full"
-                    width={20}
-                    height={20}
-                    alt={`${item.title} Icon`}
-                  />
-                </div>
-              </GradientBorderBox> */}
+          <div key={index} className="flex items-center justify-between gap-2">
+            <div className="flex gap-2 items-center">
               <Image
                 src={item.iconSrc}
                 className="w-[36px] h-[36px]"
@@ -67,21 +55,23 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler }) => {
                 <div className="font-bold text-[13px] text-[#000000]">
                   {item.title}
                 </div>
-                <div className="font-normal text-[#B0B0B0] text-[12px]">
+                <div className="font-normal text-[#B0B0B0] text-[12px] overflow-hidden">
                   {item.description}
                 </div>
               </div>
             </div>
-            <div
+            <button
               className={`${
-                item.cta === "comming soon"
+                item.cta === "coming soon"
                   ? "bg-[#F0F0F0] text-[#B0B0B0]"
                   : "bg-[#ffffff] text-black"
-              } p-1  border border-[#F0F0F0] rounded-md items-center justify-center`}
-              onClick={item.cta === "comming soon" ? null : AIEmojiHadler}
+              } p-1 text-[13px] border border-[#F0F0F0] rounded-md text-center items-center justify-center w-[100px] h-[30px]`}
+              onClick={item.cta === "coming soon" ? null : AIEmojiHadler}
             >
-              {item.cta === "comming soon" ? <>Comming soon</> : <>Add Emoji</>}
-            </div>
+              {item.cta === "coming soon"
+                ? "Coming soon"
+                : `${Aiemoji ? "Applied" : "Add Emoji"}`}
+            </button>
           </div>
         ))}
       </div>
@@ -96,6 +86,7 @@ const TopOptionsBar = ({
   handleOptionClick,
   isBottomSheetOpen,
   AIEmojiHadler,
+  Aiemoji,
 }) => {
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
   const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
@@ -141,10 +132,12 @@ const TopOptionsBar = ({
         alt="ai editor"
         onClick={toggleEmojiPicker}
       />
-      {(((showAIeditorPicker && isBottomSheetOpen) && isMobile) || showAIeditorPicker) && (
+      {((showAIeditorPicker && isBottomSheetOpen && isMobile) ||
+        showAIeditorPicker) && (
         <AIeditorPopUp
           position={pickerPosition}
           onClose={() => setShowAIeditorPicker(false)}
+          Aiemoji={Aiemoji}
           AIEmojiHadler={() => {
             AIEmojiHadler();
             setShowAIeditorPicker(false);
