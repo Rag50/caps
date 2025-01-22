@@ -235,14 +235,24 @@ const UplooadUi = ({
               <video
                 className="object-cover rounded-3xl "
                 style={{
-                  width: "600px",
-                  height: "400px",
+                  width: videoWidth,
+
+                  height: videoHeight,
                 }}
                 onLoadedMetadata={(e) => {
                   const video = e.target;
-                  setVideoWidth(video.videoWidth);
-                  setVideoHeight(video.videoHeight);
-                  
+                  const ratio = video.videoWidth / video.videoHeight;
+                  if (ratio === 9 / 16) {
+                    setVideoWidth(307);
+                    setVideoHeight(560);
+                  } else if (ratio === 16 / 9) {
+                    setVideoWidth(560);
+                    setVideoHeight(307);
+                  } else {
+                    // Default size
+                    setVideoWidth(400);
+                    setVideoHeight(400);
+                  }
                 }}
               >
                 <source src={videoPreview} type="video/mp4" />
