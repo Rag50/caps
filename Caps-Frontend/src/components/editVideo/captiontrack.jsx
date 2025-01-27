@@ -86,7 +86,7 @@ function CaptionTrack({
           return (
             <div
               key={caption.id}
-              className="absolute bg-[#F0F0F0] border rounded cursor-pointer transition-colors justify-center"
+              className="absolute bg-[#F0F0F0] border rounded transition-colors justify-center"
               style={{
                 left: `${captionStart}px`,
                 width: `${Math.max(

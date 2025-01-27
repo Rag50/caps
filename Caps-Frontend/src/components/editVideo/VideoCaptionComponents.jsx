@@ -249,33 +249,6 @@ const VideoCaptionComponents = ({
         </div>
 
         <div className="flex items-center gap-1">
-          {/* <span
-            className="dark:hover:bg-black hover:bg-white duration-300 rounded text-stone-800 cursor-pointer"
-            onClick={editMode ? handleSaveClick : handleEditClick}
-          >
-            {current === indexValue
-              ? renderImage({ dark: editHoverDark, light: editHower }, editIcon)
-              : renderImage({ dark: editDark, light: editIcon }, editIcon)}
-          </span> */}
-          {/* <span
-            className={`duration-300 rounded p-1 w-8 text-stone-800 cursor-pointer  ${
-              isActive || isHovered || current === indexValue
-                ? "bg-[#ffffff] "
-                : "bg-[#B0B0B01A] "
-            }`}
-            onClick={toggleSoundPicker}
-          >
-            {selectedSound ? (
-              <span className="">{selectedSound}</span> // Display the emoji
-            ) : current === indexValue ? (
-              renderImage(
-                { dark: soundvectorHover, light: soundvectorHover },
-                true
-              )
-            ) : (
-              renderImage({ dark: soundvector, light: soundvector }, true)
-            )}
-          </span> */}
           <span
             className={`  duration-300 rounded  text-stone-800 cursor-pointer  ${
               isActive || isHovered || current === indexValue

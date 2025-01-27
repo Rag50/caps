@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useVideoContext } from "../../context/videoContext";
-import Player from "./editor";
+import Editor from "./editor";
 
 export default function Edit() {
   const { videoData } = useVideoContext();
@@ -64,7 +64,7 @@ export default function Edit() {
   // Render the player component when video data is available
   return (
     <div>
-      <Player
+      <Editor
         inputVideo={videoData.inputFile}
         transcriptions={videoData.transcription}
         srt={videoData.srt}

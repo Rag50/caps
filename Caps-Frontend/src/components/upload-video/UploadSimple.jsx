@@ -91,7 +91,7 @@ const UploadSimple = () => {
       
       
       setVideoData({
-        inputFile: response.data.inputFile,
+        inputFile: videoPreview,
         transcription: response.data.transcription,
         raw: response.data.rawData,
         srt: response.data.srt,

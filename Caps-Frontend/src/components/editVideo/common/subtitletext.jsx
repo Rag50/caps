@@ -141,73 +141,26 @@ const SubtitleText = ({
 
   const handleResizeMove = (e) => {
     if (!isResizing || !activeHandle) return;
-
+  
     const clientX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
     const clientY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
-
     const deltaX = clientX - startX;
     const deltaY = clientY - startY;
-
+  
     if (activeHandle.type === "corner") {
-      // Handle corner resizing for font size
-      const diagonal = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-      const scaleFactor = 0.15;
-      let sizeDelta = 0;
-
-      if (activeHandle.position.includes("top")) {
-        if (activeHandle.position.includes("left")) {
-          sizeDelta =
-            deltaX < 0 && deltaY < 0
-              ? diagonal * scaleFactor
-              : deltaX > 0 && deltaY > 0
-              ? -diagonal * scaleFactor
-              : 0;
-        } else {
-          sizeDelta =
-            deltaX > 0 && deltaY < 0
-              ? diagonal * scaleFactor
-              : deltaX < 0 && deltaY > 0
-              ? -diagonal * scaleFactor
-              : 0;
-        }
-      } else {
-        if (activeHandle.position.includes("left")) {
-          sizeDelta =
-            deltaX < 0 && deltaY > 0
-              ? diagonal * scaleFactor
-              : deltaX > 0 && deltaY < 0
-              ? -diagonal * scaleFactor
-              : 0;
-        } else {
-          sizeDelta =
-            deltaX > 0 && deltaY > 0
-              ? diagonal * scaleFactor
-              : deltaX < 0 && deltaY < 0
-              ? -diagonal * scaleFactor
-              : 0;
-        }
-      }
-      const newFontSize = Math.max(12, Math.min(72, fontsize + sizeDelta));
+      // Simplified approach to increase/decrease font size
+      const adjustFactor = 0.2;
+      let newFontSize = fontsize + (deltaX + deltaY) * adjustFactor;
+      newFontSize = Math.max(12, Math.min(72, newFontSize));
       setFontsize(newFontSize);
     } else if (activeHandle.type === "side") {
-      let widthDelta = 0;
-
-      if (activeHandle.position.includes("left")) {
-        widthDelta = -deltaX * 2;
-      } else {
-        widthDelta = deltaX * 2;
-      }
-
+      let widthDelta = activeHandle.position.includes("left") ? -deltaX * 2 : deltaX * 2;
       const minWidth = Math.min(200, videoWidth * 0.2);
       const maxWidth = videoWidth - 40;
-
-      const newWidth = Math.max(
-        minWidth,
-        Math.min(maxWidth, startSize + widthDelta)
-      );
+      const newWidth = Math.max(minWidth, Math.min(maxWidth, startSize + widthDelta));
       setContainerWidth(newWidth);
     }
-
+  
     e.preventDefault();
   };
 
@@ -216,25 +169,39 @@ const SubtitleText = ({
     setIsResizing(false);
     setActiveHandle(null);
   };
-
   useEffect(() => {
-    if (isDragging ) {
-      const moveHandler = handleResizeMove;
-
-      // Add both mouse and touch event listeners
-      window.addEventListener("mousemove", moveHandler);
-      window.addEventListener("touchmove", moveHandler, { passive: false });
+    if (isDragging) {
+      // Attach drag handler
+      window.addEventListener("mousemove", handleMove);
+      window.addEventListener("touchmove", handleMove, { passive: false });
       window.addEventListener("mouseup", handleEnd);
       window.addEventListener("touchend", handleEnd);
-
+  
       return () => {
-        window.removeEventListener("mousemove", moveHandler);
-        window.removeEventListener("touchmove", moveHandler);
+        window.removeEventListener("mousemove", handleMove);
+        window.removeEventListener("touchmove", handleMove);
         window.removeEventListener("mouseup", handleEnd);
         window.removeEventListener("touchend", handleEnd);
       };
     }
-  }, [isDragging, isResizing, activeHandle]);
+  }, [isDragging]);
+  
+  useEffect(() => {
+    if (isResizing) {
+      // Attach resize handler
+      window.addEventListener("mousemove", handleResizeMove);
+      window.addEventListener("touchmove", handleResizeMove, { passive: false });
+      window.addEventListener("mouseup", handleEnd);
+      window.addEventListener("touchend", handleEnd);
+  
+      return () => {
+        window.removeEventListener("mousemove", handleResizeMove);
+        window.removeEventListener("touchmove", handleResizeMove);
+        window.removeEventListener("mouseup", handleEnd);
+        window.removeEventListener("touchend", handleEnd);
+      };
+    }
+  }, [isResizing, activeHandle]);
 
   return (
     <div
