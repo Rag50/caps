@@ -6,6 +6,8 @@ import {
 } from "../../utils/time";
 import Image from "next/image";
 import useTimelineControls from "../../hooks/useTimelineControls";
+
+
 function CaptionTrack({
   captions,
   currentTime,
@@ -24,11 +26,11 @@ function CaptionTrack({
     setCurrentTime,
   });
 
-  const { dragPosition, handleStart } = timelineControls;
   const [videopresent, setvideopresent] = useState(0);
   useEffect(() => {
     setvideopresent((currentTime / duration) * 100);
   }, [currentTime]);
+  
   useEffect(() => {
     if (containerRef.current) {
       const scrollPosition =
@@ -86,7 +88,7 @@ function CaptionTrack({
           return (
             <div
               key={caption.id}
-              className="absolute bg-[#F0F0F0] border rounded cursor-pointer transition-colors justify-center"
+              className="absolute bg-[#F0F0F0] border rounded transition-colors justify-center"
               style={{
                 left: `${captionStart}px`,
                 width: `${Math.max(

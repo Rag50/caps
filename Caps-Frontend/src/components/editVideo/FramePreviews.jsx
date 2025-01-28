@@ -97,7 +97,7 @@ function FramePreviews({
     <div
       // ref={containerRef}
       className={``}
-      style={{ height: `${frameHeight}px` }}
+      style={{ height: `${frameHeight}px`,userSelect: "none"  }}
       // onMouseDown={handleStart}
       //   onTouchStart={handleStart}
     >

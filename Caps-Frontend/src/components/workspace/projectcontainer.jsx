@@ -18,23 +18,66 @@ const ProjectContainer = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { theme } = useTheme();
-
+  const [Rename, setRename] = useState(false);
   // console.log("date", createdAt);
   const toggleDropdown = () => setIsOpen(!isOpen);
 
   // const handleDelete = () => {
   //   deleteVideo();
   // };
+
   return (
     <div className="">
-      <div className="">
-        <video className="w-[165px] h-[136px] object-cover rounded-lg">
+      {Rename && (
+        <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+          <div className="w-[346px]  rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
+            <div className=" flex flex-col gap-5 items-center">
+              <div className="text-3xl font-bold">Rename Video</div>
+              <input
+                className="w-full border rounded-md p-2 bg-[#f0f0f0]"
+                placeholder="Youtuber Story"
+              />
+              <div className="flex justify-between w-full gap-4">
+                <button
+                  className="py-2 px-4 bg-white border border-black rounded-full w-full"
+                  onClick={() => setRename(!Rename)}
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={() => setRename(!Rename)}
+                  className="py-2 px-4 bg-black text-white border border-black rounded-full w-full"
+                >
+                  Rename
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="relative group w-[165px] h-[136px]">
+        <video className="w-full h-full object-cover rounded-lg group-hover:opacity-80">
           <source src={videoUrl} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100">
+          <button className="bg-white p-4 rounded-full" onClick={hadleEditvideo}>
+            {" "}
+            <Image
+              alt="edit icon"
+              src={
+                "https://capsaistore.blob.core.windows.net/capsaiassets/icons/editIcon.png"
+              }
+              width={24}
+              height={24}
+            />
+          </button>
+        </div>
       </div>
 
-      <div className="flex  mt-[8px]  flex-col ">
+      <div className="flex mt-[8px] flex-col">
         <div className="flex flex-row justify-between items-center">
           <div className="text-gray-800 dark:text-white text-[14px]">
             {`Video ${videoindex + 1}`}
@@ -42,7 +85,7 @@ const ProjectContainer = ({
           <div className="relative inline-block text-left">
             <button
               onClick={toggleDropdown}
-              className=" rounded-full hover:bg-gray-200 focus:outline-none "
+              className="rounded-full hover:bg-gray-200 focus:outline-none"
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
             >
               <Image src={doticon} alt="dot icon" className="" />
@@ -51,9 +94,8 @@ const ProjectContainer = ({
             {isOpen && (
               <div className="absolute right-4 mt-3 w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
                 <div className="p-[10px] flex flex-col gap-[6px]">
-                  {/* <Link href={`/edit-video?id=${projectid}`}> */}
                   <button
-                    onClick={hadleEditvideo}
+                    onClick={() => setRename(!Rename)}
                     className="flex items-center p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                   >
                     <Image
@@ -61,24 +103,8 @@ const ProjectContainer = ({
                       alt="dot icon"
                       className="ml-1 mr-2 h-[18px] w-[18px]"
                     />
-                    Edit
+                    Rename
                   </button>
-                  {/* </Link> */}
-                  {/* className="flex items-center px-4 py-2 w-full text-sm text-gray-700 hover:bg-gray-100" */}
-                  {/* <div className="border-t border-gray-200" />
-               
-                  <button
-                    onClick={downloadVideo}
-                    className="flex items-center p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
-                  >
-                    <Image
-                      src={exporticon}
-                      alt="dot icon"
-                      className="ml-1 mr-2 h-[18px] w-[18px]"
-                    />
-                    Download
-                  </button> */}
-                  {/* </Link> */}
                   <div className="border-t border-gray-200" />
                   <button
                     onClick={deleteVideo}

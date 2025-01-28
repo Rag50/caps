@@ -71,6 +71,7 @@
     "react-select": "^5.8.0",
     "react-toastify": "^10.0.4",
     "react-youtube": "^10.1.0",
+    "remotion": "^4.0.251",
     "rsuite": "^5.67.0",
     "semantic-ui-css": "^2.5.0",
     "semantic-ui-react": "^2.1.5",
