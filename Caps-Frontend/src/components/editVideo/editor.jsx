@@ -1243,7 +1243,7 @@ const Editor = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   }}
                 />
               </div> */}
-              {/* <div className="w-full p-2">
+              <div className="w-full p-2">
                 <Slider
                   value={currentTime}
                   onChange={handletimechange}
@@ -1254,15 +1254,15 @@ const Editor = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   aria-labelledby="volume-slider"
                   sx={{
                     color: "#000000",
-                    height: 20,
+                    height: 10,
                     border: "none",
                     "& .MuiSlider-track": {
                       background: "#000000",
                       border: "none",
                     },
                     "& .MuiSlider-thumb": {
-                      height: 28,
-                      width: 28,
+                      height: 18,
+                      width: 18,
                       backgroundColor: "#000000",
                       border: "4px solid white",
                       boxShadow: "0px 4px 8px rgba(0,0,0,0.5)",
@@ -1272,7 +1272,7 @@ const Editor = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     },
                   }}
                 />
-              </div> */}
+              </div>
               <div className="flex items-center justify-between gap-5 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">

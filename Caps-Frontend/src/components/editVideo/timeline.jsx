@@ -128,7 +128,6 @@
 
 // export default Timeline;
 
-
 import React, { useState, useEffect, useRef } from "react";
 import CaptionTrack from "./CaptionTrack";
 import FramePreviews from "./FramePreviews";
@@ -211,7 +210,7 @@ const Timeline = ({
         const newTime = scrollRatio * duration;
 
         // Update the current time
-       //setCurrentTime(Math.max(0, Math.min(newTime, duration)));
+        //setCurrentTime(Math.max(0, Math.min(newTime, duration)));
       }, 100); // Adjust the delay (in milliseconds) as needed
     }
   };
@@ -283,14 +282,11 @@ const Timeline = ({
   // };
 
   return (
-    <div
-      className="relative w-full h-30 overflow-hidden bg-gray-100 cursor-grab"
-      
-    >
+    <div className="relative w-full h-30 overflow-hidden bg-white cursor-grab">
       {/* Timeline Container */}
       <div
         ref={timelineRef}
-        className="flex overflow-x-scroll scroll-smooth"
+        className="flex overflow-x-hidden scroll-smooth"
         style={{ width: "100%", height: "100%" }}
         onScroll={handleScroll}
       >

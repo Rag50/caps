@@ -24,11 +24,11 @@ function CaptionTrack({
     setCurrentTime,
   });
 
-  const { dragPosition, handleStart } = timelineControls;
   const [videopresent, setvideopresent] = useState(0);
   useEffect(() => {
     setvideopresent((currentTime / duration) * 100);
   }, [currentTime]);
+  
   useEffect(() => {
     if (containerRef.current) {
       const scrollPosition =

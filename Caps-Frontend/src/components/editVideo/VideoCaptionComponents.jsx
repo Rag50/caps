@@ -250,7 +250,7 @@ const VideoCaptionComponents = ({
 
         <div className="flex items-center gap-1">
           <span
-            className={`  duration-300 rounded  text-stone-800 cursor-pointer  ${
+            className={` duration-300 rounded  text-stone-800 cursor-pointer  ${
               isActive || isHovered || current === indexValue
                 ? "bg-[#ffffff] text-black"
                 : "bg-[#B0B0B01A]"
