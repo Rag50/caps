@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import CaptionTrack from "./CaptionTrack";
+import CaptionTrack from "./captiontrack";
 import FramePreviews from "./FramePreviews";
 
 const Timeline = ({

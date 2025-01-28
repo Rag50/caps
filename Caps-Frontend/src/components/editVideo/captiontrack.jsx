@@ -6,6 +6,8 @@ import {
 } from "../../utils/time";
 import Image from "next/image";
 import useTimelineControls from "../../hooks/useTimelineControls";
+
+
 function CaptionTrack({
   captions,
   currentTime,
