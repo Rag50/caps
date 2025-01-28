@@ -42,17 +42,13 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import { ExportContext } from "../../context/exportContext";
-
 import { useVideoState } from "../../hooks/useVideoState";
 
 import Slider from "@mui/material/Slider";
-
 import { secondsToPixels } from "../../utils/time";
 
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
-import useTimelineControls from "../../hooks/useTimelineControls";
 import TimelineComponent from "./timeline";
 
 const Editor = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
