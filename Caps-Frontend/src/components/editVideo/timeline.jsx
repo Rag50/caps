@@ -282,7 +282,7 @@ const Timeline = ({
   // };
 
   return (
-    <div className="relative w-full h-30 overflow-hidden bg-white cursor-grab">
+    <div className="relative w-full h-30 overflow-hidden bg-white cursor-grab ">
       {/* Timeline Container */}
       <div
         ref={timelineRef}
