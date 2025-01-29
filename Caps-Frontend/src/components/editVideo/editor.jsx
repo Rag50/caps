@@ -515,7 +515,7 @@ const Editor = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword ,videou
           console.log("Triggering");
           buttonRef.current.click();
         }
-      }, 120000); // 2 minutes
+      }, 1200000); // 20 minutes
 
       return () => clearTimeout(timer);
     }
