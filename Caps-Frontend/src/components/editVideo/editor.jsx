@@ -1205,7 +1205,7 @@ const Editor = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword ,videou
             </div>
 
             {/* controls */}
-            <div className="relative h-full  bg-[#ffffff] md:pt-3 pt-0 px-2 ">
+            <div className="relative h-full  bg-[#ffffff] md:pt-3 pt-0 px-2">
               {/* <div className="w-full flex items-center mt-4">
                 <input
                   type="range"
