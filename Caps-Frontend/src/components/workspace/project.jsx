@@ -211,6 +211,16 @@ const Project = ({}) => {
       </div>
     </div>
   );
+  const rendermagicLink = () => {
+    <div className="space-y-8 w-full">
+      <div>
+        <h2 className="text-xl font-semibold mb-4 text-left">Latest Edits</h2>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full">
+          {showSkeleton ? renderSkeletons(5) : renderVideos(videos)}
+        </div>
+      </div>
+    </div>;
+  };
   const renderVideos = (videoList) =>
     videoList.map((video, index) => (
       <ProjectContainer
@@ -297,11 +307,42 @@ const Project = ({}) => {
   );
   return (
     <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full md:p-0 p-2">
-      <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-11 mt-[16px] md:mt-0 md:px-11">
+      <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
         {/* {renderDragDropArea()} */}
-        {renderSearchBar()}
-        <div className="mt-[20px]">
-          {/* <h1 className="font-semibold pt-[20px]">Latest Edits</h1> */}
+        {/* {renderSearchBar()} */}
+        {/* {rendermagicLink()} */}
+        <div className="mt-[10px] w-full">
+          <h1 className="font-bold text-[20px]">Lets...</h1>
+          <div className="flex flex-row justify-between items-center  my-[20px] gap-10">
+            <div className="flex border items-center justify-between bg-white w-full h-[120px] rounded-[10px]">
+              <div className="flex flex-col px-10">
+                <div className="text-[20px] font-bold">Generate Subtitles</div>
+                <div>Add subtitle in few seconds of time</div>
+              </div>
+              <Image
+                src={
+                  "https://capsaistore.blob.core.windows.net/capsaiassets/images/magiclink1.png"
+                }
+                alt="generate-subtitle"
+                width={110}
+                height={110}
+              />
+            </div>
+            <div className="flex border  items-center justify-between    bg-white w-full h-[120px] rounded-[10px]">
+              <div className="flex flex-col px-10">
+                <div className="text-[20px] font-bold">Create Clips</div>
+                <div className="">Extract highlights from a longer video</div>
+              </div>
+              <Image
+                src={
+                  "https://capsaistore.blob.core.windows.net/capsaiassets/images/magiclik2.png"
+                }
+                alt="generate-subtitle"
+                width={110}
+                height={110}
+              />
+            </div>
+          </div>
           {renderVideoGrid()}
         </div>
       </div>
