@@ -65,7 +65,8 @@ export default function Edit() {
   return (
     <div>
       <Editor
-        inputVideo={videoData.inputFileExport}
+        inputVideo={videoData.inputFile}
+        videourl={videoData.inputFileExport}
         transcriptions={videoData.transcription}
         srt={videoData.srt}
         raw={videoData.raw}
