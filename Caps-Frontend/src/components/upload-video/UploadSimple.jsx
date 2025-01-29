@@ -79,7 +79,6 @@ const UploadSimple = () => {
         }
       );
 
-
       setTranscription(response.data.transcription);
       setVideodata(response.data);
       setRaw(response.data.rawData);
@@ -88,7 +87,6 @@ const UploadSimple = () => {
       setLang(response.data.lang);
       setKeys3(response.data.key);
       //// Redirect to the edit page without passing data in the URL
-
 
       setVideoData({
         inputFile: videoPreview,
