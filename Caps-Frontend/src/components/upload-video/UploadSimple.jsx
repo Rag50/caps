@@ -32,6 +32,7 @@ const UploadSimple = () => {
   const [isOneword, setisOneword] = useState(true);
   const { user } = useContext(sidebarContext);
   const { userData } = useUserData(user?.uid);
+  const [textPosition,setTextPosition]=useState("Clean layout");
   const { theme } = useTheme();
   const router = useRouter();
   const { setVideoData } = useVideoContext();
@@ -54,7 +55,10 @@ const UploadSimple = () => {
     console.log(value);
     setSelectedLan(value);
   };
-
+  const handleTextPosition = (value) => {
+    console.log(value);
+    setTextPosition(value);
+  }
   const confirmUpload = async () => {
     if (!file) return;
     setShowConfirmationDialog(false);
@@ -174,8 +178,11 @@ const UploadSimple = () => {
         showProgressDialog={showProgressDialog}
         setShowProgressDialog={setShowProgressDialog}
         handleRadioChange={handleRadioChange}
+        hadleTextPosition={handleTextPosition}
         userData={userData}
         setisOneword={setisOneword}
+        setTextPosition={setTextPosition}
+        textPosition={textPosition}
       />
     </div>
   );

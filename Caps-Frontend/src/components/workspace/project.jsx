@@ -314,7 +314,7 @@ const Project = ({}) => {
         <div className="mt-[10px] w-full">
           <h1 className="font-bold text-[20px]">Lets...</h1>
           <div className="flex flex-row justify-between items-center  my-[20px] gap-10">
-            <div className="flex border items-center justify-between bg-white w-full h-[120px] rounded-[10px]">
+            <Link className="flex border items-center justify-between bg-white w-full h-[120px] rounded-[10px]" href={"/upload-video"}>
               <div className="flex flex-col px-10">
                 <div className="text-[20px] font-bold">Generate Subtitles</div>
                 <div>Add subtitle in few seconds of time</div>
@@ -327,8 +327,13 @@ const Project = ({}) => {
                 width={110}
                 height={110}
               />
-            </div>
-            <div className="flex border  items-center justify-between    bg-white w-full h-[120px] rounded-[10px]">
+            </Link>
+            <div  className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]">
+              <div className="absolute -top-3 left-8">
+                <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold text-[12px]">
+                  Comming Soon
+                </div>
+              </div>
               <div className="flex flex-col px-10">
                 <div className="text-[20px] font-bold">Create Clips</div>
                 <div className="">Extract highlights from a longer video</div>
