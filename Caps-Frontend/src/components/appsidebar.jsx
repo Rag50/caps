@@ -118,20 +118,20 @@ const AppSideBar = () => {
     userData?.usertype === "free" ? (
       <div className="bg-[#FFFFFF] p-3 flex gap-2 item-center justify-center w-full rounded-lg">
         <Image src={timeIcon} className="w-[20px] h-[20px] mt-2" alt="Info Icon" />
-        <span className="text-[#007BFF] flex gap-1 font-semibold text-[14px]">
-          Never run out of mins switch to Premium
+        <span className="text-[#007BFF]  gap-1 font-semibold text-[14px]">
+          Never run out of mins switch to <span className="underline font-bold">Premium</span>
         </span>
       </div>
     ) : (
       <div className="bg-[#FFFFFF] p-3 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
-        <Image
+        {/* <Image
           src={timeIcon}
           className="w-[20px] h-[20px] mt-1"
           alt="Time Icon"
-        />
+        /> */}
         {/* <span className="text-[#9898A8] mt-1">valid till</span>{" "}
         <span className="text-[#007BFF]  mt-1">{userData?.validity ?? 10}</span> */}
-        <Link className="text-[#9898A8] mt-1" href={"/workspace/pricing"}>Increse Limit</Link>
+        <Link className="text-[#007BFF]  underline text-[14px] font-semibold" href={"/workspace/pricing"}>Increase Minutes</Link>
       </div>
     );
   return (

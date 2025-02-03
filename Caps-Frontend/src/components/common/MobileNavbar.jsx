@@ -206,7 +206,7 @@ const MobileNavbar = ({
                 <span className="text-[#007BFF]  mt-1">
                   {userData?.validity ?? 10}
                 </span> */}
-                <span>Increase Limit</span>
+                <span className="underline text-[#007BFF]">Increase Minutes</span>
               </div>
             )}
 

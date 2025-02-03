@@ -51,7 +51,15 @@ import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
 import TimelineComponent from "./timeline";
 
-const Editor = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword ,videourl}) => {
+const Editor = ({
+  transcriptions,
+  inputVideo,
+  srt,
+  raw,
+  keyS3,
+  isOneword,
+  videourl,
+}) => {
   const [captions, setCaptions] = useState(transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
   const containerRef = useRef(null);
@@ -309,7 +317,7 @@ const Editor = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword ,videou
         //`${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
         `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
         {
-          inputVideo:videourl,
+          inputVideo: videourl,
           Fontsize,
           srtUrl,
           font,
@@ -1177,7 +1185,7 @@ const Editor = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword ,videou
                 />
               )} */}
               <VideoWithSubtitles
-                videoUrl={inputVideo}
+                videoUrl={videourl}
                 srtUrl={srt}
                 captions={captions}
                 style={selectedStyle}
