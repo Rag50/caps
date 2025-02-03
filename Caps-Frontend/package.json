@@ -25,6 +25,7 @@
     "@nextui-org/slider": "^2.2.15",
     "@portabletext/react": "^3.2.0",
     "@radix-ui/react-scroll-area": "^1.2.1",
+    "@radix-ui/react-select": "^2.1.5",
     "@radix-ui/react-slider": "^1.2.1",
     "@sajari/react-search-ui": "^6.0.0",
     "@sanity/block-content-to-react": "^3.0.0",

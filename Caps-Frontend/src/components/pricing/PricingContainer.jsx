@@ -28,7 +28,7 @@ const PricingContainer = () => {
           </div>
         )}
         {/* {!user && <div className="md:mt-0 mt-6"></div>} */}
-        {!user && (
+        {/* {!user && (
           <div className="flex md:mt-0 mt-8 md:mb-[36px] text-[#2c2b30]">
             <span
               className=" text-2xl sm:text-4xl text-center"
@@ -45,19 +45,19 @@ const PricingContainer = () => {
               streamlined process.
             </span>
           </div>
-        )}
+        )} */}
         <div className="flex flex-col-reverse md:flex-row justify-center item-center gap-5 px-5 md:-mr-[180px]">
           <div>
-            {!user && (
+            {
               <PricingPlanTrialBussiness
                 plan={planData[0].plan}
                 price={planData[0].price}
                 delay={planData[0].delay}
                 features={planData[0].features}
                 isCreator={planData[0].isCreator}
-                isbuissness={false}
+                isbuissness={true}
               />
-            )}
+            }
           </div>
           <div className="flex gap-2">
             <Plan plandata={planData} />

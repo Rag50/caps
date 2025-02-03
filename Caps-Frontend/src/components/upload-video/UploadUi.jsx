@@ -30,6 +30,9 @@ const UplooadUi = ({
   userData,
   setShowVideo,
   setisOneword,
+
+  textPosition,
+  setTextPosition,
 }) => {
   const { theme } = useTheme();
 
@@ -155,7 +158,9 @@ const UplooadUi = ({
       setisOneword(false);
     }
   };
-
+  const hadleTextPosition = (item) => {
+    setTextPosition(item);
+  };
   useEffect(() => {
     if (userData?.usertype === "premium") {
       setUsertype("premium");
@@ -230,21 +235,20 @@ const UplooadUi = ({
       )}
       <div className="py-5 sm:py-15 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
         {showVideo ? (
-          <div className="">
-            <div className="flex justify-center md:w-auto items-center">
+          <div className="flex flex-col gap-3 items-start w-[400px]">
+            <div className=" flex items-center justify-center bg-[#F0F0F0] w-full rounded-[10px]">
               <video
-                className="object-cover rounded-3xl "
+                className="object-cover"
                 style={{
                   width: videoWidth,
-
                   height: videoHeight,
                 }}
                 onLoadedMetadata={(e) => {
                   const video = e.target;
                   const ratio = video.videoWidth / video.videoHeight;
                   if (ratio === 9 / 16) {
-                    setVideoWidth(307);
-                    setVideoHeight(560);
+                    setVideoWidth(108);
+                    setVideoHeight(152);
                   } else if (ratio === 16 / 9) {
                     setVideoWidth(560);
                     setVideoHeight(307);
@@ -259,9 +263,68 @@ const UplooadUi = ({
                 Your browser does not support the video tag .
               </video>
             </div>
-            {showConfirmationDialog && (
+
+            <h1 className="font-bold">Choose Language</h1>
+
+            <select
+              className="w-full p-2 border border-[#F0F0F0] bg-[#F7F7F7] rounded-md font-bold "
+              onChange={handleRadioChange}
+            >
+              {language.map((lang, index) => (
+                <option
+                  key={index}
+                  value={lang.value}
+                  className="font-bold overflow-y-auto h-10 "
+                >
+                  {lang.label}
+                </option>
+              ))}
+            </select>
+            <h1 className="font-bold">Subtitle length</h1>
+            <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
+              {optionSubtitle.map((item, index) => (
+                <div
+                  key={index}
+                  onClick={() => handleOptionSubtitleLength(item)}
+                  className={`rounded-[10px] justify-evenly py-2 items-start w-full  text-center ${
+                    item === styleoption
+                      ? "bg-white text-[#007BFF] font-bold"
+                      : "font-medium  px-8 "
+                  }`}
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+            <h1 className="font-bold">Subtitle Position</h1>
+            <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
+              {optionSubtitlePosition.map((item, index) => (
+                <div
+                  key={index}
+                  onClick={() => hadleTextPosition(item)}
+                  className={`rounded-[10px] justify-evenly py-2 items-start w-full  text-center ${
+                    item === textPosition
+                      ? "bg-white text-[#007BFF] font-bold"
+                      : "font-medium  px-8 "
+                  }`}
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+            <Button
+              name={"Proceed"}
+              onClick={confirmUpload}
+              wfull={true}
+              buttonColor={
+                theme === "dark"
+                  ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                  : "bg-black"
+              }
+            />
+            {/* {showConfirmationDialog && (
               <>
-                {/* change here */}
+                
                 <div className="overlay-container">
                   <div className="overlay"></div>
                   <div className="confirmation-dialog  gap-1 px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]  items-end">
@@ -324,6 +387,7 @@ const UplooadUi = ({
                 </div>
               </>
             )}
+             */}
             {showProgressDialog && (
               <>
                 <div className="overlay-container">
@@ -541,8 +605,18 @@ const UplooadUi = ({
 export default UplooadUi;
 
 export const language = [
-  { value: "Hindi", label: "🇮🇳 Hindi" },
-  { value: "English", label: "🇺🇸 English" },
+  { value: "Hinglish", label: "🐅 Hinglish" },
+  { value: "English", label: "🛕 English" },
+  { value: "Hindi", label: "🚩 Hindi" },
+  { value: "Bengali", label: "🐅 Bengali" },
+  { value: "Telugu", label: "🛕 Telugu" },
+  { value: "Marathi", label: "🚩 Marathi" },
+  { value: "Tamil", label: "🌴 Tamil" },
+  { value: "Urdu", label: "🕌 Urdu" },
+  { value: "Gujarati", label: "🦁 Gujarati" },
+  { value: "Kannada", label: "🐘 Kannada" },
+  { value: "Punjabi", label: "🌻 Punjabi" },
 ];
 
 const optionSubtitle = ["One Word", "Multiword"];
+const optionSubtitlePosition = ["Shuffled text", "Clean layout"];

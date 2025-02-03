@@ -21,7 +21,7 @@ import { useRouter } from "next/navigation";
 const PricingPlan = ({ plandata }) => {
   const { theme } = useTheme();
   const marks = [
-    { value: 29 },
+    // { value: 29 },
     { value: 49 },
     { value: 99 },
     { value: 149 },
@@ -232,7 +232,7 @@ const PricingPlan = ({ plandata }) => {
         </div>
       )}
       <div
-        className={`border border-[#F0F0F0]
+        className={`border-2 md:mt-0 mt-6 border-[#F0F0F0]
             rounded-[14px] px-[3px] py-[2px] flex relative `}
       >
         <div className="rounded-[13px] py-6 px-7 bg-white dark:bg-[#1A191D] flex flex-col gap-5">
@@ -324,8 +324,8 @@ const PricingPlan = ({ plandata }) => {
                     <span
                       className={`text-base ${
                         type === "Information"
-                          ? "text-[#A8A8A8] dark:text-[#9898A8]"
-                          : "text-[#6B6B6B] dark:text-[#757575]"
+                          ? "text-[#6B6B6B]"
+                          : "text-[#6B6B6B]"
                       } ${index === 0 ? "text-black dark:text-white" : ""}`}
                     >
                       {index === 0 ? (

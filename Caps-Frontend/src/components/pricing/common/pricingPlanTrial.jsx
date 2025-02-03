@@ -7,9 +7,7 @@ const PricingPlanTrialBussiness = ({
   price,
   delay,
   features,
-
   isCreator,
-
   isbuissness,
 }) => {
   const marks = [
@@ -36,20 +34,19 @@ const PricingPlanTrialBussiness = ({
   return (
     <div className=" relative w-full min-w-[300px] md:w-fit ">
       <div className={`rounded-xl px-[3px] py-[2px] flex relative w-full`}>
-        <div className="rounded-xl py-6 px-6 bg-white dark:bg-[#1D1C20] border-2 dark:border-[#29292B] flex flex-col gap-3 w-full">
+        <div className="rounded-xl py-6 px-6 bg-white  border-[#EDEDED] border-2  flex flex-col gap-3 w-full">
           <div className="flex flex-col gap-3">
             <div className=" flex flex-col gap-3">
-              <div className="text-xl font-bold ">{plan}</div>
+              <div className="text-xl font-bold ">Go Free </div>
               <div className="flex flex-col text-[#6B6B6B] dark:text-[#9898A8]">
                 <span className=" font-semibold text-[14px]">
                   Rs{" "}
                   <span className="text-3xl text-black dark:text-white font-extrabold">
                     {price}
                   </span>
-                
                 </span>
                 <span className="text-sm font-medium">
-                  {delay} Sec or less each
+                  180 seconds or less each
                 </span>
               </div>
             </div>
@@ -61,15 +58,15 @@ const PricingPlanTrialBussiness = ({
           <div className="w-full">
             <button
               onClick={handleClick}
-              className={`w-full h-[40px] p-[10px]  border-2   "border-black text-black"
-               font-semibold  rounded-full py-1`}
+              className={`w-full h-[40px] p-[10px]  border-2 border-[#EDEDED] bg-[#F6F6F6]
+               font-semibold  rounded-[10px] py-1`}
               style={{
                 fontFamily: "Gilroy",
                 fontSize: "16px",
                 fontWeight: 600,
               }}
             >
-              Go Free
+             Get started
             </button>
           </div>
 
@@ -82,11 +79,7 @@ const PricingPlanTrialBussiness = ({
                   </div>
                   <div>
                     <span
-                      className={`font-semibold text-base ${
-                        type === "Information"
-                          ? "text-[#A8A8A8]"
-                          : "text-[#6B6B6B]"
-                      }`}
+                      className={` text-base text-[#6B6B6B]`}
                     >
                       {feature}
                     </span>
