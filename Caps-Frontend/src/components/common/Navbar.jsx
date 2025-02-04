@@ -147,7 +147,7 @@ export default function Navbar() {
           <div className="hidden md:flex md:gap-10 md:items-center">
             <Link
               href="/pricing"
-              className="text-secondary dark:text-[#EDEDED]"
+              className=" dark:text-[#EDEDED]"
             >
               Pricing
             </Link>
@@ -155,13 +155,13 @@ export default function Navbar() {
               <>
                 <Link
                   href="/workspace/projects"
-                  className="text-secondary dark:text-[#EDEDED]"
+                  className=""
                 >
                   Workspace
                 </Link>
                 <Link
                   href="/feedback"
-                  className="text-secondary dark:text-[#EDEDED]"
+                  className="dark:text-[#EDEDED]"
                 >
                   Feedback
                 </Link>
@@ -314,7 +314,7 @@ export default function Navbar() {
                 {" "}
                 <Link
                   href="/#features"
-                  className="text-secondary dark:text-[#EDEDED]"
+                  className=" dark:text-[#EDEDED]"
                 >
                   Features
                 </Link>

@@ -52,7 +52,6 @@ const UploadSimple = () => {
   };
 
   const handleRadioChange = (value) => {
-    console.log(value);
     setSelectedLan(value);
   };
   const handleTextPosition = (value) => {
@@ -94,8 +93,9 @@ const UploadSimple = () => {
       //// Redirect to the edit page without passing data in the URL
 
       setVideoData({
-        inputFile: videoPreview,
+        inputFile: textPosition == 'Shuffled text' ? response.data.inputFile : videoPreview ,
         inputFileExport: response.data.inputFile,
+        textPosition: textPosition,
         transcription: response.data.transcription,
         raw: response.data.rawData,
         srt: response.data.srt,

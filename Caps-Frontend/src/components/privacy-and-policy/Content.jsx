@@ -5,7 +5,7 @@ export default function Content() {
     <div className="py-5 px-5 lg:px-0 lg:mx-32">
       <Header title={"Privacy and Policy"} />
       <br />
-      <div className="flex flex-col gap-5 text-secondary leading-[1.25rem] md:leading-normal">
+      <div className="flex flex-col gap-5  leading-[1.25rem] md:leading-normal">
         <p>
           Your privacy is important to us. It is our policy to respect your
           privacy and comply with any applicable law and regulation regarding

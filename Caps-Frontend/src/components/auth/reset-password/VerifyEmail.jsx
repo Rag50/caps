@@ -25,10 +25,10 @@ export default function VerifyEmail() {
               Verify Email Address
             </h3>
 
-            <p className="mt-2 text-center text-secondary text-sm md:text-base">
+            <p className="mt-2 text-center  text-sm md:text-base">
               Check your inbox you might have
             </p>
-            <p className="text-center text-secondary text-sm md:text-base">
+            <p className="text-center text-sm md:text-base">
               received an email
             </p>
           </div>

@@ -67,6 +67,7 @@ export default function Edit() {
       <Editor
         inputVideo={videoData.inputFile}
         videourl={videoData.inputFileExport}
+        textPosition={videoData.textPosition}
         transcriptions={videoData.transcription}
         srt={videoData.srt}
         raw={videoData.raw}

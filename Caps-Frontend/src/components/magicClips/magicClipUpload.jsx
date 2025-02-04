@@ -11,7 +11,7 @@ const MagicClipUpload = ({}) => {
           >
             CREATE AI CLIPS
           </h1>
-          <p className="text-secondary dark:text-[#9898A8]">
+          <p className=" dark:text-[#9898A8]">
             Turn longer videos into perfect Shorts, Reels, or Tiktoks
           </p>
         </div>
