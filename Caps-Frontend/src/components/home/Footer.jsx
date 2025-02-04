@@ -78,19 +78,19 @@ export default function Footer() {
         <div className="flex justify-center items-center gap-5 mb-2 text-sm font-light">
           <Link
             href={"/terms-and-conditions"}
-            className="hover:text-secondary duration-300"
+            className=" duration-300"
           >
             Terms & Conditions
           </Link>
           <Link
             href={"/privacy-and-policy"}
-            className="hover:text-secondary duration-300"
+            className=" duration-300"
           >
             Privacy Policy
           </Link>
           <a
             href="mailto:support@capsai.co"
-            className="hover:text-secondary duration-300"
+            className="duration-300"
           >
             Contact Us
           </a>

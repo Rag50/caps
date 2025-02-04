@@ -101,14 +101,14 @@ const PricingContainer = () => {
       <div className="flex justify-center items-center place-items-end h-full mt-24 gap-5 text-sm font-light mb-5">
         <Link
           href={"/terms-and-conditions"}
-          className="hover:text-secondary duration-300"
+          className=" duration-300"
         >
           Terms & Conditions
         </Link>
         <div className="h-[6px] w-[6px] rounded-full bg-[#727272]"></div>
         <Link
           href={"/privacy-and-policy"}
-          className="hover:text-secondary duration-300"
+          className=" duration-300"
         >
           Privacy Policy
         </Link>

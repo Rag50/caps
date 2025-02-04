@@ -6,7 +6,7 @@ export default function Content() {
     <div className="py-5 px-5 lg:px-0 lg:mx-32">
       <Header title={"Terms of use"} />
       <br />
-      <div className="flex flex-col gap-5 text-secondary leading-[1.25rem] md:leading-normal">
+      <div className="flex flex-col gap-5  leading-[1.25rem] md:leading-normal">
         <p>Last updated: 10th Sept, 2023</p>
 
         <p>Welcome to CapsAi</p>

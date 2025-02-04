@@ -468,7 +468,7 @@ const UplooadUi = ({
               >
                 Upload your video
               </h1>
-              <p className="text-secondary dark:text-[#9898A8]">
+              <p className=" dark:text-[#9898A8]">
                 {usertype === "premium"
                   ? " Ensure that video you upload shall match the selected language & has no bg noise"
                   : "Upload size limit 3min or less, ensure that video you upload shall match the selected language "}

@@ -23,8 +23,8 @@ export default function Card({
           </h1>
         )}
 
-        {text1 && <p className="text-sm md:text-lg text-secondary">{text1}</p>}
-        {text2 && <p className="text-sm md:text-lg text-secondary">{text2}</p>}
+        {text1 && <p className="text-sm md:text-lg ">{text1}</p>}
+        {text2 && <p className="text-sm md:text-lg ">{text2}</p>}
 
         {buttonName && (
           <Link className=" w-fit h-fit" href="/upload-video">

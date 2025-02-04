@@ -35,10 +35,10 @@ export default function ResetPassword() {
               Reset Password
             </h3>
 
-            <p className="mt-2 text-center text-secondary text-sm md:text-base">
+            <p className="mt-2 text-center  text-sm md:text-base">
               Submit your email, and verify it via a
             </p>
-            <p className="text-center text-secondary text-sm md:text-base">
+            <p className="text-center text-sm md:text-base">
               otp sent to your mail address
             </p>
           </div>
