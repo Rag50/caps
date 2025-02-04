@@ -31,7 +31,7 @@ const Project = ({}) => {
   const user = auth.currentUser;
   const { userData, loading, error } = useUserData(user?.uid);
   const router = useRouter();
-
+    
   const hadleEditvideo = useCallback(async (videoId) => {
     router.push("/edit-video");
     try {
@@ -313,11 +313,18 @@ const Project = ({}) => {
         {/* {rendermagicLink()} */}
         <div className="mt-[10px] w-full">
           <h1 className="font-bold text-[20px]">Lets...</h1>
-          <div className="flex flex-row justify-between items-center  my-[20px] gap-10">
-            <Link className="flex border items-center justify-between bg-white w-full h-[120px] rounded-[10px]" href={"/upload-video"}>
-              <div className="flex flex-col px-10">
-                <div className="text-[20px] font-bold">Generate Subtitles</div>
-                <div>Add subtitle in few seconds of time</div>
+          <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-5 md:gap-10">
+            <Link
+              className="flex border items-center justify-between bg-white w-full h-[120px] rounded-[10px]"
+              href={"/upload-video"}
+            >
+              <div className="flex flex-col md:px-10 px-3">
+                <div className="md:text-[20px] text-[16px] font-bold">
+                  Generate Subtitles
+                </div>
+                <div className="md:text-[16px] text-[14px]">
+                  Add subtitle in few seconds of time
+                </div>
               </div>
               <Image
                 src={
@@ -326,17 +333,22 @@ const Project = ({}) => {
                 alt="generate-subtitle"
                 width={110}
                 height={110}
+                className="md:w-[110px] md:h-[110px] w-[80px] h-[80px]"
               />
             </Link>
-            <div  className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]">
+            <div className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]">
               <div className="absolute -top-3 left-8">
-                <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold text-[12px]">
+                <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold  text-[8px]  md:text-[12px]">
                   Comming Soon
                 </div>
               </div>
-              <div className="flex flex-col px-10">
-                <div className="text-[20px] font-bold">Create Clips</div>
-                <div className="">Extract highlights from a longer video</div>
+              <div className="flex flex-col  md:px-10 px-3">
+                <div className="md:text-[20px] text-[16px] font-bold">
+                  Create Clips
+                </div>
+                <div className="md:text-[16px] text-[14px]">
+                  Extract highlights from a longer video
+                </div>
               </div>
               <Image
                 src={
