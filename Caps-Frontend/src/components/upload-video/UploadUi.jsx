@@ -268,7 +268,7 @@ const UplooadUi = ({
 
             <select
               className="w-full p-2 border border-[#F0F0F0] bg-[#F7F7F7] rounded-md font-bold "
-              onChange={handleRadioChange}
+              onChange={(e) => handleRadioChange(e.target.value)}
             >
               {language.map((lang, index) => (
                 <option
