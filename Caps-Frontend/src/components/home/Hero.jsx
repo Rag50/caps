@@ -78,7 +78,7 @@ export default function Hero() {
       </div>
 
       <div className="mt-4 lg:mt-7 flex justify-center">
-        <div className="max-w-md md:max-w-md dark:text-[#9898A8] text-center px-2 mx-auto">
+        <div className="max-w-md md:max-w-md text-[#6B6B6B] text-center px-2 mx-auto">
           <p>
             Capsai offers fast and accurate AI-powered subtitle generation for
             your videos.

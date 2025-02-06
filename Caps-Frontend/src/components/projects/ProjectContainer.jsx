@@ -137,6 +137,7 @@ export default function ProjectContainer() {
     setOpen(false); // Close the dropdown menu
     setAnchor(null); // Reset the anchor element
   }, []);
+  
   const handleLogout = useCallback(() => {
     signOut(auth);
   }, []);

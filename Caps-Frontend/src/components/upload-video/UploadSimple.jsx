@@ -25,7 +25,7 @@ const UploadSimple = () => {
   const [showProgressDialog, setShowProgressDialog] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
   const [srt, setSrt] = useState();
-  const [selectedLan, setSelectedLan] = useState("Hinglish");
+  const [selectedLanguage, setselectedLanguage] = useState("Hinglish");
   const [keys3, setKeys3] = useState(null);
   const [showUploadError, setShowUploadError] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
@@ -52,7 +52,7 @@ const UploadSimple = () => {
   };
 
   const handleRadioChange = (value) => {
-    setSelectedLan(value);
+    setselectedLanguage(value);
   };
   const handleTextPosition = (value) => {
     console.log(value);
@@ -65,7 +65,7 @@ const UploadSimple = () => {
 
     const formData = new FormData();
     formData.append("video", file);
-    formData.append("SelectedLang", selectedLan);
+    formData.append("SelectedLang", setselectedLanguage);
     formData.append("WordLimit", isOneword);
     formData.append("WordLayout", textPosition);
     // console.log(formData);
@@ -179,6 +179,8 @@ const UploadSimple = () => {
         showProgressDialog={showProgressDialog}
         setShowProgressDialog={setShowProgressDialog}
         handleRadioChange={handleRadioChange}
+        selectedLanguage={selectedLanguage}
+        setselectedLanguage={setselectedLanguage}
         hadleTextPosition={handleTextPosition}
         userData={userData}
         setisOneword={setisOneword}
