@@ -31,7 +31,7 @@ const Project = ({}) => {
   const user = auth.currentUser;
   const { userData, loading, error } = useUserData(user?.uid);
   const router = useRouter();
-    
+
   const hadleEditvideo = useCallback(async (videoId) => {
     router.push("/edit-video");
     try {
@@ -322,7 +322,7 @@ const Project = ({}) => {
                 <div className="md:text-[20px] text-[16px] font-bold">
                   Generate Subtitles
                 </div>
-                <div className="md:text-[16px] text-[14px]">
+                <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
                   Add subtitle in few seconds of time
                 </div>
               </div>
@@ -346,7 +346,7 @@ const Project = ({}) => {
                 <div className="md:text-[20px] text-[16px] font-bold">
                   Create Clips
                 </div>
-                <div className="md:text-[16px] text-[14px]">
+                <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
                   Extract highlights from a longer video
                 </div>
               </div>
@@ -357,6 +357,7 @@ const Project = ({}) => {
                 alt="generate-subtitle"
                 width={110}
                 height={110}
+                className="md:w-[110px] md:h-[110px] w-[80px] h-[80px]"
               />
             </div>
           </div>

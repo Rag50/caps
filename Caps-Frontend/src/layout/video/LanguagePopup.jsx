@@ -44,7 +44,7 @@ export default function RadioPositionEnd({ onRadioChange }) {
     >
       <List
         sx={{
-          maxHeight: 300,
+          maxHeight: 240,
           overflowY: "auto", // Allow vertical scrolling
           overflowX: "hidden", // Prevent horizontal scrolling
           "--List-gap": "0.5rem",

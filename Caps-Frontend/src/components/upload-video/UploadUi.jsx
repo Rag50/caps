@@ -15,7 +15,11 @@ import { useContext } from "react";
 import toast from "react-hot-toast";
 import { useTheme } from "next-themes";
 import ErrorToast from "./common/failedToast";
-import { Close } from "@mui/icons-material";
+import Inflag from "../../assets/Ind.png";
+import Usflag from "../../assets/Usflag.png";
+import { IoIosArrowDown } from "react-icons/io";
+import Lottie from "react-lottie";
+import animationData from "../../assets/exportanimation.json";
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -30,7 +34,8 @@ const UplooadUi = ({
   userData,
   setShowVideo,
   setisOneword,
-
+  setselectedLanguage,
+  selectedLanguage,
   textPosition,
   setTextPosition,
 }) => {
@@ -55,6 +60,7 @@ const UplooadUi = ({
     useContext(sidebarContext);
   const [styleoption, setstyleoption] = useState(optionSubtitle[0]);
   const [isLimitExceeded, setIsLimitExceeded] = useState(false);
+  const [showLanguage, setShowLanguage] = useState(false);
 
   const handleFileClick = () => {
     if (!loggedIn) {
@@ -266,8 +272,8 @@ const UplooadUi = ({
 
             <h1 className="font-bold">Choose Language</h1>
 
-            <select
-              className="w-full p-2 border border-[#F0F0F0] bg-[#F7F7F7] rounded-md font-bold "
+            {/* <select
+              className="w-full p-2 border  rounded-md font-bold bg-white"
               onChange={(e) => handleRadioChange(e.target.value)}
             >
               {language.map((lang, index) => (
@@ -279,7 +285,86 @@ const UplooadUi = ({
                   {lang.label}
                 </option>
               ))}
-            </select>
+            </select> */}
+            <div
+              className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
+              onClick={() => setShowLanguage(!showLanguage)}
+            >
+              <div className="p-2 flex items-center gap-2">
+                {language.find((lang) => lang.value === selectedLanguage)
+                  ?.img && (
+                  <Image
+                    src={
+                      language.find((lang) => lang.value === selectedLanguage)
+                        .img
+                    }
+                    className="w-6 h-6"
+                    alt={selectedLanguage}
+                  />
+                )}
+                {language.find((lang) => lang.value === selectedLanguage)
+                  ?.lottie && (
+                  <Lottie
+                    options={{ loop: true, autoplay: true, animationData }}
+                    height={24}
+                    width={24}
+                    className="w-6 h-6"
+                  />
+                )}
+                {
+                  language.find((lang) => lang.value === selectedLanguage)
+                    ?.label
+                }
+              </div>
+              <IoIosArrowDown
+                style={{
+                  transform: showLanguage ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.3s",
+                }}
+              />
+              {showLanguage && (
+                <div className="absolute w-full p-2 bg-white top-16 shadow-lg rounded-md left-0 border border-[#F7F7F7] h-[240px] overflow-y-auto hide-scrollbar">
+                  {language.map((lang, index) => (
+                    <div
+                      key={lang.value}
+                      className="p-1 rounded-[10px] cursor-pointer"
+                      onClick={() => setselectedLanguage(lang.value)}
+                    >
+                      <div
+                        className={` font-bold flex items-center gap-2 p-2 bg-[#F0F0F0] rounded-[10px]",
+                          ${
+                            lang.value === selectedLanguage
+                              ? "border-2 border-black"
+                              : "border border-[#F7F7F7]"
+                          }`}
+                      >
+                        {lang.img && (
+                          <Image
+                            src={lang.img}
+                            className="w-6 h-6"
+                            alt={lang.label}
+                          />
+                        )}
+                        {lang.lottie && (
+                          <Lottie
+                            options={{
+                              loop: true,
+                              autoplay: true,
+                              animationData,
+                            }}
+                            height={24}
+                            width={24}
+                            className="w-6 h-6"
+                          />
+                        )}
+                        <div>{lang.label}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <h1 className="font-bold">Subtitle length</h1>
             <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
               {optionSubtitle.map((item, index) => (
@@ -296,7 +381,7 @@ const UplooadUi = ({
                 </div>
               ))}
             </div>
-            <h1 className="font-bold">Subtitle Position</h1>
+            {/* <h1 className="font-bold">Subtitle Position</h1>
             <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
               {optionSubtitlePosition.map((item, index) => (
                 <div
@@ -311,7 +396,7 @@ const UplooadUi = ({
                   {item}
                 </div>
               ))}
-            </div>
+            </div> */}
             <Button
               name={"Proceed"}
               onClick={confirmUpload}
@@ -603,11 +688,10 @@ const UplooadUi = ({
 };
 
 export default UplooadUi;
-
 export const language = [
-  { value: "Hinglish", label: "🐅 Hinglish" },
-  { value: "English", label: "🛕 English" },
-  { value: "Hindi", label: "🚩 Hindi" },
+  { value: "Hinglish", label: "Hinglish", lottie: true },
+  { value: "English", label: "English", img: Usflag },
+  { value: "Hindi", label: "Hindi", img: Inflag },
   { value: "Bengali", label: "🐅 Bengali" },
   { value: "Telugu", label: "🛕 Telugu" },
   { value: "Marathi", label: "🚩 Marathi" },
