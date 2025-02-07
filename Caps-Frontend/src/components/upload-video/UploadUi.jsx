@@ -20,6 +20,7 @@ import Usflag from "../../assets/Usflag.png";
 import { IoIosArrowDown } from "react-icons/io";
 import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
+import { IoClose } from "react-icons/io5";
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -36,7 +37,7 @@ const UplooadUi = ({
   setisOneword,
   setselectedLanguage,
   selectedLanguage,
-  textPosition,
+  showUploadError,
   setTextPosition,
 }) => {
   const { theme } = useTheme();
@@ -239,10 +240,10 @@ const UplooadUi = ({
           </div>
         </div>
       )}
-      <div className="py-5 sm:py-15 flex flex-col gap-6 items-center justify-center sm:w-[500px]">
+      <div className="py-5 sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]">
         {showVideo ? (
-          <div className="flex flex-col gap-3 items-start w-[400px]">
-            <div className=" flex items-center justify-center bg-[#F0F0F0] w-full rounded-[10px]">
+          <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0">
+            <div className="relative flex items-center justify-center bg-[#F0F0F0]  w-full rounded-[10px]">
               <video
                 className="object-cover"
                 style={{
@@ -256,41 +257,34 @@ const UplooadUi = ({
                     setVideoWidth(108);
                     setVideoHeight(152);
                   } else if (ratio === 16 / 9) {
-                    setVideoWidth(560);
-                    setVideoHeight(307);
+                    setVideoWidth(152);
+                    setVideoHeight(108);
                   } else {
                     // Default size
-                    setVideoWidth(400);
-                    setVideoHeight(400);
+                    setVideoWidth(108);
+                    setVideoHeight(108);
                   }
                 }}
               >
                 <source src={videoPreview} type="video/mp4" />
                 Your browser does not support the video tag .
               </video>
+              <Link
+                className="absolute top-1 right-1 bg-white rounded-[6px] p-2 border-[#F7F7F7]"
+                onClick={() => reloadPage()}
+                href={"/upload-video"}
+              >
+                <IoClose />
+              </Link>
             </div>
 
             <h1 className="font-bold">Choose Language</h1>
 
-            {/* <select
-              className="w-full p-2 border  rounded-md font-bold bg-white"
-              onChange={(e) => handleRadioChange(e.target.value)}
-            >
-              {language.map((lang, index) => (
-                <option
-                  key={index}
-                  value={lang.value}
-                  className="font-bold overflow-y-auto h-10 "
-                >
-                  {lang.label}
-                </option>
-              ))}
-            </select> */}
             <div
               className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
               onClick={() => setShowLanguage(!showLanguage)}
             >
-              <div className="p-2 flex items-center gap-2">
+              <div className="p-2 flex items-center gap-2 font-bold ">
                 {language.find((lang) => lang.value === selectedLanguage)
                   ?.img && (
                   <Image
@@ -323,29 +317,20 @@ const UplooadUi = ({
                 }}
               />
               {showLanguage && (
-                <div className="absolute w-full p-2 bg-white top-16 shadow-lg rounded-md left-0 border border-[#F7F7F7] h-[240px] overflow-y-auto hide-scrollbar">
-                  {language.map((lang, index) => (
+                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] md:overflow-y-hidden scrollbar-hidden overflow-y-auto">
+                  {language.map((lang) => (
                     <div
                       key={lang.value}
-                      className="p-1 rounded-[10px] cursor-pointer"
                       onClick={() => setselectedLanguage(lang.value)}
-                    >
-                      <div
-                        className={` font-bold flex items-center gap-2 p-2 bg-[#F0F0F0] rounded-[10px]",
+                      className={`font-bold flex items-center gap-2 p-2 bg-[#F0F0F0] rounded-[10px]
                           ${
                             lang.value === selectedLanguage
                               ? "border-2 border-black"
                               : "border border-[#F7F7F7]"
                           }`}
-                      >
-                        {lang.img && (
-                          <Image
-                            src={lang.img}
-                            className="w-6 h-6"
-                            alt={lang.label}
-                          />
-                        )}
-                        {lang.lottie && (
+                    >
+                      {lang.lottie && (
+                        <div className="w-6 h-6">
                           <Lottie
                             options={{
                               loop: true,
@@ -356,9 +341,17 @@ const UplooadUi = ({
                             width={24}
                             className="w-6 h-6"
                           />
-                        )}
-                        <div>{lang.label}</div>
-                      </div>
+                        </div>
+                      )}
+                      {lang.img && (
+                        <Image
+                          src={lang.img}
+                          className="w-6 h-6"
+                          alt={lang.label}
+                        />
+                      )}
+
+                      {lang.label}
                     </div>
                   ))}
                 </div>
@@ -473,7 +466,7 @@ const UplooadUi = ({
               </>
             )}
              */}
-            {showProgressDialog && (
+            {!showUploadError && showProgressDialog && (
               <>
                 <div className="overlay-container">
                   <div className="overlay"></div>

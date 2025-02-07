@@ -32,7 +32,7 @@ const UploadSimple = () => {
   const [isOneword, setisOneword] = useState(true);
   const { user } = useContext(sidebarContext);
   const { userData } = useUserData(user?.uid);
-  const [textPosition,setTextPosition]=useState("Clean layout");
+  const [textPosition, setTextPosition] = useState("Clean layout");
   const { theme } = useTheme();
   const router = useRouter();
   const { setVideoData } = useVideoContext();
@@ -57,7 +57,7 @@ const UploadSimple = () => {
   const handleTextPosition = (value) => {
     console.log(value);
     setTextPosition(value);
-  }
+  };
   const confirmUpload = async () => {
     if (!file) return;
     setShowConfirmationDialog(false);
@@ -65,7 +65,7 @@ const UploadSimple = () => {
 
     const formData = new FormData();
     formData.append("video", file);
-    formData.append("SelectedLang", setselectedLanguage);
+    formData.append("SelectedLang", selectedLanguage);
     formData.append("WordLimit", isOneword);
     formData.append("WordLayout", textPosition);
     // console.log(formData);
@@ -93,7 +93,10 @@ const UploadSimple = () => {
       //// Redirect to the edit page without passing data in the URL
 
       setVideoData({
-        inputFile: textPosition == 'Shuffled text' ? response.data.inputFile : videoPreview ,
+        inputFile:
+          textPosition == "Shuffled text"
+            ? response.data.inputFile
+            : videoPreview,
         inputFileExport: response.data.inputFile,
         textPosition: textPosition,
         transcription: response.data.transcription,
@@ -108,6 +111,7 @@ const UploadSimple = () => {
       router.push("/edit-video");
     } catch (error) {
       console.error("Error uploading file:", error);
+      setShowProgressDialog(false);
       setShowUploadError(true);
     }
   };
@@ -186,6 +190,7 @@ const UploadSimple = () => {
         setisOneword={setisOneword}
         setTextPosition={setTextPosition}
         textPosition={textPosition}
+        showUploadError={showUploadError}
       />
     </div>
   );
