@@ -1187,7 +1187,7 @@ const Editor = ({
                 />
               )} */}
               <VideoWithSubtitles
-                videoUrl={videourl}
+                videoUrl={inputVideo}
                 srtUrl={srt}
                 captions={captions}
                 style={selectedStyle}
