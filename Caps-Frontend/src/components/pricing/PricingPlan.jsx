@@ -264,7 +264,7 @@ const PricingPlan = ({ plandata }) => {
                 SliderIndex={theme === "dark" ? true : false}
               />
               <div className="flex gap-5 -mt-[13px] justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
-                <div>min Rs 29</div>
+                <div>min Rs 49</div>
                 <div className="text-center">max Rs 1,299</div>
               </div>
             </div>

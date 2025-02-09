@@ -95,67 +95,51 @@ const UplooadUi = ({
   const reloadPage = () => {
     window.location.reload();
   };
-  const checklimit = (event) => {
+  const checkLimit = (event) => {
     const file = event.target.files[0];
-    if (file) {
-      const videoElement = document.createElement("video");
-      const url = URL.createObjectURL(file);
-
-      videoElement.src = url;
-
-      videoElement.onloadedmetadata = function () {
-        const duration = videoElement.duration;
-        const videoWidth = videoElement.videoWidth;
-        const videoHeight = videoElement.videoHeight;
-
-        console.log("Video duration: " + duration + " seconds");
-        console.log("Video resolution: " + videoWidth + "x" + videoHeight);
-
-        // Check if the video resolution matches the reel video resolution (1080x1920)
-        // if (videoWidth === 1080 && videoHeight === 1920) {
-        // Release the object URL
-        URL.revokeObjectURL(url);
-
-        if (loggedIn) {
-          const allowedDurationInSeconds = userData.videomins * 60;
-          const usertype = userData.usertype;
-          if (duration < allowedDurationInSeconds) {
+    if (!file) return;
+  
+    const videoElement = document.createElement("video");
+    const url = URL.createObjectURL(file);
+    videoElement.src = url;
+  
+    videoElement.onloadedmetadata = () => {
+      const { duration, videoWidth, videoHeight } = videoElement;
+      URL.revokeObjectURL(url); // Free memory
+  
+      console.log(`Video duration: ${duration} seconds`);
+      console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
+  
+      const nonLoggedInLimit = 180; // 3 minutes in seconds
+  
+      if (loggedIn) {
+        const allowedDuration = userData.videomins * 60;
+  
+        if (duration <= allowedDuration) {
+          if (duration <= nonLoggedInLimit) {
             handleFileChange(event);
             setIsLimitExceeded(false);
           } else {
-            if (usertype == "premium") {
-              setIsLimitExceeded(true);
-            } else {
-              setgetPremium(true);
-            }
+            handleLimitExceeded(event);
           }
         } else {
-          const nonLoggedInLimit = 180; // 2 minutes in seconds
-          if (duration <= nonLoggedInLimit) {
-            handleFileChange(event);
-            setIsLimitExceeded(true);
-          } else {
-            event.target.value = "";
-            //setIsLimitExceeded(true); // Set red border when limit exceeded
-            toast.custom(<ErrorToast />);
-            // setTimeout(() => {
-            //   setIsLimitExceeded(false); // Remove red border after 4 seconds
-            // }, 4000);
-          }
+          userData.usertype === "premium" ? setIsLimitExceeded(true) : setgetPremium(true);
         }
-        // } else {
-        //   // Handle invalid resolution case
-        //   event.target.value = "";
-        //   setIsLimitExceeded(true); // Set red border for resolution mismatch
-
-        //   toast.custom(<ErrorToast />);
-        //   setTimeout(() => {
-        //     setIsLimitExceeded(false); // Remove red border after 4 seconds
-        //   }, 4000);
-        // }
-      };
-    }
+      } else {
+        if (duration <= nonLoggedInLimit) {
+          handleFileChange(event);
+        } else {
+          handleLimitExceeded(event);
+        }
+      }
+    };
   };
+  
+  const handleLimitExceeded = (event) => {
+    event.target.value = "";
+    toast.custom(<ErrorToast />);
+  };
+  
 
   const handleOptionSubtitleLength = (item) => {
     setstyleoption(item);
@@ -557,7 +541,7 @@ const UplooadUi = ({
               <input
                 type="file"
                 accept="video/mp4,video/mov"
-                onChange={checklimit}
+                onChange={checkLimit}
                 style={{ display: "none" }}
                 id="video-upload"
               />

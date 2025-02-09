@@ -314,7 +314,7 @@ const Project = ({}) => {
         <div className="mt-[10px] w-full">
           <h1 className="font-bold text-[20px]">Lets...</h1>
           <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-5 md:gap-10">
-            <div className="relative w-full p-[2px] border rounded-[12px]">
+            {/* <div className="relative w-full p-[2px] border rounded-[12px]">
               <Link
                 className="flex items-center justify-between bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
                 href="/upload-video"
@@ -335,10 +335,32 @@ const Project = ({}) => {
                   className="md:w-[110px] md:h-[110px] w-[80px] h-[80px]"
                 />
               </Link>
-            </div>
+            </div> */}
+            <Link
+              className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
+              href="/upload-video"
+            >
+              <div className="flex flex-col md:px-10 px-3">
+                <div className="md:text-[20px] text-[16px] font-bold">
+                  Generate Subtitles
+                </div>
+                <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
+                  Add subtitle in few seconds of time
+                </div>
+              </div>
+              <div className=" flex flex-col justify-end   items-end  h-full ">
+                <Image
+                  src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Cluster 2.png"
+                  alt="generate-subtitle"
+                  width={110}
+                  height={110}
+                  className="md:w-[110px] md:h-[110px] w-[80px] h-[80px] object-cover rounded-tl-[16px] rounded-br-[9px]"
+                />
+              </div>
+            </Link>
             <div className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]">
               <div className="absolute -top-3 left-8">
-                <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold  text-[8px]  md:text-[12px]">
+                <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold  text-[12px]  md:text-[12px]">
                   Comming Soon
                 </div>
               </div>
@@ -350,15 +372,15 @@ const Project = ({}) => {
                   Extract highlights from a longer video
                 </div>
               </div>
-              <Image
-                src={
-                  "https://capsaistore.blob.core.windows.net/capsaiassets/images/magiclik2.png"
-                }
-                alt="generate-subtitle"
-                width={110}
-                height={110}
-                className="md:w-[110px] md:h-[110px] w-[80px] h-[80px]"
-              />
+              <div className=" flex flex-col justify-end   items-end  h-full ">
+                <Image
+                  src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
+                  alt="generate-subtitle"
+                  width={110}
+                  height={110}
+                  className="md:w-[110px] md:h-[110px] w-[80px] h-[80px] object-cover rounded-tl-[16px] rounded-br-[9px]"
+                />
+              </div>
             </div>
           </div>
           {renderVideoGrid()}
