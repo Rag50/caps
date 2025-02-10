@@ -1,7 +1,11 @@
-import Project from "../../../components/workspace/project"
+import Project from "../../../components/workspace/project";
 
 const page = () => {
-  return <div><Project/></div>;
+  return (
+    <div className="bg-[#F7F7F7]">
+      <Project />
+    </div>
+  );
 };
 
 export default page;

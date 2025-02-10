@@ -27,7 +27,7 @@ const ProjectContainer = ({
   // };
 
   return (
-    <div className="w-[188px]">
+    <div className="w-[188px] bg-[#F7F7F7]">
       {Rename && (
         <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
           <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
