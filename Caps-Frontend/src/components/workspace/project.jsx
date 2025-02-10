@@ -204,9 +204,21 @@ const Project = ({}) => {
   const renderVideoGrid = () => (
     <div className="space-y-8 w-full">
       <div>
-        <h2 className="text-xl font-semibold mb-4 text-left">Latest Edits</h2>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full">
-          {showSkeleton ? renderSkeletons(5) : renderVideos(videos)}
+        <h2 className="text-xl font-semibold mb-2 text-left">Latest Edits</h2>
+
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7]">
+          {showSkeleton ? (
+            renderSkeletons(5)
+          ) : videos.length === 0 ? (
+            <div  className="w-[165px] h-[169px]">
+              <div
+                className="w-full h-full rounded-lg"
+                
+              />
+            </div>
+          ) : (
+            renderVideos(videos)
+          )}
         </div>
       </div>
     </div>
@@ -306,7 +318,7 @@ const Project = ({}) => {
     </>
   );
   return (
-    <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full md:p-0 p-2">
+    <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full md:p-0 p-2 bg-[#F7F7F7]">
       <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
         {/* {renderDragDropArea()} */}
         {/* {renderSearchBar()} */}
@@ -340,7 +352,7 @@ const Project = ({}) => {
               className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
               href="/upload-video"
             >
-              <div className="flex flex-col md:px-10 px-3">
+              <div className="flex flex-col md:px-10 px-5">
                 <div className="md:text-[20px] text-[16px] font-bold">
                   Generate Subtitles
                 </div>
@@ -354,31 +366,31 @@ const Project = ({}) => {
                   alt="generate-subtitle"
                   width={110}
                   height={110}
-                  className="md:w-[110px] md:h-[110px] w-[80px] h-[80px] object-cover rounded-tl-[16px] rounded-br-[9px]"
+                  className="md:w-[110px] md:h-[110px]  w-[90px] h-[90px] object-cover rounded-tl-[16px] rounded-br-[9px]"
                 />
               </div>
             </Link>
             <div className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]">
-              <div className="absolute -top-3 left-8">
+              <div className="absolute -top-3 md:left-9 left-5">
                 <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold  text-[12px]  md:text-[12px]">
                   Comming Soon
                 </div>
               </div>
-              <div className="flex flex-col  md:px-10 px-3">
+              <div className="flex flex-col  md:px-10 px-5">
                 <div className="md:text-[20px] text-[16px] font-bold">
                   Create Clips
                 </div>
                 <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
-                  Extract highlights from a longer video
+                  Extract video highlights instantly
                 </div>
               </div>
-              <div className=" flex flex-col justify-end   items-end  h-full ">
+              <div className=" flex flex-col justify-end  items-end  h-full ">
                 <Image
                   src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
                   alt="generate-subtitle"
                   width={110}
                   height={110}
-                  className="md:w-[110px] md:h-[110px] w-[80px] h-[80px] object-cover rounded-tl-[16px] rounded-br-[9px]"
+                  className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
                 />
               </div>
             </div>
