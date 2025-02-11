@@ -8,7 +8,7 @@ module.exports = {
 	],
 	theme: {
     	extend: {
-    		backgroundImage: '(theme) => ({\r\n		  "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",\r\n		  "gradient-linear":\r\n			"linear-gradient(to right, var(--tw-gradient-stops))",\r\n		})',
+    		backgroundImage: '(theme) => ({\\r\\n		  "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",\\r\\n		  "gradient-linear":\\r\\n			"linear-gradient(to right, var(--tw-gradient-stops))",\\r\\n		})',
     		colors: {
     			primary: {
     				DEFAULT: 'hsl(var(--primary))',

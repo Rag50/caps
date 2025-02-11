@@ -1,5 +1,5 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "next-themes";
@@ -23,7 +23,7 @@ import Skeleton from "@mui/material/Skeleton";
 import ProjectContainer from "./projectcontainer";
 const db = getFirestore(app);
 const auth = getAuth(app);
-
+import ComingSoonPopup from "./commingsoonPopup";
 const Project = ({}) => {
   const { theme } = useTheme();
   const [showSkeleton, setShowSkeleton] = useState(true);
@@ -31,7 +31,7 @@ const Project = ({}) => {
   const user = auth.currentUser;
   const { userData, loading, error } = useUserData(user?.uid);
   const router = useRouter();
-
+  const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);
   const hadleEditvideo = useCallback(async (videoId) => {
     router.push("/edit-video");
     try {
@@ -117,6 +117,27 @@ const Project = ({}) => {
 
     return () => clearTimeout(timer);
   }, [user]);
+
+  // Add useRef for popup container
+  const popupRef = useRef(null);
+
+  // Add useEffect for click outside handler
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (popupRef.current && !popupRef.current.contains(event.target)) {
+        setShowcommingsoonPopup(false);
+      }
+    };
+
+    if (showcommingsoonPopup) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showcommingsoonPopup]);
+
   const renderSearchBar = () => (
     <div className="flex justify-between items-center min-w-[280px] w-full">
       <div className="flex justify-between w-full sm:justify-between items-center gap-2">
@@ -210,11 +231,8 @@ const Project = ({}) => {
           {showSkeleton ? (
             renderSkeletons(5)
           ) : videos.length === 0 ? (
-            <div  className="w-[165px] h-[169px]">
-              <div
-                className="w-full h-full rounded-lg"
-                
-              />
+            <div className="w-[165px] h-[169px]">
+              <div className="w-full h-full rounded-lg" />
             </div>
           ) : (
             renderVideos(videos)
@@ -318,20 +336,25 @@ const Project = ({}) => {
     </>
   );
   return (
-    <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full md:p-0 p-2 bg-[#F7F7F7]">
-      <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
-        {/* {renderDragDropArea()} */}
-        {/* {renderSearchBar()} */}
-        {/* {rendermagicLink()} */}
-        <div className="mt-[10px] w-full">
-          <h1 className="font-bold text-[20px]">Lets...</h1>
-          <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-5 md:gap-10">
-            {/* <div className="relative w-full p-[2px] border rounded-[12px]">
+    <>
+      {showcommingsoonPopup && (
+        <div ref={popupRef}>
+          <ComingSoonPopup showcommingsoonPopup={showcommingsoonPopup} setShowcommingsoonPopup={setShowcommingsoonPopup} />
+        </div>
+      )}
+      <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full md:p-0 p-2 bg-[#F7F7F7]">
+        <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
+          {/* {renderDragDropArea()} */}
+          {/* {renderSearchBar()} */}
+          {/* {rendermagicLink()} */}
+          <div className="mt-[10px] w-full">
+            <h1 className="font-bold text-[20px]">Lets...</h1>
+            <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-5 md:gap-10">
               <Link
-                className="flex items-center justify-between bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
+                className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
                 href="/upload-video"
               >
-                <div className="flex flex-col md:px-10 px-3">
+                <div className="flex flex-col md:px-10 px-5">
                   <div className="md:text-[20px] text-[16px] font-bold">
                     Generate Subtitles
                   </div>
@@ -339,67 +362,50 @@ const Project = ({}) => {
                     Add subtitle in few seconds of time
                   </div>
                 </div>
-                <Image
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/images/magiclink1.png"
-                  alt="generate-subtitle"
-                  width={110}
-                  height={110}
-                  className="md:w-[110px] md:h-[110px] w-[80px] h-[80px]"
-                />
+                <div className=" flex flex-col justify-end   items-end  h-full ">
+                  <Image
+                    src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Cluster 2.png"
+                    alt="generate-subtitle"
+                    width={110}
+                    height={110}
+                    className="md:w-[110px] md:h-[110px]  w-[90px] h-[90px] object-cover rounded-tl-[16px] rounded-br-[9px]"
+                  />
+                </div>
               </Link>
-            </div> */}
-            <Link
-              className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
-              href="/upload-video"
-            >
-              <div className="flex flex-col md:px-10 px-5">
-                <div className="md:text-[20px] text-[16px] font-bold">
-                  Generate Subtitles
+              <div
+                className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]"
+                onClick={() => setShowcommingsoonPopup(true)}
+              >
+                <div className="absolute -top-3 md:left-9 left-5">
+                  <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold  text-[12px]  md:text-[12px]">
+                    Comming Soon
+                  </div>
                 </div>
-                <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
-                  Add subtitle in few seconds of time
+                <div className="flex flex-col  md:px-10 px-5">
+                  <div className="md:text-[20px] text-[16px] font-bold">
+                    Create Clips
+                  </div>
+                  <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
+                    Extract video highlights instantly
+                  </div>
                 </div>
-              </div>
-              <div className=" flex flex-col justify-end   items-end  h-full ">
-                <Image
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Cluster 2.png"
-                  alt="generate-subtitle"
-                  width={110}
-                  height={110}
-                  className="md:w-[110px] md:h-[110px]  w-[90px] h-[90px] object-cover rounded-tl-[16px] rounded-br-[9px]"
-                />
-              </div>
-            </Link>
-            <div className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]">
-              <div className="absolute -top-3 md:left-9 left-5">
-                <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold  text-[12px]  md:text-[12px]">
-                  Comming Soon
+                <div className=" flex flex-col justify-end  items-end  h-full ">
+                  <Image
+                    src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
+                    alt="generate-subtitle"
+                    width={110}
+                    height={110}
+                    className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
+                  />
                 </div>
-              </div>
-              <div className="flex flex-col  md:px-10 px-5">
-                <div className="md:text-[20px] text-[16px] font-bold">
-                  Create Clips
-                </div>
-                <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
-                  Extract video highlights instantly
-                </div>
-              </div>
-              <div className=" flex flex-col justify-end  items-end  h-full ">
-                <Image
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
-                  alt="generate-subtitle"
-                  width={110}
-                  height={110}
-                  className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
-                />
               </div>
             </div>
+            {renderVideoGrid()}
           </div>
-          {renderVideoGrid()}
         </div>
+        {renderMobileUploadButton()}
       </div>
-      {renderMobileUploadButton()}
-    </div>
+    </>
   );
 };
 
