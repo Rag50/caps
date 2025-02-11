@@ -121,12 +121,12 @@ export default function ComingSoonPopup({
                     >
                       Notify Me
                     </Button>
-                    <Button
+                    <button
                       onClick={() => setShowcommingsoonPopup(false)}
                       className="w-full bg-white text-black py-2 px-4 rounded-full"
                     >
                       Go Back
-                    </Button>
+                    </button>
                   </form>
                 ) : (
                   <p className="text-green-600 font-medium">
