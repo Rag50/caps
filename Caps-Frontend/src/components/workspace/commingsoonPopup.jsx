@@ -4,18 +4,46 @@ import { Button } from "../../constants/components/ui/button";
 import { Input } from "../../constants/components/ui/input";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import axios from "axios";
 export default function ComingSoonPopup({
   showcommingsoonPopup,
   setShowcommingsoonPopup,
 }) {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [message, setMessage] = useState("");
+  const formData = new FormData();
 
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
+    formData.append("Email", email);
     e.preventDefault();
     if (email.trim() !== "") {
       setSubmitted(true);
-      // Add your email collection logic here
+      console.log(formData);
+      try {
+        axios
+          .post(
+            "https://script.google.com/macros/s/AKfycbwG8KQUhpBzOIjGIepWDjwszoeoycVei0ekYBvR_48srmMc1bWhfPtdyIDxJanAdXFtkQ/exec",
+            formData,
+            {
+              headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+              },
+              withCredentials: false,
+            }
+          )
+          .then((res) => {
+            console.log(res.data);
+          })
+          .catch((error) => {
+            console.log("Axios error: ", error);
+          });
+        setEmail("");
+      } catch (error) {
+        setMessage("Failed to add email.");
+      }
+
       console.log("Email submitted:", email);
     }
   };
