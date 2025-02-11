@@ -32,68 +32,68 @@ export default function ComingSoonPopup({
           >
             <div>
               <div className="text-center">
-              <div
-                className="rounded-[12px] p-3 sm:p-5 relative"
-                style={{
-                  background:
-                    "linear-gradient(227.17deg, #F3E799FF 0.37%, #FAE7A3FF 10.73%, #F6D7AAFF 21.34%, #F8CCC0FF 48.46%, #D0AAFBFF 83.45%, #D3B2FAFF 111.14%)",
-                }}
-              >
-                <Image
-                  src={
-                    "https://capsaistore.blob.core.windows.net/capsaiassets/images/magicclippopup.png"
-                  }
-                  width={280}
-                  height={180}
-                  className="w-full h-auto max-w-[280px] mx-auto"
-                  alt="Magic Clip"
-                />
-                {/* Social Media Icons - Responsive positioning */}
-                <div className="p-1.5 sm:p-2 bg-white rounded-full absolute left-1 sm:left-2 top-2 sm:top-3">
+                <div
+                  className="rounded-[12px] p-3 sm:p-5 relative"
+                  style={{
+                    background:
+                      "linear-gradient(227.17deg, #F3E799FF 0.37%, #FAE7A3FF 10.73%, #F6D7AAFF 21.34%, #F8CCC0FF 48.46%, #D0AAFBFF 83.45%, #D3B2FAFF 111.14%)",
+                  }}
+                >
                   <Image
                     src={
-                      "https://capsaistore.blob.core.windows.net/capsaiassets/images/Money Mouth Face.png"
+                      "https://capsaistore.blob.core.windows.net/capsaiassets/images/magicclippopup.png"
                     }
-                    width={30}
-                    height={30}
-                    className="w-6 h-6 sm:w-10 sm:h-10"
-                    alt="Emoji"
+                    width={280}
+                    height={180}
+                    className="w-full h-auto max-w-[280px] mx-auto"
+                    alt="Magic Clip"
                   />
+                  {/* Social Media Icons - Responsive positioning */}
+                  <div className="p-1.5 sm:p-2 bg-white rounded-full absolute left-1 sm:left-2 top-2 sm:top-3">
+                    <Image
+                      src={
+                        "https://capsaistore.blob.core.windows.net/capsaiassets/images/Money Mouth Face.png"
+                      }
+                      width={30}
+                      height={30}
+                      className="w-6 h-6 sm:w-10 sm:h-10"
+                      alt="Emoji"
+                    />
+                  </div>
+                  <div className="p-1.5 sm:p-2 bg-white rounded-full absolute right-4 sm:right-7 top-4 sm:top-7">
+                    <Image
+                      src={
+                        "https://capsaistore.blob.core.windows.net/capsaiassets/images/insta.png"
+                      }
+                      width={30}
+                      height={30}
+                      className="w-6 h-6 sm:w-10 sm:h-10"
+                      alt="Instagram"
+                    />
+                  </div>
+                  <div className="p-1.5 sm:p-2 bg-white rounded-full absolute left-3 sm:left-5 bottom-3 sm:bottom-5">
+                    <Image
+                      src={
+                        "https://capsaistore.blob.core.windows.net/capsaiassets/images/yt.png"
+                      }
+                      width={30}
+                      height={30}
+                      className="w-6 h-6 sm:w-10 sm:h-10"
+                      alt="YouTube"
+                    />
+                  </div>
+                  <div className="p-1.5 sm:p-2 bg-white rounded-full absolute right-1 sm:right-2 bottom-2 sm:bottom-3">
+                    <Image
+                      src={
+                        "https://capsaistore.blob.core.windows.net/capsaiassets/images/Fire.png"
+                      }
+                      width={30}
+                      height={30}
+                      className="w-6 h-6 sm:w-10 sm:h-10"
+                      alt="Fire"
+                    />
+                  </div>
                 </div>
-                <div className="p-1.5 sm:p-2 bg-white rounded-full absolute right-4 sm:right-7 top-4 sm:top-7">
-                  <Image
-                    src={
-                      "https://capsaistore.blob.core.windows.net/capsaiassets/images/insta.png"
-                    }
-                    width={30}
-                    height={30}
-                    className="w-6 h-6 sm:w-10 sm:h-10"
-                    alt="Instagram"
-                  />
-                </div>
-                <div className="p-1.5 sm:p-2 bg-white rounded-full absolute left-3 sm:left-5 bottom-3 sm:bottom-5">
-                  <Image
-                    src={
-                      "https://capsaistore.blob.core.windows.net/capsaiassets/images/yt.png"
-                    }
-                    width={30}
-                    height={30}
-                    className="w-6 h-6 sm:w-10 sm:h-10"
-                    alt="YouTube"
-                  />
-                </div>
-                <div className="p-1.5 sm:p-2 bg-white rounded-full absolute right-1 sm:right-2 bottom-2 sm:bottom-3">
-                  <Image
-                    src={
-                      "https://capsaistore.blob.core.windows.net/capsaiassets/images/Fire.png"
-                    }
-                    width={30}
-                    height={30}
-                    className="w-6 h-6 sm:w-10 sm:h-10"
-                    alt="Fire"
-                  />
-                </div>
-              </div>
                 <div className="p-3 my-[10px]">
                   <h2
                     className="text-2xl font-normal text-gray-800 "
@@ -140,27 +140,37 @@ export default function ComingSoonPopup({
       )}
 
       {submitted && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-50">
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-50 md:p-0 p-4">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.3 }}
-            className="max-w-sm w-full p-6 bg-white rounded-2xl shadow-xl text-center"
+            className="max-w-md w-full p-4 bg-white rounded-2xl shadow-xl text-center flex flex-col items-center gap-3"
           >
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4">
-              Success! 🎉
+            <Image
+              src={
+                "https://capsaistore.blob.core.windows.net/capsaiassets/images/Success.png"
+              }
+              width={180}
+              height={140}
+              className="w-[180px] h-[140px] mx-auto"
+              alt="Fire"
+            />
+            <h2 className="text-2xl font-semibold text-gray-800 ">
+              You're In! 🎉
             </h2>
-            <p className="text-gray-600 mb-6">
-              Thank you for subscribing. We’ll notify you as soon as we launch!
+            <p className="text-gray-600  mx-6">
+              Thanks for signing up for Magic Clips! We'll keep you posted and
+              let you know the moment we launch. Stay tuned!
             </p>
             <Button
               onClick={() => {
                 setSubmitted(false);
                 setShowcommingsoonPopup(false);
               }}
-              className="bg-black text-white py-2 px-4 rounded-lg"
+              className="bg-black text-white p-4 rounded-full w-full"
             >
-              Close
+              Got it
             </Button>
           </motion.div>
         </div>
