@@ -51,7 +51,7 @@ export default function ComingSoonPopup({
   return (
     <>
       {!submitted && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-50 md:p-0 p-4">
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-50 md:p-0 p-4 ">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
