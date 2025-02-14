@@ -18,86 +18,9 @@ const SubtitleText = ({
   const [startY, setStartY] = useState(0);
   const [startX, setStartX] = useState(0);
   const [offsetY, setOffsetY] = useState(0);
-  const [startSize, setStartSize] = useState(0);
-  const [activeHandle, setActiveHandle] = useState(null);
-  const [containerWidth, setContainerWidth] = useState(
-    Math.min(300, videoWidth * 0.8)
-  );
-  const [textLines, setTextLines] = useState([]);
+  const [initialFontSize, setInitialFontSize] = useState(fontsize);
   const textRef = useRef(null);
   const contentRef = useRef(null);
-
-  // Function to wrap text into lines based on container width
-  const wrapText = () => {
-    if (!contentRef.current || !currentSubtitle) return;
-
-    const tempElement = document.createElement("span");
-    tempElement.style.fontSize = `${fontsize}px`;
-    tempElement.style.visibility = "hidden";
-    tempElement.style.whiteSpace = "nowrap";
-    document.body.appendChild(tempElement);
-
-    const lines = [];
-    const words = currentSubtitle.split(" ");
-    const maxWidth = containerWidth - 20; // Account for padding
-    let currentLine = "";
-
-    words.forEach((word, wordIndex) => {
-      // Test if adding this word exceeds the width
-      tempElement.textContent = currentLine + (currentLine ? " " : "") + word;
-
-      if (tempElement.offsetWidth <= maxWidth) {
-        // Word fits in current line
-        currentLine += (currentLine ? " " : "") + word;
-      } else {
-        // Word doesn't fit, check if we need to wrap characters
-        if (currentLine) {
-          // Push current line if it exists
-          lines.push(currentLine);
-          currentLine = "";
-        }
-
-        // Handle long words that need character wrapping
-        if (word.length > 0) {
-          let currentWordPart = "";
-
-          // Split word into characters and build parts that fit
-          for (let i = 0; i < word.length; i++) {
-            tempElement.textContent = currentWordPart + word[i];
-
-            if (tempElement.offsetWidth <= maxWidth) {
-              // Character fits in current part
-              currentWordPart += word[i];
-            } else {
-              // Character doesn't fit, push current part and start new line
-              if (currentWordPart) {
-                lines.push(currentWordPart);
-                currentWordPart = "";
-              }
-              currentWordPart = word[i];
-            }
-          }
-
-          // Add any remaining characters
-          if (currentWordPart) {
-            currentLine = currentWordPart;
-          }
-        }
-      }
-    });
-
-    // Add the last line if it exists
-    if (currentLine) {
-      lines.push(currentLine);
-    }
-
-    document.body.removeChild(tempElement);
-    setTextLines(lines);
-  };
-
-  useEffect(() => {
-    wrapText();
-  }, [containerWidth, fontsize, currentSubtitle]);
 
   const handleStart = (e) => {
     if (e.target.classList.contains("resize-handle")) return;
@@ -108,75 +31,64 @@ const SubtitleText = ({
     setStartY(clientY);
     setOffsetY(position);
 
-    // Prevent default browser behavior
     e.preventDefault();
   };
 
   const handleResizeStart = (e, handle) => {
     const clientX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
     const clientY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
-         
+     
     setIsResizing(true);
     setStartX(clientX);
     setStartY(clientY);
-    setStartSize(containerWidth);
-    setActiveHandle(handle);
+    setInitialFontSize(fontsize);
 
     e.preventDefault();
   };
 
   const handleMove = (e) => {
-    if (!isDragging) return;
+    if (!isDragging && !isResizing) return;
 
-    const clientY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
-    const deltaY = clientY - startY;
-    const newPosition = offsetY + deltaY;
-    const maxY = videoHeight - (textRef.current?.offsetHeight || 0);
-    const boundedPosition = Math.max(0, Math.min(newPosition, maxY));
-
-    setPosition(boundedPosition);
-
-    e.preventDefault();
-  };
-
-  const handleResizeMove = (e) => {
-    if (!isResizing || !activeHandle) return;
-  
     const clientX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
     const clientY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
-    const deltaX = clientX - startX;
-    const deltaY = clientY - startY;
-  
-    if (activeHandle.type === "corner") {
-      // Simplified approach to increase/decrease font size
-      const adjustFactor = 0.2;
-      let newFontSize = fontsize + (deltaX + deltaY) * adjustFactor;
-      newFontSize = Math.max(12, Math.min(72, newFontSize));
-      setFontsize(newFontSize);
-    } else if (activeHandle.type === "side") {
-      let widthDelta = activeHandle.position.includes("left") ? -deltaX * 2 : deltaX * 2;
-      const minWidth = Math.min(200, videoWidth * 0.2);
-      const maxWidth = videoWidth - 40;
-      const newWidth = Math.max(minWidth, Math.min(maxWidth, startSize + widthDelta));
-      setContainerWidth(newWidth);
+
+    if (isDragging) {
+      const deltaY = clientY - startY;
+      const newPosition = offsetY + deltaY;
+      const maxY = videoHeight - (textRef.current?.offsetHeight || 0);
+      const boundedPosition = Math.max(0, Math.min(newPosition, maxY));
+
+      setPosition(boundedPosition);
     }
-  
+
+    if (isResizing) {
+      const deltaX = clientX - startX;
+      const deltaY = clientY - startY;
+      const diagonal = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+      const direction = deltaY > 0 ? 1 : -1;
+      
+      // Calculate new font size based on diagonal movement
+      // Adjust the division factor (20) to control resize sensitivity
+      const newFontSize = Math.max(12, initialFontSize + (diagonal * direction) /10);
+      console.log(newFontSize);
+      setFontsize(Math.min(newFontSize, 72)); // Set maximum font size to 72px
+    }
+
     e.preventDefault();
   };
 
   const handleEnd = () => {
     setIsDragging(false);
     setIsResizing(false);
-    setActiveHandle(null);
   };
+
   useEffect(() => {
-    if (isDragging) {
-      // Attach drag handler
+    if (isDragging || isResizing) {
       window.addEventListener("mousemove", handleMove);
       window.addEventListener("touchmove", handleMove, { passive: false });
       window.addEventListener("mouseup", handleEnd);
       window.addEventListener("touchend", handleEnd);
-  
+
       return () => {
         window.removeEventListener("mousemove", handleMove);
         window.removeEventListener("touchmove", handleMove);
@@ -184,24 +96,7 @@ const SubtitleText = ({
         window.removeEventListener("touchend", handleEnd);
       };
     }
-  }, [isDragging]);
-  
-  useEffect(() => {
-    if (isResizing) {
-      // Attach resize handler
-      window.addEventListener("mousemove", handleResizeMove);
-      window.addEventListener("touchmove", handleResizeMove, { passive: false });
-      window.addEventListener("mouseup", handleEnd);
-      window.addEventListener("touchend", handleEnd);
-  
-      return () => {
-        window.removeEventListener("mousemove", handleResizeMove);
-        window.removeEventListener("touchmove", handleResizeMove);
-        window.removeEventListener("mouseup", handleEnd);
-        window.removeEventListener("touchend", handleEnd);
-      };
-    }
-  }, [isResizing, activeHandle]);
+  }, [isDragging, isResizing]);
 
   return (
     <div
@@ -212,15 +107,13 @@ const SubtitleText = ({
         top: `${position}px`,
         left: "50%",
         transform: "translateX(-50%)",
-        width: `${containerWidth}px`,
         maxWidth: `${videoWidth - 40}px`,
         textAlign: "center",
         padding: "0 10px",
         fontSize: `${fontsize}px`,
-
         cursor: isDragging ? "grabbing" : "grab",
         userSelect: "none",
-        touchAction: "none", // Prevent browser touch actions
+        touchAction: "none",
         lineHeight: "1.2",
       }}
       onMouseDown={handleStart}
@@ -230,15 +123,12 @@ const SubtitleText = ({
         ref={contentRef}
         className="relative group border-2 border-transparent hover:border-[#8781FF]"
       >
-        {textLines.map((line, index) => (
-          <div
-            key={index}
-            //className="whitespace-pre-wrap"
-            style={{ ...style, color: selectedfontcolor || style.color }}
-          >
-            {line}
-          </div>
-        ))}
+        <div
+          className="whitespace-pre-wrap p-1"
+          style={{ ...style, color: selectedfontcolor || style.color , fontSize: `${fontsize}px`}}
+        >
+          {currentSubtitle}
+        </div>
 
         {[
           { position: "top-left", x: -1, y: -1, type: "corner" },

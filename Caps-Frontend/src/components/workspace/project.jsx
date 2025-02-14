@@ -342,7 +342,7 @@ const Project = ({}) => {
           <ComingSoonPopup showcommingsoonPopup={showcommingsoonPopup} setShowcommingsoonPopup={setShowcommingsoonPopup} />
         </div>
       )}
-      <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full md:p-0 p-2 bg-[#F7F7F7]">
+      <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full p-0  bg-[#F7F7F7]">
         <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
           {/* {renderDragDropArea()} */}
           {/* {renderSearchBar()} */}
