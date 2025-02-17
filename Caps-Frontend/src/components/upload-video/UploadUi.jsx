@@ -359,7 +359,7 @@ const UplooadUi = ({
                 </div>
               ))}
             </div>
-            <h1 className="font-bold">Subtitle Position</h1>
+            {/* <h1 className="font-bold">Subtitle Position</h1>
             <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
               {optionSubtitlePosition.map((item, index) => (
                 <div
@@ -374,7 +374,7 @@ const UplooadUi = ({
                   {item}
                 </div>
               ))}
-            </div>
+            </div> */}
             <Button
               name={"Proceed"}
               onClick={confirmUpload}
