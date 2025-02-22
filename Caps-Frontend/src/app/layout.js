@@ -174,6 +174,7 @@ export default function RootLayout({ children, pageProps }) {
     "/workspace/pricing",
     "/workspace/dashboard",
     "/workspace/referEarn",
+    "/workspace/p",
   ]; // Updated to /projects
   // console.log("router.pathname", pathname);
   const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
