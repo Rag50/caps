@@ -47,18 +47,16 @@ const PricingContainer = () => {
           </div>
         )} */}
         <div className="flex flex-col-reverse md:flex-row justify-center item-center gap-5 px-5 md:-mr-[180px]">
-          <div>
-            {
-              <PricingPlanTrialBussiness
-                plan={planData[0].plan}
-                price={planData[0].price}
-                delay={planData[0].delay}
-                features={planData[0].features}
-                isCreator={planData[0].isCreator}
-                isbuissness={true}
-              />
-            }
-          </div>
+          {!user && (
+            <PricingPlanTrialBussiness
+              plan={planData[0].plan}
+              price={planData[0].price}
+              delay={planData[0].delay}
+              features={planData[0].features}
+              isCreator={planData[0].isCreator}
+              isbuissness={true}
+            />
+          )}
           <div className="flex gap-2">
             <Plan plandata={planData} />
             <div className="hidden md:block mt-10">
@@ -99,17 +97,11 @@ const PricingContainer = () => {
       )}
 
       <div className="flex justify-center items-center place-items-end h-full mt-24 gap-5 text-sm font-light mb-5">
-        <Link
-          href={"/terms-and-conditions"}
-          className=" duration-300"
-        >
+        <Link href={"/terms-and-conditions"} className=" duration-300">
           Terms & Conditions
         </Link>
         <div className="h-[6px] w-[6px] rounded-full bg-[#727272]"></div>
-        <Link
-          href={"/privacy-and-policy"}
-          className=" duration-300"
-        >
+        <Link href={"/privacy-and-policy"} className=" duration-300">
           Privacy Policy
         </Link>
       </div>

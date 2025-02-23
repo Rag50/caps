@@ -228,6 +228,7 @@ const Project = ({}) => {
         <h2 className="text-xl font-semibold mb-2 text-left">Latest Edits</h2>
 
         <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7]">
+
           {showSkeleton ? (
             renderSkeletons(5)
           ) : videos.length === 0 ? (
@@ -235,6 +236,7 @@ const Project = ({}) => {
               <div className="w-full h-full rounded-lg" />
             </div>
           ) : (
+            
             renderVideos(videos)
           )}
         </div>

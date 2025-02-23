@@ -39,7 +39,7 @@ const UplooadUi = ({
   selectedLanguage,
   showUploadError,
   setTextPosition,
-  textPosition
+  textPosition,
 }) => {
   const { theme } = useTheme();
 
@@ -99,23 +99,23 @@ const UplooadUi = ({
   const checkLimit = (event) => {
     const file = event.target.files[0];
     if (!file) return;
-  
+
     const videoElement = document.createElement("video");
     const url = URL.createObjectURL(file);
     videoElement.src = url;
-  
+
     videoElement.onloadedmetadata = () => {
       const { duration, videoWidth, videoHeight } = videoElement;
       URL.revokeObjectURL(url); // Free memory
-  
+
       console.log(`Video duration: ${duration} seconds`);
       console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
-  
+
       const nonLoggedInLimit = 180; // 3 minutes in seconds
-  
+
       if (loggedIn) {
         const allowedDuration = userData.videomins * 60;
-  
+
         if (duration <= allowedDuration) {
           if (duration <= nonLoggedInLimit) {
             handleFileChange(event);
@@ -124,7 +124,9 @@ const UplooadUi = ({
             handleLimitExceeded(event);
           }
         } else {
-          userData.usertype === "premium" ? setIsLimitExceeded(true) : setgetPremium(true);
+          userData.usertype === "premium"
+            ? setIsLimitExceeded(true)
+            : setgetPremium(true);
         }
       } else {
         if (duration <= nonLoggedInLimit) {
@@ -135,12 +137,11 @@ const UplooadUi = ({
       }
     };
   };
-  
+
   const handleLimitExceeded = (event) => {
     event.target.value = "";
     toast.custom(<ErrorToast />);
   };
-  
 
   const handleOptionSubtitleLength = (item) => {
     setstyleoption(item);
@@ -302,7 +303,7 @@ const UplooadUi = ({
                 }}
               />
               {showLanguage && (
-                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] md:overflow-y-hidden scrollbar-hidden overflow-y-auto">
+                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] scrollbar-hidden overflow-y-auto">
                   {language.map((lang) => (
                     <div
                       key={lang.value}
@@ -597,6 +598,12 @@ const UplooadUi = ({
               </label>
             </div>
           </>
+        )}
+        {!user && (
+          <Link href={"/login"}
+          className="bg-[#F7F7F7] p-4 rounded-[32px] border border-[#F0F0F0] text-[14px] font-bold">
+            Login to get more minutes
+          </Link>
         )}
         <style jsx>{`
           .upload-button {

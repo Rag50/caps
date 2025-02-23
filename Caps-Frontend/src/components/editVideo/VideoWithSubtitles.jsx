@@ -182,7 +182,7 @@ const VideoWithSubtitles = ({
 
       {/* Subtitle Overlay */}
       <SubtitleText
-        style={style}
+       // style={style}
         position={position}
         setPosition={setPosition}
         fontsize={fontsize}
@@ -193,6 +193,7 @@ const VideoWithSubtitles = ({
         videoHeight={height}
         videoWidth={width}
         setYPosition={setYPosition}
+        isPlaying={isPlaying}
       />
 
       {/* Popup */}
