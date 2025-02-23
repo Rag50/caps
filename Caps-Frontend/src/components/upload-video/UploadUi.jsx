@@ -303,7 +303,7 @@ const UplooadUi = ({
                 }}
               />
               {showLanguage && (
-                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] md:overflow-y-hidden scrollbar-hidden overflow-y-auto">
+                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] scrollbar-hidden overflow-y-auto">
                   {language.map((lang) => (
                     <div
                       key={lang.value}
