@@ -12,6 +12,7 @@ const SubtitleText = ({
   videoWidth,
   setFontsize,
   setYPosition,
+  isPlaying
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -21,6 +22,17 @@ const SubtitleText = ({
   const [initialFontSize, setInitialFontSize] = useState(fontsize);
   const textRef = useRef(null);
   const contentRef = useRef(null);
+  const [highlightIndex, setHighlightIndex] = useState(0);
+  const words = currentSubtitle.split(" ");
+  useEffect(() => {
+    if (isPlaying) {
+      const interval = setInterval(() => {
+        setHighlightIndex((prevIndex) => (prevIndex + 1) % words.length);
+      }, 500); // Change the interval time as needed
+
+      return () => clearInterval(interval);
+    }
+  }, [isPlaying, words.length]);
 
   const handleStart = (e) => {
     if (e.target.classList.contains("resize-handle")) return;
@@ -127,6 +139,18 @@ const SubtitleText = ({
           className="whitespace-pre-wrap p-1"
           style={{ ...style, color: selectedfontcolor || style.color , fontSize: `${fontsize}px`}}
         >
+          {/* {words.map((word, index) => (
+            <span
+              key={index}
+              style={{
+                backgroundColor:
+                  index === highlightIndex ? "yellow" : "transparent",
+              }}
+              
+            >
+              {word}{" "}
+            </span>
+          ))} */}
           {currentSubtitle}
         </div>
 

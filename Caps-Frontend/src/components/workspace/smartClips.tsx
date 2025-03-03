@@ -16,7 +16,7 @@ const MagicClips = ({}) => {
   return (
     <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full p-0  bg-[#F7F7F7]">
       <div className="flex flex-col md:items-start gap-4 w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
-        <Link href={"/workspace/projects"} className=" gap-3 ">
+        <Link href={"/workspace/projects"} className="bg-white gap-3 ">
           <h1 className="flex border border-[#E9E9E9] gap-2 p-2 items-center justify-center rounded-[6px] ">
             <ArrowLeft className="w-4 h-4" />
             <div className="text-[#00000066]">Back</div>
@@ -35,36 +35,51 @@ const MagicClips = ({}) => {
               <h1 className="font-bold md:text-[20px]  text-[16px] ">
                 When Your Friend is Good at Everything...
               </h1>
-              <h2 className="font-normal md:text-[16px]  text-[12px] ">
+              <h2 className="font-normal md:text-[16px]  text-[12px] text-[#808080]">
                 CapsAl selected and auto-framed 4 clips which will go viral
               </h2>
             </div>
           </div>
-          <div className="flex items-center justify-center gap-4">
-            <div className="p-2 flex flex-col md:w-32 w-24 items-center bg-white">
-              <div>Engagement</div>
-              <div className="font-bold text-[20px]">9/10</div>
+          <div className="flex items-center justify-center gap-4  text-left">
+            <div className="p-2 flex flex-col md:w-32 w-24 items-start bg-white rounded-[10px] pl-5">
+              <div className="text-[#808080]">Engagement</div>
+              <div className="font-bold text-[20px] text-[#FF1D8A]">9/10</div>
             </div>
-            <div className="p-2 flex flex-col   md:w-32 w-24 items-center bg-white">
-              <div>Hook</div>
-              <div className="font-bold text-[20px]">7/10</div>
+            <div className="p-2 flex flex-col   md:w-32 w-24 items-start bg-white rounded-[10px] pl-5">
+              <div className="text-[#808080]">Hook</div>
+              <div className="font-bold text-[20px] text-[#FF1D8A] ">7/10</div>
             </div>
-            <div className="p-2 flex flex-col   md:w-32 w-24 items-center bg-white">
-              <div>Interest</div>
-              <div className="font-bold text-[20px]">9/10</div>
+            <div className="p-2 flex flex-col   md:w-32 w-24 items-start bg-white rounded-[10px] pl-5">
+              <div className="text-[#808080]">Interest</div>
+              <div className="font-bold text-[20px] text-[#FF1D8A] ">9/10</div>
             </div>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 w-full md:gap-24 h-full bg-[#F7F7F7] mt-5 ">
           {[...Array(4)].map((_, index) => (
             <div key={index}>
-              <Image
-                src="https://capsaistore.blob.core.windows.net/capsaiassets/images/ss.png"
-                alt=""
-                height={300}
-                width={200}
-                className="w-[160px] md:w-[205px] h-[195px] md:h-[320px] rounded-[8px]"
-              />
+              <div className="relative group">
+                <Image
+                  src="https://capsaistore.blob.core.windows.net/capsaiassets/images/ss.png"
+                  alt=""
+                  height={300}
+                  width={200}
+                  className="w-[160px] md:w-full h-[195px] md:h-[320px] rounded-[8px]"
+                />
+                <button
+                  onClick={() => setRename(!Rename)}
+                  className="hidden group-hover:flex items-center justify-center absolute top-1/2 left-[40%]  bg-white p-2 rounded-full"
+                >
+                  <Image
+                    alt="edit icon"
+                    src={
+                      "https://capsaistore.blob.core.windows.net/capsaiassets/icons/editIcon.png"
+                    }
+                    width={24}
+                    height={24}
+                  />
+                </button>
+              </div>
               <div className="flex mt-[8px] flex-col">
                 <div className="flex flex-row justify-between items-center">
                   <div className="text-gray-800 dark:text-white text-[14px]">
@@ -77,7 +92,6 @@ const MagicClips = ({}) => {
                     >
                       <Image src={doticon} alt="dot icon" className="" />
                     </button>
-
                     {isOpen && (
                       <div className="absolute right-4 mt-3 w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
                         <div className="p-[10px] flex flex-col gap-[6px]">

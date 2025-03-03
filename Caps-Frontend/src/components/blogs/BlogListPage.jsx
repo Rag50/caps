@@ -6,19 +6,30 @@ import client from "../../sanity";
 import Link from "next/link";
 import Image from "next/image";
 import { urlFor } from "../../imageUrlBuilder";
-import BlockContent from "@sanity/block-content-to-react"; // Import BlockContent
 
 const BlogListPage = () => {
   const [blogs, setBlogs] = useState([]);
   const [tabname, settabname] = useState(tabs[0].name);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   useEffect(() => {
     const fetchBlogs = async () => {
-      const query = `*[_type == "Fetures"]{_id, title, slug, publishedAt,titleImage}`;
       try {
+        // Fixed the query by removing the extra space in "post "
+        const query = `*[_type == "post"]{_id, title, slug, publishedAt, image}`;
+
+        if (!client || typeof client.fetch !== "function") {
+          throw new Error("Sanity client is not properly initialized");
+        }
+
         const result = await client.fetch(query);
         setBlogs(result);
+        setLoading(false);
       } catch (error) {
         console.error("Error fetching blogs:", error);
+        setError(error.message);
+        setLoading(false);
       }
     };
 
@@ -33,7 +44,7 @@ const BlogListPage = () => {
       >
         Learn to Create Captivating Content
       </div>
-      <div className="flex gap-2 p-4 overflow-x-auto">
+      {/* <div className="flex gap-2 p-4 overflow-x-auto">
         {tabs.map((tab) => (
           <div
             key={tab.name}
@@ -47,7 +58,7 @@ const BlogListPage = () => {
             {tab.name}
           </div>
         ))}
-      </div>
+      </div> */}
 
       <div className="">
         {blogs.map((blog) => (
@@ -59,9 +70,9 @@ const BlogListPage = () => {
               href={`/blog/${blog.slug.current}`}
               className="w-[372px] h-[302px]"
             >
-              {blog.titleImage && (
+              {blog.image && (
                 <Image
-                  src={urlFor(blog.titleImage).url()}
+                  src={urlFor(blog.image).url()}
                   alt={blog.title}
                   className="w-full h-auto"
                   width={350}
@@ -95,34 +106,3 @@ const tabs = [
   { name: "Ai tools", href: "/ai-tools" },
   { name: "Podcast", href: "/podcast" },
 ];
-{
-  /* <div className="justify-start items-start">
-<h1>Blog List</h1>
-<div className="flex gap-2">
-  {blogs.map((blog) => (
-    <div
-      key={blog._id}
-      className="relative border p-2 rounded-lg w-[350px] overflow-hidden"
-    >
-      <Link href={`/blog/${blog.slug.current}`}>
-        {blog.image && (
-          <Image
-            src={urlFor(blog.image).url()}
-            alt={blog.title}
-            className="w-full h-auto"
-            width={350}
-            height={200}
-          />
-        )}
-        <h2 className="text-[25px]">{blog.title}</h2>
-        <p className="text-[16px]">
-          Published on: {new Date(blog.publishedAt).toLocaleDateString()}
-        </p>
-         <div className="absolute inset-0 bg-black bg-opacity-75 text-white flex items-center justify-center opacity-0 transition-opacity duration-300 hover:opacity-100">
-          <div className="p-4">
-            <BlockContent blocks={blog.body} />{" "}
-           
-          </div>
-        </div> 
-      </Link> */
-}
