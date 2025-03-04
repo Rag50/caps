@@ -9,6 +9,7 @@ import Link from "next/link";
 import RelatedPosts from "../ui/relatedposts";
 const BlogContentPage = ({ slug }) => {
   const [blog, setBlog] = useState(null);
+  const [blogs, setBlogs] = useState([]);
   useEffect(() => {
     if (slug) {
       const fetchBlog = async () => {
@@ -24,29 +25,28 @@ const BlogContentPage = ({ slug }) => {
       fetchBlog();
     }
   }, [slug]);
-  console.log(blog);
-  // const components = {
-  //   block: {
-  //     h1: ({ children }) => (
-  //       <h1 className="text-[36px] font-bold mb-5">{children}</h1>
-  //     ),
-  //     h2: ({ children }) => (
-  //       <h2 className="text-[32px] font-semibold mb-4">{children}</h2>
-  //     ),
-  //     h3: ({ children }) => (
-  //       <h3 className="text-xl font-medium mb-3">{children}</h3>
-  //     ),
-  //     normal: ({ children }) => <p className="text-[18px] mb-3">{children}</p>,
-  //   },
-  //   list: {
-  //     bullet: ({ children }) => (
-  //       <ul className="list-disc pl-5 mb-2">{children}</ul>
-  //     ),
-  //   },
-  //   listItem: {
-  //     bullet: ({ children }) => <li className="mb-1">{children}</li>,
-  //   },
-  // };
+
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        // Fixed the query by removing the extra space in "post "
+        const query = `*[_type == "post"]{_id, title, slug, publishedAt, image}`;
+
+        if (!client || typeof client.fetch !== "function") {
+          throw new Error("Sanity client is not properly initialized");
+        }
+
+        const result = await client.fetch(query);
+        console.log(result);
+        setBlogs(result);
+      } catch (error) {
+        console.error("Error fetching blogs:", error);
+      }
+    };
+
+    fetchBlogs();
+  }, []);
+ console.log(blog)
   const components = {
     types: {
       image: ({ value }) => {
@@ -111,9 +111,16 @@ const BlogContentPage = ({ slug }) => {
     },
   };
 
-  if (!blog) return <div>Loading...</div>;
+  if (!blog)
+    return (
+      <div>
+        <div className="flex justify-center items-center h-screen w-full">
+          <div className="animate-spin rounded-full h-24 w-24 border-t-2 border-b-2 border-[#303030]"></div>
+        </div>
+      </div>
+    );
   return (
-    <article className="flex flex-col items-center w-full px-4 md:px-[125px] mt-20 gap-8">
+    <article className="flex flex-col items-start w-full px-4 md:px-[125px] mt-20 gap-8">
       <div className="w-full gap-4 md:gap-0 flex flex-col md:flex-row items-center justify-between">
         <div className="w-full md:w-1/2">
           <h1
@@ -132,17 +139,65 @@ const BlogContentPage = ({ slug }) => {
             src={urlFor(blog.image).url()} // Use the URL builder here
             alt={blog.title}
             // layout="responsive"
-            width={50}
-            height={50}
+            width={250}
+            height={250}
             className="w-full md:w-1/2"
           />
         )}
       </div>
       <div className="flex md:flex-row flex-col w-full gap-0 md:gap-20 mt-0 md:mt-[64px]">
-        <div className="w-full md:w-2/3">
-          <PortableText value={blog.body} components={components} />
+     
+
+<div className="w-full md:w-2/3">
+  {blog.body && (
+    <>
+      {/* For mobile: Split the content and insert banner in the middle */}
+      <div className="md:hidden">
+        {blog.body.slice(0, Math.ceil(blog.body.length / 2)).map((item, index) => (
+          <PortableText key={index} value={[item]} components={components} />
+        ))}
+        
+        {/* Promotional banner for mobile (in-content) */}
+        <div className="w-full bg-[#007BFF] h-fit flex flex-col p-6 items-center justify-start text-white text-center gap-3 rounded-[20px] my-8">
+          <h1
+            className="text-[24px]"
+            style={{ fontFamily: "Anton, sans-serif" }}
+          >
+            Subtitle Your Videos in Just 10 Seconds
+          </h1>
+          <h2 className="text-sm">Say goodbye to complex editing</h2>
+          <Link
+            href={"/upload-video"}
+            className="bg-white px-5 py-1.5 text-black rounded-[10px] font-semibold mt-4"
+          >
+            Get started
+          </Link>
+          <Image
+            src={
+              "https://capsaistore.blob.core.windows.net/capsaiassets/blog/blogCTAImage.png"
+            }
+            alt="blog capsai"
+            width={120}
+            height={120}
+            className="w-full h-full mt-4"
+          />
         </div>
-        <div className="w-full md:w-1/3 bg-[#007BFF] h-fit flex flex-col p-10 items-center justify-start text-white text-center gap-4 rounded-[20px]">
+        
+        {/* Second half of content */}
+        {blog.body.slice(Math.ceil(blog.body.length / 2)).map((item, index) => (
+          <PortableText key={`second-${index}`} value={[item]} components={components} />
+        ))}
+      </div>
+      
+      {/* For desktop: Show full content without interruption */}
+      <div className="hidden md:block">
+        <PortableText value={blog.body} components={components} />
+      </div>
+    </>
+  )}
+</div>
+        {/* promotional banner */}
+        <div className="hidden md:block w-full md:w-1/3 bg-[#007BFF] h-fit  flex-col p-10 items-center justify-start text-white text-center gap-4 rounded-[20px]">
           <h1
             className="text-[32px]"
             style={{ fontFamily: "Anton, sans-serif" }}
@@ -167,7 +222,9 @@ const BlogContentPage = ({ slug }) => {
           />
         </div>
       </div>
-      {/* <div> <RelatedPosts blogs={blogs} blogId={blog._id} /> </div> */}
+      <div className="items-center w-full ">
+        <RelatedPosts blogs={blogs} blogId={blog._id} />{" "}
+      </div>
     </article>
   );
 };
