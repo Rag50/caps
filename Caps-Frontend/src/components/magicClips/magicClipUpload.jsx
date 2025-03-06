@@ -1,89 +1,470 @@
+"use client";
+
 import Image from "next/image";
+import React, { useState } from "react";
+import { IoClose } from "react-icons/io5";
+import Inflag from "../../assets/Ind.png";
+import Usflag from "../../assets/Usflag.png";
+import Link from "next/link";
+import LottieAnimation from "../common/LottieAnimation";
+import Lottie from "react-lottie";
+import animationData from "../../assets/exportanimation.json";
+import { IoIosArrowDown } from "react-icons/io";
 import videoIcon from "../../assets/video/video-icon-black.png"; ///video/video-icon-black.png
 const MagicClipUpload = ({}) => {
+  const [video, setVideo] = useState(null);
+  const [showVideo, setShowVideo] = useState(false);
+  const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
+  const [file, setFile] = useState(null);
+  const [videoPreview, setVideoPreview] = useState(null);
+  const [isLimitExceeded, setIsLimitExceeded] = useState(false);
+  const [getPremium, setgetPremium] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [userData, setUserData] = useState(null);
+  const [videoWidth, setVideoWidth] = useState(0);
+  const [videoHeight, setVideoHeight] = useState(0);
+  const [showLanguage, setShowLanguage] = useState(false);
+  const [selectedLanguage, setselectedLanguage] = useState("Hinglish");
+  const [selectedDuration, setSelectedDuration] = useState("Auto");
+  const handleUpload = async (file) => {
+    if (!file) return;
+    setShowVideo(true);
+    setShowConfirmationDialog(true);
+  };
+  const handleFileChange = (e) => {
+    const uploadedFile = e.target.files[0];
+    setFile(uploadedFile);
+    const videoObject = URL.createObjectURL(uploadedFile);
+    setVideoPreview(videoObject);
+    sessionStorage.setItem("video", videoObject);
+    handleUpload(uploadedFile);
+  };
+
+  const checkLimit = (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const videoElement = document.createElement("video");
+    const url = URL.createObjectURL(file);
+    videoElement.src = url;
+
+    videoElement.onloadedmetadata = () => {
+      const { duration, videoWidth, videoHeight } = videoElement;
+      URL.revokeObjectURL(url); // Free memory
+
+      console.log(`Video duration: ${duration} seconds`);
+      console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
+
+      const nonLoggedInLimit = 180; // 3 minutes in seconds
+
+      if (loggedIn) {
+        const allowedDuration = userData.videomins * 60;
+
+        if (duration <= allowedDuration) {
+          if (duration <= nonLoggedInLimit) {
+            handleFileChange(event);
+            setIsLimitExceeded(false);
+          } else {
+            handleLimitExceeded(event);
+          }
+        } else {
+          userData.usertype === "premium"
+            ? setIsLimitExceeded(true)
+            : setgetPremium(true);
+        }
+      } else {
+        if (duration <= nonLoggedInLimit) {
+          handleFileChange(event);
+        } else {
+          handleLimitExceeded(event);
+        }
+      }
+    };
+  };
   return (
-    <div className="flex flex-col  items-center mt-20 ">
-      <div className="w-[600px]">
-        <div className="text-center space-y-3 px-3 ">
-          <h1
-            className="font-semibold text-3xl"
-            style={{ fontFamily: "Anton, sans-serif" }}
-          >
-            CREATE AI CLIPS
-          </h1>
-          <p className=" dark:text-[#9898A8]">
-            Turn longer videos into perfect Shorts, Reels, or Tiktoks
-          </p>
-        </div>
-        <div className=" w-full mt-12">
-          <div className="flex w-full items-center justify-between p-2 bg-[#F7F7F7] border-[#F0F0F0] ">
-            <div className="flex gap-2 w-full items-center">
-              <Image
-                src={
-                  "https://capsaistore.blob.core.windows.net/capsaiassets/icons/ytIcon.png"
-                }
-                width={28}
-                height={28}
-              />
-              <input
-                placeholder="Drop or Youtube Link "
-                className=" bg-[#F7F7F7] w-full focus:outline-none"
-              />
-            </div>
-            <div className="p-2 bg-black text-white rounded-md w-24">
-              Get Clips
-            </div>
-          </div>
-        </div>
-        <div className=" w-full mt-12">
-          <input
-            type="file"
-            accept="video/mp4,video/mov"
-            //onChange={checklimit}
-            style={{ display: "none" }}
-            id="video-upload"
-          />
-          <label htmlFor="video-upload" className="w-full cursor-pointer">
-            <div
-              className={`flex justify-center rounded-lg border ${"border-dashed border-gray-900/25"} px-3 sm:px-6 py-8 bg-slate-50 dark:bg-[#1D1C20] w-full sm:m-0 m-5 mobile-only-styles`}
-              // style={(theme === "dark") ? { border: "3.06px solid", borderImageSource: "linear-gradient(180deg, #343236 0%, #38343F 100%)" } : {}}
+    <div className="flex flex-col  items-center mt-20">
+      {!showVideo ? (
+        <div className="w-full md:w-[600px] md:p-0 p-2 ">
+          <div className="text-center space-y-3 px-3 ">
+            <h1
+              className=" text-3xl"
+              style={{ fontFamily: "Anton, sans-serif" }}
             >
-              <div className="text-center  flex flex-col items-center">
-                <div className="mt-4 flex leading-6 text-gray-800 dark:text-white font-semibold text-lg sm:text-xl">
-                  <label htmlFor="video-upload">
-                    <div className="flex items-center justify-center">
-                      <Image src={videoIcon} className="w-12" alt="video" />
-                    </div>
-                    <p className="mt-3">
-                      Drag and drop video or{" "}
-                      <span className="browse">browse</span>
-                    </p>
-                  </label>
-                </div>
-                <p className="md:text-4 text-[14px] mt-1 md:px-14 text-gray-600 dark:text-[#9898A8]">
-                  Upload a long form video via locally stored
-                </p>
-                <div
-                  className="mt-4 md:mt-2 dark:bg-[#29292B]"
-                  style={{
-                    display: "inline",
-                    padding: "10px",
-                    justifyContent: "center",
-                    borderRadius: "6px",
-                    border: "1px solid #DCDFE5",
-                    width: "108px",
-                    marginInline: "10px",
-                  }}
-                >
-                  Select
-                </div>
+              CREATE AI CLIPS
+            </h1>
+            <p className=" dark:text-[#9898A8]">
+              Turn longer videos into perfect Shorts, Reels, or Tiktoks
+            </p>
+          </div>
+          <div className=" w-full mt-12">
+            <div className="flex w-full items-center rounded-[10px] border border-[#F0F0F0] justify-between px-3 py-2 bg-[#F7F7F7] ">
+              <div className="flex gap-2  items-center">
+                <Image
+                  src={
+                    "https://capsaistore.blob.core.windows.net/capsaiassets/icons/ytIcon.png"
+                  }
+                  width={28}
+                  height={28}
+                />
+                <input
+                  placeholder="Drop a YouTube link"
+                  className=" bg-[#F7F7F7] w-full focus:outline-none"
+                />
+              </div>
+              <div className="px-3 py-2 bg-black font-bold text-white rounded-md">
+                Get Clips
               </div>
             </div>
-          </label>
+          </div>
+          <div className=" w-full mt-12">
+            <input
+              type="file"
+              accept="video/mp4,video/mov"
+              onChange={checkLimit}
+              style={{ display: "none" }}
+              id="video-upload"
+            />
+            <label htmlFor="video-upload" className="w-full cursor-pointer">
+              <div
+                className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-8 bg-slate-50 dark:bg-[#1D1C20] w-full`}
+              >
+                <div className="text-center  flex flex-col items-center">
+                  <div className="mt-4 flex leading-6 text-gray-800 dark:text-white font-semibold text-lg sm:text-xl">
+                    <label htmlFor="video-upload">
+                      <div className="flex items-center justify-center">
+                        <Image src={videoIcon} className="w-12" alt="video" />
+                      </div>
+                      <p className="mt-3">
+                        Drag and drop video or{" "}
+                        <span className="browse">browse</span>
+                      </p>
+                    </label>
+                  </div>
+                  <p className="md:text-4 text-[14px] mt-1 md:px-14 text-gray-600 dark:text-[#9898A8]">
+                    Upload a long form video via locally stored
+                  </p>
+                  <div
+                    className="mt-4 md:mt-2 dark:bg-[#29292B]"
+                    style={{
+                      display: "inline",
+                      padding: "10px",
+                      justifyContent: "center",
+                      borderRadius: "6px",
+                      border: "1px solid #DCDFE5",
+                      width: "108px",
+                      marginInline: "10px",
+                    }}
+                  >
+                    Select
+                  </div>
+                </div>
+              </div>
+            </label>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div>
+          <div className="flex flex-col gap-4 items-start text-center justify-center w-full md:w-[400px] md:p-0 p-4">
+            <div className="text-center space-y-2 px-3 ">
+              {" "}
+              <div
+                className="md:text-[28px] text-[24px]"
+                style={{ fontFamily: "Anton, sans-serif" }}
+              >
+                CUSTOMIZE CLIPS{" "}
+              </div>
+              <div className="md:text-[18px] text-[14px]">
+                Choose your caption style and clip length while your video is
+                processed.
+              </div>
+            </div>
+            <div className="relative flex items-center justify-center bg-[#F0F0F0]  w-full rounded-[10px]">
+              <video
+                className="object-cover"
+                style={{
+                  width: videoWidth,
+                  height: videoHeight,
+                }}
+                onLoadedMetadata={(e) => {
+                  const video = e.target;
+                  const ratio = video.videoWidth / video.videoHeight;
+                  if (ratio === 9 / 16) {
+                    setVideoWidth(108);
+                    setVideoHeight(152);
+                  } else if (ratio === 16 / 9) {
+                    setVideoWidth(152);
+                    setVideoHeight(108);
+                  } else {
+                    // Default size
+                    setVideoWidth(108);
+                    setVideoHeight(108);
+                  }
+                }}
+              >
+                <source src={videoPreview} type="video/mp4" />
+                Your browser does not support the video tag .
+              </video>
+              <Link
+                className="absolute top-1 right-1 bg-white rounded-[6px] p-2 border-[#F7F7F7]"
+                // onClick={() => reloadPage()}
+                href={"/upload-video"}
+              >
+                <IoClose />
+              </Link>
+            </div>
+
+            <h1 className="font-bold">Choose Language</h1>
+
+            <div
+              className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
+              onClick={() => setShowLanguage(!showLanguage)}
+            >
+              <div className="p-2 flex items-center gap-2 font-bold ">
+                {language.find((lang) => lang.value === selectedLanguage)
+                  ?.img && (
+                  <Image
+                    src={
+                      language.find((lang) => lang.value === selectedLanguage)
+                        .img
+                    }
+                    className="w-6 h-6"
+                    alt={selectedLanguage}
+                  />
+                )}
+                {language.find((lang) => lang.value === selectedLanguage)
+                  ?.lottie && (
+                  <Lottie
+                    options={{ loop: true, autoplay: true, animationData }}
+                    height={24}
+                    width={24}
+                    className="w-6 h-6"
+                  />
+                )}
+                {
+                  language.find((lang) => lang.value === selectedLanguage)
+                    ?.label
+                }
+              </div>
+              <IoIosArrowDown
+                style={{
+                  transform: showLanguage ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.3s",
+                }}
+              />
+              {showLanguage && (
+                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] scrollbar-hidden overflow-y-auto">
+                  {language.map((lang) => (
+                    <div
+                      key={lang.value}
+                      onClick={() => setselectedLanguage(lang.value)}
+                      className={`font-bold flex items-center gap-2 p-2 bg-[#F0F0F0] rounded-[10px]
+                          ${
+                            lang.value === selectedLanguage
+                              ? "border-2 border-black"
+                              : "border border-[#F7F7F7]"
+                          }`}
+                    >
+                      {lang.lottie && (
+                        <div className="w-6 h-6">
+                          <Lottie
+                            options={{
+                              loop: true,
+                              autoplay: true,
+                              animationData,
+                            }}
+                            height={24}
+                            width={24}
+                            className="w-6 h-6"
+                          />
+                        </div>
+                      )}
+                      {lang.img && (
+                        <Image
+                          src={lang.img}
+                          className="w-6 h-6"
+                          alt={lang.label}
+                        />
+                      )}
+
+                      {lang.label}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <h1 className="font-bold">Max clip length</h1>
+            <div className="w-full flex justify-between p-2 bg-[#F0F0F0] rounded-[10px]">
+              {["Auto", "15s", "30s", "45s", "60s"].map((duration) => (
+                <div
+                  key={duration}
+                  onClick={() => setSelectedDuration(duration)}
+                  className={`cursor-pointer  px-4 py-2 rounded-[8px] ${
+                    selectedDuration === duration
+                      ? "bg-white  border-2 border-[#007BFF] text-[#007BFF] font-semibold"
+                      : "text-black opacity-50 hover:bg-white/50"
+                  }`}
+                >
+                  {duration}
+                </div>
+              ))}
+            </div>
+            <div className="bg-black font-bold rounded-full text-center mt-[5px] p-3 w-full text-white">
+              Generate AI Shorts
+            </div>
+            {/* {showConfirmationDialog && (
+              <>
+                
+                <div className="overlay-container">
+                  <div className="overlay"></div>
+                  <div className="confirmation-dialog  gap-1 px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]  items-end">
+                    <div
+                      className="bg-[#F4F4F4] p-1 rounded-[6px] absolute top-2 right-2 cursor-pointer "
+                      onClick={() => reloadPage()}
+                    >
+                      {" "}
+                      <Close className="" />
+                    </div>
+                    <form
+                      onSubmit={confirmUpload}
+                      className="flex flex-col gap-1 rounded-xl py-2 px-1 mt-2"
+                    >
+                      <div className="w-full mb-[10px]">
+                        <h1 className="text-[#5A5961] dark:text-[#9898A8]">
+                          Select Language
+                        </h1>
+                      </div>
+
+                      <div className="flex flex-col h-[300px]">
+                        <RadioPositionEnd onRadioChange={handleRadioChange} />
+                      </div>
+
+                      <div className=" w-full mt-2">
+                        <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
+                          Subtitle Length
+                        </h1>
+                      </div>
+                      <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-full  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
+                        {optionSubtitle.map((item, index) => (
+                          <div
+                            key={index}
+                            onClick={() => handleOptionSubtitleLength(item)}
+                            className={`rounded-full justify-evenly py-2 items-start ${
+                              item === styleoption
+                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-8 rounded-full font-bold text-stone-900 dark:text-white"
+                                : "font-medium  px-8 text-[#5A5961] dark:text-[#9898A8]"
+                            }`}
+                          >
+                            {item}
+                          </div>
+                        ))}
+                      </div>
+                      <hr class="border-t border-[#E6E6E6] " />
+                      <div className="mt-2">
+                        <Button
+                          name={"Proceed"}
+                          onClick={confirmUpload}
+                          wfull={true}
+                          buttonColor={
+                            theme === "dark"
+                              ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                              : "bg-black"
+                          }
+                        />
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </>
+            )}
+             
+            {!showUploadError && showProgressDialog && (
+              <>
+                <div className="overlay-container">
+                  <div className="overlay"></div>
+                  <div className="loader-dialog absolute top-20 w-full h-full flex items-center justify-center">
+                    <div className=" flex flex-col items-center">
+                      <div className="absolute inset-0 dark:bg-[#1D1C20] flex items-center justify-center">
+                        <LottieAnimation />
+                      </div>
+                      {isCounting ? (
+                        <p
+                          className="relative"
+                          style={{
+                            fontFamily: "Gilroy",
+                            fontSize: "32px",
+                            fontWeight: 600,
+                            lineHeight: "58.08px",
+                            textAlign: "center",
+                          }}
+                        >
+                          {count}
+                        </p>
+                      ) : (
+                        <>
+                          <p
+                            className="relative"
+                            style={{
+                              fontFamily: "Gilroy",
+                              fontSize: "32px",
+                              fontWeight: 600,
+                              lineHeight: "58.08px",
+                              textAlign: "center",
+                            }}
+                          >
+                            {" "}
+                            90 %
+                          </p>
+                          <p
+                            className="relative"
+                            style={{
+                              fontFamily: "Gilroy",
+                              fontSize: "14px",
+                              fontWeight: 500,
+                              lineHeight: "58.08px",
+                              textAlign: "center",
+                            }}
+                          >
+                            Almost there...
+                          </p>
+                        </>
+                      )}
+                      {isCounting && (
+                        <p
+                          className="relative"
+                          style={{
+                            fontFamily: "Gilroy",
+                            fontSize: "14px",
+                            fontWeight: 500,
+                            lineHeight: "58.08px",
+                            textAlign: "center",
+                          }}
+                        >
+                          Uploading... Please wait.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}*/}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
 export default MagicClipUpload;
+export const language = [
+  { value: "Hinglish", label: "Hinglish", lottie: true },
+  { value: "English", label: "English", img: Usflag },
+  { value: "Hindi", label: "Hindi", img: Inflag },
+  { value: "Bengali", label: "🐅 Bengali" },
+  { value: "Telugu", label: "🛕 Telugu" },
+  { value: "Marathi", label: "🚩 Marathi" },
+  { value: "Tamil", label: "🌴 Tamil" },
+  { value: "Urdu", label: "🕌 Urdu" },
+  { value: "Gujarati", label: "🦁 Gujarati" },
+  { value: "Kannada", label: "🐘 Kannada" },
+  { value: "Punjabi", label: "🌻 Punjabi" },
+];

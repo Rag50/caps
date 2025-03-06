@@ -599,9 +599,9 @@ const UplooadUi = ({
             </div>
           </>
         )}
-        {!user && (
+        {user && (
           <Link href={"/login"}
-          className="bg-[#F7F7F7] p-4 rounded-[32px] border border-[#F0F0F0] text-[14px] font-bold">
+          className="bg-black p-4 rounded-[32px] text-white border  text-[14px] font-bold">
             Login to get more minutes
           </Link>
         )}

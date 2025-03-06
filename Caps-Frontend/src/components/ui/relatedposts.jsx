@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { urlFor } from "../../imageUrlBuilder";
+import BlogCard from "./blogCard";
 
 const RelatedPosts = ({ blogs, blogId }) => {
   const scrollContainerRef = useRef(null);
@@ -61,7 +62,7 @@ const RelatedPosts = ({ blogs, blogId }) => {
           Related Posts
         </div>
         <Link
-          href={"/auto-subtitle-generator"}
+          href={"/blog"}
           className="underline text-[14px] md:text-[18px]"
         >
           View all
@@ -74,44 +75,16 @@ const RelatedPosts = ({ blogs, blogId }) => {
             ref={scrollContainerRef}
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {blogs
-              .filter((blog) => blog._id !== blogId)
-              .map((blog) => (
-                <div
-                  key={blog._id}
-                  className="flex-shrink-0 w-[349px] md:w-[372px] h-[302px]   transition-all duration-300 flex flex-col justify-between snap-center"
-                >
-                  <div key={blog._id} className="">
-                    <Link
-                      href={`/auto-subtitle-generator/${blog.Language}`}
-                      className=""
-                    >
-                      <Image
-                        src={urlFor(blog.titleImage || blog.image).url()}
-                        alt={blog.title}
-                        className="w-full h-[200px]"
-                        width={350}
-                        height={200}
-                      />
-
-                      <div className="text-[#B0B0B0] text-[14px] mt-[10px]">
-                        {new Date(blog.publishedAt).toLocaleDateString(
-                          "en-US",
-                          {
-                            month: "short",
-                            day: "2-digit",
-                            year: "numeric",
-                          }
-                        )}
-                      </div>
-
-                      <div className="md:text-2xl text-xl font-bold pr-12 mt-[10px]">
-                        {blog.title}
-                      </div>
-                    </Link>
-                  </div>
+            {blogs.map((blog) => (
+              <div
+                key={blog._id}
+                className="flex-shrink-0 w-[300px] md:w-[372px] h-[302px]   transition-all duration-300 flex flex-col justify-between snap-center"
+              >
+                <div key={blog._id} className="">
+                  <BlogCard blog={blog} />
                 </div>
-              ))}
+              </div>
+            ))}
           </div>
           <div className="gap-[6px] ">
             <button

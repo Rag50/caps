@@ -228,7 +228,6 @@ const Project = ({}) => {
         <h2 className="text-xl font-semibold mb-2 text-left">Latest Edits</h2>
 
         <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7]">
-
           {showSkeleton ? (
             renderSkeletons(5)
           ) : videos.length === 0 ? (
@@ -236,7 +235,6 @@ const Project = ({}) => {
               <div className="w-full h-full rounded-lg" />
             </div>
           ) : (
-            
             renderVideos(videos)
           )}
         </div>
@@ -341,7 +339,10 @@ const Project = ({}) => {
     <>
       {showcommingsoonPopup && (
         <div ref={popupRef}>
-          <ComingSoonPopup showcommingsoonPopup={showcommingsoonPopup} setShowcommingsoonPopup={setShowcommingsoonPopup} />
+          <ComingSoonPopup
+            showcommingsoonPopup={showcommingsoonPopup}
+            setShowcommingsoonPopup={setShowcommingsoonPopup}
+          />
         </div>
       )}
       <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full p-0  bg-[#F7F7F7]">
@@ -385,10 +386,10 @@ const Project = ({}) => {
                 </div>
                 <div className="flex flex-col  md:px-10 px-5">
                   <div className="md:text-[20px] text-[16px] font-bold">
-                    Create Clips
+                    Smart Clips
                   </div>
                   <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
-                    Extract video highlights instantly
+                    Extract highlights from a longer video
                   </div>
                 </div>
                 <div className=" flex flex-col justify-end  items-end  h-full ">
