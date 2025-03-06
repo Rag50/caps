@@ -59,7 +59,7 @@
     "src/hooks/useAuth.js",
     "src/hooks/toast.jsx",
     "src/hooks/search.js"
-  ],
+, "src/components/ui/blogCard.jsx", "src/components/blogs/promotionalBanner_Blog.jsx"  ],
   "exclude": [
     "node_modules"
   ]

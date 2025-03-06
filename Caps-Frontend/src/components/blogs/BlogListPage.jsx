@@ -16,8 +16,7 @@ const BlogListPage = () => {
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
-        // Fixed the query by removing the extra space in "post "
-        const query = `*[_type == "post"]{_id, title, slug, publishedAt, image}`;
+        const query = `*[_type == "post"]{_id, title, slug, publishedAt, titleImage}`;
 
         if (!client || typeof client.fetch !== "function") {
           throw new Error("Sanity client is not properly initialized");
@@ -37,18 +36,18 @@ const BlogListPage = () => {
   }, []);
   console.log("blogs", blogs);
   return (
-    <div className="flex flex-col justify-center items-center mt-[42px]">
+    <div className="flex flex-col justify-center items-center mt-24 md:mt-[42px] mb-24 md:mb-[42px]">
       <div
-        className="text-[48px]  font-normal "
+        className="text-[32px] md:text-[48px] text-center  font-normal "
         style={{ fontFamily: "Anton, sans-serif" }}
       >
         Learn to Create Captivating Content
       </div>
-      {/* <div className="flex gap-2 p-4 overflow-x-auto">
+      <div className="flex gap-2 p-2 md:p-4 overflow-x-auto w-full justify-center md:items-center items-start">
         {tabs.map((tab) => (
           <div
             key={tab.name}
-            className={`px-6 py-4 rounded-[10px] text-[16px] font-medium transition-colors whitespace-nowrap ${
+            className={`px-4 md:px-6 md:py-4 py-3 rounded-[10px] md:text-[16px] text-[16px] font-medium transition-colors whitespace-nowrap ${
               tabname === tab.name
                 ? "bg-black text-white"
                 : "bg-[#F0F0F0] text-black"
@@ -58,38 +57,34 @@ const BlogListPage = () => {
             {tab.name}
           </div>
         ))}
-      </div> */}
+      </div>
 
-      <div className="">
+      <div className="w-full mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4 md:px-32">
         {blogs.map((blog) => (
-          <div
+          <Link
+            href={`/blog/${blog.slug.current}`}
+            className="w-full md:w-[372px] h-fit gap-4 flex flex-col"
             key={blog._id}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 "
           >
-            <Link
-              href={`/blog/${blog.slug.current}`}
-              className="w-[372px] h-[302px]"
-            >
-              {blog.image && (
-                <Image
-                  src={urlFor(blog.image).url()}
-                  alt={blog.title}
-                  className="w-full h-auto"
-                  width={350}
-                  height={200}
-                />
-              )}
-              <div>
-                {new Date(blog.publishedAt).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "2-digit",
-                  year: "numeric",
-                })}
-              </div>
+            {blog.titleImage && (
+              <Image
+                src={urlFor(blog.titleImage).url()}
+                alt={blog.title}
+                className="w-full h-[200px]"
+                width={370}
+                height={100}
+              />
+            )}
+            <div className="">
+              {new Date(blog.publishedAt).toLocaleDateString("en-US", {
+                month: "short",
+                day: "2-digit",
+                year: "numeric",
+              })}
+            </div>
 
-              <div className="text-2xl font-bold">{blog.title}</div>
-            </Link>
-          </div>
+            <div className="text-2xl font-bold">{blog.title}</div>
+          </Link>
         ))}
       </div>
     </div>
