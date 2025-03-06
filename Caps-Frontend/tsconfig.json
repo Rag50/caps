@@ -1,10 +1,6 @@
 {
   "compilerOptions": {
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
@@ -23,21 +19,11 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@/constants/*": [
-        "src/constants/*"
-      ],
-      "@/store/*": [
-        "src/store/*"
-      ],
-      "@/components/*": [
-        "src/components/*"
-      ],
-      "@/routes/*": [
-        "src/routes/*"
-      ],
-      "@/*": [
-        "src/*"
-      ]
+      "@/constants/*": ["src/constants/*"],
+      "@/store/*": ["src/store/*"],
+      "@/components/*": ["src/components/*"],
+      "@/routes/*": ["src/routes/*"],
+      "@/*": ["src/*"]
     },
     "target": "ES2017"
   },
@@ -58,9 +44,9 @@
     "src/components/UploadVideoButton.jsx",
     "src/hooks/useAuth.js",
     "src/hooks/toast.jsx",
-    "src/hooks/search.js"
-, "src/components/ui/blogCard.jsx", "src/components/blogs/promotionalBanner_Blog.jsx"  ],
-  "exclude": [
-    "node_modules"
-  ]
+    "src/hooks/search.js",
+    "src/components/ui/blogCard.jsx",
+    "src/components/blogs/promotionalBannerBlog.jsx"
+  ],
+  "exclude": ["node_modules"]
 }

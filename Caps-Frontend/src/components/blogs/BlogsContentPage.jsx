@@ -7,7 +7,7 @@ import Image from "next/image";
 import { urlFor } from "../../imageUrlBuilder";
 import Link from "next/link";
 import RelatedPosts from "../ui/relatedposts";
-import PromotionalBannerBlog from "./promotionalBanner_Blog";
+import PromotionalBannerBlog from "./promotionalBannerBlog";
 const BlogContentPage = ({ slug }) => {
   const [blog, setBlog] = useState(null);
   const [blogs, setBlogs] = useState([]);
@@ -138,16 +138,17 @@ const BlogContentPage = ({ slug }) => {
           </div>
         </div>
         <div className="w-full md:w-1/2">
-        {blog.titleImage && (
-          <Image
-            src={urlFor(blog.titleImage).url()}
-            alt={blog.title}
-            layout="responsive"
-            width={150}
-            height={150}
-            className="w-full  rounded-none"
-          />
-        )}</div>
+          {blog.titleImage && (
+            <Image
+              src={urlFor(blog.titleImage).url()}
+              alt={blog.title}
+              layout="responsive"
+              width={150}
+              height={150}
+              className="w-full  rounded-none"
+            />
+          )}
+        </div>
       </div>
       <div className=" px-5 md:px-0 flex md:flex-row flex-col w-full gap-0 md:gap-20 mt-0 md:mt-[64px]">
         <div className="w-full md:w-2/3">

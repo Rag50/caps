@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/Image";
+import Image from "next/image";
 import { urlFor } from "../../imageUrlBuilder";
 const BlogCard = ({ blog }) => {
   console.log(blog)
