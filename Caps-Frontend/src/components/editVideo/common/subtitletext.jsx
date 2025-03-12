@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 
 const SubtitleText = ({
-  style = {},
+  style,
   position,
   setPosition,
   fontsize,
@@ -24,6 +24,8 @@ const SubtitleText = ({
   const contentRef = useRef(null);
   const [highlightIndex, setHighlightIndex] = useState(0);
   const words = currentSubtitle.split(" ");
+
+  console.log(style)
   useEffect(() => {
     if (isPlaying) {
       const interval = setInterval(() => {
@@ -145,6 +147,7 @@ const SubtitleText = ({
               style={{
                 backgroundColor:
                   index === highlightIndex ? "yellow" : "transparent",
+                  color: index === highlightIndex ?"black": "white"
               }}
               
             >

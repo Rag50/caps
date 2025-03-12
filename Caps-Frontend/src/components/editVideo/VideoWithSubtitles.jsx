@@ -7,6 +7,7 @@ import { Close } from "@mui/icons-material";
 import SubtitleText from "./common/subtitletext";
 
 const VideoWithSubtitles = ({
+  usertype,
   videoUrl,
   style,
   selectedfontcolor,
@@ -36,7 +37,7 @@ const VideoWithSubtitles = ({
   const isMobile = useIsMobile();
   const [isInternalSeeking, setIsInternalSeeking] = useState(false);
   const videoRef = useRef(null);
-
+  console.log(usertype);
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -155,34 +156,37 @@ const VideoWithSubtitles = ({
           },
         }}
       />
-      {/* watermark */}
-      <div
-        style={{
-          position: "absolute",
-          top: "50px",
-          right: "25px",
-          zIndex: 2,
-          cursor: "pointer",
-        }}
-        onClick={() => setIsPopupOpen(true)}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        <div className="border-transparent border-2 hover:border-[#96FF02]">
-          <img
-            src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
-            alt="Logo"
-            style={{ width: "70px", height: "30px" }}
-          />
+      {/* watermark  usertype != premium*/}
+
+      {usertype != "premium" && (
+        <div
+          style={{
+            position: "absolute",
+            top: "50px",
+            right: "25px",
+            zIndex: 2, 
+            cursor: "pointer",
+          }}
+          onClick={() => setIsPopupOpen(true)}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          <div className="border-transparent border-2 hover:border-[#96FF02]">
+            <img
+              src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
+              alt="Logo"
+              style={{ width: "70px", height: "30px" }}
+            />
+          </div>
+          {isHovered && (
+            <div className="text-[#96FF02] text-[8px]">Remove Watermark</div>
+          )}
         </div>
-        {isHovered && (
-          <div className="text-[#96FF02] text-[8px]">Remove Watermark</div>
-        )}
-      </div>
+      )}
 
       {/* Subtitle Overlay */}
       <SubtitleText
-       // style={style}
+        style={style}
         position={position}
         setPosition={setPosition}
         fontsize={fontsize}

@@ -599,12 +599,13 @@ const UplooadUi = ({
             </div>
           </>
         )}
-        {user && (
+        {/* {!user && (
           <Link href={"/login"}
           className="bg-black p-4 rounded-[32px] text-white border  text-[14px] font-bold">
             Login to get more minutes
           </Link>
-        )}
+        )} */}
+        
         <style jsx>{`
           .upload-button {
             margin-top: 20px;

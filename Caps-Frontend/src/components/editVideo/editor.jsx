@@ -59,7 +59,7 @@ const Editor = ({
   keyS3,
   isOneword,
   videourl,
-  textPosition
+  textPosition,
 }) => {
   const [captions, setCaptions] = useState(transcriptions);
   const [currentCaption, setCurrentCaption] = useState(0);
@@ -104,7 +104,7 @@ const Editor = ({
   const { theme } = useTheme();
 
   const pixelsPerSecond = 60;
-
+  console.log(userData);
   // const { handleExportFunctionRef } = useContext(ExportContext);
 
   const handleFontClick = (index) => {
@@ -286,7 +286,7 @@ const Editor = ({
       }
     }
 
-    if (textPosition == 'Shuffled text') {
+    if (textPosition == "Shuffled text") {
       await downloadMp4FileFromUrl(inputVideo);
     } else {
       // setColor(selectedfontcolor)
@@ -429,10 +429,10 @@ const Editor = ({
     }
   };
 
-  const handelePopupForFreeuser = ({ }) => {
+  const handelePopupForFreeuser = ({}) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({ }) => {
+  const handlwnavigationtoPricing = ({}) => {
     setshowfreepopup(true);
   };
 
@@ -872,8 +872,9 @@ const Editor = ({
                 Export
               </button>
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
-                  }`}
+                className={`w-4 h-4 ml-2 transform transition-transform ${
+                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                }`}
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -1088,8 +1089,9 @@ const Editor = ({
 
           {/* bottom app bar */}
           <div
-            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 ${isBottomSheetOpen ? " translate-y-full" : "translate-y-0"
-              }`}
+            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 ${
+              isBottomSheetOpen ? " translate-y-full" : "translate-y-0"
+            }`}
           >
             {/* <div className="h-19 fixed bottom-0 left-0 w-full z-40">
               <div
@@ -1141,30 +1143,32 @@ const Editor = ({
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
                     key={resolution}
-                    className={`p-2 rounded ${videoResolution === resolution
-                      ? "bg-[#F0F0F0]"
-                      : "bg-white"
-                      }`}
+                    className={`p-2 rounded ${
+                      videoResolution === resolution
+                        ? "bg-[#F0F0F0]"
+                        : "bg-white"
+                    }`}
                     onClick={() => selectResolution(resolution)}
                   >
                     <div
-                      className={`rounded border-2 ${videoResolution === resolution
-                        ? "border-blue-500"
-                        : "border-[#B0B0B0] hover:border-gray-300"
-                        }`}
+                      className={`rounded border-2 ${
+                        videoResolution === resolution
+                          ? "border-blue-500"
+                          : "border-[#B0B0B0] hover:border-gray-300"
+                      }`}
                       style={{
                         width:
                           resolution === "1:1"
                             ? "14px"
                             : resolution === "9:16"
-                              ? "14px"
-                              : "20px",
+                            ? "14px"
+                            : "20px",
                         height:
                           resolution === "1:1"
                             ? "14px"
                             : resolution === "9:16"
-                              ? "20px"
-                              : "14px",
+                            ? "20px"
+                            : "14px",
                       }}
                       aria-label={`${resolution} aspect ratio`}
                     />
@@ -1187,6 +1191,7 @@ const Editor = ({
                 />
               )} */}
               <VideoWithSubtitles
+                usertype={userData?.usertype}
                 videoUrl={inputVideo}
                 srtUrl={srt}
                 captions={captions}
@@ -1288,29 +1293,31 @@ const Editor = ({
                   >
                     {/* Selected Resolution Box */}
                     <div
-                      className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
-                        ? "border-blue-500"
-                        : "border-[#B0B0B0]"
-                        }`}
+                      className={`rounded border-2 ${
+                        videoResolution === "1:1" || videoResolution === "9:16"
+                          ? "border-blue-500"
+                          : "border-[#B0B0B0]"
+                      }`}
                       style={{
                         width:
                           videoResolution === "1:1" ||
-                            videoResolution === "9:16"
+                          videoResolution === "9:16"
                             ? "14px"
                             : "20px",
                         height:
                           videoResolution === "1:1"
                             ? "14px"
                             : videoResolution === "9:16"
-                              ? "20px"
-                              : "14px",
+                            ? "20px"
+                            : "14px",
                         marginRight: "8px",
                       }}
                     />
                     {/* Dropdown Arrow */}
                     <svg
-                      className={`w-4 h-4 ml-2 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
-                        }`}
+                      className={`w-4 h-4 ml-2 transform transition-transform ${
+                        isDropdownOpen ? "rotate-180" : "rotate-0"
+                      }`}
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
@@ -1329,17 +1336,19 @@ const Editor = ({
                       {resolutions.map((resolution) => (
                         <div
                           key={resolution}
-                          className={`p-2 ${videoResolution === resolution
-                            ? "bg-[#F0F0F0]"
-                            : "bg-white"
-                            } cursor-pointer`}
+                          className={`p-2 ${
+                            videoResolution === resolution
+                              ? "bg-[#F0F0F0]"
+                              : "bg-white"
+                          } cursor-pointer`}
                           onClick={() => selectResolution(resolution)}
                         >
                           <div
-                            className={`rounded border-2 ${videoResolution === resolution
-                              ? "border-blue-500"
-                              : "border-[#B0B0B0] hover:border-gray-300"
-                              }`}
+                            className={`rounded border-2 ${
+                              videoResolution === resolution
+                                ? "border-blue-500"
+                                : "border-[#B0B0B0] hover:border-gray-300"
+                            }`}
                             style={{
                               width:
                                 resolution === "1:1" || resolution === "9:16"
@@ -1349,8 +1358,8 @@ const Editor = ({
                                 resolution === "1:1"
                                   ? "14px"
                                   : resolution === "9:16"
-                                    ? "20px"
-                                    : "14px",
+                                  ? "20px"
+                                  : "14px",
                             }}
                             aria-label={`${resolution} aspect ratio`}
                           />
