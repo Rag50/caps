@@ -7,8 +7,10 @@ import { Close } from "@mui/icons-material";
 import SubtitleText from "./common/subtitletext";
 
 const VideoWithSubtitles = ({
+  usertype,
   videoUrl,
   style,
+  styletempno,
   selectedfontcolor,
   captions,
   position,
@@ -36,7 +38,7 @@ const VideoWithSubtitles = ({
   const isMobile = useIsMobile();
   const [isInternalSeeking, setIsInternalSeeking] = useState(false);
   const videoRef = useRef(null);
-
+  // console.log(usertype);
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -57,7 +59,7 @@ const VideoWithSubtitles = ({
   };
   const debounceSeek = useRef(null);
   useEffect(() => {
-    console.log("before Seeking to:", currentTime);
+    // console.log("before Seeking to:", currentTime);
     if (videoRef.current && !isPlaying) {
       try {
         if (debounceSeek.current) clearTimeout(debounceSeek.current);
@@ -155,34 +157,38 @@ const VideoWithSubtitles = ({
           },
         }}
       />
-      {/* watermark */}
-      <div
-        style={{
-          position: "absolute",
-          top: "50px",
-          right: "25px",
-          zIndex: 2,
-          cursor: "pointer",
-        }}
-        onClick={() => setIsPopupOpen(true)}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        <div className="border-transparent border-2 hover:border-[#96FF02]">
-          <img
-            src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
-            alt="Logo"
-            style={{ width: "70px", height: "30px" }}
-          />
+      {/* watermark  usertype != premium*/}
+
+      {usertype != "premium" && (
+        <div
+          style={{
+            position: "absolute",
+            top: "50px",
+            right: "25px",
+            zIndex: 2, 
+            cursor: "pointer",
+          }}
+          onClick={() => setIsPopupOpen(true)}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          <div className="border-transparent border-2 hover:border-[#96FF02]">
+            <img
+              src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
+              alt="Logo"
+              style={{ width: "70px", height: "30px" }}
+            />
+          </div>
+          {isHovered && (
+            <div className="text-[#96FF02] text-[8px]">Remove Watermark</div>
+          )}
         </div>
-        {isHovered && (
-          <div className="text-[#96FF02] text-[8px]">Remove Watermark</div>
-        )}
-      </div>
+      )}
 
       {/* Subtitle Overlay */}
       <SubtitleText
-       // style={style}
+        style={style}
+        styletempno={styletempno}
         position={position}
         setPosition={setPosition}
         fontsize={fontsize}
@@ -201,8 +207,8 @@ const VideoWithSubtitles = ({
         <div className="fixed inset-0 z-50 flex flex-col gap-3 items-center justify-center bg-black/50 p-4">
           <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
             <div className="">
-              <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold">
-                Go premium and say goodbye to watermarks
+              <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold ">
+                Go premium and say goodbye to watermarks 
               </div>
               <Plan plandata={planData} />
             </div>

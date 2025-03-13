@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 
 const SubtitleText = ({
-  style = {},
+  style,
   position,
   setPosition,
   fontsize,
@@ -12,7 +12,8 @@ const SubtitleText = ({
   videoWidth,
   setFontsize,
   setYPosition,
-  isPlaying
+  isPlaying,
+  styletempno
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -24,6 +25,8 @@ const SubtitleText = ({
   const contentRef = useRef(null);
   const [highlightIndex, setHighlightIndex] = useState(0);
   const words = currentSubtitle.split(" ");
+
+  // console.log(style)
   useEffect(() => {
     if (isPlaying) {
       const interval = setInterval(() => {
@@ -139,19 +142,33 @@ const SubtitleText = ({
           className="whitespace-pre-wrap p-1"
           style={{ ...style, color: selectedfontcolor || style.color , fontSize: `${fontsize}px`}}
         >
+        {styletempno === 3 ? (<>{words.map((word, index) => (
+            <span
+              key={index}
+              style={{
+                backgroundColor:
+                  index === highlightIndex ? "yellow" : "transparent",
+                  color: index === highlightIndex ?"black": "white"
+              }}
+              
+            >
+              {word}{" "}
+            </span>
+          ))} </>):(<>{currentSubtitle}</>)}
           {/* {words.map((word, index) => (
             <span
               key={index}
               style={{
                 backgroundColor:
                   index === highlightIndex ? "yellow" : "transparent",
+                  color: index === highlightIndex ?"black": "white"
               }}
               
             >
               {word}{" "}
             </span>
           ))} */}
-          {currentSubtitle}
+          {/* {currentSubtitle} */}
         </div>
 
         {[
