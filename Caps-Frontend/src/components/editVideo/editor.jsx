@@ -96,6 +96,7 @@ const Editor = ({
   );
   // console.log("captionstyle color", captionStyles[10]['style']['color'])
   const [selectedStyle, setSelectedStyle] = useState(captionStyles[9]["style"]);
+  const  [styletempno, setStyletempno] = useState(10);
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -104,14 +105,15 @@ const Editor = ({
   const { theme } = useTheme();
 
   const pixelsPerSecond = 60;
-  console.log(userData);
+  // console.log(userData);
   // const { handleExportFunctionRef } = useContext(ExportContext);
 
   const handleFontClick = (index) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
     )?.style;
-    // console.log("Selected Style:", style);
+    console.log("Selected Style:", index);
+    setStyletempno(index);
     setSelectedStyle(style);
     setselectedfontcolor(captionStyles[index]["style"]["color"]);
   };
@@ -826,9 +828,9 @@ const Editor = ({
         </div>
       )}
 
-      {/* ediotor */}
+      {/* editor */}
 
-      <div className=" bg-[#F7F7F7] flex flex-col max-h-screen">
+      <div className=" bg-[#F7F7F7] flex flex-col max-h-screen max-w-[1440px] mx-auto">
         {/* navbar */}
 
         <div className="hidden md:flex items-center justify-between p-3 bg-white border-b">
@@ -1196,6 +1198,7 @@ const Editor = ({
                 srtUrl={srt}
                 captions={captions}
                 style={selectedStyle}
+                styletempno={styletempno}
                 selectedfontcolor={selectedfontcolor}
                 position={position}
                 fontsize={Fontsize}

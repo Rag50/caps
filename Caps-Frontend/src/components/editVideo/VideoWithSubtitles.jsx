@@ -10,6 +10,7 @@ const VideoWithSubtitles = ({
   usertype,
   videoUrl,
   style,
+  styletempno,
   selectedfontcolor,
   captions,
   position,
@@ -37,7 +38,7 @@ const VideoWithSubtitles = ({
   const isMobile = useIsMobile();
   const [isInternalSeeking, setIsInternalSeeking] = useState(false);
   const videoRef = useRef(null);
-  console.log(usertype);
+  // console.log(usertype);
   function formatTimeToSeconds(time) {
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
@@ -58,7 +59,7 @@ const VideoWithSubtitles = ({
   };
   const debounceSeek = useRef(null);
   useEffect(() => {
-    console.log("before Seeking to:", currentTime);
+    // console.log("before Seeking to:", currentTime);
     if (videoRef.current && !isPlaying) {
       try {
         if (debounceSeek.current) clearTimeout(debounceSeek.current);
@@ -187,6 +188,7 @@ const VideoWithSubtitles = ({
       {/* Subtitle Overlay */}
       <SubtitleText
         style={style}
+        styletempno={styletempno}
         position={position}
         setPosition={setPosition}
         fontsize={fontsize}
