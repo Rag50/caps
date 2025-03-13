@@ -207,8 +207,8 @@ const VideoWithSubtitles = ({
         <div className="fixed inset-0 z-50 flex flex-col gap-3 items-center justify-center bg-black/50 p-4">
           <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
             <div className="">
-              <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold">
-                Go premium and say goodbye to watermarks
+              <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold ">
+                Go premium and say goodbye to watermarks 
               </div>
               <Plan plandata={planData} />
             </div>
