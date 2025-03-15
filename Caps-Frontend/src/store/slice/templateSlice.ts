@@ -131,7 +131,7 @@ const templateSlice = (set: any, get: any) => ({
         // webkitTextStrokeWidth: "1px",
         // WebkitTextStrokeColor: "black",
         fontFamily: "Luckiest Guy",
-        fontSize: "24px", // Updated font size
+        // fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "500",
         lineHeight: "normal",
@@ -142,7 +142,7 @@ const templateSlice = (set: any, get: any) => ({
       tempNo: 9,
       style: {
         fontFamily: "Zilla Slab Highlight",
-        fontSize: "16px",
+        // fontSize: "16px",
         fontStyle: "normal",
         fontWeight: 900,
         lineHeight: "normal",
@@ -192,7 +192,7 @@ const templateSlice = (set: any, get: any) => ({
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
         fontFamily: "Cinzel",
-        fontSize: "24px", // Updated font size
+        // fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "700",
         lineHeight: "normal",
