@@ -6,13 +6,14 @@ import client from "../../sanity";
 import Link from "next/link";
 import Image from "next/image";
 import { urlFor } from "../../imageUrlBuilder";
+import Head from "next/head";
 
 const BlogListPage = () => {
   const [blogs, setBlogs] = useState([]);
   const [tabname, settabname] = useState(tabs[0].name);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
+  
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
@@ -60,6 +61,8 @@ const BlogListPage = () => {
       </div>
 
       <div className="w-full mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4 md:px-32">
+      
+
         {blogs.map((blog) => (
           <Link
             href={`/blog/${blog.slug.current}`}
