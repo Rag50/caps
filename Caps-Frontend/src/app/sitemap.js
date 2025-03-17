@@ -1,0 +1,32 @@
+
+import client from "../sanity";
+
+export default async function sitemap() {
+    const query = `*[_type == "post"]{_id, title, slug, publishedAt, titleImage}`;
+    const blogs = await client.fetch(query);
+
+    const blogUrls = blogs.map((blog) => {
+        return {
+            url: `https://capsai.co/blog/${blog.slug.current}`,
+            lastModified: new Date(blog.publishedAt),
+            changeFrequency: 'weekly',
+            priority: 0.8,
+        };
+    });
+    const routes = [
+        {
+            url: 'https://capsai.co',
+            lastModified: new Date(),
+            changeFrequency: 'daily',
+            priority: 1.0,
+        },
+        {
+            url: 'https://capsai.co/about',
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+    ];
+
+    return [...routes, ...blogUrls];
+}

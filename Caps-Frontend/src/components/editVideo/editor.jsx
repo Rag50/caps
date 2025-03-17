@@ -640,7 +640,8 @@ const Editor = ({
         onClick={(e) => {
           e.stopPropagation();
           if (ispremium) {
-            handleExportPopup(); // Call your function here
+          
+            handleExportPopup();
             console.log("ispremium");
           } else {
             setisexportDropdownOpen(!isexportDropdownOpen);
@@ -854,9 +855,10 @@ const Editor = ({
               Upload new
             </Link>
             <div
+            ref={buttonRef}
               onClick={() => {
                 if (ispremium) {
-                  handleExportPopup(); // Call your function here
+                  handleExportPopup();
                 } else {
                   setisexportDropdownOpen(!isexportDropdownOpen);
                 }
@@ -870,9 +872,10 @@ const Editor = ({
                 style={{ filter: theme === "dark" ? "invert(1)" : "" }}
               />
 
-              <button ref={buttonRef} onClick={() => handelExportType(true)}>
+              {/* <button ref={buttonRef} onClick={() => handelExportType(true)}>
                 Export
-              </button>
+              </button> */}
+              Export
               <svg
                 className={`w-4 h-4 ml-2 transform transition-transform ${
                   isexportDropdownOpen ? "rotate-180" : "rotate-0"
