@@ -6,21 +6,24 @@ import Image from "next/image";
 import { urlFor } from "../../imageUrlBuilder";
 import client from "../../sanity";
 
-const ListPage = () => {
-  const [blogs, setBlogs] = useState([]);
-  useEffect(() => {
-    const fetchBlogs = async () => {
-      const query = `*[_type == "Fetures"]{_id, title, slug, publishedAt, titleImage, Language}`;
-      try {
-        const result = await client.fetch(query);
-        setBlogs(result);
-      } catch (error) {
-        console.error("Error fetching blogs:", error);
-      }
-    };
+const ListPage = async () => {
+  // const [blogs, setBlogs] = useState([]);
+  // useEffect(() => {
+  //   const fetchBlogs = async () => {
+  //     const query = `*[_type == "Fetures"]{_id, title, slug, publishedAt, titleImage, Language}`;
+  //     try {
+  //       const result = await client.fetch(query);
+  //       setBlogs(result);
+  //     } catch (error) {
+  //       console.error("Error fetching blogs:", error);
+  //     }
+  //   };
 
-    fetchBlogs();
-  }, []);
+  //   fetchBlogs();
+  // }, []);
+  const query = `*[_type == "Fetures"]{_id, title, slug, publishedAt, titleImage, Language}`;
+  const blogs = await client.fetch(query);
+
   return (
     <div className="flex flex-col justify-center items-center mt-[52px] md:p-0 p-4">
       <div

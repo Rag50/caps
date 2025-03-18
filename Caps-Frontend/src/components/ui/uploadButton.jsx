@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import React, { useContext, useEffect, useState } from "react";
+import React from "react";
 import { useTheme } from "next-themes";
 import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
