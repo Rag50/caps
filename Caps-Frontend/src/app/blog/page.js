@@ -1,8 +1,8 @@
 import React from "react";
 import BlogListPage from "../../components/blogs/BlogListPage";
-import { keyframes } from "styled-components";
 
 
+import client from "../../sanity";
 export const metadata = {
   title:"Caps Ai Blog",
   description:"Blog Page",

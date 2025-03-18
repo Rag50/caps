@@ -1,8 +1,6 @@
 import React from "react";
-import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { urlFor } from "../../imageUrlBuilder";
 import { isMobile } from "react-device-detect";
 const CTAfooter = ({}) => {
   return (

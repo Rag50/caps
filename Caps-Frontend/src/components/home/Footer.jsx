@@ -1,17 +1,9 @@
+"use client"
 import Image from "next/image";
 import { FaFacebook, FaLinkedin, RiInstagramFill } from "../common/Icons";
-import logo from "../../assets/logo2.png";
 import logoDark from "../../assets/logo-dark.svg";
 import Link from "next/link";
-import Sun from "../../assets/Frame-1.svg";
-import Desk from "../../assets/Frame-2.svg";
-import Moon from "../../assets/Frame-3.svg";
-import SunF from "../../assets/Frame-1-fade.svg";
-import DeskF from "../../assets/Frame-2-fade.svg";
-import MoonF from "../../assets/Frame-3-fade.svg";
-import { useTheme } from "next-themes";
-import { FaLinkedinIn } from "react-icons/fa6";
-// import { useState } from "react";
+
 
 export default function Footer() {
   // const [theme, setTheme] = useState('light');
@@ -20,9 +12,9 @@ export default function Footer() {
     <>
       {/* mobile footer */}
       <div className="md:hidden flex flex-col justify-center items-center gap-8 bg-[#1D1C20] text-white py-20">
-        <button className="flex justify-center">
+        <div className="flex justify-center">
           <Image width={140} height={140} src={logoDark} alt="Image" />
-        </button>
+        </div>
 
         <h1
           className=" text-center md:text-3xl text-2xl md:px-0 px-10"
