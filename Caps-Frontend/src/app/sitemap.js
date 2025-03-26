@@ -1,27 +1,32 @@
 import client from "../sanity";
 
 export default async function sitemap() {
-  const query = `*[_type == "post"]{_id, title, slug, publishedAt, titleImage}`;
-  const query2 = `*[_type == "Fetures"]{_id, title, slug, publishedAt, titleImage, Language}`;
-  const post = await client.fetch(query2);
+  const query = `*[_type == "post"]{_id, title, slug, publishedAt,}`;
   const blogs = await client.fetch(query);
+  const query2 = `*[_type == "Fetures"]{_id, title, slug, publishedAt, Language}`;
+  const post = await client.fetch(query2);
 
-  const blogUrls = blogs.map((blog) => {
-    return {
-      url: `https://capsai.co/blog/${blog.slug.current}`,
-      lastModified: new Date(blog.publishedAt),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    };
-  });
+  const blogUrls = blogs
+    .filter((blog) => blog.slug?.current && blog.publishedAt) // Ensure valid data
+    .map((blog) => {
+      return {
+        url: `https://capsai.co/blog/${blog.slug.current}`,
+        lastModified: new Date(blog.publishedAt),
+        changeFrequency: "weekly",
+        priority: 0.8,
+      };
+    });
+  console.log(blogs);
+  console.log("blogUrls", blogUrls);
   const languagesUrl = post.map((post) => {
     return {
-      url: `https://capsai.co/blog/${post.slug.current}`,
+      url: `https://capsai.co/auto-subtitle-generator/${post.Language}`,
       lastModified: new Date(post.publishedAt),
       changeFrequency: "weekly",
       priority: 0.8,
     };
   });
+
   const routes = [
     {
       url: "https://capsai.co",

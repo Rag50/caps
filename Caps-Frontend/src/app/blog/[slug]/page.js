@@ -1,4 +1,4 @@
-import Reacte from "react";
+import React from "react";
 import client from "../../../sanity";
 import { urlFor } from "../../../imageUrlBuilder";
 import BlogContentPage from "../../../components/blogs/BlogsContentPage";
@@ -8,26 +8,37 @@ import PromotionalBannerBlog from "../../../components/blogs/promotionalBannerBl
 // export const metadata = {
 //   title:"Caps Ai Blog",
 //   description:"Blog Page",
-// }
+// }  
 
 export async function generateMetadata({ params }) {
   const { slug } = params;
   const blog = await client.fetch(
-    `*[_type == "post" && slug.current == $slug][0]{_id, title, body, publishedAt, image}`,
+    `*[_type == "post" && slug.current == $slug][0]{_id, title, body, publishedAt, titleImage}`,
     { slug }
   );
+const {image}= urlFor(blog.titleImage).url()
   return {
     title: blog.title,
     description: blog.title,
     openGraph: {
-      // images : [
-      //   {
-      //     url: urlFor(blog.image),
-      //     width: 800,
-      //     height: 600,
-      //     alt: blog.title,
-      //   }
-      // ]
+      type: "article",
+      title: blog.title,
+      description: blog.excerpt,
+      url: `https://capsai.co/blog/${slug}`,
+      siteName: "capsai.co",
+      images: [
+        {
+          url: image || "https://capsai.co/default-image.jpg",
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: blog.title,
+      description: blog.excerpt,
+      images: [image|| "https://capsai.co/default-image.jpg"],
     },
   };
 }
@@ -57,70 +68,70 @@ export default async function BlogContent({ params }) {
   );
 
   const components = {
-      types: {
-        image: ({ value }) => {
-          if (!value?.asset?._ref) {
-            return null;
-          }
-          return (
-            <div className="my-8 relative w-full h-80 md:h-96">
-              <Image
-                src={urlFor(value).url()}
-                alt={value.alt || "Blog post image"}
-                fill
-                className="object-cover rounded-lg"
-              />
-            </div>
-          );
-        },
+    types: {
+      image: ({ value }) => {
+        if (!value?.asset?._ref) {
+          return null;
+        }
+        return (
+          <div className="my-8 relative w-full h-80 md:h-96">
+            <Image
+              src={urlFor(value).url()}
+              alt={value.alt || "Blog post image"}
+              fill
+              className="object-cover rounded-lg"
+            />
+          </div>
+        );
       },
-      block: {
-        h1: ({ children }) => (
-          <h1 className="text-3xl font-bold mt-8 mb-4">{children}</h1>
-        ),
-        h2: ({ children }) => (
-          <h2 className="text-2xl font-bold mt-6 mb-3">{children}</h2>
-        ),
-        h3: ({ children }) => (
-          <h3 className="text-xl font-bold mt-4 mb-2">{children}</h3>
-        ),
-        normal: ({ children }) => (
-          <p className="text-base mb-5 text-[#5F6062]">{children}</p>
-        ),
-        blockquote: ({ children }) => (
-          <blockquote className="border-l-4 border-gray-300 pl-4 italic my-4">
-            {children}
-          </blockquote>
-        ),
-      },
-      marks: {
-        strong: ({ children }) => (
-          <strong className="font-bold">{children}</strong>
-        ),
-        em: ({ children }) => <em className="italic">{children}</em>,
-        link: ({ children, value }) => (
-          <a
-            href={value.href}
-            className="text-blue-600 hover:underline"
-            rel="noopener noreferrer"
-          >
-            {children}
-          </a>
-        ),
-      },
-      list: {
-        bullet: ({ children }) => (
-          <ul className="list-disc pl-5 mb-5">{children}</ul>
-        ),
-        number: ({ children }) => (
-          <ol className="list-decimal pl-5 mb-5">{children}</ol>
-        ),
-      },
-      listItem: {
-        bullet: ({ children }) => <li className="mb-1">{children}</li>,
-        number: ({ children }) => <li className="mb-1">{children}</li>,
-      },
-    };
+    },
+    block: {
+      h1: ({ children }) => (
+        <h1 className="text-3xl font-bold mt-8 mb-4">{children}</h1>
+      ),
+      h2: ({ children }) => (
+        <h2 className="text-2xl font-bold mt-6 mb-3">{children}</h2>
+      ),
+      h3: ({ children }) => (
+        <h3 className="text-xl font-bold mt-4 mb-2">{children}</h3>
+      ),
+      normal: ({ children }) => (
+        <p className="text-base mb-5 text-[#5F6062]">{children}</p>
+      ),
+      blockquote: ({ children }) => (
+        <blockquote className="border-l-4 border-gray-300 pl-4 italic my-4">
+          {children}
+        </blockquote>
+      ),
+    },
+    marks: {
+      strong: ({ children }) => (
+        <strong className="font-bold">{children}</strong>
+      ),
+      em: ({ children }) => <em className="italic">{children}</em>,
+      link: ({ children, value }) => (
+        <a
+          href={value.href}
+          className="text-blue-600 hover:underline"
+          rel="noopener noreferrer"
+        >
+          {children}
+        </a>
+      ),
+    },
+    list: {
+      bullet: ({ children }) => (
+        <ul className="list-disc pl-5 mb-5">{children}</ul>
+      ),
+      number: ({ children }) => (
+        <ol className="list-decimal pl-5 mb-5">{children}</ol>
+      ),
+    },
+    listItem: {
+      bullet: ({ children }) => <li className="mb-1">{children}</li>,
+      number: ({ children }) => <li className="mb-1">{children}</li>,
+    },
+  };
   return (
     <>
       {/* <BlogContentPage slug={slug} /> */}
@@ -195,7 +206,7 @@ export default async function BlogContent({ params }) {
         {/* <div className="items-center w-full px-5 md:px-0">
         <RelatedPosts blogs={blog} blogId={blog._id} />{" "}
       </div> */}
-      <BlogContentPage slug={slug} />
+        <BlogContentPage slug={slug} />
       </article>
     </>
   );
