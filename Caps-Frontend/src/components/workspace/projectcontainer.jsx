@@ -11,21 +11,34 @@ const ProjectContainer = ({
   projectid,
   videoUrl,
   createdAt,
+  videoName,
   deleteVideo,
   hadleEditvideo,
   downloadVideo,
   videoindex,
+  updateVideoName,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { theme } = useTheme();
   const [Rename, setRename] = useState(false);
+  const [newName, setNewName] = useState(videoName);
   // console.log("date", createdAt);
   const toggleDropdown = () => setIsOpen(!isOpen);
 
   // const handleDelete = () => {
   //   deleteVideo();
   // };
-
+  const handleRenameSubmit = async () => {
+    if (newName.trim()) {
+      const success = await updateVideoName(projectid, newName.trim());
+      if (success) {
+        setRename(false);
+        setNewName("");
+      } else {
+        console.log(success);
+      }
+    }
+  };
   return (
     <div className="w-[188px] bg-[#F7F7F7]">
       {Rename && (
@@ -41,7 +54,8 @@ const ProjectContainer = ({
               </div>
               <input
                 className="w-full border rounded-md p-2 bg-[#f0f0f0]"
-                placeholder="Youtuber Story"
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
               />
               <div className="flex justify-between w-full gap-4">
                 <button
@@ -51,7 +65,7 @@ const ProjectContainer = ({
                   Cancel
                 </button>
                 <button
-                  onClick={() => setRename(!Rename)}
+                  onClick={handleRenameSubmit}
                   className="py-2 px-4 bg-black text-white border border-black rounded-full w-full"
                 >
                   Rename
@@ -88,7 +102,7 @@ const ProjectContainer = ({
       <div className="flex mt-[8px] flex-col">
         <div className="flex flex-row justify-between items-center">
           <div className="text-gray-800 dark:text-white text-[14px]">
-            {`Video ${videoindex + 1}`}
+            {videoName} 
           </div>
           <div className="relative inline-block text-left">
             <button

@@ -10,6 +10,8 @@ import {
   getDocs,
   getFirestore,
   deleteDoc,
+  updateDoc,
+  serverTimestamp,
 } from "firebase/firestore";
 import { getAuth, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
@@ -69,7 +71,55 @@ const Project = ({}) => {
       // setError("Error fetching video.");
     }
   });
+  const updateVideoName = async (videoId, newName) => {
+    try {
+      if (!user || !videoId) {
+        throw new Error("User or video ID is missing");
+      }
 
+      const videoDocRef = doc(db, "users", user.uid, "videos", videoId);
+
+      // First check if the document and name field exist
+      const docSnap = await getDoc(videoDocRef);
+
+      if (!docSnap.exists()) {
+        throw new Error("Video document not found");
+      }
+
+      const videoData = docSnap.data();
+
+      // Check if name field exists
+      if (!videoData.hasOwnProperty("name")) {
+        // Create name field if it doesn't exist
+        await updateDoc(videoDocRef, {
+          name: newName || `Video ${videoId.slice(0, 6)}`, // Default name if none provided
+          updatedAt: serverTimestamp(),
+        });
+        console.log("Name field created successfully");
+      } else {
+        // Update existing name
+        await updateDoc(videoDocRef, {
+          name: newName,
+          updatedAt: serverTimestamp(),
+        });
+        console.log("Name updated successfully");
+      }
+
+     // Update local state
+      setVideos(prevVideos =>
+        prevVideos.map(video =>
+          video.id === videoId
+            ? { ...video, name: newName || `Video ${videoId.slice(0, 6)}` }
+            : video
+        )
+      );
+
+      return true;
+    } catch (error) {
+      console.error("Error updating video name:", error);
+      return false;
+    }
+  };
   const deleteVideo = useCallback(
     async (videoId) => {
       try {
@@ -262,6 +312,8 @@ const Project = ({}) => {
         deleteVideo={() => deleteVideo(video.id)}
         videoindex={index}
         downloadVideo={() => downloadVideo(video.id)}
+        updateVideoName={updateVideoName}
+        videoName={video.name || "video"}
       />
     ));
   const renderSkeletons = (count) =>
