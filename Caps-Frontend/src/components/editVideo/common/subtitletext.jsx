@@ -13,7 +13,7 @@ const SubtitleText = ({
   setFontsize,
   setYPosition,
   isPlaying,
-  styletempno
+  styletempno,
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -25,7 +25,8 @@ const SubtitleText = ({
   const contentRef = useRef(null);
   const [highlightIndex, setHighlightIndex] = useState(0);
   const words = currentSubtitle.split(" ");
-
+  const [height,setheight]=useState(200);
+  const [width,Setwidth]=useState(200)
   // console.log(style)
   useEffect(() => {
     if (isPlaying) {
@@ -179,7 +180,7 @@ const SubtitleText = ({
         ].map((corner) => (
           <div
             key={corner.position}
-            className={`resize-handle absolute w-4 h-4 bg-white border border-[#C5C7CD] rounded-full 
+            className={`resize-handle absolute w-4 h-4 bg-white  border border-[#C5C7CD] rounded-full 
                 opacity-0 group-hover:opacity-100 cursor-nwse-resize hover:border-[#8781FF]
                 ${corner.position.includes("top") ? "-top-2" : "-bottom-2"} 
                 ${corner.position.includes("left") ? "-left-1" : "-right-1"}

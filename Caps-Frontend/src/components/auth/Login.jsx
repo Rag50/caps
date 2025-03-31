@@ -64,7 +64,7 @@ export default function Login({ type, api }) {
           username: user.email.split("@")[0],
           image: user.photoURL,
           usertype: "free",
-          videomins: 3,
+          videomins: 20,
         });
         sendWelcomeEmail(user.displayName, user.email);
       }
@@ -172,7 +172,7 @@ export default function Login({ type, api }) {
         username: email.split("@")[0],
         image: "https://api.dicebear.com/9.x/pixel-art/png",
         usertype: "free",
-        videomins: 3,
+        videomins: 20,
       });
       let name = email.split("@")[0];
       router.push("/upload-video");

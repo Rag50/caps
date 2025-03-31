@@ -6,6 +6,7 @@ import Plan from "../pricing/PricingPlan";
 import { Close } from "@mui/icons-material";
 import SubtitleText from "./common/subtitletext";
 
+import { ResizableBox } from '../../components/ui/resizable-box';
 const VideoWithSubtitles = ({
   usertype,
   videoUrl,
@@ -124,7 +125,6 @@ const VideoWithSubtitles = ({
   useEffect(() => {
     setYPosition(videoHeight - (position / height) * videoHeight);
   }, [position]);
-
   return (
     <div
       style={{
@@ -144,6 +144,7 @@ const VideoWithSubtitles = ({
         progressInterval={10}
         onDuration={(duration) => setDuration(duration)}
         playsInline={true}
+        onEnded={() => setIsPlaying(false)}
         config={{
           file: {
             attributes: {
@@ -165,7 +166,7 @@ const VideoWithSubtitles = ({
             position: "absolute",
             top: "50px",
             right: "25px",
-            zIndex: 2, 
+            zIndex: 2,
             cursor: "pointer",
           }}
           onClick={() => setIsPopupOpen(true)}
@@ -208,7 +209,7 @@ const VideoWithSubtitles = ({
           <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
             <div className="">
               <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold ">
-                Go premium and say goodbye to watermarks 
+                Go premium and say goodbye to watermarks
               </div>
               <Plan plandata={planData} />
             </div>
