@@ -13,7 +13,7 @@ const SubtitleText = ({
   setFontsize,
   setYPosition,
   isPlaying,
-  styletempno
+  styletempno,
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -25,7 +25,8 @@ const SubtitleText = ({
   const contentRef = useRef(null);
   const [highlightIndex, setHighlightIndex] = useState(0);
   const words = currentSubtitle.split(" ");
-
+  const [height,setheight]=useState(200);
+  const [width,Setwidth]=useState(200)
   // console.log(style)
   useEffect(() => {
     if (isPlaying) {

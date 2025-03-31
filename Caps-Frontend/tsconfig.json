@@ -47,6 +47,6 @@
     "src/hooks/search.js",
     "src/components/ui/blogCard.jsx",
     "src/components/blogs/promotionalBannerBlog.jsx"
-  ],
+, "src/components/ui/resizable-box.jsx", "src/lib/utils.js"  ],
   "exclude": ["node_modules"]
 }
