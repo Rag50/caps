@@ -180,7 +180,7 @@ const SubtitleText = ({
         ].map((corner) => (
           <div
             key={corner.position}
-            className={`resize-handle absolute w-4 h-4 bg-white border border-[#C5C7CD] rounded-full 
+            className={`resize-handle absolute w-4 h-4 bg-white  border border-[#C5C7CD] rounded-full 
                 opacity-0 group-hover:opacity-100 cursor-nwse-resize hover:border-[#8781FF]
                 ${corner.position.includes("top") ? "-top-2" : "-bottom-2"} 
                 ${corner.position.includes("left") ? "-left-1" : "-right-1"}
