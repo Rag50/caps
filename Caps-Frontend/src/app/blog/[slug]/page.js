@@ -4,11 +4,12 @@ import { urlFor } from "../../../imageUrlBuilder";
 import BlogContentPage from "../../../components/blogs/BlogsContentPage";
 import Image from "next/image";
 import { PortableText } from "@portabletext/react";
+import Footer from "../../../components/home/Footer";
 import PromotionalBannerBlog from "../../../components/blogs/promotionalBannerBlog";
 // export const metadata = {
 //   title:"Caps Ai Blog",
 //   description:"Blog Page",
-// }  
+// }
 
 export async function generateMetadata({ params }) {
   const { slug } = params;
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }) {
     `*[_type == "post" && slug.current == $slug][0]{_id, title, body, publishedAt, titleImage}`,
     { slug }
   );
-const {image}= urlFor(blog.titleImage).url()
+  const { image } = urlFor(blog.titleImage).url();
   return {
     title: blog.title,
     description: blog.title,
@@ -38,10 +39,12 @@ const {image}= urlFor(blog.titleImage).url()
       card: "summary_large_image",
       title: blog.title,
       description: blog.excerpt,
-      images: [image|| "https://capsai.co/default-image.jpg"],
+      images: [image || "https://capsai.co/default-image.jpg"],
     },
   };
 }
+
+
 export default async function BlogContent({ params }) {
   const { slug } = params; // Access the slug from params
 
@@ -63,7 +66,7 @@ export default async function BlogContent({ params }) {
 
   // if (!blog) return <div>Loading...</div>;
   const blog = await client.fetch(
-    `*[_type == "post" && slug.current == $slug][0]{_id, title, body, publishedAt, titleImage}`,
+    `*[_type == "post" && slug.current == $slug][0]{_id, title, body, publishedAt, titleImage, author}`,
     { slug }
   );
 
@@ -132,6 +135,8 @@ export default async function BlogContent({ params }) {
       number: ({ children }) => <li className="mb-1">{children}</li>,
     },
   };
+
+  console.log(blog)
   return (
     <>
       {/* <BlogContentPage slug={slug} /> */}
@@ -162,7 +167,7 @@ export default async function BlogContent({ params }) {
             )}
           </div>
         </div>
-        <div className=" px-5 md:px-0 flex md:flex-row flex-col w-full gap-0 md:gap-20 mt-0 md:mt-[64px]">
+        <div className="px-5 md:px-0 flex md:flex-row flex-col w-full gap-0 md:gap-20 mt-0 md:mt-[64px]">
           <div className="w-full md:w-2/3">
             {blog.body && (
               <>
@@ -200,14 +205,22 @@ export default async function BlogContent({ params }) {
               </>
             )}
           </div>
-          {/* promotional banner */}
-          <PromotionalBannerBlog />
+          {/* Promotional banner with sticky positioning */}
+          <div className="hidden md:block md:w-1/3 ">
+            <div className="sticky top-20">
+              <PromotionalBannerBlog />
+            </div>
+          </div>
         </div>
         {/* <div className="items-center w-full px-5 md:px-0">
         <RelatedPosts blogs={blog} blogId={blog._id} />{" "}
       </div> */}
+      
         <BlogContentPage slug={slug} />
       </article>
+        <footer>
+              <Footer />
+            </footer>
     </>
   );
 }

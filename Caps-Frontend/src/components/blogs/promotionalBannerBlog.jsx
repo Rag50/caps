@@ -3,8 +3,8 @@ import Image from "next/image";
 
 const PromotionalBannerBlog = () => {
   return (
-    <>
-      <div className="flex flex-col w-full md:w-1/3 bg-[#007BFF] h-fit p-10 items-center justify-start text-white text-center rounded-[20px]">
+    <div className="w-full">
+      <div className="flex flex-col w-full  bg-[#007BFF] h-min p-10 items-center justify-start text-white text-center rounded-[20px]">
         <h1 className="text-[32px]" style={{ fontFamily: "Anton, sans-serif" }}>
           Subtitle Your Videos in Just 10 Seconds
         </h1>
@@ -25,7 +25,7 @@ const PromotionalBannerBlog = () => {
           className="w-full h-full mt-7 md:mt-[42px]"
         />
       </div>
-    </>
+    </div>
   );
 };
 

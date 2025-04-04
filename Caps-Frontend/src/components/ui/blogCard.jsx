@@ -2,10 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { urlFor } from "../../imageUrlBuilder";
 const BlogCard = ({ blog }) => {
-  console.log(blog)
+  
   return (
     <>
-      <Link href={`/auto-subtitle-generator/${blog.Language}`} className="">
+      <Link href={blog.Language ? `/auto-subtitle-generator/${blog.Language}` : `/blog/${blog.slug.current}`} className="">
         <Image
          src={urlFor(blog.titleImage).url()} 
           alt={blog.title}
