@@ -270,19 +270,3 @@ export default function RootLayout({ children, pageProps }) {
   );
 }
 
-function getBackgroundColor(videomins) {
-  const width = getDynamicWidth(videomins);
-  if (width < 30) return "bg-red-500";
-  return "bg-[#00BE13]";
-}
-
-function getDynamicWidth(videomins) {
-  const maxMins = 10; // Set the max minutes
-  if (videomins === undefined || videomins <= 0) return 0;
-
-  // Cap the videomins at the maxMins
-  const cappedMins = Math.min(videomins, maxMins);
-
-  // Calculate the width percentage based on the capped videomins
-  return (cappedMins / maxMins) * 100;
-}

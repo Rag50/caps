@@ -53,32 +53,29 @@ const RelatedPosts = ({ blogs, blogId }) => {
     }
   };
   return (
-    <div className="flex flex-col  gap-4">
-      <div className="flex justify-between items-center">
-        <div
-          className="text-[24px] md:text-[32px]"
-          style={{ fontFamily: "Anton, sans-serif" }}
-        >
-          Related Posts
-        </div>
-        <Link
-          href={"/blog"}
-          className="underline text-[14px] md:text-[18px]"
-        >
-          View all
-        </Link>
-      </div>
-      <div className="md:max-w-full max-w-[350px] ">
-        <div className="">
+    <div>
+      <div className="flex flex-col  gap-3 h-full">
+        <div className="flex justify-between items-center">
           <div
-            className="flex overflow-x-auto space-x-6 pb-4 scroll-smooth snap-x snap-mandatory"
+            className="text-[24px] md:text-[32px]"
+            style={{ fontFamily: "Anton, sans-serif" }}
+          >
+            Related Posts
+          </div>
+          <Link href={"/blog"} className="underline text-[14px] md:text-[18px]">
+            View all
+          </Link>
+        </div>
+        <div className="md:max-w-full max-w-[350px] h-full">
+          <div
+            className="flex overflow-x-auto space-x-6 pb-4 scroll-smooth snap-x snap-mandatory min-h-full"
             ref={scrollContainerRef}
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {blogs.map((blog) => (
               <div
                 key={blog._id}
-                className="flex-shrink-0 w-[300px] md:w-[372px] h-[302px]   transition-all duration-300 flex flex-col justify-between snap-center"
+                className="flex-shrink-0 w-[300px] md:w-[372px] h-[302px] md:h-full  transition-all duration-300 flex flex-col justify-between snap-center"
               >
                 <div key={blog._id} className="">
                   <BlogCard blog={blog} />
