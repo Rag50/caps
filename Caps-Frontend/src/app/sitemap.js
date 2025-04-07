@@ -1,7 +1,7 @@
 import client from "../sanity";
 
 export default async function sitemap() {
-  const query = `*[_type == "post"]{_id, title, slug, publishedAt,}`;
+  const query = `*[_type == "post"]{_id, slug, publishedAt}`;
   const blogs = await client.fetch(query);
   const query2 = `*[_type == "Fetures"]{_id, title, slug, publishedAt, Language}`;
   const post = await client.fetch(query2);
@@ -12,8 +12,8 @@ export default async function sitemap() {
       return {
         url: `https://capsai.co/blog/${blog.slug.current}`,
         lastModified: new Date(blog.publishedAt),
-        changeFrequency: "weekly",
-        priority: 0.8,
+        changeFrequency: "daily",
+        priority: 0.9,
       };
     });
   console.log(blogs);
@@ -64,6 +64,20 @@ export default async function sitemap() {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      
+      url: "https://capsai.co/blogs",
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      
+      url: "https://capsai.co/auto-subtitle-generator",
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    }
   ];
 
   return [...routes, ...blogUrls, ...languagesUrl];
