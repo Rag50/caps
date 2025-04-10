@@ -97,7 +97,7 @@ export default function Hero() {
         </div>
         <Modal isOpen={isModalOpen} onClose={closeModal} isMobile={isMobile} />
 
-        <Link className="order-1 md:order-2 w-fit h-fit" href="/upload-video">
+        <Link className="order-1 md:order-2 w-fit h-fit" href="/login">
           {/* <Button name={"Create video for free"} buttonColor={"bg-primary"}>
             <Image src={videoIcon} alt="Video Icon" className=" w-6 py-0.5" />
           </Button> */}

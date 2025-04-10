@@ -350,7 +350,7 @@ const Project = ({}) => {
           }}
         />
       </div>
-      <div className="fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4">
+      {/* <div className="fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4">
         <Link className="w-fit h-fit" href="/upload-video">
           <div
             className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
@@ -381,10 +381,10 @@ const Project = ({}) => {
                 width={24}
               />
             </div>
-            <h1 className="text-white ml-2">Upload New video</h1>
+            <h1 className="text-white ml-2">Upload New vsdsdsdideo</h1>
           </div>
         </Link>
-      </div>
+      </div> */}
     </>
   );
   return (
@@ -458,7 +458,7 @@ const Project = ({}) => {
             {renderVideoGrid()}
           </div>
         </div>
-        {renderMobileUploadButton()}
+        {/* {renderMobileUploadButton()} */}
       </div>
     </>
   );
