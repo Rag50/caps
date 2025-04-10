@@ -197,8 +197,7 @@ const PricingPlan = ({ plandata }) => {
 
   const currentPlan =
     plandata.find((planload) => planload.price === selectedPrice) || {};
-  // console.log("selectedPrice", selectedPrice);
-  // console.log("currentPlan", currentPlan);
+
   return (
     <div className=" relative w-fit ">
       {paymentSuccess && (
@@ -309,9 +308,9 @@ const PricingPlan = ({ plandata }) => {
                 onChange={onslideChange}
                 SliderIndex={theme === "dark" ? true : false}
               />
-              <div className="flex gap-5 -mt-[13px] justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
+              <div className="flex gap-5 -mt-[13px]  justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
                 <div>min Rs 49</div>
-                <div className="text-center">max Rs 1,299</div>
+                <div className="text-center ">max Rs 1,299</div>
               </div>
             </div>
           </div>
