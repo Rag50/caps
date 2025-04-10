@@ -7,7 +7,7 @@ export default async function sitemap() {
   const post = await client.fetch(query2);
 
   const blogUrls = blogs
-    .filter((blog) => blog.slug?.current && blog.publishedAt) // Ensure valid data
+    .filter((blog) => blog.slug?.current && blog.publishedAt)
     .map((blog) => {
       return {
         url: `https://capsai.co/blog/${blog.slug.current}`,
@@ -65,19 +65,17 @@ export default async function sitemap() {
       priority: 0.8,
     },
     {
-      
-      url: "https://capsai.co/blogs",
+      url: "https://capsai.co/blog",
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
-      
       url: "https://capsai.co/auto-subtitle-generator",
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.9,
-    }
+    },
   ];
 
   return [...routes, ...blogUrls, ...languagesUrl];

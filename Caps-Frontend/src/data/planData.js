@@ -14,15 +14,15 @@ const planData = [
         type: "Available",
       },
       {
-        feature: "1080p / 4K Import & Export",
+        feature: "First 10 mins – no watermark*",
         typeImage: available,
         type: "Available",
       },
-      {
-        feature: "No watermark",
-        typeImage: available,
-        type: "Information",
-      },
+      // {
+      //   feature: "No watermark",
+      //   typeImage: available,
+      //   type: "Information",
+      // },
     ],
     isMonthly: true,
     isCreator: false,

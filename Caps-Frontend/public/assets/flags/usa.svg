@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7410 3900">
+  <rect width="7410" height="3900" fill="#b22234"/>
+  <g fill="#fff">
+    <path d="M0 300h7410v300H0zm0 600h7410v300H0zm0 600h7410v300H0zm0 600h7410v300H0zm0 600h7410v300H0zm0 600h7410v300H0"/>
+  </g>
+  <rect width="2964" height="2100" fill="#3c3b6e"/>
+  <g fill="#fff">
+    <!-- 9 rows of 6 or 5 stars -->
+    <g id="s">
+      <polygon points="247,90 280,180 374,180 296,235 330,325 247,270 165,325 198,235 120,180 215,180"/>
+    </g>
+    <g id="row">
+      <use href="#s" x="247" y="90"/>
+      <use href="#s" x="741" y="90"/>
+      <use href="#s" x="1235" y="90"/>
+      <use href="#s" x="1729" y="90"/>
+      <use href="#s" x="2223" y="90"/>
+      <use href="#s" x="2717" y="90"/>
+    </g>
+    <use href="#row" y="210"/>
+    <use href="#row" y="420"/>
+    <use href="#row" y="630"/>
+    <use href="#row" y="840"/>
+    <use href="#row" y="1050"/>
+    <use href="#row" y="1260"/>
+    <use href="#row" y="1470"/>
+    <use href="#row" y="1680"/>
+    <use href="#row" y="1890"/>
+  </g>
+</svg>

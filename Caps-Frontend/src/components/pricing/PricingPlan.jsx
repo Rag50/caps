@@ -18,6 +18,24 @@ import {
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 
+const countries = [
+  {
+    code: "IND",
+    name: "India",
+    flag: "/assets/flags/flag-india.svg",
+  },
+  {
+    code: "USA",
+    name: "United States",
+    flag: "/assets/flags/usa.svg",
+  },
+  {
+    code: "UK",
+    name: "United Kingdom",
+    flag: "/assets/flags/flag-united-kingdom.svg",
+  },
+];
+
 const PricingPlan = ({ plandata }) => {
   const { theme } = useTheme();
   const marks = [
@@ -34,6 +52,7 @@ const PricingPlan = ({ plandata }) => {
   const [selectedPrice, setSelectedPrice] = useState(49);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [paymentFailure, setPaymentFailure] = useState(false);
+  const [selectedCountry, setSelectedCountry] = useState("IND");
   const router = useRouter();
   const [success, setsuccess] = useState(false);
   const { setOpen, loggedIn, setLoggedIn, user, video } =
@@ -178,8 +197,7 @@ const PricingPlan = ({ plandata }) => {
 
   const currentPlan =
     plandata.find((planload) => planload.price === selectedPrice) || {};
-  // console.log("selectedPrice", selectedPrice);
-  // console.log("currentPlan", currentPlan);
+
   return (
     <div className=" relative w-fit ">
       {paymentSuccess && (
@@ -239,8 +257,39 @@ const PricingPlan = ({ plandata }) => {
           <div className="flex flex-col gap-[17px]">
             <div className="flex flex-col gap-3">
               <div className=" flex flex-col gap-5">
-                <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
-                  {currentPlan.plan}
+                <div className="flex items-center justify-between">
+                  <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
+                    {currentPlan.plan}
+                  </div>          
+                  <div>
+                    {/* <Select
+                      defaultValue="IND"
+                      onValueChange={setSelectedCountry}
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Select a country" />
+                      </SelectTrigger>
+                      <SelectContent className="w-full bg-white">
+                        <SelectGroup>
+                          <SelectLabel>Currency</SelectLabel>
+                          {countries.map((country) => (
+                            <SelectItem key={country.code} value={country.code}>
+                              <div className="flex font-semibold gap-1">
+                                <img
+                                  src={country.flag}
+                                  alt={`${country.name} flag`}
+                                  className="w-6 h-4"
+                                  height={24}
+                                  width={24}
+                                />
+                                {country.code}
+                              </div>
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select> */}
+                  </div>
                 </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
                   <span className="font-semibold text-[16px]">
@@ -249,13 +298,9 @@ const PricingPlan = ({ plandata }) => {
                       {currentPlan.price}
                     </span>
                   </span>
-                  {/* <span className="text-sm font-medium">
-                  {currentPlan.delay} Sec or less each
-                </span> */}
                 </div>
               </div>
             </div>
-            {/* =change */}
 
             <div className="flex flex-col gap-[11px] -mt-[13px]">
               <CustomizedSlider
@@ -263,9 +308,9 @@ const PricingPlan = ({ plandata }) => {
                 onChange={onslideChange}
                 SliderIndex={theme === "dark" ? true : false}
               />
-              <div className="flex gap-5 -mt-[13px] justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
+              <div className="flex gap-5 -mt-[13px]  justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
                 <div>min Rs 49</div>
-                <div className="text-center">max Rs 1,299</div>
+                <div className="text-center ">max Rs 1,299</div>
               </div>
             </div>
           </div>
@@ -373,24 +418,6 @@ const PricingPlan = ({ plandata }) => {
           </div>
         </div>
       </div>
-
-      {/* <style jsx>{`
-        .div {
-          border-radius: 14.802px;
-          background-color: #000;
-          width: 79px;
-          height: 20px;
-        }
-        .div-2 {
-          border-radius: 50%;
-          box-shadow: 0px 5px 27px -5px rgba(0, 0, 0, 0.34);
-          background-color: #000;
-          align: right;
-          width: 21px;
-          height: 21px;
-        
-        }
-      `}</style> */}
     </div>
   );
 };

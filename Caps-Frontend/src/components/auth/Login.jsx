@@ -69,7 +69,7 @@ export default function Login({ type, api }) {
         sendWelcomeEmail(user.displayName, user.email);
       }
 
-      router.push("/upload-video");
+      router.push("/workspace/projects");
     } catch (error) {
       console.error("Error signing up with Google: ", error);
     }
