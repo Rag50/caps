@@ -260,9 +260,9 @@ const PricingPlan = ({ plandata }) => {
                 <div className="flex items-center justify-between">
                   <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
                     {currentPlan.plan}
-                  </div>
+                  </div>          
                   <div>
-                    <Select
+                    {/* <Select
                       defaultValue="IND"
                       onValueChange={setSelectedCountry}
                     >
@@ -288,7 +288,7 @@ const PricingPlan = ({ plandata }) => {
                           ))}
                         </SelectGroup>
                       </SelectContent>
-                    </Select>
+                    </Select> */}
                   </div>
                 </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
