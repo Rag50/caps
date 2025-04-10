@@ -17,15 +17,7 @@ import {
 } from "firebase/firestore";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "../../constants/components/ui/select";
+
 const countries = [
   {
     code: "IND",
