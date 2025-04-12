@@ -117,7 +117,7 @@ const BlogListPage = () => {
                 <Image
                   src={urlFor(blog.titleImage).url()}
                   alt={blog.title}
-                  className="w-full h-[200px] object-cover rounded-lg"
+                  className="w-full h-full object-fit rounded-lg"
                   width={370}
                   height={200}
                 />

@@ -1,21 +1,24 @@
 import client from "../sanity";
 
 export default async function sitemap() {
-  const query = `*[_type == "post"]{_id, slug, publishedAt}`;
+  const query = `*[_type == "post" && defined(slug.current) && defined(publishedAt)] | order(publishedAt desc)[0...1000] {
+    _id,
+    slug,
+    publishedAt
+  }`;
+  
   const blogs = await client.fetch(query);
   const query2 = `*[_type == "Fetures"]{_id, title, slug, publishedAt, Language}`;
   const post = await client.fetch(query2);
 
-  const blogUrls = blogs
-    .filter((blog) => blog.slug?.current && blog.publishedAt)
-    .map((blog) => {
-      return {
-        url: `https://capsai.co/blog/${blog.slug.current}`,
-        lastModified: new Date(blog.publishedAt),
-        changeFrequency: "daily",
-        priority: 0.9,
-      };
-    });
+  const blogUrls = blogs.map((blog) => {
+    return {
+      url: `https://capsai.co/blog/${blog.slug.current}`,
+      lastModified: new Date(blog.publishedAt),
+      changeFrequency: "daily",
+      priority: 0.9,
+    };
+  });
   console.log(blogs);
   console.log("blogUrls", blogUrls);
   const languagesUrl = post.map((post) => {
