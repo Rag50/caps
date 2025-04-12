@@ -1,11 +1,11 @@
 // sanity.js
-import sanityClient from "@sanity/client";
+import { createClient } from "@sanity/client";
 
-const client = sanityClient({
-  projectId: "ucn1evct", // replace with your Sanity project ID
-  dataset: "production", // replace with your dataset name
-  apiVersion: "2022-03-07", // use a specific date for API versioning
-  useCdn: true, // `true` if you want to use the CDN for faster response times
+const client = createClient({
+  projectId: "ucn1evct",
+  dataset: "production", 
+  apiVersion: "2022-03-07", 
+  useCdn: true,
 });
 
 export default client;
