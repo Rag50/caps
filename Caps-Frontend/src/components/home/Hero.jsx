@@ -15,7 +15,6 @@ export default function Hero() {
   const { theme } = useTheme();
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const openModal = () => {
@@ -97,7 +96,7 @@ export default function Hero() {
         </div>
         <Modal isOpen={isModalOpen} onClose={closeModal} isMobile={isMobile} />
 
-        <Link className="order-1 md:order-2 w-fit h-fit" href="/login">
+        <Link className="order-1 md:order-2 w-fit h-fit" href= {loggedIn ? "/workspace/projects" : "/login"} >
           {/* <Button name={"Create video for free"} buttonColor={"bg-primary"}>
             <Image src={videoIcon} alt="Video Icon" className=" w-6 py-0.5" />
           </Button> */}
