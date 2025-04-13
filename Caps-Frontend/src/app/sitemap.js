@@ -14,17 +14,16 @@ export default async function sitemap() {
   const blogUrls = blogs.map((blog) => {
     return {
       url: `https://capsai.co/blog/${blog.slug.current}`,
-      lastModified: new Date(blog.publishedAt),
+      lastModified: new Date(blog.publishedAt).toISOString(),
       changeFrequency: "daily",
       priority: 0.9,
     };
   });
-  console.log(blogs);
-  console.log("blogUrls", blogUrls);
+ 
   const languagesUrl = post.map((post) => {
     return {
       url: `https://capsai.co/auto-subtitle-generator/${post.Language}`,
-      lastModified: new Date(post.publishedAt),
+      lastModified: new Date(post.publishedAt).toISOString(),
       changeFrequency: "weekly",
       priority: 0.8,
     };
