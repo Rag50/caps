@@ -6,6 +6,7 @@ import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import Footer from "../../../components/home/Footer";
 import PromotionalBannerBlog from "../../../components/blogs/promotionalBannerBlog";
+import Head from 'next/head';
 // export const metadata = {
 //   title:"Caps Ai Blog",
 //   description:"Blog Page",
@@ -14,9 +15,10 @@ import PromotionalBannerBlog from "../../../components/blogs/promotionalBannerBl
 export async function generateMetadata({ params }) {
   const { slug } = params;
   const blog = await client.fetch(
-    `*[_type == "post" && slug.current == $slug][0]{_id, title, body, publishedAt, titleImage}`,
+    `*[_type == "post" && slug.current == $slug][0]{_id, title, body, publishedAt, titleImage, author}`,
     { slug }
   );
+
   const { image } = urlFor(blog.titleImage).url();
   return {
     title: blog.title,
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       type: "article",
       title: blog.title,
-      description: blog.excerpt,
+      description: blog.body[0]?.children[0]?.text || "Blog post description",
       url: `https://capsai.co/blog/${slug}`,
       siteName: "capsai.co",
       images: [
@@ -38,9 +40,11 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: "summary_large_image",
       title: blog.title,
-      description: blog.excerpt,
+      description: blog.body[0]?.children[0]?.text || "Blog post description",
       images: [image || "https://capsai.co/default-image.jpg"],
     },
+    // Adding structured data in the metadata
+  
   };
 }
 
@@ -48,23 +52,7 @@ export async function generateMetadata({ params }) {
 export default async function BlogContent({ params }) {
   const { slug } = params; // Access the slug from params
 
-  // useEffect(() => {
-  //   if (slug) {
-  //     const fetchBlog = async () => {
-  //       const query = `*[_type == "post" && slug.current == $slug][0]{_id, title, body, publishedAt, image}`;
-  //       try {
-  //         const result = await client.fetch(query, { slug });
-  //         setBlog(result);
-  //       } catch (error) {
-  //         console.error("Error fetching blog:", error);
-  //       }
-  //     };
 
-  //     fetchBlog();
-  //   }
-  // }, [slug]);
-
-  // if (!blog) return <div>Loading...</div>;
   const blog = await client.fetch(
     `*[_type == "post" && slug.current == $slug][0]{_id, title, body, publishedAt, titleImage, author}`,
     { slug }
@@ -136,10 +124,11 @@ export default async function BlogContent({ params }) {
     },
   };
 
-  console.log(blog)
+ 
   return (
     <>
       {/* <BlogContentPage slug={slug} /> */}
+     
       <article className="flex flex-col items-start w-full px-0 md:px-[125px] mt-20 gap-8">
         <div className="w-full gap-4 md:gap-0 flex flex-col md:flex-row items-center justify-between">
           <div className="px-4 md:px-0 w-full md:w-1/2">
@@ -215,12 +204,12 @@ export default async function BlogContent({ params }) {
         {/* <div className="items-center w-full px-5 md:px-0">
         <RelatedPosts blogs={blog} blogId={blog._id} />{" "}
       </div> */}
-      
+
         <BlogContentPage slug={slug} />
       </article>
-        <footer>
-              <Footer />
-            </footer>
+      <footer>
+        <Footer />
+      </footer>
     </>
   );
 }
