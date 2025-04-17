@@ -9,8 +9,8 @@ const ReferAnsEarn = ({}) => {
           alt="Image placeholder"
           className="order-1 md:order-2 w-full"
         />
-        <div className="order-2 md:order-1 text-center">
-          <div className="text-[22px] md:text-[38px] font-extrabold " >
+        <div className="order-2 md:order-1 text-center md:text-left">
+          <div className="md:text-left text-[22px] md:text-[38px] font-bold font-[900]" >
             <span className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]">
               Get 100 Free Subtitle Minutes
             </span>{" "}
@@ -27,7 +27,7 @@ const ReferAnsEarn = ({}) => {
 
       <div className="w-full space-y-2">
         <div className="text-[24px] font-bold">How it works</div>
-        <div className="flex flex-col md:flex-row justify-between w-full space-y-4">
+        <div className="flex flex-col md:flex-row justify-between w-full md:space-y-0 space-y-4">
           <Card
             title="Follow us on Instagram"
             subtitle="Head over to @capsai.co insta handle and hit that follow button."
@@ -57,7 +57,7 @@ const ReferAnsEarn = ({}) => {
             Need examples or ideas?
           </div>
         </div>
-        <div className="p-2 bg-[#000000] text-white font-bold rounded-full w-full">
+        <div className="p-2 bg-[#000000] text-white font-bold rounded-full w-full md:w-fit text-center">
           Check out recent reviews
         </div>
       </div>

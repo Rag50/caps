@@ -127,7 +127,7 @@ export default function Login({ type, api }) {
   };
 
   const handleVerify = async (otp) => {
-    console.log(typeof otp);
+    
     const code = Number(otp);
     uid = generateRandomUserId();
 
@@ -159,7 +159,7 @@ export default function Login({ type, api }) {
     const querySnapshot = await getDocs(q);
 
     if (!querySnapshot.empty) {
-      console.log("User exists in the database but is not signed in.");
+      // console.log("User exists in the database but is not signed in.");
       let val = isGmail(email);
       // if (val) {
       //   alert("OFF");

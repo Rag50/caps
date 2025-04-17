@@ -55,7 +55,7 @@ export default function Home() {
         const accessToken = loginData?.result?.accessToken?.id;
 
         setCookie("accessToken", accessToken);
-        console.log("login token created");
+        // console.log("login token created");
       }
     };
 

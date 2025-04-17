@@ -11,7 +11,7 @@ import ButtonUI from "../ui/uploadButton";
 import RelatedPosts from "../ui/relatedposts";
 import CTAfooter from "../home/CTAfooter";
 const ReaderPage = ({ blog }) => {
-  console.log("blog", blog._id);
+  // console.log("blog", blog._id);
   const [blogs, setBlogs] = useState([]);
   useEffect(() => {
     const fetchBlogs = async () => {

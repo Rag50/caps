@@ -36,11 +36,11 @@ const menuItems = [
     label: "Fuel Mins",
     href: "/workspace/pricing",
   },
-  {
-    icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
-    label: "Refer & Earn",
-    href: "/workspace/referEarn",
-  },
+  // {
+  //   icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
+  //   label: "Refer & Earn",
+  //   href: "/workspace/referEarn",
+  // },
   {
     icon: "https://capsaistore.blob.core.windows.net/capsaiassets/helpIcon.png",
     label: "Help",

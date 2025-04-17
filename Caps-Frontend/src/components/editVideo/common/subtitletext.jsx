@@ -86,7 +86,7 @@ const SubtitleText = ({
       // Calculate new font size based on diagonal movement
       // Adjust the division factor (20) to control resize sensitivity
       const newFontSize = Math.max(12, initialFontSize + (diagonal * direction) /10);
-      console.log(newFontSize);
+      // console.log(newFontSize);
       setFontsize(Math.min(newFontSize, 72)); // Set maximum font size to 72px
     }
 

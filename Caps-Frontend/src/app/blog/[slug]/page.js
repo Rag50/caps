@@ -6,7 +6,7 @@ import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import Footer from "../../../components/home/Footer";
 import PromotionalBannerBlog from "../../../components/blogs/promotionalBannerBlog";
-import Head from 'next/head';
+import Head from "next/head";
 // export const metadata = {
 //   title:"Caps Ai Blog",
 //   description:"Blog Page",
@@ -44,14 +44,11 @@ export async function generateMetadata({ params }) {
       images: [image || "https://capsai.co/default-image.jpg"],
     },
     // Adding structured data in the metadata
-  
   };
 }
 
-
 export default async function BlogContent({ params }) {
   const { slug } = params; // Access the slug from params
-
 
   const blog = await client.fetch(
     `*[_type == "post" && slug.current == $slug][0]{_id, title, body, publishedAt, titleImage, author}`,
@@ -124,11 +121,10 @@ export default async function BlogContent({ params }) {
     },
   };
 
- 
   return (
     <>
       {/* <BlogContentPage slug={slug} /> */}
-     
+
       <article className="flex flex-col items-start w-full px-0 md:px-[125px] mt-20 gap-8">
         <div className="w-full gap-4 md:gap-0 flex flex-col md:flex-row items-center justify-between">
           <div className="px-4 md:px-0 w-full md:w-1/2">
@@ -148,7 +144,7 @@ export default async function BlogContent({ params }) {
               <Image
                 src={urlFor(blog.titleImage).url()}
                 alt={blog.title}
-                layout="responsive"
+                fill
                 width={150}
                 height={150}
                 className="w-full  rounded-none"

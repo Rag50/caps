@@ -112,7 +112,7 @@ const Editor = ({
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
     )?.style;
-    console.log("Selected Style:", index);
+    // console.log("Selected Style:", index);
     setStyletempno(index);
     setSelectedStyle(style);
     setselectedfontcolor(captionStyles[index]["style"]["color"]);
@@ -206,7 +206,7 @@ const Editor = ({
   // };
   useEffect(() => {
     captionSounds.forEach((sound) => {
-      console.log(sound.file);
+      // console.log(sound.file);
       const audio = new Audio(sound.file); // Preload audio files
       audio.load();
     });
@@ -257,12 +257,12 @@ const Editor = ({
       setLastPlayedTimestamp(soundToPlay.timestamp);
       let file = soundToPlay.file.replace("MainSounds", "../../assets/sounds");
       playSound(file);
-      console.log("first", soundToPlay.file);
+      // console.log("first", soundToPlay.file);
     }
   }, [currentTime, captionSounds, lastPlayedTimestamp]);
 
   const handleExportClick = async (saveCond) => {
-    console.log("clicked");
+    // console.log("clicked");
     if (!user) {
       const provider = new GoogleAuthProvider();
       try {
@@ -344,7 +344,7 @@ const Editor = ({
 
         let vid = response.data.videoUrl;
 
-        console.log(" setShowWelcome(true)", showWelcome);
+        // console.log(" setShowWelcome(true)", showWelcome);
         let playvid = vid.replace(
           "http://localhost:3000",
           "https://captioncraftbackend.lol"
@@ -520,15 +520,15 @@ const Editor = ({
 
       const timer = setTimeout(() => {
         if (!isClicked.current) {
-          console.log(
-            "ButtonRef:",
-            buttonRef.current,
-            "isClicked:",
-            isClicked.current
-          );
+          // console.log(
+          //   "ButtonRef:",
+          //   buttonRef.current,
+          //   "isClicked:",
+          //   isClicked.current
+          // );
         }
         if (userData.usertype === "premium" && !isClicked.current) {
-          console.log("Triggering");
+          // console.log("Triggering");
           buttonRef.current.click();
         }
       }, 1200000); // 20 minutes
@@ -609,7 +609,7 @@ const Editor = ({
 
   const handletimechange = (e) => {
     const newtime = e.target.value;
-    console.log("newtime", newtime);
+    // console.log("newtime", newtime);
     setCurrentTime(newtime);
   };
   const [isLoading, setIsLoading] = useState(true);
@@ -642,7 +642,7 @@ const Editor = ({
           if (ispremium) {
           
             handleExportPopup();
-            console.log("ispremium");
+            // console.log("ispremium");
           } else {
             setisexportDropdownOpen(!isexportDropdownOpen);
           }
