@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   const { slug } = params;
   const query = `*[_type == "Fetures" &&  Language == $slug][0]{_id, Language,  titleImage,ctaImage,stepImages}`;
   const blog = await client.fetch(query, { slug });
-  console.log(blog);
+  
   return {
     title: blog.title,
     description: blog.title,

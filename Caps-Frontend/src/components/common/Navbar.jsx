@@ -117,7 +117,7 @@ export default function Navbar() {
 
   const handleexport = () => {
     const result = processExportData();
-    console.log(result);
+    // console.log(result);
   };
   const handleClickLogoutBtn = (event) => {
     setOpen(!open);

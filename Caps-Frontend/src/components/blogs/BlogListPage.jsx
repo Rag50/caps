@@ -43,7 +43,7 @@ const BlogListPage = () => {
         setCurrentPage(1); // reset to first page on tab change
         setLoading(false);
       } catch (error) {
-        console.error("Error fetching blogs:", error);
+        // console.error("Error fetching blogs:", error);
         setError("Failed to load blogs.");
         setLoading(false);
       }

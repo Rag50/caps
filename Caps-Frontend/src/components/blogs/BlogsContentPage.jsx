@@ -23,7 +23,7 @@ const BlogContentPage = ({ slug }) => {
         }
 
         const result = await client.fetch(query);
-        console.log(result);
+        // console.log(result);
         setBlogs(result);
       } catch (error) {
         console.error("Error fetching blogs:", error);

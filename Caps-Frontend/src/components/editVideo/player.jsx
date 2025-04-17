@@ -112,7 +112,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
     )?.style;
-    console.log("Selected Style:", style);
+    // console.log("Selected Style:", style);
     setSelectedStyle(style);
     setselectedfontcolor(captionStyles[index]["style"]["color"]);
 
@@ -324,7 +324,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
       let vid = response.data.videoUrl;
 
-      console.log(" setShowWelcome(true)", showWelcome);
+      // console.log(" setShowWelcome(true)", showWelcome);
       let playvid = vid.replace(
         "http://localhost:3000",
         "https://captioncraftbackend.lol"
@@ -1144,7 +1144,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                           current={currentCaption}
                           item={caption}
                           updateCaptionValue={(newValue) => {
-                            console.log(index);
+                            // console.log(index);
                             handleEdit(index, newValue, "text");
                           }}
                           currentTime={currentTime}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import planData from "../../data/planData"; // ./PricingPlan.jsx
 import PricingPlan from "../../components/pricing/PricingPlan";
 import { useTheme } from "next-themes";
+
 const Pricing = ({}) => {
   const { theme } = useTheme();
   return (

@@ -20,20 +20,20 @@ import { useRouter } from "next/navigation";
 
 const countries = [
   {
-    code: "IND",
+    code: "INR",
     name: "India",
     flag: "/assets/flags/flag-india.svg",
   },
   {
-    code: "USA",
+    code: "USD",
     name: "United States",
     flag: "/assets/flags/usa.svg",
   },
-  {
-    code: "UK",
-    name: "United Kingdom",
-    flag: "/assets/flags/flag-united-kingdom.svg",
-  },
+  // {
+  //   code: "EURO",
+  //   name: "United Kingdom",
+  //   flag: "/assets/flags/flag-united-kingdom.svg",
+  // },
 ];
 
 const PricingPlan = ({ plandata }) => {

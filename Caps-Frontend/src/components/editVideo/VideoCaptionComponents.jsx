@@ -193,7 +193,7 @@ const VideoCaptionComponents = ({
     setShowEmojiPicker(false);
   };
   const onSoundClick = (sound) => {
-    console.log("timeStart", timeStart);
+    // console.log("timeStart", timeStart);
     const selectedEmoji = sounds.find((s) => s.name === sound)?.emoji || null; // Find the emoji for the selected sound
     setSelectedSound(selectedEmoji);
     updateCaptionSound(timeStart, sound); // Update sound for the caption
@@ -207,7 +207,7 @@ const VideoCaptionComponents = ({
       top: rect.bottom + window.scrollY + 10, // Add some margin below the button
       left: rect.left + window.scrollX - 350, // Adjust alignment
     });
-    console.log("pickerPosition", pickerPosition);
+    // console.log("pickerPosition", pickerPosition);
     setShowEmojiPicker(!showEmojiPicker);
   };
 

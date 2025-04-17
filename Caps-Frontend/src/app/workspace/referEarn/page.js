@@ -1,6 +1,8 @@
 
+import ReferAnsEarn from "../../../components/workspace/referAndEarn";
+
 const page = () => {
-    return <div className="text-center">Comming soon.....</div>;
+    return <ReferAnsEarn/>;
   };
   
   export default page;
