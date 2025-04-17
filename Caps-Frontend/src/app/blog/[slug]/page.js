@@ -144,7 +144,6 @@ export default async function BlogContent({ params }) {
               <Image
                 src={urlFor(blog.titleImage).url()}
                 alt={blog.title}
-                fill
                 width={150}
                 height={150}
                 className="w-full  rounded-none"
