@@ -17,24 +17,50 @@ import {
 } from "firebase/firestore";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
+import Select from "react-select";
+import { components } from 'react-select';
 
-const countries = [
+const options = [
   {
-    code: "INR",
-    name: "India",
-    flag: "/assets/flags/flag-india.svg",
+    value: "INR",
+    label: "INR",
+    image: "https://flagcdn.com/in.svg",
   },
   {
-    code: "USD",
-    name: "United States",
-    flag: "/assets/flags/usa.svg",
+    value: "USD",
+    label: "USD",
+    image: "https://flagcdn.com/us.svg",
   },
-  // {
-  //   code: "EURO",
-  //   name: "United Kingdom",
-  //   flag: "/assets/flags/flag-united-kingdom.svg",
-  // },
 ];
+
+const CustomOption = ({ data, innerRef, innerProps }) => (
+  <div
+    ref={innerRef}
+    {...innerProps}
+    className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100"
+  >
+    <img
+      src={data.image}
+      alt={data.label}
+      className="w-6 h-4 mr-2 rounded-sm"
+    />
+    <span className="text-sm">{data.label}</span>
+  </div>
+);
+
+// Custom selected value renderer
+const CustomSingleValue = (props) => (
+  <components.SingleValue {...props}>
+    <div className="flex items-center">
+      <img
+        src={props.data.image}
+        alt={props.data.label}
+        className="w-6 h-4 mr-2 rounded-sm"
+      />
+      <span className="text-sm">{props.data.label}</span>
+    </div>
+  </components.SingleValue>
+);
 
 const PricingPlan = ({ plandata }) => {
   const { theme } = useTheme();
@@ -197,7 +223,6 @@ const PricingPlan = ({ plandata }) => {
 
   const currentPlan =
     plandata.find((planload) => planload.price === selectedPrice) || {};
-
   return (
     <div className=" relative w-fit ">
       {paymentSuccess && (
@@ -260,36 +285,19 @@ const PricingPlan = ({ plandata }) => {
                 <div className="flex items-center justify-between">
                   <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
                     {currentPlan.plan}
-                  </div>          
-                  <div>
-                    {/* <Select
-                      defaultValue="IND"
-                      onValueChange={setSelectedCountry}
-                    >
-                      <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select a country" />
-                      </SelectTrigger>
-                      <SelectContent className="w-full bg-white">
-                        <SelectGroup>
-                          <SelectLabel>Currency</SelectLabel>
-                          {countries.map((country) => (
-                            <SelectItem key={country.code} value={country.code}>
-                              <div className="flex font-semibold gap-1">
-                                <img
-                                  src={country.flag}
-                                  alt={`${country.name} flag`}
-                                  className="w-6 h-4"
-                                  height={24}
-                                  width={24}
-                                />
-                                {country.code}
-                              </div>
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select> */}
                   </div>
+
+                  <Select
+                    options={options}
+                    defaultValue={options[0]}
+                    components={{
+                      Option: CustomOption,
+                      SingleValue: CustomSingleValue,
+                      DropdownIndicator: () => null,
+                      IndicatorSeparator: () => null, 
+                    }}
+                    isSearchable={false}
+                  />
                 </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
                   <span className="font-semibold text-[16px]">
