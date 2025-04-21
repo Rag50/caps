@@ -127,7 +127,7 @@ export default function ComingSoonPopup({
                     className="text-2xl font-normal text-gray-800 "
                     style={{ fontFamily: "Anton, sans-serif" }}
                   >
-                    Magic Clips Coming Soon
+                    Smart Clips Coming Soon
                   </h2>
                   <p className="text-gray-600 ">
                     Be the first to create stunning Magic Clips effortlessly!
