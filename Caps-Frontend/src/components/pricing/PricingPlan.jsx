@@ -18,7 +18,7 @@ import {
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
-import { components } from 'react-select';
+import { components } from "react-select";
 
 const options = [
   {
@@ -91,7 +91,11 @@ const PricingPlan = ({ plandata }) => {
     name: userData?.name,
     id: user?.id,
   });
-  console.log(customer);
+  const [selectedOption, setSelectedOption] = useState(options[0].value); // default to English
+  console.log("selectedOption",selectedOption)
+  const handleChange = (option) => {
+    setSelectedOption(option.value);
+  };
   let cashfree;
   let initializeSDK = async function () {
     cashfree = await load({
@@ -223,6 +227,7 @@ const PricingPlan = ({ plandata }) => {
 
   const currentPlan =
     plandata.find((planload) => planload.price === selectedPrice) || {};
+
   return (
     <div className=" relative w-fit ">
       {paymentSuccess && (
@@ -293,17 +298,17 @@ const PricingPlan = ({ plandata }) => {
                     components={{
                       Option: CustomOption,
                       SingleValue: CustomSingleValue,
-                      DropdownIndicator: () => null,
-                      IndicatorSeparator: () => null, 
+                      IndicatorSeparator: () => null,
                     }}
                     isSearchable={false}
+                    onChange={handleChange}
                   />
                 </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
                   <span className="font-semibold text-[16px]">
-                    Rs{"  "}
+                   {selectedOption == "INR" ?  "Rs" : "$"}{" "}
                     <span className="text-3xl text-black dark:text-white font-extrabold">
-                      {currentPlan.price}
+                    {selectedOption == "INR" ?  currentPlan.price : ((currentPlan.price/85)).toFixed(2)}
                     </span>
                   </span>
                 </div>
