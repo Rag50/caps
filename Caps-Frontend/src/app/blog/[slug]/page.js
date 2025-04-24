@@ -6,7 +6,8 @@ import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import Footer from "../../../components/home/Footer";
 import PromotionalBannerBlog from "../../../components/blogs/promotionalBannerBlog";
-import Head from "next/head";
+import AdDialog from "../../../components/blogs/adDialog";
+ 
 // export const metadata = {
 //   title:"Caps Ai Blog",
 //   description:"Blog Page",
@@ -121,10 +122,11 @@ export default async function BlogContent({ params }) {
     },
   };
 
+ 
   return (
     <>
-      {/* <BlogContentPage slug={slug} /> */}
-
+     
+     <AdDialog/>
       <article className="flex flex-col items-start w-full px-0 md:px-[125px] mt-20 gap-8">
         <div className="w-full gap-4 md:gap-0 flex flex-col md:flex-row items-center justify-between">
           <div className="px-4 md:px-0 w-full md:w-1/2">

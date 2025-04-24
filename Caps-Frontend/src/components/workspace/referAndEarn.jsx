@@ -31,17 +31,17 @@ const ReferAnsEarn = ({}) => {
           <Card
             title="Follow us on Instagram"
             subtitle="Head over to @capsai.co insta handle and hit that follow button."
-            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/image 8090.png"
+            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/image%208090.png"
           />
           <Card
             title="Record a Short Review (30–60 sec)"
             subtitle="Tell us what you liked about CapsAI or how it helped your content. Can be faceless video also"
-            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/Group 1686554916 (1).png"
+            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/Group%201686554916%20(1).png"
           />
           <Card
             title="Post & Tag Us"
             subtitle="Post your review video on your  and tag @capsai.co Once we see the tag, your free minutes will be added!"
-            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/Group 1686554913 (1).png"
+            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/Group 1686554913 (1).png"
           />
         </div>
       </div>

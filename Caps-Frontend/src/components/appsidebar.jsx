@@ -38,7 +38,7 @@ const menuItems = [
   },
   {
     icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
-    label: "Refer & Earn",
+    label: "Earn Free Mins",
     href: "/workspace/referEarn",
   },
   {
