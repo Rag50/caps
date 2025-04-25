@@ -9,10 +9,19 @@ const ReferAnsEarn = ({}) => {
           alt="Image placeholder"
           width={384}
           height={254}
-          className="order-1 md:order-2 w-full  "
+          className="order-1 md:order-2 w-full"
         />
         <div className="order-2 md:order-1 text-center md:text-left">
-          <div className="md:text-left text-[22px] md:text-[38px] font-bold font-[900]">
+          <div
+            className="md:text-left text-[22px] md:text-[38px] font-bold"
+            style={{
+              fontFamily: "Gilroy",
+              fontWeight: 900,
+              fontSize: "38px",
+              lineHeight: "122%",
+              letterSpacing: "1%",
+            }}
+          >
             <span className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]">
               Get 100 Free Subtitle Minutes
             </span>{" "}
@@ -31,17 +40,17 @@ const ReferAnsEarn = ({}) => {
           <Card
             title="Follow us on Instagram"
             subtitle="Head over to @capsai.co insta handle and hit that follow button."
-            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/image 8090.png"
+            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/image1234.png"
           />
           <Card
             title="Record a Short Review (30–60 sec)"
             subtitle="Tell us what you liked about CapsAI or how it helped your content. Can be faceless video also"
-            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/Group 1686554916 (1).png"
+            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/Group%201686554916%20(1).png"
           />
           <Card
             title="Post & Tag Us"
             subtitle="Post your review video on your  and tag @capsai.co Once we see the tag, your free minutes will be added!"
-            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/Group 1686554913 (1).png"
+            image="https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/Group%201686554913%20(1).png"
           />
         </div>
       </div>
@@ -61,10 +70,10 @@ const ReferAnsEarn = ({}) => {
           </div>
         </div>
         <a
-          href="https://www.instagram.com/reel/DIUUQokq7ui/"
+          href="https://www.instagram.com/reel/DIYFMaxK6KB/"
           target="_blank"
           rel="noopener noreferrer"
-          className="p-2 bg-[#000000] text-white font-bold rounded-full w-full md:w-fit text-center"
+          className="px-4 py-2 bg-[#000000] text-white font-bold rounded-full w-full md:w-fit text-center"
         >
           Check out recent reviews
         </a>
@@ -77,18 +86,21 @@ export default ReferAnsEarn;
 
 const Card = ({ title, subtitle, image }) => {
   return (
-    <div className="flex flex-col space-y-1 w-full md:w-[280px]">
+    <div className="flex flex-col space-y-4 w-full md:w-[280px]">
       <div
-        className="h-[160px]  w-full rounded-[20px] items-center flex justify-center"
+        className="h-[160px]   w-full rounded-[20px] items-center flex justify-center"
         style={{
           background:
             "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
         }}
       >
-        <Image src={image} width={200} height={100} />
+        <Image src={image} width={200} height={100} className="h-full" />
       </div>
-      <div className="font-bold">{title}</div>
-      <div>{subtitle}</div>
+      <div>
+        {" "}
+        <div className="font-bold">{title}</div>
+        <div className="text-[#6B6B6B]">{subtitle}</div>
+      </div>
     </div>
   );
 };

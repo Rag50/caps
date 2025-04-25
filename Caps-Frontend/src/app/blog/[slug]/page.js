@@ -6,7 +6,8 @@ import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import Footer from "../../../components/home/Footer";
 import PromotionalBannerBlog from "../../../components/blogs/promotionalBannerBlog";
-import Head from "next/head";
+import AdDialog from "../../../components/blogs/adDialog";
+
 // export const metadata = {
 //   title:"Caps Ai Blog",
 //   description:"Blog Page",
@@ -123,9 +124,8 @@ export default async function BlogContent({ params }) {
 
   return (
     <>
-      {/* <BlogContentPage slug={slug} /> */}
-
-      <article className="flex flex-col items-start w-full px-0 md:px-[125px] mt-20 gap-8">
+      <AdDialog />
+      <article className="flex flex-col items-start w-full px-0 md:px-[125px] mt-20 gap-8 ">
         <div className="w-full gap-4 md:gap-0 flex flex-col md:flex-row items-center justify-between">
           <div className="px-4 md:px-0 w-full md:w-1/2">
             <h1
@@ -144,9 +144,11 @@ export default async function BlogContent({ params }) {
               <Image
                 src={urlFor(blog.titleImage).url()}
                 alt={blog.title}
-                width={150}
-                height={150}
-                className="w-full  rounded-none"
+                width={600}
+                height={600}
+                quality={100}
+                priority
+                className="w-full object-cover rounded-none"
               />
             )}
           </div>
@@ -155,7 +157,6 @@ export default async function BlogContent({ params }) {
           <div className="w-full md:w-2/3">
             {blog.body && (
               <>
-                {/* For mobile: Split the content and insert banner in the middle */}
                 <div className="md:hidden">
                   {blog.body
                     .slice(0, Math.ceil(blog.body.length / 2))
@@ -182,7 +183,7 @@ export default async function BlogContent({ params }) {
                     ))}
                 </div>
 
-                {/* For desktop: Show full content without interruption */}
+                {/* For desktop: Show full conten</div>t without interruption */}
                 <div className="hidden md:block">
                   <PortableText value={blog.body} components={components} />
                 </div>
