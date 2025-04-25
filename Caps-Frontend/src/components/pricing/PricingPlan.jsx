@@ -92,7 +92,7 @@ const PricingPlan = ({ plandata }) => {
     id: user?.id,
   });
   const [selectedOption, setSelectedOption] = useState(options[0].value); // default to English
-  console.log("selectedOption",selectedOption)
+  console.log("selectedOption", selectedOption);
   const handleChange = (option) => {
     setSelectedOption(option.value);
   };
@@ -306,9 +306,11 @@ const PricingPlan = ({ plandata }) => {
                 </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
                   <span className="font-semibold text-[16px]">
-                   {selectedOption == "INR" ?  "Rs" : "$"}{" "}
+                    {selectedOption == "INR" ? "Rs" : "$"}{" "}
                     <span className="text-3xl text-black dark:text-white font-extrabold">
-                    {selectedOption == "INR" ?  currentPlan.price : ((currentPlan.price/85)).toFixed(2)}
+                      {selectedOption == "INR"
+                        ? currentPlan.price
+                        : (currentPlan.price / 85).toFixed(2)}
                     </span>
                   </span>
                 </div>
@@ -322,8 +324,10 @@ const PricingPlan = ({ plandata }) => {
                 SliderIndex={theme === "dark" ? true : false}
               />
               <div className="flex gap-5 -mt-[13px]  justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
-                <div>min Rs 49</div>
-                <div className="text-center ">max Rs 1,299</div>
+                <div>min {selectedOption == "INR" ? "Rs 49" : "$ 0.58"}</div>
+                <div className="text-center ">
+                  max {selectedOption == "INR" ? "Rs 1,299" : "$ 15.28"}
+                </div>
               </div>
             </div>
           </div>

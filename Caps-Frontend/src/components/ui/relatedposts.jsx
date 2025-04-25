@@ -83,7 +83,7 @@ const RelatedPosts = ({ blogs, blogId }) => {
               </div>
             ))}
           </div>
-          <div className="gap-[6px] ">
+          {/* <div className="gap-[6px] ">
             <button
               onClick={() => scroll("left")}
               disabled={!canScrollLeft}
@@ -128,7 +128,7 @@ const RelatedPosts = ({ blogs, blogId }) => {
                 />
               </svg>
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

@@ -112,7 +112,7 @@ export default function Footer() {
               </div>
             </div>
             <div className="flex flex-col">
-              <div className="flex justify-center items-center gap-5">
+              <div className="flex justify-between items-center gap-5">
                 <IconButton
                   onClick={() =>
                     window.open("https://www.instagram.com/caps_ai_/", "_blank")
@@ -200,7 +200,7 @@ export default function Footer() {
             {" "}
             <hr class="border-t border-[#545454]  " />
             <div className="flex justify-center items-center gap-5 m-5 text-[12px] text-[#B3B3B3] font-light">
-              Made with love in 🇮🇳 - ©Copyright 2024 Capsai.co
+              Made with love in 🇮🇳 - ©Copyright 2025 Capsai.co
             </div>
           </div>
         </div>
@@ -213,7 +213,7 @@ function IconButton({ children, onClick }) {
   return (
     <button
       onClick={onClick}
-      className="text-white bg-primary px-5 py-5 hover:bg-gray-800 duration-300 rounded-full text-3xl"
+      className="text-white bg-[#000000] px-5 py-5 hover:bg-gray-800 duration-300 rounded-full text-3xl"
     >
       {children}
     </button>
