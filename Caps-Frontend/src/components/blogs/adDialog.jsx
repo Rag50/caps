@@ -11,7 +11,7 @@ const AdDialog = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setVisible(true);
-    }, 3000); // 3000 milliseconds = 3 seconds
+    }, 6000);
     return () => clearTimeout(timer);
   }, []);
   return (
@@ -22,11 +22,12 @@ const AdDialog = () => {
         PaperProps={{
           style: {
             borderRadius: "20px",
+           
           },
         }}
         maxWidth="md"
       >
-        <div className="space-y-6 flex flex-col max-w-[550px] items-center justify-center rounded-full">
+        <div className="space-y-6 flex flex-col max-w-[450px] items-center justify-center rounded-full">
           <Image
             src="https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/image12.png"
             alt="blog capsai"
@@ -34,25 +35,27 @@ const AdDialog = () => {
             height={400}
             className="w-full h-full"
           />
-          <div
-            className=" md:text-[32px] text-[20px]"
-            style={{ fontFamily: "Anton, sans-serif" }}
-          >
-            Boost your content with AI subtitles
-          </div>
-          <div className=" md:text-[20px] text-[14px] text-center px-4 md:px-16">
-            CapsAI helps creators add accurate, fast, and engaging subtitles -
-            in any language. Perfect for Reels, Shorts, and YouTube.
+          <div className="space-y-4 text-center">
+            <div
+              className=" md:text-[28px] text-[20px]"
+              style={{ fontFamily: "Anton, sans-serif" }}
+            >
+              Boost your content with AI subtitles
+            </div>
+            <div className=" md:text-[18px] text-[14px] text-center px-4 md:px-8 text-[#808080]">
+              CapsAI helps creators add accurate, fast, and engaging subtitles -
+              in any language. Perfect for Reels, Shorts, and YouTube.
+            </div>
           </div>
           <div className="flex gap-4 justify-between w-full px-8">
             <button
-              className="bg-white text-black rounded-full  md:py-4 py-2 md:px-8 px-4 w-full shadow-sm border border-[#F0F0F0] font-bold md:text-[24px] text-[16px]"
+              className="bg-white text-black rounded-full  md:py-4 py-1 md:px-6 px-2  w-full shadow-lg border border-[#F0F0F0] font-bold md:text-[18px] text-[16px]"
               onClick={() => setVisible(false)}
             >
               Skip
             </button>
             <Link
-              className="text-center bg-[#00BE13] text-white rounded-full md:py-4 py-2 md:px-8 px-4 w-full shadow-sm font-bold md:text-[24px] text-[16px]"
+              className="text-center bg-[#000000] text-white rounded-full md:py-4 py-1 md:px-6 px-2 w-full shadow-sm font-bold md:text-[18px] text-[16px]"
               href="/upload-video"
             >
               Try for Free

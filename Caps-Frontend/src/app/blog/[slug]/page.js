@@ -85,7 +85,7 @@ export default async function BlogContent({ params }) {
         <h3 className="text-xl font-bold mt-4 mb-2">{children}</h3>
       ),
       normal: ({ children }) => (
-        <p className="text-base mb-5 text-[#5F6062]">{children}</p>
+        <p className="text-[16px] mb-5 text-[#5F6062]">{children}</p>
       ),
       blockquote: ({ children }) => (
         <blockquote className="border-l-4 border-gray-300 pl-4 italic my-4">
@@ -95,7 +95,7 @@ export default async function BlogContent({ params }) {
     },
     marks: {
       strong: ({ children }) => (
-        <strong className="font-bold">{children}</strong>
+        <strong className="font-bold text-2xl text-[#000000]">{children}</strong>
       ),
       em: ({ children }) => <em className="italic">{children}</em>,
       link: ({ children, value }) => (

@@ -22,7 +22,7 @@ const BlogCard = ({ blog }) => {
           })}
         </div>
 
-        <div className="md:text-2xl text-xl font-bold pr-12 mt-[10px]">
+        <div className="md:text-[24px] text-xl font-bold pr-12 mt-[5px]">
           {blog.title}
         </div>
       </Link>
