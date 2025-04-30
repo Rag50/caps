@@ -25,15 +25,24 @@ import Skeleton from "@mui/material/Skeleton";
 import ProjectContainer from "./projectcontainer";
 const db = getFirestore(app);
 const auth = getAuth(app);
+import { usePathname } from "next/navigation";
 import ComingSoonPopup from "./commingsoonPopup";
+const HIDE_NAVBAR_ROUTES = [
+  "/onboarding",
+  "/onboarding/projects",
+  "/onboarding/pricing",
+];
 const Project = ({}) => {
   const { theme } = useTheme();
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [videos, setVideos] = useState([]);
   const user = auth.currentUser;
+   const pathname = usePathname();
   const { userData, loading, error } = useUserData(user?.uid);
   const router = useRouter();
   const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);
+  const hideBar = HIDE_NAVBAR_ROUTES.includes(pathname);
+
   const hadleEditvideo = useCallback(async (videoId) => {
     router.push("/edit-video");
     try {
@@ -407,7 +416,7 @@ const Project = ({}) => {
             <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-5 md:gap-10">
               <Link
                 className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
-                href="/upload-video"
+                href= {!hideBar ? "/upload-video" : "/login"}
               >
                 <div className="flex flex-col md:px-10 px-5">
                   <div className="md:text-[20px] text-[16px] font-bold">
@@ -455,7 +464,7 @@ const Project = ({}) => {
                 </div>
               </div>
             </div>
-            {renderVideoGrid()}
+            { !hideBar && renderVideoGrid()}
           </div>
         </div>
         {/* {renderMobileUploadButton()} */}

@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import CustomizedSlider from "../common/sliderComp";
 import { load } from "@cashfreepayments/cashfree-js";
 import axios from "axios";
@@ -7,6 +7,7 @@ import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
 import { app } from "../../utils/firebaseConfig";
 import tick from "../../assets/tick.png";
+import { getUserCountry } from "../../utils/getUserCountry";
 import {
   addDoc,
   collection,
@@ -78,24 +79,38 @@ const PricingPlan = ({ plandata }) => {
   const [selectedPrice, setSelectedPrice] = useState(49);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [paymentFailure, setPaymentFailure] = useState(false);
-  const [selectedCountry, setSelectedCountry] = useState("IND");
+
   const router = useRouter();
   const [success, setsuccess] = useState(false);
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
-  console.log(user);
+
   const { userData, loading, error } = useUserData(user?.uid);
-  console.log(userData, "price");
+
   const [customer, setcustomer] = useState({
     email: userData?.email,
     name: userData?.name,
     id: user?.id,
   });
-  const [selectedOption, setSelectedOption] = useState(options[0].value); // default to English
-  console.log("selectedOption", selectedOption);
+  const [selectedCountry, setSelectedCountry] = useState(options[0].value);
+
+  useEffect(() => {
+    async function fetchCountry() {
+      const currency = await getUserCountry();
+      if (currency === "INR") {
+        setSelectedCountry("USD");
+      } else {
+        setSelectedCountry("INR");
+        
+      }
+    }
+    fetchCountry();
+  }, []);
+
   const handleChange = (option) => {
-    setSelectedOption(option.value);
+    setSelectedCountry(option.value);
   };
+
   let cashfree;
   let initializeSDK = async function () {
     cashfree = await load({
@@ -291,24 +306,23 @@ const PricingPlan = ({ plandata }) => {
                   <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
                     {currentPlan.plan}
                   </div>
-
-                  <Select
-                    options={options}
-                    defaultValue={options[0]}
-                    components={{
-                      Option: CustomOption,
-                      SingleValue: CustomSingleValue,
-                      IndicatorSeparator: () => null,
-                    }}
-                    isSearchable={false}
-                    onChange={handleChange}
+                  <Select options={options}
+                  value={options.find((o) => o.value === selectedCountry)}
+                  components=
+                  {{
+                    Option: CustomOption,
+                    SingleValue: CustomSingleValue,
+                    IndicatorSeparator: () => null,
+                  }}
+                  isSearchable={false}
+                  onChange={handleChange}
                   />
                 </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
                   <span className="font-semibold text-[16px]">
-                    {selectedOption == "INR" ? "Rs" : "$"}{" "}
+                    {selectedCountry == "INR" ? "Rs" : "$"}{" "}
                     <span className="text-3xl text-black dark:text-white font-extrabold">
-                      {selectedOption == "INR"
+                      {selectedCountry == "INR"
                         ? currentPlan.price
                         : (currentPlan.price / 85).toFixed(2)}
                     </span>
@@ -324,9 +338,9 @@ const PricingPlan = ({ plandata }) => {
                 SliderIndex={theme === "dark" ? true : false}
               />
               <div className=" flex gap-5 -mt-[13px]  justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
-                <div>min {selectedOption == "INR" ? "Rs 49" : "$ 0.58"}</div>
+                <div>min {selectedCountry == "INR" ? "Rs 49" : "$ 0.58"}</div>
                 <div className="text-center ">
-                  max {selectedOption == "INR" ? "Rs 1,299" : "$ 15.28"}
+                  max {selectedCountry == "INR" ? "Rs 1,299" : "$ 15.28"}
                 </div>
               </div>
             </div>
