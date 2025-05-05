@@ -1,7 +1,4 @@
 import Link from "next/link";
-import Button from "../common/Button";
-import videoIcon from "../../assets/video/video-icon.png";
-import Image from "next/image";
 import YouTube from "react-youtube";
 // import UploadVideoButton from "../UploadVideoButton";
 import Lottie from "react-lottie";
@@ -96,7 +93,10 @@ export default function Hero() {
         </div>
         <Modal isOpen={isModalOpen} onClose={closeModal} isMobile={isMobile} />
 
-        <Link className="order-1 md:order-2 w-fit h-fit" href= {loggedIn ? "/workspace/projects" : "/login"} >
+        <Link
+          className="order-1 md:order-2 w-fit h-fit"
+          href={loggedIn ? "/workspace/projects" : "/onboarding/projects"}
+        >
           {/* <Button name={"Create video for free"} buttonColor={"bg-primary"}>
             <Image src={videoIcon} alt="Video Icon" className=" w-6 py-0.5" />
           </Button> */}
