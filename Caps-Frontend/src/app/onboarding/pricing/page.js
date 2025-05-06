@@ -1,9 +1,10 @@
-import Pricing from "../../../components/workspace/pricing";
+
+import ReferAnsEarn from "../../../components/workspace/referAndEarn";
 
 const page = () => {
   return (
     <div className="items-center justify-center">
-      <Pricing />
+      <ReferAnsEarn />
     </div>
   );
 };

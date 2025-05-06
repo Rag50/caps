@@ -36,7 +36,7 @@ const AppSideBar = () => {
         href: "/onboarding/projects",
       },
       {
-        icon: "https://capsaistore.blob.core.windows.net/capsaiassets/fuelMinIcon.png",
+        icon: "https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/Refer & Earn Icon.png",
         label: "Get Free Minutes",
         href: "/onboarding/pricing",
       },
@@ -64,45 +64,61 @@ const AppSideBar = () => {
 
   const renderUserInfo = () => (
     <div
-      className="w-[252px] h-[191px] mt-[50px] px-3 py-5 rounded-lg flex flex-col gap-0"
+      className="w-[252px] h-[191px] mt-[50px] px-3 py-5 rounded-lg flex flex-col gap-0 justify-between"
       style={{
         background:
           "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
       }}
     >
       {hideBar ? (
-        <div className="h-full flex flex-col justify-start items-center text-center space-y-3">
-          <h1
-            className="text-[16px]"
-            style={{ fontFamily: "Anton, sans-serif" }}
-          >
-            Level Up Your Content with AI
-          </h1>
-          <h3 className="text-[13px] text-[#7f7f7f]">
-            Save hours. Create better. Publish faster.
-          </h3>
+        <div className="h-full flex flex-col justify-between items-center text-center space-y-3">
+          <div className="flex flex-col space-y-1">
+            <h1
+              className="text-[16px]"
+              style={{ fontFamily: "Anton, sans-serif" }}
+            >
+              Level Up Your Content with AI
+            </h1>
+            <h3 className="text-[13px] text-[#7f7f7f] px-6">
+              Save hours. Create better. Publish faster.
+            </h3>
+          </div>
           <div
             className="w-[70%] rounded-lg flex flex-col gap-0"
             style={{
-              background:
-                "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
-              border: "1px solid",
-              borderImageSource:
-                "linear-gradient(91.12deg, #D100D5 32.8%, #FF9820 53.59%, #FF371E 76.11%)",
-              borderImageSlice: 1,
+              background: "#FFFFFF",
+              border: "1px solid #FFFFFF",
             }}
           />
           <Link
             href="/login"
-            className="px-6 py-2 text-[#FFFFFF] rounded-full font-semibold"
+            className="px-14 py-3 text-[#FFFFFF] rounded-full font-semibold relative overflow-hidden"
             style={{
-              background:
-                "linear-gradient(102.33deg, #000000 11.28%, #5C5A64 29.76%, #000000 47.54%)",
+              background: "#000000",
               boxShadow: "0px 4px 10px 0px #0000001A",
             }}
           >
-            Login/Signup
+            <span className="relative z-10">Login/Signup</span>
+            <div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-40 animate-shine"
+              style={{
+                transform: "translateX(-100%)",
+              }}
+            />
           </Link>
+          <style jsx>{`
+            @keyframes shine {
+              0% {
+                transform: translateX(-100%);
+              }
+              100% {
+                transform: translateX(100%);
+              }
+            }
+            .animate-shine {
+              animation: shine 2s infinite;
+            }
+          `}</style>
         </div>
       ) : (
         <div className="h-full flex flex-col justify-center gap-4 items-start">

@@ -52,7 +52,7 @@ const AppNavBar = () => {
         {shouldHideNavbar ? (
           <Link
             href="/login"
-            className="flex items-center border rounded-[24px] p-[6px] text-[#7f7f7f]"
+            className="flex items-center border rounded-[24px] px-6 py-3 text-[#7f7f7f]"
           >
             Login/Signup
           </Link>
