@@ -28,20 +28,22 @@ const AppSideBar = () => {
   const { userData } = useUserData(user?.uid);
   const [selectedItem, setSelectedItem] = useState(null);
   const hideBar = HIDE_NAVBAR_ROUTES.includes(pathname);
+  const isOnboarding = pathname.includes("/onboarding");
   const menuItems = useMemo(() => {
     const baseItems = [
       {
         icon: "https://capsaistore.blob.core.windows.net/capsaiassets/folderIcon.png",
         label: "My Videos",
-        href: "/onboarding/projects",
+        href: `${isOnboarding ? "/onboarding/projects" : "/workspace/projects"}`,
       },
-      {
+    ];
+    if (isOnboarding) {
+      baseItems.push({
         icon: "https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/Refer & Earn Icon.png",
         label: "Get Free Minutes",
         href: "/onboarding/pricing",
-      },
-    ];
-
+      });
+    }
     if (!hideBar) {
       baseItems.push(
         {
