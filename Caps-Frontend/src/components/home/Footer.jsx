@@ -56,7 +56,7 @@ export default function Footer() {
         <div className=" md:hidden justify-center items-center">
           <h3 className="text-center md:hidden ">Powered by</h3>
           <img
-            src="https://capsaistore.blob.core.windows.net/capsaiassets/Group 1686554468 1.png"
+            src="https://capsaistore.blob.core.windows.net/capsaiassets/images/poweredbyImage.png"
             className="w-[250px] h-full m-auto mt-2"
           />
         </div>
@@ -106,8 +106,8 @@ export default function Footer() {
               <div className="mt-5 ">
                 <h3 className="mb-2">Powered by</h3>
                 <img
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/Group 1686554468 1.png"
-                  className="w-[272px] h-[75px]"
+                  src="https://capsaistore.blob.core.windows.net/capsaiassets/images/poweredbyImage.png"
+                  className=""
                 />
               </div>
             </div>
@@ -139,7 +139,7 @@ export default function Footer() {
                 </IconButton>
               </div>
               <div className="flex gap-5">
-                <div className="text-[14px] justify-between flex flex-col items-end">
+                <div className="text-[14px]  flex flex-col items-end justify-end">
                   <Link
                     href={"/blog"}
                     className="hover:text-secondary duration-300 py-2.5"
