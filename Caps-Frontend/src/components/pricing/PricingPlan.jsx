@@ -98,9 +98,9 @@ const PricingPlan = ({ plandata }) => {
     async function fetchCountry() {
       const currency = await getUserCountry();
       if (currency === "INR") {
-        setSelectedCountry("USD");
-      } else {
         setSelectedCountry("INR");
+      } else {
+        setSelectedCountry("USD");
         
       }
     }
