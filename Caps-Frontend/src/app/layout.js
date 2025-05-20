@@ -213,7 +213,11 @@ export default function RootLayout({ children, pageProps }) {
           `,
           }}
         />
-
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039378945132607"
+          crossorigin="anonymous"
+        ></script>
         <title>CapsAI</title>
         <meta name="description" content={metadata.description} />
         <link rel="icon" href="/favicon.ico" />
@@ -272,4 +276,3 @@ export default function RootLayout({ children, pageProps }) {
     </html>
   );
 }
-

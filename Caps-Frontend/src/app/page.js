@@ -22,6 +22,7 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
 import CTAfooter from "@/components/home/CTAfooter";
+import AdBanner from "@/components/common/AdBanner";
 export default function Home() {
   const { data: session } = useSession();
   const { theme } = useTheme();
@@ -137,6 +138,7 @@ export default function Home() {
           </div>
         </div>
       </div>
+      <AdBanner />
       <div className="dark:bg-[#121214]">
         <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
           <div className="flex flex-col mt-10 py-10 justify-center items-end">
