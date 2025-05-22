@@ -296,12 +296,14 @@ const UplooadUi = ({
                     ?.label
                 }
               </div>
+              <div className="p-2 bg-white rounded-lg">
               <IoIosArrowDown
                 style={{
                   transform: showLanguage ? "rotate(180deg)" : "rotate(0deg)",
                   transition: "transform 0.3s",
                 }}
-              />
+               
+              /></div>
               {showLanguage && (
                 <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] scrollbar-hidden overflow-y-auto">
                   {language.map((lang) => (

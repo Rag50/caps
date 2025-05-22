@@ -300,7 +300,7 @@ const Project = ({}) => {
       </div>
     </div>
   );
-  const rendermagicLink = () => {
+  const renderSmartclips = () => {
     <div className="space-y-8 w-full">
       <div>
         <h2 className="text-xl font-semibold mb-4 text-left">Latest Edits</h2>

@@ -23,6 +23,10 @@ const ProjectContainer = ({
   const [Rename, setRename] = useState(false);
   const [newName, setNewName] = useState(videoName);
   // console.log("date", createdAt);
+
+  const dropdownRef = useRef(null);
+  // console.log("date", createdAt);const dropdownRef = useRef(null);
+  // console.log("date", createdAt);
   const toggleDropdown = () => setIsOpen(!isOpen);
 
   // const handleDelete = () => {
@@ -39,6 +43,21 @@ const ProjectContainer = ({
       }
     }
   };
+   
+
+  // 🔽 Close dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
   return (
     <div className="w-[188px] bg-[#F7F7F7]">
       {Rename && (
@@ -104,7 +123,7 @@ const ProjectContainer = ({
           <div className="text-gray-800 dark:text-white text-[14px]">
             {videoName} 
           </div>
-          <div className="relative inline-block text-left">
+          <div className="relative inline-block text-left" ref={dropdownRef}>
             <button
               onClick={toggleDropdown}
               className="rounded-full hover:bg-gray-200 focus:outline-none"

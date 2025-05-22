@@ -76,7 +76,7 @@ const VideoStyleComponent = ({
         {captionColors.slice(0, 4).map(({ color }) => (
           <div
             key={color}
-            className={`w-[80px] md:w-[140px] h-[36px] md:h-[50px] rounded-md ${
+            className={`w-[80px] md:w-[130px] h-[36px] md:h-[50px] rounded-md  ${
               selectedColor === color ? "border-[3px] border-black" : ""
             }`}
             style={{ backgroundColor: color }}

@@ -52,9 +52,9 @@ export default function ImageList() {
     "https://capsaistore.blob.core.windows.net/capsaiassets/Cloudinary_uidxcf_1_1_1_yixmuq.mp4",
     "https://capsaistore.blob.core.windows.net/capsaiassets/Haramkor (2) (1) (1) (1).mp4",
     "https://capsaistore.blob.core.windows.net/capsaiassets/MAin_mp4_1_c8chsq_utpmge_1_1_adtjnd.mp4",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/MAin_mp4_2_lavexk_jitmhz_1_1_1_b6qh1e.mp4",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/MAin_mp4_3_lgho4a_xnldoa_1_1_ltkro7.mp4",
     "https://capsaistore.blob.core.windows.net/capsaiassets/MAin_mp4_cca52o_vjctn2_1_1_asuwav.mp4",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/homepagevideos/MrBeast.mp4",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/homepagevideos/SamAltmanyou.mp4"
   ];
 
   return (

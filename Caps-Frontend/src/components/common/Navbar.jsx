@@ -145,32 +145,24 @@ export default function Navbar() {
             />
           </Link>
           <div className="hidden md:flex md:gap-10 md:items-center">
-            <Link
-              href="/pricing"
-              className=" dark:text-[#EDEDED]"
-            >
+            <Link href="/pricing" className=" dark:text-[#EDEDED]">
               Pricing
             </Link>
             {loggedIn ? (
               <>
-                <Link
-                  href="/workspace/projects"
-                  className=""
-                >
+                {/* <Link href="/workspace/projects" className="">
                   Workspace
                 </Link>
-                <Link
-                  href="/feedback"
-                  className="dark:text-[#EDEDED]"
-                >
+                <Link href="/feedback" className="dark:text-[#EDEDED]">
                   Feedback
-                </Link>
+                </Link> */}
                 <div className="flex gap-5 justify-center items-center">
                   <div
-                    className=" flex items-center gap-2 border border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer"
-                    onClick={handleClickLogoutBtn}
+                    className= {`flex items-center gap-2 border p-2 ${isHomePage ? "bg-black text-white" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
+                    // onClick={handleClickLogoutBtn}
+                    onClick={() => router.push("/workspace/projects")}
                   >
-                    <div className="flex items-center">
+                    <div className="flex items-center p-2">
                       {userData ? (
                         <div className="px-1">
                           <Image
@@ -186,23 +178,29 @@ export default function Navbar() {
                           <h1>C</h1>
                         </div>
                       )}
-                      {userData && (
-                        <div
-                          className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
-                            userData.usertype === "free"
-                              ? "text-[#3FB81B] bg-[#E8FFE7]"
-                              : "text-[#FFFFFF] bg-[#D100D5]"
-                          }`}
-                        >
-                          {userData.usertype === "free" ? "Free" : "Premium"}
-                        </div>
+                      {isHomePage ? (
+                        <div className="text-[18px] text-white font-bold">Go to Workspace</div>
+                      ) : (
+                        userData && (
+                          <div
+                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
+                              userData.usertype === "free"
+                                ? "text-[#3FB81B] bg-[#E8FFE7]"
+                                : "text-[#FFFFFF] bg-[#D100D5]"
+                            }`}
+                          >
+                            {userData.usertype === "free" ? "Free" : "Premium"}
+                          </div>
+                        )
                       )}
                     </div>
 
-                    <IoIosArrowDown
-                      className=" text-stone-600"
-                      onClick={handleClickLogoutBtn}
-                    />
+                    {!isHomePage && (
+                      <IoIosArrowDown
+                        className=" text-stone-600"
+                        onClick={handleClickLogoutBtn}
+                      />
+                    )}
                   </div>
                   {/* //settheme buttons */}
                   {/* <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
@@ -312,10 +310,7 @@ export default function Navbar() {
             ) : (
               <>
                 {" "}
-                <Link
-                  href="/#features"
-                  className=" dark:text-[#EDEDED]"
-                >
+                <Link href="/#features" className=" dark:text-[#EDEDED]">
                   Features
                 </Link>
                 <div className="flex gap-5 justify-center items-center">
