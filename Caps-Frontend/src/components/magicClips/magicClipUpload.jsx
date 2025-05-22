@@ -3,6 +3,7 @@
 import Image from "next/image";
 import React, { useState } from "react";
 import { IoClose } from "react-icons/io5";
+import { Close } from "@mui/icons-material";
 import Inflag from "../../assets/Ind.png";
 import Usflag from "../../assets/Usflag.png";
 import Link from "next/link";
@@ -26,6 +27,9 @@ const MagicClipUpload = ({}) => {
   const [showLanguage, setShowLanguage] = useState(false);
   const [selectedLanguage, setselectedLanguage] = useState("Hinglish");
   const [selectedDuration, setSelectedDuration] = useState("Auto");
+  const [YouTubeLink, setYouTubeLink] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [showUploadError, setShowUploadError] = useState(false);
   const handleUpload = async (file) => {
     if (!file) return;
     setShowVideo(true);
@@ -81,6 +85,30 @@ const MagicClipUpload = ({}) => {
       }
     };
   };
+
+  const confirmUpload = async (e) => {
+    console.log("first");
+    e.preventDefault();
+    setUploading(true);
+    try {
+      const payload = {
+        youtubeUrl: YouTubeLink,
+      };
+      const response = await fetch("http://34.57.124.219:3000/api/smartclips", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      console.log("Response data: ", data);
+      router.push("/workspace/p");
+    } catch (error) {
+      console.log("Error in processing: ", error);
+    }
+    setUploading(false);
+  };
   return (
     <div className="flex flex-col  items-center mt-20">
       {!showVideo ? (
@@ -109,9 +137,20 @@ const MagicClipUpload = ({}) => {
                 <input
                   placeholder="Drop a YouTube link"
                   className=" bg-[#F7F7F7] w-full focus:outline-none"
+                  value={YouTubeLink}
+                  onChange={(e) => {
+                    setYouTubeLink(e.target.value);
+                  }}
                 />
               </div>
-              <div className="px-3 py-2 bg-black font-bold text-white rounded-md">
+              <div
+                className="px-3 py-2 bg-black font-bold text-white rounded-md cursor-auto"
+                onClick={() => {
+                  if (YouTubeLink !== undefined && YouTubeLink !== "") {
+                    setShowVideo(true);
+                  }
+                }}
+              >
                 Get Clips
               </div>
             </div>
@@ -201,7 +240,7 @@ const MagicClipUpload = ({}) => {
                   }
                 }}
               >
-                <source src={videoPreview} type="video/mp4" />
+                <source src={videoPreview || YouTubeLink} type="video/mp4" />
                 Your browser does not support the video tag .
               </video>
               <Link
@@ -308,12 +347,14 @@ const MagicClipUpload = ({}) => {
                 </div>
               ))}
             </div>
-            <div className="bg-black font-bold rounded-full text-center mt-[5px] p-3 w-full text-white">
+            <div
+              className="bg-black font-bold rounded-full text-center mt-[5px] p-3 w-full text-white"
+              onClick={confirmUpload}
+            >
               Generate AI Shorts
             </div>
             {/* {showConfirmationDialog && (
               <>
-                
                 <div className="overlay-container">
                   <div className="overlay"></div>
                   <div className="confirmation-dialog  gap-1 px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]  items-end">

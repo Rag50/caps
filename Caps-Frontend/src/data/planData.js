@@ -9,12 +9,12 @@ const planData = [
     delay: 60,
     features: [
       {
-        feature: "20 Minutes Uploads",
+        feature: "10 Minutes Uploads",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "First 10 mins – no watermark*",
+        feature: "With Watermark",
         typeImage: available,
         type: "Available",
       },

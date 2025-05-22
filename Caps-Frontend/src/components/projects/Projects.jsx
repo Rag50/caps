@@ -17,13 +17,22 @@ const Project = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { theme } = useTheme();
-
+  const dropdownRef = useRef(null);
   // console.log("date", createdAt);
   const toggleDropdown = () => setIsOpen(!isOpen);
+  // 🔽 Close dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
 
-  // const handleDelete = () => {
-  //   deleteVideo();
-  // };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
   return (
     <div className="">
       <div className="">
