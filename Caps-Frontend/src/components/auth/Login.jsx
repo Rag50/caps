@@ -64,7 +64,7 @@ export default function Login({ type, api }) {
           username: user.email.split("@")[0],
           image: user.photoURL,
           usertype: "free",
-          videomins: 20,
+          videomins: 10,
         });
         sendWelcomeEmail(user.displayName, user.email);
       }
