@@ -81,8 +81,7 @@ export default function Login({ type, api }) {
         "https://captioncraftbackend.lol/api/send-welcome-email",
         {
           email,
-          userName,
-          l,
+          userName
         }
       );
     } catch (error) {
