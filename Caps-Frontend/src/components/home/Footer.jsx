@@ -1,9 +1,8 @@
-"use client"
+"use client";
 import Image from "next/image";
 import { FaFacebook, FaLinkedin, RiInstagramFill } from "../common/Icons";
 import logoDark from "../../assets/logo-dark.svg";
 import Link from "next/link";
-
 
 export default function Footer() {
   // const [theme, setTheme] = useState('light');
@@ -68,22 +67,13 @@ export default function Footer() {
           <Link href={"/blog"}>Blogs</Link>
         </div>
         <div className="flex justify-center items-center gap-5 mb-2 text-sm font-light">
-          <Link
-            href={"/terms-and-conditions"}
-            className=" duration-300"
-          >
+          <Link href={"/terms-and-conditions"} className=" duration-300">
             Terms & Conditions
           </Link>
-          <Link
-            href={"/privacy-and-policy"}
-            className=" duration-300"
-          >
+          <Link href={"/privacy-and-policy"} className=" duration-300">
             Privacy Policy
           </Link>
-          <a
-            href="mailto:support@capsai.co"
-            className="duration-300"
-          >
+          <a href="mailto:support@capsai.co" className="duration-300">
             Contact Us
           </a>
         </div>
@@ -107,7 +97,7 @@ export default function Footer() {
                 <h3 className="mb-2">Powered by</h3>
                 <img
                   src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Poweredbyimages.png"
-                 className=""
+                  className="w-1/2 h-full"
                   alt="Powered by capsai"
                 />
               </div>
@@ -139,30 +129,30 @@ export default function Footer() {
                   <FaLinkedin />
                 </IconButton>
               </div>
-              <div className="flex gap-5">
-                <div className="text-[14px]  flex flex-col items-end justify-end">
+              <div className="flex flex-row gap-10 w-full">
+                <div className="text-[14px] flex flex-col items-end justify-end">
                   <Link
                     href={"/blog"}
-                    className="hover:text-secondary duration-300 py-2.5"
+                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
                     Blogs
                   </Link>
 
                   <Link
                     href={"/"}
-                    className="hover:text-secondary duration-300 py-2.5"
+                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
                     AI Podcast Editor
                   </Link>
                   <Link
                     href={"/"}
-                    className="hover:text-secondary duration-300 py-2.5"
+                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
                     For LinkedIn growth
                   </Link>
                   <Link
                     href={"/auto-subtitle-generator"}
-                    className="hover:text-secondary duration-300 py-2.5"
+                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
                     Subtitles in any language
                   </Link>
@@ -170,26 +160,26 @@ export default function Footer() {
                 <div className="text-[14px] flex flex-col items-end">
                   <Link
                     href={"/"}
-                    className="hover:text-secondary duration-300 py-2.5"
+                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
                     About Us
                   </Link>
                   <Link
                     href={"/"}
-                    className="hover:text-secondary duration-300 py-2.5"
+                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
                     Contact Us
                   </Link>
 
                   <Link
                     href={"/terms-and-conditions"}
-                    className="hover:text-secondary duration-300 py-2.5"
+                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
                     Privacy policy
                   </Link>
                   <Link
                     href={"/terms-and-conditions"}
-                    className="hover:text-secondary duration-300 py-2.5"
+                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
                     Terms & Conditions
                   </Link>

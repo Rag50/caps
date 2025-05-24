@@ -138,7 +138,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <AdBanner />
       <div className="dark:bg-[#121214]">
         <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
           <div className="flex flex-col mt-10 py-10 justify-center items-end">
