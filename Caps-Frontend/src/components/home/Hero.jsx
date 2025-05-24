@@ -4,7 +4,7 @@ import YouTube from "react-youtube";
 import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
 import { sidebarContext } from "@/app/layout";
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
 import { Close } from "@mui/icons-material";
@@ -13,7 +13,27 @@ export default function Hero() {
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const subtitleTexts = ["AI Subtitles!", "AI Smart Clips!", "AI Emoji Sync!"];
+  const [currentSubtitleIndex, setCurrentSubtitleIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
 
+  useEffect(() => {
+    const fullText = subtitleTexts[currentSubtitleIndex];
+    if (displayedText !== fullText) {
+      // Type next character.
+      const timeout = setTimeout(() => {
+        setDisplayedText(fullText.slice(0, displayedText.length + 1));
+      }, 100); // adjust typing speed as needed
+      return () => clearTimeout(timeout);
+    } else {
+      // After full text is displayed, wait a bit then move to the next text.
+      const timeout = setTimeout(() => {
+        setDisplayedText("");
+        setCurrentSubtitleIndex((prev) => (prev + 1) % subtitleTexts.length);
+      }, 1000); // pause before changing to next text
+      return () => clearTimeout(timeout);
+    }
+  }, [displayedText, currentSubtitleIndex, subtitleTexts]);
   const openModal = () => {
     setIsModalOpen(true);
   };
@@ -65,11 +85,11 @@ export default function Hero() {
             style={{
               fontFamily: "'Playfair Display', serif",
               fontStyle: "italic",
+              transition: "opacity 0.5s ease-in-out",
             }}
           >
-            AI Subtitles!
+            {displayedText}
           </span>
-          {/* <span className=" text-3xl md:text-5xl mb-1">✨ </span> */}
         </h1>
       </div>
 

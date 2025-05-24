@@ -162,7 +162,7 @@ export default function Navbar() {
                     // onClick={handleClickLogoutBtn}
                     onClick={() => router.push("/workspace/projects")}
                   >
-                    <div className="flex items-center p-2">
+                    <div className="flex items-center ">
                       {userData ? (
                         <div className="px-1">
                           <Image
