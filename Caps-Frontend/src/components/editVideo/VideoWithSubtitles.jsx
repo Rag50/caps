@@ -175,9 +175,9 @@ const VideoWithSubtitles = ({
         >
           <div className="border-transparent border-2 hover:border-[#96FF02]">
             <img
-              src="https://capsaistore.blob.core.windows.net/capsaiassets/Frame 1707480835 (1).png"
+              src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Watermark.png"
               alt="Logo"
-              style={{ width: "70px", height: "30px" }}
+              style={{ width: "70px", height: "27px" }}
             />
           </div>
           {isHovered && (
