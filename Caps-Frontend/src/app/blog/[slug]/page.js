@@ -124,7 +124,7 @@ export default async function BlogContent({ params }) {
 
   return (
     <>
-      <AdDialog />
+      {/* <AdDialog /> */}
       <article className="flex flex-col items-start w-full px-0 md:px-[125px] mt-20 gap-8 ">
         <div className="w-full gap-4 md:gap-0 flex flex-col md:flex-row items-center justify-between">
           <div className="px-4 md:px-0 w-full md:w-1/2">

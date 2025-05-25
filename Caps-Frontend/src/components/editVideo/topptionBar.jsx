@@ -30,7 +30,7 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
           {
             title: "Add Auto Emojis",
             description: "Add playful emojis",
-            cta: "Add Emojis",
+            cta: "coming soon",
             iconSrc:
               "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803.png",
           },
