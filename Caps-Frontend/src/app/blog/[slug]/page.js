@@ -24,6 +24,9 @@ export async function generateMetadata({ params }) {
   return {
     title: blog.title,
     description: blog.title,
+    alternates: {
+      canonical: `https://capsai.co/blog/${slug}`,
+    },
     openGraph: {
       type: "article",
       title: blog.title,
@@ -45,6 +48,33 @@ export async function generateMetadata({ params }) {
       images: [image || "https://capsai.co/default-image.jpg"],
     },
     // Adding structured data in the metadata
+    script: [
+      {
+        type: "application/ld+json",
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": `https://capsai.co/blog/${slug}`,
+        },
+        headline: blog.title,
+        image: {
+          "@type": "ImageObject",
+          url: image || "https://capsai.co/default-image.jpg",
+          width: 1200,
+          height: 630,
+          alt: blog.title, // Use blog title for alt text
+        },
+        datePublished: blog.publishedAt,
+        dateModified: blog.publishedAt, // Assuming no modification date stored, using published date
+        author: {
+          "@type": "Person", // Or Organization if author is a company
+          name: blog.author || "Caps Ai", // Use blog author or a default name
+          // Optionally add url or other properties if available in Sanity
+        },
+        description: blog.body[0]?.children[0]?.text || "Blog post description",
+      },
+    ],
   };
 }
 
@@ -95,7 +125,9 @@ export default async function BlogContent({ params }) {
     },
     marks: {
       strong: ({ children }) => (
-        <strong className="font-bold text-2xl text-[#000000]">{children}</strong>
+        <strong className="font-bold text-2xl text-[#000000]">
+          {children}
+        </strong>
       ),
       em: ({ children }) => <em className="italic">{children}</em>,
       link: ({ children, value }) => (
