@@ -49,49 +49,49 @@ const planData = [
     isMonthly: true,
     isCreator: false,
   },
-  // {
-  //   plan: "Pay As You Go",
-  //   price: 29,
-  //   delay: 120,
-  //   validity: 30,
-  //   features: [
-  //     {
-  //       feature: "20 Minute Uploads",
-  //       typeImage: available,
-  //       type: "Available",
-  //       mins: 20,
-  //     },
-  //     {
-  //       feature: "Valid till 30 Days",
+  {
+    plan: "Pay As You Go",
+    price: 29,
+    delay: 120,
+    validity: 30,
+    features: [
+      {
+        feature: "20 Minute Uploads",
+        typeImage: available,
+        type: "Available",
+        mins: 20,
+      },
+      {
+        feature: "Valid till 30 Days",
 
-  //       typeImage: available,
-  //       type: "Available",
-  //     },
-  //     {
-  //       feature: "No watermark",
-  //       typeImage: available,
-  //       type: "Available",
-  //     },
-  //     {
-  //       feature: "AI auto Subtitle Generation",
-  //       typeImage: available,
-  //       type: "Available",
-  //     },
-  //     {
-  //       feature: "Add Emojis",
-  //       typeImage: available,
-  //       type: "Available",
-  //     },
-  //     {
-  //       feature: "1080p / 4K Import & Export",
-  //       typeImage: available,
-  //       type: "Available",
-  //     },
-  //   ],
-  //   isMonthly: true,
-  //   isCreator: true,
-  //   Creator: "Good to Start",
-  // },
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "No watermark",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "AI auto Subtitle Generation",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "Add Emojis",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "1080p / 4K Import & Export",
+        typeImage: available,
+        type: "Available",
+      },
+    ],
+    isMonthly: true,
+    isCreator: true,
+    Creator: "Good to Start",
+  },
   {
     plan: "Pay As You Go",
     price: 49,
