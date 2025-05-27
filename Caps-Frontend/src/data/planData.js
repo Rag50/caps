@@ -27,7 +27,6 @@ const planData = [
     isMonthly: true,
     isCreator: false,
   },
-
   {
     plan: "Bussiness",
     price: 0,

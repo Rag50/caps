@@ -66,7 +66,7 @@ const CustomSingleValue = (props) => (
 const PricingPlan = ({ plandata }) => {
   const { theme } = useTheme();
   const marks = [
-    // { value: 29 },
+    { value: 29 },
     { value: 49 },
     { value: 99 },
     { value: 149 },

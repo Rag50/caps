@@ -13,7 +13,7 @@ export default function Hero() {
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const subtitleTexts = ["AI Subtitles!", "AI Smart Clips!", "AI Emoji Sync!"];
+  const subtitleTexts = ["Subtitles!", "Smart Clips!", "Emoji Sync!"];
   const [currentSubtitleIndex, setCurrentSubtitleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
 
@@ -88,7 +88,7 @@ export default function Hero() {
               transition: "opacity 0.5s ease-in-out",
             }}
           >
-            {displayedText}
+           AI {displayedText}
           </span>
         </h1>
       </div>
