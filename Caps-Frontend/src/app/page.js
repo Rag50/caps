@@ -65,43 +65,50 @@ export default function Home() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const headerHeight = document.querySelector("header")?.offsetHeight || 0;
-      const scrollPosition = window.scrollY;
+      if (typeof window !== "undefined" && typeof document !== "undefined") {
+        const headerHeight =
+          document.querySelector("header")?.offsetHeight || 0;
+        const scrollPosition = window.scrollY;
 
-      if (scrollPosition > headerHeight) {
-        setShowAppBar(true); // Show the bottom app bar
-      } else {
-        setShowAppBar(false); // Hide the bottom app bar
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const footer = document.querySelector("footer");
-      if (footer) {
-        const footerTop = footer.getBoundingClientRect().top;
-        const windowHeight = window.innerHeight;
-
-        if (footerTop <= windowHeight) {
-          setAppbarcolor(false); // Footer is visible, set to black
+        if (scrollPosition > headerHeight) {
+          setShowAppBar(true); // Show the bottom app bar
         } else {
-          setAppbarcolor(true); // Footer is not visible, set to white
+          setShowAppBar(false); // Hide the bottom app bar
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    if (typeof window !== "undefined") {
+      window.addEventListener("scroll", handleScroll);
+      return () => {
+        window.removeEventListener("scroll", handleScroll);
+      };
+    }
+  }, []);
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
+  useEffect(() => {
+    const handleScroll = () => {
+      if (typeof window !== "undefined" && typeof document !== "undefined") {
+        const footer = document.querySelector("footer");
+        if (footer) {
+          const footerTop = footer.getBoundingClientRect().top;
+          const windowHeight = window.innerHeight;
+
+          if (footerTop <= windowHeight) {
+            setAppbarcolor(false); // Footer is visible, set to black
+          } else {
+            setAppbarcolor(true); // Footer is not visible, set to white
+          }
+        }
+      }
     };
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("scroll", handleScroll);
+      return () => {
+        window.removeEventListener("scroll", handleScroll);
+      };
+    }
   }, []);
 
   return (
