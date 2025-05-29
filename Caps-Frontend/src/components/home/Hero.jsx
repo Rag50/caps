@@ -23,14 +23,14 @@ export default function Hero() {
       // Type next character.
       const timeout = setTimeout(() => {
         setDisplayedText(fullText.slice(0, displayedText.length + 1));
-      }, 100); // adjust typing speed as needed
+      }, 200); 
       return () => clearTimeout(timeout);
     } else {
       // After full text is displayed, wait a bit then move to the next text.
       const timeout = setTimeout(() => {
         setDisplayedText("");
         setCurrentSubtitleIndex((prev) => (prev + 1) % subtitleTexts.length);
-      }, 1000); // pause before changing to next text
+      }, 1500); // pause before changing to next text
       return () => clearTimeout(timeout);
     }
   }, [displayedText, currentSubtitleIndex, subtitleTexts]);
