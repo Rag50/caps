@@ -8,40 +8,70 @@ runConfig:
   # memoryMiB: 512
 
 # Environment variables and secrets.
-# env:
-  # Configure environment variables.
-  # See https://firebase.google.com/docs/app-hosting/configure#user-defined-environment
-  # - variable: MESSAGE
-  #   secret: Hello world!
-  #   availability:
-  #     - BUILD
-  #     - RUNTIME
-
-  # Grant access to secrets in Cloud Secret Manager.
-  # See https://firebase.google.com/docs/app-hosting/configure#secret-parameters
-  # - variable: MY_SECRET
-  #   secret: mySecretRef
-
 env:
   - variable: NEXTAUTH_URL
-    secret: http://localhost:3004
+    value: http://localhost:3004
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: NEXTAUTH_BACKEND_URL
-    secret: http://localhost:3200
+    value: http://localhost:3200
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: NEXT_PUBLIC_API_HOST
-    secret: http://localhost:3004
+    value: http://localhost:3004
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: NEXT_CLIENT_ID
-    secret: "174708544565-34kcicepb75grqfbffjpsl6ojsclhnqb.apps.googleusercontent.com"
+    value: "174708544565-34kcicepb75grqfbffjpsl6ojsclhnqb.apps.googleusercontent.com"
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: NEXT_CLIENT_SECRET
-    secret: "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"
+    value: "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"
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: NEXTAUTH_SECRET
-    secret: "xjhdC7yG127A0TxzqhKLB0lLXWvBmJBcRqQhzB5Agno="
+    value: "xjhdC7yG127A0TxzqhKLB0lLXWvBmJBcRqQhzB5Agno="
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: NEXT_PUBLIC_GOOGLE_TAG_MANAGER
-    secret: "GTM-TLQ6KPND"
+    value: "GTM-TLQ6KPND"
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: NEXT_PUBLIC_CAPS_TEST_SERVER_API
-    secret: "http://localhost:3000/api/"
+    value: "http://localhost:3000/api/"
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: NEXT_PUBLIC_CAPS_LIVE_SERVER_API
-    secret: "https://captioncraftbackend.lol/api/"
+    value: "https://captioncraftbackend.lol/api/"
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: SANITY_API_TOKEN
-    secret: ""
+    value: ""
+    availability:
+      - BUILD
+      - RUNTIME
+
   - variable: DODO_PAYMENTS_API_KEY
-    secret: "ct4k95qdr35F4IPW.rSD7BCdxWrnY6DMHoZ4U8sKgMsDWubRD0QpmHt01k35tXZPN"
+    value: "ct4k95qdr35F4IPW.rSD7BCdxWrnY6DMHoZ4U8sKgMsDWubRD0QpmHt01k35tXZPN"
+    availability:
+      - BUILD
+      - RUNTIME
+
