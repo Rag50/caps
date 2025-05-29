@@ -12,7 +12,7 @@ runConfig:
   # Configure environment variables.
   # See https://firebase.google.com/docs/app-hosting/configure#user-defined-environment
   # - variable: MESSAGE
-  #   value: Hello world!
+  #   secret: Hello world!
   #   availability:
   #     - BUILD
   #     - RUNTIME
@@ -24,67 +24,24 @@ runConfig:
 
 env:
   - variable: NEXTAUTH_URL
-    value: http://localhost:3004
-    availability:
-      - BUILD
-      - RUNTIME
-
+    secret: http://localhost:3004
   - variable: NEXTAUTH_BACKEND_URL
-    value: http://localhost:3200
-    availability:
-      - BUILD
-      - RUNTIME
-
+    secret: http://localhost:3200
   - variable: NEXT_PUBLIC_API_HOST
-    value: http://localhost:3004
-    availability:
-      - BUILD
-      - RUNTIME
-
+    secret: http://localhost:3004
   - variable: NEXT_CLIENT_ID
-    value: "174708544565-34kcicepb75grqfbffjpsl6ojsclhnqb.apps.googleusercontent.com"
-    availability:
-      - BUILD
-      - RUNTIME
-
+    secret: "174708544565-34kcicepb75grqfbffjpsl6ojsclhnqb.apps.googleusercontent.com"
   - variable: NEXT_CLIENT_SECRET
-    value: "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"
-    availability:
-      - BUILD
-      - RUNTIME
-
+    secret: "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"
   - variable: NEXTAUTH_SECRET
-    value: "xjhdC7yG127A0TxzqhKLB0lLXWvBmJBcRqQhzB5Agno="
-    availability:
-      - BUILD
-      - RUNTIME
-
+    secret: "xjhdC7yG127A0TxzqhKLB0lLXWvBmJBcRqQhzB5Agno="
   - variable: NEXT_PUBLIC_GOOGLE_TAG_MANAGER
-    value: "GTM-TLQ6KPND"
-    availability:
-      - BUILD
-      - RUNTIME
-
+    secret: "GTM-TLQ6KPND"
   - variable: NEXT_PUBLIC_CAPS_TEST_SERVER_API
-    value: "http://localhost:3000/api/"
-    availability:
-      - BUILD
-      - RUNTIME
-
+    secret: "http://localhost:3000/api/"
   - variable: NEXT_PUBLIC_CAPS_LIVE_SERVER_API
-    value: "https://captioncraftbackend.lol/api/"
-    availability:
-      - BUILD
-      - RUNTIME
-
+    secret: "https://captioncraftbackend.lol/api/"
   - variable: SANITY_API_TOKEN
-    value: ""
-    availability:
-      - BUILD
-      - RUNTIME
-
+    secret: ""
   - variable: DODO_PAYMENTS_API_KEY
-    value: "ct4k95qdr35F4IPW.rSD7BCdxWrnY6DMHoZ4U8sKgMsDWubRD0QpmHt01k35tXZPN"
-    availability:
-      - BUILD
-      - RUNTIME
+    secret: "ct4k95qdr35F4IPW.rSD7BCdxWrnY6DMHoZ4U8sKgMsDWubRD0QpmHt01k35tXZPN"
