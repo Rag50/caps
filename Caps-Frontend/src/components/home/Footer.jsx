@@ -97,7 +97,7 @@ export default function Footer() {
                 <h3 className="mb-2">Powered by</h3>
                 <img
                   src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Poweredbyimages.png"
-                  className="w-1/2 h-full"
+                  className="w-1/2 h-2/3"
                   alt="Powered by capsai"
                 />
               </div>

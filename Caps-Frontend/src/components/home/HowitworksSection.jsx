@@ -68,21 +68,19 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
       )}
 
       <div className="md:max-w-full max-w-[335px] md:mt-8 mt-6 ">
-        <div className="">
-          <div
-            className="flex  overflow-x-auto md:space-x-9  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory"
-            ref={scrollContainerRef}
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {/* card 1 */}
-            <Card1 />
+        <div
+          className="flex flex-row w-full  md:space-x-0 justify-between  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory"
+          ref={scrollContainerRef}
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {/* card 1 */}
+          <Card1 />
 
-            {/* card 2 */}
-            <Card2 bgimage={bgimage} />
-            {/* card 3 */}
+          {/* card 2 */}
+          <Card2 bgimage={bgimage} />
+          {/* card 3 */}
 
-            <Card3 />
-          </div>
+          <Card3 />
         </div>
       </div>
     </div>

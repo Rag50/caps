@@ -406,14 +406,14 @@ const Project = ({}) => {
           />
         </div>
       )}
-      <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full p-0  bg-[#F7F7F7]">
+      <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full bg-[#F7F7F7] md:p-0 p-2">
         <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
           {/* {renderDragDropArea()} */}
           {/* {renderSearchBar()} */}
           {/* {rendermagicLink()} */}
-          <div className="mt-[10px] w-full">
+          <div className="mt-[10px] w-full space-y-4">
             <h1 className="font-bold text-[20px]">Lets...</h1>
-            <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-5 md:gap-10">
+            <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
               <Link
                 className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
                 href= {!hideBar ? "/upload-video" : "/login"}
