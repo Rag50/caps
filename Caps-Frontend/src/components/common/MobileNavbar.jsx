@@ -206,7 +206,9 @@ const MobileNavbar = ({
                 <span className="text-[#007BFF]  mt-1">
                   {userData?.validity ?? 10}
                 </span> */}
-                <span className="underline text-[#007BFF]">Increase Minutes</span>
+                <span className="underline text-[#007BFF]">
+                  Increase Minutes
+                </span>
               </div>
             )}
 
@@ -263,14 +265,16 @@ const MobileNavbar = ({
           </button>
         </div>
       </div> */}
-      <Link
-        href="/"
-        className="flex items-center gap-3 mb-10 justify-center border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
-        onClick={handleLogout}
-      >
-        <h2 className="font-bold">Logout</h2>
-        <Image src={arrow} alt="logout" />
-      </Link>
+      {loggedIn && (
+        <Link
+          href="/"
+          className="flex items-center gap-3 mb-10 justify-center border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
+          onClick={handleLogout}
+        >
+          <h2 className="font-bold">Logout</h2>
+          <Image src={arrow} alt="logout" />
+        </Link>
+      )}
       {/* <div className="border p-2 rounded-[30px] border-[# 6B6B6B] items-center justify-center">
         <h2 className="text-center text-[18px] text-[#6B6B6B]">Logout</h2>
       </div> */}
