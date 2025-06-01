@@ -30,8 +30,8 @@ const ReaderPage = ({ blog }) => {
   return (
     <div className="space-y-10">
       {/* how it woks */}
-      <div>
-        <div className="flex flex-col  justify-center items-center space-y-10 ">
+      
+        <div className="flex flex-col  justify-center items-center space-y-1 ">
           <div
             className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
               isMobile ? "w-[110px]" : "w-[130px]"
@@ -54,17 +54,13 @@ const ReaderPage = ({ blog }) => {
             isHome={false}
           />
         </div>
-      </div>
+     
 
       {/* relatedPosts */}
       <div>
         <RelatedPosts blogs={blogs} blogId={blog._id} />
       </div>
-
-      {/*  */}
-      <div className="mb-[100px]">
-        <CTAfooter />
-      </div>
+      <CTAfooter />
     </div>
   );
 };

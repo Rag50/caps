@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   const { slug } = params;
   const query = `*[_type == "Fetures" &&  Language == $slug][0]{_id, Language,  titleImage,ctaImage,stepImages}`;
   const blog = await client.fetch(query, { slug });
-  
+
   return {
     title: blog.title,
     description: blog.title,
@@ -36,7 +36,7 @@ export default async function readerpage({ params }) {
   const blog = await client.fetch(query, { slug });
   return (
     <article>
-      <div className="md:mt-10 mt-[100px]">
+      <div className="md:mt-10 mt-[100px] mb-20">
         <div className="flex flex-col item-center justify-center md:gap-[100px] gap-[50px] md:px-[120px] px-4">
           <div className="flex md:flex-row flex-col  justify-between gap-12">
             <div className="md:w-1/2 w-full flex flex-col justify-between">
@@ -95,7 +95,7 @@ export default async function readerpage({ params }) {
           <ReaderPage blog={blog} />
         </div>
       </div>
-      <Footer />
+      <Footer />{" "}
     </article>
   );
 }
