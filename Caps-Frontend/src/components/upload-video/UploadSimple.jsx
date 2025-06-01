@@ -65,6 +65,7 @@ const UploadSimple = () => {
 
     const formData = new FormData();
     formData.append("video", file);
+    formData.append("originalFileName", file.name);
     formData.append("SelectedLang", selectedLanguage);
     formData.append("WordLimit", isOneword);
     formData.append("WordLayout", textPosition);
@@ -90,7 +91,6 @@ const UploadSimple = () => {
       setSrt(response.data.srt);
       setLang(response.data.lang);
       setKeys3(response.data.key);
-      //// Redirect to the edit page without passing data in the URL
 
       setVideoData({
         inputFile:

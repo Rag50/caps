@@ -1,7 +1,0 @@
-runConfig:
-  minInstances: 0
-
-env:
-  - variable: NEXTAUTH_URL
-    value: http://localhost:3004
-
