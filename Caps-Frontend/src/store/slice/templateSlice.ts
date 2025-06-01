@@ -21,6 +21,7 @@ const templateSlice = (set: any, get: any) => ({
   ],
   captionStyles: [
     {
+      //bam
       tempNo: 1,
       style: {
         color: "#FFFFFF",
@@ -34,6 +35,7 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
+      //zap
       tempNo: 2,
       style: {
         color: "#FFE305",
@@ -47,6 +49,7 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
+      //buzz
       tempNo: 3,
       style: {
         color: "#FF00FF",
@@ -62,11 +65,11 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
+      //pop
       tempNo: 4,
       style: {
         color: "#FFFFFF",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60)",
+        textShadow: "2px 2px 40px rgba(0, 0, 0, 0.60)",
         fontFamily: "Montserrat",
         fontSize: "24px", // Updated font size
         fontStyle: "normal",
@@ -75,6 +78,7 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
+      //ice
       tempNo: 5,
       style: {
         color: "#00FFFF",
@@ -89,6 +93,7 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
+      //wave
       tempNo: 6,
       style: {
         color: "#FFFFFF",
@@ -108,6 +113,7 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
+      //shine
       tempNo: 7,
       style: {
         color: "#FFFFFF",
@@ -121,6 +127,7 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
+      //glow
       tempNo: 8,
       style: {
         color: "#FFFFFF",
@@ -139,6 +146,7 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
+      //slime
       tempNo: 9,
       style: {
         fontFamily: "Zilla Slab Highlight",
@@ -161,6 +169,7 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
+      //buzzy
       tempNo: 10,
       style: {
         color: "#FFE23B",
@@ -174,6 +183,7 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
+      //clash
       tempNo: 11,
       style: {
         color: "#ebff05",
@@ -184,63 +194,121 @@ const templateSlice = (set: any, get: any) => ({
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
       },
     },
-
     {
+      //Drag
       tempNo: 12,
+      style: {
+        color: "#A1FF00",
+        textShadow:
+          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+        fontFamily: "Oi",
+        fontSize: "22px",
+        fontStyle: "normal",
+        fontWeight: "400",
+        lineHeight: "100%",
+        letterSpacing: "0%",
+        textTransform: "capitalize",
+      },
+    },
+    {
+      //SPICY
+      tempNo: 13,
+      style: {
+        color: "#3BFFAA",
+        textShadow:
+          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+        fontFamily: "Spicy Rice",
+        fontSize: "24px",
+        fontStyle: "normal",
+        fontWeight: "400",
+        lineHeight: "normal",
+      },
+    },
+    {
+      //CAVE
+      tempNo: 14,
       style: {
         color: "#FFFFFF",
         textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Cinzel",
-        // fontSize: "24px", // Updated font size
+          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+        fontFamily: "Arbutus",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
-        fontWeight: "700",
+        fontWeight: "400",
         lineHeight: "normal",
-        // backdropFilter: "blur(7px)",
       },
     },
     {
-      //flare
-      tempNo: 13,
+      //PORT
+      tempNo: 15,
       style: {
-        // color: "#FF8C00", // Bright orange color
-        // textShadow: "0 0 10px rgba(255, 165, 0, 1), 0 0 20px rgba(255, 165, 0, 1), 0 0 30px rgba(255, 165, 0, 1), 0 0 40px rgba(255, 140, 0, 1)",
-        // fontFamily: "Montserrat",
-        // fontStyle: "normal",
-        // fontWeight: "bold",
-        // lineHeight: "normal",
-        // textTransform: "uppercase",
-        // letterSpacing: "2px",
+        color: "#FFFFFF",
         textShadow:
-          "2px 2px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 215, 0), 2px 2px 20px rgb(255, 69, 0), 0px 4px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 69, 0), -2px -2px 40px rgb(255, 69, 0), 2px 2px 20px rgb(255, 69, 0)",
-        fontFamily: "Montserrat",
-        fontSize: "24px",
+          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+        fontFamily: "Vast Shadow",
+        fontSize: "24px", // Updated font size
         fontStyle: "normal",
-        fontWeight: 900,
+        fontWeight: "400",
         lineHeight: "normal",
-        textTransform: "uppercase",
-        background:
-          "linear-gradient(97deg, rgb(255, 69, 0) 2.18%, rgb(255, 215, 0) 47.8%, rgb(255, 69, 0) 88.67%)",
-        backgroundClip: "text",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-        color: "transparent",
       },
     },
-    {
-      //chill
-      tempNo: 14,
-      style: {
-        color: "#00FFFF", // Changed to solid color
-        textShadow: "0 0 5px #6FF2F2FF, 0 0 10px #ADD8E6,0 0 15px #4FC0E5FF", // Simplified shadow
-        fontFamily: "Montserrat",
-        fontSize: "24px",
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: "normal",
-        textTransform: "uppercase",
-      },
-    },
+    //  {
+    //       //tilt
+    //       tempNo: 12,
+    //       style: {
+    //         color: "#FFFFFF",
+    //         textShadow:
+    //           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+    //         fontFamily: "Cinzel",
+    //         // fontSize: "24px", // Updated font size
+    //         fontStyle: "normal",
+    //         fontWeight: "700",
+    //         lineHeight: "normal",
+    //         // backdropFilter: "blur(7px)",
+    //       },
+    //     },
+    // {
+    //   //flare
+    //   tempNo: 1,
+    //   style: {
+    //     // color: "#FF8C00", // Bright orange color
+    //     // textShadow: "0 0 10px rgba(255, 165, 0, 1), 0 0 20px rgba(255, 165, 0, 1), 0 0 30px rgba(255, 165, 0, 1), 0 0 40px rgba(255, 140, 0, 1)",
+    //     // fontFamily: "Montserrat",
+    //     // fontStyle: "normal",
+    //     // fontWeight: "bold",
+    //     // lineHeight: "normal",
+    //     // textTransform: "uppercase",
+    //     // letterSpacing: "2px",
+    //     textShadow:
+    //       "2px 2px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 215, 0), 2px 2px 20px rgb(255, 69, 0), 0px 4px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 69, 0), 2px 2px 40px rgb(255, 69, 0), -2px -2px 40px rgb(255, 69, 0), 2px 2px 20px rgb(255, 69, 0)",
+    //     fontFamily: "Montserrat",
+    //     fontSize: "24px",
+    //     fontStyle: "normal",
+    //     fontWeight: 900,
+    //     lineHeight: "normal",
+    //     textTransform: "uppercase",
+    //     background:
+    //       "linear-gradient(97deg, rgb(255, 69, 0) 2.18%, rgb(255, 215, 0) 47.8%, rgb(255, 69, 0) 88.67%)",
+    //     backgroundClip: "text",
+    //     WebkitBackgroundClip: "text",
+    //     WebkitTextFillColor: "transparent",
+    //     color: "transparent",
+    //   },
+    // },
+    // {
+    //   //chill
+    //   tempNo: 14,
+    //   style: {
+    //     color: "#00FFFF", // Changed to solid color
+    //     textShadow: "0 0 5px #6FF2F2FF, 0 0 10px #ADD8E6,0 0 15px #4FC0E5FF", // Simplified shadow
+    //     fontFamily: "Montserrat",
+    //     fontSize: "24px",
+    //     fontStyle: "normal",
+    //     fontWeight: 400,
+    //     lineHeight: "normal",
+    //     textTransform: "uppercase",
+    //   },
+    // },
     // {
     //     //vibes
     //   tempNo: 15,
@@ -268,40 +336,40 @@ const templateSlice = (set: any, get: any) => ({
     //   },
     // },
 
-    {
-      //Galaxy
-      tempNo: 15,
-      style: {
-        textShadow:
-          "  -2.694px -2.694px 53.874px rgba(0, 0, 0, 0.60), 2.694px 2.694px 26.937px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Bangers",
-        fontSize: "24px",
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: "normal",
-        letterSpacing: "0.24px",
-        backgroundImage: "linear-gradient(180deg, #00FFA1 12.47%, #0FF 77.94%)",
-        backgroundClip: "text",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-        color: "transparent",
-      },
-    },
-    {
-      //cream
-      tempNo: 16,
-      style: {
-        fontFamily: "'Black Han Sans', sans-serif",
-        fontSize: "24px",
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: "normal",
-        backgroundImage: "linear-gradient(180deg, #FF9A9E 0%, #FAD0C4 100%)",
-        backgroundClip: "text",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-      },
-    },
+    // {
+    //   //Galaxy
+    //   tempNo: 15,
+    //   style: {
+    //     textShadow:
+    //       "  -2.694px -2.694px 53.874px rgba(0, 0, 0, 0.60), 2.694px 2.694px 26.937px rgba(0, 0, 0, 0.60)",
+    //     fontFamily: "Bangers",
+    //     fontSize: "24px",
+    //     fontStyle: "normal",
+    //     fontWeight: 400,
+    //     lineHeight: "normal",
+    //     letterSpacing: "0.24px",
+    //     backgroundImage: "linear-gradient(180deg, #00FFA1 12.47%, #0FF 77.94%)",
+    //     backgroundClip: "text",
+    //     WebkitBackgroundClip: "text",
+    //     WebkitTextFillColor: "transparent",
+    //     color: "transparent",
+    //   },
+    // },
+    // {
+    //   //cream
+    //   tempNo: 16,
+    //   style: {
+    //     fontFamily: "'Black Han Sans', sans-serif",
+    //     fontSize: "24px",
+    //     fontStyle: "normal",
+    //     fontWeight: 400,
+    //     lineHeight: "normal",
+    //     backgroundImage: "linear-gradient(180deg, #FF9A9E 0%, #FAD0C4 100%)",
+    //     backgroundClip: "text",
+    //     WebkitBackgroundClip: "text",
+    //     WebkitTextFillColor: "transparent",
+    //   },
+    // },
     //  {
     //     //vibes
     //   tempNo: 17,
@@ -328,29 +396,29 @@ const templateSlice = (set: any, get: any) => ({
     //     overflow: "hidden",
     //   },
     // },
-    {
-      //glow
-      tempNo: 17,
-      style: {
-        textShadow:
-          "-1px 0px 0px #FFFFFF, 1px -1px 0.279px #FFFFFF, 1px 1px 0px #FFFFFF",
-        WebkitTextStrokeWidth: "1px",
-        WebkitTextStrokeColor: "#000000",
-        fontFamily: "Archivo Black, sans-serif",
-        fontSize: "24px",
-        fontStyle: "normal",
-        fontWeight: 400,
-        lineHeight: "normal",
-        letterSpacing: "0.48px",
-        textTransform: "uppercase",
-        backgroundImage:
-          "linear-gradient(105deg, #FF6F00 100%, #FFFF33 100%, #FFFF33 100%, #FF6F00 100%, #FF1493 100%, #14FFD5 100%)",
-        backgroundClip: "text",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-        color: "transparent",
-      },
-    },
+    // {
+    //   //glow
+    //   tempNo: 17,
+    //   style: {
+    //     textShadow:
+    //       "-1px 0px 0px #FFFFFF, 1px -1px 0.279px #FFFFFF, 1px 1px 0px #FFFFFF",
+    //     WebkitTextStrokeWidth: "1px",
+    //     WebkitTextStrokeColor: "#000000",
+    //     fontFamily: "Archivo Black, sans-serif",
+    //     fontSize: "24px",
+    //     fontStyle: "normal",
+    //     fontWeight: 400,
+    //     lineHeight: "normal",
+    //     letterSpacing: "0.48px",
+    //     textTransform: "uppercase",
+    //     backgroundImage:
+    //       "linear-gradient(105deg, #FF6F00 100%, #FFFF33 100%, #FFFF33 100%, #FF6F00 100%, #FF1493 100%, #14FFD5 100%)",
+    //     backgroundClip: "text",
+    //     WebkitBackgroundClip: "text",
+    //     WebkitTextFillColor: "transparent",
+    //     color: "transparent",
+    //   },
+    // },
     // {
     //   tempNo: 19,
     //   style: {

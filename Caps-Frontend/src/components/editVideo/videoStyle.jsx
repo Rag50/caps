@@ -20,7 +20,12 @@ const VideoStyleComponent = ({
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Slime.png",
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzzy.png",
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Clash.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Tilt.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/drag.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/spicy.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/cave.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/port.png"
+
+    
   ];
   const captionColors = useAppStore((state) => state.captionColors);
   const isMobile = useIsMobile();
