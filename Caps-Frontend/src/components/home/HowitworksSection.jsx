@@ -46,7 +46,7 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
   return (
     <div className="item-center ">
       {isHome ? (
-        <div className="md:mt-4 mt-2 text-center">
+        <div className="md:mt-2 mt-2 text-center">
           <h1
             className="text-[20px] md:text-[42px]  text-slate-800 dark:text-[#EDEDED]"
             style={{ fontFamily: "Anton, sans-serif" }}
@@ -61,7 +61,7 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
           </h1>
         </div>
       ) : (
-        <div className="text-center text-[15px]  md:mt-[20px] text-[#020617] mt-[10px] md:text-2xl font-semibold md:px-[282px]">
+        <div className="text-center text-[15px]  md:mt-2 text-[#020617] mt-[10px] md:text-2xl font-semibold md:px-[282px]">
           From short Reels to lengthy courses, add Hindi subtitles to all your
           videos with 3 easy steps
         </div>
@@ -69,7 +69,7 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
 
       <div className="md:max-w-full max-w-[335px] md:mt-8 mt-6 ">
         <div
-          className="flex flex-row w-full  md:space-x-0 justify-between  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory"
+          className="flex flex-row w-full overflow-x-auto  md:space-x-0 justify-between  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory"
           ref={scrollContainerRef}
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
