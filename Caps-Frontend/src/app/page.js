@@ -112,7 +112,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div>
+    <div className="">
       {" "}
       <div className="md:pt-20 pt-1 w-full bg-[linear-gradient(282.98deg,rgba(231,255,238,0.4)_2.46%,rgba(229,234,255,0.4)_51.52%,rgba(251,230,243,0.4)_95.11%)]">
         <div className=" w-full h-full">
@@ -157,7 +157,7 @@ export default function Home() {
           </div>
 
           {/* how it works section */}
-          <div className="flex flex-col  justify-center items-center md:mb-20 ">
+          <div className="flex flex-col  justify-center items-center md:mb-20 md:mx-30 w-full">
             <div
               className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
                 isMobile ? "w-[110px]" : "w-[130px]"
@@ -206,7 +206,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="md:px-20 px-4 mb-20">
+      <div className="md:px-20 px-4 mb-20   md:mx-14 mx-0">
         <CTAfooter />
       </div>
       <footer>

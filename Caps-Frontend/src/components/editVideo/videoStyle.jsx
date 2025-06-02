@@ -14,16 +14,16 @@ const VideoStyleComponent = ({
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzz.png",
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/PopAnimate.png",
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Ice.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Wave.png",
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/wave (1).png",
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Shine.png",
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Glow.png",
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Slime.png",
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzzy.png",
     "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Clash.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/drag.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/spicy.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/cave.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/port.png"
+    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Drag.png",
+    // "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/spicy.png",
+    // "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/cave.png",
+    // "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/port.png"
 
     
   ];

@@ -8,11 +8,6 @@ import Footer from "../../../components/home/Footer";
 import PromotionalBannerBlog from "../../../components/blogs/promotionalBannerBlog";
 import AdDialog from "../../../components/blogs/adDialog";
 
-// export const metadata = {
-//   title:"Caps Ai Blog",
-//   description:"Blog Page",
-// }
-
 export async function generateMetadata({ params }) {
   const { slug } = params;
   const blog = await client.fetch(
@@ -20,7 +15,7 @@ export async function generateMetadata({ params }) {
     { slug }
   );
 
-  const { image } = urlFor(blog.titleImage).url();
+  const imageUrl = urlFor(blog.titleImage).url();
   return {
     title: blog.title,
     description: blog.title,
@@ -35,7 +30,7 @@ export async function generateMetadata({ params }) {
       siteName: "capsai.co",
       images: [
         {
-          url: image || "https://capsai.co/default-image.jpg",
+          url: imageUrl || "https://capsai.co/default-image.jpg",
           width: 1200,
           height: 630,
         },
@@ -45,7 +40,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: blog.title,
       description: blog.body[0]?.children[0]?.text || "Blog post description",
-      images: [image || "https://capsai.co/default-image.jpg"],
+      images: [imageUrl || "https://capsai.co/default-image.jpg"],
     },
     // Adding structured data in the metadata
     script: [
@@ -60,11 +55,12 @@ export async function generateMetadata({ params }) {
         headline: blog.title,
         image: {
           "@type": "ImageObject",
-          url: image || "https://capsai.co/default-image.jpg",
+          url: imageUrl || "https://capsai.co/default-image.jpg",
           width: 1200,
           height: 630,
-          alt: blog.title, // Use blog title for alt text
+          alt: blog.title,
         },
+
         datePublished: blog.publishedAt,
         dateModified: blog.publishedAt, // Assuming no modification date stored, using published date
         author: {
@@ -173,15 +169,20 @@ export default async function BlogContent({ params }) {
           </div>
           <div className="w-full md:w-1/2">
             {blog.titleImage && (
-              <Image
-                src={urlFor(blog.titleImage).url()}
-                alt={blog.title}
-                width={600}
-                height={600}
-                quality={100}
-                priority
-                className="w-full object-cover rounded-none"
-              />
+              <figure>
+                <Image
+                  src={urlFor(blog.titleImage).url()}
+                  alt={blog.title}
+                  width={600}
+                  height={600}
+                  quality={100}
+                  priority
+                  className="w-full object-cover rounded-none"
+                />
+                <figcaption className="text-sm mt-2 text-gray-600">
+                  {blog.title}
+                </figcaption>
+              </figure>
             )}
           </div>
         </div>

@@ -51,6 +51,7 @@ const planData = [
   {
     plan: "Pay As You Go",
     price: 29,
+    usdprize: 1.99,
     delay: 120,
     validity: 30,
     features: [
@@ -89,11 +90,11 @@ const planData = [
     ],
     isMonthly: true,
     isCreator: true,
-    Creator: "Good to Start",
+    Creator: "Launch",
   },
   {
     plan: "Pay As You Go",
-    price: 49,
+    price: 49, usdprize: 3.99,
     delay: 120,
     validity: 30,
     features: [
@@ -131,11 +132,12 @@ const planData = [
     ],
     isMonthly: true,
     isCreator: true,
-    Creator: "Emerging Creators",
+    Creator: "Edit",
   },
   {
     plan: "Pay As You Go",
     price: 99,
+    usdprize: 5.99,
     delay: 120,
     validity: 45,
     features: [
@@ -173,11 +175,12 @@ const planData = [
     ],
     isMonthly: true,
     isCreator: true,
-    Creator: "Emerging Creators",
+    Creator: "Focuse"
   },
   {
     plan: "Pay As You Go",
     price: 149,
+      usdprize: 7.99,
     delay: 120,
     validity: 45,
     features: [
@@ -215,11 +218,12 @@ const planData = [
     ],
     isMonthly: true,
     isCreator: true,
-    Creator: "Emerging Creators",
+    Creator: "Scale",
   },
   {
     plan: "Pay As You Go",
     price: 199,
+      usdprize: 9.99,
     delay: 120,
     validity: 45,
     features: [
@@ -257,11 +261,12 @@ const planData = [
     ],
     isMonthly: true,
     isCreator: true,
-    Creator: "Emerging Creators",
+    Creator: "Amplify",
   },
   {
     plan: "Pay As You Go",
     price: 299,
+      usdprize: 11.99,
     delay: 120,
     validity: 60,
     features: [
@@ -299,11 +304,12 @@ const planData = [
     ],
     isMonthly: true,
     isCreator: true,
-    Creator: "Pro Creators",
+    Creator: "Prestige",
   },
   {
     plan: "Pay As You Go",
     price: 499,
+      usdprize: 14.99,
     delay: 120,
     validity: 90,
     features: [
@@ -341,11 +347,12 @@ const planData = [
     ],
     isMonthly: true,
     isCreator: true,
-    Creator: "Top Creators",
+    Creator: "Vanguard",
   },
   {
     plan: "Pay As You Go",
     price: 999,
+      usdprize: 17.99,
     delay: 120,
     validity: 120,
     features: [
@@ -383,11 +390,13 @@ const planData = [
     ],
     isMonthly: true,
     isCreator: true,
-    Creator: "Top Creators",
+    Creator: "Pinnacle",
   },
   {
     plan: "Pay As You Go",
     price: 1299,
+      usdprize:20.00,
+
     delay: 120,
     validity: 120,
     features: [
@@ -425,7 +434,7 @@ const planData = [
     ],
     isMonthly: true,
     isCreator: true,
-    Creator: "Top Creators",
+    Creator: "Apex",
   },
 ];
 

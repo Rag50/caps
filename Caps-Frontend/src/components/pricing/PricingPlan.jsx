@@ -101,7 +101,6 @@ const PricingPlan = ({ plandata }) => {
         setSelectedCountry("INR");
       } else {
         setSelectedCountry("USD");
-        
       }
     }
     fetchCountry();
@@ -306,16 +305,16 @@ const PricingPlan = ({ plandata }) => {
                   <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
                     {currentPlan.plan}
                   </div>
-                  <Select options={options}
-                  value={options.find((o) => o.value === selectedCountry)}
-                  components=
-                  {{
-                    Option: CustomOption,
-                    SingleValue: CustomSingleValue,
-                    IndicatorSeparator: () => null,
-                  }}
-                  isSearchable={false}
-                  onChange={handleChange}
+                  <Select
+                    options={options}
+                    value={options.find((o) => o.value === selectedCountry)}
+                    components={{
+                      Option: CustomOption,
+                      SingleValue: CustomSingleValue,
+                      IndicatorSeparator: () => null,
+                    }}
+                    isSearchable={false}
+                    onChange={handleChange}
                   />
                 </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
@@ -324,7 +323,7 @@ const PricingPlan = ({ plandata }) => {
                     <span className="text-3xl text-black dark:text-white font-extrabold">
                       {selectedCountry == "INR"
                         ? currentPlan.price
-                        : (currentPlan.price / 85).toFixed(2)}
+                        : currentPlan.usdprize}
                     </span>
                   </span>
                 </div>
@@ -338,9 +337,9 @@ const PricingPlan = ({ plandata }) => {
                 SliderIndex={theme === "dark" ? true : false}
               />
               <div className=" flex gap-5 -mt-[13px]  justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
-                <div>min {selectedCountry == "INR" ? "Rs 29" : "$ 0.34"}</div>
+                <div>min {selectedCountry == "INR" ? "Rs 29" : "$ 1.99"}</div>
                 <div className="text-center ">
-                  max {selectedCountry == "INR" ? "Rs 1,299" : "$ 15.28"}
+                  max {selectedCountry == "INR" ? "Rs 1,299" : "$ 20"}
                 </div>
               </div>
             </div>
