@@ -69,7 +69,7 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
 
       <div className="md:max-w-full max-w-[335px] md:mt-8 mt-6 ">
         <div
-          className="flex flex-row w-full overflow-x-auto  md:space-x-0 justify-between  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory"
+          className="flex flex-row w-full overflow-x-auto  md:space-x-0 justify-between  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory gap-8"
           ref={scrollContainerRef}
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >

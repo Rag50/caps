@@ -532,9 +532,9 @@ const UplooadUi = ({
                 className="font-semibold text-3xl"
                 style={{ fontFamily: "Anton, sans-serif" }}
               >
-                Upload your videodd
+                Upload your video
               </h1>
-              <p className=" dark:text-[#9898A8] text-[14px]">
+              <p className=" dark:text-[#9898A8] text-[15px]">
                 {usertype === "premium"
                   ? " Ensure that video you upload shall match the selected language & has no bg noise"
                   : "Upload size limit 3min or less, ensure that video you upload shall match the selected language "}

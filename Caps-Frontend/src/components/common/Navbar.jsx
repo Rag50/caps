@@ -179,7 +179,7 @@ export default function Navbar() {
                         </div>
                       )}
                       {isHomePage ? (
-                        <div className="text-[18px] text-white font-bold">Go to Workspace</div>
+                        <div className="text-[16px] text-white font-bold">Go to Workspace</div>
                       ) : (
                         userData && (
                           <div

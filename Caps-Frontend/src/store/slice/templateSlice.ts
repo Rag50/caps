@@ -97,19 +97,12 @@ const templateSlice = (set: any, get: any) => ({
       tempNo: 6,
       style: {
         color: "#FFFFFF",
-        fontFamily: "Aboreto",
+        fontFamily: "Playfair Display",
         fontSize: "24px",
-        fontStyle: "normal",
-        fontWeight: "500",
-        lineHeight: "normal",
-        // display: "inline-flex",
-        // paddingTop:'10px',
-        // paddingBottom:'10px',
-        // justifyContent: "center",
-        // alignItems: "center",
-        // borderRadius: "4px",
-        // background: "rgba(0, 0, 0, 0.30)",
-        // backdropFilter: "blur(26px)",
+        fontStyle: "Italic",
+
+        textShadow:
+          "2px 2px 40px rgba(255, 255, 255, 0.60), 2px 2px 40px rgba(255, 255, 255, 0.60), 2px 2px 20px rgba(255, 255, 255, 0.60), 0px 4px 40px rgba(255, 255, 255, 0.60), 2px 2px 40px rgba(255, 255, 255, 0.40), 2px 2px 40px rgba(255, 255, 255, 0.60), -2px -2px 40px rgba(255, 255, 255, 0.60), 2px 2px 20px rgba(255, 255, 255, 0.60",
       },
     },
     {
@@ -201,9 +194,9 @@ const templateSlice = (set: any, get: any) => ({
         color: "#A1FF00",
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Oi",
+        fontFamily: "Anton",
         fontSize: "22px",
-        fontStyle: "normal",
+        fontStyle: "Black Italic",
         fontWeight: "400",
         lineHeight: "100%",
         letterSpacing: "0%",
@@ -243,13 +236,8 @@ const templateSlice = (set: any, get: any) => ({
       tempNo: 15,
       style: {
         color: "#FFFFFF",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Vast Shadow",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
-        fontWeight: "400",
-        lineHeight: "normal",
+        fontFamily: "Rubik Wet Paint",
+        // fontSize: "24px", // Updated font size
       },
     },
     //  {
