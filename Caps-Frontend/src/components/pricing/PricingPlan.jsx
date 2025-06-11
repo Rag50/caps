@@ -193,56 +193,6 @@ const PricingPlan = ({ plandata }) => {
     }
   };
 
-  // const handleDodoPayment = async () => {
-  //   if (!loggedIn) {
-  //     window.location.href = "/login";
-  //     return;
-  //   }
-
-  //   try {
-  //     const usdAmount = (selectedPrice / 85).toFixed(2);
-  //     const requestData = {
-  //       customer: { email: userData?.email, name: userData?.name },
-  //       billing: { city: "City", country: "US", state: "State", street: "Street", zipcode: "000000" },
-  //       amount: parseFloat(usdAmount),
-  //       description: `${usdAmount} USD One-time Payment`,
-  //       is_subscription: false,
-  //       currency: "USD",
-  //       return_url: `${window.location.origin}/pricing`,
-
-  //     };
-
-  //     const response = await axios.post("http://localhost:3000/api/dodo-payment", requestData);
-
-  //     if (response.data?.payment_url) {
-  //       setCurrentPaymentId(response.data.payment_id);
-  //       const transactionsRef = collection(doc(db, "users", user?.uid), "transactions");
-  //       const expiry = calculateExpiryDate(currentPlan.validity);
-
-  //       await addDoc(transactionsRef, {
-  //         amountpaid: usdAmount,
-  //         currency: "USD",
-  //         plan: currentPlan,
-  //         orderId: response.data.payment_id,
-  //         packvalidtill: expiry,
-  //         paymentProvider: "dodo",
-  //         paymentStatus: "pending",
-  //         paymentId: response.data.payment_id,
-  //         createdAt: new Date().toISOString()
-  //       });
-
-  //       window.location.href = response.data.payment_url;
-  //     } else {
-  //       throw new Error("Invalid payment response");
-  //     }
-
-
-  //   } catch (error) {
-  //     console.error("Dodo payment error:", error);
-  //     alert(`Dodo payment failed: ${error.response?.data?.message || error.response?.data?.error || "Payment processing failed"}`);
-  //     setPaymentFailure(true);
-  //   }
-  // };
 
   const handleDodoPayment = async () => {
     if (!loggedIn) {
@@ -265,7 +215,7 @@ const PricingPlan = ({ plandata }) => {
         description: `${usdAmount} USD One-time Payment`,
         is_subscription: false,
         currency: "USD",
-        return_url: `${window.location.origin}/pricing`
+        return_url: `http://localhost:3004/dodo/payment`
       };
 
       const response = await axios.post("http://localhost:3000/api/dodo-payment", requestData);
