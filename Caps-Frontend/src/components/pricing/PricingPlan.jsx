@@ -215,10 +215,10 @@ const PricingPlan = ({ plandata }) => {
         description: `${usdAmount} USD One-time Payment`,
         is_subscription: false,
         currency: "USD",
-        return_url: `http://localhost:3004/dodo/payment`
+        return_url: `https://capsai.co/dodo/payment`
       };
 
-      const response = await axios.post("http://localhost:3000/api/dodo-payment", requestData);
+      const response = await axios.post("https://captioncraftbackend.lol/api/dodo-payment", requestData);
 
       if (response.data?.payment_url) {
         setCurrentPaymentId(response.data.payment_id);

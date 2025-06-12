@@ -32,7 +32,7 @@ export default function DodoPaymentPage() {
         async function verifyPayment() {
             try {
                 const res = await fetch(
-                    `http://localhost:3000/api/verify-dodo-payment?payment_id=${paymentId}&status=${status}`
+                    `https://captioncraftbackend.lol/api/verify-dodo-payment?payment_id=${paymentId}&status=${status}`
                 );
                 const data = await res.json();
 
