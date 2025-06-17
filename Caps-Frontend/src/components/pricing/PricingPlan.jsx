@@ -6,7 +6,7 @@ import axios from "axios";
 import Image from "next/image";
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
-import  app  from "../../utils/firebaseConfig";
+import { app } from "../../utils/firebaseConfig";
 import tick from "../../assets/tick.png";
 import { getUserCountry } from "../../utils/getUserCountry";
 import { DodoPayments } from 'dodopayments-checkout';
@@ -203,7 +203,7 @@ const PricingPlan = ({ plandata }) => {
     }
 
     try {
-      const usdAmount = (selectedPrice / 85).toFixed(2); 
+      const usdAmount = (selectedPrice / 85).toFixed(2);
       const requestData = {
         customer: { email: userData?.email, name: userData?.name },
         billing: {
@@ -607,10 +607,10 @@ const PricingPlan = ({ plandata }) => {
   );
 };
 
-export default function Page() {
+export default function Page({ plandata }) {
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <PricingPlan />
+      <PricingPlan plandata={plandata} />
     </Suspense>
   );
 }
