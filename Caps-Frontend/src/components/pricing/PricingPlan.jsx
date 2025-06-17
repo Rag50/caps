@@ -201,7 +201,7 @@ const PricingPlan = ({ plandata }) => {
     }
 
     try {
-      const usdAmount = (selectedPrice / 85).toFixed(2);
+      const usdAmount = (selectedPrice / 85).toFixed(2); 
       const requestData = {
         customer: { email: userData?.email, name: userData?.name },
         billing: {
