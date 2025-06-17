@@ -1,3 +1,4 @@
+"use client";
 import React, { useContext, useState, useEffect } from "react";
 import CustomizedSlider from "../common/sliderComp";
 import { load } from "@cashfreepayments/cashfree-js";
@@ -5,7 +6,7 @@ import axios from "axios";
 import Image from "next/image";
 import { sidebarContext } from "@/app/layout";
 import useUserData from "@/hooks/useUserData";
-import { app } from "../../utils/firebaseConfig";
+import  app  from "../../utils/firebaseConfig";
 import tick from "../../assets/tick.png";
 import { getUserCountry } from "../../utils/getUserCountry";
 import { DodoPayments } from 'dodopayments-checkout';
@@ -21,6 +22,7 @@ import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
 import { components } from "react-select";
+import { Suspense } from "react";
 
 const options = [
   {
@@ -605,4 +607,10 @@ const PricingPlan = ({ plandata }) => {
   );
 };
 
-export default PricingPlan;
+export default function Page() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <PricingPlan />
+    </Suspense>
+  );
+}
