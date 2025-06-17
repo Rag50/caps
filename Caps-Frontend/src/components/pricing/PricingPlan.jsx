@@ -68,17 +68,10 @@ const CustomSingleValue = (props) => (
 
 const PricingPlan = ({ plandata }) => {
   const { theme } = useTheme();
-  const marks = [
-    { value: 29 },
-    { value: 49 },
-    { value: 99 },
-    { value: 149 },
-    { value: 199 },
-    { value: 299 },
-    { value: 499 },
-    { value: 999 },
-    { value: 1299 },
-  ];
+  const inrPrices = [29, 49, 99, 149, 199, 299, 499, 999, 1299];
+  const usdPrices = [1.99, 3.99, 5.99, 7.99, 9.99, 11.99, 14.99, 17.99, 20.00];
+  const [selectedCountry, setSelectedCountry] = useState(options[0].value);
+  const [selectedIndex, setSelectedIndex] = useState(1); // default to 49 INR or 3.99 USD
   const [selectedPrice, setSelectedPrice] = useState(49);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [paymentFailure, setPaymentFailure] = useState(false);
@@ -96,7 +89,6 @@ const PricingPlan = ({ plandata }) => {
     name: userData?.name,
     id: user?.id,
   });
-  const [selectedCountry, setSelectedCountry] = useState(options[0].value);
 
   useEffect(() => {
     async function fetchCountry() {
@@ -105,14 +97,15 @@ const PricingPlan = ({ plandata }) => {
         setSelectedCountry("INR");
       } else {
         setSelectedCountry("USD");
-
       }
+      setSelectedIndex(1); // default to second plan
     }
     fetchCountry();
   }, []);
 
   const handleChange = (option) => {
     setSelectedCountry(option.value);
+    setSelectedIndex(1); // reset to default index when currency changes
   };
 
   let cashfree;
@@ -124,14 +117,16 @@ const PricingPlan = ({ plandata }) => {
 
   initializeSDK();
   const db = getFirestore(app);
-  const onslideChange = (newValue) => {
-    // console.log("to parent", newValue);
-    if (newValue >= 0 && newValue < marks.length) {
-      setSelectedPrice(marks[newValue].value);
+  const marks = selectedCountry === "USD"
+    ? usdPrices.map((price, idx) => ({ value: idx, label: `$${price}` }))
+    : inrPrices.map((price, idx) => ({ value: idx, label: `₹${price}` }));
+
+  const onslideChange = (newIndex) => {
+    if (newIndex >= 0 && newIndex < marks.length) {
+      setSelectedIndex(newIndex);
     } else {
       console.error("Invalid index");
     }
-    // setSelectedPrice();
   };
 
   const phoneNumber = "8468933178"; // Replace with the desired WhatsApp number
@@ -181,8 +176,6 @@ const PricingPlan = ({ plandata }) => {
     }
   };
 
-  const usdPrices = [1.99, 3.99, 5.99, 7.99, 9.99, 11.99, 14.99, 17.99, 20.00];
-
   const updateUserDocument = async (userId, plan) => {
     try {
       const userDocRef = doc(db, "users", userId);
@@ -195,7 +188,6 @@ const PricingPlan = ({ plandata }) => {
     }
   };
 
-
   const handleDodoPayment = async () => {
     if (!loggedIn) {
       window.location.href = "/login";
@@ -203,7 +195,7 @@ const PricingPlan = ({ plandata }) => {
     }
 
     try {
-      const usdAmount = (selectedPrice / 85).toFixed(2);
+      const usdAmount = usdPrices[selectedIndex];
       const requestData = {
         customer: { email: userData?.email, name: userData?.name },
         billing: {
@@ -265,23 +257,17 @@ const PricingPlan = ({ plandata }) => {
     }
   };
 
-
   const handleCashfreePayment = async () => {
     try {
       let [sessionId, orderId] = await getSessionId();
-      console.log(sessionId, "payment session");
       let checkoutOptions = {
         paymentSessionId: sessionId,
         redirectTarget: "_modal",
       };
 
       cashfree.checkout(checkoutOptions).then(async (res) => {
-        console.log(res, "checkout one");
-        console.log("payment initialized");
-
         if (res.paymentDetails) {
           const result = await verifyPayment(orderId);
-
           if (result != null) {
             const transactionsRef = collection(
               db,
@@ -289,7 +275,7 @@ const PricingPlan = ({ plandata }) => {
             );
             await addDoc(transactionsRef, {
               userId: user?.uid,
-              amount: selectedPrice,
+              amount: inrPrices[selectedIndex],
               currency: selectedCountry,
               status: "success",
               createdAt: new Date(),
@@ -324,15 +310,14 @@ const PricingPlan = ({ plandata }) => {
   };
 
   const currentPlan =
-    plandata.find((planload) => planload.price === selectedPrice) || {};
+    plandata.find((planload) => planload.price === inrPrices[selectedIndex]) || { features: [] };
 
   // Get the current price based on selected currency
   const getCurrentPrice = () => {
     if (selectedCountry === "USD") {
-      const currentIndex = marks.findIndex(mark => mark.value === selectedPrice);
-      return usdPrices[currentIndex] || 0;
+      return usdPrices[selectedIndex];
     }
-    return selectedPrice;
+    return inrPrices[selectedIndex];
   };
 
   // Get min and max prices for the slider based on currency
@@ -388,15 +373,12 @@ const PricingPlan = ({ plandata }) => {
         setPaymentFailure(true);
       }
 
-
-
       // Clean URL
       window.history.replaceState({}, document.title, window.location.pathname);
     };
 
     verifyPaymentStatus();
   }, []);
-
 
   const minMaxPrices = getMinMaxPrices();
 
@@ -477,7 +459,7 @@ const PricingPlan = ({ plandata }) => {
                 </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
                   <span className="font-semibold text-[16px]">
-                    {selectedCountry == "INR" ? "Rs" : "$"}{" "}
+                    {selectedCountry == "INR" ? "Rs" : "$"} {" "}
                     <span className="text-3xl text-black dark:text-white font-extrabold">
                       {getCurrentPrice()}
                     </span>
