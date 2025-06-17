@@ -50,7 +50,7 @@ const CustomOption = ({ data, innerRef, innerProps }) => (
   </div>
 );
 
-// Custom selected value renderer
+// Custom selected value renderer 
 const CustomSingleValue = (props) => (
   <components.SingleValue {...props}>
     <div className="flex items-center">
