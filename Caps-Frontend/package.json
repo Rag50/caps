@@ -41,6 +41,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dodopayments": "^1.22.0",
+    "dodopayments-checkout": "^1.0.1",
     "dotenv": "^16.4.4",
     "emoji-picker-react": "^4.12.0",
     "firebase": "^10.12.4",

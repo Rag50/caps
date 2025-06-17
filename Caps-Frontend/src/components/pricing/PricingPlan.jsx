@@ -8,6 +8,7 @@ import useUserData from "@/hooks/useUserData";
 import { app } from "../../utils/firebaseConfig";
 import tick from "../../assets/tick.png";
 import { getUserCountry } from "../../utils/getUserCountry";
+import { DodoPayments } from 'dodopayments-checkout';
 import {
   addDoc,
   collection,
@@ -79,6 +80,7 @@ const PricingPlan = ({ plandata }) => {
   const [selectedPrice, setSelectedPrice] = useState(49);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [paymentFailure, setPaymentFailure] = useState(false);
+  const [currentPaymentId, setCurrentPaymentId] = useState();
 
   const router = useRouter();
   const [success, setsuccess] = useState(false);
@@ -101,6 +103,7 @@ const PricingPlan = ({ plandata }) => {
         setSelectedCountry("INR");
       } else {
         setSelectedCountry("USD");
+
       }
     }
     fetchCountry();
@@ -176,11 +179,92 @@ const PricingPlan = ({ plandata }) => {
     }
   };
 
-  const handleClick = async (e) => {
+  const usdPrices = [1.99, 3.99, 5.99, 7.99, 9.99, 11.99, 14.99, 17.99, 20.00];
+
+  const updateUserDocument = async (userId, plan) => {
+    try {
+      const userDocRef = doc(db, "users", userId);
+      await updateDoc(userDocRef, {
+        usertype: "premium",
+        videomins: plan.features[0].mins,
+      });
+    } catch (error) {
+      console.error("Error updating user document:", error);
+    }
+  };
+
+
+  const handleDodoPayment = async () => {
     if (!loggedIn) {
       window.location.href = "/login";
       return;
     }
+
+    try {
+      const usdAmount = (selectedPrice / 85).toFixed(2); 
+      const requestData = {
+        customer: { email: userData?.email, name: userData?.name },
+        billing: {
+          city: "City",
+          country: "US",
+          state: "State",
+          street: "Street",
+          zipcode: "000000"
+        },
+        amount: parseFloat(usdAmount),
+        description: `${usdAmount} USD One-time Payment`,
+        is_subscription: false,
+        currency: "USD",
+        return_url: `https://capsai.co/dodo/payment`
+      };
+
+      const response = await axios.post("https://captioncraftbackend.lol/api/dodo-payment", requestData);
+
+      if (response.data?.payment_url) {
+        setCurrentPaymentId(response.data.payment_id);
+        const transactionsRef = collection(doc(db, "users", user?.uid), "transactions");
+        const expiry = calculateExpiryDate(currentPlan.validity);
+
+        await addDoc(transactionsRef, {
+          amountpaid: usdAmount,
+          currency: "USD",
+          plan: currentPlan,
+          orderId: response.data.payment_id,
+          packvalidtill: expiry,
+          paymentProvider: "dodo",
+          paymentStatus: "pending",
+          paymentId: response.data.payment_id,
+          createdAt: new Date().toISOString()
+        });
+
+        // Initialize Dodo Payments Checkout
+        DodoPayments.Initialize({
+          mode: 'test', // Change to 'live' in production
+          onEvent: (event) => {
+            console.log('Checkout event:', event);
+          },
+          theme: 'light',
+          linkType: 'dynamic',
+          displayType: 'overlay'
+        });
+
+        // Open the checkout overlay
+        DodoPayments.Checkout.open({
+          paymentLink: response.data.payment_url,
+          redirectUrl: `${window.location.origin}/pricing`
+        });
+      } else {
+        throw new Error("Invalid payment response");
+      }
+    } catch (error) {
+      console.error("Dodo payment error:", error);
+      alert(`Dodo payment failed: ${error.response?.data?.message || error.response?.data?.error || "Payment processing failed"}`);
+      setPaymentFailure(true);
+    }
+  };
+
+
+  const handleCashfreePayment = async () => {
     try {
       let [sessionId, orderId] = await getSessionId();
       console.log(sessionId, "payment session");
@@ -198,38 +282,36 @@ const PricingPlan = ({ plandata }) => {
 
           if (result != null) {
             const transactionsRef = collection(
-              doc(db, "users", user?.uid),
+              db,
               "transactions"
             );
-
-            const days = currentPlan.validity;
-            const expiry = calculateExpiryDate(days);
-
             await addDoc(transactionsRef, {
-              amountpaid: selectedPrice,
-              plan: currentPlan,
-              orderId: orderId,
-              packvalidtill: expiry,
+              userId: user?.uid,
+              amount: selectedPrice,
+              currency: selectedCountry,
+              status: "success",
+              createdAt: new Date(),
             });
-
-            const userDocRef = doc(db, "users", user?.uid);
-
-            const updatedData = {
-              usertype: "premium",
-              videomins: currentPlan.features[0].mins,
-            };
-
-            await updateDoc(userDocRef, updatedData);
-
-            setPaymentSuccess(true);
-          } else {
-            setPaymentFailure(true);
+            await updateUserDocument(user?.uid, currentPlan);
+            setsuccess(true);
           }
         }
       });
     } catch (error) {
       console.log(error);
-      setPaymentFailure(true);
+    }
+  };
+
+  const handleClick = async (e) => {
+    if (!loggedIn) {
+      window.location.href = "/login";
+      return;
+    }
+
+    if (selectedCountry === 'USD') {
+      await handleDodoPayment();
+    } else if (selectedCountry === 'INR') {
+      await handleCashfreePayment();
     }
   };
 
@@ -241,6 +323,80 @@ const PricingPlan = ({ plandata }) => {
 
   const currentPlan =
     plandata.find((planload) => planload.price === selectedPrice) || {};
+
+  // Get the current price based on selected currency
+  const getCurrentPrice = () => {
+    if (selectedCountry === "USD") {
+      const currentIndex = marks.findIndex(mark => mark.value === selectedPrice);
+      return usdPrices[currentIndex] || 0;
+    }
+    return selectedPrice;
+  };
+
+  // Get min and max prices for the slider based on currency
+  const getMinMaxPrices = () => {
+    if (selectedCountry === "USD") {
+      return {
+        min: `$ ${usdPrices[0]}`,
+        max: `$ ${usdPrices[usdPrices.length - 1]}`
+      };
+    }
+    return {
+      min: "Rs 29",
+      max: "Rs 1,299"
+    };
+  };
+
+  useEffect(() => {
+    const verifyPaymentStatus = async () => {
+      const queryParams = new URLSearchParams(window.location.search);
+      const paymentId = queryParams.get('payment_id') || currentPaymentId;
+      const status = queryParams.get('status');
+
+      if (status === 'success' && paymentId) {
+        try {
+          const verification = await axios.post("http://localhost:3000/api/verify-dodo-payment", { paymentId });
+
+          if (verification.data.status === "success") {
+            const transactionsRef = collection(doc(db, "users", user?.uid), "transactions");
+            const querySnapshot = await getDocs(
+              query(transactionsRef, where("paymentId", "==", paymentId))
+            );
+
+            if (!querySnapshot.empty) {
+              const docRef = doc(db, "users", user?.uid, "transactions", querySnapshot.docs[0].id);
+              await updateDoc(docRef, { paymentStatus: "success" });
+            }
+
+            const userRef = doc(db, "users", user?.uid);
+            await updateDoc(userRef, {
+              usertype: "premium",
+              videomins: currentPlan.features[0].mins
+            });
+
+            setPaymentSuccess(true);
+          } else {
+            setPaymentFailure(true);
+          }
+        } catch (err) {
+          console.error("Verification error", err);
+          setPaymentFailure(true);
+        }
+      } else if (status === 'cancelled') {
+        setPaymentFailure(true);
+      }
+
+
+
+      // Clean URL
+      window.history.replaceState({}, document.title, window.location.pathname);
+    };
+
+    verifyPaymentStatus();
+  }, []);
+
+
+  const minMaxPrices = getMinMaxPrices();
 
   return (
     <div className=" relative w-fit ">
@@ -259,7 +415,7 @@ const PricingPlan = ({ plandata }) => {
 
             {/* Description */}
             <p className="mt-2 text-sm text-gray-600">
-              You’re all set! Dive into a seamless Capsai
+              You're all set! Dive into a seamless Capsai
             </p>
             <p className=" text-sm text-gray-600">
               experience and watch your content shine
@@ -273,7 +429,7 @@ const PricingPlan = ({ plandata }) => {
               onClick={redirect}
               className="mt-6 w-full bg-black text-white py-3 px-6 rounded-full hover:bg-gray-800 focus:outline-none"
             >
-              Let’s Go!
+              Let's Go!
             </button>
           </div>
         </div>
@@ -305,10 +461,10 @@ const PricingPlan = ({ plandata }) => {
                   <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
                     {currentPlan.plan}
                   </div>
-                  <Select
-                    options={options}
+                  <Select options={options}
                     value={options.find((o) => o.value === selectedCountry)}
-                    components={{
+                    components=
+                    {{
                       Option: CustomOption,
                       SingleValue: CustomSingleValue,
                       IndicatorSeparator: () => null,
@@ -321,9 +477,7 @@ const PricingPlan = ({ plandata }) => {
                   <span className="font-semibold text-[16px]">
                     {selectedCountry == "INR" ? "Rs" : "$"}{" "}
                     <span className="text-3xl text-black dark:text-white font-extrabold">
-                      {selectedCountry == "INR"
-                        ? currentPlan.price
-                        : currentPlan.usdprize}
+                      {getCurrentPrice()}
                     </span>
                   </span>
                 </div>
@@ -337,9 +491,9 @@ const PricingPlan = ({ plandata }) => {
                 SliderIndex={theme === "dark" ? true : false}
               />
               <div className=" flex gap-5 -mt-[13px]  justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
-                <div>min {selectedCountry == "INR" ? "Rs 29" : "$ 1.99"}</div>
+                <div>min {minMaxPrices.min}</div>
                 <div className="text-center ">
-                  max {selectedCountry == "INR" ? "Rs 1,299" : "$ 20"}
+                  max {minMaxPrices.max}
                 </div>
               </div>
             </div>
@@ -381,8 +535,8 @@ const PricingPlan = ({ plandata }) => {
                       index === 0 && theme === "dark"
                         ? "#29292B"
                         : index === 0
-                        ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
-                        : "",
+                          ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
+                          : "",
                   }}
                 >
                   <div>
@@ -397,11 +551,10 @@ const PricingPlan = ({ plandata }) => {
                   </div>
                   <div>
                     <span
-                      className={`text-base ${
-                        type === "Information"
-                          ? "text-[#6B6B6B]"
-                          : "text-[#6B6B6B]"
-                      } ${index === 0 ? "text-black dark:text-white" : ""}`}
+                      className={`text-base ${type === "Information"
+                        ? "text-[#6B6B6B]"
+                        : "text-[#6B6B6B]"
+                        } ${index === 0 ? "text-black dark:text-white" : ""}`}
                     >
                       {index === 0 ? (
                         <>
