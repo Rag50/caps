@@ -179,9 +179,9 @@ export default async function BlogContent({ params }) {
                   priority
                   className="w-full object-cover rounded-none"
                 />
-                <figcaption className="text-sm mt-2 text-gray-600">
+                {/* <figcaption className="text-sm mt-2 text-gray-600">
                   {blog.title}
-                </figcaption>
+                </figcaption> */}
               </figure>
             )}
           </div>
