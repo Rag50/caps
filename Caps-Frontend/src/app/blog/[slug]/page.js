@@ -33,6 +33,7 @@ export async function generateMetadata({ params }) {
           url: imageUrl || "https://capsai.co/default-image.jpg",
           width: 1200,
           height: 630,
+          alt: blog.title,
         },
       ],
     },
@@ -92,7 +93,7 @@ export default async function BlogContent({ params }) {
           <div className="my-8 relative w-full h-80 md:h-96">
             <Image
               src={urlFor(value).url()}
-              alt={value.alt || "Blog post image"}
+              alt={value.alt || blog.title}
               fill
               className="object-cover rounded-lg"
             />
