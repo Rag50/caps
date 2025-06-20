@@ -66,7 +66,7 @@ export async function generateMetadata({ params }) {
         dateModified: blog.publishedAt, // Assuming no modification date stored, using published date
         author: {
           "@type": "Person", // Or Organization if author is a company
-          name: blog.author || "Caps Ai", // Use blog author or a default name
+          name: blog.title || "Caps Ai", // Use blog author or a default name
           // Optionally add url or other properties if available in Sanity
         },
         description: blog.body[0]?.children[0]?.text || "Blog post description",
