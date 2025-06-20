@@ -17,8 +17,8 @@ export async function generateMetadata({ params }) {
 
   const imageUrl = urlFor(blog.titleImage).url();
   return {
-    title: blog.title,
-    description: blog.title,
+    title: { absolute: blog.title },
+    description: blog.body[0]?.children[0]?.text ?? '',
     alternates: {
       canonical: `https://capsai.co/blog/${slug}`,
     },
