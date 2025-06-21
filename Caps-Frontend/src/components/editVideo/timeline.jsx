@@ -179,7 +179,8 @@ const Timeline = ({
             duration={duration}
             currentTime={currentTime}
             pixelsPerSecond={pixelsPerSecond}
-            captionlength={captions.length}
+            captionlength={captions?.length || 0}
+            
           />
         </div>
 

@@ -14,6 +14,8 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 import { getAuth, signOut } from "firebase/auth";
+import { Clock } from "lucide-react";
+import { BsThreeDotsVertical } from "react-icons/bs";
 import { useRouter } from "next/navigation";
 import { app } from "../../utils/firebaseConfig";
 import useUserData from "@/hooks/useUserData";
@@ -440,11 +442,11 @@ const Project = ({}) => {
                 className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]"
                 onClick={() => setShowcommingsoonPopup(true)}
               >
-                <div className="absolute -top-3 md:left-9 left-5">
+                {/* <div className="absolute -top-3 md:left-9 left-5">
                   <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold  text-[12px]  md:text-[12px]">
                     Comming Soon
                   </div>
-                </div>
+                </div> */}
                 <div className="flex flex-col  md:px-10 px-5">
                   <div className="md:text-[20px] text-[16px] font-bold">
                     Smart Clips
@@ -464,6 +466,47 @@ const Project = ({}) => {
                 </div>
               </div>
             </div>
+
+            {/** Next section */}
+            {/* <h1 className="font-bold text-[20px] mt-2">Latest Edits</h1> */}
+            {/* <div className="flex flex-wrap justify-between gap-6  ">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="relative w-full sm:w-[18%] flex flex-col gap-2">
+                  {/* Image */}
+                  {/* <img
+                    src="https://picsum.photos/165/136"
+                    alt="Sample"
+                    className="rounded-lg object-cover h-40 w-full"
+                  /> */}
+
+                  {/** Percentage Loader */}
+                  {/* <div className="absolute top-[90px] left-[25px] h-[44px] w-[140px] rounded-xl bg-white overflow-hidden flex items-center justify-center shadow-sm">
+                    {/* Progress bar background fill */}
+                    {/* <div className="absolute left-0 top-0 h-full w-[90%] bg-sky-400/60 z-0 transition-all duration-500  opacity-[40%]" /> */}
+
+                    {/* Centered text with icon */}
+                    {/* <div className="relative z-10 flex items-center text-sm font-bold text-sky-900 gap-1">
+                      <Clock className="w-4 h-4 text-blue-900 font-[5px]" />
+                      90% <span className="text-xs text-gray-700 font-bold ml-1">(ETA 1m)</span>
+                    </div>
+                  </div> */}
+
+                  {/* Title + Date + 3 Dots */}
+                  {/* <div className="flex justify-between items-start">
+                    <div className="flex flex-col">
+                      <h3 className="text-base text-[15.49px] font-semibold text-gray-800">Project Title</h3>
+                      <span className="text-[12px] text-gray-500">{formattedDate}</span>
+                    </div> */}
+                    {/* 3 Dots Icon */}
+                    {/* <button className="text-gray-400 hover:text-gray-600">
+                      <BsThreeDotsVertical className="w-[20px] h-[20px]" />
+                    </button> */}
+                  {/* </div>
+                </div>
+              ))}
+            </div> */}
+
+
             { !hideBar && renderVideoGrid()}
           </div>
         </div>
@@ -474,12 +517,21 @@ const Project = ({}) => {
 };
 
 export default Project;
-function formatDate(timestamp) {
-  const date = new Date(
-    timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000
-  );
-  const day = date.getDate().toString().padStart(2, "0");
-  const month = (date.getMonth() + 1).toString().padStart(2, "0");
-  const year = date.getFullYear().toString().slice(-2);
-  return `${day}/${month}/${year}`;
-}
+
+  const today = new Date();
+  const day = String(today.getDate()).padStart(2, '0');
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const year = today.getFullYear();
+  const formattedDate = `${day}.${month}.${year}`;
+
+
+
+// function formatDate(timestamp) {
+//   const date = new Date(
+//     timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000
+//   );
+//   const day = date.getDate().toString().padStart(2, "0");
+//   const month = (date.getMonth() + 1).toString().padStart(2, "0");
+//   const year = date.getFullYear().toString().slice(-2);
+//   return `${day}/${month}/${year}`;
+// }

@@ -3,21 +3,36 @@ import React, { useCallback, useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import doticon from "../../assets/icon/dots.png";
 import editicon from "../../assets/icon/edit1.png";
-
+import { useRouter } from 'next/navigation';
 import deleteicon from "../../assets/icon/deleteIcon.png";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 const MagicClips = ({}) => {
+  const router = useRouter();
+
   const [isOpen, setIsOpen] = useState(false);
 
   const [Rename, setRename] = useState(false);
+
+  const today = new Date();
+  const day = String(today.getDate()).padStart(2, '0');
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const year = today.getFullYear();
+  const formattedDate = `${day}.${month}.${year}`;
+
+  const handleImageClick = () => {
+    router.push('/edit-clip'); // Navigate to static page
+  };
+
+
+
   // console.log("date", createdAt);
   const toggleDropdown = () => setIsOpen(!isOpen);
   return (
     <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full p-0  bg-[#F7F7F7]">
       <div className="flex flex-col md:items-start gap-4 w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
-        <Link href={"/workspace/projects"} className="bg-white gap-3 ">
-          <h1 className="flex border border-[#E9E9E9] gap-2 p-2 items-center justify-center rounded-[6px] ">
+        <Link href={"/workspace/projects"} className="bg-white gap-3 hover:bg-gray-200">
+          <h1 className="flex border border-[#E9E9E9] gap-2 p-2 items-center justify-center rounded-[6px]">
             <ArrowLeft className="w-4 h-4" />
             <div className="text-[#00000066]">Back</div>
           </h1>
@@ -40,20 +55,21 @@ const MagicClips = ({}) => {
               </h2>
             </div>
           </div>
-          <div className="flex items-center justify-center gap-4  text-left">
-            <div className="p-2 flex flex-col md:w-32 w-24 items-start bg-white rounded-[10px] pl-5">
-              <div className="text-[#808080]">Engagement</div>
-              <div className="font-bold text-[20px] text-[#FF1D8A]">9/10</div>
+          <div className="flex items-center gap-5 overflow-x-auto whitespace-nowrap px-1">
+            <div className="min-w-[100px] p-2 flex flex-col items-start bg-white rounded-[10px] pl-3">
+              <div className="text-[#808080] text-[12px] md:text-sm">Engagement</div>
+              <div className="font-bold text-[14px] md:text-[20px] text-[#FF1D8A]">9/10</div>
             </div>
-            <div className="p-2 flex flex-col   md:w-32 w-24 items-start bg-white rounded-[10px] pl-5">
-              <div className="text-[#808080]">Hook</div>
-              <div className="font-bold text-[20px] text-[#FF1D8A] ">7/10</div>
+            <div className="min-w-[100px] p-2 flex flex-col items-start bg-white rounded-[10px] pl-3">
+              <div className="text-[#808080] text-[12px] md:text-sm">Hook</div>
+              <div className="font-bold text-[14px] md:text-[20px] text-[#FF1D8A]">7/10</div>
             </div>
-            <div className="p-2 flex flex-col   md:w-32 w-24 items-start bg-white rounded-[10px] pl-5">
-              <div className="text-[#808080]">Interest</div>
-              <div className="font-bold text-[20px] text-[#FF1D8A] ">9/10</div>
+            <div className="min-w-[100px] p-2 flex flex-col items-start bg-white rounded-[10px] pl-3">
+              <div className="text-[#808080] text-[12px] md:text-sm">Interest</div>
+              <div className="font-bold text-[14px] md:text-[20px] text-[#FF1D8A]">9/10</div>
             </div>
           </div>
+
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 w-full md:gap-24 h-full bg-[#F7F7F7] mt-5 ">
           {[...Array(4)].map((_, index) => (
@@ -64,6 +80,7 @@ const MagicClips = ({}) => {
                   alt=""
                   height={300}
                   width={200}
+                  onClick={handleImageClick}
                   className="w-[160px] md:w-full h-[195px] md:h-[320px] rounded-[8px]"
                 />
                 <button
@@ -77,6 +94,7 @@ const MagicClips = ({}) => {
                     }
                     width={24}
                     height={24}
+                    onClick={handleImageClick}
                   />
                 </button>
               </div>
@@ -121,7 +139,7 @@ const MagicClips = ({}) => {
                   </div>
                 </div>
                 <div className="text-gray-600 dark:text-[#9898A8] text-sm text-[12px]">
-                  07.08.2024
+                  {formattedDate}
                 </div>
               </div>
             </div>

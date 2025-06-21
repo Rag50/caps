@@ -22,11 +22,11 @@ const MagicClipUpload = ({}) => {
   const [getPremium, setgetPremium] = useState(false);
   const [loggedIn, setLoggedIn] = useState(false);
   const [userData, setUserData] = useState(null);
-  const [videoWidth, setVideoWidth] = useState(0);
-  const [videoHeight, setVideoHeight] = useState(0);
+  const [videoWidth, setVideoWidth] = useState(108);
+  const [videoHeight, setVideoHeight] = useState(108);
   const [showLanguage, setShowLanguage] = useState(false);
   const [selectedLanguage, setselectedLanguage] = useState("Hinglish");
-  const [selectedDuration, setSelectedDuration] = useState("Auto");
+  const [selectedFormat, setSelectedFormat] = useState("Podcast video");
   const [YouTubeLink, setYouTubeLink] = useState("");
   const [uploading, setUploading] = useState(false);
   const [showUploadError, setShowUploadError] = useState(false);
@@ -126,7 +126,7 @@ const MagicClipUpload = ({}) => {
           </div>
           <div className=" w-full mt-12">
             <div className="flex w-full items-center rounded-[10px] border border-[#F0F0F0] justify-between px-3 py-2 bg-[#F7F7F7] ">
-              <div className="flex gap-2  items-center">
+              <div className="flex gap-2  items-center flex-1 mr-2">
                 <Image
                   src={
                     "https://capsaistore.blob.core.windows.net/capsaiassets/icons/ytIcon.png"
@@ -136,7 +136,7 @@ const MagicClipUpload = ({}) => {
                 />
                 <input
                   placeholder="Drop a YouTube link"
-                  className=" bg-[#F7F7F7] w-full focus:outline-none"
+                  className=" bg-[#F7F7F7] w-full focus:outline-none ml-2"
                   value={YouTubeLink}
                   onChange={(e) => {
                     setYouTubeLink(e.target.value);
@@ -155,7 +155,7 @@ const MagicClipUpload = ({}) => {
               </div>
             </div>
           </div>
-          <div className=" w-full mt-12">
+          {/* <div className=" w-full mt-12">
             <input
               type="file"
               accept="video/mp4,video/mov"
@@ -199,7 +199,7 @@ const MagicClipUpload = ({}) => {
                 </div>
               </div>
             </label>
-          </div>
+          </div> */}
         </div>
       ) : (
         <div>
@@ -331,19 +331,20 @@ const MagicClipUpload = ({}) => {
                 </div>
               )}
             </div>
-            <h1 className="font-bold">Max clip length</h1>
-            <div className="w-full flex justify-between p-2 bg-[#F0F0F0] rounded-[10px]">
-              {["Auto", "15s", "30s", "45s", "60s"].map((duration) => (
+            <h1 className="font-bold">Video Format</h1>
+            <div className="w-full flex justify-between gap-2 p-2 bg-[#F0F0F0] rounded-[10px]">
+              {["Podcast video", "Informative"].map((format) => (
                 <div
-                  key={duration}
-                  onClick={() => setSelectedDuration(duration)}
-                  className={`cursor-pointer  px-4 py-2 rounded-[8px] ${
-                    selectedDuration === duration
-                      ? "bg-white  border-2 border-[#007BFF] text-[#007BFF] font-semibold"
-                      : "text-black opacity-50 hover:bg-white/50"
-                  }`}
+                  key={format}
+                  onClick={() => setSelectedFormat(format)}
+                  className={`w-1/2 text-center px-4 py-2 rounded-[8px] cursor-pointer transition-all duration-300
+                    ${
+                      selectedFormat === format
+                        ? "bg-white text-[#007BFF] font-semibold shadow-md"
+                        : "text-black opacity-60 hover:bg-white hover:shadow-sm"
+                    }`}
                 >
-                  {duration}
+                  {format}
                 </div>
               ))}
             </div>

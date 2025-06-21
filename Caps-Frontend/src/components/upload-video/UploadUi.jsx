@@ -347,15 +347,15 @@ const UplooadUi = ({
             </div>
 
             <h1 className="font-bold">Subtitle length</h1>
-            <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
+            <div className="w-full flex justify-between gap-2 p-2 bg-[#F0F0F0] rounded-[10px]">
               {optionSubtitle.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionSubtitleLength(item)}
-                  className={`rounded-[10px] justify-evenly py-2 items-start w-full  text-center ${
+                  className={`w-1/2 text-center px-4 py-2 rounded-[8px] cursor-pointer transition-all duration-300 ${
                     item === styleoption
-                      ? "bg-white text-[#007BFF] font-bold"
-                      : "font-medium  px-8 "
+                      ? "bg-white text-[#007BFF] font-semibold shadow-md"
+                      : "text-black opacity-60 hover:bg-white hover:shadow-sm"
                   }`}
                 >
                   {item}
