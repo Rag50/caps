@@ -13,6 +13,7 @@ const hideNavbarRoutes = [
   "/onboarding",
   "/onboarding/projects",
   "/onboarding/pricing",
+  "/edit-clip"
 ];
 
 const AppNavBar = () => {
@@ -41,6 +42,7 @@ const AppNavBar = () => {
     signOut(auth);
   }, []);
 
+  if (shouldHideNavbar) return null;
   return (
     <div className="hidden md:block w-full">
       <div className="flex justify-between w-full py-4 px-11 bg-white items-center">

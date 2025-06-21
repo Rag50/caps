@@ -80,7 +80,7 @@ function CaptionTrack({
       //ref={containerRef}
     >
       <div className="relative w-full" style={{ height: "40px" }}>
-        {captions.map((caption) => {
+        {captions?.map((caption) => {
           const textWidth = measureTextWidth(caption.value);
           const captionStart = parseTime(caption.timeStart) * pixelsPerSecond;
           const captionEnd = parseTime(caption.timeEnd) * pixelsPerSecond;
