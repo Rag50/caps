@@ -87,6 +87,11 @@ const planData = [
         typeImage: available,
         type: "Available",
       },
+      {
+        feature: "Unlimited video import size",
+        typeImage: available,
+        type: "Available",
+      },
     ],
     isMonthly: true,
     isCreator: true,
@@ -126,6 +131,10 @@ const planData = [
       },
       {
         feature: "1080p / 4K Import & Export",
+        typeImage: available,
+        type: "Available",
+      },{
+        feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
       },
@@ -171,6 +180,10 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
+      },{
+        feature: "Unlimited video import size",
+        typeImage: available,
+        type: "Available",
       },
     ],
     isMonthly: true,
@@ -212,6 +225,10 @@ const planData = [
       },
       {
         feature: "1080p / 4K Import & Export",
+        typeImage: available,
+        type: "Available",
+      },{
+        feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
       },
@@ -257,6 +274,10 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
+      },{
+        feature: "Unlimited video import size",
+        typeImage: available,
+        type: "Available",
       },
     ],
     isMonthly: true,
@@ -298,6 +319,10 @@ const planData = [
       },
       {
         feature: "1080p / 4K Import & Export",
+        typeImage: available,
+        type: "Available",
+      },{
+        feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
       },
@@ -343,6 +368,10 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
+      },{
+        feature: "Unlimited video import size",
+        typeImage: available,
+        type: "Available",
       },
     ],
     isMonthly: true,
@@ -384,6 +413,10 @@ const planData = [
       },
       {
         feature: "1080p / 4K Import & Export",
+        typeImage: available,
+        type: "Available",
+      },{
+        feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
       },
@@ -428,6 +461,10 @@ const planData = [
       },
       {
         feature: "1080p / 4K Import & Export",
+        typeImage: available,
+        type: "Available",
+      },{
+        feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
       },

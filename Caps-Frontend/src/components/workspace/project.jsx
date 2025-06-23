@@ -440,11 +440,6 @@ const Project = ({}) => {
                 className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]"
                 onClick={() => setShowcommingsoonPopup(true)}
               >
-                <div className="absolute -top-3 md:left-9 left-5">
-                  <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold  text-[12px]  md:text-[12px]">
-                    Comming Soon
-                  </div>
-                </div>
                 <div className="flex flex-col  md:px-10 px-5">
                   <div className="md:text-[20px] text-[16px] font-bold">
                     Smart Clips
@@ -463,6 +458,31 @@ const Project = ({}) => {
                   />
                 </div>
               </div>
+
+              {/* <div
+                className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]"
+                onClick={() => router.push('/avatar')}
+              >
+                <div className="flex flex-col  md:px-10 px-5">
+                  <div className="md:text-[20px] text-[16px] font-bold">
+                    Avatar Video
+                  </div>
+                  <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
+                    Turn a script into a talking avatar video
+                  </div>
+                </div>
+                <div className=" flex flex-col justify-end  items-end  h-full ">
+                  <Image
+                    src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
+                    alt="generate-subtitle"
+                    width={110}
+                    height={110}
+                    className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
+                  />
+                </div>
+              </div> */}
+
+
             </div>
             { !hideBar && renderVideoGrid()}
           </div>
