@@ -17,8 +17,8 @@ export async function generateMetadata({ params }) {
 
   const imageUrl = urlFor(blog.titleImage).url();
   return {
-    title: blog.title,
-    description: blog.title,
+    title: { absolute: blog.title },
+    description: blog.body[0]?.children[0]?.text ?? '',
     alternates: {
       canonical: `https://capsai.co/blog/${slug}`,
     },
@@ -33,6 +33,7 @@ export async function generateMetadata({ params }) {
           url: imageUrl || "https://capsai.co/default-image.jpg",
           width: 1200,
           height: 630,
+          alt: blog.title,
         },
       ],
     },
@@ -65,7 +66,7 @@ export async function generateMetadata({ params }) {
         dateModified: blog.publishedAt, // Assuming no modification date stored, using published date
         author: {
           "@type": "Person", // Or Organization if author is a company
-          name: blog.author || "Caps Ai", // Use blog author or a default name
+          name: blog.title || "Caps Ai", // Use blog author or a default name
           // Optionally add url or other properties if available in Sanity
         },
         description: blog.body[0]?.children[0]?.text || "Blog post description",
@@ -92,7 +93,7 @@ export default async function BlogContent({ params }) {
           <div className="my-8 relative w-full h-80 md:h-96">
             <Image
               src={urlFor(value).url()}
-              alt={value.alt || "Blog post image"}
+              alt={value.alt || blog.title}
               fill
               className="object-cover rounded-lg"
             />
@@ -179,9 +180,9 @@ export default async function BlogContent({ params }) {
                   priority
                   className="w-full object-cover rounded-none"
                 />
-                <figcaption className="text-sm mt-2 text-gray-600">
+                {/* <figcaption className="text-sm mt-2 text-gray-600">
                   {blog.title}
-                </figcaption>
+                </figcaption> */}
               </figure>
             )}
           </div>
