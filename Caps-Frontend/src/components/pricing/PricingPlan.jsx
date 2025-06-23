@@ -459,13 +459,8 @@ const PricingPlan = ({ plandata }) => {
                 </div>
                 <div className="flex flex-col text-[#6B6B6B] dark:text-white">
                   <span className="font-semibold text-[16px]">
-<<<<<<< HEAD
-                    {selectedCountry == "INR" ? "Rs" : "$"}{" "}
+                    {selectedCountry === "INR" ? "Rs" : "$"} {" "}
                     <span className="text-3xl font-extrabold text-black dark:text-white">
-=======
-                    {selectedCountry == "INR" ? "Rs" : "$"} {" "}
-                    <span className="text-3xl text-black dark:text-white font-extrabold">
->>>>>>> origin/main
                       {getCurrentPrice()}
                     </span>
                   </span>
