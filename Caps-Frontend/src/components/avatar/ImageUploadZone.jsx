@@ -49,7 +49,7 @@ const ImageUploadZone = ({ onImageUpload }) => {
   return (
     <div className="md:mb-[42px]">
       <div
-        className={`border-2 border-dashed rounded-xl md:w-[1122px] md:h-[209px] p-3 text-center transition-all duration-200 ${
+        className={`border-2 border-dashed bg-gray-50 rounded-xl md:w-[1122px] md:h-[209px] p-3 text-center transition-all duration-200 ${
           isDragOver ? 'border-blue-400 bg-blue-50' : 'border-gray-300 hover:border-gray-400'
         }`}
         onDragOver={(e) => {
@@ -59,19 +59,19 @@ const ImageUploadZone = ({ onImageUpload }) => {
         onDragLeave={() => setIsDragOver(false)}
         onDrop={handleDrop}
       >
-        <div className="flex flex-col items-center relative">
-            <div className="w-16 h-16 flex items-center justify-center relative">
+        <div className="relative flex flex-col items-center">
+            <div className="relative flex items-center justify-center w-16 h-16">
                 <img
                     src="../../assets/Vector.png"
                     alt="upload icon"
-                    className="w-10 h-10 object-contain"
+                    className="object-contain w-10 h-10"
                 />
             </div>
             <div>
                 <p className="text-lg font-[900] text-gray-900">
                 Drag and drop photos to <span className="text-blue-600 font-[900]">upload</span>
                 </p>
-                <p className="text-gray-500 mb-4">
+                <p className="mb-4 text-gray-500">
                 Upload PNG, JPG, HEIC, or WebP file up to 20MB
                 </p>
 
@@ -85,7 +85,7 @@ const ImageUploadZone = ({ onImageUpload }) => {
                 <button
                 type="button"
                 onClick={() => document.getElementById('file-upload')?.click()}
-                className="px-4 py-2 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50 transition"
+                className="px-4 py-2 text-sm text-gray-700 transition border border-gray-300 rounded-md hover:bg-gray-50"
                 >
                 Select file
                 </button>

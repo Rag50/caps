@@ -74,13 +74,13 @@ const UploadAvatar=()=>{
 
 
     return (
-            <div className="container mx-auto px-4 py-8 max-w-6xl">
+            <div className="container max-w-6xl px-4 py-8 mx-auto">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-0 mb-[32px] text-center sm:text-left">
                     
                     {/* Back Button */}
                     <button
                     onClick={() => window.history.back()}
-                    className="hidden md:flex items-center gap-2 text-gray-600 hover:text-gray-800 hover:bg-gray-100 transition border border-gray-100 p-1 rounded-md"
+                    className="items-center hidden gap-2 p-1 text-gray-600 transition border border-gray-100 rounded-md md:flex hover:text-gray-800 hover:bg-gray-100"
                     >
                     <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -92,7 +92,7 @@ const UploadAvatar=()=>{
                     <h1 className="text-2xl sm:text-3xl text-center text-gray-900 font-[Anton]">Create Avatar Video</h1>
 
                     {/* Spacer to match the back button width */}
-                    <div className="w-20 hidden sm:block"></div>
+                    <div className="hidden w-20 sm:block"></div>
                 </div>
 
 
@@ -103,16 +103,16 @@ const UploadAvatar=()=>{
 
 
                 {/* Category-Tabs */}
-                <div className="mb-8 mt-5">
-                    <h2 className="text-lg sm:text-xl mb-4 text font-[900] text-gray-900">Choose premade avatar</h2>
-                    <div className="flex flex-wrap sm:flex-nowrap inline-flex">
+                <div className="mt-5 mb-8">
+                    <h2 className="text-lg sm:text-xl mb-4 text font-[900] text-gray-900">Choose Premade Avatar</h2>
+                    <div className="flex flex-wrap sm:flex-nowrap">
                     {categories.map((category) => (
                         <button
                         key={category.id}
                         onClick={() => setSelectedCategory(category.id)}
                         className={`px-3 py-1.5 text-sm rounded-md font-black transition-all ${
                             selectedCategory === category.id
-                            ? 'bg-blue-50 bg-poacity-[30%] text-blue-600 shadow-md'
+                            ? 'bg-blue-50 bg-opacity-[30%] text-blue-600 shadow-md'
                             : 'text-gray-600 hover:text-gray-800 text-opacity'
                         }`}
                         >
