@@ -46,11 +46,11 @@ const AppSideBar = () => {
     }
     if (!hideBar) {
       baseItems.push(
-        {
-          icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
-          label: "Earn Free Mins",
-          href: "/workspace/referEarn",
-        },
+        // {
+        //   icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
+        //   label: "Earn Free Mins",
+        //   href: "/workspace/referEarn",
+        // },
         {
           icon: "https://capsaistore.blob.core.windows.net/capsaiassets/helpIcon.png",
           label: "Help",
@@ -73,7 +73,7 @@ const AppSideBar = () => {
       }}
     >
       {hideBar ? (
-        <div className="h-full flex flex-col justify-between items-center text-center space-y-3">
+        <div className="flex flex-col items-center justify-between h-full space-y-3 text-center">
           <div className="flex flex-col space-y-1">
             <h1
               className="text-[16px]"
@@ -123,7 +123,7 @@ const AppSideBar = () => {
           `}</style>
         </div>
       ) : (
-        <div className="h-full flex flex-col justify-center gap-4 items-start">
+        <div className="flex flex-col items-start justify-center h-full gap-4">
           {userData && (
             <div
               className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
@@ -176,7 +176,7 @@ const AppSideBar = () => {
         />
         <span className="text-[#007BFF] font-semibold text-[14px]">
           Never run out of mins, switch to{" "}
-          <span className="underline font-bold">Premium</span>
+          <span className="font-bold underline">Premium</span>
         </span>
       </div>
     ) : (
@@ -194,7 +194,7 @@ const AppSideBar = () => {
     <div className="hidden md:block">
       <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-between p-5 pl-7 sm:pl-15">
         <div>
-          <div className="text-black flex justify-between items-center">
+          <div className="flex items-center justify-between text-black">
             <Link href="/">
               <Image
                 width={120}
