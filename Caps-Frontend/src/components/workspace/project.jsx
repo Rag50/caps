@@ -459,7 +459,7 @@ const Project = ({}) => {
                 </div>
               </div>
 
-              <div
+              {/* <div
                 className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]"
                 onClick={() => router.push('/avatar')}
               >
@@ -480,7 +480,7 @@ const Project = ({}) => {
                     className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
                   />
                 </div>
-              </div>
+              </div> */}
 
 
             </div>
