@@ -132,7 +132,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     setCaptionSounds((prev) => [...prev, { file: formattedFile, timestamp }]);
   };
 
-  console.log("captionSounds", captionSounds);
+  // console.log("captionSounds", captionSounds);
   const reloadPage = () => {
     window.location.reload();
   };
@@ -554,11 +554,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     <div>
       {showRefresh && (
         <>
-          <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-            <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+          <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full">
+            <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
             <div className="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-              <div className=" flex flex-col items-center">
-                <div className="flex justify-between items-center  text-sm font-semibold ">
+              <div className="flex flex-col items-center ">
+                <div className="flex items-center justify-between text-sm font-semibold ">
                   <div className="flex items-center justify-between text-[20px] ">
                     <Image src={foldericon} width={22} height={22} />
                     <h1 className="ml-[10px]">Save Your Video</h1>
@@ -592,7 +592,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     This video includes a watermark. To remove it, switch to{" "}
                     <a
                       href="/pricing"
-                      className="text-blue-500 font-semibold hover:underline "
+                      className="font-semibold text-blue-500 hover:underline "
                     >
                       CapsAI Premium
                     </a>
@@ -605,8 +605,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
         </>
       )}
       {showExportpopup && (
-        <div className="flex justify-center items-center absolute inset-0 w-full h-full bg-black bg-opacity-50 z-50">
-          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-0 z-50"></div>
+        <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full bg-black bg-opacity-50">
+          <div className="fixed inset-0 z-50 w-full h-full bg-black bg-opacity-0"></div>
           {!user ? (
             <div
               className="p-4 sm:p-6 border-2 shadow-md bg-white dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px] md:w-[453px] lg:w-[453px]"
@@ -622,7 +622,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 Sign in to export your video and enjoy free subtitle
                 customization!
               </div>
-              <div className="flex flex-col gap-5 mt-4 mb-4 w-full">
+              <div className="flex flex-col w-full gap-5 mt-4 mb-4">
                 <div className="flex justify-center">
                   <button
                     onClick={handleGoogleSignIn()} // Correctly call the function here
@@ -639,7 +639,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           ) : (
             <div className="w-[346px] h-auto rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
               <div className="flex flex-col items-center justify-center">
-                <div className="flex justify-between items-center text-sm font-semibold">
+                <div className="flex items-center justify-between text-sm font-semibold">
                   <div className="flex items-center justify-between text-[20px]">
                     <Image src={foldericon} width={22} height={22} />
                     <h1 className="ml-[10px]">Save Your Video</h1>
@@ -674,12 +674,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
         </div>
       )}
       {showfreepopup && (
-        <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+        <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full">
+          <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
           <div className="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
-            <div className=" flex flex-col items-center">
+            <div className="flex flex-col items-center ">
               <Image src={freeuserPopupImg} width={100} height={90} />
-              <div className="flex flex-col items-center mt-5 w-full">
+              <div className="flex flex-col items-center w-full mt-5">
                 <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
                   <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
                     Unlock with CapsAI Premium
@@ -713,10 +713,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       )}
 
       {/* {showWelcome && (
-        <div className="min-h-8 sm:min-h-12 mb-5">
+        <div className="mb-5 min-h-8 sm:min-h-12">
           <div className="flex justify-center rounded-full ">
             <div
-              className="flex gap-3 p-5 items-center text-stone-900 font-bold py-3 px-4"
+              className="flex items-center gap-3 p-5 px-4 py-3 font-bold text-stone-900"
               style={{
                 border: "1px solid #f6ccf7",
                 borderImageSlice: 1,
@@ -745,10 +745,10 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
         </div>
       )} */}
       {/* {showDone && (
-        <div className="min-h-8 sm:min-h-12 mb-5">
+        <div className="mb-5 min-h-8 sm:min-h-12">
           <div className="flex justify-center rounded-full ">
             <div
-              className="flex gap-3 p-5 items-center text-stone-900 font-bold py-3 px-4"
+              className="flex items-center gap-3 p-5 px-4 py-3 font-bold text-stone-900"
               style={{
                 border: "1px solid #f6ccf7",
                 borderImageSlice: 1,
@@ -778,7 +778,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       )} */}
 
       {/* player */}
-      <div className="flex scroll-relative w-full h-full justify-between items-around">
+      <div className="flex justify-between w-full h-full scroll-relative items-around">
         {displayColorPicker ? (
           <div style={{ position: "absolute", zIndex: "2" }}>
             <div
@@ -818,7 +818,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 </div>
               ))}
             </div>
-            <div className=" hidden md:flex items-center gap-2">
+            <div className="items-center hidden gap-2  md:flex">
               <button
                 onClick={reloadPage}
                 className=" py-2 px-4 rounded-full text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] font-medium"
@@ -833,14 +833,14 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 <Image
                   src={videoIcon}
                   alt="video"
-                  className=" w-4"
+                  className="w-4 "
                   style={{ filter: theme === "dark" ? "invert(1)" : "" }}
                 />
                 <span>Export</span>
               </Link>
               <div className="relative inline-block">
                 <div
-                  className="border rounded-full p-2 flex items-center cursor-pointer"
+                  className="flex items-center p-2 border rounded-full cursor-pointer"
                   onClick={toggleDropdown}
                 >
                   <span>{videoResolution}</span>
@@ -863,11 +863,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   </svg>
                 </div>
                 {isDropdownOpen && (
-                  <ul className="absolute left-0 mt-2 w-full bg-white border rounded-lg shadow-lg z-10">
+                  <ul className="absolute left-0 z-10 w-full mt-2 bg-white border rounded-lg shadow-lg">
                     {resolutions.map((res) => (
                       <li
                         key={res}
-                        className="p-2 hover:bg-gray-100 cursor-pointer"
+                        className="p-2 cursor-pointer hover:bg-gray-100"
                         onClick={() => selectResolution(res)}
                       >
                         {res}
@@ -914,8 +914,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   handleExportPopup={handleExportPopup}
                   theme={theme}
                 /> */}
-                <div className="fixed flex flex-col md:hidden bottom-0 left-0 right-0">
-                  <div className="h-20 fixed bottom-0 left-0 w-full -z-10">
+                <div className="fixed bottom-0 left-0 right-0 flex flex-col md:hidden">
+                  <div className="fixed bottom-0 left-0 w-full h-20 -z-10">
                     <div
                       style={{
                         opacity: "32%",
@@ -999,7 +999,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                             </div>
                           ))}
                         </div>
-                        <div className="ml-2  w-full mb-2">
+                        <div className="w-full mb-2 ml-2">
                           {styleoption === "Position" ? (
                             <>
                               <Slider
@@ -1039,7 +1039,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                           )}
                         </div>
 
-                        <div className="grid sm:grid-cols-2 grid-cols-3  gap-2">
+                        <div className="grid grid-cols-3 gap-2 sm:grid-cols-2">
                           {fonts.map((font, index) => (
                             <div
                               key={index}
@@ -1048,7 +1048,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                               <Image
                                 src={font}
                                 alt={`font${index}`}
-                                className="w-28 h-12 sm:w-36 sm:h-16 object-cover  md:ml-2"
+                                className="object-cover h-12 w-28 sm:w-36 sm:h-16 md:ml-2"
                               />
                             </div>
                           ))}
@@ -1106,11 +1106,11 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                         <Image
                           src={rgbImage}
                           alt="rgbImage"
-                          className="w-full object-cover"
+                          className="object-cover w-full"
                         />
                       </div>
-                      <div className="justify-end items-end ">
-                        <div className="grid w-full gap-2 mx-auto sm:grid-cols-2 grid-cols-3 ">
+                      <div className="items-end justify-end ">
+                        <div className="grid w-full grid-cols-3 gap-2 mx-auto sm:grid-cols-2 ">
                           {captionColors
                             .slice(0, isMobile ? 3 : captionColors.length)
                             .map(({ color }) => (
@@ -1124,7 +1124,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                         </div>
                       </div>
                       <div
-                        className="flex h-14 w-full rounded-md bg-white items-center justify-center cursor-pointer lg:hidden  md:hidden"
+                        className="flex items-center justify-center w-full bg-white rounded-md cursor-pointer h-14 lg:hidden md:hidden"
                         style={{
                           backgroundColor: "#ffffff",
                         }}
@@ -1174,7 +1174,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
             {/* <div className="md:h-20"></div> */}
           </div>{" "}
-          <div className="bg-black p-2 rounded-lg">
+          <div className="p-2 bg-black rounded-lg">
             <div
               className="overflow-x-auto"
               // ref={scrollContainerRef}

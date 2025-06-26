@@ -40,8 +40,8 @@ const UploadSimple = () => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
     const videoObject = URL.createObjectURL(uploadedFile);
-    console.log("videoObjectURL:")
-    console.log(videoObject);
+    // console.log("videoObjectURL:")
+    // console.log(videoObject);
     setVideoPreview(videoObject);
     sessionStorage.setItem("video", videoObject);
     handleUpload(uploadedFile);
@@ -77,9 +77,9 @@ const UploadSimple = () => {
     }
 
     // DEBUG
-    for (let pair of formData.entries()) {
-      console.log(`${pair[0]}:`, pair[1]);
-    }
+    // for (let pair of formData.entries()) {
+    //   console.log(`${pair[0]}:`, pair[1]);
+    // }
 
     
     try {
@@ -92,26 +92,26 @@ const UploadSimple = () => {
       );
       
       setTranscription(response.data.transcription);
-      console.log("transcription");
-      console.log(response.data.transcription);
+      // console.log("transcription");
+      // console.log(response.data.transcription);
       setVideodata(response.data);
-      console.log("videodata");
-      console.log(response.data);
+      // console.log("videodata");
+      // console.log(response.data);
       setRaw(response.data.rawData);
-      console.log("raw");
-      console.log(response.data.rawData);
+      // console.log("raw");
+      // console.log(response.data.rawData);
       setInputfile(response.data.inputFile);
-      console.log("inputfile");
-      console.log(response.data.inputFile);
+      // console.log("inputfile");
+      // console.log(response.data.inputFile);
       setSrt(response.data.srt);
-      console.log("srt");
-      console.log(response.data.srt);
+      // console.log("srt");
+      // console.log(response.data.srt);
       setLang(response.data.lang);
-      console.log("lang");
-      console.log(response.data.lang);
+      // console.log("lang");
+      // console.log(response.data.lang);
       setKeys3(response.data.key);
-      console.log("keys3");
-      console.log(response.data.key);
+      // console.log("keys3");
+      // console.log(response.data.key);
 
       setVideoData({
         inputFile:
@@ -148,13 +148,13 @@ const UploadSimple = () => {
 
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    console.log(userAgent)
+    // console.log(userAgent)
     const isInstagram = userAgent.includes("Instagram");
-    console.log(isInstagram)
+    // console.log(isInstagram)
     const isFacebook = userAgent.includes("FB");
-    console.log(isFacebook)
+    // console.log(isFacebook)
     const isEdge = userAgent.includes("Edg"); // Check for Edge browser
-    console.log(isEdge)
+    // console.log(isEdge)
     if (/android/i.test(userAgent) && (isInstagram || isFacebook)) {
       // Create a download link and auto-click
       setShowBottomSheet(true);

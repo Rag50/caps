@@ -56,7 +56,7 @@ export default function Footer() {
           <h3 className="text-center md:hidden ">Powered by</h3>
           <img
             src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Poweredbyimages.png"
-            className="w-[280px] h-full m-auto mt-2"
+            className="w-[300px] h-full m-auto mt-2"
           />
         </div>
         <div className="flex flex-col mb-6 item-center justify-center text-center gap-[24px]">

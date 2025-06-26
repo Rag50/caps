@@ -136,8 +136,8 @@ const UplooadUi = ({
       const { duration, videoWidth, videoHeight } = videoElement;
       URL.revokeObjectURL(url); // Free memory
 
-      console.log(`Video duration: ${duration} seconds`);
-      console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
+      // console.log(`Video duration: ${duration} seconds`);
+      // console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
 
       const nonLoggedInLimit = 180; // 3 minutes in seconds
 
