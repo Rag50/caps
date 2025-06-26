@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import CaptionTrack from "./captiontrack";
 import FramePreviews from "./FramePreviews";
+import {FrameProvider} from "./FrameContext"
 
 const Timeline = ({
   captions,
@@ -10,6 +11,7 @@ const Timeline = ({
   pixelsPerSecond,
   inputVideo,
   isPlaying,
+  raw
 }) => {
   const timelineRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -152,44 +154,64 @@ const Timeline = ({
   // };
 
   return (
-    <div className="relative w-full h-30 overflow-hidden bg-white cursor-grab ">
-      {/* Timeline Container */}
-      <div
-        ref={timelineRef}
-        className="flex overflow-x-hidden scroll-smooth"
-        style={{ width: "100%", height: "100%" }}
-        onScroll={handleScroll}
-      >
-        {/* Placeholder to center the timeline */}
-        <div style={{ width: `50%`, flexShrink: 0 }} />
+    <FrameProvider>
+    <div className="relative w-full h-32 overflow-hidden bg-white cursor-grab">
+  {/* Timeline Container */}
+  <div
+    ref={timelineRef}
+    className="flex h-full overflow-x-scroll scroll-smooth"
+    style={{ width: "100%" }}
+    onScroll={handleScroll}
+  >
+    {/* Placeholder to center frames under marker */}
+    <div style={{ width: "50%", flexShrink: 0 }} />
 
-        {/* Captions and Frames */}
-        <div
-          style={{ width: `${timeToPixels(duration)}px`, position: "relative" }}
-        >
-          <CaptionTrack
+    {/* Captions and Frames */}
+    <div style={{ width: `${timeToPixels(duration)}px`, position: "relative" }}>
+
+      <CaptionTrack
             captions={captions}
             currentTime={currentTime}
             duration={duration}
             pixelsPerSecond={pixelsPerSecond}
             onCaptionClick={setCurrentTime}
+            raw={raw}
           />
-          <FramePreviews
-            videoSrc={inputVideo}
-            duration={duration}
-            currentTime={currentTime}
-            pixelsPerSecond={pixelsPerSecond}
-            captionlength={captions.length}
-          />
-        </div>
-
-        {/* Placeholder to center the timeline */}
-        <div style={{ width: `50%`, flexShrink: 0 }} />
-      </div>
-
-      {/* Marker in the Middle */}
-      <div className="absolute top-0 left-1/2 h-full w-0.5 bg-black transform -translate-x-1/2" />
+      <FramePreviews
+        videoSrc={inputVideo}
+        duration={duration}
+        currentTime={currentTime}
+        pixelsPerSecond={pixelsPerSecond}
+        captionlength={captions.length}
+        raw={raw}
+      />
     </div>
+
+    {/* Placeholder to center frames under marker */}
+    <div style={{ width: "50%", flexShrink: 0 }} />
+  </div>
+
+  {/* Marker fixed at center */}
+  <div className="absolute top-0 z-50 flex flex-col items-center justify-start h-full transform -translate-x-1/2 pointer-events-none left-1/2">
+    {/* Marker Head (larger and rounded) */}
+    <div
+      className="bg-black"
+      style={{
+        width: "10px",
+        height: "10px",
+        borderRadius: "50% 50% 50% 0",
+        transform: "rotate(-45deg)",
+        marginBottom: "-2px",
+      }}
+    />
+
+    {/* Marker Vertical Line */}
+    <div className="w-[4px] flex-1 bg-black" />
+  </div>
+</div>
+</FrameProvider>
+
+
   );
 };
 
