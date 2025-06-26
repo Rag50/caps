@@ -1,8 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react';
-import { Youtube, Download, X,ChevronDown } from 'lucide-react';
-import { LuDownload } from "react-icons/lu";
+import {  Download, X,ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import "@fontsource/playfair-display/600-italic.css";
 import Footer from '../home/Footer';
@@ -113,7 +112,7 @@ const YtShorts = () => {
           </span>
           <span className="text-black" style={{ fontFamily: 'Anton, sans-serif' }}> Shorts</span>
         </h1>
-        <h2 className="mb-6 text-4xltext-black md:text-5xl" style={{ fontFamily: 'Anton, sans-serif' }}>
+        <h2 className="mb-6 text-4xl text-black md:text-5xl" style={{ fontFamily: 'Anton, sans-serif' }}>
           Video Downloader
         </h2>
         <p className="max-w-xl mx-auto text-gray-500 text-md">
@@ -171,10 +170,10 @@ const YtShorts = () => {
           ):(<>
                 {/* Video Preview Section */}
                 <div className="flex flex-col gap-6 mb-6 md:flex-row">
-                  <div className="relative flex-1">
+                  <div className="relative flex-1 min-w-0">
                     <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50">
                       <img src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png" alt="YT shorts" className="inline-block w-6 h-6 align-middle"/>
-                      <span className="text-lg text-gray-500">{url}</span>
+                      <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
                     </div>
                   </div>
                   <button disabled className="flex items-center justify-center gap-2 px-4 py-1 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl">
@@ -280,7 +279,7 @@ const YtShorts = () => {
         <div className="max-w-6xl px-4 mx-auto">
           <div className="mb-12 text-center">
             <h2 className="mb-2 text-4xl" style={{ fontFamily: 'Anton, sans-serif' }}>
-              How to Download <span className="text-red-500" style={{ fontFamily: 'Anton, sans-serif' }}>YouTube</span> Shorts:
+              How to Download <span className="text-red-500" style={{ fontFamily: 'Anton, sans-serif' }}>YouTube</span> Shorts
             </h2>
             <p className="text-4xl font-semibold text-transparent bg-clip-text" style={{ fontFamily: 'Playfair Display, sans-serif', backgroundImage: 'linear-gradient(91.12deg, #D100D5 32.8%, #FF9820 54.02%, #FF371E 76.11%)', }}>
               in 3 steps
