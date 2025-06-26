@@ -63,16 +63,16 @@ export default function ImageList() {
     <div className="flex justify-center gap-1 sm:gap-3 sm:w-full md:w-[130%] lg:w-[80%] px-1 md:px-0">
       <div className="w-full mt-5 md:mt-20">
         <div className="relative w-full overflow-hidden">
-          <Marquee gradientWidth={50}>
-            {slides.map((slide, index) => (
-              <div
-                key={index}
-                className={`mx-2 ${index % 2 === 1 ? "mt-[90px]" : ""}`}
-              >
-                <LazyVideo src={slide} />
-              </div>
-            ))}
-          </Marquee>
+          <div className="w-full h-[500px]">
+              <video
+                src="https://capsaistore.blob.core.windows.net/capsaiassets/TBD MR Beast.mp4"
+                className="object-cover w-full h-full"
+                autoPlay
+                muted
+                loop
+                playsInline
+              />
+          </div>
         </div>
       </div>
     </div>
