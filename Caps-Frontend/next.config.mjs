@@ -4,6 +4,7 @@ const serverConfigs = {
   apiUrl: `http://localhost:3001`,
 };
 const nextConfig = {
+  output: 'standalone',
   distDir: process.env.BUILD_DIR || ".next",
   serverRuntimeConfig: {
     // Will only be available on the server-side
