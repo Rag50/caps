@@ -18,7 +18,7 @@ import ErrorToast from "./common/failedToast";
 import Inflag from "../../assets/Ind.png";
 import Usflag from "../../assets/Usflag.png";
 import { IoIosArrowDown } from "react-icons/io";
-import Lottie from "react-lottie";
+import Lottie from 'lottie-react';
 import animationData from "../../assets/exportanimation.json";
 import { IoClose } from "react-icons/io5";
 const UplooadUi = ({
@@ -136,8 +136,8 @@ const UplooadUi = ({
       const { duration, videoWidth, videoHeight } = videoElement;
       URL.revokeObjectURL(url); // Free memory
 
-      console.log(`Video duration: ${duration} seconds`);
-      console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
+      // console.log(`Video duration: ${duration} seconds`);
+      // console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
 
       const nonLoggedInLimit = 180; // 3 minutes in seconds
 
@@ -573,38 +573,40 @@ const UplooadUi = ({
             {/** Drag and drop fixed */}
 
 
-            <div className={`flex justify-center items-center rounded-lg h-[355px] w-full max-w-[700px] border ${
-              isDragOver ? 'border-blue-400 bg-blue-50' : 'border-dashed border-gray-900/25'
-            } px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] m-auto mobile-only-styles`} 
-              onDragOver={(e) => {
-                e.preventDefault();
-                setIsDragOver(true);
-              }}
-              onDragLeave={() => setIsDragOver(false)}
-              onDrop={handleDrop}
-            >
-              <div className="flex flex-col items-center w-full text-center">
-                <div className="flex items-center justify-center w-16 h-16">
-                  <img
-                    src="../../assets/Vector.png"
-                    alt="upload icon"
-                    className="object-contain w-10 h-10"
-                  />
-                </div>
-                <p className="mt-3 text-lg font-[900] text-gray-900">
-                  Drag and drop image to <span className="text-blue-600 font-[900]">upload</span>
-                </p>
-                <p className="mb-4 text-gray-500">
-                  Upload PNG, JPG, HEIC, or WebP file up to 20MB
-                </p>
-                <input
-                  type="file"
-                  accept="video/*"
-                  onChange={checkLimit}
-                  className="hidden"
-                  id="file-upload"
-                />
-                <label htmlFor="file-upload" className="w-full cursor-pointer">
+            <label htmlFor="file-upload" className="block w-full cursor-pointer">
+              <input
+                type="file"
+                accept="video/*"
+                onChange={checkLimit}
+                className="hidden"
+                id="file-upload"
+              />
+
+              <div
+                className={`flex justify-center items-center rounded-lg h-[355px] w-full max-w-[700px] border ${
+                  isDragOver ? 'border-blue-400 bg-blue-50' : 'border-dashed border-gray-900/25'
+                } px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] m-auto mobile-only-styles`}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setIsDragOver(true);
+                }}
+                onDragLeave={() => setIsDragOver(false)}
+                onDrop={handleDrop}
+              >
+                <div className="flex flex-col items-center w-full text-center">
+                  <div className="flex items-center justify-center w-16 h-16">
+                    <img
+                      src="../../assets/Vector.png"
+                      alt="upload icon"
+                      className="object-contain w-10 h-10"
+                    />
+                  </div>
+                  <p className="mt-3 text-lg font-[900] text-gray-900">
+                    Drag and drop image or <span className="text-blue-600 font-[900]">browse</span>
+                  </p>
+                  <p className="px-8 mb-4 text-gray-500">
+                    Accepted formats: MP4 and MOV, with a 9:16, <br /> 16:9 & 1:1 aspect ratio supported only
+                  </p>
                   <div
                     className="mt-4 md:mt-2 dark:bg-[#29292B]"
                     style={{
@@ -619,9 +621,10 @@ const UplooadUi = ({
                   >
                     Select
                   </div>
-                </label>
+                </div>
               </div>
-            </div>
+            </label>
+
 
 
             

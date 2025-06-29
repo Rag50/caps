@@ -40,6 +40,8 @@ const UploadSimple = () => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
     const videoObject = URL.createObjectURL(uploadedFile);
+    // console.log("videoObjectURL:")
+    // console.log(videoObject);
     setVideoPreview(videoObject);
     sessionStorage.setItem("video", videoObject);
     handleUpload(uploadedFile);
@@ -55,7 +57,7 @@ const UploadSimple = () => {
     setselectedLanguage(value);
   };
   const handleTextPosition = (value) => {
-    console.log(value);
+    // console.log(value);
     setTextPosition(value);
   };
   const confirmUpload = async () => {
@@ -69,12 +71,17 @@ const UploadSimple = () => {
     formData.append("SelectedLang", selectedLanguage);
     formData.append("WordLimit", isOneword);
     formData.append("WordLayout", textPosition);
-    // console.log(formData);
     if (userData) {
       formData.append("userdata", JSON.stringify(userData));
       formData.append("uid", user?.uid);
     }
-    // console.log(formData);
+
+    // DEBUG
+    // for (let pair of formData.entries()) {
+    //   console.log(`${pair[0]}:`, pair[1]);
+    // }
+
+    
     try {
       const response = await axios.post(
         "https://captioncraftbackend.lol/api/process-video",
@@ -83,14 +90,28 @@ const UploadSimple = () => {
           headers: { "Content-Type": "multipart/form-data" },
         }
       );
-
+      
       setTranscription(response.data.transcription);
+      // console.log("transcription");
+      // console.log(response.data.transcription);
       setVideodata(response.data);
+      // console.log("videodata");
+      // console.log(response.data);
       setRaw(response.data.rawData);
+      // console.log("raw");
+      // console.log(response.data.rawData);
       setInputfile(response.data.inputFile);
+      // console.log("inputfile");
+      // console.log(response.data.inputFile);
       setSrt(response.data.srt);
+      // console.log("srt");
+      // console.log(response.data.srt);
       setLang(response.data.lang);
+      // console.log("lang");
+      // console.log(response.data.lang);
       setKeys3(response.data.key);
+      // console.log("keys3");
+      // console.log(response.data.key);
 
       setVideoData({
         inputFile:
@@ -109,6 +130,7 @@ const UploadSimple = () => {
 
       setShowProgressDialog(false);
       router.push("/edit-video");
+
     } catch (error) {
       console.error("Error uploading file:", error);
       setShowProgressDialog(false);
@@ -126,9 +148,13 @@ const UploadSimple = () => {
 
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    // console.log(userAgent)
     const isInstagram = userAgent.includes("Instagram");
+    // console.log(isInstagram)
     const isFacebook = userAgent.includes("FB");
+    // console.log(isFacebook)
     const isEdge = userAgent.includes("Edg"); // Check for Edge browser
+    // console.log(isEdge)
     if (/android/i.test(userAgent) && (isInstagram || isFacebook)) {
       // Create a download link and auto-click
       setShowBottomSheet(true);
@@ -137,22 +163,22 @@ const UploadSimple = () => {
   }, []);
 
   const renderUploadErrorPopup = () => (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
       <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg shadow-xl w-[350px] sm:w-[427px] h-[473px] sm:h-[497px] mx-auto flex flex-col justify-between">
         <div className="flex justify-center mb-1">
           <UploadFailed />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4 text-center">
+        <h2 className="mb-2 text-2xl font-bold text-center sm:text-3xl sm:mb-4">
           Upload <span className="text-red-600 dark:text-red-400">failed</span>
         </h2>
-        <p className="mb-2 sm:mb-3 text-sm sm:text-base text-gray-700 dark:text-gray-300 text-center">
+        <p className="mb-2 text-sm text-center text-gray-700 sm:mb-3 sm:text-base dark:text-gray-300">
           Something went wrong. No worries! Please try uploading the video
           again.
         </p>
 
         <button
           onClick={resetUpload}
-          className="w-full bg-black hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-full transition duration-300 text-sm sm:text-base"
+          className="w-full px-4 py-3 text-sm font-bold text-white transition duration-300 bg-black rounded-full hover:bg-gray-800 sm:text-base"
         >
           Try Again
         </button>

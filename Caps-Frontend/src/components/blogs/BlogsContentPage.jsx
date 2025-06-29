@@ -33,7 +33,7 @@ const BlogContentPage = ({ slug }) => {
     fetchBlogs();
   }, []);
   return (
-    <div className="items-center w-full px-5 md:px-0">
+    <div className="items-center w-full px-5 py-2 md:px-0">
       <RelatedPosts blogs={blogs} blogId={"blog._id"} />{" "}
     </div>
   );

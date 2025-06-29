@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import Marquee from "react-fast-marquee";
+
 
 function LazyVideo({ src }) {
   const videoRef = useRef();
@@ -60,21 +60,20 @@ export default function ImageList() {
   ];
 
   return (
-    <div className="flex justify-center gap-1 sm:gap-3 sm:w-full md:w-[130%] lg:w-[80%] px-1 md:px-0">
-      <div className="md:mt-20 mt-5 w-full">
-        <div className="relative overflow-hidden w-full">
-          <Marquee gradientWidth={50}>
-            {slides.map((slide, index) => (
-              <div
-                key={index}
-                className={`mx-2 ${index % 2 === 1 ? "mt-[90px]" : ""}`}
-              >
-                <LazyVideo src={slide} />
-              </div>
-            ))}
-          </Marquee>
+    <div className="flex justify-center w-full px-2 overflow-hidden">
+      <div className="w-full sm:max-w-[70%] md:max-w-[80%] lg:max-w-[95%] mt-5 md:mt-20">
+        <div className="relative w-full overflow-hidden rounded-2xl">
+          <video
+            src="https://capsaistore.blob.core.windows.net/capsaiassets/TBD MR Beast.mp4"
+            className="w-full h-auto max-h-[90vh] md:h-[500px] object-contain rounded-2xl"
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
         </div>
       </div>
     </div>
+
   );
 }
