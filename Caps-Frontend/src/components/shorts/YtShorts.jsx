@@ -5,6 +5,7 @@ import {  Download, X,ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import "@fontsource/playfair-display/600-italic.css";
 import Footer from '../home/Footer';
+import FAQ from './FAQ'
 
 
 const YtShorts = () => {
@@ -16,6 +17,7 @@ const YtShorts = () => {
   const [isOpen, setIsOpen] = useState(false);
   const formatOptions = ['mp4 (360p)', 'mp4 (720p)', 'mp4 (1080p)'];
   const [format, setFormat] = useState(formatOptions[0]);
+
   const steps = [
   {
     id: 1,
@@ -36,7 +38,6 @@ const YtShorts = () => {
 
 
 
-  
   const handleSelect = (option) => {
     setFormat(option);
     setIsOpen(false);
@@ -101,8 +102,8 @@ const YtShorts = () => {
     <div className="min-h-screen">
       {/* Header */}
       <div className="px-4 py-10 text-center">
-        <h1 className="mb-4 text-5xl md:text-6xl" style={{ fontFamily: 'Anton, sans-serif' }}>
-          Free <span className="inline-flex items-center gap-2 text-red-500" style={{ fontFamily: 'Anton, sans-serif' }}>
+        <h1 className="mb-4 text-4xl md:text-6xl" style={{ fontFamily: 'Anton, sans-serif' }}>
+           <span className="inline-flex items-center gap-2 text-red-500" style={{ fontFamily: 'Anton, sans-serif' }}>
             YouTube
             <img
               src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
@@ -116,8 +117,9 @@ const YtShorts = () => {
           Video Downloader
         </h2>
         <p className="max-w-xl mx-auto text-gray-500 text-md">
-         Download any YouTube Shorts video in HD format - 100% safe <br /> No watermark · Fast downloads & mobile-optimized.
+          Download any YouTube Shorts video in HD format - no <span className='hidden sm:block'></span> watermark, no signup. Fast, <span className='sm:hidden'><br /></span> free & mobile-optimized.
         </p>
+
       </div>
 
       {/* Main Container */}
@@ -126,10 +128,10 @@ const YtShorts = () => {
           {!videoData ? (
             <>
               {/* Input Section */}
-              <div className="flex flex-col gap-4 mb-6 md:flex-row">
+              <div className="flex flex-col gap-4 mb-2 md:flex-row">
                 {/* Input Wrapper */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-gray-50">
+                  <div className="flex items-center w-full gap-3 p-4 border rounded-2xl">
                     {/* YouTube Icon */}
                     <img
                       src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
@@ -142,15 +144,23 @@ const YtShorts = () => {
                       type="text"
                       placeholder="Drop YouTube Shorts link"
                       value={url}
-                      onChange={(e) => setUrl(e.target.value)}
-                      className="flex-1 min-w-0 text-lg bg-transparent border-0 focus:ring-0 focus:outline-none"
+                      onChange={(e) => {
+                        const input = e.target.value;
+                        setUrl(input);
+
+                        // Hide error when input becomes empty
+                        if (input.trim() === '') {
+                          setError('');
+                        }
+                      }}
+                      className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none"
                     />
                   </div>
                 </div>
                 {/* Submit Button */}
                 <button
                   onClick={handleGetVideo}
-                  className="flex items-center justify-center gap-2 px-4 py-1 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl"
+                  className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl"
                 >
                   <Download />
                   Get Video
@@ -158,7 +168,7 @@ const YtShorts = () => {
               </div>
 
               {/* Error Message */}
-              {error && (
+              {error &&  (
                 <div className="flex items-center gap-2 mb-2 text-red-500">
                   <div className="flex items-center justify-center w-6 h-6 border-2 border-red-500 rounded-full">
                     <span className="text-sm font-bold">!</span>
@@ -176,7 +186,7 @@ const YtShorts = () => {
                       <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
                     </div>
                   </div>
-                  <button disabled className="flex items-center justify-center gap-2 px-4 py-1 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl">
+                  <button disabled className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl">
                     <Download />
                     Get Video
                   </button>
@@ -200,7 +210,7 @@ const YtShorts = () => {
                   </div>
 
                   {/* Right Side - Form and Buttons */}
-                  <div className="flex flex-col flex-1 w-full space-y-3 lg:h-80">
+                  <div className="relative flex flex-col flex-1 w-full gap-0 space-y-3 md:gap-8 lg:h-80">
                     <div className="relative w-full mt-6">
                       <label className="block mb-1 font-medium text-gray-700 text-md">
                         Select format
@@ -232,20 +242,24 @@ const YtShorts = () => {
                         </div>
                       )}
                     </div>
-                    <button 
-                      onClick={handleDownload}
-                      className="flex items-center justify-center w-full py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-xl"
-                    >
-                      <Download className="mr-2" size={20} />
-                      Download Now
-                    </button>
+                    <div className="mt-5">
+                          <button 
+                          onClick={handleDownload}
+                          className="flex items-center justify-center w-full py-3 mt-0 text-lg font-semibold text-white bg-black sm:mt-8 hover:bg-gray-800 rounded-xl"
+                        >
+                          <Download className="mr-2" size={20} />
+                          Download Now
+                        </button>
 
-                    <button 
-                      onClick={handleClear}
-                      className="w-full py-3 text-lg font-semibold bg-gray-100 border border-gray-200 rounded-xl"
-                    >
-                      Clear
-                    </button>
+                        <button 
+                          onClick={handleClear}
+                          className="w-full py-3 mt-3 text-lg font-semibold bg-gray-100 border border-gray-200 rounded-xl"
+                        >
+                          Clear
+                        </button>
+                      
+                    </div>
+                    
                   </div>
                 </div>
           </>)}
@@ -292,7 +306,7 @@ const YtShorts = () => {
               {steps.map((step) => (
                 <div
                   key={step.id}
-                  className="flex-1 p-6 shadow-xl rounded-3xl bg-opacity-60 backdrop-blur-xl" style={{
+                  className="flex-1 p-6 rounded-3xl bg-opacity-60 backdrop-blur-xl" style={{
               background: 'linear-gradient(123.98deg, #FFF5FF 4.25%, #E8F4FF 49.4%, #FFE7E9 100.03%)',
             }}
                 >
@@ -309,6 +323,7 @@ const YtShorts = () => {
           </div>
         </div>
       </div>
+      <FAQ/>
       <Footer/>
     </div>
   )

@@ -57,16 +57,16 @@ const RelatedPosts = ({ blogs, blogId }) => {
       <div className="flex flex-col h-full gap-3">
         <div className="flex items-center justify-between">
           <div
-            className="text-[24px] md:text-[32px]"
+            className="text-[24px] md:text-[32px] ml-2"
             style={{ fontFamily: "Anton, sans-serif" }}
           >
             Related Posts
           </div>
-          <Link href={"/blog"} className="underline text-[14px] md:text-[18px]">
+          <Link href={"/blog"} className="underline text-[14px] md:text-[18px] mt-7">
             View all
           </Link>
         </div>
-        <div className="md:max-w-full max-w-[350px] py-1 h-full">
+        <div className="md:max-w-full max-w-[350px] py-1 h-full ml-2">
           <div
             className="flex min-h-full pb-4 space-x-6 overflow-x-auto scroll-smooth snap-x snap-mandatory"
             ref={scrollContainerRef}
