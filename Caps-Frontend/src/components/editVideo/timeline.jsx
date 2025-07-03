@@ -106,7 +106,7 @@ const Timeline = ({
         <div style={{ width: `${containerWidth / 2}px`, flexShrink: 0 }} />
 
         {/* Timeline content */}
-        <div style={{ width: `${totalFramesWidth}px`, position: "relative" }}>
+        <div style={{ width: `${totalFramesWidth}px`, position: "relative",zIndex:0 }}>
           <CaptionTrack
             captions={captions}
             currentTime={currentTime}
@@ -131,7 +131,7 @@ const Timeline = ({
       </div>
 
       {/* Center Marker */}
-      <div className="absolute top-0 flex flex-col items-center h-full -translate-x-1/2 pointer-events-none z-5 left-1/2">
+      <div className="absolute top-0 flex flex-col items-center h-[80%] -translate-x-1/2 pointer-events-none z-5 left-1/2">
         <div
           className="bg-black"
           style={{

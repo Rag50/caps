@@ -33,18 +33,18 @@ const HTDS = () => {
             </p>
           </div>
           <div
-            className="px-4 py-12 lg:px-16"
+            className="px-4 py-12"
           >
             <div className="flex flex-col items-stretch justify-between gap-8 lg:flex-row">
               {steps.map((step) => (
                 <div
                   key={step.id}
-                  className="flex-1 p-6 rounded-3xl bg-opacity-60 backdrop-blur-xl" style={{
+                  className="flex-1 p-10 rounded-3xl bg-opacity-60 backdrop-blur-xl" style={{
               background: 'linear-gradient(123.98deg, #FFF5FF 4.25%, #E8F4FF 49.4%, #FFE7E9 100.03%)',
             }}
                 >
-                  <h2 className="mb-4 text-3xl font-black text-black">{step.id}</h2>
-                  <p className="mb-6 text-lg font-black text-black">{step.text}</p>
+                  <h2 className="mb-4 text-4xl font-black text-black">{step.id}</h2>
+                  <p className="mb-6 text-xl font-black text-black">{step.text}</p>
                   <img
                     src={step.image}
                     alt={`Step ${step.id}`}

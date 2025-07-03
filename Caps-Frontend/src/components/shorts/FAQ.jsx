@@ -59,7 +59,7 @@ const FAQ = () => {
   };
 
   return (
-    <section className="w-full max-w-6xl px-4 py-12 mx-auto sm:px-6 lg:px-8">
+    <section className="w-full max-w-6xl px-2 py-12 mx-auto sm:px-6 lg:px-1">
       <div className="mb-8 text-center">
         <h2 className="mb-2 text-3xl sm:text-4xl text-foreground" style={{ fontFamily: 'Anton, sans-serif' }}>
           📌 Frequently Asked{" "}

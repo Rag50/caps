@@ -1009,7 +1009,7 @@ const Editor = ({
             isOpen={isBottomSheetOpen}
             onClose={() => setBottomSheetOpen(false)}
           >
-            <div className="flex-1 px-3 w-full  h-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl">
+            <div className="flex-1 px-3 w-full  h-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl z-100">
               <TopOptionsBar
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}

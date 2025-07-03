@@ -187,15 +187,21 @@ const YtShorts = () => {
                 {/* Submit Button */}
                 {isFetching ? (
                   <button
-                    disabled
-                    className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl"
-                  >
-                    <svg className="w-5 h-5 text-white animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-                    </svg>
-                    Fetching...
-                  </button>
+    disabled
+    className="flex items-center justify-center gap-3 px-4 py-3 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl w-[170px]"
+  >
+    {/* Loader Container */}
+    <div className="relative w-6 h-6 animate-gradient-spin">
+      {/* The Gradient Circle */}
+      {/* Adjust the `from` and `to` colors to match your brand! */}
+      <div className="absolute w-full h-full rounded-full bg-gradient-to-tr from-violet-500 to-pink-500"></div>
+      
+      {/* The "Mask" that creates the ring shape */}
+      {/* It's slightly smaller than the parent and matches the button's background */}
+      <div className="absolute w-[calc(100%-8px)] h-[calc(100%-8px)] bg-black rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+    </div>
+    <span className="text-white/80">Loading...</span>
+  </button>
                 ) : (
                   <button
                     onClick={handleGetVideo}

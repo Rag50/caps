@@ -14,7 +14,7 @@ const Header = () => {
           </span>
           <span className="text-black" style={{ fontFamily: 'Anton, sans-serif' }}> Shorts</span>
         </h1>
-        <h2 className="mb-6 text-4xl text-black md:text-5xl" style={{ fontFamily: 'Anton, sans-serif' }}>
+        <h2 className="mb-6 text-4xl text-black md:text-6xl" style={{ fontFamily: 'Anton, sans-serif' }}>
           Downloader
         </h2>
         <p className="max-w-xl mx-auto text-gray-500 text-md">
