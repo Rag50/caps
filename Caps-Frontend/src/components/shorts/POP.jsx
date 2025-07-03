@@ -1,11 +1,11 @@
 import React from 'react'
 import Link from 'next/link';
 
-const POP = ({promoRef}) => {
+const POP = () => {
   return (
-    <div ref={promoRef} className="mt-8">
+    <div  className="mt-8">
             <div className="overflow-hidden text-white shadow-lg rounded-3xl">
-              <Link href="/somerwhere">
+              <Link href="/">
                 {/* Large screen image */}
                 <img
                   src="https://capsaistore.blob.core.windows.net/capsaiassets/c2.png"
