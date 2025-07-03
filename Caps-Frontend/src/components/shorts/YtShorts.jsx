@@ -6,7 +6,9 @@ import Link from 'next/link';
 import "@fontsource/playfair-display/600-italic.css";
 import Footer from '../home/Footer';
 import FAQ from './FAQ'
-
+import HTDS from './HTDS'
+import Header from './Header'
+import POP from './POP'
 
 const YtShorts = () => {
   const [url, setUrl] = useState('');
@@ -17,26 +19,6 @@ const YtShorts = () => {
   const [isOpen, setIsOpen] = useState(false);
   const formatOptions = ['mp4 (360p)', 'mp4 (720p)', 'mp4 (1080p)'];
   const [format, setFormat] = useState(formatOptions[0]);
-
-  const steps = [
-  {
-    id: 1,
-    text: "Copy the URL of any YouTube Shorts video.",
-    image: "https://capsaistore.blob.core.windows.net/capsaiassets/g1.png", // Replace with actual path
-  },
-  {
-    id: 2,
-    text: "Paste it in the input field above.",
-    image: "https://capsaistore.blob.core.windows.net/capsaiassets/g2.png",
-  },
-  {
-    id: 3,
-    text: "Click Get Video and get the MP4 file instantly.",
-    image: "https://capsaistore.blob.core.windows.net/capsaiassets/g3.png",
-  },
-];
-
-
 
   const handleSelect = (option) => {
     setFormat(option);
@@ -50,8 +32,9 @@ const YtShorts = () => {
   };
   
 
-  const handleGetVideo = () => {
+  const handleGetVideo = async () => {
     setError('');
+    setVideoData(null);
     
     if (!url.trim()) {
       setError('Please enter a valid YouTube Shorts URL.');
@@ -63,12 +46,29 @@ const YtShorts = () => {
       return;
     }
 
-    // Simulate getting video data (in real app, this would be an API call)
-    setVideoData({
-      title: 'Rocky Mountains',
-      thumbnail: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=600&fit=crop',
-      duration: '0:15'
-    });
+    try {
+      const response = await fetch('http://localhost:3000/api/download-shorts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        setError(data.message || 'Failed to download video.');
+        return;
+      }
+
+      setVideoData({
+        title: data.title,
+        duration: `${data.duration}s`,
+        downloadUrl: `http://localhost:3000${data.downloadUrl}`, // Full URL to stream/download
+      });
+    } catch (err) {
+      console.error(err);
+      setError('Something went wrong while downloading. Please try again.');
+    }
   };
   
   
@@ -82,13 +82,25 @@ const YtShorts = () => {
 
   const handleDownload = () => {
     setShowPromo(true);
+
+    if (videoData?.downloadUrl) {
+      const a = document.createElement('a');
+      a.href = videoData.downloadUrl;
+      a.download = `${videoData.title || 'video'}.mp4`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } else {
+      setError('No video to download.');
+    }
+
     // Smooth scroll to promo section
     setTimeout(() => {
       promoRef.current?.scrollIntoView({ 
         behavior: 'smooth',
         block: 'start'
       });
-    }, 100);
+    }, 200);
   };
   
 
@@ -101,27 +113,8 @@ const YtShorts = () => {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <div className="px-4 py-10 text-center">
-        <h1 className="mb-4 text-4xl md:text-6xl" style={{ fontFamily: 'Anton, sans-serif' }}>
-           <span className="inline-flex items-center gap-2 text-red-500" style={{ fontFamily: 'Anton, sans-serif' }}>
-            YouTube
-            <img
-              src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
-              alt="YT shorts"
-              className="inline-block align-middle h-14 w-14"
-            />
-          </span>
-          <span className="text-black" style={{ fontFamily: 'Anton, sans-serif' }}> Shorts</span>
-        </h1>
-        <h2 className="mb-6 text-4xl text-black md:text-5xl" style={{ fontFamily: 'Anton, sans-serif' }}>
-          Video Downloader
-        </h2>
-        <p className="max-w-xl mx-auto text-gray-500 text-md">
-          Download any YouTube Shorts video in HD format - no <span className='hidden sm:block'></span> watermark, no signup. Fast, <span className='sm:hidden'><br /></span> free & mobile-optimized.
-        </p>
-
-      </div>
-
+      <Header/>
+      
       {/* Main Container */}
       <div className="max-w-3xl px-4 pb-16 mx-auto">
         <div className="p-5 bg-white shadow-lg rounded-3xl">
@@ -196,9 +189,9 @@ const YtShorts = () => {
                 <div className="flex flex-col items-center gap-6 lg:flex-row">
                   {/* Image Section */}
                   <div className="relative flex items-center justify-center w-full lg:w-[60%] h-full bg-gray-400 rounded-xl">
-                    <img 
-                      src={videoData.thumbnail}
-                      alt="Video thumbnail"
+                    <video 
+                      src={videoData.downloadUrl}
+                      controls
                       className="object-cover w-[200px] max-w-sm h-[270px] rounded-2xl"
                     />
                     <button
@@ -266,64 +259,16 @@ const YtShorts = () => {
         </div>
 
         {/* Ready to Make It Pop Section */}
-        {showPromo && (
-          <div ref={promoRef} className="mt-8">
-            <div className="overflow-hidden text-white shadow-lg rounded-3xl">
-              <Link href="/somerwhere">
-                {/* Large screen image */}
-                <img
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/c2.png"
-                  alt="Text to subtitle"
-                  className="hidden w-full cursor-pointer sm:block"
-                />
-
-                {/* Small screen image */}
-                <img
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/c3.png"
-                  alt="Text to subtitle"
-                  className="block w-full cursor-pointer sm:hidden"
-                />
-              </Link>
-            </div>
-          </div>
-        )}
+        {showPromo && (<POP promoRef={promoRef} />)}
       </div>
+      
       {/* How to Download Section */}
-      <div className="py-5 bg-white">
-        <div className="max-w-6xl px-4 mx-auto">
-          <div className="mb-12 text-center">
-            <h2 className="mb-2 text-4xl" style={{ fontFamily: 'Anton, sans-serif' }}>
-              How to Download <span className="text-red-500" style={{ fontFamily: 'Anton, sans-serif' }}>YouTube</span> Shorts
-            </h2>
-            <p className="text-4xl font-semibold text-transparent bg-clip-text" style={{ fontFamily: 'Playfair Display, sans-serif', backgroundImage: 'linear-gradient(91.12deg, #D100D5 32.8%, #FF9820 54.02%, #FF371E 76.11%)', }}>
-              in 3 steps
-            </p>
-          </div>
-          <div
-            className="px-4 py-12 lg:px-16"
-          >
-            <div className="flex flex-col items-stretch justify-between gap-8 lg:flex-row">
-              {steps.map((step) => (
-                <div
-                  key={step.id}
-                  className="flex-1 p-6 rounded-3xl bg-opacity-60 backdrop-blur-xl" style={{
-              background: 'linear-gradient(123.98deg, #FFF5FF 4.25%, #E8F4FF 49.4%, #FFE7E9 100.03%)',
-            }}
-                >
-                  <h2 className="mb-4 text-3xl font-black text-black">{step.id}</h2>
-                  <p className="mb-6 text-lg font-black text-black">{step.text}</p>
-                  <img
-                    src={step.image}
-                    alt={`Step ${step.id}`}
-                    className="w-full rounded-xl"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+      <HTDS/>
+      
+      {/* Frequently asked questions */}
       <FAQ/>
+      
+      {/* Footer */}
       <Footer/>
     </div>
   )
