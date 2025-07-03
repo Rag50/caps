@@ -8,6 +8,8 @@ import FAQ from './FAQ'
 import HTDS from './HTDS'
 import Header from './Header'
 import POP from './POP'
+import { HashLoader } from 'react-spinners';
+
 
 const YtShorts = () => {
   const [url, setUrl] = useState('');
@@ -186,22 +188,12 @@ const YtShorts = () => {
                 </div>
                 {/* Submit Button */}
                 {isFetching ? (
-                  <button
-    disabled
-    className="flex items-center justify-center gap-3 px-4 py-3 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl w-[170px]"
-  >
-    {/* Loader Container */}
-    <div className="relative w-6 h-6 animate-gradient-spin">
-      {/* The Gradient Circle */}
-      {/* Adjust the `from` and `to` colors to match your brand! */}
-      <div className="absolute w-full h-full rounded-full bg-gradient-to-tr from-violet-500 to-pink-500"></div>
-      
-      {/* The "Mask" that creates the ring shape */}
-      {/* It's slightly smaller than the parent and matches the button's background */}
-      <div className="absolute w-[calc(100%-8px)] h-[calc(100%-8px)] bg-black rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-    </div>
-    <span className="text-white/80">Loading...</span>
-  </button>
+                  <div className='flex items-center justify-center gap-2 px-4 py-2 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl'>
+                    <HashLoader
+                    size={40}
+                    color="#ff0000"
+                    speedMultiplier={1.5}
+                  /> Fetching </div> 
                 ) : (
                   <button
                     onClick={handleGetVideo}
