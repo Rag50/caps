@@ -15,11 +15,11 @@ const YtShorts = () => {
   const [showPromo, setShowPromo] = useState(false);
   const promoRef = useRef(null);
   const [videoData, setVideoData] = useState(null);
-  const [isOpen, setIsOpen] = useState(false);
-  const formatOptions = ['mp4 (360p)', 'mp4 (720p)', 'mp4 (1080p)'];
-  const [format, setFormat] = useState(formatOptions[0]);
+  // const [isOpen, setIsOpen] = useState(false);
+  // const formatOptions = ['mp4 (360p)', 'mp4 (720p)', 'mp4 (1080p)'];
+  // const [format, setFormat] = useState(formatOptions[0]);
   const [isFetching, setIsFetching] = useState(false);
-  const [fetchStatus, setFetchStatus] = useState(''); // For more detailed loading text
+  // const [fetchStatus, setFetchStatus] = useState(''); // For more detailed loading text
 
   // --- NEW: Effect for cleaning up blob URL ---
   // This ensures that if the component unmounts or videoData changes,
@@ -33,10 +33,10 @@ const YtShorts = () => {
   }, [videoData]);
 
 
-  const handleSelect = (option) => {
-    setFormat(option);
-    setIsOpen(false);
-  };
+  // const handleSelect = (option) => {  //Quality Format
+  //   setFormat(option);
+  //   setIsOpen(false);
+  // };
 
   const validateYouTubeShorts = (url) => {
     const shortsPattern = /youtube\.com\/shorts\/[a-zA-Z0-9_-]+/;
@@ -48,7 +48,7 @@ const YtShorts = () => {
     setError('');
     setVideoData(null);
     setIsFetching(true);
-    setFetchStatus('Getting video info...');
+    // setFetchStatus('Getting video info...');
 
     if (!url.trim() || !validateYouTubeShorts(url)) {
       setError('Please enter a valid YouTube Shorts URL.');
@@ -70,7 +70,7 @@ const YtShorts = () => {
         throw new Error(metaData.error || 'Failed to get video information.');
       }
 
-      setFetchStatus('Downloading to browser...'); // Update status for the user
+      // setFetchStatus('Downloading to browser...'); // Update status for the user
 
       // Step 2: Fetch the actual video file using the temporary URL
       const videoResponse = await fetch(`http://localhost:3000${metaData.downloadUrl}`);
@@ -97,7 +97,7 @@ const YtShorts = () => {
       setVideoData(null); // Ensure no old data is shown on error
     } finally {
       setIsFetching(false);
-      setFetchStatus('');
+      // setFetchStatus('');
     }
   };
   
