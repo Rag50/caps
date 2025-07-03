@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useRef, useLayoutEffect, useEffect, useState } from "react";
 import CaptionTrack from "./captiontrack";
 import FramePreviews from "./FramePreviews";
-import {FrameProvider} from "./FrameContext"
+import { useFrames } from "./FrameContext";
 
 const Timeline = ({
   captions,
@@ -11,165 +11,103 @@ const Timeline = ({
   pixelsPerSecond,
   inputVideo,
   isPlaying,
-  raw
+  raw,
 }) => {
   const timelineRef = useRef(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
-  const [isManualScroll, setIsManualScroll] = useState(false);
-  const scrollAnimationFrame = useRef(null);
+  const containerRef = useRef(null);
+  const isUserScrolling = useRef(false);
   const scrollTimeout = useRef(null);
+  const { frames } = useFrames();
+  const [containerWidth, setContainerWidth] = useState(0);
+  const [centerFrameIndex, setCenterFrameIndex] = useState(null);
 
-  // Convert time to pixels based on the pixelsPerSecond ratio
-  const timeToPixels = (time) => time * pixelsPerSecond;
-
-  // Convert pixels to time based on the pixelsPerSecond ratio
-  const pixelsToTime = (pixels) => pixels / pixelsPerSecond;
-
-  // Auto-scroll the timeline based on the percentage of video played
+  // ... (all the hooks from the previous step remain the same) ...
   useEffect(() => {
-    if (timelineRef.current && !isDragging && !isManualScroll) {
-      const scrollPercentage = currentTime / duration; // Percentage of video played
-      const scrollPosition = scrollPercentage * timelineRef.current.scrollWidth; // Scroll position
-
-      // Cancel any previous animation frame to avoid overlapping updates
-      if (scrollAnimationFrame.current) {
-        cancelAnimationFrame(scrollAnimationFrame.current);
-      }
-
-      // Use requestAnimationFrame for smooth scrolling during playback
-      scrollAnimationFrame.current = requestAnimationFrame(() => {
-        timelineRef.current.scrollTo({
-          left: scrollPosition,
-          behavior: isPlaying ? "auto" : "smooth", // Use "auto" for instant scrolling during playback
-        });
-      });
-    }
-  }, [currentTime, duration, isDragging, isPlaying, isManualScroll]);
-
-  // Cleanup animation frame on unmount
-  useEffect(() => {
-    return () => {
-      if (scrollAnimationFrame.current) {
-        cancelAnimationFrame(scrollAnimationFrame.current);
-      }
-      if (scrollTimeout.current) {
-        clearTimeout(scrollTimeout.current);
-      }
-    };
+    if (!containerRef.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setContainerWidth(entry.contentRect.width);
+    });
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
   }, []);
 
-  // Debounced handleScroll function
+  const totalFramesWidth = frames?.length
+    ? frames.reduce((sum, f) => sum + f.width, 0)
+    : duration * pixelsPerSecond;
+
+  useLayoutEffect(() => {
+    if (
+      !timelineRef.current ||
+      !frames?.length ||
+      !containerWidth ||
+      frames.length !== raw.length ||
+      isUserScrolling.current ||
+      !isPlaying
+    )
+      return;
+
+    const activeIndex = frames.findIndex(
+      (f) => currentTime >= f.startTime && currentTime < f.endTime
+    );
+    const index = currentTime >= duration ? frames.length - 1 : activeIndex;
+    if (index === -1) return;
+
+    const left = frames.slice(0, index).reduce((sum, f) => sum + f.width, 0);
+    const centerOfFrame = left + frames[index].width / 2;
+    const scrollLeft = centerOfFrame;
+    setCenterFrameIndex(index);
+    timelineRef.current.scrollTo({ left: scrollLeft, behavior: "auto" });
+  }, [currentTime, frames, duration, containerWidth, isPlaying, raw.length]);
+
   const handleScroll = () => {
-    if (timelineRef.current && !isDragging) {
-      // Clear any existing timeout
-      if (scrollTimeout.current) {
-        clearTimeout(scrollTimeout.current);
+    if (!timelineRef.current || !frames?.length || frames.length !== raw.length)
+      return;
+
+    isUserScrolling.current = true;
+    clearTimeout(scrollTimeout.current);
+
+    const scrollLeft = timelineRef.current.scrollLeft;
+    const centerX = scrollLeft;
+
+    let acc = 0;
+    for (let i = 0; i < frames.length; i++) {
+      const start = acc;
+      const end = acc + frames[i].width;
+      if (centerX >= start && centerX < end) {
+        const frame = frames[i];
+        const time =
+          frame.startTime +
+          ((centerX - start) / frame.width) *
+            (frame.endTime - frame.startTime);
+        setCurrentTime(time);
+        setCenterFrameIndex(i);
+        break;
       }
-
-      // Set a new timeout to update currentTime after scrolling stops
-      scrollTimeout.current = setTimeout(() => {
-        const scrollLeft = timelineRef.current.scrollLeft;
-        const totalScrollWidth = timelineRef.current.scrollWidth;
-        const clientWidth = timelineRef.current.clientWidth;
-
-        // Calculate the scrollable width (excluding placeholders)
-        const scrollableWidth = totalScrollWidth - clientWidth;
-
-        // Calculate the new time based on the scroll position
-        const scrollRatio = scrollLeft / scrollableWidth;
-        const newTime = scrollRatio * duration;
-
-        // Update the current time
-        //setCurrentTime(Math.max(0, Math.min(newTime, duration)));
-      }, 100); // Adjust the delay (in milliseconds) as needed
+      acc += frames[i].width;
     }
+
+    scrollTimeout.current = setTimeout(() => {
+      isUserScrolling.current = false;
+    }, 300);
   };
 
-  // // Handle mouse down event
-  // const handleMouseDown = (e) => {
-  //   if (e.button !== 0) return; // Only respond to left mouse button
-  //   setIsDragging(true);
-  //   setIsManualScroll(true); // Disable auto-scroll
-  //   setStartX(e.pageX - timelineRef.current.offsetLeft);
-  //   setScrollLeft(timelineRef.current.scrollLeft);
-  // };
-
-  // // Handle mouse move event
-  // const handleMouseMove = (e) => {
-  //   if (!isDragging) return;
-  //   e.preventDefault();
-
-  //   // Update scroll position
-  //   const x = e.pageX - timelineRef.current.offsetLeft;
-  //   const walk = (x - startX) * 2; // Adjust scroll speed
-  //   timelineRef.current.scrollLeft = scrollLeft - walk;
-  // };
-
-  // // Handle mouse up and leave events
-  // const handleMouseUp = () => {
-  //   if (!isDragging) return;
-
-  //   // Update currentTime based on final scroll position
-  //   const scrollPosition = timelineRef.current.scrollLeft;
-  //   const newTime = pixelsToTime(scrollPosition);
-  //   setCurrentTime(newTime);
-
-  //   // Reset dragging state
-  //   setIsDragging(false);
-  //   setIsManualScroll(false); // Re-enable auto-scroll
-  // };
-
-  // // Handle touch start event
-  // const handleTouchStart = (e) => {
-  //   setIsDragging(true);
-  //   setIsManualScroll(true); // Disable auto-scroll
-  //   setStartX(e.touches[0].pageX - timelineRef.current.offsetLeft);
-  //   setScrollLeft(timelineRef.current.scrollLeft);
-  // };
-
-  // // Handle touch move event
-  // const handleTouchMove = (e) => {
-  //   if (!isDragging) return;
-
-  //   // Update scroll position
-  //   const x = e.touches[0].pageX - timelineRef.current.offsetLeft;
-  //   const walk = (x - startX) * 2; // Adjust scroll speed
-  //   timelineRef.current.scrollLeft = scrollLeft - walk;
-  // };
-
-  // // Handle touch end event
-  // const handleTouchEnd = () => {
-  //   if (!isDragging) return;
-
-  //   // Update currentTime based on final scroll position
-  //   const scrollPosition = timelineRef.current.scrollLeft;
-  //   const newTime = pixelsToTime(scrollPosition);
-  //   setCurrentTime(newTime);
-
-  //   // Reset dragging state
-  //   setIsDragging(false);
-  //   setIsManualScroll(false); // Re-enable auto-scroll
-  // };
-
   return (
-    <FrameProvider>
-    <div className="relative w-full h-32 overflow-hidden bg-white cursor-grab">
-  {/* Timeline Container */}
-  <div
-    ref={timelineRef}
-    className="flex h-full overflow-x-scroll scroll-smooth"
-    style={{ width: "100%" }}
-    onScroll={handleScroll}
-  >
-    {/* Placeholder to center frames under marker */}
-    <div style={{ width: "50%", flexShrink: 0 }} />
+    <div
+      ref={containerRef}
+      className="relative w-full h-32 overflow-hidden bg-white cursor-grab"
+    >
+      <div
+        ref={timelineRef}
+        // ✨ HIDE SCROLLBAR
+        className="flex h-full overflow-x-scroll no-scrollbar"
+        onScroll={handleScroll}
+      >
+        {/* Left buffer */}
+        <div style={{ width: `${containerWidth / 2}px`, flexShrink: 0 }} />
 
-    {/* Captions and Frames */}
-    <div style={{ width: `${timeToPixels(duration)}px`, position: "relative" }}>
-
-      <CaptionTrack
+        {/* Timeline content */}
+        <div style={{ width: `${totalFramesWidth}px`, position: "relative",zIndex:0 }}>
+          <CaptionTrack
             captions={captions}
             currentTime={currentTime}
             duration={duration}
@@ -177,41 +115,36 @@ const Timeline = ({
             onCaptionClick={setCurrentTime}
             raw={raw}
           />
-      <FramePreviews
-        videoSrc={inputVideo}
-        duration={duration}
-        currentTime={currentTime}
-        pixelsPerSecond={pixelsPerSecond}
-        captionlength={captions.length}
-        raw={raw}
-      />
+          <FramePreviews
+            videoSrc={inputVideo}
+            duration={duration}
+            currentTime={currentTime}
+            pixelsPerSecond={pixelsPerSecond}
+            setCurrentTime={setCurrentTime}
+            raw={raw}
+            centerFrameIndex={centerFrameIndex}
+          />
+        </div>
+
+        {/* Right buffer */}
+        <div style={{ width: `${containerWidth / 2}px`, flexShrink: 0 }} />
+      </div>
+
+      {/* Center Marker */}
+      <div className="absolute top-0 flex flex-col items-center h-[80%] -translate-x-1/2 pointer-events-none z-5 left-1/2">
+        <div
+          className="bg-black"
+          style={{
+            width: "10px",
+            height: "7px",
+            borderRadius: "50% 50% 50% 0",
+            transform: "rotate(-45deg)",
+            marginBottom: "-2px",
+          }}
+        />
+        <div className="w-[4px] flex-1 bg-black" />
+      </div>
     </div>
-
-    {/* Placeholder to center frames under marker */}
-    <div style={{ width: "50%", flexShrink: 0 }} />
-  </div>
-
-  {/* Marker fixed at center */}
-  <div className="absolute top-0 z-50 flex flex-col items-center justify-start h-full transform -translate-x-1/2 pointer-events-none left-1/2">
-    {/* Marker Head (larger and rounded) */}
-    <div
-      className="bg-black"
-      style={{
-        width: "10px",
-        height: "10px",
-        borderRadius: "50% 50% 50% 0",
-        transform: "rotate(-45deg)",
-        marginBottom: "-2px",
-      }}
-    />
-
-    {/* Marker Vertical Line */}
-    <div className="w-[4px] flex-1 bg-black" />
-  </div>
-</div>
-</FrameProvider>
-
-
   );
 };
 

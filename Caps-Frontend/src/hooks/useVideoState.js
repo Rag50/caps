@@ -18,7 +18,7 @@ export function useVideoState() {
 
   const togglePlay = useCallback(() => {
     setIsPlaying((prev) => !prev);
-  }, [isPlaying]);
+  },[]);
 
   const pause = useCallback(() => {
     if (videoRef.current) {

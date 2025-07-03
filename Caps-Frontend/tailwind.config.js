@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+const plugin = require('tailwindcss/plugin');
+
 module.exports = {
 	darkMode: ["class", "class"],
 	content: [
@@ -76,5 +78,20 @@ module.exports = {
     		}
     	}
     },
-	plugins: [require("tailwindcss-animate")],
+	plugins: [require("tailwindcss-animate"),
+		plugin(function ({ addUtilities }) {
+		addUtilities({
+			'.no-scrollbar': {
+			/* Firefox */
+			'scrollbar-width': 'none',
+			/* Internet Explorer and Edge */
+			'-ms-overflow-style': 'none',
+			/* Chrome, Safari, Opera */
+			'&::-webkit-scrollbar': {
+				display: 'none',
+			},
+			},
+		});
+		}),
+	],
   };

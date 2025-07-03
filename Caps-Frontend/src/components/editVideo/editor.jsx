@@ -28,7 +28,7 @@ import { SketchPicker } from "react-color";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
-
+import { FrameProvider, useFrames } from "./FrameContext";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
@@ -103,10 +103,7 @@ const Editor = ({
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
-
   const pixelsPerSecond = 60;
-  // console.log(userData);
-  // const { handleExportFunctionRef } = useContext(ExportContext);
 
   const handleFontClick = (index) => {
     const style = captionStyles.find(
@@ -134,25 +131,15 @@ const Editor = ({
     setselectedfontcolor(color.hex);
     handleColorChange(color.hex);
   };
+  
   const handleClickd = () => {
     setDisplayColorPicker(!displayColorPicker);
   };
-  // const handleChangeComplete = (color) => {
-  //   // console.log(color, "set hex");
-  //   setselectedfontcolor(color.hex);
-  //   handleColorChange(color.hex);
-  // };
-  // const handleClose = () => {
-  //   setDisplayColorPicker(false);
-  // };
+  
   const handleOptionClick = (item) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
-  // const handleOptionchangeforstyle = (item) => {
-  //   setstyleoption(item);
-  //   sessionStorage.setItem("styleoption", item);
-  // };
 
   const [position, setPosition] = useState(300);
   const [yPosition, setYPosition] = useState(50);
@@ -168,27 +155,12 @@ const Editor = ({
   const [lastPlayedTimestamp, setLastPlayedTimestamp] = useState(null);
   const buttonRef = useRef(null); // Ref to the button
   const isClicked = useRef(false); // Track whether the button was clicked
-  // const handleSliderChange = (axis, event) => {
-  //   const sliderValue = parseInt(event.target.value, 10);
-  //   const scaleMax = isMobile ? 280 : 400;
-  //   const scaledValue = (sliderValue / 100) * scaleMax;
-
-  //   setPosition({ ...position, [axis]: scaledValue });
-  // };
 
   const FontSizesliderValue = (Fontsize / 42) * 100;
-  // const handleFontSizeSliderChange = (event) => {
-  //   const fontsizeslidervalue = parseInt(event.target.value, 10);
-  //   const SizeValue = (fontsizeslidervalue / 100) * 42;
-  //   setFontsize(SizeValue);
-  // };
-
   const auth = getAuth(app);
   const db = getFirestore(app);
 
   const handelExportType = (condition) => {
-    // console.log("IN IT");
-    // console.log(condition, "COND");
     isClicked.current = true;
     if (condition) {
       handleExportClick(true);
@@ -201,9 +173,6 @@ const Editor = ({
     setshowExportpopup(true);
   };
 
-  // const convertRange = (value, oldMin, oldMax, newMin, newMax) => {
-  //   return ((value - oldMin) / (oldMax - oldMin)) * (newMax - newMin) + newMin;
-  // };
   useEffect(() => {
     captionSounds.forEach((sound) => {
       // console.log(sound.file);
@@ -609,16 +578,16 @@ const Editor = ({
 
   const handletimechange = (e) => {
     const newtime = e.target.value;
-    // console.log("newtime", newtime);
     setCurrentTime(newtime);
   };
+
+  
   const [isLoading, setIsLoading] = useState(true);
   const [Aiemoji, setAiemoji] = useState(false);
   const AIEmojiHadler = async () => {
     setAiemoji(true);
     const captionsToSend = captions;
     const response = await axios.post(
-      // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}aiemoji-sync`,
       `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}aiemoji-sync`,
       {
         transcriptions: captionsToSend,
@@ -871,10 +840,6 @@ const Editor = ({
                 className="w-4 "
                 style={{ filter: theme === "dark" ? "invert(1)" : "" }}
               />
-
-              {/* <button ref={buttonRef} onClick={() => handelExportType(true)}>
-                Export
-              </button> */}
               Export
               <svg
                 className={`w-4 h-4 ml-2 transform transition-transform ${
@@ -1044,7 +1009,7 @@ const Editor = ({
             isOpen={isBottomSheetOpen}
             onClose={() => setBottomSheetOpen(false)}
           >
-            <div className="flex-1 px-3 w-full  h-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl">
+            <div className="flex-1 px-3 w-full  h-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl z-100">
               <TopOptionsBar
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}
@@ -1098,24 +1063,6 @@ const Editor = ({
               isBottomSheetOpen ? " translate-y-full" : "translate-y-0"
             }`}
           >
-            {/* <div className="fixed bottom-0 left-0 z-40 w-full h-19">
-              <div
-                style={{
-                  opacity: "32%",
-                  content: '""',
-                  position: "absolute",
-                  top: "-10px",
-                  left: "-10px",
-                  right: "-10px",
-                  bottom: "-10px",
-                  background:
-                    "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-                  borderRadius: "12px",
-                  filter: "blur(4px)",
-                }}
-              />
-            </div> */}
-
             <div className="py-2 bg-white h-17">
               <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9]"></div>
               <div className="flex items-center justify-between px-6 py-2 rounded-full">
@@ -1183,18 +1130,6 @@ const Editor = ({
             </div>
 
             <div className="flex min-h-[420px]  items-center justify-center">
-              {/* {isLoading && (
-                <div
-                  className="m-1 bg-gray-300 rounded animate-pulse"
-                  style={{
-                    width: "220px",
-                    height: "430px",
-                    background:
-                      "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-                    animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-                  }}
-                />
-              )} */}
               <VideoWithSubtitles
                 usertype={userData?.usertype}
                 videoUrl={inputVideo}
@@ -1227,69 +1162,6 @@ const Editor = ({
 
             {/* controls */}
             <div className="relative h-full  bg-[#ffffff] md:pt-3 pt-0 px-2">
-              {/* <div className="flex items-center w-full mt-4">
-                <input
-                  type="range"
-                  min={0}
-                  max={duration}
-                  step={0.01}
-                  value={currentTime}
-                  onChange={(e) => handelseekbar(e)}
-                  className="w-full cursor-pointer"
-                />
-                <span className="ml-2 text-sm">
-                {Math.floor(played * duration)}/{Math.floor(duration)}s
-              </span>
-              </div> */}
-              {/* Gradient overlay - only visible on mobile */}
-              {/* <div className="relative md:hidden">
-                <div
-                  style={{
-                    opacity: "32%",
-                    content: '""',
-                    position: "absolute",
-                    top: "-10px",
-                    left: "-10px",
-                    right: "-10px",
-                    height: "10px",
-                    background:
-                      "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-                    borderRadius: "12px",
-                    filter: "blur(4px)",
-                    zIndex: "10",
-                  }}
-                />
-              </div> */}
-              <div className="w-full p-2">
-                <Slider
-                  value={currentTime}
-                  onChange={handletimechange}
-                  min={0}
-                  max={duration}
-                  step={0.1}
-                  disabled={isPlaying}
-                  aria-labelledby="volume-slider"
-                  sx={{
-                    color: "#000000",
-                    height: 10,
-                    border: "none",
-                    "& .MuiSlider-track": {
-                      background: "#000000",
-                      border: "none",
-                    },
-                    "& .MuiSlider-thumb": {
-                      height: 18,
-                      width: 18,
-                      backgroundColor: "#000000",
-                      border: "4px solid white",
-                      boxShadow: "0px 4px 8px rgba(0,0,0,0.5)",
-                    },
-                    "& .MuiSlider-rail": {
-                      backgroundColor: "#d3d3d3",
-                    },
-                  }}
-                />
-              </div>
               <div className="flex items-center justify-between gap-5 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">
@@ -1444,51 +1316,18 @@ const Editor = ({
                   )}
                 </div>
               </div>
-
-              {/* <div className="bg-white ">
-                <div className="overflow-x-hidden " ref={scrollContainerRef}>
-                  <div
-                    className="bg-transperant "
-                    ref={timelineContainerRef}
-                    style={{
-                      width: `${Math.max(duration * pixelsPerSecond, 2000)}px`,
-                    }}
-                  >
-                    <CaptionTrack
-                      captions={captions}
-                      currentTime={currentTime}
-                      duration={duration}
-                      pixelsPerSecond={pixelsPerSecond}
-                      setCurrentTime={setCurrentTime}
-                    />
-                    <FramePreviews
-                      videoSrc={inputVideo}
-                      duration={duration}
-                      currentTime={currentTime}
-                      setCurrentTime={setCurrentTime}
-                      pixelsPerSecond={pixelsPerSecond}
-                      captionlength={captions.length}
-                    />
-                  </div>
-                </div>
-                <div
-                  className="absolute bottom-0 w-[70px] h-[80px] right-0"
-                  style={{
-                    background: "linear-gradient(to right, transparent, white)",
-                    pointerEvents: "none",
-                  }}
-                />
-              </div> */}
+              <FrameProvider>
               <TimelineComponent
                 captions={captions}
                 currentTime={currentTime}
                 duration={duration}
-                pixelsPerSecond={pixelsPerSecond}
+                pixelsPerSecond={60}
                 setCurrentTime={setCurrentTime}
                 inputVideo={inputVideo}
                 isPlaying={isPlaying}
                 raw={raw}
               />
+              </FrameProvider>
             </div>
           </div>
         </div>
@@ -1502,306 +1341,3 @@ export default Editor;
 const addOptions = ["Captions", "Style"];
 const addoptionsStyle = ["Position", "Font Size"];
 
-// const TimelineComponent = ({
-//   captions,
-//   setCurrentTime,
-//   currentTime,
-//   duration,
-//   pixelsPerSecond,
-//   inputVideo,
-//   isPlaying,
-// }) => {
-//   // const scrollRef = useRef(null);
-//   // const [containerWidth, setContainerWidth] = useState(0);
-
-//   // // Update container width on mount and when the window resizes
-//   // useEffect(() => {
-//   //   const scrollContainer = scrollRef.current;
-
-//   //   const updateContainerWidth = () => {
-//   //     if (scrollContainer) {
-//   //       setContainerWidth(scrollContainer.clientWidth);
-//   //     }
-//   //   };
-
-//   //   updateContainerWidth();
-
-//   //   window.addEventListener("resize", updateContainerWidth);
-
-//   //   return () => {
-//   //     window.removeEventListener("resize", updateContainerWidth);
-//   //   };
-//   // }, []);
-
-//   // // Effect to update container width on mount and on window resize
-//   // useEffect(() => {
-//   //   const handleResize = () => {
-//   //     if (scrollRef.current) {
-//   //       setContainerWidth(scrollRef.current.offsetWidth);
-//   //     }
-//   //   };
-
-//   //   handleResize(); // Set initial width
-//   //   window.addEventListener("resize", handleResize);
-//   //   return () => window.removeEventListener("resize", handleResize);
-//   // }, []);
-
-//   // // Scroll the timeline to keep the marker aligned with currentTime
-//   // useEffect(() => {
-//   //   const scrollContainer = scrollRef.current;
-//   //   if (scrollContainer && containerWidth > 0) {
-//   //     const markerPosition = currentTime * pixelsPerSecond * 2;
-//   //     const timelineWidth = duration * pixelsPerSecond;
-//   //     console.log(
-//   //       "markerPosition  timelineWidth",
-//   //       markerPosition,
-//   //       timelineWidth
-//   //     );
-//   //     let scrollLeft = 0;
-
-//   //     if (timelineWidth <= containerWidth) {
-//   //       // Timeline is shorter than container width
-//   //       // No need to scroll; center the timeline if you prefer
-//   //       scrollLeft = 0;
-//   //     } else {
-//   //       // Timeline is wider than container width
-//   //       // Scroll so that the marker is centered
-//   //       scrollLeft = markerPosition - containerWidth / 2;
-
-//   //       // Ensure scrollLeft is within scrollable bounds
-//   //       const maxScrollLeft = timelineWidth - containerWidth;
-//   //       scrollLeft = Math.min(Math.max(scrollLeft, 0), maxScrollLeft);
-//   //     }
-//   //     // console.log("scrollLeft", scrollLeft);
-//   //     // Scroll the container smoothly
-//   //     scrollContainer.scrollTo({
-//   //       left: scrollLeft,
-//   //       behavior: "smooth",
-//   //     });
-//   //   }
-//   // }, [currentTime, duration, pixelsPerSecond, containerWidth]);
-//   // // Handle manual scroll
-
-//   // const timelineWidth = duration * pixelsPerSecond;
-
-//   // // Style for the timeline bar
-//   // const timelineStyle = {
-//   //   position: "relative",
-//   //   width: timelineWidth,
-//   //   height: "150px",
-//   // };
-
-//   // if (timelineWidth <= containerWidth) {
-//   //   timelineStyle.margin = "0 auto";
-//   // }
-
-//   // // Center the timeline if it's shorter than the container
-//   // if (timelineWidth <= containerWidth) {
-//   //   timelineStyle.margin = "0 auto";
-//   // }
-//   // const markerRef = useRef(null);
-
-//   // // Generate an array of numbers from 0 to duration
-//   // const numbers = Array.from({ length: duration + 1 }, (_, i) => i);
-
-//   const scrollRef = useRef(null);
-//   const [containerWidth, setContainerWidth] = useState(0);
-
-//   // Automatically scroll the timeline based on current time
-//   useEffect(() => {
-//     if (scrollRef.current) {
-//       // Calculate the scroll position based on current time
-//       const scrollPosition = currentTime * pixelsPerSecond - containerWidth / 2;
-
-//       // Smooth scroll to the calculated position
-//       scrollRef.current.scrollTo({
-//         left: scrollPosition,
-//         behavior: "smooth",
-//       });
-//     }
-//   }, [currentTime, containerWidth, pixelsPerSecond]);
-
-//   // Resize observer to update container width
-//   useEffect(() => {
-//     const handleResize = () => {
-//       if (scrollRef.current) {
-//         setContainerWidth(scrollRef.current.clientWidth);
-//       }
-//     };
-
-//     // Initial width calculation
-//     handleResize();
-
-//     // Add resize listener
-//     window.addEventListener("resize", handleResize);
-
-//     // Cleanup listener
-//     return () => window.removeEventListener("resize", handleResize);
-//   }, []);
-
-//   // Update current time (simulated - replace with actual video time)
-//   // useEffect(() => {
-//   //   const timer = setInterval(() => {
-//   //     setCurrentTime(prevTime => {
-//   //       const newTime = prevTime + 0.1;
-//   //       return newTime > duration ? 0 : newTime;
-//   //     });
-//   //   }, 100);
-
-//   //   return () => clearInterval(timer);
-//   // }, [duration]);
-
-//   return (
-//     <div className="relative w-full h-[150px] overflow-hidden">
-//       {/* Scrollable timeline container */}
-//       <div
-//         ref={scrollRef}
-//         style={{ overflowX: "auto", scrollbarWidth: "none" }}
-//         className="bg-transparent custom-scrollbar"
-//       >
-//         <div
-//           className="relative flex flex-col left-1/2"
-//           style={{
-//             minWidth: `${duration * pixelsPerSecond + containerWidth}px`,
-//           }}
-//         >
-//           {/* Padding on both sides */}
-//           <div
-//             style={{ width: `${containerWidth / 2}px` }}
-//             className="flex-shrink-0 "
-//           />
-
-//           {/* Caption Track */}
-//           <CaptionTrack
-//             captions={captions}
-//             currentTime={currentTime}
-//             duration={duration}
-//             pixelsPerSecond={pixelsPerSecond}
-//           />
-
-//           {/* Frame Previews */}
-//           <FramePreviews
-//             videoSrc={inputVideo}
-//             duration={duration}
-//             currentTime={currentTime}
-//             pixelsPerSecond={pixelsPerSecond}
-//             captionlength={captions.length}
-//           />
-
-//           {/* Padding on both sides */}
-//           <div
-//             style={{ width: `${containerWidth / 2}px` }}
-//             className="flex-shrink-0"
-//           />
-//         </div>
-//       </div>
-
-//       {/* Fixed marker */}
-//       <div className="pointer-events-none absolute top-0 left-1/2 w-[2px] -translate-x-1/2 h-full bg-black" />
-//     </div>
-//   );
-// };
-// const TimelineComponent = ({
-//   captions,
-//   setCurrentTime,
-//   currentTime,
-//   duration,
-//   pixelsPerSecond,
-//   inputVideo,
-//   isPlaying,
-// }) => {
-//   const scrollRef = useRef(null);
-//   const [containerWidth, setContainerWidth] = useState(0);
-
-//   // Automatically scroll the timeline based on current time
-//   useEffect(() => {
-//     if (scrollRef.current) {
-//       // Calculate the scroll position based on current time
-//       const scrollPosition = currentTime * pixelsPerSecond - containerWidth / 2;
-
-//       // Smooth scroll to the calculated position
-//       scrollRef.current.scrollTo({
-//         left: scrollPosition,
-//         behavior: "smooth",
-//       });
-//     }
-//   }, [currentTime, containerWidth, pixelsPerSecond]);
-
-//   // Resize observer to update container width
-//   useEffect(() => {
-//     const handleResize = () => {
-//       if (scrollRef.current) {
-//         setContainerWidth(scrollRef.current.clientWidth);
-//       }
-//     };
-
-//     // Initial width calculation
-//     handleResize();
-
-//     // Add resize listener
-//     window.addEventListener("resize", handleResize);
-
-//     // Cleanup listener
-//     return () => window.removeEventListener("resize", handleResize);
-//   }, []);
-
-//   // Handle manual scroll
-//   const handleScroll = () => {
-//     if (scrollRef.current) {
-//       const scrollLeft = scrollRef.current.scrollLeft;
-//       const newTime = (scrollLeft + containerWidth / 2) / pixelsPerSecond;
-//       setCurrentTime(newTime);
-//     }
-//   };
-
-//   return (
-//     <div className="relative w-full h-[150px] overflow-hidden">
-//       {/* Scrollable timeline container */}
-//       <div
-//         ref={scrollRef}
-//         onScroll={handleScroll}
-//         style={{ overflowX: "auto", scrollbarWidth: "none" }}
-//         className="bg-transparent custom-scrollbar"
-//       >
-//         <div
-//           className="relative flex flex-col left-1/2"
-//           style={{
-//             minWidth: `${duration * pixelsPerSecond + containerWidth}px`,
-//           }}
-//         >
-//           {/* Padding on both sides */}
-//           <div
-//             style={{ width: `${containerWidth / 2}px` }}
-//             className="flex-shrink-0"
-//           />
-
-//           {/* Caption Track */}
-//           <CaptionTrack
-//             captions={captions}
-//             currentTime={currentTime}
-//             duration={duration}
-//             pixelsPerSecond={pixelsPerSecond}
-//           />
-
-//           {/* Frame Previews */}
-//           <FramePreviews
-//             videoSrc={inputVideo}
-//             duration={duration}
-//             currentTime={currentTime}
-//             pixelsPerSecond={pixelsPerSecond}
-//             captionlength={captions.length}
-//           />
-
-//           {/* Padding on both sides */}
-//           <div
-//             style={{ width: `${containerWidth / 2}px` }}
-//             className="flex-shrink-0"
-//           />
-//         </div>
-//       </div>
-
-//       {/* Fixed marker */}
-//       <div className="pointer-events-none absolute top-0 left-1/2 w-[2px] -translate-x-1/2 h-full bg-black" />
-//     </div>
-//   );
-// };
