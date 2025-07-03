@@ -60,7 +60,7 @@ const YtShorts = () => {
 
     try {
       // Step 1: Fetch metadata from your API
-      const metaResponse = await fetch('http://localhost:3000/api/download-shorts', {
+      const metaResponse = await fetch('https://capsaiop.shop/api/download-shorts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url }),
@@ -75,7 +75,7 @@ const YtShorts = () => {
       // setFetchStatus('Downloading to browser...'); // Update status for the user
 
       // Step 2: Fetch the actual video file using the temporary URL
-      const videoResponse = await fetch(`http://localhost:3000${metaData.downloadUrl}`);
+      const videoResponse = await fetch(`https://capsaiop.shop${metaData.downloadUrl}`);
       if (!videoResponse.ok) {
           throw new Error('Failed to download video file.');
       }
