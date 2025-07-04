@@ -38,6 +38,9 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
 
+  const [isOpen, setIsOpen] = useState(false);
+
+
   const { loggedIn, user } = useContext(sidebarContext);
   const [open, setOpen] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
@@ -108,6 +111,11 @@ export default function Navbar() {
   //   };
   // }, []);
 
+  const handleSelect = (path) => {
+    setIsOpen(false);
+    router.push(path);
+  };
+
   const handleLogout = useCallback(() => {
     deleteCookie("accessToken");
     signOut(auth);
@@ -136,7 +144,7 @@ export default function Navbar() {
     >
       <div className="relative  flex justify-between items-center md:py-3 md:px-20 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
-          <Link href="/" className=" hidden md:flex">
+          <Link href="/" className="hidden md:flex">
             <Image
               width={140}
               height={140}
@@ -156,7 +164,7 @@ export default function Navbar() {
                 <Link href="/feedback" className="dark:text-[#EDEDED]">
                   Feedback
                 </Link> */}
-                <div className="flex gap-5 justify-center items-center">
+                <div className="flex items-center justify-center gap-5">
                   <div
                     className= {`flex items-center gap-2 border p-2 ${isHomePage ? "bg-black text-white" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
                     // onClick={handleClickLogoutBtn}
@@ -170,11 +178,11 @@ export default function Navbar() {
                             height={25}
                             src={userData.image}
                             alt="edit"
-                            className="rounded-full object-cover"
+                            className="object-cover rounded-full"
                           />
                         </div>
                       ) : (
-                        <div className="font-semibold py-1 px-2 text-white rounded-full">
+                        <div className="px-2 py-1 font-semibold text-white rounded-full">
                           <h1>C</h1>
                         </div>
                       )}
@@ -212,7 +220,7 @@ export default function Navbar() {
                     >
                       <Image
                         src={theme == "light" ? MoonF : Moon}
-                        className="h-6 w-6 "
+                        className="w-6 h-6 "
                       />
                     </button>
                     <button
@@ -223,7 +231,7 @@ export default function Navbar() {
                     >
                       <Image
                         src={theme == "dark" ? SunF : Sun}
-                        className="h-6 w-6"
+                        className="w-6 h-6"
                       />
                     </button>
                   </div> */}
@@ -232,7 +240,7 @@ export default function Navbar() {
                   <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
                     <div className="border-b border-b-[#F4F4F4] py-1">
                       <div>
-                        <span className="font-semibold mr-2 text-stone-800 dark:text-stone-100">
+                        <span className="mr-2 font-semibold text-stone-800 dark:text-stone-100">
                           {userData ? userData.videomins : 5}
                         </span>
                         <span className="text-stone-600 dark:text-stone-300">
@@ -298,7 +306,7 @@ export default function Navbar() {
 
                     <Link
                       href="/"
-                      className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
+                      className="flex items-center gap-3 px-5 py-2 my-3 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400"
                       onClick={handleLogout}
                     >
                       <p>Logout</p>
@@ -310,10 +318,29 @@ export default function Navbar() {
             ) : (
               <>
                 {" "}
-                <Link href="/#features" className=" dark:text-[#EDEDED]">
-                  Features
-                </Link>
-                <div className="flex gap-5 justify-center items-center">
+                <div className="relative inline-block text-left">
+                  <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="dark:text-[#EDEDED] font-medium px-4 py-2 rounded-md"
+                  >
+                    Free Tools  ▾
+                  </button>
+
+                  {isOpen && (
+                    <div className="absolute -left-12 top-9 z-10 mt-2 w-56 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
+                      <div className="">
+                        <button
+                          onClick={() => handleSelect('/youtube-short-downloader')}
+                          className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          YouTube Shorts Downloader
+                        </button>
+                        {/* Add more tools here as needed */}
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center justify-center gap-5">
                   <Button
                     name={"Get Started"}
                     buttonColor={
@@ -334,7 +361,7 @@ export default function Navbar() {
                     >
                       <Image
                         src={theme == "light" ? MoonF : Moon}
-                        className="h-6 w-6 "
+                        className="w-6 h-6 "
                       />
                     </button>
                     <button
@@ -345,7 +372,7 @@ export default function Navbar() {
                     >
                       <Image
                         src={theme == "dark" ? SunF : Sun}
-                        className="h-6 w-6"
+                        className="w-6 h-6"
                       />
                     </button>
                   </div> */}
@@ -359,7 +386,7 @@ export default function Navbar() {
         >
           {open && (
             <div
-              className="fixed inset-0 bg-black/10  z-40"
+              className="fixed inset-0 z-40 bg-black/10"
               onClick={() => setOpen(false)}
             />
           )}
@@ -374,7 +401,7 @@ export default function Navbar() {
               </Link>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-2 border border-slate-400 rounded-full text-2xl"
+                className="p-2 text-2xl border rounded-full border-slate-400"
               >
                 <IoMenu />
               </button>
@@ -383,7 +410,7 @@ export default function Navbar() {
             <>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-2 border border-slate-400 rounded-full text-2xl"
+                className="p-2 text-2xl border rounded-full border-slate-400"
               >
                 <IoMenu />
               </button>
@@ -416,7 +443,7 @@ export default function Navbar() {
             <>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-2 border border-slate-400 rounded-full text-2xl"
+                className="p-2 text-2xl border rounded-full border-slate-400"
               >
                 <IoMenu />
               </button>

@@ -50,7 +50,7 @@ const PromotionalBannerBlog = () => {
         alt="Add Viral Subtitles"
         width={800}
         height={400}
-        className="w-[350px] h-[220px] cursor-pointer"
+        className="w-[380px] h-[220px] cursor-pointer"
       />
     </Link>
   </div>
