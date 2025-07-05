@@ -26,7 +26,7 @@ import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import { SketchPicker } from "react-color";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import { FrameProvider, useFrames } from "./FrameContext";
 import toast from "react-hot-toast";

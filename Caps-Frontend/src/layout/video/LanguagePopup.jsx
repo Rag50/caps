@@ -8,7 +8,7 @@ import videoIcon from "../../assets/Group1.png";
 import Inflag from "../../assets/Ind.png";
 import Usflag from "../../assets/Usflag.png";
 import Image from "next/image";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import { useTheme } from "next-themes";
 

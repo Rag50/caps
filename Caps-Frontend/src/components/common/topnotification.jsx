@@ -2,7 +2,7 @@
 import React from "react";
 import topbanner from "../../assets/banner.png";
 import Image from "next/image";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import animationData from "../../assets/arrow.json";
 
 const TopRightNotification = ({ isVisible, onClose }) => {
@@ -18,11 +18,11 @@ const TopRightNotification = ({ isVisible, onClose }) => {
   };
 
   return (
-    <div className="md:hidden fixed inset-0 z-50 flex items-start justify-end">
-      <div className="bg-black bg-opacity-50 backdrop-blur-sm w-full h-full absolute"></div>
+    <div className="fixed inset-0 z-50 flex items-start justify-end md:hidden">
+      <div className="absolute w-full h-full bg-black bg-opacity-50 backdrop-blur-sm"></div>
       <div className="relative">
         <Image src={topbanner} className="w-[340px] h-full" alt="Top Banner" />
-        <div className="absolute top-0 right-0 w-14 h-14 transform rotate-180">
+        <div className="absolute top-0 right-0 transform rotate-180 w-14 h-14">
           <Lottie options={defaultOptions} height={50} width={50} />
         </div>
       </div>

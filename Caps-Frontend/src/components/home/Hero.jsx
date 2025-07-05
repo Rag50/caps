@@ -1,21 +1,45 @@
 import Link from "next/link";
 import YouTube from "react-youtube";
 // import UploadVideoButton from "../UploadVideoButton";
-import Lottie from "react-lottie";
-import animationData from "../../assets/exportanimation.json";
+import nextDynamic from "next/dynamic";
 import { sidebarContext } from "@/app/layout";
 import { useContext, useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
 import { Close } from "@mui/icons-material";
+
+// Dynamically import Lottie to prevent SSR issues
+const Lottie = nextDynamic(() => import("lottie-react"), {
+  ssr: false,
+  loading: () => <div className="w-6 h-6 bg-gray-300 rounded animate-pulse"></div>
+});
+
+// Dynamically import animation data to prevent SSR issues
+const getAnimationData = () => import("../../assets/exportanimation.json");
+
 export default function Hero() {
   const { theme } = useTheme();
   const { setOpen, loggedIn, setLoggedIn, user, video } =
     useContext(sidebarContext);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [animationData, setAnimationData] = useState(null);
   const subtitleTexts = ["Subtitles!", "Smart Clips!", "Emoji Sync!"];
   const [currentSubtitleIndex, setCurrentSubtitleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
+
+  // Load animation data on client side
+  useEffect(() => {
+    const loadAnimationData = async () => {
+      try {
+        const data = await getAnimationData();
+        setAnimationData(data.default);
+      } catch (error) {
+        console.error('Failed to load animation data:', error);
+      }
+    };
+    
+    loadAnimationData();
+  }, []);
 
   useEffect(() => {
     const fullText = subtitleTexts[currentSubtitleIndex];
@@ -43,19 +67,19 @@ export default function Hero() {
   };
   return (
     <div>
-      <div className="flex justify-center md:mt-0 mt-10">
+      <div className="flex justify-center mt-10 md:mt-0">
         <div
           className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
             isMobile ? "w-[193px]" : "w-[256px"
           } px-6 rounded-l-full rounded-r-full overflow-hidden relative`}
         >
-          {/* <div className="text-slider flex">
+          {/* <div className="flex text-slider">
             <div className="gradient-text">
                Plans Starts at Rz
             </div>
           </div>
           <div className="absolute inset-0 pointer-events-none overlay"></div> */}
-          <div className="flex  justify-center items-center">
+          <div className="flex items-center justify-center">
             <div
               className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold md:text-[18px] text-[14px] `}
               style={{
@@ -93,7 +117,7 @@ export default function Hero() {
         </h1>
       </div>
 
-      <div className="mt-4 lg:mt-7 flex justify-center">
+      <div className="flex justify-center mt-4 lg:mt-7">
         <div className="max-w-md md:max-w-md text-[#6B6B6B] text-center px-2 mx-auto">
           <p>
             Capsai offers fast and accurate AI-powered subtitle generation for
@@ -102,7 +126,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="mt-10 flex  flex-col lg:flex-row justify-center items-center md:gap-6 gap-2">
+      <div className="flex flex-col items-center justify-center gap-2 mt-10 lg:flex-row md:gap-6">
         <div className="order-2 md:order-1">
           <button
             className={` bg-gray border-primary bg-transparent  py-3 rounded-l-full rounded-r-full  duration-300  font-semibold text-center`}
@@ -137,21 +161,23 @@ export default function Hero() {
             }
           >
             <div className="">
-              <Lottie
-                options={{
-                  loop: true,
-                  autoplay: true,
-                  animationData: animationData,
-                  rendererSettings: {
-                    preserveAspectRatio: "xMidYMid slice",
-                  },
-                }}
-                height={24}
-                width={24}
-              />
+              {animationData && (
+                <Lottie
+                  options={{
+                    loop: true,
+                    autoplay: true,
+                    animationData: animationData,
+                    rendererSettings: {
+                      preserveAspectRatio: "xMidYMid slice",
+                    },
+                  }}
+                  height={24}
+                  width={24}
+                />
+              )}
             </div>
 
-            <h1 className="text-white ml-2">Start Creating Now</h1>
+            <h1 className="ml-2 text-white">Start Creating Now</h1>
           </div>
         </Link>
       </div>
@@ -162,8 +188,8 @@ const Modal = ({ isOpen, onClose, isMobile }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed  p-4 inset-0 bg-black bg-opacity-70 flex-col flex justify-center items-center z-50">
-      <div className="bg-white rounded-lg p-2  max-w-3xl relative">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-black bg-opacity-70">
+      <div className="relative max-w-3xl p-2 bg-white rounded-lg">
         {/* Close Button */}
 
         {/* YouTube Player */}
@@ -176,7 +202,7 @@ const Modal = ({ isOpen, onClose, isMobile }) => {
         />
       </div>
       <div
-        className="bg-black rounded-full mt-2 text-white p-3 pr-3 pl-3 text-xl"
+        className="p-3 pl-3 pr-3 mt-2 text-xl text-white bg-black rounded-full"
         onClick={onClose}
       >
         Close

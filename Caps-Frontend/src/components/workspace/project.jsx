@@ -2,6 +2,7 @@
 import React, { useCallback, useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+export const dynamic = 'force-dynamic';
 import { useTheme } from "next-themes";
 import {
   collection,
@@ -19,7 +20,7 @@ import { app } from "../../utils/firebaseConfig";
 import useUserData from "@/hooks/useUserData";
 import serachIcon from "./icons/search-icon.svg";
 import filterIcons from "./icons/filter-icons.svg";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import Skeleton from "@mui/material/Skeleton";
 import ProjectContainer from "./projectcontainer";
@@ -199,7 +200,7 @@ const Project = ({}) => {
 
   const renderSearchBar = () => (
     <div className="flex justify-between items-center min-w-[280px] w-full">
-      <div className="flex justify-between w-full sm:justify-between items-center gap-2">
+      <div className="flex items-center justify-between w-full gap-2 sm:justify-between">
         <div className="flex w-full gap-2">
           <input
             className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 py-2 px-6 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
@@ -223,7 +224,7 @@ const Project = ({}) => {
             }
           >
             <Image
-              className="w-10 md:w-8 h-full p-1"
+              className="w-10 h-full p-1 md:w-8"
               src={serachIcon}
               alt="search"
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
@@ -238,14 +239,14 @@ const Project = ({}) => {
             }
           >
             <Image
-              className="w-10 md:w-8 h-full p-1"
+              className="w-10 h-full p-1 md:w-8"
               src={filterIcons}
               alt="filter"
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
             />
           </div>
         </div>
-        <Link className="w-fit h-fit hidden md:flex ml-20" href="/upload-video">
+        <Link className="hidden ml-20 w-fit h-fit md:flex" href="/upload-video">
           <div
             className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
             style={
@@ -275,16 +276,16 @@ const Project = ({}) => {
                 width={24}
               />
             </div>
-            <h1 className="text-white ml-2">Upload New video</h1>
+            <h1 className="ml-2 text-white">Upload New video</h1>
           </div>
         </Link>
       </div>
     </div>
   );
   const renderVideoGrid = () => (
-    <div className="space-y-8 w-full">
+    <div className="w-full space-y-8">
       <div>
-        <h2 className="text-xl font-semibold mb-2 text-left">Latest Edits</h2>
+        <h2 className="mb-2 text-xl font-semibold text-left">Latest Edits</h2>
 
         <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7]">
           {showSkeleton ? (
@@ -301,10 +302,10 @@ const Project = ({}) => {
     </div>
   );
   const renderSmartclips = () => {
-    <div className="space-y-8 w-full">
+    <div className="w-full space-y-8">
       <div>
-        <h2 className="text-xl font-semibold mb-4 text-left">Latest Edits</h2>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full">
+        <h2 className="mb-4 text-xl font-semibold text-left">Latest Edits</h2>
+        <div className="grid h-full grid-cols-2 gap-4 md:grid-cols-5 md:gap-12">
           {showSkeleton ? renderSkeletons(5) : renderVideos(videos)}
         </div>
       </div>
@@ -342,7 +343,7 @@ const Project = ({}) => {
 
   const renderMobileUploadButton = () => (
     <>
-      <div className="md:hidden h-20 fixed bottom-0 left-0 w-full">
+      <div className="fixed bottom-0 left-0 w-full h-20 md:hidden">
         <div
           style={{
             opacity: "32%",
@@ -359,7 +360,7 @@ const Project = ({}) => {
           }}
         />
       </div>
-      {/* <div className="fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4">
+      {/* <div className="fixed bottom-0 left-0 right-0 flex items-center justify-around py-4 bg-white md:hidden dark:bg-black h-17">
         <Link className="w-fit h-fit" href="/upload-video">
           <div
             className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
@@ -390,7 +391,7 @@ const Project = ({}) => {
                 width={24}
               />
             </div>
-            <h1 className="text-white ml-2">Upload New vsdsdsdideo</h1>
+            <h1 className="ml-2 text-white">Upload New vsdsdsdideo</h1>
           </div>
         </Link>
       </div> */}
@@ -418,7 +419,7 @@ const Project = ({}) => {
                 className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
                 href= {!hideBar ? "/upload-video" : "/login"}
               >
-                <div className="flex flex-col md:px-10 px-5">
+                <div className="flex flex-col px-5 md:px-10">
                   <div className="md:text-[20px] text-[16px] font-bold">
                     Generate Subtitles
                   </div>
@@ -426,7 +427,7 @@ const Project = ({}) => {
                     Add subtitle in few seconds of time
                   </div>
                 </div>
-                <div className=" flex flex-col justify-end   items-end  h-full ">
+                <div className="flex flex-col items-end justify-end h-full ">
                   <Image
                     src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Cluster 2.png"
                     alt="generate-subtitle"
@@ -440,7 +441,7 @@ const Project = ({}) => {
                 className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]"
                 onClick={() => setShowcommingsoonPopup(true)}
               >
-                <div className="flex flex-col  md:px-10 px-5">
+                <div className="flex flex-col px-5 md:px-10">
                   <div className="md:text-[20px] text-[16px] font-bold">
                     Smart Clips
                   </div>
@@ -448,7 +449,7 @@ const Project = ({}) => {
                     Extract highlights from a longer video
                   </div>
                 </div>
-                <div className=" flex flex-col justify-end  items-end  h-full ">
+                <div className="flex flex-col items-end justify-end h-full ">
                   <Image
                     src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
                     alt="generate-subtitle"
@@ -463,7 +464,7 @@ const Project = ({}) => {
                 className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]"
                 onClick={() => router.push('/avatar')}
               >
-                <div className="flex flex-col  md:px-10 px-5">
+                <div className="flex flex-col px-5 md:px-10">
                   <div className="md:text-[20px] text-[16px] font-bold">
                     Avatar Video
                   </div>
@@ -471,7 +472,7 @@ const Project = ({}) => {
                     Turn a script into a talking avatar video
                   </div>
                 </div>
-                <div className=" flex flex-col justify-end  items-end  h-full ">
+                <div className="flex flex-col items-end justify-end h-full ">
                   <Image
                     src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
                     alt="generate-subtitle"

@@ -1,4 +1,5 @@
 import Project from "../../../components/workspace/project";
+export const dynamic = 'force-dynamic';
 
 const page = () => {
   return (

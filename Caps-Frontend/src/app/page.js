@@ -1,6 +1,16 @@
+// page.js
+
 "use client";
 
 import { useEffect, useState } from "react";
+import nextDynamic from "next/dynamic";
+import { useSession } from "next-auth/react";
+import Image from "next/image";
+import Link from "next/link";
+import { useTheme } from "next-themes";
+import { isMobile } from "react-device-detect"; // This import is okay with the useEffect pattern below
+
+// Import your components
 import CardSection1 from "../components/home/CardSection1";
 import CardSection2 from "../components/home/CardSection2";
 import CardSection3 from "../components/home/CardSection3";
@@ -9,28 +19,57 @@ import Hero from "../components/home/Hero";
 import ImageList from "../components/home/ImageList";
 import Review from "../components/home/reviews";
 import HowitworksSection from "../components/home/HowitworksSection";
-import { useSession } from "next-auth/react";
+import LogoListOfCompanys from "../components/home/CustoemrLogosSection";
+import CTAfooter from "@/components/home/CTAfooter";
+
+// Import assets
 import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
-import LogoListOfCompanys from "../components/home/CustoemrLogosSection";
-import ellipseImage from "../assets/home/Group 1686552836 (1).png";
-import Lottie from "react-lottie";
-import animationData from "../assets/exportanimation.json";
-import Image from "next/image";
 import languageSupport from "../assets/home/languageSupport.svg";
-import Link from "next/link";
-import { useTheme } from "next-themes";
-import { isMobile } from "react-device-detect";
-import CTAfooter from "@/components/home/CTAfooter";
-import AdBanner from "@/components/common/AdBanner";
+
+// Dynamically import Lottie to prevent SSR issues
+const Lottie = nextDynamic(() => import("lottie-react"), {
+  ssr: false,
+  loading: () => <div className="w-6 h-6 bg-gray-300 rounded animate-pulse"></div>
+});
+
+// Dynamically import animation data to prevent SSR issues
+const getAnimationData = () => import("../assets/exportanimation.json");
+
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   const { data: session } = useSession();
   const { theme } = useTheme();
   const [showAppBar, setShowAppBar] = useState(false);
   const [appbarcolor, setAppbarcolor] = useState(false);
-  // console.log("session", session);
+  const [animationData, setAnimationData] = useState(null);
+  
+  // This state management for mobile detection is the correct pattern
+  const [isClientMobile, setIsClientMobile] = useState(false);
+
+  // This useEffect correctly sets the mobile status only on the client side,
+  // preventing the server-side rendering error.
   useEffect(() => {
-    // console.log("home session creation....");
+    setIsClientMobile(isMobile);
+  }, []);
+
+  // Load animation data on client side
+  useEffect(() => {
+    const loadAnimationData = async () => {
+      try {
+        const data = await getAnimationData();
+        setAnimationData(data.default);
+      } catch (error) {
+        console.error('Failed to load animation data:', error);
+      }
+    };
+    
+    loadAnimationData();
+  }, []);
+
+  // This useEffect handles session and cookie logic, which is fine as it runs client-side.
+  useEffect(() => {
     const fetchData = async () => {
       const accessToken = getCookie("accessToken");
       const sessionId = getCookie("sessionId");
@@ -43,82 +82,56 @@ export default function Home() {
           email_verified: true,
           name: session.user?.name,
           picture: session.user?.image,
-          sessionId: sessionId,
+          sessionId,
           identity: "google",
           ref: "/",
           role: "consumer",
           context: "app",
         };
 
-        // console.log("calling api");
         const loginData = await createAccessToken(body);
-
-        const accessToken = loginData?.result?.accessToken?.id;
-
-        setCookie("accessToken", accessToken);
-        // console.log("login token created");
+        const newAccessToken = loginData?.result?.accessToken?.id;
+        setCookie("accessToken", newAccessToken);
       }
     };
 
     fetchData();
   }, [session]);
 
+  // *** FIX and IMPROVEMENT ***
+  // We've combined the two scroll-related useEffects into one for better performance and readability.
+  // This single hook now manages both the floating app bar's visibility and color change.
   useEffect(() => {
-    const handleScroll = () => {
-      if (typeof window !== "undefined" && typeof document !== "undefined") {
-        const headerHeight =
-          document.querySelector("header")?.offsetHeight || 0;
-        const scrollPosition = window.scrollY;
+    // A single guard clause ensures none of this runs on the server.
+    if (typeof window === "undefined" || typeof document === "undefined") {
+      return;
+    }
 
-        if (scrollPosition > headerHeight) {
-          setShowAppBar(true); // Show the bottom app bar
-        } else {
-          setShowAppBar(false); // Hide the bottom app bar
-        }
+    const handleScroll = () => {
+      // Logic for showing the bottom app bar
+      const headerHeight = document.querySelector("header")?.offsetHeight || 0;
+      setShowAppBar(window.scrollY > headerHeight);
+
+      // Logic for changing the app bar color when near the footer
+      const footer = document.querySelector("footer");
+      if (footer) {
+        const footerTop = footer.getBoundingClientRect().top;
+        setAppbarcolor(footerTop > window.innerHeight);
       }
     };
 
-    if (typeof window !== "undefined") {
-      window.addEventListener("scroll", handleScroll);
-      return () => {
-        window.removeEventListener("scroll", handleScroll);
-      };
-    }
-  }, []);
+    window.addEventListener("scroll", handleScroll);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (typeof window !== "undefined" && typeof document !== "undefined") {
-        const footer = document.querySelector("footer");
-        if (footer) {
-          const footerTop = footer.getBoundingClientRect().top;
-          const windowHeight = window.innerHeight;
+    // The cleanup function removes the single event listener.
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []); // The empty dependency array means this effect runs only once after the initial render.
 
-          if (footerTop <= windowHeight) {
-            setAppbarcolor(false); // Footer is visible, set to black
-          } else {
-            setAppbarcolor(true); // Footer is not visible, set to white
-          }
-        }
-      }
-    };
-
-    if (typeof window !== "undefined") {
-      window.addEventListener("scroll", handleScroll);
-      return () => {
-        window.removeEventListener("scroll", handleScroll);
-      };
-    }
-  }, []);
 
   return (
-    <div className="">
-      {" "}
+    <div>
       <div className="md:pt-20 pt-1 w-full bg-[linear-gradient(282.98deg,rgba(231,255,238,0.4)_2.46%,rgba(229,234,255,0.4)_51.52%,rgba(251,230,243,0.4)_95.11%)]">
-        <div className=" w-full h-full">
-          {/* Hero Section */}
+        <div className="w-full h-full">
           <div className="relative">
-            {/* Top Right Image */}
             <Image
               src="https://capsaistore.blob.core.windows.net/capsaiassets/images/image11.svg"
               alt="Top Decoration"
@@ -126,8 +139,6 @@ export default function Home() {
               width={285}
               height={100}
             />
-
-            {/* Bottom Left Image */}
             <Image
               src="https://capsaistore.blob.core.windows.net/capsaiassets/image1.svg"
               alt="Bottom Decoration"
@@ -135,92 +146,71 @@ export default function Home() {
               width={285}
               height={100}
             />
-
             <Hero />
           </div>
-
-          {/* Image List Section */}
-          <div className="mt-5 md:mx-24 lg:mx-32 flex flex-col items-center">
+          <div className="flex flex-col items-center mt-5 md:mx-24 lg:mx-32">
             <ImageList />
           </div>
         </div>
       </div>
-      <div className="dark:bg-[#121214]">
-        <div className="dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
-          <div className="flex flex-col mt-10 py-10 justify-center items-end">
-            <LogoListOfCompanys />
-            <Image
-              src={languageSupport}
-              alt="Image"
-              className="md:mr-12 mr-4 md:w-[316px] md:h-[65px] w-[180px] h-[35px]"
-            />
-          </div>
 
-          {/* how it works section */}
-          <div className="flex flex-col  justify-center items-center md:mb-20 md:mx-30 w-full">
-            <div
-              className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
-                isMobile ? "w-[110px]" : "w-[130px]"
-              } px-2 rounded-full`}
-            >
-              <div
-                className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold text-center ${
-                  isMobile ? "text-[14px]" : "text-[18px]"
-                } `}
-              >
-                How it works
-              </div>
-            </div>
-            <HowitworksSection bgimageget={""} isHome={true} />
-          </div>
+      <div className="dark:bg-[#121214] dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
+        <div className="flex flex-col justify-center items-end py-10 mt-10">
+          <LogoListOfCompanys />
+          <Image
+            src={languageSupport}
+            alt="Image"
+            className="md:mr-12 mr-4 md:w-[316px] md:h-[65px] w-[180px] h-[35px]"
+          />
+        </div>
 
+        <div className="flex flex-col justify-center items-center w-full md:mb-20 md:mx-30">
           <div
-            className="pt-10 md:pt-0 flex flex-col lg:gap-16 gap-8 md:mx-24 lg:mx-32 md:pb-10 pb-5"
-            id="features"
+            className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
+              isClientMobile ? "w-[110px]" : "w-[130px]"
+            } px-2 rounded-full`}
           >
-            <CardSection1 />
-            <CardSection2 />
-            <CardSection3 />
-          </div>
-
-          {/* review section */}
-          <div className="md:pt-10 pt-5 flex flex-col lg:gap-8 gap-4 md:mx-24 mx-5 lg:mx-32 pb-16">
             <div
-              className="md:text-[32px] text-[24px] md:text-start text-center"
-              style={{ fontFamily: "Anton, sans-serif" }}
+              className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold text-center ${
+                isClientMobile ? "text-[14px]" : "text-[18px]"
+              }`}
             >
-              Trusted by{" "}
-              <span
-                className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]"
-                style={{ fontFamily: "Anton, sans-serif" }}
-              >
-                10,000+
-              </span>{" "}
-              Creators Across India
+              How it works
             </div>
-
-            <Review />
-            {/* <div className="">
-              <VerticalScrollingCards />
-            </div> */}
           </div>
+          <HowitworksSection bgimageget={""} isHome={true} />
+        </div>
+
+        <div className="flex flex-col gap-8 pt-10 pb-5 md:pt-0 lg:gap-16 md:mx-24 lg:mx-32 md:pb-10" id="features">
+          <CardSection1 />
+          <CardSection2 />
+          <CardSection3 />
+        </div>
+
+        <div className="flex flex-col gap-4 pt-5 pb-16 mx-5 md:pt-10 lg:gap-8 md:mx-24 lg:mx-32">
+          <div
+            className="md:text-[32px] text-[24px] md:text-start text-center"
+            style={{ fontFamily: "Anton, sans-serif" }}
+          >
+            Trusted by <span className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]">10,000+</span> Creators Across India
+          </div>
+          <Review />
         </div>
       </div>
-      <div className="md:px-20 px-4 mb-20   md:mx-14 mx-0">
+
+      <div className="px-4 mx-0 mb-20 md:px-20 md:mx-14">
         <CTAfooter />
       </div>
+
       <footer>
         <Footer />
       </footer>
-      {/* Bottom App Bar (only for mobile) */}
+
+      {/* Mobile-only bottom navigation bar */}
       <div
-        className={`fixed flex md:hidden  ${
-          appbarcolor ? "bg-white" : "bg-[#29292B]"
-        } dark:bg-[#29292B] bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${
-          showAppBar ? "translate-y-0" : "translate-y-full"
-        }`}
+        className={`fixed flex md:hidden ${appbarcolor ? "bg-white" : "bg-[#29292B]"} dark:bg-[#29292B] bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${showAppBar ? "translate-y-0" : "translate-y-full"}`}
       >
-        <Link className=" w-fit h-fit" href="/upload-video">
+        <Link className="w-fit h-fit" href="/upload-video">
           <div
             className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
             style={
@@ -236,7 +226,7 @@ export default function Home() {
                   }
             }
           >
-            <div>
+            {animationData && (
               <Lottie
                 options={{
                   loop: true,
@@ -249,8 +239,8 @@ export default function Home() {
                 height={24}
                 width={24}
               />
-            </div>
-            <h1 className="text-white ml-2">Start Creating Now</h1>
+            )}
+            <h1 className="ml-2 text-white">Start Creating Now</h1>
           </div>
         </Link>
       </div>
