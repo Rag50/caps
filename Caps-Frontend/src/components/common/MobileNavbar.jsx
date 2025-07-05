@@ -1,7 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from 'react';
 import Button from "./Button";
+import { useRouter } from 'next/navigation';
 import { RxCross1 } from "./Icons";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
@@ -24,6 +26,7 @@ const MobileNavbar = ({
   router,
 }) => {
   const { systemTheme, theme, setTheme } = useTheme();
+  const [isOpen, setIsOpen] = useState(false);
   const menuItems = [
     {
       icon: "https://capsaistore.blob.core.windows.net/capsaiassets/folderIcon.png",
@@ -41,14 +44,21 @@ const MobileNavbar = ({
       href: "/feedback",
     },
   ];
+
+  const handleNavigate = (path) => {
+    setIsOpen(false);
+    router.push(path);
+  };
+
+  
   return (
     <div
       className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
                 flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-white dark:bg-[#29292B] dark:border-[#29292B]  duration-300 p-5 pl-7 sm:pl-15`}
     >
-      <div className="text-black flex justify-between items-center">
-        <Link href="/" className=" ">
+      <div className="flex items-center justify-between text-black">
+        <Link href="/" className="">
           <Image
             width={150}
             height={60}
@@ -56,7 +66,7 @@ const MobileNavbar = ({
             alt="Image"
           />
         </Link>
-        <button onClick={() => setOpen(false)} className="bg-tertiary rounded">
+        <button onClick={() => setOpen(false)} className="rounded bg-tertiary">
           <RxCross1
             className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white bg-[#E6E6E6] dark:bg-[#FFFFFF0F] border-[#E6E6E6] dark:border-1 dark:border-[#29292B] rounded-lg"
             style={{
@@ -129,6 +139,36 @@ const MobileNavbar = ({
                 </Link>
               </li>
             ))}
+            <li className="relative">
+
+              <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="flex items-center w-full text-left p-4 rounded-[8px] gap-4 text-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+          >
+            <Image
+              src="https://capsaistore.blob.core.windows.net/capsaiassets/tool.jpeg"
+              alt="Free Tools"
+              width={24}
+              height={24}
+            />
+            <span>Free Tools</span>
+          </button>
+
+          {isOpen && (
+            <div className="absolute left-0 top-10 z-10 mt-2 w-64 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
+              <div className="py-1">
+                <button
+                  onClick={() => handleNavigate('/youtube-short-downloader')}
+                  className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  YouTube Shorts Downloader
+                </button>
+                {/* Add more free tools here */}
+              </div>
+            </div>
+          )}
+            
+            </li>
           </ul>
         </div>
       )}
@@ -141,7 +181,7 @@ const MobileNavbar = ({
               "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
           }}
         >
-          <div className="h-full flex flex-col justify-center gap-4 items-start">
+          <div className="flex flex-col items-start justify-center h-full gap-4">
             {userData && (
               <div
                 className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
@@ -253,7 +293,7 @@ const MobileNavbar = ({
             }`}
             onClick={() => setTheme("dark")}
           >
-            <Image src={theme == "light" ? MoonF : Moon} className="h-6 w-6 " />
+            <Image src={theme == "light" ? MoonF : Moon} className="w-6 h-6 " />
           </button>
           <button
             className={`p-1 rounded-full ${
@@ -261,14 +301,14 @@ const MobileNavbar = ({
             }`}
             onClick={() => setTheme("light")}
           >
-            <Image src={theme == "dark" ? SunF : Sun} className="h-6 w-6" />
+            <Image src={theme == "dark" ? SunF : Sun} className="w-6 h-6" />
           </button>
         </div>
       </div> */}
       {loggedIn && (
         <Link
           href="/"
-          className="flex items-center gap-3 mb-10 justify-center border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
+          className="flex items-center justify-center gap-3 px-5 py-2 mb-10 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400"
           onClick={handleLogout}
         >
           <h2 className="font-bold">Logout</h2>
