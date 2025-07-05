@@ -8,7 +8,7 @@ import Inflag from "../../assets/Ind.png";
 import Usflag from "../../assets/Usflag.png";
 import Link from "next/link";
 import LottieAnimation from "../common/LottieAnimation";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import { IoIosArrowDown } from "react-icons/io";
 import videoIcon from "../../assets/video/video-icon-black.png"; ///video/video-icon-black.png
@@ -110,12 +110,12 @@ const MagicClipUpload = ({}) => {
     setUploading(false);
   };
   return (
-    <div className="flex flex-col  items-center mt-20">
+    <div className="flex flex-col items-center mt-20">
       {!showVideo ? (
         <div className="w-full md:w-[600px] md:p-0 p-2 ">
-          <div className="text-center space-y-3 px-3 ">
+          <div className="px-3 space-y-3 text-center ">
             <h1
-              className=" text-3xl"
+              className="text-3xl "
               style={{ fontFamily: "Anton, sans-serif" }}
             >
               CREATE AI CLIPS
@@ -124,9 +124,9 @@ const MagicClipUpload = ({}) => {
               Turn longer videos into perfect Shorts, Reels, or Tiktoks
             </p>
           </div>
-          <div className=" w-full mt-12">
+          <div className="w-full mt-12 ">
             <div className="flex w-full items-center rounded-[10px] border border-[#F0F0F0] justify-between px-3 py-2 bg-[#F7F7F7] ">
-              <div className="flex gap-2  items-center">
+              <div className="flex items-center gap-2">
                 <Image
                   src={
                     "https://capsaistore.blob.core.windows.net/capsaiassets/icons/ytIcon.png"
@@ -144,7 +144,7 @@ const MagicClipUpload = ({}) => {
                 />
               </div>
               <div
-                className="px-3 py-2 bg-black font-bold text-white rounded-md cursor-auto"
+                className="px-3 py-2 font-bold text-white bg-black rounded-md cursor-auto"
                 onClick={() => {
                   if (YouTubeLink !== undefined && YouTubeLink !== "") {
                     setShowVideo(true);
@@ -155,7 +155,7 @@ const MagicClipUpload = ({}) => {
               </div>
             </div>
           </div>
-          <div className=" w-full mt-12">
+          <div className="w-full mt-12 ">
             <input
               type="file"
               accept="video/mp4,video/mov"
@@ -167,8 +167,8 @@ const MagicClipUpload = ({}) => {
               <div
                 className={`flex justify-center rounded-lg border border-dashed border-gray-900/25 px-3 sm:px-6 py-8 bg-slate-50 dark:bg-[#1D1C20] w-full`}
               >
-                <div className="text-center  flex flex-col items-center">
-                  <div className="mt-4 flex leading-6 text-gray-800 dark:text-white font-semibold text-lg sm:text-xl">
+                <div className="flex flex-col items-center text-center">
+                  <div className="flex mt-4 text-lg font-semibold leading-6 text-gray-800 dark:text-white sm:text-xl">
                     <label htmlFor="video-upload">
                       <div className="flex items-center justify-center">
                         <Image src={videoIcon} className="w-12" alt="video" />
@@ -204,7 +204,7 @@ const MagicClipUpload = ({}) => {
       ) : (
         <div>
           <div className="flex flex-col gap-4 items-start text-center justify-center w-full md:w-[400px] md:p-0 p-4">
-            <div className="text-center space-y-2 px-3 ">
+            <div className="px-3 space-y-2 text-center ">
               {" "}
               <div
                 className="md:text-[28px] text-[24px]"
@@ -258,7 +258,7 @@ const MagicClipUpload = ({}) => {
               className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
               onClick={() => setShowLanguage(!showLanguage)}
             >
-              <div className="p-2 flex items-center gap-2 font-bold ">
+              <div className="flex items-center gap-2 p-2 font-bold ">
                 {language.find((lang) => lang.value === selectedLanguage)
                   ?.img && (
                   <Image
@@ -367,7 +367,7 @@ const MagicClipUpload = ({}) => {
                     </div>
                     <form
                       onSubmit={confirmUpload}
-                      className="flex flex-col gap-1 rounded-xl py-2 px-1 mt-2"
+                      className="flex flex-col gap-1 px-1 py-2 mt-2 rounded-xl"
                     >
                       <div className="w-full mb-[10px]">
                         <h1 className="text-[#5A5961] dark:text-[#9898A8]">
@@ -379,7 +379,7 @@ const MagicClipUpload = ({}) => {
                         <RadioPositionEnd onRadioChange={handleRadioChange} />
                       </div>
 
-                      <div className=" w-full mt-2">
+                      <div className="w-full mt-2 ">
                         <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
                           Subtitle Length
                         </h1>
@@ -422,8 +422,8 @@ const MagicClipUpload = ({}) => {
               <>
                 <div className="overlay-container">
                   <div className="overlay"></div>
-                  <div className="loader-dialog absolute top-20 w-full h-full flex items-center justify-center">
-                    <div className=" flex flex-col items-center">
+                  <div className="absolute flex items-center justify-center w-full h-full loader-dialog top-20">
+                    <div className="flex flex-col items-center ">
                       <div className="absolute inset-0 dark:bg-[#1D1C20] flex items-center justify-center">
                         <LottieAnimation />
                       </div>

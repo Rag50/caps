@@ -2,7 +2,7 @@
 import Link from "next/link";
 import React from "react";
 import { useTheme } from "next-themes";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 const button = ({ buttonname }) => {
   const { theme } = useTheme();
@@ -38,7 +38,7 @@ const button = ({ buttonname }) => {
               width={24}
             />
           </div>
-          <h1 className="text-white text-lg ml-2">{buttonname}</h1>
+          <h1 className="ml-2 text-lg text-white">{buttonname}</h1>
         </div>
       </Link>
     </>

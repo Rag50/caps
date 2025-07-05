@@ -1,5 +1,5 @@
 import React from "react";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import uploadFailedanimation from "../../../assets/Animation - 1726662397561.json";
 const UploadFailed = () => {
   const defaultOptions = {
