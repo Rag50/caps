@@ -602,7 +602,7 @@ const UplooadUi = ({
                     />
                   </div>
                   <p className="mt-3 text-lg font-[900] text-gray-900">
-                    Drag and drop image or <span className="text-blue-600 font-[900]">browse</span>
+                    Drag and drop video or <span className="text-blue-600 font-[900]">browse</span>
                   </p>
                   <p className="px-8 mb-4 text-gray-500">
                     Accepted formats: MP4 and MOV, with a 9:16, <br /> 16:9 & 1:1 aspect ratio supported only
