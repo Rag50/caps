@@ -18,9 +18,10 @@ import ErrorToast from "./common/failedToast";
 import Inflag from "../../assets/Ind.png";
 import Usflag from "../../assets/Usflag.png";
 import { IoIosArrowDown } from "react-icons/io";
-import Lottie from 'lottie-react';
+import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import { IoClose } from "react-icons/io5";
+
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -64,6 +65,9 @@ const UplooadUi = ({
   const [isLimitExceeded, setIsLimitExceeded] = useState(false);
   const [showLanguage, setShowLanguage] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [videoWidth, setVideoWidth] = useState(0);
+  const [videoHeight, setVideoHeight] = useState(0);
+  const [ratio, setRatio] = useState("1:1");
 
   const handleFileClick = () => {
     if (!loggedIn) {
@@ -72,6 +76,21 @@ const UplooadUi = ({
       return;
     }
   };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragOver(false);
+    
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+      const file = files[0];
+      if (file.type.startsWith('video/')) {
+        const event = { target: { files: [file] } };
+        checkLimit(event);
+      }
+    }
+  };
+
   useEffect(() => {
     if (showProgressDialog) {
       if (count <= 90) {
@@ -94,36 +113,11 @@ const UplooadUi = ({
       setCount(1); // Reset count
     }
   }, [showProgressDialog, count]);
+
   const reloadPage = () => {
     window.location.reload();
   };
 
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    setIsDragOver(false);
-    const files = Array.from(e.dataTransfer.files);
-    const file = files[0];
-    if (file && (file.type === "video/mp4" || file.type === "video/quicktime")) {
-      // Create a synthetic event to reuse checkLimit
-      const syntheticEvent = { target: { files: [file] } };
-      checkLimit(syntheticEvent);
-    }
-  };
-
-  const handleDragOver = (e) => {
-    e.preventDefault();
-    setIsDragOver(true);
-  };
-
-  const handleDragLeave = () => {
-    setIsDragOver(false);
-  };
-
-
-
-
-  
   const checkLimit = (event) => {
     const file = event.target.files[0];
     if (!file) return;
@@ -136,8 +130,8 @@ const UplooadUi = ({
       const { duration, videoWidth, videoHeight } = videoElement;
       URL.revokeObjectURL(url); // Free memory
 
-      // console.log(`Video duration: ${duration} seconds`);
-      // console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
+      console.log(`Video duration: ${duration} seconds`);
+      console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
 
       const nonLoggedInLimit = 180; // 3 minutes in seconds
 
@@ -179,25 +173,23 @@ const UplooadUi = ({
       setisOneword(false);
     }
   };
+
   const hadleTextPosition = (item) => {
     setTextPosition(item);
   };
+
   useEffect(() => {
     if (userData?.usertype === "premium") {
       setUsertype("premium");
     }
   }, [userData]);
-  const [videoWidth, setVideoWidth] = useState(0);
-  const [videoHeight, setVideoHeight] = useState(0);
-  const [ratio, setRatio] = useState("1:1");
+
   return (
     <>
-      {/* <BottomSheet isVisible={showBottomSheet} theme={theme} />
-      <TopRightNotification isVisible={showBottomSheet} /> */}
       {getPremium && (
         <div>
-          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+          <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full">
+            <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
             <div className="w-80 p-5 border-2 border-gray-300 dark:border-[#29292B] rounded-2xl text-center shadow-lg bg-white dark:bg-[#1D1C20] z-50">
               <div className="flex justify-center mb-3">
                 <Image
@@ -209,7 +201,7 @@ const UplooadUi = ({
                 Your Free Minutes Have Expired!
               </h2>
               <p className="text-sm text-gray-500 dark:text-[#D0D0DA] mb-4">
-                You’re out of free minutes, but no worries! 🌟 Unlock CapsAI
+                You're out of free minutes, but no worries! 🌟 Unlock CapsAI
                 Premium to create unlimited amazing videos.
               </p>
               <Link
@@ -224,8 +216,8 @@ const UplooadUi = ({
       )}
       {isLimitExceeded && (
         <div>
-          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+          <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full">
+            <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
             <div className="w-80 p-5 border-2 border-gray-300 dark:border-[#29292B] rounded-2xl text-center shadow-lg bg-white dark:bg-[#1D1C20] z-50">
               <div className="flex justify-center mb-3">
                 <Image
@@ -298,7 +290,7 @@ const UplooadUi = ({
               className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
               onClick={() => setShowLanguage(!showLanguage)}
             >
-              <div className="flex items-center gap-2 p-2 font-bold ">
+              <div className="flex items-center gap-2 p-2 font-bold">
                 {language.find((lang) => lang.value === selectedLanguage)
                   ?.img && (
                   <Image
@@ -390,22 +382,6 @@ const UplooadUi = ({
                 </div>
               ))}
             </div>
-            {/* <h1 className="font-bold">Subtitle Position</h1>
-            <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
-              {optionSubtitlePosition.map((item, index) => (
-                <div
-                  key={index}
-                  onClick={() => hadleTextPosition(item)}
-                  className={`rounded-[10px] justify-evenly py-2 items-start w-full  text-center ${
-                    item === textPosition
-                      ? "bg-white text-[#007BFF] font-bold"
-                      : "font-medium  px-8 "
-                  }`}
-                >
-                  {item}
-                </div>
-              ))}
-            </div> */}
             <Button
               name={"Proceed"}
               onClick={confirmUpload}
@@ -416,78 +392,12 @@ const UplooadUi = ({
                   : "bg-black"
               }
             />
-            {/* {showConfirmationDialog && (
-              <>
-                
-                <div className="overlay-container">
-                  <div className="overlay"></div>
-                  <div className="confirmation-dialog  gap-1 px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]  items-end">
-                    <div
-                      className="bg-[#F4F4F4] p-1 rounded-[6px] absolute top-2 right-2 cursor-pointer "
-                      onClick={() => reloadPage()}
-                    >
-                      {" "}
-                      <Close className="" />
-                    </div>
-                    <form
-                      onSubmit={confirmUpload}
-                      className="flex flex-col gap-1 px-1 py-2 mt-2 rounded-xl"
-                    >
-                      <div className="w-full mb-[10px]">
-                        <h1 className="text-[#5A5961] dark:text-[#9898A8]">
-                          Select Language
-                        </h1>
-                      </div>
-
-                      <div className="flex flex-col h-[300px]">
-                        <RadioPositionEnd onRadioChange={handleRadioChange} />
-                      </div>
-
-                      <div className="w-full mt-2 ">
-                        <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
-                          Subtitle Length
-                        </h1>
-                      </div>
-                      <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-full  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
-                        {optionSubtitle.map((item, index) => (
-                          <div
-                            key={index}
-                            onClick={() => handleOptionSubtitleLength(item)}
-                            className={`rounded-full justify-evenly py-2 items-start ${
-                              item === styleoption
-                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-8 rounded-full font-bold text-stone-900 dark:text-white"
-                                : "font-medium  px-8 text-[#5A5961] dark:text-[#9898A8]"
-                            }`}
-                          >
-                            {item}
-                          </div>
-                        ))}
-                      </div>
-                      <hr class="border-t border-[#E6E6E6] " />
-                      <div className="mt-2">
-                        <Button
-                          name={"Proceed"}
-                          onClick={confirmUpload}
-                          wfull={true}
-                          buttonColor={
-                            theme === "dark"
-                              ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                              : "bg-black"
-                          }
-                        />
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              </>
-            )}
-             */}
             {!showUploadError && showProgressDialog && (
               <>
                 <div className="overlay-container">
                   <div className="overlay"></div>
-                  <div className="absolute flex items-center justify-center w-full h-full loader-dialog top-20">
-                    <div className="flex flex-col items-center ">
+                  <div className="absolute flex items-center justify-center w-full h-full top-20 loader-dialog">
+                    <div className="flex flex-col items-center">
                       <div className="absolute inset-0 dark:bg-[#1D1C20] flex items-center justify-center">
                         <LottieAnimation />
                       </div>
@@ -555,7 +465,7 @@ const UplooadUi = ({
           </div>
         ) : (
           <>
-            <div className="px-3 space-y-3 text-center ">
+            <div className="px-3 space-y-3 text-center">
               <h1
                 className="text-3xl font-semibold"
                 style={{ fontFamily: "Anton, sans-serif" }}
@@ -569,22 +479,18 @@ const UplooadUi = ({
               </p>
             </div>
 
-
-            {/** Drag and drop fixed */}
-
-
-            <label htmlFor="file-upload" className="block w-full cursor-pointer">
+            <div className="mt-1.5 w-full px-3 ">
               <input
                 type="file"
-                accept="video/*"
+                accept="video/mp4,video/mov"
                 onChange={checkLimit}
-                className="hidden"
-                id="file-upload"
+                style={{ display: "none" }}
+                id="video-upload"
               />
 
               <div
                 className={`flex justify-center items-center rounded-lg h-[355px] w-full max-w-[700px] border ${
-                  isDragOver ? 'border-blue-400 bg-blue-50' : 'border-dashed border-gray-900/25'
+                  isDragOver ? 'bg-blue-50 border-blue-400' : 'border-dashed border-gray-900/25'
                 } px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] m-auto mobile-only-styles`}
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -623,22 +529,9 @@ const UplooadUi = ({
                   </div>
                 </div>
               </div>
-            </label>
-
-
-
-            
-
-            
+            </div>
           </>
         )}
-        {/* {!user && (
-          <Link href={"/login"}
-          className="bg-black p-4 rounded-[32px] text-white border  text-[14px] font-bold">
-            Login to get more minutes
-          </Link>
-        )} */}
-        
         <style jsx>{`
           .upload-button {
             margin-top: 20px;
@@ -707,6 +600,7 @@ const UplooadUi = ({
 };
 
 export default UplooadUi;
+
 export const language = [
   { value: "Hinglish", label: "Hinglish", lottie: true },
   { value: "English", label: "English", img: Usflag },
