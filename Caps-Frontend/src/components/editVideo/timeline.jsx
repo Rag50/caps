@@ -94,7 +94,7 @@ const Timeline = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-32 overflow-hidden bg-white cursor-grab"
+      className="relative w-full overflow-hidden bg-white h-28 cursor-grab"
     >
       <div
         ref={timelineRef}

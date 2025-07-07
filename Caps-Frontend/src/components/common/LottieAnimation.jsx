@@ -1,18 +1,75 @@
-import React from 'react';
-import Lottie from 'lottie-react';
-import animationData from '../../assets/animation.json'; 
+"use client"
+//LottieAnimation
+import React, { useEffect, useRef, useState } from 'react';
 
 const LottieAnimation = () => {
-  const defaultOptions = {
-    loop: true,
-    autoplay: true,
-    animationData: animationData,
-    rendererSettings: {
-      preserveAspectRatio: 'xMidYMid slice',
-    },
+  const containerStyle = {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100vh',
+    position: 'relative',
   };
 
-  return <Lottie options={defaultOptions} height={250} width={250} />;
+  const circleRef = useRef(null);
+  const [duration, setDuration] = useState(2.5); // start at 2.5s
+
+  useEffect(() => {
+    let current = 2.5;
+    const interval = setInterval(() => {
+      current -= 0.1;
+      if (current <= 0.5) {
+        current = 0.5;
+        clearInterval(interval);
+      }
+      setDuration(current.toFixed(2));
+    }, 500); // update every 200ms
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div style={containerStyle}>
+      <svg width="240" height="240" viewBox="0 0 160 160">
+        <defs>
+          <linearGradient id="grad" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ff0000" />
+            <stop offset="25%" stopColor="#ffa500" />
+            <stop offset="50%" stopColor="#ffff00" />
+            <stop offset="75%" stopColor="#ff00ff" />
+            <stop offset="100%" stopColor="#8000ff" />
+          </linearGradient>
+        </defs>
+        <circle
+          ref={circleRef}
+          cx="80"
+          cy="80"
+          r="70"
+          fill="none"
+          stroke="url(#grad)"
+          strokeWidth="3.5"
+          strokeDasharray="10 10"
+          strokeLinecap="round"
+          style={{
+            transformOrigin: 'center',
+            animation: `spin ${duration}s linear infinite`,
+          }}
+        />
+      </svg>
+
+      {/* Keyframes */}
+      <style>{`
+        @keyframes spin {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+      `}</style>
+    </div>
+  );
 };
 
 export default LottieAnimation;

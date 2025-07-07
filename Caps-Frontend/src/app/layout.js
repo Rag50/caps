@@ -140,25 +140,6 @@ export default function RootLayout({ children, pageProps }) {
     return () => unsubscribe();
   }, [pathname, router]);
 
-  // User-agent detection for Instagram or Facebook browser
-  // useEffect(() => {
-  //   const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-  //   const isInstagram = userAgent.includes("Instagram");
-  //   const isFacebook = userAgent.includes("FB");
-
-  //   if (/android/i.test(userAgent) && (isInstagram || isFacebook)) {
-  //     // Create a download link and auto-click
-  //     const link = document.createElement("a");
-  //     link.href = "https://capsai.co/";
-  //     link.target = "_blank";
-  //     link.download = true;
-  //     link.textContent = "Please wait. Proceed to Chrome";
-  //     document.body.appendChild(link);
-  //     link.click();
-  //   }
-  // }, []);
-
-  //  redirection to loggedIn
   useEffect(() => {
     const currentHost = window.location.hostname;
     const isCapsaiCo = currentHost === "capsai.co";

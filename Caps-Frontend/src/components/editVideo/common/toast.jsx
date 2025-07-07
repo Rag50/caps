@@ -16,17 +16,10 @@ const CustomToast = () => {
         borderRadius: "12px",
       }}
     >
-      <Lottie
-        options={{
-          loop: true,
-          autoplay: true,
-          animationData: animationData,
-          rendererSettings: {
-            preserveAspectRatio: "xMidYMid slice",
-          },
-        }}
-        height={33}
-        width={33}
+      <img
+        src="https://img.icons8.com/arcade/64/bard.png"
+        alt="bard"
+        className="w-[24px] h-[24px]"
       />
       Generating Video Subtitles
     </div>

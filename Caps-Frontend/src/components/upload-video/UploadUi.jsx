@@ -1,11 +1,8 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import videoIcon from "../../assets/video/video-icon-black.png";
-import videoIconDark from "./video-icon-dark.svg";
 import Image from "next/image";
 import Button from "../common/Button";
 import { isMobile } from "react-device-detect";
-import RadioPositionEnd from "../../layout/video/LanguagePopup";
 import LottieAnimation from "../common/LottieAnimation";
 import loader from "../../assets/loader.gif";
 import loaderDark from "../../assets/loader-dark.gif";
@@ -25,35 +22,28 @@ import { IoClose } from "react-icons/io5";
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
-  handleUpload,
-  file,
   videoPreview,
   showVideo,
   showProgressDialog,
-  showConfirmationDialog,
-  setShowConfirmationDialog,
-  handleRadioChange,
   userData,
-  setShowVideo,
   setisOneword,
   setselectedLanguage,
   selectedLanguage,
   showUploadError,
   setTextPosition,
-  textPosition,
 }) => {
   const { theme } = useTheme();
 
-  const videoStyle = {
-    maxWidth: "100%",
-    maxHeight: "100%",
-    height: "564px",
-  };
+  // const videoStyle = {
+  //   maxWidth: "100%",
+  //   maxHeight: "100%",
+  //   height: "564px",
+  // };
 
-  const videoStyleDesktop = {
-    height: "564px",
-    width: "317px",
-  };
+  // const videoStyleDesktop = {
+  //   height: "564px",
+  //   width: "317px",
+  // };
 
   const [count, setCount] = useState(1);
   const [isCounting, setIsCounting] = useState(true);
@@ -69,13 +59,13 @@ const UplooadUi = ({
   const [videoHeight, setVideoHeight] = useState(0);
   const [ratio, setRatio] = useState("1:1");
 
-  const handleFileClick = () => {
-    if (!loggedIn) {
-      window.location.href = "/login"; // Adjust the URL based on your routing setup
-      // toast.error('You must be logged in to upload a video.');
-      return;
-    }
-  };
+  // const handleFileClick = () => {
+  //   if (!loggedIn) {
+  //     window.location.href = "/login"; // Adjust the URL based on your routing setup
+  //     // toast.error('You must be logged in to upload a video.');
+  //     return;
+  //   }
+  // };
 
   const handleDrop = (e) => {
     e.preventDefault();
@@ -479,7 +469,8 @@ const UplooadUi = ({
               </p>
             </div>
 
-            <div className="mt-1.5 w-full px-3 ">
+            <div className="mt-1.5 w-full px-3">
+              {/* Hidden input for file upload */}
               <input
                 type="file"
                 accept="video/mp4,video/mov"
@@ -488,10 +479,12 @@ const UplooadUi = ({
                 id="video-upload"
               />
 
-              <div
+              {/* Label makes entire div clickable */}
+              <label
+                htmlFor="video-upload"
                 className={`flex justify-center items-center rounded-lg h-[355px] w-full max-w-[700px] border ${
-                  isDragOver ? 'bg-blue-50 border-blue-400' : 'border-dashed border-gray-900/25'
-                } px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] m-auto mobile-only-styles`}
+                  isDragOver ? "bg-blue-50 border-blue-400" : "border-dashed border-gray-900/25"
+                } px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] m-auto mobile-only-styles cursor-pointer`}
                 onDragOver={(e) => {
                   e.preventDefault();
                   setIsDragOver(true);
@@ -508,7 +501,8 @@ const UplooadUi = ({
                     />
                   </div>
                   <p className="mt-3 text-lg font-[900] text-gray-900">
-                    Drag and drop video or <span className="text-blue-600 font-[900]">browse</span>
+                    Drag and drop video or{" "}
+                    <span className="text-blue-600 font-[900]">browse</span>
                   </p>
                   <p className="px-8 mb-4 text-gray-500">
                     Accepted formats: MP4 and MOV, with a 9:16, <br /> 16:9 & 1:1 aspect ratio supported only
@@ -528,8 +522,9 @@ const UplooadUi = ({
                     Select
                   </div>
                 </div>
-              </div>
+              </label>
             </div>
+
           </>
         )}
         <style jsx>{`
