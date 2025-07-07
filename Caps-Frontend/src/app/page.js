@@ -28,10 +28,10 @@ import { createAccessToken } from "../apis/userApis";
 import languageSupport from "../assets/home/languageSupport.svg";
 
 // Dynamically import Lottie to prevent SSR issues
-const Lottie = nextDynamic(() => import("lottie-react"), {
-  ssr: false,
-  loading: () => <div className="w-6 h-6 bg-gray-300 rounded animate-pulse"></div>
-});
+// const Lottie = nextDynamic(() => import("lottie-react"), {
+//   ssr: false,
+//   loading: () => <div className="w-6 h-6 bg-gray-300 rounded animate-pulse"></div>
+// });
 
 // Dynamically import animation data to prevent SSR issues
 const getAnimationData = () => import("../assets/exportanimation.json");
@@ -54,19 +54,19 @@ export default function Home() {
     setIsClientMobile(isMobile);
   }, []);
 
-  // Load animation data on client side
-  useEffect(() => {
-    const loadAnimationData = async () => {
-      try {
-        const data = await getAnimationData();
-        setAnimationData(data.default);
-      } catch (error) {
-        console.error('Failed to load animation data:', error);
-      }
-    };
+  // // Load animation data on client side
+  // useEffect(() => {
+  //   const loadAnimationData = async () => {
+  //     try {
+  //       const data = await getAnimationData();
+  //       setAnimationData(data.default);
+  //     } catch (error) {
+  //       console.error('Failed to load animation data:', error);
+  //     }
+  //   };
     
-    loadAnimationData();
-  }, []);
+  //   loadAnimationData();
+  // }, []);
 
   // This useEffect handles session and cookie logic, which is fine as it runs client-side.
   useEffect(() => {
@@ -155,7 +155,7 @@ export default function Home() {
       </div>
 
       <div className="dark:bg-[#121214] dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
-        <div className="flex flex-col justify-center items-end py-10 mt-10">
+        <div className="flex flex-col items-end justify-center py-10 mt-10">
           <LogoListOfCompanys />
           <Image
             src={languageSupport}
@@ -164,7 +164,7 @@ export default function Home() {
           />
         </div>
 
-        <div className="flex flex-col justify-center items-center w-full md:mb-20 md:mx-30">
+        <div className="flex flex-col items-center justify-center w-full md:mb-20 md:mx-30">
           <div
             className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
               isClientMobile ? "w-[110px]" : "w-[130px]"
@@ -208,9 +208,9 @@ export default function Home() {
 
       {/* Mobile-only bottom navigation bar */}
       <div
-        className={`fixed flex md:hidden ${appbarcolor ? "bg-white" : "bg-[#29292B]"} dark:bg-[#29292B] bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${showAppBar ? "translate-y-0" : "translate-y-full"}`}
+        className={`fixed z-10 flex md:hidden ${appbarcolor ? "bg-white" : "bg-[#29292B]"} dark:bg-[#29292B] bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${showAppBar ? "translate-y-0" : "translate-y-full"}`}
       >
-        <Link className="w-fit h-fit" href="/upload-video">
+        <Link className=" w-fit h-fit" href="/upload-video">
           <div
             className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
             style={
@@ -226,20 +226,11 @@ export default function Home() {
                   }
             }
           >
-            {animationData && (
-              <Lottie
-                options={{
-                  loop: true,
-                  autoplay: true,
-                  animationData: animationData,
-                  rendererSettings: {
-                    preserveAspectRatio: "xMidYMid slice",
-                  },
-                }}
-                height={24}
-                width={24}
+              <img
+                src="https://img.icons8.com/arcade/64/bard.png"
+                alt="bard"
+                className="w-[24px] h-[24px]"
               />
-            )}
             <h1 className="ml-2 text-white">Start Creating Now</h1>
           </div>
         </Link>

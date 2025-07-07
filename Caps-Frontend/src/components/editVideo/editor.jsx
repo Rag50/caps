@@ -49,6 +49,7 @@ import { secondsToPixels } from "../../utils/time";
 
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
+import ThumbSlide from './ThumbSlide'
 import TimelineComponent from "./timeline";
 
 const Editor = ({
@@ -1161,7 +1162,7 @@ const Editor = ({
             </div>
 
             {/* controls */}
-            <div className="relative h-full  bg-[#ffffff] md:pt-3 pt-0 px-2">
+            <div className="relative h-full  bg-[#ffffff] md:pt-5 pt-0 px-2">
               <div className="flex items-center justify-between gap-5 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">
@@ -1316,18 +1317,21 @@ const Editor = ({
                   )}
                 </div>
               </div>
-              <FrameProvider>
-              <TimelineComponent
-                captions={captions}
-                currentTime={currentTime}
-                duration={duration}
-                pixelsPerSecond={60}
-                setCurrentTime={setCurrentTime}
-                inputVideo={inputVideo}
-                isPlaying={isPlaying}
-                raw={raw}
-              />
-              </FrameProvider>
+              <div className="mt-[30px]">
+                <FrameProvider>
+                <TimelineComponent
+                  captions={captions}
+                  currentTime={currentTime}
+                  duration={duration}
+                  pixelsPerSecond={60}
+                  setCurrentTime={setCurrentTime}
+                  inputVideo={inputVideo}
+                  isPlaying={isPlaying}
+                  raw={raw}
+                />
+                </FrameProvider>
+                <ThumbSlide/>
+              </div>
             </div>
           </div>
         </div>

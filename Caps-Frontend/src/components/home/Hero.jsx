@@ -9,13 +9,13 @@ import { isMobile } from "react-device-detect";
 import { Close } from "@mui/icons-material";
 
 // Dynamically import Lottie to prevent SSR issues
-const Lottie = nextDynamic(() => import("lottie-react"), {
-  ssr: false,
-  loading: () => <div className="w-6 h-6 bg-gray-300 rounded animate-pulse"></div>
-});
+// const Lottie = nextDynamic(() => import("lottie-react"), {
+//   ssr: false,
+//   loading: () => <div className="w-6 h-6 bg-gray-300 rounded animate-pulse"></div>
+// });
 
 // Dynamically import animation data to prevent SSR issues
-const getAnimationData = () => import("../../assets/exportanimation.json");
+//const getAnimationData = () => import("../../assets/exportanimation.json");
 
 export default function Hero() {
   const { theme } = useTheme();
@@ -28,18 +28,18 @@ export default function Hero() {
   const [displayedText, setDisplayedText] = useState("");
 
   // Load animation data on client side
-  useEffect(() => {
-    const loadAnimationData = async () => {
-      try {
-        const data = await getAnimationData();
-        setAnimationData(data.default);
-      } catch (error) {
-        console.error('Failed to load animation data:', error);
-      }
-    };
+  // useEffect(() => {
+  //   const loadAnimationData = async () => {
+  //     try {
+  //       const data = await getAnimationData();
+  //       setAnimationData(data.default);
+  //     } catch (error) {
+  //       console.error('Failed to load animation data:', error);
+  //     }
+  //   };
     
-    loadAnimationData();
-  }, []);
+  //   loadAnimationData();
+  // }, []);
 
   useEffect(() => {
     const fullText = subtitleTexts[currentSubtitleIndex];
@@ -161,20 +161,11 @@ export default function Hero() {
             }
           >
             <div className="">
-              {animationData && (
-                <Lottie
-                  options={{
-                    loop: true,
-                    autoplay: true,
-                    animationData: animationData,
-                    rendererSettings: {
-                      preserveAspectRatio: "xMidYMid slice",
-                    },
-                  }}
-                  height={24}
-                  width={24}
-                />
-              )}
+                <img
+                src="https://img.icons8.com/arcade/64/bard.png"
+                alt="bard"
+                className="w-[24px] h-[24px]"
+              />
             </div>
 
             <h1 className="ml-2 text-white">Start Creating Now</h1>
