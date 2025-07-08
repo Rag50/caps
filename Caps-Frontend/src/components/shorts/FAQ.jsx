@@ -72,7 +72,7 @@ const FAQ = () => {
                 {faqData.map((faq, index) => (
                 <div
                     key={faq.id}
-                    className="px-4 py-2 transition-colors border-b border-faq-border sm:px-6 bg-background hover:bg-faq-background"
+                    className="px-4 py-2 transition-colors border-b rounded-lg border-faq-border sm:px-6 hover:bg-faq-background bg-[#F5F5F5]"
                 >
                     <button
                     className="flex items-center justify-between w-full font-medium text-left transition-colors sm:text-base text-foreground hover:text-faq-accent"

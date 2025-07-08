@@ -1,0 +1,27 @@
+import React from 'react'
+
+const POP = ({promoRef}) => {
+  return (
+    <div ref={promoRef} className="mt-8 bg-[#F5F5F5]">
+            <div className="overflow-hidden text-white shadow-lg rounded-3xl">
+              <Link href="/somerwhere">
+                {/* Large screen image */}
+                <img
+                  src="https://capsaistore.blob.core.windows.net/capsaiassets/i5.png"
+                  alt="Text to subtitle"
+                  className="hidden w-full mt-12 cursor-pointer sm:block"
+                />
+
+                {/* Small screen image */}
+                <img
+                  src="https://capsaistore.blob.core.windows.net/capsaiassets/i6.png"
+                  alt="Text to subtitle"
+                  className="block w-full cursor-pointer sm:hidden"
+                />
+              </Link>
+            </div>
+    </div>
+  )
+}
+
+export default POP

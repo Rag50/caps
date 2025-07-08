@@ -5,6 +5,9 @@ import { Download, X,ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import "@fontsource/playfair-display/600-italic.css";
 import Footer from '../home/Footer';
+import Header from './Header'
+import POP from './POP'
+import HTDS from './HTDS'
 
 
 const Reels = () => {
@@ -16,27 +19,7 @@ const Reels = () => {
   const [isOpen, setIsOpen] = useState(false);
   const formatOptions = ['mp4 (360p)', 'mp4 (720p)', 'mp4 (1080p)'];
   const [format, setFormat] = useState(formatOptions[0]);
-  const steps = [
-  {
-    id: 1,
-    text: "Copy the link of the Instagram Reel you want to save.",
-    image: "https://capsaistore.blob.core.windows.net/capsaiassets/i1.png", // Replace with actual path
-  },
-  {
-    id: 2,
-    text: "Paste the link above",
-    image: "https://capsaistore.blob.core.windows.net/capsaiassets/i2.png",
-  },
-  {
-    id: 3,
-    text: "Click ‘Get Reel' and save it in HD.",
-    image: "https://capsaistore.blob.core.windows.net/capsaiassets/i3.png",
-  },
-];
-
-
-
-  
+    
   const handleSelect = (option) => {
     setFormat(option);
     setIsOpen(false);
@@ -98,51 +81,17 @@ const Reels = () => {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-scree bg-[#F5F5F5]">
       {/* Header */}
-      <div className="px-4 py-10 text-center">
-        <h1
-            className="mb-4 text-5xl md:text-6xl"
-            style={{ fontFamily: 'Anton, sans-serif' }}
-            >
-            Free{" "}
-            <span className="inline-flex items-center gap-2">
-                <span
-                className="inline-block text-transparent bg-clip-text"
-                style={{
-                    backgroundImage:
-                    'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    fontFamily: 'Anton, sans-serif'
-                }}
-                >
-                Instagram
-                </span>
-                <img
-                src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"
-                alt="Reels"
-                className="inline-block align-middle h-14 w-14"
-                />
-            </span>
-            <span className="text-black" style={{ fontFamily: 'Anton, sans-serif' }}> Reels</span>
-        </h1>
-
-        <h2 className="mb-6 text-4xl text-black md:text-5xl" style={{ fontFamily: 'Anton, sans-serif' }}>
-          Video Downloader
-        </h2>
-        <p className="max-w-xl mx-auto text-gray-500 text-md">
-         Download Instagram Reels in high quality <br /> without watermark. 100% Free & Fast.
-        </p>
-      </div>
-
+      <Header/>
+      
       {/* Main Container */}
       <div className="max-w-3xl px-4 pb-16 mx-auto">
         <div className="p-5 bg-white shadow-lg rounded-3xl">
           {!videoData ? (
             <>
               {/* Input Section */}
-              <div className="flex flex-col gap-4 mb-6 md:flex-row">
+              <div className="flex flex-col gap-4 mb-2 md:flex-row">
                 {/* Input Wrapper */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-gray-50">
@@ -268,69 +217,14 @@ const Reels = () => {
         </div>
 
         {/* Ready to Make It Pop Section */}
-        {showPromo && (
-          <div ref={promoRef} className="mt-8">
-            <div className="overflow-hidden text-white shadow-lg rounded-3xl">
-              <Link href="/somerwhere">
-                {/* Large screen image */}
-                <img
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/i5.png"
-                  alt="Text to subtitle"
-                  className="hidden w-full mt-12 cursor-pointer sm:block"
-                />
-
-                {/* Small screen image */}
-                <img
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/i6.png"
-                  alt="Text to subtitle"
-                  className="block w-full cursor-pointer sm:hidden"
-                />
-              </Link>
-            </div>
-          </div>
-        )}
+        {showPromo && <POP promoRef={promoRef} /> }
+        
       </div>
+      
       {/* How to Download Section */}
-      <div className="py-5 bg-white">
-        <div className="max-w-6xl px-4 mx-auto">
-          <div className="mb-12 text-center">
-            <h2 className="mb-2 text-4xl" style={{ fontFamily: 'Anton, sans-serif' }}>
-              How to Save <span style={{
-                    backgroundImage:
-                    'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    fontFamily: 'Anton, sans-serif'
-                    }}>Instagram</span> Reels
-            </h2>
-            <p className="text-4xl font-semibold text-transparent bg-clip-text" style={{ fontFamily: 'Playfair Display, sans-serif', backgroundImage: 'linear-gradient(91.12deg, #D100D5 32.8%, #FF9820 54.02%, #FF371E 76.11%)', }}>
-              in 3 steps
-            </p>
-          </div>
-          <div
-            className="px-4 py-12 lg:px-16"
-          >
-            <div className="flex flex-col items-stretch justify-between gap-8 lg:flex-row">
-              {steps.map((step) => (
-                <div
-                  key={step.id}
-                  className="flex-1 p-6 shadow-xl rounded-3xl bg-opacity-60 backdrop-blur-xl" style={{
-              background: 'linear-gradient(123.98deg, #FFF5FF 4.25%, #E8F4FF 49.4%, #FFE7E9 100.03%)',
-            }}
-                >
-                  <h2 className="mb-4 text-3xl font-black text-black">{step.id}</h2>
-                  <p className="mb-6 text-lg font-black text-black">{step.text}</p>
-                  <img
-                    src={step.image}
-                    alt={`Step ${step.id}`}
-                    className="w-full rounded-xl"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+      <HTDS/>
+      
+      
       <Footer/>
     </div>
   )
