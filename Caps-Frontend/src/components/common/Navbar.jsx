@@ -4,23 +4,21 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useContext, useEffect, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
-import { RxCross1 } from "./Icons";
 import Button from "./Button";
 import logo from "../../assets/logo.svg";
 import logoDark from "../../assets/logo-dark.svg";
-import logo1 from "../../assets/logo1.png";
-import logoutArrow from "../../assets/icon/logoutArrow.png";
 import { IoMenu } from "../common/Icons";
 import { sidebarContext } from "../../app/layout";
 import Link from "next/link";
-import { useSession } from "next-auth/react";
-import videoIcon from "../../assets/video/video-icon.png";
 import arrow from "../../assets/icon/logoutArrow.png";
 import { deleteCookie } from "../../utils/cookieUtil";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import { styled } from "@mui/system";
 import useUserData from "@/hooks/useUserData";
-import { useTheme } from "next-themes";
+import { useTheme } from '../../context/ThemeContext';
+import ThemeToggle from '../../components/ui/ThemeToggle'
+
+
 import {
   signInWithPopup,
   signOut,
@@ -34,9 +32,9 @@ import MobileNavbar from "./MobileNavbar";
 const auth = getAuth(app);
 
 export default function Navbar() {
-  const { theme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
+  const { theme, toggleTheme } = useTheme();
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -153,7 +151,7 @@ export default function Navbar() {
             />
           </Link>
           <div className="hidden md:flex md:gap-10 md:items-center">
-            <Link href="/pricing" className=" dark:text-[#EDEDED]">
+            <Link href="/pricing" className="dark:font-black dark:text-black">
               Pricing
             </Link>
             {loggedIn ? (
@@ -321,19 +319,25 @@ export default function Navbar() {
                 <div className="relative inline-block text-left">
                   <button
                     onClick={() => setIsOpen(!isOpen)}
-                    className="dark:text-[#EDEDED] font-medium px-4 py-2 rounded-md"
+                    className="px-4 py-2 rounded-md dark:font-black dark:text-black"
                   >
                     Free Tools  ▾
                   </button>
 
                   {isOpen && (
-                    <div className="absolute -left-12 top-9 z-10 mt-2 w-56 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
+                    <div className="absolute -left-12 top-9 z-10 mt-2 w-60 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
                       <div className="">
                         <button
                           onClick={() => handleSelect('/youtube-short-downloader')}
                           className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
                           YouTube Shorts Downloader
+                        </button>
+                        <button
+                          onClick={() => handleSelect('/youtube-thumbnail-downloader')}
+                          className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          YouTube Thumbnail Downloader
                         </button>
                         {/* Add more tools here as needed */}
                       </div>
@@ -352,6 +356,7 @@ export default function Navbar() {
                   >
                     {" "}
                   </Button>
+                  
                   {/* <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
                     <button
                       className={`p-1 rounded-full  ${

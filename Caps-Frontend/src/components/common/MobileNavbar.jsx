@@ -163,6 +163,12 @@ const MobileNavbar = ({
                 >
                   YouTube Shorts Downloader
                 </button>
+                <button
+                  onClick={() => handleNavigate('/youtube-thumbnail-downloader')}
+                  className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  YouTube Thumbnail Downloader
+                </button>
                 {/* Add more free tools here */}
               </div>
             </div>
