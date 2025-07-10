@@ -10,6 +10,7 @@ import { app } from '../../../utils/firebaseConfig';
 // routing errors
 const db = getFirestore(app);
 
+
 function DodoPaymentContent() {
   const searchParams = useSearchParams();
   const router = useRouter();

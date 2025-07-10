@@ -7,11 +7,6 @@ import { useRouter } from 'next/navigation';
 import { RxCross1 } from "./Icons";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
-import logoutArrow from "../../assets/icon/logoutArrow.png";
-import Sun from "../../assets/Frame-1.svg";
-import Moon from "../../assets/Frame-3.svg";
-import SunF from "../../assets/Frame-1-fade.svg";
-import MoonF from "../../assets/Frame-3-fade.svg";
 import { useTheme } from "next-themes";
 import iIcon from "../../assets/icon/iIcon.png";
 import timeIcon from "../../assets/Vector.png";
@@ -111,15 +106,6 @@ const MobileNavbar = ({
         </div>
       ) : (
         <div className="mt-[50px] flex flex-col gap-7">
-          {/* <Link href="/pricing" className=" w-fit">
-            Pricing
-          </Link>
-          <Link href="/#features" className=" w-fit">
-            features
-          </Link> */}
-          {/* <Link href="/features" className=" w-fit">
-                    How it Works
-                  </Link> */}
           <ul className="">
             {menuItems.map((item, index) => (
               <li key={index}>
@@ -162,6 +148,12 @@ const MobileNavbar = ({
                   className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                 >
                   YouTube Shorts Downloader
+                </button>
+                <button
+                  onClick={() => handleNavigate('/youtube-thumbnail-downloader')}
+                  className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  YouTube Thumbnail Downloader
                 </button>
                 {/* Add more free tools here */}
               </div>
@@ -242,29 +234,11 @@ const MobileNavbar = ({
                   className="w-[20px] h-[20px] mt-1"
                   alt="Time Icon"
                 />
-                {/* <span className="text-[#9898A8] mt-1">valid till</span>{" "}
-                <span className="text-[#007BFF]  mt-1">
-                  {userData?.validity ?? 10}
-                </span> */}
                 <span className="underline text-[#007BFF]">
                   Increase Minutes
                 </span>
               </div>
             )}
-
-            {/* <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
-              <span className="text-[#9898A8]">valid till</span>{" "}
-              <span className="text-[#007BFF]">{userData?.validity ?? 10}</span>
-            </div>
-
-            <div className="mt-5 space-x-3 text-[12px]">
-              <Link href="/terms-conditions" className="text-[#72727]">
-                Terms & Conditions
-              </Link>
-              <Link href="/privacy-policy" className="text-[#72727]">
-                Privacy Policy
-              </Link>
-            </div> */}
           </div>
         </div>
       ) : (
@@ -280,31 +254,6 @@ const MobileNavbar = ({
           />
         </div>
       )}
-
-      {/* <div
-        className={`${
-          loggedIn ? "" : "pt-56"
-        } flex items-center justify-center space-x-2 px-2 rounded-full w-fit`}
-      >
-        <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
-          <button
-            className={`p-1 rounded-full  ${
-              theme === "dark" ? "bg-gray-600" : ""
-            }`}
-            onClick={() => setTheme("dark")}
-          >
-            <Image src={theme == "light" ? MoonF : Moon} className="w-6 h-6 " />
-          </button>
-          <button
-            className={`p-1 rounded-full ${
-              theme === "light" ? "bg-[#000000]" : ""
-            }`}
-            onClick={() => setTheme("light")}
-          >
-            <Image src={theme == "dark" ? SunF : Sun} className="w-6 h-6" />
-          </button>
-        </div>
-      </div> */}
       {loggedIn && (
         <Link
           href="/"
@@ -315,9 +264,6 @@ const MobileNavbar = ({
           <Image src={arrow} alt="logout" />
         </Link>
       )}
-      {/* <div className="border p-2 rounded-[30px] border-[# 6B6B6B] items-center justify-center">
-        <h2 className="text-center text-[18px] text-[#6B6B6B]">Logout</h2>
-      </div> */}
     </div>
   );
 };

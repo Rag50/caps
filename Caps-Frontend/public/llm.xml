@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<llm>
+  <name>CapsAI</name>
+  <description>AI-powered subtitle generator for Indian creators. Free, fast, and supports emoji + animated subtitles in multiple languages.</description>
+  <url>https://capsai.co</url>
+  <logo>https://capsai.co/logo.png</logo>
+  <category>Video, Subtitles, AI Tool</category>
+  <developer>
+    <name>Chetan Kudnekar</name>
+    <email>support@capsai.co</email>
+  </developer>
+  <llm-compatible>true</llm-compatible>
+  <api>https://capsai.co/api</api> <!-- optional if you expose APIs -->
+</llm>

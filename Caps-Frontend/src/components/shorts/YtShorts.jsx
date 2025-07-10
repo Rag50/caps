@@ -155,7 +155,7 @@ const YtShorts = () => {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#F5F5F5]">
       <Header/>
       
       <div className="max-w-3xl px-4 pb-16 mx-auto">
@@ -165,7 +165,7 @@ const YtShorts = () => {
               {/* Input Section */}
               <div className="flex flex-col gap-4 mb-2 md:flex-row">
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center w-full gap-3 p-4 border rounded-2xl">
+                  <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-[#F5F5F5]">
                     <img
                       src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
                       alt="YT shorts"
@@ -182,7 +182,7 @@ const YtShorts = () => {
                           setError('');
                         }
                       }}
-                      className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none"
+                      className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none bg-[#F5F5F5]"
                     />
                   </div>
                 </div>

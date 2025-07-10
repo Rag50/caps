@@ -22,7 +22,7 @@ const HTDS = () => {
 
   return (
     
-    <div className="py-5 bg-white">
+    <div className="py-5 bg-[#F5F5F5]">
         <div className="max-w-6xl px-4 mx-auto">
           <div className="mb-12 text-center">
             <h2 className="mb-2 text-4xl" style={{ fontFamily: 'Anton, sans-serif' }}>

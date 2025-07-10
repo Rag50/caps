@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const PromotionalBannerBlog = () => {
   return (
-    <div className="w-full max-w-md mx-auto rounded-[20px] overflow-hidden shadow-md bg-[#007bff] sm:h-[70vh]">
+    <div className="w-full max-w-md mx-auto rounded-[20px] overflow-hidden sm:h-[70vh]">
       <Link href="/upload-video" className="block w-full">
         
         {/* Image for small screens (shown below `sm`) */}

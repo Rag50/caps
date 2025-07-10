@@ -1,0 +1,82 @@
+import React from 'react'
+
+const HTDS = () => {
+    const steps = [
+        {
+            id: 1,
+            text: "Copy the URL of any YouTube Shorts video.",
+            image: "https://capsaistore.blob.core.windows.net/capsaiassets/g1.png",
+        },
+        {
+            id: 2,
+            text: "Paste it in the input field above.",
+            image: "https://capsaistore.blob.core.windows.net/capsaiassets/g2.png",
+        },
+        {
+            id: 3,
+            text: "Click Get Video and get the MP4 file instantly.",
+            image: "https://capsaistore.blob.core.windows.net/capsaiassets/g3.png",
+        },
+    ];
+
+    return (
+        <div className="py-5 bg-[#F5F5F5] dark:bg-[#0D0D0D]">
+            <div className="max-w-6xl px-4 mx-auto">
+                <div className="mb-12 text-center">
+                    <h2
+                        className="mb-2 text-4xl text-black dark:text-gray-300"
+                        style={{ fontFamily: 'Anton, sans-serif' }}
+                    >
+                        How to Download{' '}
+                        <span
+                            className="text-red-500 dark:text-red-700"
+                            style={{ fontFamily: 'Anton, sans-serif' }}
+                        >
+                            YouTube
+                        </span>{' '}
+                        Thumbnail
+                    </h2>
+                    <p
+                        className="text-4xl font-semibold text-transparent bg-clip-text"
+                        style={{
+                            fontFamily: 'Playfair Display, sans-serif',
+                            backgroundImage:
+                                'linear-gradient(91.12deg, #D100D5 32.8%, #FF9820 54.02%, #FF371E 76.11%)',
+                        }}
+                    >
+                        in 3 steps
+                    </p>
+                </div>
+
+                <div className="px-4 py-12 lg:px-16">
+                    <div className="flex flex-col items-stretch justify-between gap-8 lg:flex-row">
+                        {steps.map((step) => (
+                            <div
+                                key={step.id}
+                                className="flex-1 p-6 shadow-xl rounded-3xl bg-opacity-60 backdrop-blur-xl dark:shadow-none"
+                                style={{
+                                    background:
+                                        'linear-gradient(123.98deg, #FFF5FF 4.25%, #E8F4FF 49.4%, #FFE7E9 100.03%)',
+                                }}
+                            >
+                                <h2 className="mb-4 text-3xl font-black text-black dark:text-black">
+                                    {step.id}
+                                </h2>
+                                <p className="mb-6 text-lg font-black text-black dark:text-gray-400">
+                                    {step.text}
+                                </p>
+                                <img
+                                    src={step.image}
+                                    alt={`Step ${step.id}`}
+                                    className="w-full rounded-xl"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default HTDS;

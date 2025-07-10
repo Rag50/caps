@@ -6,7 +6,6 @@ import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import Footer from "../../../components/home/Footer";
 import PromotionalBannerBlog from "../../../components/blogs/promotionalBannerBlog";
-import AdDialog from "../../../components/blogs/adDialog";
 
 export async function generateMetadata({ params }) {
   const { slug } = params;
@@ -16,8 +15,15 @@ export async function generateMetadata({ params }) {
   );
 
   const imageUrl = urlFor(blog.titleImage).url();
+
+  const plainTextDescription = blog.body
+  ?.map(block => block?.children?.map(child => child?.text).join(" "))
+  ?.join(" ")
+  ?.slice(0, 160) || "Read this blog on CapsAI";
+
+  
   return {
-    title: { absolute: blog.title },
+    title: blog.title,
     description: blog.body[0]?.children[0]?.text ?? '',
     alternates: {
       canonical: `https://capsai.co/blog/${slug}`,
@@ -66,10 +72,10 @@ export async function generateMetadata({ params }) {
         dateModified: blog.publishedAt, // Assuming no modification date stored, using published date
         author: {
           "@type": "Person", // Or Organization if author is a company
-          name: blog.title || "Caps Ai", // Use blog author or a default name
+          name: blog.author || "Caps Ai", // Use blog author or a default name
           // Optionally add url or other properties if available in Sanity
         },
-        description: blog.body[0]?.children[0]?.text || "Blog post description",
+        description: plainTextDescription,
       },
     ],
   };
