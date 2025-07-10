@@ -1,9 +1,16 @@
-# *
 User-agent: *
-Allow: /
+Disallow: /dashboard
+Disallow: /dodo/
+Disallow: /privacy-policy
+Disallow: /forgot-password
+Disallow: /onboarding/
+Disallow: /test-ui
+Disallow: /update-password
+Disallow: /verify-email
+Disallow: /workspace/
+Disallow: /favicon.ico
+Disallow: /robots.txt
+Disallow: /sitemap.xml
 
-# Host
 Host: https://capsai.co
-
-# Sitemaps
 Sitemap: https://capsai.co/sitemap.xml

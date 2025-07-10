@@ -1,6 +1,14 @@
 import Project from "../../../components/workspace/project";
 export const dynamic = 'force-dynamic';
 
+export const metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+
 
 const page = () => {
   return (

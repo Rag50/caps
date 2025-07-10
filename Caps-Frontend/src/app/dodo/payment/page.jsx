@@ -10,6 +10,14 @@ import { app } from '../../../utils/firebaseConfig';
 
 const db = getFirestore(app);
 
+export const metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+
 function DodoPaymentContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
