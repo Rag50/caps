@@ -31,7 +31,7 @@ export const metadata = {
       "Download YouTube thumbnails in HD for free. Use our fast and secure thumbnail downloader to grab YouTube video thumbnails instantly.",
     images: [
       {
-        url: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png",
+        url: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/thumbnail.png",
       },
     ],
     url: "https://capsai.co/youtube-thumbnails-downloader",
