@@ -20,7 +20,7 @@ const YtShorts = () => {
   // const [isOpen, setIsOpen] = useState(false);
   // const formatOptions = ['mp4 (360p)', 'mp4 (720p)', 'mp4 (1080p)'];
   // const [format, setFormat] = useState(formatOptions[0]);
-  const [isFetching, setIsFetching] = useState(false);
+  const [isFetching, setIsFetching] = useState(false); 
   // const [fetchStatus, setFetchStatus] = useState(''); // For more detailed loading text
 
   // --- NEW: Effect for cleaning up blob URL ---

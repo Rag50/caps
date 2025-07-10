@@ -7,7 +7,7 @@ import useUserData from '@/hooks/useUserData';
 import { sidebarContext } from '@/app/layout';
 import { collection, doc, getDocs, getFirestore, query, updateDoc, where } from 'firebase/firestore';
 import { app } from '../../../utils/firebaseConfig';
-
+// routing errors
 const db = getFirestore(app);
 
 
