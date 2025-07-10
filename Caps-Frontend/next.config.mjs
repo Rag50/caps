@@ -3,16 +3,13 @@
 const serverConfigs = {
   apiUrl: `http://localhost:3001`,
 };
-const nextConfig = {
+
+const baseConfig = {
   distDir: process.env.BUILD_DIR || ".next",
   serverRuntimeConfig: {
-    // Will only be available on the server-side
-    // https://nextjs.org/docs/api-reference/next.config.js/runtime-configuration
     apiUrl: serverConfigs.apiUrl,
   },
-  // reactStrictMode: true, // Will cause double rendering evreytime in dev mode. see more here: https://github.com/react-bootstrap/react-bootstrap/issues/6084#issuecomment-938898791
   compiler: {},
-
   experimental: {
     proxyTimeout: 100000 * 120,
   },
@@ -25,11 +22,10 @@ const nextConfig = {
       {
         source: "/api/auth/:path*",
         destination: `/auth/:path*`,
-        // Redirect next auth to auth path in app directory
       },
       {
         source: "/api/:path*",
-        destination: `${serverConfigs.apiUrl}/api/:path*`, // Redirect all the API requests to API server
+        destination: `${serverConfigs.apiUrl}/api/:path*`,
       },
     ];
   },
@@ -55,4 +51,11 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+// 👇 Dynamic import for CommonJS bundle analyzer
+const withBundleAnalyzer = (await import('@next/bundle-analyzer')).default({
+  enabled: process.env.ANALYZE === 'true',
+  openAnalyzer: false, // or false to prevent auto-open
+});
+
+// Export the wrapped config
+export default withBundleAnalyzer(baseConfig);

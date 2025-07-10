@@ -2,13 +2,12 @@ import client from "../sanity";
 
 export default async function sitemap() {
   const query = `*[_type == "post" && defined(slug.current) && defined(publishedAt)] | order(publishedAt desc)[0...1000] {
-    _id,
     slug,
     publishedAt
   }`;
   
   const blogs = await client.fetch(query);
-  const query2 = `*[_type == "Fetures"]{_id, title, slug, publishedAt, Language}`;
+  const query2 = `*[_type == "Features"]{publishedAt, Language}`;
   const post = await client.fetch(query2);
 
   const blogUrls = blogs.map((blog) => {

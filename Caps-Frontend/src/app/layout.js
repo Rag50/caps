@@ -2,21 +2,23 @@
 
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { SessionProvider, useSession } from "next-auth/react";
+import { SessionProvider } from "next-auth/react";
 import Navbar from "../components/common/Navbar";
-import { createContext, useCallback, useEffect, useState } from "react";
+import { createContext, useCallback, useEffect, useState,useMemo } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
 import { app } from "../utils/firebaseConfig";
 import { Toaster } from "react-hot-toast";
 import { deleteCookie } from "../utils/cookieUtil";
 import useUserData from "@/hooks/useUserData";
-import { ThemeProvider } from "next-themes";
 import SidebarMenu from "../components/common/SidebarMenu";
 import { useTheme } from "next-themes";
+import Script from 'next/script';
 import { isMobile } from "react-device-detect";
 import { VideoProvider } from "../context/videoContext";
 import { ExportProvider } from "../context/exportContext";
+import { ThemeProvider } from '../context/ThemeContext';
+
 const inter = Inter({ subsets: ["latin"] });
 
 const metadata = {
@@ -38,22 +40,7 @@ export const sidebarContext = createContext();
 const auth = getAuth(app);
 
 export default function RootLayout({ children, pageProps }) {
-  const { theme, systemTheme, setTheme } = useTheme();
-
-  const [refresh, setRefresh] = useState(0);
-  useEffect(() => {
-    setRefresh((prev) => prev + 1);
-  }, [theme]);
-
-  useEffect(() => {
-    const hour = new Date().getHours();
-    const preferredTheme =
-      systemTheme || (hour >= 19 || hour <= 6 ? "dark" : "light");
-
-    if (theme !== preferredTheme) {
-      setTheme(preferredTheme);
-    }
-  }, [systemTheme, theme, setTheme]);
+  const { theme } = useTheme();
 
   useEffect(() => {
     if (theme) {
@@ -61,6 +48,8 @@ export default function RootLayout({ children, pageProps }) {
       document.documentElement.classList.add(theme);
     }
   }, [theme]);
+
+  
   const [open, setOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState();
   const [user, setUser] = useState(null);
@@ -68,23 +57,8 @@ export default function RootLayout({ children, pageProps }) {
 
   const pathname = usePathname();
   const router = useRouter();
-  const auth = getAuth(app);
-  const { userData, loading, error } = useUserData(user?.uid);
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setLoggedIn(true);
-        // console.log("email-user", user);
-        setUser(user);
-      } else {
-        setLoggedIn(false);
-        setUser(null);
-      }
-      setVideo(sessionStorage.getItem("video") || "");
-    });
+  const { userData } = useUserData(user?.uid);
 
-    return () => unsubscribe();
-  }, []);
 
   useEffect(() => {
     setVideo(sessionStorage.getItem("video") || "");
@@ -94,68 +68,58 @@ export default function RootLayout({ children, pageProps }) {
     setOpen(false);
   }, [pathname]);
 
-  const [anchor, setAnchor] = useState(null);
-
   const handleLogout = useCallback(() => {
     deleteCookie("accessToken");
     signOut(auth);
   }, []);
-  const calculateWidth = (videomins) => {
-    if (videomins === 0) return 0;
-    if (videomins <= 1) return 33 * videomins;
-    if (videomins <= 2) return 33 + 33 * (videomins - 1);
-    return 66 + 34 * (videomins - 2);
-  };
-
-  const getBarStyle = (videomins) => {
-    const backgroundColor =
-      videomins <= 2
-        ? videomins <= 1
-          ? "bg-red-500"
-          : "bg-[#00BE13]"
-        : "bg-[#00BE13]";
-    const width = calculateWidth(videomins);
-    return { backgroundColor, width: `${width}%` };
-  };
+  
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
+      const currentHost = window.location.hostname;
+      const isCapsaiCo = currentHost === "capsai.co";
+      const isAppCapsaiCo = currentHost === "app.capsai.co";
+
       if (user) {
         setLoggedIn(true);
         setUser(user);
 
-        // Check if the user has already been redirected
         const redirected = sessionStorage.getItem("redirected");
+        const storedVideo = sessionStorage.getItem("video");
+        if (storedVideo) setVideo(storedVideo);
 
+        // 🚀 Redirect only from homepage if not already redirected
         if (!redirected && pathname === "/") {
           sessionStorage.setItem("redirected", "true");
           router.push("/workspace/projects");
         }
+
+        // 🚀 Host-based redirect logic
+        const targetPath = isMobile ? "/projects" : "/workspace/projects";
+        if (isCapsaiCo || isAppCapsaiCo) {
+          router.push(`https://capsai.co${targetPath}`);
+          // 💡 Comment out localhost in production:
+          // router.push(`http://localhost:3004${targetPath}`);
+        }
+
       } else {
         setLoggedIn(false);
         setUser(null);
-        sessionStorage.removeItem("redirected"); // Clear redirection status on logout
+        sessionStorage.removeItem("redirected");
+
+        if (isAppCapsaiCo) {
+          // 🔄 Send back to main site
+          router.push("https://capsai.co");
+          // router.push("http://localhost:3004");
+        }
       }
     });
 
     return () => unsubscribe();
   }, [pathname, router]);
 
-  useEffect(() => {
-    const currentHost = window.location.hostname;
-    const isCapsaiCo = currentHost === "capsai.co";
-    const isAppCapsaiCo = currentHost === "app.capsai.co";
 
-    if (loggedIn) {
-      const targetPath = isMobile ? "/projects" : "/workspace/projects";
-      router.push(`https://capsai.co${targetPath}`);
-      router.push(`http://localhost:3004${targetPath}`);
-    } else if (!loggedIn && isAppCapsaiCo) {
-      router.push("http://localhost:3004");
-      router.push("https://capsai.co");
-    }
-  }, []);
 
-  const hideNavbarRoutes = [
+  const hideNavbarRoutes = useMemo(() => [
     "/projects",
     "/workspace",
     "/edit-video",
@@ -168,22 +132,19 @@ export default function RootLayout({ children, pageProps }) {
     "/workspace/dashboard",
     "/workspace/referEarn",
     "/workspace/p",
-  ]; // Updated to /projects
-  // console.log("router.pathname", pathname);
+  ], []);
+  
   const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
-  // Add this state/function for export handling
-  const [handleExportFunction, setHandleExportFunction] = useState(null);
-
+  
   return (
     <html lang="en">
       <head>
         <link
-          href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel&family=Luckiest+Guy&family=Montserrat:wght@900&family=Rubik+One&family=Rubik+Glitch&family=SF+Pro+Display&family=Work+Sans:wght@500&family=Chewy&family=Monoton&family=Aboreto&family=Noto+Color+Emoji&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Shojumaru&family=Zilla+Slab+Highlight:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;700&family=Gilroy:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
-
-        <script
-          type="text/javascript"
+        <Script
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
             (function(c,l,a,r,i,t,y){
@@ -194,24 +155,23 @@ export default function RootLayout({ children, pageProps }) {
           `,
           }}
         />
-        <script
-          async
+        <Script
+          strategy="lazyOnload"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039378945132607"
-          crossorigin="anonymous"
-        ></script>
+          crossOrigin="anonymous"
+        />
         <title>CapsAI</title>
         <meta name="description" content={metadata.description} />
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body
         className={`${inter.className} min-h-screen dark:bg-[#121214]`}
-        key={refresh}
       >
         <div className="animation-container"></div>
         {/* <ExportProvider> */}
         <ExportProvider>
           <VideoProvider>
-            <ThemeProvider attribute="class" defaultTheme="light">
+            <ThemeProvider>
               <SessionProvider session={pageProps?.session}>
                 <sidebarContext.Provider
                   value={{
