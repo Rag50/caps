@@ -34,7 +34,7 @@ export const metadata = {
         url: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/thumbnail.png",
       },
     ],
-    url: "https://capsai.co/youtube-thumbnails-downloader",
+    url: "https://capsai.co/youtube-thumbnail-downloader",
   },
   twitter: {
     card: "summary_large_image",
