@@ -16,7 +16,7 @@ import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import { styled } from "@mui/system";
 import useUserData from "@/hooks/useUserData";
 import { useTheme } from '../../context/ThemeContext';
-import ThemeToggle from '../../components/ui/ThemeToggle'
+// import ThemeToggle from '../../components/ui/ThemeToggle'
 
 
 import {
@@ -357,6 +357,9 @@ export default function Navbar() {
                     {" "}
                   </Button>
                   
+                  {/* <ThemeToggle/> */}
+
+                  
                   {/* <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
                     <button
                       className={`p-1 rounded-full  ${
@@ -365,7 +368,7 @@ export default function Navbar() {
                       onClick={() => setTheme("dark")}
                     >
                       <Image
-                        src={theme == "light" ? MoonF : Moon}
+                        src={theme == "light" ? MoonF : Moon} 
                         className="w-6 h-6 "
                       />
                     </button>
