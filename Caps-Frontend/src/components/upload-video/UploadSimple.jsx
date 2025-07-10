@@ -25,7 +25,7 @@ const UploadSimple = () => {
   const [showProgressDialog, setShowProgressDialog] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
   const [srt, setSrt] = useState();
-  const [selectedLanguage, setselectedLanguage] = useState("Hinglish");
+  const [selectedLanguage, setselectedLanguage] = useState("");
   const [keys3, setKeys3] = useState(null);
   const [showUploadError, setShowUploadError] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);

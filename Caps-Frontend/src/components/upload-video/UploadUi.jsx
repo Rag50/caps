@@ -2,8 +2,8 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Button from "../common/Button";
-import { isMobile } from "react-device-detect";
 import LottieAnimation from "../common/LottieAnimation";
+import { MdErrorOutline } from "react-icons/md";
 import loader from "../../assets/loader.gif";
 import loaderDark from "../../assets/loader-dark.gif";
 import Link from "next/link";
@@ -53,6 +53,7 @@ const UplooadUi = ({
   const [styleoption, setstyleoption] = useState(optionSubtitle[0]);
   const [isLimitExceeded, setIsLimitExceeded] = useState(false);
   const [showLanguage, setShowLanguage] = useState(false);
+  const [languageError, setLanguageError] = useState(""); // new for error handling
   const [isDragOver,setIsDragOver]=useState(false);
 
   const handleFileClick = () => {
@@ -60,6 +61,22 @@ const UplooadUi = ({
       window.location.href = "/login"; // Adjust the URL based on your routing setup
       // toast.error('You must be logged in to upload a video.');
       return;
+    }
+  };
+
+  const handleContinue = () => {
+    if (!selectedLanguage) {
+      setLanguageError("Please select a language before continuing");
+      return false; // ⛔ invalid
+    }
+
+    setLanguageError(""); // ✅ valid
+    return true;
+  };
+
+  const onProceedClick = () => {
+    if (handleContinue()) {
+      confirmUpload(); // only runs if language is selected
     }
   };
 
@@ -276,52 +293,56 @@ const UplooadUi = ({
               className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
               onClick={() => setShowLanguage(!showLanguage)}
             >
-              <div className="flex items-center gap-2 p-2 font-bold ">
-                {language.find((lang) => lang.value === selectedLanguage)
-                  ?.img && (
-                  <Image
-                    src={
-                      language.find((lang) => lang.value === selectedLanguage)
-                        .img
-                    }
-                    className="w-6 h-6"
-                    alt={selectedLanguage}
-                  />
+              <div className="flex items-center gap-2 p-2 font-bold">
+                {selectedLanguage &&
+                  language.find((lang) => lang.value === selectedLanguage)?.img && (
+                    <Image
+                      src={language.find((lang) => lang.value === selectedLanguage).img}
+                      className="w-6 h-6"
+                      alt={selectedLanguage}
+                    />
+                  )}
+                {selectedLanguage &&
+                  language.find((lang) => lang.value === selectedLanguage)?.lottie && (
+                    <Lottie
+                      options={{ loop: true, autoplay: true, animationData }}
+                      height={24}
+                      width={24}
+                      className="w-6 h-6"
+                    />
+                  )}
+                {selectedLanguage ? (
+                  language.find((lang) => lang.value === selectedLanguage)?.label
+                ) : (
+                  <span className="text-gray-400">Select</span>
                 )}
-                {language.find((lang) => lang.value === selectedLanguage)
-                  ?.lottie && (
-                  <Lottie
-                    options={{ loop: true, autoplay: true, animationData }}
-                    height={24}
-                    width={24}
-                    className="w-6 h-6"
-                  />
-                )}
-                {
-                  language.find((lang) => lang.value === selectedLanguage)
-                    ?.label
-                }
               </div>
+
               <div className="p-2 bg-white rounded-lg">
-              <IoIosArrowDown
-                style={{
-                  transform: showLanguage ? "rotate(180deg)" : "rotate(0deg)",
-                  transition: "transform 0.3s",
-                }}
-               
-              /></div>
+                <IoIosArrowDown
+                  style={{
+                    transform: showLanguage ? "rotate(180deg)" : "rotate(0deg)",
+                    transition: "transform 0.3s",
+                  }}
+                />
+              </div>
+
               {showLanguage && (
-                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] scrollbar-hidden overflow-y-auto">
+                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] scrollbar-hidden overflow-y-auto z-50">
                   {language.map((lang) => (
                     <div
                       key={lang.value}
-                      onClick={() => setselectedLanguage(lang.value)}
+                      onClick={() => {
+                        setselectedLanguage(lang.value);
+                        setLanguageError(""); // clear error on valid selection
+                        setShowLanguage(false);
+                      }}
                       className={`font-bold flex items-center gap-2 p-2 bg-[#F0F0F0] rounded-[10px]
-                          ${
-                            lang.value === selectedLanguage
-                              ? "border-2 border-black"
-                              : "border border-[#F7F7F7]"
-                          }`}
+                        ${
+                          lang.value === selectedLanguage
+                            ? "border-2 border-black"
+                            : "border border-[#F7F7F7]"
+                        }`}
                     >
                       {lang.lottie && (
                         <div className="w-6 h-6">
@@ -338,19 +359,23 @@ const UplooadUi = ({
                         </div>
                       )}
                       {lang.img && (
-                        <Image
-                          src={lang.img}
-                          className="w-6 h-6"
-                          alt={lang.label}
-                        />
+                        <Image src={lang.img} className="w-6 h-6" alt={lang.label} />
                       )}
-
                       {lang.label}
                     </div>
                   ))}
                 </div>
               )}
             </div>
+
+            {/* 👇 Error below dropdown */}
+            {languageError && (
+              <div className="flex items-center gap-2 mt-2 text-sm font-semibold text-red-600">
+                <MdErrorOutline className="text-lg" />
+                <span>{languageError}</span>
+              </div>
+            )}
+
 
             <h1 className="font-bold">Subtitle length</h1>
             <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
@@ -386,7 +411,7 @@ const UplooadUi = ({
             </div> */}
             <Button
               name={"Proceed"}
-              onClick={confirmUpload}
+              onClick={onProceedClick}
               wfull={true}
               buttonColor={
                 theme === "dark"
