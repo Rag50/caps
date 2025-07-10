@@ -6,8 +6,8 @@ const ThemeContext = createContext(undefined);
 
 export const ThemeProvider = ({ children }) => {
   const getInitialTheme = () => {
-    if (typeof window === 'undefined') return 'system';
-    return localStorage.getItem('theme') || 'system';
+    if (typeof window === 'undefined') return 'light';
+    return localStorage.getItem('theme') || 'light';
   };
 
   const [themeState, setThemeState] = useState(getInitialTheme);
@@ -16,30 +16,13 @@ export const ThemeProvider = ({ children }) => {
     if (typeof window === 'undefined') return;
 
     const root = document.documentElement;
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const getEffectiveTheme = () =>
-      themeState === 'system'
-        ? mediaQuery.matches
-          ? 'dark'
-          : 'light'
-        : themeState;
 
     const applyTheme = () => {
       root.classList.remove('light', 'dark');
-      root.classList.add(getEffectiveTheme());
+      root.classList.add(themeState);
     };
 
     applyTheme(); // Initial run
-
-    // If system is selected, listen for changes
-    if (themeState === 'system') {
-      mediaQuery.addEventListener('change', applyTheme);
-    }
-
-    return () => {
-      mediaQuery.removeEventListener('change', applyTheme);
-    };
   }, [themeState]);
 
   const value = {
@@ -51,19 +34,17 @@ export const ThemeProvider = ({ children }) => {
     },
 
     toggleTheme: () => {
-      const isDark =
-        themeState === 'dark' ||
-        (themeState === 'system' &&
-          typeof window !== 'undefined' &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-      const newTheme = isDark ? 'light' : 'dark';
+      const newTheme = themeState === 'dark' ? 'light' : 'dark';
       localStorage.setItem('theme', newTheme);
       setThemeState(newTheme);
     },
   };
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={value}>
+      {children}
+    </ThemeContext.Provider>
+  );
 };
 
 export const useTheme = () => {

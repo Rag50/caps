@@ -1,130 +1,117 @@
-// page.js
-
 "use client";
+import dynamic from "next/dynamic";
+// const Hero = dynamic(() => import("../components/home/Hero"), { ssr: false });
+// const ImageList = dynamic(() => import("../components/home/ImageList"), { ssr: false });
+const LogoListOfCompanys = dynamic(() => import("../components/home/CustoemrLogosSection"), { ssr: false });
+const CardSection1 = dynamic(() => import("../components/home/CardSection1"), { ssr: false });
+const CardSection2 = dynamic(() => import("../components/home/CardSection2"), { ssr: false });
+const CardSection3 = dynamic(() => import("../components/home/CardSection3"), { ssr: false });
+const HowitworksSection = dynamic(() => import("../components/home/HowitworksSection"), { ssr: false });
+const Review = dynamic(() => import("../components/home/reviews"), { ssr: false });
+const CTAfooter = dynamic(() => import("@/components/home/CTAfooter"), { ssr: false });
+const Footer = dynamic(() => import("../components/home/Footer"), { ssr: false });
 
 import { useEffect, useState } from "react";
-import nextDynamic from "next/dynamic";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { isMobile } from "react-device-detect"; // This import is okay with the useEffect pattern below
-
-// Import your components
-import CardSection1 from "../components/home/CardSection1";
-import CardSection2 from "../components/home/CardSection2";
-import CardSection3 from "../components/home/CardSection3";
-import Footer from "../components/home/Footer";
+import { isMobile } from "react-device-detect";
+// import CardSection1 from "../components/home/CardSection1";
+// import CardSection2 from "../components/home/CardSection2";
+// import CardSection3 from "../components/home/CardSection3";
+// import Footer from "../components/home/Footer";
 import Hero from "../components/home/Hero";
 import ImageList from "../components/home/ImageList";
-import Review from "../components/home/reviews";
-import HowitworksSection from "../components/home/HowitworksSection";
-import LogoListOfCompanys from "../components/home/CustoemrLogosSection";
-import CTAfooter from "@/components/home/CTAfooter";
-
-// Import assets
+// import Review from "../components/home/reviews";
+// import HowitworksSection from "../components/home/HowitworksSection";
+// import LogoListOfCompanys from "../components/home/CustoemrLogosSection";
+// import CTAfooter from "@/components/home/CTAfooter";
 import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
 import languageSupport from "../assets/home/languageSupport.svg";
-
-// Dynamically import Lottie to prevent SSR issues
-// const Lottie = nextDynamic(() => import("lottie-react"), {
-//   ssr: false,
-//   loading: () => <div className="w-6 h-6 bg-gray-300 rounded animate-pulse"></div>
-// });
-
-// Dynamically import animation data to prevent SSR issues
-const getAnimationData = () => import("../assets/exportanimation.json");
-
-export const dynamic = "force-dynamic";
 
 export default function Home() {
   const { data: session } = useSession();
   const { theme } = useTheme();
   const [showAppBar, setShowAppBar] = useState(false);
   const [appbarcolor, setAppbarcolor] = useState(false);
-  const [animationData, setAnimationData] = useState(null);
-  
-  // This state management for mobile detection is the correct pattern
   const [isClientMobile, setIsClientMobile] = useState(false);
 
-  // This useEffect correctly sets the mobile status only on the client side,
-  // preventing the server-side rendering error.
+  
   useEffect(() => {
     setIsClientMobile(isMobile);
   }, []);
 
-  // // Load animation data on client side
-  // useEffect(() => {
-  //   const loadAnimationData = async () => {
-  //     try {
-  //       const data = await getAnimationData();
-  //       setAnimationData(data.default);
-  //     } catch (error) {
-  //       console.error('Failed to load animation data:', error);
-  //     }
-  //   };
-    
-  //   loadAnimationData();
-  // }, []);
 
-  // This useEffect handles session and cookie logic, which is fine as it runs client-side.
   useEffect(() => {
+    const accessToken = getCookie("accessToken");
+    if (!session || accessToken) return; // ✅ early exit if unnecessary
+    
     const fetchData = async () => {
-      const accessToken = getCookie("accessToken");
       const sessionId = getCookie("sessionId");
-      if (session && !accessToken) {
-        const body = {
-          iss: "https://accounts.google.com",
-          azp: process.env.NEXT_CLIENT_ID,
-          aud: process.env.NEXT_CLIENT_ID,
-          email: session.user?.email,
-          email_verified: true,
-          name: session.user?.name,
-          picture: session.user?.image,
-          sessionId,
-          identity: "google",
-          ref: "/",
-          role: "consumer",
-          context: "app",
-        };
 
+      const body = {
+        iss: "https://accounts.google.com",
+        azp: process.env.NEXT_CLIENT_ID,
+        aud: process.env.NEXT_CLIENT_ID,
+        email: session.user?.email,
+        email_verified: true,
+        name: session.user?.name,
+        picture: session.user?.image,
+        sessionId,
+        identity: "google",
+        ref: "/",
+        role: "consumer",
+        context: "app",
+      };
+
+      try {
         const loginData = await createAccessToken(body);
         const newAccessToken = loginData?.result?.accessToken?.id;
-        setCookie("accessToken", newAccessToken);
+        if (newAccessToken) {
+          setCookie("accessToken", newAccessToken);
+        }
+      } catch (error) {
+        console.error("Failed to create access token:", error);
       }
     };
 
     fetchData();
   }, [session]);
 
-  // *** FIX and IMPROVEMENT ***
-  // We've combined the two scroll-related useEffects into one for better performance and readability.
-  // This single hook now manages both the floating app bar's visibility and color change.
+
   useEffect(() => {
-    // A single guard clause ensures none of this runs on the server.
-    if (typeof window === "undefined" || typeof document === "undefined") {
-      return;
-    }
+  if (typeof window === "undefined") return;
 
-    const handleScroll = () => {
-      // Logic for showing the bottom app bar
-      const headerHeight = document.querySelector("header")?.offsetHeight || 0;
-      setShowAppBar(window.scrollY > headerHeight);
+  let ticking = false;
 
-      // Logic for changing the app bar color when near the footer
-      const footer = document.querySelector("footer");
-      if (footer) {
-        const footerTop = footer.getBoundingClientRect().top;
-        setAppbarcolor(footerTop > window.innerHeight);
+  const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const headerHeight = document.querySelector("header")?.offsetHeight || 0;
+          const scrollY = window.scrollY;
+          setShowAppBar(scrollY > headerHeight);
+
+          const footer = document.querySelector("footer");
+          if (footer) {
+            const footerTop = footer.getBoundingClientRect().top;
+            setAppbarcolor(footerTop > window.innerHeight);
+          }
+
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
     window.addEventListener("scroll", handleScroll);
 
-    // The cleanup function removes the single event listener.
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []); // The empty dependency array means this effect runs only once after the initial render.
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
 
 
   return (
@@ -133,6 +120,7 @@ export default function Home() {
         <div className="w-full h-full">
           <div className="relative">
             <Image
+              loading="lazy"
               src="https://capsaistore.blob.core.windows.net/capsaiassets/images/image11.svg"
               alt="Top Decoration"
               className="absolute top-0 right-0 md:block hidden md:w-[286px] md:h-[175px]"
@@ -140,6 +128,7 @@ export default function Home() {
               height={100}
             />
             <Image
+              loading="lazy"
               src="https://capsaistore.blob.core.windows.net/capsaiassets/image1.svg"
               alt="Bottom Decoration"
               className="absolute bottom-0 left-0 md:block hidden md:w-[286px] md:h-[160px]"
@@ -158,6 +147,7 @@ export default function Home() {
         <div className="flex flex-col items-end justify-center py-10 mt-10">
           <LogoListOfCompanys />
           <Image
+            loading="lazy"
             src={languageSupport}
             alt="Image"
             className="md:mr-12 mr-4 md:w-[316px] md:h-[65px] w-[180px] h-[35px]"

@@ -165,7 +165,7 @@ export default function RootLayout({ children, pageProps }) {
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body
-        className={`${inter.className} min-h-screen dark:bg-[#121214]`}
+        className={`${inter.className} min-h-screen`}
       >
         <div className="animation-container"></div>
         {/* <ExportProvider> */}
