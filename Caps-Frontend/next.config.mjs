@@ -5,7 +5,10 @@ const serverConfigs = {
 };
 
 const baseConfig = {
+<<<<<<< HEAD
   output: 'standalone',
+=======
+>>>>>>> origin/main
   distDir: process.env.BUILD_DIR || ".next",
   serverRuntimeConfig: {
     apiUrl: serverConfigs.apiUrl,
