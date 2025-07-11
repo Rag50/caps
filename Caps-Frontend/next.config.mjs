@@ -4,7 +4,7 @@ const serverConfigs = {
   apiUrl: `http://localhost:3001`,
 };
 
-const nextConfig = {
+const baseConfig = {
   output: 'standalone',
   distDir: process.env.BUILD_DIR || ".next",
   serverRuntimeConfig: {
