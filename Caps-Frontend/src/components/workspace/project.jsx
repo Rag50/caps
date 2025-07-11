@@ -1,5 +1,5 @@
 "use client";
-import React, { useCallback, useEffect, useState, useRef } from "react";
+import React, { useCallback, useEffect, useState, useRef, useContext } from "react";
 import Image from "next/image";
 import Link from "next/link";
 export const dynamic = 'force-dynamic';
@@ -16,8 +16,8 @@ import {
 } from "firebase/firestore";
 import { getAuth, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
+import { sidebarContext } from "../../app/layout";
 import { app } from "../../utils/firebaseConfig";
-import useUserData from "@/hooks/useUserData";
 import serachIcon from "./icons/search-icon.svg";
 import filterIcons from "./icons/filter-icons.svg";
 import Lottie from "lottie-react";
@@ -38,8 +38,8 @@ const Project = ({}) => {
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [videos, setVideos] = useState([]);
   const user = auth.currentUser;
-   const pathname = usePathname();
-  const { userData, loading, error } = useUserData(user?.uid);
+  const { loggedIn } = useContext(sidebarContext);
+  const pathname = usePathname();
   const router = useRouter();
   const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);
   const hideBar = HIDE_NAVBAR_ROUTES.includes(pathname);
@@ -360,41 +360,6 @@ const Project = ({}) => {
           }}
         />
       </div>
-      {/* <div className="fixed bottom-0 left-0 right-0 flex items-center justify-around py-4 bg-white md:hidden dark:bg-black h-17">
-        <Link className="w-fit h-fit" href="/upload-video">
-          <div
-            className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
-            style={
-              theme === "dark"
-                ? {
-                    background: "#FFFFFF08",
-                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                    border: "1px solid #373739",
-                  }
-                : {
-                    background: "#1F1F1F",
-                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                  }
-            }
-          >
-            <div>
-              <Lottie
-                options={{
-                  loop: true,
-                  autoplay: true,
-                  animationData: animationData,
-                  rendererSettings: {
-                    preserveAspectRatio: "xMidYMid slice",
-                  },
-                }}
-                height={24}
-                width={24}
-              />
-            </div>
-            <h1 className="ml-2 text-white">Upload New vsdsdsdideo</h1>
-          </div>
-        </Link>
-      </div> */}
     </>
   );
   return (
@@ -417,7 +382,7 @@ const Project = ({}) => {
             <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
               <Link
                 className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
-                href= {!hideBar ? "/upload-video" : "/login"}
+                href= {loggedIn ? "/upload-video" : "/login"}
               >
                 <div className="flex flex-col px-5 md:px-10">
                   <div className="md:text-[20px] text-[16px] font-bold">
@@ -459,36 +424,11 @@ const Project = ({}) => {
                   />
                 </div>
               </div>
-
-              {/* <div
-                className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]"
-                onClick={() => router.push('/avatar')}
-              >
-                <div className="flex flex-col px-5 md:px-10">
-                  <div className="md:text-[20px] text-[16px] font-bold">
-                    Avatar Video
-                  </div>
-                  <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
-                    Turn a script into a talking avatar video
-                  </div>
-                </div>
-                <div className="flex flex-col items-end justify-end h-full ">
-                  <Image
-                    src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
-                    alt="generate-subtitle"
-                    width={110}
-                    height={110}
-                    className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
-                  />
-                </div>
-              </div> */}
-
-
             </div>
             { !hideBar && renderVideoGrid()}
           </div>
         </div>
-        {/* {renderMobileUploadButton()} */}
+
       </div>
     </>
   );
