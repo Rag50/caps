@@ -1,6 +1,5 @@
 import React from "react";
 import CTAfooter from "@/components/home/CTAfooter";
-import ListPage from "../../components/auto-subtitle-generator/listpage";
 import Footer from "../../components/home/Footer";
 import Link from "next/link";
 import Image from "next/image";
@@ -42,7 +41,7 @@ export default async function LanguageFeature() {
           Instant Video Subtitles in Indian Languages
         </div>
 
-        <div className="grid md:grid-cols-3 grid-cols-1 md:gap-14 gap-4 md:mt-10 mt-5">
+        <div className="grid grid-cols-1 gap-4 mt-5 md:grid-cols-3 md:gap-14 md:mt-10">
           {blogs.length === 0
             ? // Placeholder boxes
               Array.from({ length: 6 }).map((_, index) => (
@@ -89,7 +88,7 @@ export default async function LanguageFeature() {
               ))}
         </div>
       </div>
-      <div className="md:px-20 px-4 mb-20">
+      <div className="px-4 mb-20 md:px-20">
         <CTAfooter />
       </div>
       <Footer />
