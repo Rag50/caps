@@ -5,9 +5,9 @@ import dynamic from "next/dynamic";
 const LogoListOfCompanys = dynamic(() => import("../components/home/CustoemrLogosSection"), { ssr: false });
 const CardSection1 = dynamic(() => import("../components/home/CardSection1"), { ssr: false });
 const CardSection2 = dynamic(() => import("../components/home/CardSection2"), { ssr: false });
-const CardSection3 = dynamic(() => import("../components/home/CardSection3"), { ssr: false });
-const HowitworksSection = dynamic(() => import("../components/home/HowitworksSection"), { ssr: false });
-const Review = dynamic(() => import("../components/home/reviews"), { ssr: false });
+const FAQSection = dynamic(() => import("../components/home/FAQSection"), { ssr: false });
+const Card = dynamic(() => import("../components/home/Card"), { ssr: false });
+const TestimonialCarousel = dynamic(() => import("../components/home/TestimonialCarousel"), { ssr: false });
 const CTAfooter = dynamic(() => import("@/components/home/CTAfooter"), { ssr: false });
 const Footer = dynamic(() => import("../components/home/Footer"), { ssr: false });
 
@@ -115,80 +115,29 @@ export default function Home() {
 
 
   return (
-    <div>
-      <div className="md:pt-20 pt-1 w-full bg-[linear-gradient(282.98deg,rgba(231,255,238,0.4)_2.46%,rgba(229,234,255,0.4)_51.52%,rgba(251,230,243,0.4)_95.11%)]">
+    <div className="dark:bg-black">
+      <div className="relative mx-3 md:mx-5 bg-center bg-no-repeat bg-cover rounded-3xl h-[393px] md:h-[781px] bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/bgmobile.png')] md:bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/Bg%20for%20the%20main%20Banner%20(3).png')]">
         <div className="w-full h-full">
           <div className="relative">
-            <Image
-              loading="lazy"
-              src="https://capsaistore.blob.core.windows.net/capsaiassets/images/image11.svg"
-              alt="Top Decoration"
-              className="absolute top-0 right-0 md:block hidden md:w-[286px] md:h-[175px]"
-              width={285}
-              height={100}
-            />
-            <Image
-              loading="lazy"
-              src="https://capsaistore.blob.core.windows.net/capsaiassets/image1.svg"
-              alt="Bottom Decoration"
-              className="absolute bottom-0 left-0 md:block hidden md:w-[286px] md:h-[160px]"
-              width={285}
-              height={100}
-            />
             <Hero />
           </div>
-          <div className="flex flex-col items-center mt-5 md:mx-24 lg:mx-32">
+          <div className="absolute flex flex-col items-center mt-8 md:mx-0 mx-2 top-[65%] md:top-[55%] md:left-[20%]">
             <ImageList />
           </div>
         </div>
       </div>
 
-      <div className="dark:bg-[#121214] dark:bg-[url('/assets/dark-mode/common-bg.png')] dark:bg-no-repeat dark:bg-cover">
-        <div className="flex flex-col items-end justify-center py-10 mt-10">
-          <LogoListOfCompanys />
-          <Image
-            loading="lazy"
-            src={languageSupport}
-            alt="Image"
-            className="md:mr-12 mr-4 md:w-[316px] md:h-[65px] w-[180px] h-[35px]"
-          />
-        </div>
-
+      <div className="mt-[160px] md:mt-[390px]">
         <div className="flex flex-col items-center justify-center w-full md:mb-20 md:mx-30">
-          <div
-            className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
-              isClientMobile ? "w-[110px]" : "w-[130px]"
-            } px-2 rounded-full`}
-          >
-            <div
-              className={`bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E] font-semibold text-center ${
-                isClientMobile ? "text-[14px]" : "text-[18px]"
-              }`}
-            >
-              How it works
-            </div>
-          </div>
-          <HowitworksSection bgimageget={""} isHome={true} />
+          <Card/>
         </div>
-
-        <div className="flex flex-col gap-8 pt-10 pb-5 md:pt-0 lg:gap-16 md:mx-24 lg:mx-32 md:pb-10" id="features">
-          <CardSection1 />
-          <CardSection2 />
-          <CardSection3 />
-        </div>
-
-        <div className="flex flex-col gap-4 pt-5 pb-16 mx-5 md:pt-10 lg:gap-8 md:mx-24 lg:mx-32">
-          <div
-            className="md:text-[32px] text-[24px] md:text-start text-center"
-            style={{ fontFamily: "Anton, sans-serif" }}
-          >
-            Trusted by <span className="bg-gradient-to-r bg-clip-text text-transparent from-[#D100D5] via-[#FF9820] to-[#FF371E]">10,000+</span> Creators Across India
-          </div>
-          <Review />
-        </div>
+        <h1 className="text-center text-[57px] md:text-6xl px-2 md:px-0 mt-6 md:mt-0 leading-[1.2] md:leading-[1] tracking-[-0.02em] md:tracking-[0]" style={{ fontFamily: "Anton, sans-serif" }}>Trusted by 10,000 + Creators Across India</h1>
+        <TestimonialCarousel/>
       </div>
 
-      <div className="px-4 mx-0 mb-20 md:px-20 md:mx-14">
+      <FAQSection/>
+
+      <div className="mb-20">
         <CTAfooter />
       </div>
 

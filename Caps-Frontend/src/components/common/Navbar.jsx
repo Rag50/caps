@@ -20,13 +20,10 @@ import ThemeToggle from '../../components/ui/ThemeToggle'
 
 
 import {
-  signInWithPopup,
   signOut,
-  onAuthStateChanged,
   getAuth,
 } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
-import { useExportContext } from "../../context/exportContext";
 import MobileNavbar from "./MobileNavbar";
 
 const auth = getAuth(app);
@@ -46,8 +43,7 @@ export default function Navbar() {
     setOpen(false);
   }, [pathname]);
 
-  const { userData, loading, error } = useUserData(user?.uid);
-  const { exportData, setExportData, processExportData } = useExportContext();
+  const { userData } = useUserData(user?.uid);
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
@@ -92,23 +88,7 @@ export default function Navbar() {
     }
   }, [pathname]);
 
-  const homepath = pathname === "/";
-  const UploadvideoPath = pathname === "/upload-video";
-  const editVideoPath = pathname === "/edit-video";
   const isHomePage = pathname === "/";
-
-  // useEffect(() => {
-  //   const handleStorageChange = () => {
-  //     setVideo(sessionStorage.getItem("video") || "");
-  //   };
-
-  //   window.addEventListener("storage", handleStorageChange);
-
-  //   return () => {
-  //     window.removeEventListener("storage", handleStorageChange);
-  //   };
-  // }, []);
-
   const handleSelect = (path) => {
     setIsOpen(false);
     router.push(path);
@@ -121,26 +101,22 @@ export default function Navbar() {
 
   const [anchor, setAnchor] = useState(null);
 
-  const handleexport = () => {
-    const result = processExportData();
-    // console.log(result);
-  };
   const handleClickLogoutBtn = (event) => {
     setOpen(!open);
     setAnchor(event.currentTarget);
   };
-  // const open = Boolean(anchor);
+  
   const id = open ? "simple-popup" : undefined;
 
   return (
     <div
       className={`w-full ${
         isHomePage
-          ? "bg-[linear-gradient(282.98deg,_rgba(231,_255,_238,_0.4)_2.46%,_rgba(229,_234,_255,_0.4)_51.52%,_rgba(251,_230,_243,_0.4)_95.11%)]"
+          ? "bg-[linear-gradent(282.98deg,_rgba(231,_255,_238,_0.4)_2.46%,_rgba(229,_234,_255,_0.4)_51.52%,_rgba(251,_230,_243,_0.4)_95.11%)]"
           : "bg-white"
       }`}
     >
-      <div className="relative  flex justify-between items-center md:py-3 md:px-20 md:pt-8 md:mb-[0px] mb-[60px]">
+      <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
           <Link href="/" className="hidden md:flex">
             <Image
@@ -151,21 +127,14 @@ export default function Navbar() {
             />
           </Link>
           <div className="hidden md:flex md:gap-10 md:items-center">
-            <Link href="/pricing" className="dark:font-black dark:text-black">
+            <Link href="/pricing" className="dark:font-black dark:text-[#B3B3B3]">
               Pricing
             </Link>
             {loggedIn ? (
               <>
-                {/* <Link href="/workspace/projects" className="">
-                  Workspace
-                </Link>
-                <Link href="/feedback" className="dark:text-[#EDEDED]">
-                  Feedback
-                </Link> */}
                 <div className="flex items-center justify-center gap-5">
                   <div
                     className= {`flex items-center gap-2 border p-2 ${isHomePage ? "bg-black text-white" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
-                    // onClick={handleClickLogoutBtn}
                     onClick={() => router.push("/workspace/projects")}
                   >
                     <div className="flex items-center ">
@@ -266,11 +235,6 @@ export default function Navbar() {
                       {userData?.usertype === "premium" && (
                         <>
                           <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
-                            {/* <span className="text-[#9898A8] ">valid till</span>
-                            {"  "}
-                            <span className="text-[#007BFF]">
-                              {userData ? userData.validity : 10}
-                            </span> */}
                             <span>Increse Limit</span>
                           </div>
                         </>
@@ -292,9 +256,10 @@ export default function Navbar() {
               <>
                 {" "}
                 <div className="relative inline-block text-left">
+                  <Link href="/blog" className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]">Blogs</Link>
                   <button
                     onClick={() => setIsOpen(!isOpen)}
-                    className="px-4 py-2 rounded-md dark:font-black dark:text-black"
+                    className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
                   >
                     Free Tools  ▾
                   </button>
@@ -470,68 +435,68 @@ const blue = {
   700: "#0066CC",
 };
 
-const PopupBody = styled("div")(
-  ({ theme }) => `
-  width: max-content;
-  padding: 12px 16px;
-  margin: 8px;
-  border-radius: 8px;
-  border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
-  background-color: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-  box-shadow: ${
-    theme.palette.mode === "dark"
-      ? `0px 4px 8px rgb(0 0 0 / 0.7)`
-      : `0px 4px 8px rgb(0 0 0 / 0.1)`
-  };
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-weight: 500;
-  font-size: 0.875rem;
-  z-index: 1;
-`
-);
+// const PopupBody = styled("div")(
+//   ({ theme }) => `
+//   width: max-content;
+//   padding: 12px 16px;
+//   margin: 8px;
+//   border-radius: 8px;
+//   border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
+//   background-color: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
+//   box-shadow: ${
+//     theme.palette.mode === "dark"
+//       ? `0px 4px 8px rgb(0 0 0 / 0.7)`
+//       : `0px 4px 8px rgb(0 0 0 / 0.1)`
+//   };
+//   font-family: 'IBM Plex Sans', sans-serif;
+//   font-weight: 500;
+//   font-size: 0.875rem;
+//   z-index: 1;
+// `
+// );
 
-const ButtonComponent = styled("button")(
-  ({ theme }) => `
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-weight: 600;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  background-color: ${blue[500]};
-  padding: 8px 16px;
-  border-radius: 8px;
-  color: white;
-  transition: all 150ms ease;
-  cursor: pointer;
-  border: 1px solid ${blue[500]};
-  box-shadow: 0 2px 4px ${
-    theme.palette.mode === "dark"
-      ? "rgba(0, 0, 0, 0.5)"
-      : "rgba(0, 127, 255, 0.5)"
-  }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
+// const ButtonComponent = styled("button")(
+//   ({ theme }) => `
+//   font-family: 'IBM Plex Sans', sans-serif;
+//   font-weight: 600;
+//   font-size: 0.875rem;
+//   line-height: 1.5;
+//   background-color: ${blue[500]};
+//   padding: 8px 16px;
+//   border-radius: 8px;
+//   color: white;
+//   transition: all 150ms ease;
+//   cursor: pointer;
+//   border: 1px solid ${blue[500]};
+//   box-shadow: 0 2px 4px ${
+//     theme.palette.mode === "dark"
+//       ? "rgba(0, 0, 0, 0.5)"
+//       : "rgba(0, 127, 255, 0.5)"
+//   }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
 
-  &:hover {
-    background-color: ${blue[600]};
-  }
+//   &:hover {
+//     background-color: ${blue[600]};
+//   }
 
-  &:active {
-    background-color: ${blue[700]};
-    box-shadow: none;
-  }
+//   &:active {
+//     background-color: ${blue[700]};
+//     box-shadow: none;
+//   }
 
-  &:focus-visible {
-    box-shadow: 0 0 0 4px ${
-      theme.palette.mode === "dark" ? blue[300] : blue[200]
-    };
-    outline: none;
-  }
+//   &:focus-visible {
+//     box-shadow: 0 0 0 4px ${
+//       theme.palette.mode === "dark" ? blue[300] : blue[200]
+//     };
+//     outline: none;
+//   }
 
-  &.disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    box-shadow: none;
-    &:hover {
-      background-color: ${blue[500]};
-    }
-  }
-`
-);
+//   &.disabled {
+//     opacity: 0.4;
+//     cursor: not-allowed;
+//     box-shadow: none;
+//     &:hover {
+//       background-color: ${blue[500]};
+//     }
+//   }
+// `
+// );

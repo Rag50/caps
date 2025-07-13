@@ -85,7 +85,7 @@ export default function Footer() {
 
       {/* desktop footer */}
       <div>
-        <div className="md:flex hidden flex-col bg-[#1D1C20] text-white px-[120px] ">
+        <div className="md:flex hidden flex-col bg-[#1D1C20] text-white px-[30px] ">
           <div className="flex flex-row justify-between py-10 ">
             <div className="flex flex-col justify-between">
               {" "}
@@ -103,7 +103,7 @@ export default function Footer() {
               </div>
             </div>
             <div className="flex flex-col">
-              <div className="flex items-center justify-between gap-5">
+              <div className="flex items-center justify-end gap-6">
                 <IconButton
                   onClick={() =>
                     window.open("https://www.instagram.com/caps_ai_/", "_blank")
@@ -145,10 +145,10 @@ export default function Footer() {
                     AI Podcast Editor
                   </Link>
                   <Link
-                    href={"/"}
+                    href={"/youtube-short-downloader"}
                     className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
-                    For LinkedIn growth
+                    Youtube short downloader
                   </Link>
                   <Link
                     href={"/auto-subtitle-generator"}
@@ -204,7 +204,7 @@ function IconButton({ children, onClick }) {
   return (
     <button
       onClick={onClick}
-      className="text-white bg-[#000000] px-5 py-5 hover:bg-gray-800 duration-300 rounded-full text-3xl"
+      className="text-white bg-[#000000] px-4 py-4 hover:bg-gray-800 duration-300 rounded-full text-3xl"
     >
       {children}
     </button>
