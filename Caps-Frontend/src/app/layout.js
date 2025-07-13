@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
 import Navbar from "../components/common/Navbar";
-import { createContext, useCallback, useEffect, useState,useMemo } from "react";
+import { createContext, useCallback, useEffect, useState, useMemo } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
 import { app } from "../utils/firebaseConfig";
@@ -49,7 +49,7 @@ export default function RootLayout({ children, pageProps }) {
     }
   }, [theme]);
 
-  
+
   const [open, setOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState();
   const [user, setUser] = useState(null);
@@ -72,7 +72,7 @@ export default function RootLayout({ children, pageProps }) {
     deleteCookie("accessToken");
     signOut(auth);
   }, []);
-  
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       const currentHost = window.location.hostname;
@@ -95,7 +95,7 @@ export default function RootLayout({ children, pageProps }) {
 
         // 🚀 Host-based redirect logic
         const targetPath = isMobile ? "/projects" : "/workspace/projects";
-        if (isCapsaiCo || isAppCapsaiCo) {
+        if (isAppCapsaiCo) {
           router.push(`https://capsai.co${targetPath}`);
           // 💡 Comment out localhost in production:
           // router.push(`http://localhost:3004${targetPath}`);
@@ -133,9 +133,9 @@ export default function RootLayout({ children, pageProps }) {
     "/workspace/referEarn",
     "/workspace/p",
   ], []);
-  
+
   const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
-  
+
   return (
     <html lang="en">
       <head>
