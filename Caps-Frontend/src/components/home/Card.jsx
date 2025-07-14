@@ -31,26 +31,26 @@ export default function Card() {
       {/* 🔹 Fullscreen Card */}
       <div className="relative w-[90%] rounded-[32px] pl-10 bg-gradient-to-br from-[#8ACAF9] to-[#DCEEFF] flex flex-col lg:flex-row items-center justify-between overflow-hidden mx-auto">
         {/* Left Text Content */}
-        <div className="w-full space-y-6 lg:w-[40%] mt-[34px] md:mb-24 md:ml-8 md:mt-[89px]">
+        <div className="w-full sm:space-y-6 space-y-2 lg:w-[40%] mt-[24px] md:mb-24 md:ml-8 md:mt-[89px]">
           <h1
-            className="text-[30px] md:text-[45px] lg:text-[56px] text-[#124D7A] leading-tight tracking-tighter"
+            className="text-[30px] md:text-[45px] lg:text-[56px] text-[#124D7A] sm:leading-tight sm:racking-tighter"
             style={{ fontFamily: "Anton, sans-serif" }}
           >
             Increasing average <br /> viewer watch time
           </h1>
-          <p className="text-[#124D7A] text-md md:text-lg md:pb-20">
+          <p className="text-[#124D7A] text-md md:text-lg pb-2 md:pb-20">
             Adding subtitles can significantly boost average viewer watch time by keeping audiences engaged – even without sound.
           </p>
           <Link
             href={loggedIn ? "/workspace/projects" : "/onboarding/projects"}
-            className="inline-block bg-[#124D7A] text-white text-md font-semibold px-6 py-3 rounded-3xl "
+            className="inline-block bg-[#124D7A] text-white text-md font-semibold px-6 py-3 rounded-3xl"
           >
             Start Creating Now
           </Link>
         </div>
 
         {/* Right Image */}
-        <div className="flex justify-center w-full mt-10 lg:w-[48%] lg:mt-20">
+        <div className="flex justify-center w-full lg:w-[48%] lg:mt-20">
           <Image
             loading="lazy"
             src="https://capsaistore.blob.core.windows.net/capsaiassets/girl.png"

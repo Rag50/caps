@@ -9,7 +9,7 @@ export default function  Hero() {
     <div className="">
       <div className="py-2 sm:py-6">
         <h1
-          className="text-4xl md:text-5xl lg:text-[90px] text-[#EDEDED] text-center mt-8 md:mt-20"
+          className="text-4xl md:text-5xl lg:text-[111px] text-[#EDEDED] text-center mt-8 md:mt-20"
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           AI SUBTITLE GENERATOR
@@ -32,7 +32,7 @@ export default function  Hero() {
           href={loggedIn ? "/workspace/projects" : "/onboarding/projects"}
         >
           <div
-            className="ml-15 font-black bg-white gap-2 flex justify-center items-center text-black px-[49px] md:px-[60px] py-[10px] md:py-3 text-[14px] md:text-lg rounded-[32px]"
+            className="ml-15 font-black bg-white gap-2 flex justify-center items-center text-black px-[49px] md:px-[75px] py-[10px] md:py-4 text-[14px] md:text-lg rounded-[32px]"
           >
             <h1 className="ml-2 font-black text-black">Start Creating Now</h1>
           </div>

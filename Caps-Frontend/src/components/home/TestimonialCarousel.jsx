@@ -50,7 +50,7 @@ export default function TestimonialCarousel() {
     >
       {/* Heading 1 */}
       <h1
-        className="text-[72px] md:text-[230px] font-black text-center text-black/5 dark:text-white/15 md:py-[105px] md:mt-[80px] mt-[40px] leading-[.9] md:leading-[0] tracking-[-0.02em] md:tracking-[0]"
+        className="text-[69px] md:text-[230px] font-black text-center text-black/5 dark:text-white/15 md:py-[105px] md:mt-[80px] mt-[40px] leading-[.9] md:leading-[0] tracking-[-0.02em] md:tracking-[0]"
         style={{ fontFamily: "Anton, sans-serif" }}
       >
         KIND WORDS BY
@@ -58,7 +58,7 @@ export default function TestimonialCarousel() {
 
       {/* Heading 2 */}
       <h1
-        className="text-[140px] md:text-[240px] font-black text-center text-black/5 dark:text-white/15 md:py-[125px] tracking-wider md:tracking-wide leading-[1] md:leading-[0]"
+        className="text-[132px] md:text-[240px] font-black text-center text-black/5 dark:text-white/15 md:py-[125px] tracking-wider md:tracking-wide leading-[1] md:leading-[0]"
         style={{ fontFamily: "Anton, sans-serif" }}
       >
         <span className="block md:inline" style={{ fontFamily: "Anton, sans-serif" }}>CAPSAI</span>

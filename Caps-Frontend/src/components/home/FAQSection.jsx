@@ -76,7 +76,7 @@ export default function FAQSection() {
       {/* Left Heading */}
       <div className="lg:w-1/2">
         <h1
-          className="text-5xl md:text-7xl font-extrabold text-black dark:text-white leading-[1.1]"
+          className="text-[44px] md:text-7xl font-extrabold text-black dark:text-white leading-[1.1] text-center md:text-start"
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           Frequently <br /> asked questions

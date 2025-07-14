@@ -8,7 +8,7 @@ const CTAfooter = ({}) => {
     >
       <div className="flex flex-col items-center justify-center mx-auto py-[10px] md:px-0 md:py-0">
         <div
-          className="text-center text-[33px] md:text-[70px] mt-[147px] md:mt-20 text-white py-[10px]"
+          className="text-center text-[28px] md:text-[100px] mt-[147px] md:mt-20 text-white py-[10px] md:px-[0px] px-[9px]"
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           SUBTITLE YOUR ANY VIDEOS <br /> IN JUST 10 SECONDS
@@ -17,7 +17,7 @@ const CTAfooter = ({}) => {
           Transform your videos with lightning-fast subtitles - engage your
           audience in just 10 seconds!
         </div>
-        <div className="p-1 rounded-[36px] border border-white inline-block mb-44 md:mb-28 mt-4">
+        <div className="p-1 rounded-[36px] border border-white inline-block mb-44 md:mb-44 mt-4 md:mt-7">
           <Link
             href={"/upload-video"}
             className="ml-15 font-black bg-white gap-2 flex justify-center items-center text-black px-[50px] md:px-[60px] py-[13px] md:py-3 text-[14px] md:text-lg rounded-[32px]"
