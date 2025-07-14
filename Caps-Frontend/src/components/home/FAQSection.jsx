@@ -85,7 +85,7 @@ export default function FAQSection() {
 
       {/* Right FAQ Cards */}
       <div
-        className="relative w-full lg:w-[700px] space-y-4 p-6 rounded-3xl
+        className="relative w-full lg:w-[700px] space-y-4 p-6 md:p-9 rounded-3xl
                   dark:border dark:border-white/20 bg-[#F5F5F5] dark:bg-white/10 
                   dark:backdrop-blur-[12px]
                   dark:shadow-[inset_0_0_0.5px_rgba(255,255,255,0.3),_0_0_20px_rgba(255,255,255,0.1),_0_4px_30px_rgba(0,0,0,0.1)]"
@@ -94,7 +94,7 @@ export default function FAQSection() {
         {questionsToRender.map((item) => (
           <div key={item.id} className="border-b last:border-none border-white/10">
             <button
-              className="flex items-center justify-between w-full py-5 text-xl font-bold text-left text-black dark:text-white"
+              className="flex items-center justify-between w-full py-5 text-xl font-thin text-left text-black md:pl-4 dark:text-white"
               style={{ fontFamily: "Anton, sans-serif" }}
               onClick={() => toggle(item.id)}
             >
@@ -104,7 +104,7 @@ export default function FAQSection() {
               </span>
             </button>
             {openIndex === item.id && (
-              <p className="pb-4 pr-2 text-sm leading-relaxed text-gray-700 dark:text-white/80 md:text-base">
+              <p className="pb-4 pr-2 text-sm leading-relaxed text-gray-700 md:pl-4 dark:text-white/80 md:text-base">
                 {item.answer}
               </p>
             )}

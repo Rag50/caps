@@ -24,17 +24,17 @@ export default function Card() {
             </div>
 
             {/* Title with emoji, left-aligned */}
-            <div className="flex items-center mb-2 space-x-2 md:mt-9">
+            <div className="flex items-center mb-2 ml-5 space-x-2 md:mt-9">
               <h1 className="text-[38px] md:text-[56px] font-bold text-[#400040]" style={{ fontFamily: "Anton, sans-serif" }}>AI Emoji Sync</h1>
-              <img
+              {/* <img
                 src="https://capsaistore.blob.core.windows.net/capsaiassets/enjoy.png"
                 alt="Celebrate emoji"
                 className="h-[38px] w-[42px] md:h-[56px] md:w-[70px]"
-              />
+              /> */}
             </div>
 
             {/* Paragraph text, left-aligned */}
-            <p className="text-[#5A005A] w-full md:w-[90%] text-[14px] md:text-[20px] font-medium leading-snug md:mt-8">
+            <p className="text-[#5A005A] w-full md:w-[90%] text-[14px] md:text-[20px] font-medium leading-snug md:mt-8 ml-5">
               Let your videos speak louder with auto-timed emojis, powered by AI Emoji Sync
             </p>
           </div>
@@ -59,28 +59,28 @@ export default function Card() {
       </div>
 
       {/* 🔹 Fullscreen Card */}
-      <div className="relative w-[90%] rounded-[32px] pl-10 bg-gradient-to-br from-[#8ACAF9] to-[#DCEEFF] flex flex-col lg:flex-row items-center justify-between overflow-hidden mx-auto">
+      <div className="relative w-[90%] rounded-[24px] pl-[18px] bg-gradient-to-br from-[#8ACAF9] to-[#DCEEFF] flex flex-col lg:flex-row items-center justify-between overflow-hidden mx-auto">
         {/* Left Text Content */}
-        <div className="w-full sm:space-y-6 space-y-2 lg:w-[40%] mt-[24px] md:mb-24 md:ml-8 md:mt-[89px]">
+        <div className="w-full sm:space-y-6 space-y-2 lg:w-[40%] mt-[24px] md:mb-24 md:ml-8 md:mt-[89px] pr-10 md:pr-0">
           <h1
             className="text-[30px] md:text-[45px] lg:text-[56px] text-[#124D7A] sm:leading-tight sm:racking-tighter"
             style={{ fontFamily: "Anton, sans-serif" }}
           >
             Increasing average <br /> viewer watch time
           </h1>
-          <p className="text-[#124D7A] text-md md:text-lg pb-2 md:pb-20">
+          <p className="text-[#124D7A] text-[14px] md:text-lg pb-2 md:pb-20 tracking-tight">
             Adding subtitles can significantly boost average viewer watch time by keeping audiences engaged – even without sound.
           </p>
           <Link
             href={loggedIn ? "/workspace/projects" : "/onboarding/projects"}
-            className="inline-block bg-[#124D7A] text-white text-md font-semibold px-6 py-3 rounded-3xl"
+            className="inline-block bg-[#124D7A] text-white text-md font-semibold px-10 py-6 rounded-[1000px]"
           >
             Start Creating Now
           </Link>
         </div>
 
         {/* Right Image */}
-        <div className="flex justify-center w-full lg:w-[48%] lg:mt-20">
+        <div className="flex justify-center w-full lg:w-[48%] lg:mt-24">
           <Image
             loading="lazy"
             src="https://capsaistore.blob.core.windows.net/capsaiassets/girl.png"
@@ -98,7 +98,7 @@ export default function Card() {
             alt="Eye"
             width={234}
             height={84}
-            className="absolute object-contain z-0 -left-[15px] md:left-[600px] bottom-[184px]  md:bottom-[123px] w-[180px] h-[76px] md:w-[334px] md:h-[124px]"
+            className="absolute object-contain z-0 -left-[15px] md:left-[600px] bottom-[184px]  md:bottom-[169px] w-[180px] h-[76px] md:w-[334px] md:h-[124px]"
           />
       </div>
     </div>

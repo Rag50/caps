@@ -116,7 +116,7 @@ export default function Home() {
 
   return (
     <div className="dark:bg-black">
-      <div className="relative mt-[70px] sm:mt-0 mx-3 md:mx-5 bg-center bg-no-repeat bg-cover rounded-3xl h-[393px] md:h-[781px] bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/bgmobile.png')] md:bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/Bg%20for%20the%20main%20Banner%20(3).png')]">
+      <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 bg-center bg-no-repeat bg-cover rounded-3xl h-[393px] md:h-[781px] bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/bgmobile.png')] md:bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/Bg%20for%20the%20main%20Banner%20(3).png')]">
         <div className="w-full h-full">
           <div className="relative">
             <Hero />
@@ -131,13 +131,13 @@ export default function Home() {
         <div className="flex flex-col items-center justify-center w-full md:mb-20 md:mx-30">
           <Card/>
         </div>
-        <h1 className="text-center text-[44px] md:text-6xl px-2 md:px-0 mt-6 md:mt-0 leading-[1.2] md:leading-[1] tracking-[-0.02em] md:tracking-[0]" style={{ fontFamily: "Anton, sans-serif" }}>Trusted by <br className="block md:hidden"/> 10,000 + Creators Across India</h1>
+        <h1 className="text-center text-[44px] md:text-6xl px-2 md:px-0 mt-6 md:mt-[120px] leading-[1.2] md:leading-[1] tracking-[-0.02em] md:tracking-[0]" style={{ fontFamily: "Anton, sans-serif" }}>Trusted by <br className="block md:hidden"/> 10,000 + Creators Across India</h1>
         <TestimonialCarousel/>
       </div>
 
       <FAQSection/>
 
-      <div className="mb-20">
+      <div className="md:mb-[120px] mb-[80px] md:mt-[120px] ">
         <CTAfooter />
       </div>
 
