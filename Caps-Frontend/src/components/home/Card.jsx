@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useContext } from "react";
 import { sidebarContext } from "@/app/layout";
+import LangugageContainer from "./LangugageContainer"
 
 export default function Card() {
   const { loggedIn } = useContext(sidebarContext);
@@ -41,21 +42,7 @@ export default function Card() {
 
 
         {/* Card 2: Languages */}
-          <div className="relative rounded-[24px] bg-[linear-gradient(0deg,_#9FFF74_-19.4%,_#00BCA4_97.1%)] w-[348px] h-[340px] md:w-[630px] md:h-[600px] flex flex-col pt-0">
-            <div className="flex items-center justify-center mb-2 space-x-2 mt-[30px] md:mt-[61px]">
-              <h1 className="text-[38px] md:text-[56px] font-bold text-[#06231F]" style={{ fontFamily: "Anton, sans-serif" }}>Supported Language</h1>
-            </div>
-            {/* Image centered horizontally, no top margin */}
-            <div className="relative rounded-[24px] w-[348px] h-[340px] md:w-[630px] md:h-[600px] overflow-hidden">
-              <Image
-                src="https://capsaistore.blob.core.windows.net/capsaiassets/lang.png"
-                alt="Card 1"
-                fill
-                className="object-contain"
-              />
-            </div>
-
-          </div>
+          <LangugageContainer/>
       </div>
 
       {/* 🔹 Fullscreen Card */}
