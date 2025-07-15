@@ -73,7 +73,7 @@ export default function Card() {
           </p>
           <Link
             href={loggedIn ? "/workspace/projects" : "/onboarding/projects"}
-            className="inline-block bg-[#124D7A] text-white text-md font-semibold px-10 py-6 rounded-[1000px]"
+            className="inline-block bg-[#124D7A] text-white text-md font-semibold px-9 py-3 md:py-6 rounded-[1000px]"
           >
             Start Creating Now
           </Link>
