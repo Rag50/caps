@@ -130,6 +130,36 @@ export default function Navbar() {
             <Link href="/pricing" className="dark:font-black dark:text-[#B3B3B3]">
               Pricing
             </Link>
+            {" "}
+                <div className="relative inline-block text-left">
+                  <Link href="/blog" className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]">Blogs</Link>
+                  <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="pl-7 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
+                  >
+                    Free Tools  ▾
+                  </button>
+
+                  {isOpen && (
+                    <div className="absolute -left-12 top-9 z-10 mt-2 w-60 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
+                      <div className="">
+                        <button
+                          onClick={() => handleSelect('/youtube-short-downloader')}
+                          className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          YouTube Shorts Downloader
+                        </button>
+                        <button
+                          onClick={() => handleSelect('/youtube-thumbnail-downloader')}
+                          className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          YouTube Thumbnail Downloader
+                        </button>
+                        {/* Add more tools here as needed */}
+                      </div>
+                    </div>
+                  )}
+                </div>
             {loggedIn ? (
               <>
                 <div className="flex items-center justify-center gap-5">
@@ -254,7 +284,7 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                {" "}
+                {/* {" "}
                 <div className="relative inline-block text-left">
                   <Link href="/blog" className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]">Blogs</Link>
                   <button
@@ -280,10 +310,10 @@ export default function Navbar() {
                           YouTube Thumbnail Downloader
                         </button>
                         {/* Add more tools here as needed */}
-                      </div>
+                      {/* </div>
                     </div>
                   )}
-                </div>
+                // </div> */}
                 <div className="flex items-center justify-center gap-5">
                   <Button
                     name={"Get Started"}

@@ -72,98 +72,64 @@ const MobileNavbar = ({
         </button>
       </div>
 
-      {loggedIn ? (
-        <div className="flex flex-col">
-          {/* <Link href="/projects" className=" w-fit">
-            My folder
-          </Link>
-          <Link href="/pricing" className=" w-fit">
-            Increase min
-          </Link>
-          <Link href="/feedback" className=" w-fit">
-            Feedback
-          </Link> */}
-          <ul className="">
-            {menuItems.map((item, index) => (
-              <li key={index}>
-                <Link
-                  href={item.href}
-                  className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
-                >
-                  {item.icon && (
-                    <Image
-                      src={item.icon}
-                      alt="Item Icon"
-                      width={24} // Replace with your desired width
-                      height={24} // Replace with your desired height
-                    />
-                  )}
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <div className="mt-[50px] flex flex-col gap-7">
-          <ul className="">
-            {menuItems.map((item, index) => (
-              <li key={index}>
-                <Link
-                  href={item.href}
-                  className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
-                >
-                  {item.icon && (
-                    <Image
-                      src={item.icon}
-                      alt="Item Icon"
-                      width={24} // Replace with your desired width
-                      height={24} // Replace with your desired height
-                    />
-                  )}
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            ))}
-            <li className="relative">
-
-              <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="flex items-center w-full text-left p-4 rounded-[8px] gap-4 text-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
-          >
-            <Image
-              src="https://capsaistore.blob.core.windows.net/capsaiassets/tool.jpeg"
-              alt="Free Tools"
-              width={24}
-              height={24}
-            />
-            <span>Free Tools</span>
-          </button>
-
-          {isOpen && (
-            <div className="absolute left-0 top-10 z-10 mt-2 w-64 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
-              <div className="py-1">
-                <button
-                  onClick={() => handleNavigate('/youtube-short-downloader')}
-                  className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                >
-                  YouTube Shorts Downloader
-                </button>
-                <button
-                  onClick={() => handleNavigate('/youtube-thumbnail-downloader')}
-                  className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                >
-                  YouTube Thumbnail Downloader
-                </button>
-                {/* Add more free tools here */}
-              </div>
-            </div>
-          )}
-            
+      <div className={`flex flex-col ${!loggedIn ? 'mt-[50px] gap-7' : ''}`}>
+        <ul>
+          {menuItems.map((item, index) => (
+            <li key={index}>
+              <Link
+                href={item.href}
+                className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
+              >
+                {item.icon && (
+                  <Image
+                    src={item.icon}
+                    alt="Item Icon"
+                    width={24}
+                    height={24}
+                  />
+                )}
+                <span>{item.label}</span>
+              </Link>
             </li>
-          </ul>
-        </div>
-      )}
+          ))}
+
+          {/* Free Tools Dropdown */}
+          <li className="relative">
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="flex items-center w-full text-left p-4 rounded-[8px] gap-4 text-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+            >
+              <Image
+                src="https://capsaistore.blob.core.windows.net/capsaiassets/tool.jpeg"
+                alt="Free Tools"
+                width={24}
+                height={24}
+              />
+              <span>Free Tools</span>
+            </button>
+
+            {isOpen && (
+              <div className="absolute left-0 top-10 z-10 mt-2 w-64 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
+                <div className="py-1">
+                  <button
+                    onClick={() => handleNavigate('/youtube-short-downloader')}
+                    className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    YouTube Shorts Downloader
+                  </button>
+                  <button
+                    onClick={() => handleNavigate('/youtube-thumbnail-downloader')}
+                    className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    YouTube Thumbnail Downloader
+                  </button>
+                </div>
+              </div>
+            )}
+          </li>
+        </ul>
+      </div>
+
 
       {loggedIn ? (
         <div
@@ -257,7 +223,7 @@ const MobileNavbar = ({
       {loggedIn && (
         <Link
           href="/"
-          className="flex items-center justify-center gap-3 px-5 py-2 mb-10 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400"
+          className="flex items-center justify-center gap-3 px-0 py-2 mb-10 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[75%]"
           onClick={handleLogout}
         >
           <h2 className="font-bold">Logout</h2>

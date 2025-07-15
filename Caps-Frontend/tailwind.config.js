@@ -63,8 +63,8 @@ module.exports = {
 			},
 			animation: {
 				slider: 'slide 430s linear infinite',
-				'slide-left': 'slideLeft 25s linear infinite',
-				'slide-right': 'slideRight 25s linear infinite',
+				'slide-left': 'slideLeft 18s linear infinite',
+				'slide-right': 'slideRight 18s linear infinite',
 			},
 			keyframes: {
 				slide: {
