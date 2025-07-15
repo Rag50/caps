@@ -80,14 +80,14 @@ export default function Card() {
         </div>
 
         {/* Right Image */}
-        <div className="flex justify-center w-full lg:w-[48%] lg:mt-24">
+        <div className="flex justify-center w-full lg:w-[48%] lg:mt-24 md:ml-0 ml-16">
           <Image
             loading="lazy"
             src="https://capsaistore.blob.core.windows.net/capsaiassets/girl.png"
             alt="Girl"
             width={467}
             height={482}
-            className="z-10 object-contain"
+            className="z-10 object-contain w-[280px] md:w-[467px] md:h-[482px]"
           />
         </div>
 
@@ -98,7 +98,7 @@ export default function Card() {
             alt="Eye"
             width={234}
             height={84}
-            className="absolute object-contain z-0 -left-[15px] md:left-[600px] bottom-[184px]  md:bottom-[169px] w-[180px] h-[76px] md:w-[334px] md:h-[124px]"
+            className="absolute object-contain z-0 -left-[10px] md:left-[600px] bottom-[100px]  md:bottom-[169px] w-[160px] h-[76px] md:w-[334px] md:h-[124px]"
           />
       </div>
     </div>
