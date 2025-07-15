@@ -1,10 +1,19 @@
 import React from "react";
-import CTAfooter from "@/components/home/CTAfooter";
-import Footer from "../../components/home/Footer";
+import dynamic from "next/dynamic";
+const CTAfooter = dynamic(() => import("@/components/home/CTAfooter"), {
+  ssr: false,
+});
+const Footer = dynamic(() => import("@/components/home/Footer"), {
+  ssr: false,
+});
+// import CTAfooter from "@/components/home/CTAfooter";
+// import Footer from "../../components/home/Footer";
 import Link from "next/link";
 import Image from "next/image";
 import client from "../../sanity";
 import { urlFor } from "../../imageUrlBuilder";
+
+
 export const metadata = {
   title: "Auto Subtitle Generator | Indian Language Video Subtitles",
   description:
@@ -18,6 +27,8 @@ export const metadata = {
     type: "website",
   },
 };
+
+
 export async function generateStaticParams() {
   const query = `*[_type == "Fetures"]{_id, title, slug, publishedAt, titleImage, Language}`;
   const post = await client.fetch(query);
@@ -28,6 +39,8 @@ export async function generateStaticParams() {
     },
   }));
 }
+
+
 export default async function LanguageFeature() {
   const query = `*[_type == "Fetures"]{_id, title, slug, publishedAt, titleImage, Language}`;
   const blogs = await client.fetch(query);

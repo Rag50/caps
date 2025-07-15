@@ -1,7 +1,15 @@
 import React from "react";
 import client from "../../../sanity";
-import ReaderPage from "../../../components/auto-subtitle-generator/readerpage";
-import Footer from "../../../components/home/Footer";
+import dynamic from "next/dynamic";
+const Footer = dynamic(() => import("../../../components/home/Footer"), {
+  ssr: false,
+});
+const ReaderPage = dynamic(
+  () => import("../../../components/auto-subtitle-generator/readerpage"),
+  { ssr: false }
+);
+// import ReaderPage from "../../../components/auto-subtitle-generator/readerpage";
+// import Footer from "../../../components/home/Footer";
 import { isMobile } from "react-device-detect";
 import ButtonUI from "../../../components/ui/uploadButton";
 import Image from "next/image";
@@ -16,14 +24,14 @@ export async function generateMetadata({ params }) {
     title: blog.title,
     description: blog.title,
     openGraph: {
-      // images : [
+      // images: [
       //   {
-      //     url: urlFor(blog.image),
+      //     url: urlFor(blog.titleImage).width(800).height(600).url(), // ✅ .url() at the end!
       //     width: 800,
       //     height: 600,
       //     alt: blog.title,
-      //   }
-      // ]
+      //   },
+      // ],
     },
   };
 }
@@ -39,12 +47,9 @@ export default async function readerpage({ params }) {
         <div className="flex flex-col item-center justify-center md:gap-[100px] gap-[50px] md:px-[120px] px-4">
           <div className="flex flex-col justify-between gap-12 md:flex-row">
             <div className="flex flex-col justify-between w-full md:w-1/2">
-              <div></div>
               <div className="flex flex-col items-center justify-center bg-white md:items-start">
                 <div
-                  className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 ${
-                    isMobile ? "w-[193px]" : "w-[256px]"
-                  } px-6 rounded-l-full rounded-r-full overflow-hidden relative`}
+                  className={`bg-gradient-to-r bg-transparent from-[rgba(247,226,247,0.8)] via-[rgba(255,230,195,0.3)] to-[rgba(246,211,207,0.4)] py-1 w-[256px] md:w-[193px] px-6 rounded-l-full rounded-r-full overflow-hidden relative`}
                 >
                   <div className="flex items-center justify-center">
                     <h1
@@ -75,7 +80,6 @@ export default async function readerpage({ params }) {
                   />
                 </div>
               </div>
-              <div></div>
             </div>
             <div className="w-full md:w-1/2">
               <div className="flex py-4 md:py-0 rounded-3xl justify-center items-center bg-[linear-gradient(282.98deg,_rgba(231,_255,_238,_0.6)_2.46%,_rgba(229,_234,_255,_0.6)_51.52%,_rgba(251,_230,_243,_0.6)_95.11%)]">
@@ -99,4 +103,3 @@ export default async function readerpage({ params }) {
   );
 }
 
-readerpage;
