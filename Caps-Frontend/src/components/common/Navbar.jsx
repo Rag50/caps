@@ -259,7 +259,7 @@ export default function Navbar() {
                   <Link href="/blog" className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]">Blogs</Link>
                   <button
                     onClick={() => setIsOpen(!isOpen)}
-                    className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
+                    className="pl-7 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
                   >
                     Free Tools  ▾
                   </button>
