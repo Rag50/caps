@@ -492,7 +492,7 @@ const UplooadUi = ({
                   <div className="absolute flex items-center justify-center w-full h-full loader-dialog top-20">
                     <div className="flex flex-col items-center ">
                       <div className="absolute inset-0 dark:bg-[#1D1C20] flex items-center justify-center">
-                        <LottieAnimation />
+                        <LottieAnimation wh={240} vb={160} cx={80} r={70} sw={3.5} sd={10}/>
                       </div>
                       {isCounting ? (
                         <p

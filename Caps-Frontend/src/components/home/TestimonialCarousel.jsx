@@ -8,6 +8,7 @@ const imageTestimonials = [
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial1.png",
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial2.png",
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial3.png",
+  "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial4.png",
 ];
 
 export default function TestimonialCarousel() {

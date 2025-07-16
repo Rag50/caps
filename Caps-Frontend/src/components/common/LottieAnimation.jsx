@@ -2,7 +2,7 @@
 //LottieAnimation
 import React, { useEffect, useRef, useState } from 'react';
 
-const LottieAnimation = () => {
+const LottieAnimation = ({ wh = 240, vb = 160, cx = 80, r = 70, sw = 3.5, sd = 10 }) => {
   const containerStyle = {
     display: 'flex',
     flexDirection: 'column',
@@ -29,8 +29,8 @@ const LottieAnimation = () => {
   }, []);
 
   return (
-    <div style={containerStyle}>
-      <svg width="240" height="240" viewBox="0 0 160 160">
+    <div className="flex items-center justify-center">
+      <svg width={wh} height={wh} viewBox={`0 0 ${vb} ${vb}`}>
         <defs>
           <linearGradient id="grad" x1="1" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#ff0000" />
@@ -42,30 +42,25 @@ const LottieAnimation = () => {
         </defs>
         <circle
           ref={circleRef}
-          cx="80"
-          cy="80"
-          r="70"
+          cx={cx}
+          cy={cx} // same as cx to keep it centered
+          r={r}
           fill="none"
           stroke="url(#grad)"
-          strokeWidth="3.5"
-          strokeDasharray="10 10"
+          strokeWidth={sw}
+          strokeDasharray={`${sd} ${sd}`}
           strokeLinecap="round"
           style={{
-            transformOrigin: 'center',
+            transformOrigin: "center",
             animation: `spin ${duration}s linear infinite`,
           }}
         />
       </svg>
 
-      {/* Keyframes */}
       <style>{`
         @keyframes spin {
-          0% {
-            transform: rotate(0deg);
-          }
-          100% {
-            transform: rotate(360deg);
-          }
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
         }
       `}</style>
     </div>
