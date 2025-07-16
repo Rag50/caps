@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useContext } from "react";
 import { sidebarContext } from "@/app/layout";
+import LangugageContainer from "./LangugageContainer"
 
 export default function Card() {
   const { loggedIn } = useContext(sidebarContext);
@@ -41,21 +42,7 @@ export default function Card() {
 
 
         {/* Card 2: Languages */}
-          <div className="relative rounded-[24px] bg-[linear-gradient(0deg,_#9FFF74_-19.4%,_#00BCA4_97.1%)] w-[348px] h-[340px] md:w-[630px] md:h-[600px] flex flex-col pt-0">
-            <div className="flex items-center justify-center mb-2 space-x-2 mt-[30px] md:mt-[61px]">
-              <h1 className="text-[38px] md:text-[56px] font-bold text-[#06231F]" style={{ fontFamily: "Anton, sans-serif" }}>Supported Language</h1>
-            </div>
-            {/* Image centered horizontally, no top margin */}
-            <div className="relative rounded-[24px] w-[348px] h-[340px] md:w-[630px] md:h-[600px] overflow-hidden">
-              <Image
-                src="https://capsaistore.blob.core.windows.net/capsaiassets/lang.png"
-                alt="Card 1"
-                fill
-                className="object-contain"
-              />
-            </div>
-
-          </div>
+          <LangugageContainer/>
       </div>
 
       {/* 🔹 Fullscreen Card */}
@@ -73,21 +60,21 @@ export default function Card() {
           </p>
           <Link
             href={loggedIn ? "/workspace/projects" : "/onboarding/projects"}
-            className="inline-block bg-[#124D7A] text-white text-md font-semibold px-10 py-6 rounded-[1000px]"
+            className="inline-block bg-[#124D7A] text-white text-md font-semibold px-9 py-3 md:py-6 rounded-[1000px]"
           >
             Start Creating Now
           </Link>
         </div>
 
         {/* Right Image */}
-        <div className="flex justify-center w-full lg:w-[48%] lg:mt-24">
+        <div className="flex justify-center w-full lg:w-[48%] lg:mt-24 md:ml-0 ml-16">
           <Image
             loading="lazy"
             src="https://capsaistore.blob.core.windows.net/capsaiassets/girl.png"
             alt="Girl"
             width={467}
             height={482}
-            className="z-10 object-contain"
+            className="z-10 object-contain w-[280px] md:w-[467px] md:h-[482px]"
           />
         </div>
 
@@ -98,7 +85,7 @@ export default function Card() {
             alt="Eye"
             width={234}
             height={84}
-            className="absolute object-contain z-0 -left-[15px] md:left-[600px] bottom-[184px]  md:bottom-[169px] w-[180px] h-[76px] md:w-[334px] md:h-[124px]"
+            className="absolute object-contain z-0 -left-[10px] md:left-[600px] bottom-[100px]  md:bottom-[169px] w-[160px] h-[76px] md:w-[334px] md:h-[124px]"
           />
       </div>
     </div>

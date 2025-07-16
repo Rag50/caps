@@ -13,7 +13,6 @@ const Footer = dynamic(() => import("../components/home/Footer"), { ssr: false }
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
@@ -29,7 +28,6 @@ import ImageList from "../components/home/ImageList";
 // import CTAfooter from "@/components/home/CTAfooter";
 import { getCookie, setCookie } from "../utils/cookieUtil";
 import { createAccessToken } from "../apis/userApis";
-import languageSupport from "../assets/home/languageSupport.svg";
 
 export default function Home() {
   const { data: session } = useSession();

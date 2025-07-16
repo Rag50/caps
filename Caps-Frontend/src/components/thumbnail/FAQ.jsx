@@ -3,51 +3,45 @@ import React, { useState } from "react";
 const faqData = [
   {
     id: "item-1",
-    question: "How can I download a YouTube Shorts video?",
+    question: "What is a YouTube Thumbnail Downloader?",
     answer:
-      "To download a YouTube Shorts video, simply copy the Shorts video URL from YouTube, paste it into the input box above, click Download, and choose your preferred video quality. The video will instantly save to your device without needing any software or login.",
+      "A YouTube Thumbnail Downloader is a free online tool that lets you extract and download the thumbnail images of any public YouTube video in high resolution. Just paste the video link, and you’ll get access to HD, SD, and other available thumbnail sizes instantly.",
   },
   {
     id: "item-2",
-    question: "Is this YouTube Shorts downloader free to use?",
+    question: "How can I download a YouTube video thumbnail using Capsai?",
     answer:
-      "Yes! Our YouTube Shorts downloader is completely free and has no hidden charges. You don't need to create an account or download any app — just paste the link and start downloading.",
+      "Simply copy the URL of the YouTube video, paste it into the input field on this page, and click the 'Download Thumbnail' button. Our tool will instantly fetch all available thumbnail sizes that you can preview and save.",
   },
   {
     id: "item-3",
-    question: "What video quality can I download?",
+    question: "Do I need to sign up or install anything to use this tool?",
     answer:
-      "You can download Shorts in various resolutions, including 720p, 1080p, and 4K (if available). Our tool ensures the best possible quality is preserved during the download.",
+      "No, there’s no sign-up, login, or installation required. The Capsai YouTube Thumbnail Downloader works completely online and is free to use without any limitations.",
   },
   {
     id: "item-4",
-    question: "Can I download Shorts on my phone or tablet?",
+    question: "4. Can I download thumbnails in HD quality?",
     answer:
-      "Absolutely. This tool works perfectly on all devices, including mobile phones and tablets. Just open the page in your browser, paste the link, and download the video directly to your gallery.",
+      "Yes! Our tool fetches the highest quality thumbnails available for the video, including Full HD (1280x720) and 480p resolutions. You can download both standard and high-quality versions depending on what YouTube provides.",
   },
   {
     id: "item-5",
-    question: "Do I need to install any app or register to use this tool?",
+    question: "Is it legal to download YouTube thumbnails?",
     answer:
-      "No, you don't need to install anything or sign up. This is a completely browser-based tool that works instantly on desktop and mobile.",
+      "Downloading thumbnails is allowed for personal or fair use purposes such as research, commentary, education, or thumbnails for reaction videos. However, always ensure you respect copyright and content ownership when using them.",
   },
   {
     id: "item-6",
-    question: "Can I save the Shorts video as audio (MP3)?",
+    question: "Does this tool work for private or age-restricted videos?",
     answer:
-      "Yes! You can choose to extract just the audio from a YouTube Shorts video by selecting the MP3 option during download. It's quick and free.",
+      "No, our downloader only works with publicly available YouTube videos. Private, age-restricted, or region-blocked content cannot be accessed for thumbnail extraction due to YouTube’s privacy settings.",
   },
   {
     id: "item-7",
-    question: "Are there any limits on how many videos I can download?",
+    question: "Can I use these thumbnails in my own videos or content?",
     answer:
-      "No, there are no limits. You can download as many YouTube Shorts as you like — without ads, watermarks, or restrictions.",
-  },
-  {
-    id: "item-8",
-    question: "Is it legal to download YouTube Shorts?",
-    answer:
-      "Downloading Shorts for personal use is typically fine. However, we recommend you only download content that you own or have permission to use. Please respect copyright laws and YouTube's terms of service.",
+      "You can use thumbnails for personal use, inspiration, or design references. For commercial or public use, it’s best to create your own thumbnails or seek permission from the original content owner to avoid copyright infringement.",
   },
 ];
 
