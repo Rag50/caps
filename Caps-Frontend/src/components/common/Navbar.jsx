@@ -110,11 +110,7 @@ export default function Navbar() {
 
   return (
     <div
-      className={`w-full ${
-        isHomePage
-          ? "bg-[linear-gradent(282.98deg,_rgba(231,_255,_238,_0.4)_2.46%,_rgba(229,_234,_255,_0.4)_51.52%,_rgba(251,_230,_243,_0.4)_95.11%)]"
-          : "bg-white"
-      }`}
+      className={`w-full dark:bg-black bg-white`}
     >
       <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
@@ -304,7 +300,7 @@ export default function Navbar() {
                 </div>
               </>
             )}
-            <ThemeToggle/>
+            {/* <ThemeToggle/> */}
           </div>
         </>
         <div

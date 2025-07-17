@@ -6,7 +6,7 @@ import { getFirestore } from "firebase/firestore";
 import { app } from "../utils/firebaseConfig";
 import useUserData from "@/hooks/useUserData";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
+import { useTheme } from "../context/ThemeContext";
 import logoDark from "../assets/logo-dark.svg";
 import logo from "../assets/logo.svg";
 import timeIcon from "../assets/Vector.png";
@@ -66,17 +66,14 @@ const AppSideBar = () => {
 
   const renderUserInfo = () => (
     <div
-      className="w-[252px] h-[191px] mt-[50px] px-3 py-5 rounded-lg flex flex-col gap-0 justify-between"
-      style={{
-        background:
-          "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
-      }}
+      className={`w-[252px] h-[191px] mt-[50px] px-3 py-5 rounded-lg flex flex-col gap-0 justify-between
+    ${theme === "dark" ? "bg-[#27272A]" : "bg-custom-light-gradient"}`}
     >
       {hideBar ? (
         <div className="flex flex-col items-center justify-between h-full space-y-3 text-center">
           <div className="flex flex-col space-y-1">
             <h1
-              className="text-[16px]"
+              className="text-[16px] dark:text-black"
               style={{ fontFamily: "Anton, sans-serif" }}
             >
               Level Up Your Content with AI
@@ -126,7 +123,7 @@ const AppSideBar = () => {
         <div className="flex flex-col items-start justify-center h-full gap-4">
           {userData && (
             <div
-              className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
+              className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full dark:bg-black ${
                 userData.usertype === "free"
                   ? "text-[#3FB81B] bg-[#E8FFE7]"
                   : "bg-[#FFFFFF] text-[#A043E4]"
@@ -137,10 +134,10 @@ const AppSideBar = () => {
           )}
           <div className="w-full">
             <div>
-              <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
+              <span className="mr-2 font-semibold text-stone-800 dark:text-white">
                 {userData?.videomins ?? ".."}
               </span>
-              <span className="text-stone-600 dark:text-[#EDEDED]">
+              <span className="text-stone-600 dark:text-white">
                 mins remaining
               </span>
             </div>
@@ -174,13 +171,13 @@ const AppSideBar = () => {
           className="w-[20px] h-[20px] mt-2"
           alt="Info Icon"
         />
-        <span className="text-[#007BFF] font-semibold text-[14px]">
+        <span className="text-[#007BFF] dark:text-white  font-semibold text-[14px]">
           Never run out of mins, switch to{" "}
-          <span className="font-bold underline">Premium</span>
+          <span className="font-bold underline text-[#007BFF]">Premium</span>
         </span>
       </div>
     ) : (
-      <div className="bg-[#FFFFFF] p-3 flex items-center justify-center gap-2 text-[14px] font-bold w-full rounded-lg">
+      <div className="bg-[#FFFFFF] dark:bg-black p-3 flex items-center justify-center gap-2 text-[14px] font-bold w-full rounded-lg">
         <Link
           className="text-[#007BFF] underline text-[14px] font-semibold"
           href="/workspace/pricing"
@@ -205,7 +202,7 @@ const AppSideBar = () => {
             </Link>
           </div>
           <div className="flex flex-col mt-[64px]">
-            <ul>
+            <ul className="space-y-1">
               {menuItems.map((item, index) => (
                 <li key={index}>
                   <Link
@@ -213,8 +210,8 @@ const AppSideBar = () => {
                     onClick={() => handleMenuItemClick(index)}
                     className={`flex items-center p-4 rounded-[8px] gap-4 ${
                       selectedItem === index
-                        ? "text-black font-bold bg-[#F5F5F5] dark:bg-gray-800"
-                        : "text-gray-700 hover:text-black hover:font-bold hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
+                        ? "text-black dark:text-white font-bold bg-[#F5F5F5] dark:bg-[#27272A]"
+                        : "text-gray-700 hover:text-black hover:font-bold hover:bg-[#27272A] dark:text-white dark:hover:bg-[#27272A]"
                     }`}
                   >
                     {item.icon && (

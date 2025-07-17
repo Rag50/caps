@@ -10,7 +10,7 @@ import Link from "next/link";
 import { sidebarContext } from "@/app/layout";
 import { useContext } from "react";
 import toast from "react-hot-toast";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import ErrorToast from "./common/failedToast";
 import Inflag from "../../assets/Ind.png";
 import Usflag from "../../assets/Usflag.png";
@@ -32,18 +32,6 @@ const UplooadUi = ({
   setTextPosition,
 }) => {
   const { theme } = useTheme();
-
-  // const videoStyle = {
-  //   maxWidth: "100%",
-  //   maxHeight: "100%",
-  //   height: "564px",
-  // };
-
-  // const videoStyleDesktop = {
-  //   height: "564px",
-  //   width: "317px",
-  // };
-
   const [count, setCount] = useState(1);
   const [isCounting, setIsCounting] = useState(true);
   const [getPremium, setgetPremium] = useState(false);
@@ -185,10 +173,10 @@ const UplooadUi = ({
   const [videoWidth, setVideoWidth] = useState(0);
   const [videoHeight, setVideoHeight] = useState(0);
   const [ratio, setRatio] = useState("1:1");
+
+  
   return (
     <>
-      {/* <BottomSheet isVisible={showBottomSheet} theme={theme} />
-      <TopRightNotification isVisible={showBottomSheet} /> */}
       {getPremium && (
         <div>
           <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
@@ -249,10 +237,10 @@ const UplooadUi = ({
           </div>
         </div>
       )}
-      <div className="py-5 sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]">
+      <div className="py-5 sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px] md:mt-16">
         {showVideo ? (
-          <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0">
-            <div className="relative flex items-center justify-center bg-[#F0F0F0]  w-full rounded-[10px]">
+          <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0 ">
+            <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729]  w-full rounded-[10px]">
               <video
                 className="object-cover"
                 style={{
@@ -279,7 +267,7 @@ const UplooadUi = ({
                 Your browser does not support the video tag .
               </video>
               <Link
-                className="absolute top-1 right-1 bg-white rounded-[6px] p-2 border-[#F7F7F7]"
+                className="absolute top-1 right-1 bg-white dark:bg-black rounded-[6px] p-2 border-[#F7F7F7]"
                 onClick={() => reloadPage()}
                 href={"/upload-video"}
               >
@@ -287,10 +275,10 @@ const UplooadUi = ({
               </Link>
             </div>
 
-            <h1 className="font-bold">Choose Language</h1>
+            <h1 className="font-bold dark:text-[#6C6C6D]">Choose Language</h1>
 
             <div
-              className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
+              className="relative flex justify-between items-center bg-[#F0F0F0] dark:bg-[#262729] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
               onClick={() => setShowLanguage(!showLanguage)}
             >
               <div className="flex items-center gap-2 p-2 font-bold">
@@ -318,7 +306,7 @@ const UplooadUi = ({
                 )}
               </div>
 
-              <div className="p-2 bg-white rounded-lg">
+              <div className="p-2 bg-white rounded-lg dark:bg-black">
                 <IoIosArrowDown
                   style={{
                     transform: showLanguage ? "rotate(180deg)" : "rotate(0deg)",
@@ -328,7 +316,7 @@ const UplooadUi = ({
               </div>
 
               {showLanguage && (
-                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] scrollbar-hidden overflow-y-auto z-50">
+                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white dark:bg-[#262729] top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] dark:border-[#262729] h-[240px] scrollbar-hidden overflow-y-auto z-50">
                   {language.map((lang) => (
                     <div
                       key={lang.value}
@@ -337,11 +325,11 @@ const UplooadUi = ({
                         setLanguageError(""); // clear error on valid selection
                         setShowLanguage(false);
                       }}
-                      className={`font-bold flex items-center gap-2 p-2 bg-[#F0F0F0] rounded-[10px]
+                      className={`font-bold flex items-center gap-2 p-2 bg-[#F0F0F0] dark:bg-black rounded-[10px]
                         ${
                           lang.value === selectedLanguage
-                            ? "border-2 border-black"
-                            : "border border-[#F7F7F7]"
+                            ? "border-2 border-black dark:border-l dark:border-r dark:border-gray-700"
+                            : "border border-[#F7F7F7] dark:border-none"
                         }`}
                     >
                       {lang.lottie && (
@@ -370,22 +358,22 @@ const UplooadUi = ({
 
             {/* 👇 Error below dropdown */}
             {languageError && (
-              <div className="flex items-center gap-2 mt-2 text-sm font-semibold text-red-600">
+              <div className="flex items-center gap-2 mt-1 text-sm font-semibold text-red-600">
                 <MdErrorOutline className="text-lg" />
                 <span>{languageError}</span>
               </div>
             )}
 
 
-            <h1 className="font-bold">Subtitle length</h1>
-            <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
+            <h1 className="font-bold dark:text-[#6C6C6D]">Subtitle length</h1>
+            <div className=" flex py-1 bg-[#F0F0F0] dark:bg-[#262729]  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
               {optionSubtitle.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => handleOptionSubtitleLength(item)}
-                  className={`rounded-[10px] justify-evenly py-2 items-start w-full  text-center ${
+                  className={`rounded-[10px] justify-evenly py-2 items-start w-full text-center ${
                     item === styleoption
-                      ? "bg-white text-[#007BFF] font-bold"
+                      ? "bg-white text-[#007BFF] font-bold dark:bg-black dark:text-white"
                       : "font-medium  px-8 "
                   }`}
                 >
@@ -393,22 +381,6 @@ const UplooadUi = ({
                 </div>
               ))}
             </div>
-            {/* <h1 className="font-bold">Subtitle Position</h1>
-            <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
-              {optionSubtitlePosition.map((item, index) => (
-                <div
-                  key={index}
-                  onClick={() => hadleTextPosition(item)}
-                  className={`rounded-[10px] justify-evenly py-2 items-start w-full  text-center ${
-                    item === textPosition
-                      ? "bg-white text-[#007BFF] font-bold"
-                      : "font-medium  px-8 "
-                  }`}
-                >
-                  {item}
-                </div>
-              ))}
-            </div> */}
             <Button
               name={"Proceed"}
               onClick={onProceedClick}
@@ -419,72 +391,6 @@ const UplooadUi = ({
                   : "bg-black"
               }
             />
-            {/* {showConfirmationDialog && (
-              <>
-                
-                <div className="overlay-container">
-                  <div className="overlay"></div>
-                  <div className="confirmation-dialog  gap-1 px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]  items-end">
-                    <div
-                      className="bg-[#F4F4F4] p-1 rounded-[6px] absolute top-2 right-2 cursor-pointer "
-                      onClick={() => reloadPage()}
-                    >
-                      {" "}
-                      <Close className="" />
-                    </div>
-                    <form
-                      onSubmit={confirmUpload}
-                      className="flex flex-col gap-1 px-1 py-2 mt-2 rounded-xl"
-                    >
-                      <div className="w-full mb-[10px]">
-                        <h1 className="text-[#5A5961] dark:text-[#9898A8]">
-                          Select Language
-                        </h1>
-                      </div>
-
-                      <div className="flex flex-col h-[300px]">
-                        <RadioPositionEnd onRadioChange={handleRadioChange} />
-                      </div>
-
-                      <div className="w-full mt-2 ">
-                        <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
-                          Subtitle Length
-                        </h1>
-                      </div>
-                      <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-full  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
-                        {optionSubtitle.map((item, index) => (
-                          <div
-                            key={index}
-                            onClick={() => handleOptionSubtitleLength(item)}
-                            className={`rounded-full justify-evenly py-2 items-start ${
-                              item === styleoption
-                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-8 rounded-full font-bold text-stone-900 dark:text-white"
-                                : "font-medium  px-8 text-[#5A5961] dark:text-[#9898A8]"
-                            }`}
-                          >
-                            {item}
-                          </div>
-                        ))}
-                      </div>
-                      <hr class="border-t border-[#E6E6E6] " />
-                      <div className="mt-2">
-                        <Button
-                          name={"Proceed"}
-                          onClick={confirmUpload}
-                          wfull={true}
-                          buttonColor={
-                            theme === "dark"
-                              ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                              : "bg-black"
-                          }
-                        />
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              </>
-            )}
-             */}
             {!showUploadError && showProgressDialog && (
               <>
                 <div className="overlay-container">
@@ -565,7 +471,7 @@ const UplooadUi = ({
               >
                 Upload your video
               </h1>
-              <p className=" dark:text-[#9898A8] text-[15px]">
+              <p className=" dark:text-[#6C6C6D] text-[15px]">
                 {usertype === "premium"
                   ? " Ensure that video you upload shall match the selected language & has no bg noise"
                   : "Upload size limit 3min or less, ensure that video you upload shall match the selected language "}
@@ -573,75 +479,76 @@ const UplooadUi = ({
             </div>
 
             <div className="mt-1.5 w-full px-3">
-  {/* Hidden input for file upload */}
-  <input
-    type="file"
-    accept="video/mp4,video/mov"
-    onChange={checkLimit}
-    style={{ display: "none" }}
-    id="video-upload"
-  />
+            {/* Hidden input for file upload */}
+            <input
+              type="file"
+              accept="video/mp4,video/mov"
+              onChange={checkLimit}
+              style={{ display: "none" }}
+              id="video-upload"
+            />
 
-  {/* Entire div is clickable and supports drag-drop */}
-  <label
-    htmlFor="video-upload"
-    className={`flex justify-center items-center rounded-lg h-[355px] w-full max-w-[700px] border ${
-      isDragOver ? 'bg-blue-50 border-blue-400' : 'border-dashed border-gray-900/25'
-    } px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] m-auto mobile-only-styles cursor-pointer`}
-    onDragOver={(e) => {
-      e.preventDefault();
-      setIsDragOver(true);
-    }}
-    onDragLeave={() => setIsDragOver(false)}
-    onDrop={(e) => {
-      e.preventDefault();
-      setIsDragOver(false);
-      handleDrop(e);
-    }}
-  >
-    <div className="flex flex-col items-center w-full text-center pointer-events-none">
-      <div className="flex items-center justify-center w-16 h-16">
-        <img
-          src="../../assets/Vector.png"
-          alt="upload icon"
-          className="object-contain w-10 h-10"
-        />
-      </div>
-      <p className="mt-3 text-lg font-[900] text-gray-900">
-        Drag and drop video or{" "}
-        <span className="text-blue-600 font-[900]">browse</span>
-      </p>
-      <p className="px-8 mb-4 text-gray-500">
-        Accepted formats: MP4 and MOV, with a 9:16, <br /> 16:9 & 1:1 aspect ratio supported only
-      </p>
-      <div
-        className="mt-4 md:mt-2 dark:bg-[#29292B]"
-        style={{
-          display: "inline",
-          padding: "10px",
-          justifyContent: "center",
-          borderRadius: "6px",
-          border: "1px solid #DCDFE5",
-          width: "108px",
-          marginInline: "10px",
-        }}
-      >
-        Select
-      </div>
-    </div>
-  </label>
-</div>
+            {/* Entire div is clickable and supports drag-drop */}
+            <label
+              htmlFor="video-upload"
+              className={`flex justify-center items-center rounded-lg h-[355px] w-full max-w-[700px] border dark:border-2 dark:bg-[#1C1D1F] dark:border-[#262729] ${
+                isDragOver ? 'bg-blue-50 border-blue-400' : 'border-dashed border-gray-900/25'
+              } px-3 sm:px-6 py-20 bg-slate-50 dark:bg-[#1D1C20] m-auto mobile-only-styles cursor-pointer`}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragOver(true);
+              }}
+              onDragLeave={() => setIsDragOver(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setIsDragOver(false);
+                handleDrop(e);
+              }}
+            >
+              <div className="flex flex-col items-center w-full text-center pointer-events-none">
+                <div className="flex items-center justify-center w-16 h-16">
+                  {/* Light theme image */}
+                  <img
+                    src="../../assets/Vector.png"
+                    alt="upload icon"
+                    className="block object-contain w-10 h-10 dark:hidden"
+                  />
+
+                  {/* Dark theme image */}
+                  <img
+                    src="../../assets/vector1.png"
+                    alt="upload icon"
+                    className="hidden object-contain w-10 h-10 dark:block"
+                  />
+                </div>
+                <p className="mt-3 text-lg font-[900] text-gray-900 dark:text-white">
+                  Drag and drop video or{" "}
+                  <span className="text-blue-600 font-[900]">browse</span>
+                </p>
+                <p className="px-8 mb-4 text-gray-500">
+                  Accepted formats: MP4 and MOV, with a 9:16, <br /> 16:9 & 1:1 aspect ratio supported only
+                </p>
+                <div
+                  className="mt-4 md:mt-2 dark:bg-[#1C1D1F]"
+                  style={{
+                    display: "inline",
+                    padding: "10px",
+                    justifyContent: "center",
+                    borderRadius: "6px",
+                    border: "1px solid #6C6C6D",
+                    width: "108px",
+                    marginInline: "10px",
+                  }}
+                >
+                  Select
+                </div>
+              </div>
+            </label>
+          </div>
 
 
           </>
-        )}
-        {/* {!user && (
-          <Link href={"/login"}
-          className="bg-black p-4 rounded-[32px] text-white border  text-[14px] font-bold">
-            Login to get more minutes
-          </Link>
-        )} */}
-        
+        )} 
         <style jsx>{`
           .upload-button {
             margin-top: 20px;
