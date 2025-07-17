@@ -4,7 +4,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
 import Navbar from "../components/common/Navbar";
-import MaintenanceModal from "../components/MaintenanceModal/MaintenanceModal";
 import { createContext, useCallback, useEffect, useState, useMemo } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
@@ -43,9 +42,9 @@ const auth = getAuth(app);
 export default function RootLayout({ children, pageProps }) {
   const { theme } = useTheme();
 
-  // Maintenance modal state
-  const [isMaintenanceMode, setIsMaintenanceMode] = useState(true); // Set to true to show maintenance modal
-  const [showMaintenanceModal, setShowMaintenanceModal] = useState(false);
+  // Remove maintenance modal state
+  // const [isMaintenanceMode, setIsMaintenanceMode] = useState(true);
+  // const [showMaintenanceModal, setShowMaintenanceModal] = useState(false);
 
   useEffect(() => {
     if (theme) {
@@ -54,12 +53,12 @@ export default function RootLayout({ children, pageProps }) {
     }
   }, [theme]);
 
-  // Check maintenance mode on component mount
-  useEffect(() => {
-    if (isMaintenanceMode) {
-      setShowMaintenanceModal(true);
-    }
-  }, [isMaintenanceMode]);
+  // Remove maintenance modal effect
+  // useEffect(() => {
+  //   if (isMaintenanceMode) {
+  //     setShowMaintenanceModal(true);
+  //   }
+  // }, [isMaintenanceMode]);
 
   const [open, setOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState();
@@ -71,7 +70,7 @@ export default function RootLayout({ children, pageProps }) {
   const { userData } = useUserData(user?.uid);
 
   const handleMaintenanceModalClose = () => {
-    setShowMaintenanceModal(false);
+    // setShowMaintenanceModal(false);
   };
 
   useEffect(() => {
@@ -200,11 +199,7 @@ export default function RootLayout({ children, pageProps }) {
                 >
                   {" "}
                   <Toaster />
-                  {/* Maintenance Modal */}
-                  <MaintenanceModal 
-                    isOpen={showMaintenanceModal} 
-                    onClose={handleMaintenanceModalClose} 
-                  />
+                  {/* Removed MaintenanceModal */}
                   {open && (
                     <div
                       className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
