@@ -17,7 +17,7 @@ import { urlFor } from "../../../imageUrlBuilder";
 
 export async function generateMetadata({ params }) {
   const { slug } = params;
-  const query = `*[_type == "Fetures" &&  Language == $slug][0]{_id, Language,  titleImage,ctaImage,stepImages}`;
+  const query = `*[_type == "Fetures" &&  slug.current == $slug][0]{_id, Language,  titleImage,ctaImage,stepImages}`;
   const blog = await client.fetch(query, { slug });
 
   return {
@@ -39,7 +39,7 @@ export default async function readerpage({ params }) {
   // const [blog, setBlog] = useState(null);
 
   const { slug } = params;
-  const query = `*[_type == "Fetures" &&  Language == $slug][0]{_id, Language,  titleImage,ctaImage,stepImages}`;
+  const query = `*[_type == "Fetures" &&  slug.current == $slug][0]{_id, Language,title,  titleImage,ctaImage,stepImages}`;
   const blog = await client.fetch(query, { slug });
   return (
     <article>
