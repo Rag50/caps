@@ -1,7 +1,7 @@
-// next-sitemap.config.js   ← keep .js if "type":"module" is set
+// next-sitemap.config.js
 import client from './src/sanity.js';
 
-/** Sanity query */
+/** Sanity blog query */
 const QUERY = `
   *[_type == "post" && defined(slug.current)]{
     "slug": slug.current,
@@ -16,16 +16,47 @@ const config = {
   sitemapSize: 5000,
   generateAppDirSitemap: true,
 
-  additionalPaths: async () => {
+  // Extra canonical & international support
+  alternateRefs: [
+    {
+      href: 'https://capsai.co',
+      hreflang: 'en',
+    },
+  ],
+
+  // Robots.txt customizations
+  robotsTxtOptions: {
+    policies: [
+      {
+        userAgent: '*',
+        allow: '/',
+      },
+    ],
+    additionalSitemaps: [
+      'https://capsai.co/server-sitemap.xml',
+    ],
+  },
+
+  // Blog pages from Sanity
+  additionalPaths: async (config) => {
     const posts = await client.fetch(QUERY);
 
-    return posts.map(p => ({
-      loc: `/blog/${p.slug}`,
-      lastmod: new Date(p._updatedAt).toISOString(),
-      changefreq: 'weekly',
-      priority: 0.8,
-    }));
+    return [
+      ...posts.map((p) => ({
+        loc: `/blog/${p.slug}`,
+        lastmod: new Date(p._updatedAt).toISOString(),
+        changefreq: 'weekly',
+        priority: 0.8,
+      })),
+      {
+        // YouTube Downloader Page — hardcoded, priority 1
+        loc: '/youtube-short-downloader',
+        lastmod: new Date().toISOString(),
+        changefreq: 'weekly',
+        priority: 1.0,
+      },
+    ];
   },
 };
 
-export default config;   // ← ES-module export
+export default config;

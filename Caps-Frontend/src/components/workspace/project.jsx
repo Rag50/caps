@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useState, useRef, useContext } from "rea
 import Image from "next/image";
 import Link from "next/link";
 export const dynamic = 'force-dynamic';
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import {
   collection,
   doc,
@@ -382,7 +382,7 @@ const Project = ({}) => {
             <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
               
               <Link
-                className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden dark:bg-[#27272A]"
+                className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                 href= {loggedIn ? "/upload-video" : "/login"}
               >
                 <div className="flex flex-col px-5 md:px-10">
@@ -404,7 +404,7 @@ const Project = ({}) => {
                 </div>
               </Link>
               <div
-                className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#27272A]"
+                className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                 onClick={() => setShowcommingsoonPopup(true)}
               >
                 <div className="flex flex-col px-5 md:px-10">

@@ -9,7 +9,7 @@ import { Close } from "@mui/icons-material";
 import foldericon from "../../assets/icon/folderImage.png";
 import iIcon from "../../assets/icon/iIcon.png";
 import { FaClosedCaptioning } from "react-icons/fa";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import VideoWithSubtitles from "./VideoWithSubtitles";
 import { FaPlay } from "react-icons/fa";
 import { FaPause } from "react-icons/fa";
@@ -801,10 +801,10 @@ const Editor = ({
 
       {/* editor */}
 
-      <div className=" bg-[#F7F7F7] flex flex-col max-h-screen max-w-[1440px] mx-auto">
+      <div className=" bg-[#F7F7F7] flex flex-col dark:bg-[#27272A] max-h-screen max-w-[1470px] mx-auto">
         {/* navbar */}
 
-        <div className="items-center justify-between hidden p-3 bg-white border-b md:flex">
+        <div className="items-center justify-between hidden p-3 bg-white border-b dark:bg-black md:flex">
           <div className="flex items-center justify-between text-black">
             <Link href="/" className="">
               <Image
@@ -820,7 +820,7 @@ const Editor = ({
             <Link
               href="/upload-video"
               // onClick={reloadPage}
-              className=" py-2 px-4 rounded-[10px] text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#B0B0B0] dark:border-[#1D1C20] font-medium"
+              className=" py-2 px-4 rounded-[10px] text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#B0B0B0] dark:border-[#27272A] font-medium"
             >
               Upload new
             </Link>
@@ -833,17 +833,17 @@ const Editor = ({
                   setisexportDropdownOpen(!isexportDropdownOpen);
                 }
               }}
-              className="relative flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
+              className="relative flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-white bg-stone-900 dark:bg-black border border-stone-800 font-semibold dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
             >
               <Image
                 src={videoIcon}
                 alt="video"
                 className="w-4 "
-                style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                style={{ filter: theme === "dark" ? "" : "invert(1)" }}
               />
               Export
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform ${
+                className={`w-4 h-4 ml-2 transform transition-transform  ${
                   isexportDropdownOpen ? "rotate-180" : "rotate-0"
                 }`}
                 xmlns="http://www.w3.org/2000/svg"
@@ -898,7 +898,7 @@ const Editor = ({
             </div>
             <Link
               href="/workspace/projects"
-              className="p-[10px] rounded-[10px] text-white dark:text-black bg-white border border-[#F0F0F0] font-semibold"
+              className="p-[10px] rounded-[10px] text-white dark:text-black dark:bg-black bg-white border border-[#F0F0F0] dark:border-[#27272A] font-semibold"
             >
               <Image
                 src="https://capsaistore.blob.core.windows.net/capsaiassets/FolderIcon.svg"
@@ -957,7 +957,7 @@ const Editor = ({
             </div>
           ) : null}
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col md:w-[700px] w-full h-[calc(100vh-80px)] border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-t-xl ">
+          <div className="hidden md:flex flex-col md:w-[700px] w-full h-[calc(100vh-80px)] border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-t-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -1010,7 +1010,7 @@ const Editor = ({
             isOpen={isBottomSheetOpen}
             onClose={() => setBottomSheetOpen(false)}
           >
-            <div className="flex-1 px-3 w-full  h-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl z-100">
+            <div className="flex-1 px-3 w-full  h-full border-r bg-[#FFFFFF] dark:bg-[#272629] rounded-xl z-100">
               <TopOptionsBar
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}
@@ -1092,22 +1092,22 @@ const Editor = ({
 
           <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
             <div className="items-center justify-center hidden md:flex">
-              <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
+              <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
                     key={resolution}
                     className={`p-2 rounded ${
                       videoResolution === resolution
-                        ? "bg-[#F0F0F0]"
-                        : "bg-white"
+                        ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                        : "bg-white dark:bg-black"
                     }`}
                     onClick={() => selectResolution(resolution)}
                   >
                     <div
                       className={`rounded border-2 ${
                         videoResolution === resolution
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0] hover:border-gray-300"
+                          ? "border-blue-500 dark:border-white"
+                          : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
                       }`}
                       style={{
                         width:
@@ -1162,7 +1162,7 @@ const Editor = ({
             </div>
 
             {/* controls */}
-            <div className="relative h-full  bg-[#ffffff] md:pt-5 pt-0 px-2">
+            <div className="relative h-full  bg-[#ffffff] dark:bg-black md:pt-5 pt-0 px-2">
               <div className="flex items-center justify-between gap-5 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">
@@ -1256,7 +1256,7 @@ const Editor = ({
                     onClick={() => {
                       setIsPlaying(!isPlaying);
                     }}
-                    className="p-2 rounded-full cursor-pointer bg-white/10 hover:bg-white/20 focus:outline-none"
+                    className="p-2 rounded-full cursor-pointer bg-white/10 hover:bg-white/20 focus:outline-none dark:bg-black"
                   >
                     {isPlaying ? (
                       <FaPause className="w-4 h-4" />
@@ -1270,13 +1270,13 @@ const Editor = ({
                 {/* Volume Control */}
                 <div className="relative">
                   <div
-                    className="border p-[6px] md:ml-0 ml-0 rounded-[4px]  border-[#F0F0F0] bg-white  cursor-pointer "
+                    className="border p-[6px] md:ml-0 ml-0 rounded-[4px]  border-[#F0F0F0] bg-white  cursor-pointer dark:bg-[#27272A] dark:border-none"
                     onClick={toggleSlider}
                   >
                     <Image
-                      src={
-                        "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon.svg"
-                      }
+                      src={theme === "dark"
+                            ? "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon-dark.png"
+                            : "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon.svg"}
                       className="w-[17px] h-[17px]"
                       height={16}
                       width={24}
@@ -1286,7 +1286,7 @@ const Editor = ({
 
                   {/* Slider */}
                   {isSliderVisible && (
-                    <div className="absolute bottom-8 -right-1 md:right-0  w-30 h-[125px] border rounded  bg-white py-2  shadow-xl">
+                    <div className="absolute bottom-8 -right-1 md:right-0  w-30 h-[125px] border rounded  bg-white py-2 shadow-xl">
                       <Slider
                         value={volume}
                         onChange={handleVolumeChange}

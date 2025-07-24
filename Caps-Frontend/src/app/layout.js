@@ -1,5 +1,4 @@
-"use client";
-
+"use client"
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
@@ -20,20 +19,6 @@ import { ExportProvider } from "../context/exportContext";
 import { ThemeProvider } from '../context/ThemeContext';
 
 const inter = Inter({ subsets: ["latin"] });
-
-const metadata = {
-  title: { default: "Caps AI", template: "%s - Caps AI" },
-  description: "Free AI Subtitle Generator",
-  twitter: {
-    card: "summary_large_image",
-    site: "@capsai_co",
-    title: "Caps AI",
-    description: "Free AI Subtitle Generator",
-    image: "https://capsai.co/",
-  },
-  keywords:
-    " Auto caption generator, AI auto caption generator, best auto caption generator, Bangla auto caption generator, free auto caption generator without watermark, Instagram auto caption generator, Hindi auto caption generator free, free auto caption generator app, Urdu auto caption generator, Marathi auto caption generator, auto caption generator CapCut, auto caption generator AI, auto caption generator app, auto caption generator APK, auto caption generator app free, auto caption generator AI in Hindi, auto caption generator Adobe, auto caption generator Arabic, auto caption generator app mod APK, auto caption generator Android, automatic caption generator app, AI auto caption generator for Instagram, Adobe auto caption generator, AI auto caption generator for Instagram video, AI auto caption generator mod APK, Arabic auto caption generator, audio auto caption generator, auto caption generator mod APK, auto caption generator Bangla, auto caption generator Blink, best auto caption generator free, best auto caption generator app, Bangla auto caption generator app, best auto caption generator Reddit, best AI auto caption generator, best free auto caption generator Reddit, best free auto caption generator app, best free auto caption generator, best Hindi auto caption generator, auto caption generator Canva, auto subtitle generator Chrome extension, auto subtitle generator CapCut, auto subtitle generator Canva, auto subtitle generator Clipchamp, auto subtitle generator Chinese, automatic subtitle generator Canva, automatic subtitle generator CapCut, automatic subtitle generator Chrome, Canva auto caption generator, CapCut auto caption generator, closed caption auto generator, what does auto generated captions mean, what are auto generated captions, cartoon caption examples, caption auto generated meaning, auto generate captions Instagram, auto caption generator DaVinci Resolve, auto caption generator download, auto subtitle generator download, auto subtitle generator DaVinci Resolve free, auto subtitle generator DaVinci, automatic subtitle generator DaVinci, closed caption creator download, auto caption generator free download, auto caption generator APK download, free automatic subtitle generator download, auto caption generator for video free download, how to auto generate captions, what are auto captions, how to auto generate captions on Instagram, auto caption generator free, auto caption generator extension, auto caption generator English India, auto caption generator English Hindi, auto caption generator English, automatic subtitle generator extension, auto caption generator with emoji, auto subtitle generator Firefox extension, closed caption generator Chrome extension, auto subtitle generator After Effects, YouTube auto subtitle generator extension, English India auto caption generator, auto caption generator Hindi to English, how to auto generate captions on YouTube, how to turn on auto generated captions on YouTube, what is auto caption in Word, auto caption generator for video free without watermark, auto caption generator free Reddit, auto caption generator for photo, auto caption generator for video Hindi, auto caption generator for Instagram post, auto caption generator free AI, auto caption generator free app, auto caption generator for video free in Urdu, auto caption generator free in Hindi, free auto caption generator, free AI auto caption generator, free Hindi auto caption generator, free auto caption generator Reddit, free auto caption generator APK, free auto caption generator app for Android, free auto caption generator apps, free Urdu auto caption generator, free auto caption generator for Android, auto caption generator Gujarati, auto caption generator GitHub, auto subtitle generator Google, auto subtitle generator Google extension, AI caption generator free, IG caption generator free, auto quote generator, Gujarati auto caption generator.",
-};
 
 export const sidebarContext = createContext();
 
@@ -139,6 +124,31 @@ export default function RootLayout({ children, pageProps }) {
   return (
     <html lang="en">
       <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I export subtitles?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, export SRT, VTT, or TXT subtitles for YouTube, Reels, etc."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there watermark-free export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, all paid tiers include watermark-free downloads."
+                }
+              }
+            ]
+          })
+        }} />
+
         <link
           href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;700&family=Gilroy:wght@400;500;600;700&display=swap"
           rel="stylesheet"
@@ -160,10 +170,28 @@ export default function RootLayout({ children, pageProps }) {
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039378945132607"
           crossOrigin="anonymous"
         />
-        <title>CapsAI</title>
-        <meta name="description" content={metadata.description} />
+
+        <title>Capsai – AI Subtitle Generator (30+ Languages, Free SRT & No Watermark)</title>
+        <meta name="description" content="Generate accurate AI-powered subtitles in 30+ languages. Export SRT/VTT, add auto-captions to Instagram Reels & YouTube. Watermark-free on paid plans." />
+        <meta name="keywords" content="AI subtitle generator, download SRT, multilingual captions, no watermark subtitles, Instagram Reels captions, auto captions YouTube" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://capsai.co" />
+
+        {/* OpenGraph */}
+        <meta property="og:title" content="Capsai – AI Subtitle Generator" />
+        <meta property="og:description" content="Create captions for videos in 30+ languages. Export SRT, VTT. Perfect for YouTube, Reels, educators, and creators." />
+        <meta property="og:url" content="https://capsai.co" />
+        <meta property="og:image" content="https://capsai.co/og-image.png" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Capsai – Free AI Subtitle Generator" />
+        <meta name="twitter:description" content="Auto-captions for YouTube & Instagram Reels. Free & watermark-free export." />
+        <meta name="twitter:image" content="https://capsai.co/og-image.png" />
+
         <link rel="icon" href="/favicon.ico" />
       </head>
+
       <body
         className={`${inter.className} min-h-screen`}
       >

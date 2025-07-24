@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import soundvectorHover from "../../assets/icon/soundHover.svg";
 import soundvector from "../../assets/icon/sound.svg";
 import Picker from "emoji-picker-react";
@@ -101,7 +101,7 @@ const SoundPicker = ({ position, onClose, onSoundClick }) => {
         <button onClick={onClose} style={closeButtonStyle} className="">
           <IoClose />
         </button>
-        <div className="max-w-sm mx-auto bg-white rounded-lg shadow-md p-3">
+        <div className="max-w-sm p-3 mx-auto bg-white rounded-lg shadow-md">
           <div className="grid grid-cols-2 gap-0 text-center">
             {sounds.map((sound, index) => (
               <div
@@ -114,7 +114,7 @@ const SoundPicker = ({ position, onClose, onSoundClick }) => {
             ))}
           </div>
           <button
-            className="mt-3 w-full flex items-center justify-center p-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200"
+            className="flex items-center justify-center w-full p-2 mt-3 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200"
             onClick={() => onSoundClick("")}
           >
             <span className="mr-2">🗑</span> Remove sound
@@ -232,15 +232,15 @@ const VideoCaptionComponents = ({
       onClick={() => setCurrentCaption(indexValue)}
       className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] border-[#F7F7F7] cursor-pointer border ${
         isActive || isHovered || current === indexValue
-          ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
-          : "bg-white"
+          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#27272A]"
+          : "bg-white dark:bg-[black] dark:border-[#27272A] "
       } md:mb-3 mb-[10px]`}
     >
       <div className="flex items-center justify-between">
         <div
           className={`md:px-3 md:py-1 py-1 px-[5px]  font-medium  rounded-[4px] ${
             isActive || isHovered || current === indexValue
-              ? "bg-[#ffffff] text-black"
+              ? "bg-[#ffffff] text-black dark:bg-black dark:text-[#B0B0B0]"
               : "bg-[#B0B0B01A] text-[#B0B0B0]"
           }`}
           style={{ fontSize: "12px" }}
@@ -252,13 +252,13 @@ const VideoCaptionComponents = ({
           <span
             className={` duration-300 rounded  text-stone-800 cursor-pointer  ${
               isActive || isHovered || current === indexValue
-                ? "bg-[#ffffff] text-black"
+                ? "bg-[#ffffff] text-black dark:bg-black"
                 : "bg-[#B0B0B01A]"
             }`}
             onClick={toggleEmojiPicker}
           >
             {current === indexValue
-              ? renderImage({ dark: emojiHover, light: emojiHover }, false)
+              ? renderImage({ dark: emojiicon, light: emojiHover }, false)
               : renderImage({ dark: emojiicon, light: emojiicon }, false)}
           </span>
         </div>

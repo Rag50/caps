@@ -94,7 +94,7 @@ const Timeline = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-hidden bg-white h-28 cursor-grab"
+      className="relative w-full overflow-hidden bg-white h-28 cursor-grab dark:bg-black"
     >
       <div
         ref={timelineRef}
@@ -133,7 +133,7 @@ const Timeline = ({
       {/* Center Marker */}
       <div className="absolute top-0 flex flex-col items-center h-[80%] -translate-x-1/2 pointer-events-none z-5 left-1/2">
         <div
-          className="bg-black"
+          className="bg-black dark:bg-white"
           style={{
             width: "10px",
             height: "7px",
@@ -142,7 +142,7 @@ const Timeline = ({
             marginBottom: "-2px",
           }}
         />
-        <div className="w-[4px] flex-1 bg-black" />
+        <div className="w-[4px] flex-1 bg-black dark:bg-white" />
       </div>
     </div>
   );

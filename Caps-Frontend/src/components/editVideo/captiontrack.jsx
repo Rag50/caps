@@ -81,7 +81,7 @@ function CaptionTrack({
         {subtitles.map((item, index) => (
           <div
             key={index}
-            className="absolute bg-[#F0F0F0] border rounded transition-colors"
+            className="absolute bg-[#F0F0F0] border rounded transition-colors dark:bg-[#272629]"
             style={{
               left: `${item.left}px`,
               width: `${item.width}px`,
@@ -90,7 +90,7 @@ function CaptionTrack({
             }}
             onClick={() => onCaptionClick && onCaptionClick(item.start)}
           >
-            <div className="py-[2px] text-[11px] text-black truncate text-center">
+            <div className="py-[2px] text-[11px] text-black truncate text-center dark:text-[#FFFFFFB2]/70">
               {item.word}
             </div>
           </div>
