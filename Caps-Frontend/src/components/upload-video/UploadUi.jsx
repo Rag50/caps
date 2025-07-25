@@ -492,37 +492,6 @@ const checkLimit = (event) => {
               left: 0.76px;
             }
           }
-          .loader-dialog {
-            width: 278px;
-            height: 278px;
-            border-radius: 18px;
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            z-index: 1000;
-            top: 30%;
-          }
-
-          .overlay-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: absolute;
-            width: 100vw;
-            height: 100vh;
-            top: 0;
-            left: 0;
-            z-index: 999;
-          }
-          .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 999;
-          }
         `}</style>
       </div>
     </>
