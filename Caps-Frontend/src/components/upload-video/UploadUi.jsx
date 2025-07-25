@@ -18,6 +18,11 @@ import { IoIosArrowDown } from "react-icons/io";
 import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
 import { IoClose } from "react-icons/io5";
+import GetPremium from "./popups/GetPremium"
+import LimitExceeded from "./popups/LimitExceeded"
+import FreeUserTimeLimit from "./popups/FreeUserTimeLimit"
+import SizeLimit from "./popups/SizeLimit"
+import Loader from "./popups/Loader"
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -30,6 +35,7 @@ const UplooadUi = ({
   selectedLanguage,
   showUploadError,
   setTextPosition,
+  videoSize,
 }) => {
   const { theme } = useTheme();
   const [count, setCount] = useState(1);
@@ -40,6 +46,8 @@ const UplooadUi = ({
     useContext(sidebarContext);
   const [styleoption, setstyleoption] = useState(optionSubtitle[0]);
   const [isLimitExceeded, setIsLimitExceeded] = useState(false);
+  const [showFreeDurationPopup, setShowFreeDurationPopup] = useState(false);
+  const [showFreeSizePopup, setShowFreeSizePopup] = useState(false);
   const [showLanguage, setShowLanguage] = useState(false);
   const [languageError, setLanguageError] = useState(""); // new for error handling
   const [isDragOver,setIsDragOver]=useState(false);
@@ -107,39 +115,62 @@ const UplooadUi = ({
   const reloadPage = () => {
     window.location.reload();
   };
-  const checkLimit = (event) => {
+
+  
+const checkLimit = (event) => {
     const file = event.target.files[0];
     if (!file) return;
 
+    // --- Define Limits for Free Users ---
+    const FREE_USER_MAX_DURATION_SEC = 180; // 3 minutes
+    const FREE_USER_MAX_SIZE_BYTES = 50 * 1000 * 1000; // 50 MB
+
+    // --- Check if the user is a Free User ---
+    // This condition triggers only for logged-in users who are not premium
+    if (loggedIn && userData?.usertype !== "premium") {
+      // 1. Check File Size first (it's fast)
+      if (videoSize > FREE_USER_MAX_SIZE_BYTES) {
+        setShowFreeSizePopup(true); // Show the size limit popup
+        event.target.value = ""; // Clear the file input
+        return; // Stop processing
+      }
+
+      // 2. Check Video Duration if size is okay
+      const videoElement = document.createElement("video");
+      videoElement.src = URL.createObjectURL(file);
+
+      videoElement.onloadedmetadata = () => {
+        URL.revokeObjectURL(videoElement.src); // Free up memory
+        if (videoElement.duration > FREE_USER_MAX_DURATION_SEC) {
+          setShowFreeDurationPopup(true); // Show the duration limit popup
+          event.target.value = ""; // Clear the file input
+        } else {
+          // Both size and duration are OK for a free user
+          handleFileChange(event);
+        }
+      };
+      return; // End the function here for free users
+    }
+
+    // --- Existing Logic for Premium Users or Not Logged-In Users ---
+    // This part remains unchanged and will run if the user is premium or not logged in.
     const videoElement = document.createElement("video");
-    const url = URL.createObjectURL(file);
-    videoElement.src = url;
+    videoElement.src = URL.createObjectURL(file);
 
     videoElement.onloadedmetadata = () => {
-      const { duration, videoWidth, videoHeight } = videoElement;
-      URL.revokeObjectURL(url); // Free memory
+      const { duration } = videoElement;
+      URL.revokeObjectURL(videoElement.src); // Free memory
 
-      console.log(`Video duration: ${duration} seconds`);
-      console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
+      const nonLoggedInLimit = 180;
 
-      const nonLoggedInLimit = 180; // 3 minutes in seconds
-
-      if (loggedIn) {
+      if (loggedIn) { // This block is now effectively for premium users only
         const allowedDuration = userData.videomins * 60;
-
         if (duration <= allowedDuration) {
-          if (duration <= nonLoggedInLimit) {
-            handleFileChange(event);
-            setIsLimitExceeded(false);
-          } else {
-            handleLimitExceeded(event);
-          }
+          handleFileChange(event);
         } else {
-          userData.usertype === "premium"
-            ? setIsLimitExceeded(true)
-            : setgetPremium(true);
+          setgetPremium(true); // User has run out of their premium minutes
         }
-      } else {
+      } else { // Not logged-in user logic
         if (duration <= nonLoggedInLimit) {
           handleFileChange(event);
         } else {
@@ -177,66 +208,17 @@ const UplooadUi = ({
   
   return (
     <>
-      {getPremium && (
-        <div>
-          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div className="w-80 p-5 border-2 border-gray-300 dark:border-[#29292B] rounded-2xl text-center shadow-lg bg-white dark:bg-[#1D1C20] z-50">
-              <div className="flex justify-center mb-3">
-                <Image
-                  src={theme === "dark" ? loaderDark : loader}
-                  className="w-[135px] h-[112px]"
-                />
-              </div>
-              <h2 className="mb-2 text-xl font-bold text-gray-800 dark:text-white">
-                Your Free Minutes Have Expired!
-              </h2>
-              <p className="text-sm text-gray-500 dark:text-[#D0D0DA] mb-4">
-                You’re out of free minutes, but no worries! 🌟 Unlock CapsAI
-                Premium to create unlimited amazing videos.
-              </p>
-              <Link
-                className="bg-black dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] text-white py-2 px-4 w-full block rounded-full text-base hover:bg-gray-800 transition duration-300"
-                href={"/pricing"}
-              >
-                Get Premium
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-      {isLimitExceeded && (
-        <div>
-          <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-            <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-            <div className="w-80 p-5 border-2 border-gray-300 dark:border-[#29292B] rounded-2xl text-center shadow-lg bg-white dark:bg-[#1D1C20] z-50">
-              <div className="flex justify-center mb-3">
-                <Image
-                  src={
-                    "https://capsaistore.blob.core.windows.net/capsaiassets/images/fuelLimit.png"
-                  }
-                  width={83}
-                  height={102}
-                  alt="fuelLimit"
-                  className="w-[83px] h-[102px]"
-                />
-              </div>
-              <h2 className="mb-2 text-xl font-bold text-gray-800 dark:text-white">
-                Fuel your minutes
-              </h2>
-              <p className="text-sm text-gray-500 dark:text-[#D0D0DA] mb-4">
-                Refuel your minutes and unlock endless subtitle generation!
-              </p>
-              <Link
-                className="bg-black dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] text-white py-2 px-4 w-full block rounded-full text-base hover:bg-gray-800 transition duration-300"
-                href={"/workspace/pricing"}
-              >
-                Get more Minutes
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+      
+      
+      {getPremium && (<GetPremium/>)}
+      
+      {isLimitExceeded && (<LimitExceeded/> )}
+
+      {showFreeDurationPopup && (<FreeUserTimeLimit/>)}
+      
+      {showFreeSizePopup && (<SizeLimit/>)}
+
+      
       <div className="py-5 sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px] md:mt-16">
         {showVideo ? (
           <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0 ">
@@ -391,76 +373,7 @@ const UplooadUi = ({
                   : "bg-black"
               }
             />
-            {!showUploadError && showProgressDialog && (
-              <>
-                <div className="overlay-container">
-                  <div className="overlay"></div>
-                  <div className="absolute flex items-center justify-center w-full h-full loader-dialog top-20">
-                    <div className="flex flex-col items-center ">
-                      <div className="absolute inset-0 dark:bg-[#1D1C20] flex items-center justify-center">
-                        <LottieAnimation wh={240} vb={160} cx={80} r={70} sw={3.5} sd={10}/>
-                      </div>
-                      {isCounting ? (
-                        <p
-                          className="relative"
-                          style={{
-                            fontFamily: "Gilroy",
-                            fontSize: "32px",
-                            fontWeight: 600,
-                            lineHeight: "58.08px",
-                            textAlign: "center",
-                          }}
-                        >
-                          {count}
-                        </p>
-                      ) : (
-                        <>
-                          <p
-                            className="relative"
-                            style={{
-                              fontFamily: "Gilroy",
-                              fontSize: "32px",
-                              fontWeight: 600,
-                              lineHeight: "58.08px",
-                              textAlign: "center",
-                            }}
-                          >
-                            {" "}
-                            90 %
-                          </p>
-                          <p
-                            className="relative"
-                            style={{
-                              fontFamily: "Gilroy",
-                              fontSize: "14px",
-                              fontWeight: 500,
-                              lineHeight: "58.08px",
-                              textAlign: "center",
-                            }}
-                          >
-                            Almost there...
-                          </p>
-                        </>
-                      )}
-                      {isCounting && (
-                        <p
-                          className="relative"
-                          style={{
-                            fontFamily: "Gilroy",
-                            fontSize: "14px",
-                            fontWeight: 500,
-                            lineHeight: "58.08px",
-                            textAlign: "center",
-                          }}
-                        >
-                          Uploading... Please wait.
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </>
-            )}
+            {!showUploadError && showProgressDialog && (<Loader isCounting={isCounting} count={count}/>)}
           </div>
         ) : (
           <>

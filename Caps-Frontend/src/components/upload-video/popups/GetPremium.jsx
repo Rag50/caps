@@ -1,0 +1,42 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import React from 'react'
+
+
+const GetPremium = () => {
+  return (
+    <div>
+      <div class="flex justify-center items-center absolute inset-0 w-full h-full z-50">
+        <div class="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+        <div className="w-80 p-5 border-2 border-gray-300 dark:border-[#29292B] rounded-2xl text-center shadow-lg bg-white dark:bg-[#1D1C20] z-50">
+          <div className="flex justify-center mb-3">
+            <Image
+              src={
+                "https://capsaistore.blob.core.windows.net/capsaiassets/images/fuelLimit.png"
+              }
+              width={83}
+              height={102}
+              alt="fuelLimit"
+              className="w-[83px] h-[102px]"
+            />
+          </div>
+          <h2 className="mb-2 text-xl font-bold text-gray-800 dark:text-white">
+            Your Free Minutes Have Expired!
+          </h2>
+          <p className="text-sm text-gray-500 dark:text-[#D0D0DA] mb-4">
+            You’re out of free minutes, but no worries! 🌟 Unlock CapsAI
+            Premium to create unlimited amazing videos.
+          </p>
+          <Link
+            className="bg-black dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] text-white py-2 px-4 w-full block rounded-full text-base hover:bg-gray-800 transition duration-300"
+            href={"/pricing"}
+          >
+            Get Premium
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default GetPremium
