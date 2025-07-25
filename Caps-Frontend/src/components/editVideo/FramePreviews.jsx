@@ -97,11 +97,10 @@ function FramePreviews({
       style={{ height: `${frameHeight}px`, userSelect: "none" }}
     >
       <div
-        className="flex"
+        className="flex dark:bg-black bg-[#F5F5F5]"
         style={{
           width: `${totalWidth}px`,
           height: `${frameHeight}px`,
-          backgroundColor: "#F5F5F5",
         }}
       >
         {isLoading

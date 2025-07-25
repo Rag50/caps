@@ -36,12 +36,15 @@ const UploadSimple = () => {
   const { theme } = useTheme();
   const router = useRouter();
   const { setVideoData } = useVideoContext();
+  let videoSize=0;
+
+  
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
+    videoSize=(uploadedFile.size)/(1000*1000)
+    console.log(videoSize);
     setFile(uploadedFile);
     const videoObject = URL.createObjectURL(uploadedFile);
-    // console.log("videoObjectURL:")
-    // console.log(videoObject);
     setVideoPreview(videoObject);
     sessionStorage.setItem("video", videoObject);
     handleUpload(uploadedFile);
@@ -56,8 +59,8 @@ const UploadSimple = () => {
   const handleRadioChange = (value) => {
     setselectedLanguage(value);
   };
+  
   const handleTextPosition = (value) => {
-    // console.log(value);
     setTextPosition(value);
   };
   const confirmUpload = async () => {
@@ -75,12 +78,6 @@ const UploadSimple = () => {
       formData.append("userdata", JSON.stringify(userData));
       formData.append("uid", user?.uid);
     }
-
-    // DEBUG
-    // for (let pair of formData.entries()) {
-    //   console.log(`${pair[0]}:`, pair[1]);
-    // }
-
     
     try {
       const response = await axios.post(
@@ -90,28 +87,14 @@ const UploadSimple = () => {
           headers: { "Content-Type": "multipart/form-data" },
         }
       );
-      
+      console.log(response);
       setTranscription(response.data.transcription);
-      // console.log("transcription");
-      // console.log(response.data.transcription);
       setVideodata(response.data);
-      // console.log("videodata");
-      // console.log(response.data);
       setRaw(response.data.rawData);
-      // console.log("raw");
-      // console.log(response.data.rawData);
       setInputfile(response.data.inputFile);
-      // console.log("inputfile");
-      // console.log(response.data.inputFile);
       setSrt(response.data.srt);
-      // console.log("srt");
-      // console.log(response.data.srt);
       setLang(response.data.lang);
-      // console.log("lang");
-      // console.log(response.data.lang);
       setKeys3(response.data.key);
-      // console.log("keys3");
-      // console.log(response.data.key);
 
       setVideoData({
         inputFile:
@@ -194,7 +177,7 @@ const UploadSimple = () => {
   );
 
   return (
-    <div>
+    <div className="md:mb-44">
       <TopRightNotification isVisible={showBottomSheet} />
       {showUploadError && renderUploadErrorPopup()}
       <UploadUi
@@ -217,6 +200,7 @@ const UploadSimple = () => {
         setTextPosition={setTextPosition}
         textPosition={textPosition}
         showUploadError={showUploadError}
+        videoSize={videoSize}
       />
     </div>
   );

@@ -42,9 +42,9 @@ const AppNavBar = () => {
   }, []);
 
   return (
-    <div className="hidden md:block w-full">
-      <div className="flex justify-between w-full py-4 px-11 bg-white items-center">
-        <h1 className="text-[20px] font-bold text-center p-1">
+    <div className="hidden w-full md:block dark:bg-black">
+      <div className="flex items-center justify-between w-full py-4 bg-white dark:bg-black px-11">
+        <h1 className="text-[20px] font-bold text-center p-1 dark:text-white">
           {shouldHideNavbar
             ? "👋 Welcome to CapsAI"
             : `Hello ${userData?.name || "User"} 👋🏼`}
@@ -69,11 +69,11 @@ const AppNavBar = () => {
                     height={25}
                     src={userData.image}
                     alt="User"
-                    className="rounded-full object-cover"
+                    className="object-cover rounded-full"
                   />
                 </div>
               ) : (
-                <div className="font-semibold py-1 px-2 text-white rounded-full">
+                <div className="px-2 py-1 font-semibold text-white rounded-full">
                   <h1>C</h1>
                 </div>
               )}
@@ -94,7 +94,7 @@ const AppNavBar = () => {
                 <div className="shadow-lg rounded-[12px] bg-white dark:bg-[#29292B] p-5 w-60">
                   <Link
                     href="/"
-                    className="flex justify-center items-center gap-3 border border-stone-300 rounded-full p-3 text-stone-700 dark:text-stone-400"
+                    className="flex items-center justify-center gap-3 p-3 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400"
                     onClick={handleLogout}
                   >
                     <p>Logout</p>

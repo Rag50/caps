@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useState, useRef, useContext } from "rea
 import Image from "next/image";
 import Link from "next/link";
 export const dynamic = 'force-dynamic';
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import {
   collection,
   doc,
@@ -287,7 +287,7 @@ const Project = ({}) => {
       <div>
         <h2 className="mb-2 text-xl font-semibold text-left">Latest Edits</h2>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7]">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black">
           {showSkeleton ? (
             renderSkeletons(5)
           ) : videos.length === 0 ? (
@@ -372,7 +372,7 @@ const Project = ({}) => {
           />
         </div>
       )}
-      <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full bg-[#F7F7F7] md:p-0 p-2">
+      <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full bg-[#F7F7F7] dark:bg-black md:p-0 p-2">
         <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
           {/* {renderDragDropArea()} */}
           {/* {renderSearchBar()} */}
@@ -380,8 +380,9 @@ const Project = ({}) => {
           <div className="mt-[10px] w-full space-y-4">
             <h1 className="font-bold text-[20px]">Lets...</h1>
             <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
+              
               <Link
-                className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
+                className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                 href= {loggedIn ? "/upload-video" : "/login"}
               >
                 <div className="flex flex-col px-5 md:px-10">
@@ -403,7 +404,7 @@ const Project = ({}) => {
                 </div>
               </Link>
               <div
-                className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]"
+                className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                 onClick={() => setShowcommingsoonPopup(true)}
               >
                 <div className="flex flex-col px-5 md:px-10">

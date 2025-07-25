@@ -110,11 +110,7 @@ export default function Navbar() {
 
   return (
     <div
-      className={`w-full ${
-        isHomePage
-          ? "bg-[linear-gradent(282.98deg,_rgba(231,_255,_238,_0.4)_2.46%,_rgba(229,_234,_255,_0.4)_51.52%,_rgba(251,_230,_243,_0.4)_95.11%)]"
-          : "bg-white"
-      }`}
+      className={`w-full dark:bg-black bg-white`}
     >
       <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
@@ -281,39 +277,11 @@ export default function Navbar() {
                     </Link>
                   </div>
                 </BasePopup>
+                {/* <ThemeToggle/> */}
               </>
+              
             ) : (
               <>
-                {/* {" "}
-                <div className="relative inline-block text-left">
-                  <Link href="/blog" className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]">Blogs</Link>
-                  <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="pl-7 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
-                  >
-                    Free Tools  ▾
-                  </button>
-
-                  {isOpen && (
-                    <div className="absolute -left-12 top-9 z-10 mt-2 w-60 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
-                      <div className="">
-                        <button
-                          onClick={() => handleSelect('/youtube-short-downloader')}
-                          className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          YouTube Shorts Downloader
-                        </button>
-                        <button
-                          onClick={() => handleSelect('/youtube-thumbnail-downloader')}
-                          className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          YouTube Thumbnail Downloader
-                        </button>
-                        {/* Add more tools here as needed */}
-                      {/* </div>
-                    </div>
-                  )}
-                // </div> */}
                 <div className="flex items-center justify-center gap-5">
                   <Button
                     name={"Get Started"}
@@ -332,6 +300,7 @@ export default function Navbar() {
                 </div>
               </>
             )}
+            {/* <ThemeToggle/> */}
           </div>
         </>
         <div

@@ -2,31 +2,56 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import useAppStore from "@/store";
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
+import { useTheme } from "../../context/ThemeContext";
 import rgbImage from "../../assets/video/rgb.png";
 const VideoStyleComponent = ({
   handleFontClick,
   handleClickd,
   handleColorChange,
 }) => {
-  const fonts = [
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Bam.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Zap.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzz.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/PopAnimate.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Ice.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/wave (1).png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Shine.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Glow.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Slime.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzzy.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Clash.png",
-    "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Drag.png",
-    // "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/spicy.png",
-    // "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/cave.png",
-    // "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/port.png"
+  const { theme } = useTheme();
 
-    
+  
+  const fonts = [
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Bamd.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Bam.png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Zapd.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Zap.png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzzd.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzz.png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/PopAnimated.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/PopAnimate.png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Iced.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Ice.png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Waved.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/wave (1).png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Shined.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Shine.png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Glowd.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Glow.png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Slimed.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Slime.png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzzyd.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzzy.png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Clashd.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Clash.png",
+    theme === "dark"
+      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Dragd.png"
+      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Drag.png",
   ];
+
+  
   const captionColors = useAppStore((state) => state.captionColors);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -41,9 +66,9 @@ const VideoStyleComponent = ({
   return (
     <div className="flex flex-col gap-4 ">
       <div className="flex flex-col gap-2">
-        <div className=" text-black">Select caption style</div>
+        <div className="text-black ">Select caption style</div>
 
-        <div className="flex flex-wrap justify-between gap-3 md:grid-cols-3 grid-cols-2">
+        <div className="flex flex-wrap justify-between grid-cols-2 gap-3 md:grid-cols-3">
           {fonts.map((font, index) => (
             <div key={index}>
               <Image
@@ -63,7 +88,7 @@ const VideoStyleComponent = ({
       <div className="flex flex-col gap-2">
         <div>Select color</div>
         <div
-          className="flex  h-14 w-full rounded-md bg-white  "
+          className="flex w-full bg-white rounded-md h-14 "
           onClick={handleClickd}
         >
           <Image
@@ -77,7 +102,7 @@ const VideoStyleComponent = ({
           />
         </div>
       </div>
-      <div className="flex justify-between  grid-cols-3 ">
+      <div className="flex justify-between grid-cols-3 ">
         {captionColors.slice(0, 4).map(({ color }) => (
           <div
             key={color}

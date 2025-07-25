@@ -49,7 +49,7 @@ const languagesData = [
 const LanguagePill = ({ language }) => (
   <div className="flex items-center gap-2 px-5 py-3 bg-white rounded-full md:px-10 md:py-6 whitespace-nowrap">
     <span className="text-xl md:text-3xl">{language.emoji}</span>
-    <span className="font-medium text-md md:text-xl">{language.name}</span>
+    <span className="font-medium text-md md:text-xl dark:text-black">{language.name}</span>
   </div>
 );
 

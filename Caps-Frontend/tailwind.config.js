@@ -13,6 +13,7 @@ module.exports = {
 			backgroundImage: theme => ({
 				"gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
 				"gradient-linear": "linear-gradient(to right, var(--tw-gradient-stops))",
+				'custom-light-gradient': "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
 			}),
 			colors: {
 				primary: {

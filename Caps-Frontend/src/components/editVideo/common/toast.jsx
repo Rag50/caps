@@ -1,6 +1,5 @@
 import React from "react";
-import Lottie from "lottie-react";
-import animationData from "../../../assets/exportanimation.json";
+import LottieAnimation from "@/components/common/LottieAnimation";
 
 const CustomToast = () => {
   return (
@@ -16,11 +15,7 @@ const CustomToast = () => {
         borderRadius: "12px",
       }}
     >
-      <img
-        src="https://img.icons8.com/arcade/64/bard.png"
-        alt="bard"
-        className="w-[24px] h-[24px]"
-      />
+      <LottieAnimation wh={24} vb={24} cx={12} r={10} sw={1.5} sd={4}/>
       Generating Video Subtitles
     </div>
   );

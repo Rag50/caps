@@ -73,7 +73,7 @@ export default async function LanguageFeature() {
                   className="md:w-[372px] w-[349px] h-[302px]"
                 >
                   <Link
-                    href={`/auto-subtitle-generator/${blog.Language}`}
+                    href={`/auto-subtitle-generator/${blog.slug.current}`}
                     className=""
                   >
                     {blog.titleImage && (
