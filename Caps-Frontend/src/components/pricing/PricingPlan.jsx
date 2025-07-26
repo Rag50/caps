@@ -233,7 +233,7 @@ const PricingPlan = ({ plandata }) => {
 
         // Initialize Dodo Payments Checkout
         DodoPayments.Initialize({
-          mode: 'test', // Change to 'live' in production
+          mode: 'live', // Changed to live mode for production
           onEvent: (event) => {
             console.log('Checkout event:', event);
           },
