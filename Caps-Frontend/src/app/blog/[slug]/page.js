@@ -1,4 +1,5 @@
 import React from "react";
+import { cache } from 'react';
 import client from "../../../sanity";
 import { urlFor } from "../../../imageUrlBuilder";
 import BlogContentPage from "../../../components/blogs/BlogsContentPage";
@@ -19,19 +20,19 @@ export async function generateMetadata({ params }) {
   const plainTextDescription = blog.body
   ?.map(block => block?.children?.map(child => child?.text).join(" "))
   ?.join(" ")
-  ?.slice(0, 160) || "Read this blog on CapsAI";
+  ?.slice(0, 160) || `Read our latest article: ${blog.title}`;
 
   
   return {
     title: blog.title,
-    description: blog.body[0]?.children[0]?.text ?? '',
+    description: blog.body[0]?.children[0]?.text ?? plainTextDescription,
     alternates: {
       canonical: `https://capsai.co/blog/${slug}`,
     },
     openGraph: {
       type: "article",
       title: blog.title,
-      description: blog.body[0]?.children[0]?.text || "Blog post description",
+      description: blog.body[0]?.children[0]?.text || plainTextDescription,
       url: `https://capsai.co/blog/${slug}`,
       siteName: "capsai.co",
       images: [
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: "summary_large_image",
       title: blog.title,
-      description: blog.body[0]?.children[0]?.text || "Blog post description",
+      description: blog.body[0]?.children[0]?.text || plainTextDescription,
       images: [imageUrl || "https://capsai.co/default-image.jpg"],
     },
     // Adding structured data in the metadata

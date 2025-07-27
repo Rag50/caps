@@ -9,7 +9,7 @@ import UploadFailed from "./common/uploadFailed";
 import iIcon from "../../assets/icon/iIcon.png";
 import Image from "next/image";
 import BottomSheet from "../common/bottomsheet";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import TopRightNotification from "../common/topnotification";
 import { useRouter } from "next/navigation";
 import { useVideoContext } from "../../context/videoContext";
@@ -63,6 +63,7 @@ const UploadSimple = () => {
   const handleTextPosition = (value) => {
     setTextPosition(value);
   };
+  
   const confirmUpload = async () => {
     if (!file) return;
     setShowConfirmationDialog(false);
@@ -87,7 +88,6 @@ const UploadSimple = () => {
           headers: { "Content-Type": "multipart/form-data" },
         }
       );
-      console.log(response);
       setTranscription(response.data.transcription);
       setVideodata(response.data);
       setRaw(response.data.rawData);
