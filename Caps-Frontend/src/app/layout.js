@@ -17,6 +17,7 @@ import { isMobile } from "react-device-detect";
 import { VideoProvider } from "../context/videoContext";
 import { ExportProvider } from "../context/exportContext";
 import { ThemeProvider } from '../context/ThemeContext';
+import MaintenanceModal from "../components/MaintenanceModal";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -27,9 +28,9 @@ const auth = getAuth(app);
 export default function RootLayout({ children, pageProps }) {
   const { theme } = useTheme();
 
-  // Remove maintenance modal state
-  // const [isMaintenanceMode, setIsMaintenanceMode] = useState(true);
-  // const [showMaintenanceModal, setShowMaintenanceModal] = useState(false);
+  // Maintenance modal state
+  const [isMaintenanceMode, setIsMaintenanceMode] = useState(true);
+  const [showMaintenanceModal, setShowMaintenanceModal] = useState(false);
 
   useEffect(() => {
     if (theme) {
@@ -38,12 +39,12 @@ export default function RootLayout({ children, pageProps }) {
     }
   }, [theme]);
 
-  // Remove maintenance modal effect
-  // useEffect(() => {
-  //   if (isMaintenanceMode) {
-  //     setShowMaintenanceModal(true);
-  //   }
-  // }, [isMaintenanceMode]);
+  // Maintenance modal effect
+  useEffect(() => {
+    if (isMaintenanceMode) {
+      setShowMaintenanceModal(true);
+    }
+  }, [isMaintenanceMode]);
 
   const [open, setOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState();
@@ -55,7 +56,7 @@ export default function RootLayout({ children, pageProps }) {
   const { userData } = useUserData(user?.uid);
 
   const handleMaintenanceModalClose = () => {
-    // setShowMaintenanceModal(false);
+    setShowMaintenanceModal(false);
   };
 
   useEffect(() => {
@@ -227,7 +228,11 @@ export default function RootLayout({ children, pageProps }) {
                 >
                   {" "}
                   <Toaster />
-                  {/* Removed MaintenanceModal */}
+                  {/* Maintenance Modal */}
+                  <MaintenanceModal 
+                    isOpen={showMaintenanceModal} 
+                    onClose={handleMaintenanceModalClose}
+                  />
                   {open && (
                     <div
                       className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
