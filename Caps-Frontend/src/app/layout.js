@@ -17,7 +17,6 @@ import { isMobile } from "react-device-detect";
 import { VideoProvider } from "../context/videoContext";
 import { ExportProvider } from "../context/exportContext";
 import { ThemeProvider } from '../context/ThemeContext';
-import MaintenanceModal from "../components/MaintenanceModal";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -28,23 +27,12 @@ const auth = getAuth(app);
 export default function RootLayout({ children, pageProps }) {
   const { theme } = useTheme();
 
-  // Maintenance modal state
-  const [isMaintenanceMode, setIsMaintenanceMode] = useState(true);
-  const [showMaintenanceModal, setShowMaintenanceModal] = useState(false);
-
   useEffect(() => {
     if (theme) {
       document.documentElement.classList.remove("light", "dark");
       document.documentElement.classList.add(theme);
     }
   }, [theme]);
-
-  // Maintenance modal effect
-  useEffect(() => {
-    if (isMaintenanceMode) {
-      setShowMaintenanceModal(true);
-    }
-  }, [isMaintenanceMode]);
 
   const [open, setOpen] = useState(false);
   const [loggedIn, setLoggedIn] = useState();
@@ -54,10 +42,6 @@ export default function RootLayout({ children, pageProps }) {
   const pathname = usePathname();
   const router = useRouter();
   const { userData } = useUserData(user?.uid);
-
-  const handleMaintenanceModalClose = () => {
-    setShowMaintenanceModal(false);
-  };
 
   useEffect(() => {
     setVideo(sessionStorage.getItem("video") || "");
@@ -228,11 +212,6 @@ export default function RootLayout({ children, pageProps }) {
                 >
                   {" "}
                   <Toaster />
-                  {/* Maintenance Modal */}
-                  <MaintenanceModal 
-                    isOpen={showMaintenanceModal} 
-                    onClose={handleMaintenanceModalClose}
-                  />
                   {open && (
                     <div
                       className="fixed inset-0 bg-[#29292B] opacity-70 z-40"
