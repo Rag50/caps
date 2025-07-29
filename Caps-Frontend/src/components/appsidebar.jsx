@@ -211,7 +211,7 @@ const AppSideBar = () => {
                     className={`flex items-center p-4 rounded-[8px] gap-4 ${
                       selectedItem === index
                         ? "text-black dark:text-white font-bold bg-[#F5F5F5] dark:bg-[#27272A]"
-                        : "text-gray-700 hover:text-black hover:font-bold hover:bg-[#27272A] dark:text-white dark:hover:bg-[#27272A]"
+                        : "text-gray-700 hover:text-black hover:font-bold dark:text-white dark:hover:bg-[#27272A]"
                     }`}
                   >
                     {item.icon && (

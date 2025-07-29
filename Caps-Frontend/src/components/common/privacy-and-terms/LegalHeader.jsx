@@ -9,12 +9,12 @@ export default function LegalHeader({ title }) {
     <div>
       <button
         onClick={() => router.back()}
-        className="flex gap-2 items-center bg-tertiary px-3 py-1 border  rounded-r-full rounded-l-full hover:bg-slate-100 duration-300 "
+        className="flex items-center gap-2 px-3 py-1 duration-300 border rounded-l-full rounded-r-full bg-tertiary hover:bg-slate-100 "
       >
         <FaArrowLeftLong /> <span className="mt-1 text-sm">Back</span>
       </button>
       <br />
-      <h1 className="text-xl font-semibold">{title}</h1>
+      <h1 className="text-xl font-black">{title}</h1>
     </div>
   );
 }

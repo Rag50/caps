@@ -1,86 +1,47 @@
 import client from "../sanity";
 
 export default async function sitemap() {
-  const query = `*[_type == "post" && defined(slug.current) && defined(publishedAt)] | order(publishedAt desc)[0...1500] {
+  const baseUrl = "https://capsai.co";
+
+  // --- Fetch Blog Posts (This part was correct) ---
+  const blogQuery = `*[_type == "post" && defined(slug.current) && defined(publishedAt)] | order(publishedAt desc)[0...1500] {
     slug,
     publishedAt
   }`;
-  
-  const blogs = await client.fetch(query);
-  const query2 = `*[_type == "Features"]{publishedAt, Language}`;
-  const post = await client.fetch(query2);
+  const blogs = await client.fetch(blogQuery);
+  const blogUrls = blogs.map((blog) => ({
+    url: `${baseUrl}/blog/${blog.slug.current}`,
+    lastModified: new Date(blog.publishedAt).toISOString(),
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
 
-  const blogUrls = blogs.map((blog) => {
-    return {
-      url: `https://capsai.co/blog/${blog.slug.current}`,
-      lastModified: new Date(blog.publishedAt).toISOString(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    };
-  });
- 
-  const languagesUrl = post.map((post) => {
-    return {
-      url: `https://capsai.co/auto-subtitle-generator/${post.Language}`,
-      lastModified: new Date(post.publishedAt).toISOString(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    };
-  });
+  // --- Fetch Feature Pages (Corrected) ---
+  const featureQuery = `*[_type == "Fetures" && defined(slug.current)]{
+    slug,
+    _updatedAt
+  }`;
+  const features = await client.fetch(featureQuery);
+  const featureUrls = features.map((feature) => ({
+    url: `${baseUrl}/auto-subtitle-generator/${feature.slug.current}`,
+    lastModified: new Date(feature._updatedAt).toISOString(),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
 
+  // --- Static Routes (This part was correct) ---
   const now = new Date().toISOString();
-
-
   const routes = [
-    {
-      url: "https://capsai.co",
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 1.0,
-    },
-    {
-      url: "https://capsai.co/about",
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://capsai.co/terms-and-conditions",
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://capsai.co/pricing",
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://capsai.co/feedback",
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://capsai.co/upload-video",
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://capsai.co/blog",
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: "https://capsai.co/auto-subtitle-generator",
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
+    { url: `${baseUrl}`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
+    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/terms-and-conditions`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/pricing`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/feedback`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/upload-video`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/auto-subtitle-generator`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
   ];
 
-  return [...routes, ...blogUrls, ...languagesUrl];
+  // --- Combine and Return ---
+  return [...routes, ...blogUrls, ...featureUrls];
 }

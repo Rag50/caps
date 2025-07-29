@@ -2,7 +2,7 @@
 import YtShorts from "@/components/shorts/YtShorts";
 
 export const metadata = {
-  title: "YouTube Shorts Downloader 2025 - Free & HD",
+  title: "YouTube Shorts Downloader",
   description:
     "Download YouTube Shorts 2025 for free in HD. Use our fast, secure, and watermark-free online downloader tool for YouTube Shorts videos.",
   keywords: [
@@ -75,7 +75,7 @@ export const metadata = {
   authors: [{ name: "CapsAI" }],
   metadataBase: new URL("https://capsai.co"),
   alternates: {
-    canonical: "/youtube-short-downloader",
+    canonical: "https://capsai.co/youtube-short-downloader",
   },
   robots: {
     index: true,

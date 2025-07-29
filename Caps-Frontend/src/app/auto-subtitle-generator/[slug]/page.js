@@ -1,6 +1,12 @@
+import { cache } from "react";
 import React from "react";
 import client from "../../../sanity";
 import dynamic from "next/dynamic";
+import ButtonUI from "../../../components/ui/uploadButton";
+import Image from "next/image";
+import { urlFor } from "../../../imageUrlBuilder";
+
+// Dynamically import components that may not be needed for server-side rendering
 const Footer = dynamic(() => import("../../../components/home/Footer"), {
   ssr: false,
 });
@@ -8,39 +14,70 @@ const ReaderPage = dynamic(
   () => import("../../../components/auto-subtitle-generator/readerpage"),
   { ssr: false }
 );
-// import ReaderPage from "../../../components/auto-subtitle-generator/readerpage";
-// import Footer from "../../../components/home/Footer";
-import { isMobile } from "react-device-detect";
-import ButtonUI from "../../../components/ui/uploadButton";
-import Image from "next/image";
-import { urlFor } from "../../../imageUrlBuilder";
 
+// 1. Use React.cache to prevent fetching the same data multiple times per request
+const getFeatureBySlug = cache(async (slug) => {
+  const query = `*[_type == "Fetures" && slug.current == $slug][0]{_id, Language, title, ctaImage}`;
+  return await client.fetch(query, { slug });
+});
+
+// 2. Create complete and descriptive metadata for better SEO
 export async function generateMetadata({ params }) {
   const { slug } = params;
-  const query = `*[_type == "Fetures" &&  slug.current == $slug][0]{_id, Language,  titleImage,ctaImage,stepImages}`;
-  const blog = await client.fetch(query, { slug });
+  const feature = await getFeatureBySlug(slug);
+
+  // Return a default object if the feature isn't found
+  if (!feature) {
+    return {
+      title: "Feature Not Found | CapsAI",
+      description: "The page you are looking for could not be found.",
+    };
+  }
+
+  const imageUrl = feature.ctaImage ? urlFor(feature.ctaImage).url() : "https://capsai.co/default-image.jpg";
+  const pageTitle = `AI ${feature.Language} Subtitle Generator | CapsAI`;
+  const pageDescription = `Effortlessly generate accurate ${feature.Language} subtitles for any video using CapsAI's free AI-powered tool. Fast, easy, and no registration required.`;
 
   return {
-    title: blog.title,
-    description: blog.title,
+    title: pageTitle,
+    description: pageDescription,
+    alternates: {
+      canonical: `https://capsai.co/auto-subtitle-generator/${slug}`,
+    },
     openGraph: {
-      // images: [
-      //   {
-      //     url: urlFor(blog.titleImage).width(800).height(600).url(), // ✅ .url() at the end!
-      //     width: 800,
-      //     height: 600,
-      //     alt: blog.title,
-      //   },
-      // ],
+      type: "website",
+      title: pageTitle,
+      description: pageDescription,
+      url: `https://capsai.co/auto-subtitle-generator/${slug}`,
+      siteName: "capsai.co",
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: `Generate ${feature.Language} Subtitles with CapsAI`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description: pageDescription,
+      images: [imageUrl],
     },
   };
 }
-export default async function readerpage({ params }) {
-  // const [blog, setBlog] = useState(null);
 
+// 3. Rename component to PascalCase (FeaturePage) and use the cached data fetch
+export default async function FeaturePage({ params }) {
   const { slug } = params;
-  const query = `*[_type == "Fetures" &&  slug.current == $slug][0]{_id, Language,title,  titleImage,ctaImage,stepImages}`;
-  const blog = await client.fetch(query, { slug });
+  const blog = await getFeatureBySlug(slug);
+
+  // Return null or a 'not found' component if no data
+  if (!blog) {
+    return <div>Feature not found.</div>;
+  }
+
   return (
     <article>
       <div className="md:mt-10 mt-[100px] mb-20">
@@ -84,12 +121,15 @@ export default async function readerpage({ params }) {
             <div className="w-full md:w-1/2">
               <div className="flex py-4 md:py-0 rounded-3xl justify-center items-center bg-[linear-gradient(282.98deg,_rgba(231,_255,_238,_0.6)_2.46%,_rgba(229,_234,_255,_0.6)_51.52%,_rgba(251,_230,_243,_0.6)_95.11%)]">
                 {blog.ctaImage && (
+                  // 4. Remove 'isMobile' and use CSS for responsive sizing
                   <Image
-                    src={urlFor(blog.ctaImage).url()} // Use the URL builder here
-                    alt={blog.title}
-                    width={isMobile ? 240 : 386}
-                    height={isMobile ? 222 : 400}
-                    className="w-[240px] h-full md:w-[386px] md:h-full"
+                    src={urlFor(blog.ctaImage).url()}
+                    alt={blog.title || `CTA for ${blog.Language} subtitles`}
+                    width={386} // Use the largest width for aspect ratio
+                    height={400} // Use the largest height
+                    priority
+                    // Let Tailwind classes handle the responsive size
+                    className="h-auto w-[240px] md:w-[386px]"
                   />
                 )}
               </div>
@@ -98,8 +138,7 @@ export default async function readerpage({ params }) {
           <ReaderPage blog={blog} />
         </div>
       </div>
-      <Footer />{" "}
+      <Footer />
     </article>
   );
 }
-

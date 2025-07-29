@@ -878,10 +878,18 @@ const Editor = ({
               )}
               {isPopupOpen && (
                 <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50">
-                  <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
-                    <div className="">
-                      <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold">
-                        Go premium and say goodbye to watermarks
+                  <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white">
+                    <div className="flex justify-between gap-8">
+                      <div className="text-black">
+                        <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
+                        <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
+                        <Image
+                          src="https://capsaistore.blob.core.windows.net/capsaiassets/pay.png"
+                          alt="AI"
+                          width={500}
+                          height={900}
+                          className="mt-12"
+                        />
                       </div>
                       <Plan plandata={planData} />
                     </div>

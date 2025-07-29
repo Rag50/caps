@@ -1,9 +1,14 @@
 import Thumbnail from "@/components/thumbnail/Thumbnail";
 
 export const metadata = {
-  title: "YouTube Thumbnails Downloader 2025 - Free & HD",
+  // SEO Title: The main title that appears in the browser tab and search results.
+  title: "YouTube Thumbnails Downloader",
+
+  // SEO Description: A brief summary of the page, shown under the title in search results.
   description:
     "Download YouTube thumbnails in HD for free. Use our fast and secure thumbnail downloader to grab YouTube video thumbnails instantly.",
+
+  // Keywords: Helps provide context to search engines about the page's topics.
   keywords: [
     "youtube thumbnails downloader 2025",
     "download youtube thumbnails",
@@ -25,6 +30,14 @@ export const metadata = {
     "vidfly thumbnail downloader",
     "download youtube video thumbnail hd",
   ],
+
+  // Canonical URL: Specifies the "preferred" version of a page to search engines.
+  // This is essential for preventing duplicate content penalties.
+  alternates: {
+    canonical: "https://capsai.co/youtube-thumbnail-downloader",
+  },
+
+  // Open Graph: Controls how the page appears when shared on social media like Facebook.
   openGraph: {
     title: "YouTube Thumbnails Downloader",
     description:
@@ -36,9 +49,13 @@ export const metadata = {
     ],
     url: "https://capsai.co/youtube-thumbnail-downloader",
   },
+  
+  // Twitter Card: Controls how the page appears when shared on Twitter.
   twitter: {
     card: "summary_large_image",
   },
+  
+  // Authors: Specifies the author(s) of the content.
   authors: [{ name: "CapsAI" }],
 };
 
