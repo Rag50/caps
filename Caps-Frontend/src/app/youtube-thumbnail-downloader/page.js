@@ -2,7 +2,7 @@ import Thumbnail from "@/components/thumbnail/Thumbnail";
 
 export const metadata = {
   // SEO Title: The main title that appears in the browser tab and search results.
-  title: "YouTube Thumbnails Downloader 2025 - Free & HD",
+  title: "YouTube Thumbnails Downloader",
 
   // SEO Description: A brief summary of the page, shown under the title in search results.
   description:
