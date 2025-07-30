@@ -169,7 +169,7 @@ export default function RootLayout({ children, pageProps }) {
           crossOrigin="anonymous"
         />
 
-        <title>Capsai – AI Subtitle Generator (30+ Languages, Free SRT & No Watermark)</title>
+        <title>Capsai – AI Subtitle Generator</title>
         <meta name="description" content="Generate accurate AI-powered subtitles in 30+ languages. Export SRT/VTT, add auto-captions to Instagram Reels & YouTube. Watermark-free on paid plans." />
         <meta name="keywords" content="AI subtitle generator, download SRT, multilingual captions, no watermark subtitles, Instagram Reels captions, auto captions YouTube" />
         <meta name="robots" content="index, follow" />
