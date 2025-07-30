@@ -1,102 +1,102 @@
-import Link from "next/link";
+
 import Header from "../common/privacy-and-terms/LegalHeader";
 
 export default function Content() {
   return (
     <div className="px-5 py-5 lg:px-0 lg:mx-32">
-      <Header title={"Privacy Policy"} />
+      <Header title={"Terms & Conditions"} />
       <br />
       <div className="flex flex-col gap-5  leading-[1.25rem] md:leading-normal">
-        <p>Last updated: 10th July, 2024</p>
+        <p>Last Updated: 30th July, 2025</p>
 
-        <p>Welcome to CapsAi (“we,” “our,” or “us”). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website <span className="underline">https://capsai.co</span> and use our services</p>
+        <p>Welcome to CapsAI ("we," "our," or "us"). These Terms and Conditions (“Terms”) govern your use of our website <span className="underline">https://capsai.co</span> and all related products, services, and features (collectively, the “Service”)</p>
 
         <p>
-          By using our site and services, you agree to the collection and use of information in accordance with this policy.
+          By creating an account, accessing, or using the Service, you agree to comply with these Terms. If you do not agree, please discontinue use of the Service.By creating an account, accessing, or using the Service, you agree to comply with these Terms. If you do not agree, please discontinue use of the Service.By creating an account, accessing, or using the Service, you agree to comply with these Terms. If you do not agree, please discontinue use of the Service.
         </p>
         
-        <h1 className="font-black ">1. Information We Collect</h1>
+        <h1 className="font-black ">1. Eligibility</h1>
         <p>
-          We may collect the following types of information:
+              • You must be at least 13 years old to use the Service. <br />
+              • If you are using the Service on behalf of an organization, you represent that you are authorized to accept these Terms on its behalf
         </p>
 
-        <p>
-              a. Personal Information <br />
-              When you register for an account or contact us, we may collect: <br />
-              • Full name <br />
-              • Email address
-        </p>
+        <h1 className="font-black">2. Service Overview</h1>
 
-        <p>
-          b. Usage Data <br />
-          We collect information about your interactions with our site and services, including: <br />
-          • IP address <br />
-          • Browser type and version <br />
-          • Pages visited and time spent <br />
-          • Clicks and interactions <br />
-          • Device identifiers
-        </p>
+        <p>CapsAI provides tools to:<br />
+            • Upload videos to automatically generate transcripts<br />
+            • Create and customize subtitles with templates, styles, and animations.<br />
+            • Download videos with embedded captions.<br />
+            • Use AI-powered enhancements for content creation.<br />
+            We may update, add, or remove features without prior notice.<br /></p>
 
-        <p>
-          c. Uploaded Content <br />
-You may upload videos to use our captioning service. We may store and process these videos for transcription and editing purposes.
-        </p>
+            <h1 className="font-black">3. Account Registration</h1>
+            <p>• To access certain features, you must register and create an account.<br />
+• You agree to provide accurate, complete, and up-to-date information.<br />
+• You are responsible for maintaining the confidentiality of your login credentials.<br />
+• All activities under your account are your responsibility.</p>
 
-        <h1 className="font-black">2. How We Use Your Information</h1>
-
-        <p>We use the collected data to: <br />
-            • Provide and operate our Services <br />
-            • Improve, personalize, and expand our platform <br />
-            • Monitor and analyze usage patterns <br />
-            • Communicate with you regarding your account or updates <br />
-            • Enforce our terms and prevent fraud <br />
-            • Comply with legal obligations</p>
-
-            <h1 className="font-black">3. Sharing Your Information</h1>
-            <p>We do not sell your personal information. However, we may share it with: <br />
-• Service Providers: Such as cloud hosting and analytics partners <br />
-• Legal Authorities: When required by law, or to enforce our terms <br />
-• Affiliates: If CapsAi is acquired or merged, your data may be transferred</p>
-
-            <h1 className="font-black">4. Cookies and Tracking Technologies</h1>
-            <p>We use cookies and similar tracking technologies to enhance user experience and analyze usage. You can control cookies through your browser settings.</p>
+            <h1 className="font-black">4. User Content</h1>
+            <p>• You retain full ownership of the videos and content you upload. <br />
+            • By uploading content, you grant CapsAI a limited, non-exclusive, worldwide license to process, transcribe, and deliver captions solely to provide the Service. <br />
+            • You represent that your uploaded content does not infringe any third-party rights or violate any laws.</p>
             
-            <h1 className="font-black">5. Data Security</h1>
-            <p>We implement appropriate security measures to protect your data. However, no system is completely secure. We encourage you to use strong passwords and notify us of any unauthorized activity.</p>
+            <h1 className="font-black">5. Prohibited Uses</h1>
+            <p>You agree not to use the Service to: <br />
+            • Upload unlawful, harmful, or infringing content. <br />
+            • Attempt to hack, disrupt, or gain unauthorised access to our systems. <br />
+            • Reverse engineer or copy features of the Service. <br />
+            • Distribute malicious software, spam, or viruses. <br />
+            • Build a competing product using our technology <br />
+            • Violation of these rules may result in immediate suspension or termination of your account.</p>
 
-            <h1 className="font-black">6. User Rights</h1>
-            <p>Depending on your location, you may have the right to: <br />
-• Access, update, or delete your personal data <br />
-• Object to or restrict data processing <br />
-• Request data portability <br />
-• Withdraw consent at any time <br />
-To exercise these rights, contact us at <a href="mailto:ai.editor@capsai.co" className="font-black text-blue-500 underline">support@capsai.co</a></p>
+            <h1 className="font-black">6. Payments and Refunds</h1>
+            <p>
+            • Certain features may require payment. Pricing and payment terms are displayed on our website.<br />
+            • All payments are non-refundable unless required by law.<br />
+            • CapsAI may update pricing at any time with prior notice.<br />
+            • Withdraw consent at any time </p>
 
-            <h1 className="font-black">7. Data Retention</h1>
-            <p>We retain your data only for as long as necessary to provide our services and fulfill legal obligations.</p>
+            <h1 className="font-black">7. Suspension and Termination</h1>
+            <p>We reserve the right to suspend or terminate your account if you: <br />
+            • Violate these Terms. <br />
+            • Use the Service in a manner that causes harm to us or others. <br />
+            • Engage in fraudulent, abusive, or unlawful behavior. <br />
+            • Upon termination, you must immediately stop using the Service.</p>
 
             
-            <h1 className="font-black">8. Third-Party Services and Links</h1>
-            <p>Our site may include links to or content from third parties. We are not responsible for their privacy practices. Please review their policies separately.</p>
+            <h1 className="font-black">8. Intellectual Property</h1>
+            <p>• The Service, including all software, designs, and branding, is owned by CapsAI. <br />
+            • You may not copy, distribute, or modify any part of the Service without written consent.</p>
 
             
-            <h1 className="font-black">9. Children's Privacy</h1>
-            <p>Our service is not intended for individuals under the age of 13. We do not knowingly collect data from children.</p>
+            <h1 className="font-black">9. Disclaimers</h1>
+            <p>The Service is provided on an “as-is” and “as-available” basis. <br />
+            • We do not guarantee uninterrupted or error-free service. <br />
+            • We disclaim all warranties, including merchantability, fitness for a particular purpose, and non-infringement.</p>
 
             
-            <h1 className="font-black">10. International Data Transfers</h1>
-            <p>If you are located outside India, please note that your data may be transferred to and processed in India or other jurisdictions. We take steps to ensure adequate data protection measures are in place.</p>
+            <h1 className="font-black">10. Limitation of Liability</h1>
+            <p>To the maximum extent permitted by law: <br />
+            • CapsAI shall not be liable for indirect, incidental, or consequential damages.
+            • Our total liability in connection with the Service will not exceed USD $100.</p>
 
             
-            <h1 className="font-black">11. GDPR Compliance (if applicable)</h1>
-            <p>If you are an EU resident: <br />
-• CapsAi acts as a data processor when handling user-uploaded videos. <br />
-• You can request a Data Processing Agreement (DPA) by emailing <a href="mailto:ai.editor@capsai.co" className="font-black text-blue-500 underline">support@capsai.co</a> <br />
-• For GDPR-related requests, contact us directly.</p>
+            <h1 className="font-black">11. Indemnification</h1>
+            <p>You agree to indemnify and hold CapsAI and its affiliates harmless from any claims, damages, or expenses arising from your use of the Service or violation of these Terms.</p>
 
             
-            <h1 className="font-black">12. Changes to This Policy</h1>
-            <p>We may update this Privacy Policy periodically. If we make significant changes, we will notify you by email or via the site. The new policy will be effective 7 days after posting.</p>
+            <h1 className="font-black">12. Governing Law & Dispute Resolution</h1>
+            <p>These Terms are governed by the laws of India. <br />
+            • Any dispute shall first be resolved through negotiation. <br />
+            • If unresolved within 60 days, disputes will be referred to mediation and, if necessary, arbitration under the rules of the Indian Council of Arbitration (ICA), New Delhi. <br />
+            • Arbitration will be conducted in English.</p>
+            
+            
+            <h1 className="font-black">13. Changes to These Terms</h1>
+            <p>We may update these Terms from time to time. <br />
+            • Changes will be notified via email or our website.
+            • Continued use of the Service after changes take effect means you accept the new Terms.</p>
 
             
             <h1 className="font-black">13. Contact Us</h1>

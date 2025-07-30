@@ -292,6 +292,7 @@ const Editor = ({
 
         const response = await axios.post(
           // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
+          // "http://localhost:3000/api/change-style",
           `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
           {
             inputVideo: videourl,
