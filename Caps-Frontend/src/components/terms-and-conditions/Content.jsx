@@ -70,7 +70,7 @@ You may upload videos to use our captioning service. We may store and process th
 • Object to or restrict data processing <br />
 • Request data portability <br />
 • Withdraw consent at any time <br />
-To exercise these rights, contact us at <span className="font-black text-blue-600 underline"> support@capsai.co.</span></p>
+To exercise these rights, contact us at <a href="mailto:ai.editor@capsai.co" className="font-black text-blue-500 underline">support@capsai.co</a></p>
 
             <h1 className="font-black">7. Data Retention</h1>
             <p>We retain your data only for as long as necessary to provide our services and fulfill legal obligations.</p>
@@ -91,7 +91,7 @@ To exercise these rights, contact us at <span className="font-black text-blue-60
             <h1 className="font-black">11. GDPR Compliance (if applicable)</h1>
             <p>If you are an EU resident: <br />
 • CapsAi acts as a data processor when handling user-uploaded videos. <br />
-• You can request a Data Processing Agreement (DPA) by emailing <span className="font-black text-blue-500 underline">support@capsai.co.</span> <br />
+• You can request a Data Processing Agreement (DPA) by emailing <a href="mailto:ai.editor@capsai.co" className="font-black text-blue-500 underline">support@capsai.co</a> <br />
 • For GDPR-related requests, contact us directly.</p>
 
             
@@ -100,7 +100,7 @@ To exercise these rights, contact us at <span className="font-black text-blue-60
 
             
             <h1 className="font-black">13. Contact Us</h1>
-            <p>For questions or concerns about this Privacy Policy, please email us at: <br /> 📧 <span className="font-black text-blue-500 underline">support@capsai.co.</span></p>
+            <p>For questions or concerns about this Privacy Policy, please email us at: <br /> 📧 <a href="mailto:ai.editor@capsai.co" className="font-black text-blue-500 underline">support@capsai.co</a></p>
       </div>
     </div>
   );

@@ -70,7 +70,7 @@ export default function Footer() {
           <Link href={"/terms-and-conditions"} className="duration-300 ">
             Terms & Conditions
           </Link>
-          <Link href={"/privacy-and-policy"} className="duration-300 ">
+          <Link href={"/privacy-policy"} className="duration-300 ">
             Privacy Policy
           </Link>
           <a href="mailto:support@capsai.co" className="duration-300">
