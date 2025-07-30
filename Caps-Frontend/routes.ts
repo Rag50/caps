@@ -46,5 +46,17 @@ export interface IRouteConfig {
         label:"How It Works",
     }as IRouteConfig,
 
+    youtubeShortsDownloader:{
+        path:"/youtube-shorts-downloader",
+        label:"YouTube Shorts Downloader",
+        isAuthProtected: false,
+    }as IRouteConfig,
+
+    youtubeThumbnailDownloader:{
+        path:"/youtube-thumbnail-downloader", 
+        label:"YouTube Thumbnail Downloader",
+        isAuthProtected: false,
+    }as IRouteConfig,
+
 }
 export default Routes;
