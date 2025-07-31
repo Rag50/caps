@@ -1,70 +1,147 @@
 import Thumbnail from "@/components/thumbnail/Thumbnail";
 
+// --- 1. Enhanced Metadata ---
 export const metadata = {
   // SEO Title: The main title that appears in the browser tab and search results.
-  title: "YouTube Thumbnails Downloader",
+  title: "YouTube Thumbnail Downloader - Free & HD",
 
   // SEO Description: A brief summary of the page, shown under the title in search results.
   description:
-    "Download YouTube thumbnails in HD for free. Use our fast and secure thumbnail downloader to grab YouTube video thumbnails instantly.",
+    "Download any YouTube video thumbnail in HD (1080p), SD, and more for free. Our fast and easy-to-use thumbnail grabber gets you the highest quality image instantly.",
 
   // Keywords: Helps provide context to search engines about the page's topics.
   keywords: [
-    "youtube thumbnails downloader 2025",
-    "download youtube thumbnails",
+    "youtube thumbnail downloader",
+    "download youtube thumbnail",
     "free youtube thumbnail downloader",
-    "youtube thumbnail download online tool",
+    "yt thumbnail grabber",
+    "youtube thumbnail download online",
     "get youtube video thumbnail",
-    "youtube hd thumbnail grabber",
-    "youtube thumbnail extractor",
-    "how to download youtube thumbnail",
-    "youtube video preview image downloader",
-    "best youtube thumbnail downloader",
-    "youtube thumbnail download app",
-    "online youtube thumbnail viewer",
-    "youtube thumbnails full size hd",
-    "download youtube thumbnail on pc",
-    "high quality youtube thumbnail downloader",
-    "youtube thumbnail snatcher",
-    "capsai youtube thumbnail downloader",
-    "vidfly thumbnail downloader",
-    "download youtube video thumbnail hd",
+    "youtube hd thumbnail downloader",
+    "save youtube thumbnail",
   ],
 
+  // --- ADDED: Base URL for resolving relative paths ---
+  metadataBase: new URL("https://capsai.co"),
+
   // Canonical URL: Specifies the "preferred" version of a page to search engines.
-  // This is essential for preventing duplicate content penalties.
   alternates: {
     canonical: "https://capsai.co/youtube-thumbnail-downloader",
   },
+  
+  // --- ADDED: Explicit instructions for search engine crawlers ---
+  robots: {
+    index: true,
+    follow: true,
+  },
 
-  // Open Graph: Controls how the page appears when shared on social media like Facebook.
+  // --- ENHANCED: Open Graph for social sharing ---
   openGraph: {
-    title: "YouTube Thumbnails Downloader",
+    title: "Free YouTube Thumbnail Downloader (HD)",
     description:
-      "Download YouTube thumbnails in HD for free. Use our fast and secure thumbnail downloader to grab YouTube video thumbnails instantly.",
+      "Instantly download YouTube thumbnails in HD quality for free. Fast, secure, and easy to use.",
+    url: "/youtube-thumbnail-downloader",
+    siteName: "CapsAI",
     images: [
       {
         url: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/thumbnail.png",
+        width: 1200,
+        height: 630,
+        alt: "A logo for a free YouTube Thumbnail Downloader tool",
       },
     ],
-    url: "https://capsai.co/youtube-thumbnail-downloader",
+    type: "website",
   },
   
-  // Twitter Card: Controls how the page appears when shared on Twitter.
+  // --- ENHANCED: Twitter Card for sharing on Twitter ---
   twitter: {
     card: "summary_large_image",
+    title: "Free YouTube Thumbnail Downloader (HD)",
+    description:
+      "Instantly download YouTube thumbnails in HD quality for free. Fast, secure, and easy to use.",
+    images: [
+      "https://capsaistore.blob.core.windows.net/capsaiassets/icons/thumbnail.png",
+    ],
   },
   
   // Authors: Specifies the author(s) of the content.
   authors: [{ name: "CapsAI" }],
 };
 
-const page = () => {
+
+// --- 2. ADDED: JSON-LD Structured Data for Rich Snippets ---
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "How to Download a YouTube Thumbnail",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "text": "Find the YouTube video whose thumbnail you want to download and copy its URL.",
+          "name": "Copy Video URL"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Paste the video URL into the input field on our thumbnail downloader page.",
+          "name": "Paste URL into Downloader"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Click the 'Download' button to see all available thumbnail sizes, including HD.",
+          "name": "Fetch Thumbnails"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Choose your desired resolution and click to save the thumbnail image to your device.",
+          "name": "Save Image"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this thumbnail downloader free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, our YouTube thumbnail downloader is 100% free. There are no limits on how many thumbnails you can download."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What image quality can I download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can download thumbnails in all available resolutions, including High Definition (HD - 1280x720), Standard Definition (SD - 640x480), and smaller preview sizes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to install any software?",
+          "acceptedAnswer": {
+            "@type":- "Answer",
+            "text": "No, our tool is fully online. You don't need to install any software or browser extensions. It works on any device with a web browser."
+          }
+        }
+      ]
+    }
+  ]
+};
+
+const Page = () => {
   return (
     <>
+      {/* --- 3. ADDED: Inject JSON-LD into the page head --- */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Thumbnail />
     </>
   );
 };
 
-export default page;
+export default Page;
