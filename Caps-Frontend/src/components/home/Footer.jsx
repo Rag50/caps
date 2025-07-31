@@ -172,7 +172,7 @@ export default function Footer() {
                   </Link>
 
                   <Link
-                    href={"/terms-and-conditions"}
+                    href={"/privacy-policy"}
                     className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
                     Privacy policy
