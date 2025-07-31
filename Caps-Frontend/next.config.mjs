@@ -13,6 +13,16 @@ const baseConfig = {
   experimental: {
     proxyTimeout: 100000 * 120,
   },
+  async redirects() {
+    return [
+      {
+        source: '/[Yy]outube-[Ss]hort-[Dd]ownloader',
+        destination: '/youtube-shorts-downloader',
+        permanent: true,
+      },
+    ];
+  },
+
   async rewrites() {
     return [
       {

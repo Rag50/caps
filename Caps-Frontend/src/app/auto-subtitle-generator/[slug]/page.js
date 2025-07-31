@@ -39,14 +39,14 @@ export async function generateMetadata({ params }) {
   const pageDescription = `Effortlessly generate accurate ${feature.Language} subtitles for any video using CapsAI's free AI-powered tool. Fast, easy, and no registration required.`;
 
   return {
-    title: pageTitle,
+    title: title,
     description: pageDescription,
     alternates: {
       canonical: `https://capsai.co/auto-subtitle-generator/${slug}`,
     },
     openGraph: {
       type: "website",
-      title: pageTitle,
+      title: title,
       description: pageDescription,
       url: `https://capsai.co/auto-subtitle-generator/${slug}`,
       siteName: "capsai.co",
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: pageTitle,
+      title: title,
       description: pageDescription,
       images: [imageUrl],
     },
