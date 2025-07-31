@@ -40,6 +40,8 @@ export default async function sitemap() {
     { url: `${baseUrl}/upload-video`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/auto-subtitle-generator`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/youtube-shorts-downloader`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/youtube-thumbnail-downloader`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
   ];
 
   // --- Combine and Return ---

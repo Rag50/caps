@@ -21,7 +21,7 @@ export const metadata = {
   authors: [{ name: "CapsAI" }],
   metadataBase: new URL("https://capsai.co"),
   alternates: {
-    canonical: "https://capsai.co/youtube-short-downloader",
+    canonical: "https://capsai.co/youtube-shorts-downloader",
   },
   robots: {
     index: true,
