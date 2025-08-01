@@ -674,7 +674,7 @@ const Editor = ({
                     </div>
                   </button>
                 </div>
-                <div className="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                <div className="flex  gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg mt-1 text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}

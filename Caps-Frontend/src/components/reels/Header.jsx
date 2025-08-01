@@ -26,7 +26,7 @@ const Header = () => {
                 className="inline-block align-middle h-14 w-14"
                 />
             </span>
-            <span className="text-black" style={{ fontFamily: 'Anton, sans-serif' }}>Video </span>
+            <span className="text-black" style={{ fontFamily: 'Anton, sans-serif' }}>Reels </span>
         </h1>
 
         <h2 className="mb-6 text-4xl text-black md:text-6xl" style={{ fontFamily: 'Anton, sans-serif' }}>
