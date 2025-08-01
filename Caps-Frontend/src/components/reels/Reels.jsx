@@ -8,6 +8,7 @@ import Footer from '../home/Footer';
 import Header from './Header'
 import POP from './POP'
 import HTDS from './HTDS'
+import FAQ from './FAQ'
 
 
 const Reels = () => {
@@ -27,9 +28,10 @@ const Reels = () => {
 
 
   const validateInstagramReel = (url) => {
-    const reelPattern = /(?:www\.)?instagram\.com\/p\/[a-zA-Z0-9_-]+/;
-    return reelPattern.test(url);
+    const pattern = /(?:https?:\/\/)?(?:www\.)?instagram\.com\/(?:reel|p|tv)\/[a-zA-Z0-9_-]+/;
+    return pattern.test(url);
   };
+
   
 
   const handleGetVideo = () => {
@@ -222,8 +224,7 @@ const Reels = () => {
       
       {/* How to Download Section */}
       <HTDS/>
-      
-      
+      <FAQ/>
       <Footer/>
     </div>
   )
