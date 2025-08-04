@@ -45,7 +45,7 @@ const Reels = () => {
     setVideoData(null);
 
     try {
-      const response = await fetch('http://localhost:3000/api/instagram/info', {
+      const response = await fetch('https://capsaiop.shop/api/instagram/info', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -84,7 +84,7 @@ const Reels = () => {
     setError('');
 
     try {
-        const response = await fetch('http://localhost:3000/api/instagram/download', {
+        const response = await fetch('https://capsaiop.shop/api/instagram/download', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -97,7 +97,7 @@ const Reels = () => {
         if (result.success) {
             // Create a temporary link to trigger the download
             const link = document.createElement('a');
-            link.href = `http://localhost:3000${result.downloadUrl}`;
+            link.href = `https://capsaiop.shop${result.downloadUrl}`;
             link.setAttribute('download', result.filename || 'instagram-video.mp4');
             document.body.appendChild(link);
             link.click();
