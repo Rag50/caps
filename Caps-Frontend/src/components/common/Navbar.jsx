@@ -151,6 +151,12 @@ export default function Navbar() {
                         >
                           YouTube Thumbnail Downloader
                         </button>
+                        <button
+                          onClick={() => handleSelect('/instagram-reels-downloader')}
+                          className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          Instagram Reels Downloader
+                        </button>
                         {/* Add more tools here as needed */}
                       </div>
                     </div>

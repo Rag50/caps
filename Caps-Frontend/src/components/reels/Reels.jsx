@@ -1,13 +1,14 @@
 'use client'
 
 import { useRef, useState } from 'react';
-import { Download, X,ChevronDown } from 'lucide-react';
+import { Download, X, ChevronDown, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import "@fontsource/playfair-display/600-italic.css";
 import Footer from '../home/Footer';
-import Header from './Header'
-import POP from './POP'
-import HTDS from './HTDS'
+import Header from './Header';
+import POP from './POP';
+import HTDS from './HTDS';
+import FAQ from './FAQ';
 
 
 const Reels = () => {
@@ -16,41 +17,55 @@ const Reels = () => {
   const [showPromo, setShowPromo] = useState(false);
   const promoRef = useRef(null);
   const [videoData, setVideoData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const formatOptions = ['mp4 (360p)', 'mp4 (720p)', 'mp4 (1080p)'];
-  const [format, setFormat] = useState(formatOptions[0]);
+  const [format, setFormat] = useState(formatOptions[1]); // Default to 720p
     
   const handleSelect = (option) => {
     setFormat(option);
     setIsOpen(false);
   };
 
-
   const validateInstagramReel = (url) => {
-    const reelPattern = /(?:www\.)?instagram\.com\/p\/[a-zA-Z0-9_-]+/;
-    return reelPattern.test(url);
+    const pattern = /(?:https?:\/\/)?(?:www\.)?instagram\.com\/(?:reel|p|tv)\/[a-zA-Z0-9_-]+/;
+    return pattern.test(url);
   };
-  
 
-  const handleGetVideo = () => {
+  const handleGetVideo = async () => {
     setError('');
     
-    if (!url.trim()) {
-      setError('Please enter a valid Instagram Reel URL.');
-      return;
-    }
-    
-    if (!validateInstagramReel(url)) {
+    if (!url.trim() || !validateInstagramReel(url)) {
       setError('Please enter a valid Instagram Reel URL.');
       return;
     }
 
-    // Simulate getting video data (in real app, this would be an API call)
-    setVideoData({
-      title: 'Rocky Mountains',
-      thumbnail: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=600&fit=crop',
-      duration: '0:15'
-    });
+    setLoading(true);
+    setVideoData(null);
+
+    try {
+      const response = await fetch('https://capsaiop.shop/api/instagram/info', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ url }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setVideoData(result.data);
+      } else {
+        setError(result.message || 'Failed to fetch video information.');
+      }
+    } catch (err) {
+      setError('An error occurred. Please check the server and try again.');
+      console.error('Fetch error:', err);
+    } finally {
+      setLoading(false);
+    }
   };
    
   const handleClear = () => {
@@ -60,18 +75,52 @@ const Reels = () => {
     setShowPromo(false);
   };
   
+  const handleDownload = async () => {
+    if (!url) {
+        setError('URL is missing. Please start over.');
+        return;
+    }
+    setIsDownloading(true);
+    setError('');
 
-  const handleDownload = () => {
-    setShowPromo(true);
-    // Smooth scroll to promo section
-    setTimeout(() => {
-      promoRef.current?.scrollIntoView({ 
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }, 100);
+    try {
+        const response = await fetch('https://capsaiop.shop/api/instagram/download', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ url }),
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            // Create a temporary link to trigger the download
+            const link = document.createElement('a');
+            link.href = `https://capsaiop.shop${result.downloadUrl}`;
+            link.setAttribute('download', result.filename || 'instagram-video.mp4');
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            // Show promo section after download is initiated
+            setShowPromo(true);
+            setTimeout(() => {
+                promoRef.current?.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 100);
+        } else {
+            setError(result.message || 'Failed to prepare download link.');
+        }
+    } catch (err) {
+        setError('An error occurred during download. Please try again.');
+        console.error('Download error:', err);
+    } finally {
+        setIsDownloading(false);
+    }
   };
-  
 
   const resetToInput = () => {
     setVideoData(null);
@@ -94,34 +143,35 @@ const Reels = () => {
                 {/* Input Wrapper */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-gray-50">
-                    {/* Icon */}
                     <img
                       src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"
                       alt="YT shorts"
                       className="inline-block w-6 h-6 shrink-0"
                     />
-                    
-                    {/* Input Field */}
                     <input
                       type="text"
                       placeholder="Paste Instagram Reel URL here"
                       value={url}
                       onChange={(e) => setUrl(e.target.value)}
                       className="flex-1 min-w-0 text-lg bg-transparent border-0 focus:ring-0 focus:outline-none"
+                      disabled={loading}
                     />
                   </div>
                 </div>
                 {/* Submit Button */}
                 <button
                   onClick={handleGetVideo}
-                  className="flex items-center justify-center gap-2 px-4 py-1 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl"
+                  className="flex items-center justify-center gap-2 px-4 py-1 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl disabled:bg-gray-500"
+                  disabled={loading}
                 >
-                  <Download />
-                  Get Reel
+                  {loading ? (
+                    <Loader2 className="animate-spin" />
+                  ) : (
+                    <Download />
+                  )}
+                  {loading ? 'Getting Reel...' : 'Get Reel'}
                 </button>
               </div>
-
-              {/* Error Message */}
               {error && (
                 <div className="flex items-center gap-2 mb-2 text-red-500">
                   <div className="flex items-center justify-center w-6 h-6 border-2 border-red-500 rounded-full">
@@ -131,7 +181,8 @@ const Reels = () => {
                 </div>
               )}
             </>
-          ):(<>
+          ) : (
+            <>
                 {/* Video Preview Section */}
                 <div className="flex flex-col gap-6 mb-6 md:flex-row">
                   <div className="relative flex-1 min-w-0">
@@ -146,13 +197,12 @@ const Reels = () => {
                   </button>
                 </div>
 
-                {/* Video Preview Card */}
+                {/* Video Info Card */}
                 <div className="flex flex-col items-center gap-6 lg:flex-row">
-                  {/* Image Section */}
                   <div className="relative flex items-center justify-center w-full lg:w-[60%] h-full bg-gray-400 rounded-xl">
                     <img 
-                      src={videoData.thumbnail}
-                      alt="Video thumbnail"
+                      src={videoData.thumbnailUrl}
+                      alt={videoData.caption ? videoData.caption.substring(0, 30) : 'Video thumbnail'}
                       className="object-cover w-[200px] max-w-sm h-[270px] rounded-2xl"
                     />
                     <button
@@ -163,14 +213,17 @@ const Reels = () => {
                     </button>
                   </div>
 
-                  {/* Right Side - Form and Buttons */}
                   <div className="flex flex-col flex-1 w-full space-y-3 lg:h-80">
+                    {/* Caption/Title */}
+                    <p className="font-semibold text-gray-800 line-clamp-2" title={videoData.caption}>
+                      {videoData.caption || "No caption available"}
+                    </p>
+                    
+                    {/* Format Selector */}
                     <div className="relative w-full mt-6">
                       <label className="block mb-1 font-medium text-gray-700 text-md">
                         Select format
                       </label>
-
-                      {/* Trigger Box */}
                       <div
                         onClick={() => setIsOpen(!isOpen)}
                         className="flex items-center justify-between w-full h-12 px-4 pr-10 text-base font-extrabold bg-gray-100 border border-gray-300 cursor-pointer rounded-xl hover:bg-gray-50 focus:outline-none"
@@ -178,8 +231,6 @@ const Reels = () => {
                         {format}
                         <ChevronDown className="text-gray-500 group-hover:text-black" />
                       </div>
-
-                      {/* Dropdown Options */}
                       {isOpen && (
                         <div className="absolute left-0 z-10 w-full bg-gray-100 border border-gray-200 shadow-lg top-full rounded-xl">
                           {formatOptions.map((option) => (
@@ -196,14 +247,19 @@ const Reels = () => {
                         </div>
                       )}
                     </div>
+
                     <button 
                       onClick={handleDownload}
-                      className="flex items-center justify-center w-full py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-xl"
+                      disabled={isDownloading}
+                      className="flex items-center justify-center w-full py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-xl disabled:bg-gray-500"
                     >
-                      <Download className="mr-2" size={20} />
-                      Download Now
+                      {isDownloading ? (
+                        <Loader2 className="mr-2 animate-spin" size={20} />
+                      ) : (
+                        <Download className="mr-2" size={20} />
+                      )}
+                      {isDownloading ? 'Downloading...' : 'Download Now'}
                     </button>
-
                     <button 
                       onClick={handleClear}
                       className="w-full py-3 text-lg font-semibold bg-gray-100 border border-gray-200 rounded-xl"
@@ -212,21 +268,21 @@ const Reels = () => {
                     </button>
                   </div>
                 </div>
-          </>)}
+                {error && (
+                    <div className="mt-4 text-center text-red-500">{error}</div>
+                )}
+            </>
+          )}
         </div>
 
-        {/* Ready to Make It Pop Section */}
         {showPromo && <POP promoRef={promoRef} /> }
-        
       </div>
       
-      {/* How to Download Section */}
       <HTDS/>
-      
-      
+      <FAQ/>
       <Footer/>
     </div>
   )
 }
 
-export default Reels
+export default Reels;

@@ -586,7 +586,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                     </div>
                   </button>
                 </div>
-                <div className="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                <div className="flex  gap-2  items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}
@@ -818,7 +818,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                 </div>
               ))}
             </div>
-            <div className="items-center hidden gap-2  md:flex">
+            <div className="items-center hidden gap-2 md:flex">
               <button
                 onClick={reloadPage}
                 className=" py-2 px-4 rounded-full text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 dark:border-[#1D1C20] font-medium"

@@ -50,7 +50,7 @@ const config = {
       })),
       {
         // YouTube Downloader Page — hardcoded, priority 1
-        loc: '/youtube-shorts-downloader',
+        loc: '/youtube-short-downloader',
         lastmod: new Date().toISOString(),
         changefreq: 'weekly',
         priority: 1.0,
@@ -58,6 +58,13 @@ const config = {
       {
         // YouTube Downloader Page — hardcoded, priority 1
         loc: '/youtube-thumbnail-downloader',
+        lastmod: new Date().toISOString(),
+        changefreq: 'weekly',
+        priority: 1.0,
+      },
+      {
+        // YouTube Downloader Page — hardcoded, priority 1
+        loc: '/instagram-reels-downloader',
         lastmod: new Date().toISOString(),
         changefreq: 'weekly',
         priority: 1.0,

@@ -1,61 +1,36 @@
-"use client"
+import React from 'react'
 
-import React, { useEffect, useRef, useState } from 'react';
-
-const page = () => {
-  const circleRef = useRef(null);
-  const [duration, setDuration] = useState(2.5);
-
-  useEffect(() => {
-    let current = 2.5;
-    const interval = setInterval(() => {
-      current -= 0.1;
-      if (current <= 0.5) {
-        current = 0.5;
-        clearInterval(interval);
-      }
-      setDuration(current.toFixed(2));
-    }, 500);
-    return () => clearInterval(interval);
-  }, []);
-
+const Page = () => {
   return (
-    <div className="flex items-center justify-center h-screen">
-      <svg width="24" height="24" viewBox="0 0 24 24">
-        <defs>
-          <linearGradient id="grad" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ff0000" />
-            <stop offset="25%" stopColor="#ffa500" />
-            <stop offset="50%" stopColor="#ffff00" />
-            <stop offset="75%" stopColor="#ff00ff" />
-            <stop offset="100%" stopColor="#8000ff" />
-          </linearGradient>
-        </defs>
-        <circle
-          ref={circleRef}
-          cx="12"
-          cy="12"
-          r="10"
-          fill="none"
-          stroke="url(#grad)"
-          strokeWidth="1.5"
-          strokeDasharray="4 4"
-          strokeLinecap="round"
-          style={{
-            transformOrigin: 'center',
-            animation: `spin ${duration}s linear infinite`,
-          }}
-        />
-      </svg>
+    // Use flexbox to properly center the text vertically and horizontally
+    <div className='flex items-center justify-center h-screen bg-black'>
+      <style>
+        {`
+          .frost-text {
+            /* Larger font size for better visibility of the effect */
+            font-size: 15rem;
+            font-family: "Anton", sans-serif;
+            font-weight: 400;
+            text-transform: uppercase;
+            text-align: center;
+            
+            /* A subtle, cool-toned gradient for the frosty look */
+            background: linear-gradient(180deg, #A6F3FF 5%, #E0FFFF 50%, #FFFFFF 95%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
 
-      <style>{`
-        @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-      `}</style>
+            /* Layered text-shadows to create a soft, icy glow */
+            text-shadow: 
+              0 0 10px rgba(173, 216, 230, 0.7),  /* Light blue inner glow */
+              0 0 25px rgba(173, 216, 230, 0.5),  /* Softer, wider blue glow */
+              0 0 50px rgba(224, 255, 255, 0.3);  /* Faint, very light blue outer halo */
+          }
+        `} 
+      </style>
+      <div className="frost-text">HELLO</div>
     </div>
-  );
-};
+  )
+}
 
-export default page;
+export default Page

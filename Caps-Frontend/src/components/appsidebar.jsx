@@ -173,7 +173,7 @@ const AppSideBar = () => {
         />
         <span className="text-[#007BFF] dark:text-white  font-semibold text-[14px]">
           Never run out of mins, switch to{" "}
-          <span className="font-bold underline text-[#007BFF]">Premium</span>
+        <Link href="/workspace/pricing" className="font-bold underline text-[#007BFF]">Premium</Link>
         </span>
       </div>
     ) : (

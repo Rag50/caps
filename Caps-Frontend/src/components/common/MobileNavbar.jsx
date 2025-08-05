@@ -123,6 +123,12 @@ const MobileNavbar = ({
                   >
                     YouTube Thumbnail Downloader
                   </button>
+                  <button
+                    onClick={() => handleNavigate('/instagram-reels-downloader')}
+                    className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    Instagam Reels Downloader
+                  </button>
                 </div>
               </div>
             )}
