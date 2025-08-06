@@ -4,6 +4,7 @@ import { useIsMobile } from "@/hooks/useMediaQuery";
 import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import { Close } from "@mui/icons-material";
+import Image from "next/image";
 import SubtitleText from "./common/subtitletext";
 
 import { ResizableBox } from '../../components/ui/resizable-box';

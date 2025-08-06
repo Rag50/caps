@@ -16,7 +16,7 @@ export default function Edit() {
 
     const SkeletonBlock = ({ width, height }) => (
       <div
-        className="animate-pulse bg-gray-300 rounded m-1"
+        className="m-1 bg-gray-300 rounded animate-pulse"
         style={{ width, height, ...skeletonStyle }}
       />
     );
@@ -40,7 +40,7 @@ export default function Edit() {
             </div>
           </div>
           <div className="md:w-[900px] w-full flex flex-col my-2 gap-8">
-            <div className="hidden md:flex items-center justify-center">
+            <div className="items-center justify-center hidden md:flex">
               <div className="flex gap-2">
                 {Array(3)
                   .fill()

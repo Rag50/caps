@@ -52,10 +52,15 @@ const AppSideBar = () => {
         //   href: "/workspace/referEarn",
         // },
         {
+          icon: "https://capsaistore.blob.core.windows.net/capsaiassets/Fuel.png",
+          label: "Fuel Mins",
+          href: "/workspace/pricing",
+        },
+        {
           icon: "https://capsaistore.blob.core.windows.net/capsaiassets/helpIcon.png",
           label: "Help",
           href: "/workspace/help",
-        }
+        },
       );
     }
 

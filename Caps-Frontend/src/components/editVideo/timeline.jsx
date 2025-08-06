@@ -57,7 +57,7 @@ const Timeline = ({
     const scrollLeft = centerOfFrame;
     setCenterFrameIndex(index);
     timelineRef.current.scrollTo({ left: scrollLeft, behavior: "auto" });
-  }, [currentTime, frames, duration, containerWidth, isPlaying, raw.length]);
+  }, [currentTime, frames, duration, containerWidth, isPlaying, raw?.length]);
 
   const handleScroll = () => {
     if (!timelineRef.current || !frames?.length || frames.length !== raw.length)
