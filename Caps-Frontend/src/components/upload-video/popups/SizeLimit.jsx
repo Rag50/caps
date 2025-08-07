@@ -12,13 +12,13 @@ const SizeLimit = () => {
             src={
               "https://capsaistore.blob.core.windows.net/capsaiassets/images/limit.png"
             }
-            width={83}
-            height={102}
+            width={120}
+            height={120}
             alt="fuelLimit"
-            className="w-[83px] h-[82px]"
+            className="w-[120px] h-[120px]"
           />
         </div>
-        <h2 className="mb-2 text-xl font-bold text-gray-800 dark:text-white">
+        <h2 className="mb-2 text-2xl font-bold text-gray-800 dark:text-white">
           File Too Large
         </h2>
         <p className="text-sm text-gray-500 dark:text-[#D0D0DA] mb-4">
@@ -32,7 +32,7 @@ const SizeLimit = () => {
         </Link>
         <Link
           className="dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] text-black font-black dark:text-white py-2 px-4 w-full block rounded-full text-base transition duration-300"
-          href={"/upload-video"}
+          href={"onboarding/projects"}
         >
           Upload Another Video
         </Link>
