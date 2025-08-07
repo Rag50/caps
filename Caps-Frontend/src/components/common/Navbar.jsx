@@ -140,7 +140,7 @@ export default function Navbar() {
                     <div className="absolute -left-12 top-9 z-10 mt-2 w-60 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
                       <div className="">
                         <button
-                          onClick={() => handleSelect('/youtube-shorts-downloader')}
+                          onClick={() => handleSelect('/youtube-short-downloader')}
                           className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
                           YouTube Shorts Downloader
