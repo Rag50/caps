@@ -4,12 +4,12 @@ const Header = () => {
   return (
     <div className="px-4 py-10 text-center bg-[#F5F5F5]">
         <h1
-            className="mb-4 text-5xl md:text-6xl"
+            className="mb-2 text-4xl md:text-6xl"
             style={{ fontFamily: 'Anton, sans-serif' }}
             >
-            <span className="inline-flex items-center gap-2">
+            <span className="inline-flex items-center">
                 <span
-                className="inline-block text-transparent bg-clip-text"
+                className="ext-transparent bg-clip-text"
                 style={{
                     backgroundImage:
                     'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
@@ -23,7 +23,7 @@ const Header = () => {
                 <img
                 src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"
                 alt="Reels"
-                className="inline-block align-middle h-14 w-14"
+                className="h-14 w-14"
                 />
             </span>
             <span className="text-black" style={{ fontFamily: 'Anton, sans-serif' }}>Reels </span>
