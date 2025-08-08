@@ -2,8 +2,7 @@
 import React, { useContext, useState, useEffect } from "react";
 import axios from "axios";
 import UploadUi from "./UploadUi";
-
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import useUserData from "@/hooks/useUserData";
 import UploadFailed from "./common/uploadFailed";
 import iIcon from "../../assets/icon/iIcon.png";
@@ -30,7 +29,7 @@ const UploadSimple = () => {
   const [showUploadError, setShowUploadError] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
   const [isOneword, setisOneword] = useState(true);
-  const { user } = useContext(sidebarContext);
+  const { user } = useAppContext();
   const { userData } = useUserData(user?.uid);
   const [textPosition, setTextPosition] = useState("Clean layout");
   const { theme } = useTheme();

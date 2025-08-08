@@ -31,7 +31,7 @@ import {
 } from "firebase/firestore";
 import { app } from "../../utils/firebaseConfig";
 import axios from "axios";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import BottomSheet from "../common/bottomsheet";
 import TopRightNotification from "../common/topnotification";
 import { getuid } from "process";
@@ -182,7 +182,7 @@ export default function Login({ type, api }) {
   return (
     <>
       {isPreviouslyLoggedIn && (
-        <div className="fixed inset-0 z-50 flex flex-col gap-3  items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50">
           <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-[42px] sm:w-[450px]  bg-white">
             <div className="flex flex-col items-center gap-5">
               <div
@@ -212,7 +212,7 @@ export default function Login({ type, api }) {
                 Continue with Google
               </button>
               <div
-                className="text-black-500 cursor-pointer "
+                className="cursor-pointer text-black-500 "
                 onClick={() => {
                   setisPreviouslyLoggedIn(false);
                   setOtpsent(false);
@@ -253,7 +253,7 @@ export default function Login({ type, api }) {
                   placeholder="Enter Email"
                   aria-label="Email Input"
                 />
-                {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
+                {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
                 <button
                   onClick={handleEmailLogin}
                   className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${
@@ -363,11 +363,11 @@ const OTPComponent = ({ onVerify, resendOTP, email }) => {
               value={digit}
               onChange={(e) => handleChange(index, e.target.value)}
               onKeyUp={(e) => handleKeyUp(index, e)}
-              className="w-12 h-12 border border-gray-300 dark:border-gray-600 rounded-lg text-center text-lg dark:bg-gray-800 dark:text-white focus:outline-none focus:ring focus:ring-blue-500"
+              className="w-12 h-12 text-lg text-center border border-gray-300 rounded-lg dark:border-gray-600 dark:bg-gray-800 dark:text-white focus:outline-none focus:ring focus:ring-blue-500"
             />
           ))}
         </div>
-        {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
+        {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
         <div className="text-[#D1D5DB] text-[16px] text-center">
           {timer > 0 ? (
             <>Resend code (00:{String(timer).padStart(2, "0")})</>

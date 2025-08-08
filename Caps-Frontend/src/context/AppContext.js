@@ -1,0 +1,61 @@
+"use client";
+
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { app } from "../utils/firebaseConfig";
+
+// Create the single context
+const AppContext = createContext(null);
+
+// Create the Provider that will hold all the logic
+export const AppProvider = ({ children }) => {
+  // --- Authentication State ---
+  const [user, setUser] = useState(null);
+  const [loggedIn, setLoggedIn] = useState(null); // null = loading
+
+  // --- Sidebar State ---
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+  // The authentication logic from your old layout.js
+  useEffect(() => {
+    const auth = getAuth(app);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (currentUser) {
+        setUser(currentUser);
+        setLoggedIn(true);
+      } else {
+        setUser(null);
+        setLoggedIn(false);
+      }
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen((prevState) => !prevState);
+  };
+
+  // Combine all state and functions into one value object
+  const value = {
+    user,
+    loggedIn,
+    isSidebarOpen,
+    toggleSidebar,
+  };
+
+  // Render children only after auth check is complete
+  return (
+    <AppContext.Provider value={value}>
+      {loggedIn !== null ? children : <div>Loading...</div>}
+    </AppContext.Provider>
+  );
+};
+
+// Create the single custom hook to use everywhere
+export const useAppContext = () => {
+  const context = useContext(AppContext);
+  if (context === undefined) {
+    throw new Error("useAppContext must be used within an AppProvider");
+  }
+  return context;
+};

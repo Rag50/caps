@@ -38,7 +38,7 @@ import Lottie from "react-lottie";
 import animationData from "../../assets/exportanimation.json";
 import doneanimation from "../../assets/doneanimation.json";
 import useUserData from "@/hooks/useUserData";
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import FontStyleComponent from "../video/common/FontStyleComp";
@@ -84,9 +84,8 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     duration,
     setDuration,
   } = useVideoState();
-  let { setOpen, loggedIn, setLoggedIn, user, video } =
-    useContext(sidebarContext);
-  let { userData, loading, error } = useUserData(user?.uid);
+  let { user } = useAppContext();
+  let { userData } = useUserData(user?.uid);
   // console.log(userData);
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[1]);
   const [styleoption, setstyleoption] = useState(addoptionsStyle[0]);

@@ -7,7 +7,7 @@ import { MdErrorOutline } from "react-icons/md";
 import loader from "../../assets/loader.gif";
 import loaderDark from "../../assets/loader-dark.gif";
 import Link from "next/link";
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import { useContext } from "react";
 import toast from "react-hot-toast";
 import { useTheme } from "../../context/ThemeContext";
@@ -42,8 +42,7 @@ const UplooadUi = ({
   const [isCounting, setIsCounting] = useState(true);
   const [getPremium, setgetPremium] = useState(false);
   const [usertype, setUsertype] = useState("free");
-  const { setOpen, loggedIn, setLoggedIn, user, video } =
-    useContext(sidebarContext);
+  const {loggedIn } =useAppContext();
   const [styleoption, setstyleoption] = useState(optionSubtitle[0]);
   const [isLimitExceeded, setIsLimitExceeded] = useState(false);
   const [showFreeDurationPopup, setShowFreeDurationPopup] = useState(false);
