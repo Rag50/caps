@@ -125,31 +125,6 @@ export default function RootLayout({ children, pageProps }) {
   return (
     <html lang="en">
       <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Can I export subtitles?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes, export SRT, VTT, or TXT subtitles for YouTube, Reels, etc."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is there watermark-free export?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes, all paid tiers include watermark-free downloads."
-                }
-              }
-            ]
-          })
-        }} />
-
         <link
           href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;700&family=Luckiest+Guy&family=Rubik+Glitch&family=Zilla+Slab+Highlight&family=Montserrat:wght@400;500;600;700&display=swap"
           rel="stylesheet"
@@ -172,26 +147,6 @@ export default function RootLayout({ children, pageProps }) {
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039378945132607"
           crossOrigin="anonymous"
         />
-
-        <title>Capsai – AI Subtitle Generator</title>
-        <meta name="description" content="Generate accurate AI-powered subtitles in 30+ languages. Export SRT/VTT, add auto-captions to Instagram Reels & YouTube. Watermark-free on paid plans." />
-        <meta name="keywords" content="AI subtitle generator, download SRT, multilingual captions, no watermark subtitles, Instagram Reels captions, auto captions YouTube" />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://capsai.co" />
-
-        {/* OpenGraph */}
-        <meta property="og:title" content="Capsai – AI Subtitle Generator" />
-        <meta property="og:description" content="Create captions for videos in 30+ languages. Export SRT, VTT. Perfect for YouTube, Reels, educators, and creators." />
-        <meta property="og:url" content="https://capsai.co" />
-        <meta property="og:image" content="https://capsai.co/og-image.png" />
-
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Capsai – Free AI Subtitle Generator" />
-        <meta name="twitter:description" content="Auto-captions for YouTube & Instagram Reels. Free & watermark-free export." />
-        <meta name="twitter:image" content="https://capsai.co/og-image.png" />
-
-        <link rel="icon" href="/favicon.ico" />
       </head>
 
       <body

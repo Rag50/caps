@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import { sidebarContext } from "@/app/layout";
 import { useContext } from "react";
