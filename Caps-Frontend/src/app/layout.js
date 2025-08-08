@@ -17,6 +17,7 @@ import { isMobile } from "react-device-detect";
 import { VideoProvider } from "../context/videoContext";
 import { ExportProvider } from "../context/exportContext";
 import { ThemeProvider } from '../context/ThemeContext';
+import { bangers, blackHanSans, voyage, futura } from '../lib/fonts'
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -150,9 +151,10 @@ export default function RootLayout({ children, pageProps }) {
         }} />
 
         <link
-          href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;700&family=Gilroy:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;700&family=Luckiest+Guy&family=Rubik+Glitch&family=Zilla+Slab+Highlight&family=Montserrat:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+
         <Script
           strategy="lazyOnload"
           dangerouslySetInnerHTML={{
@@ -193,7 +195,7 @@ export default function RootLayout({ children, pageProps }) {
       </head>
 
       <body
-        className={`${inter.className} min-h-screen`}
+        className={`${inter.className} min-h-screen ${bangers.variable} ${blackHanSans.variable} ${voyage.variable} ${futura.variable}`}
       >
         <div className="animation-container"></div>
         {/* <ExportProvider> */}
