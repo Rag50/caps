@@ -3,7 +3,7 @@ import { Metadata } from "next";
 
 // SEO-optimized metadata
 export const metadata = {
-  title: "Download YouTube Shorts For Free",
+  title: "YouTube Shorts Downloader",
   description:
     "Easily download any YouTube Shorts video in high definition (HD, 4K) for free. Our fast, secure, and watermark-free online tool makes saving Shorts simple.",
   // Keywords added as requested. Note: This is not used by Google for ranking.
@@ -28,7 +28,7 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Download YouTube Shorts For Free",
+    title: "YouTube Shorts Downloader",
     description:
       "Easily download any YouTube Shorts video in high definition (HD, 4K) for free. Our fast, secure, and watermark-free online tool makes saving Shorts simple.",
     url: "/youtube-short-downloader",
@@ -45,7 +45,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Download YouTube Shorts For Free",
+    title: "YouTube Shorts Downloader",
     description:
       "Easily download any YouTube Shorts video in high definition (HD, 4K) for free. Our fast, secure, and watermark-free online tool makes saving Shorts simple.",
     images: [
