@@ -233,7 +233,7 @@ const Editor = ({
 
   const handleExportClick = async (saveCond) => {
     // console.log("clicked");
-    if (!user) {
+    if (!user) {       
       const provider = new GoogleAuthProvider();
       try {
         const result = await signInWithPopup(auth, provider);
