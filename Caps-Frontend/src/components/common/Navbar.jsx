@@ -8,7 +8,7 @@ import Button from "./Button";
 import logo from "../../assets/logo.svg";
 import logoDark from "../../assets/logo-dark.svg";
 import { IoMenu } from "../common/Icons";
-import { sidebarContext } from "../../app/layout";
+import { useAppContext } from '@/context/AppContext';
 import Link from "next/link";
 import arrow from "../../assets/icon/logoutArrow.png";
 import { deleteCookie } from "../../utils/cookieUtil";
@@ -36,7 +36,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
 
-  const { loggedIn, user } = useContext(sidebarContext);
+  const { loggedIn, user } = useAppContext();
   const [open, setOpen] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
   useEffect(() => {

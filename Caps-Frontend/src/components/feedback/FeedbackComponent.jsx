@@ -7,7 +7,7 @@ import Button from "../common/Button";
 import { useRouter } from "next/navigation";
 import styles from "./Slider.module.css";
 import SubmittedComponent from "./Submitted";
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import useUserData from "@/hooks/useUserData";
 import axios from "axios";
 import { useTheme } from "../../context/ThemeContext";
@@ -35,9 +35,8 @@ const FeedbackComponent = () => {
   const [isFeedBackEmpty, setIsFeedBackEmpty] = useState(false);
   const formData = new FormData();
   const [submitted, setSubmitted] = useState(false);
-  const { setOpen, loggedIn, setLoggedIn, user, video } =
-    useContext(sidebarContext);
-  const { userData, loading, error } = useUserData(user?.uid);
+  const {user } = useAppContext();
+  const { userData} = useUserData(user?.uid);
   const [rating, setRating] = useState(3);
 
   const emojis = ["😠", "😐", "🙂", "😊", "😍"];

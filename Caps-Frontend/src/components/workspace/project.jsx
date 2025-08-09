@@ -16,7 +16,7 @@ import {
 } from "firebase/firestore";
 import { getAuth, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
-import { sidebarContext } from "../../app/layout";
+import { useAppContext } from '@/context/AppContext';
 import { app } from "../../utils/firebaseConfig";
 import serachIcon from "./icons/search-icon.svg";
 import filterIcons from "./icons/filter-icons.svg";
@@ -38,7 +38,7 @@ const Project = ({}) => {
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [videos, setVideos] = useState([]);
   const user = auth.currentUser;
-  const { loggedIn } = useContext(sidebarContext);
+  const { loggedIn } = useAppContext();
   const pathname = usePathname();
   const router = useRouter();
   const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);

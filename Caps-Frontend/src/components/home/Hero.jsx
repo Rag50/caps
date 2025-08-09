@@ -1,9 +1,9 @@
+"use client";
 import Link from "next/link";
-import { sidebarContext } from "@/app/layout";
-import { useContext } from "react";
+import { useAppContext } from '@/context/AppContext';
 
 export default function  Hero() {
-  const { loggedIn } = useContext(sidebarContext);
+  const { loggedIn } = useAppContext();
 
   return (
     <div className="">

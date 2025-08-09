@@ -21,7 +21,7 @@ import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import useUserData from "@/hooks/useUserData";
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import { SketchPicker } from "react-color";
@@ -78,7 +78,7 @@ const Editor = ({
     setVolume,
   } = useVideoState();
 
-  let { user } = useContext(sidebarContext);
+  let { user } = useAppContext();
   //const { setHandleExportFunction } = useContext(ExportContext);
 
   let { userData, loading, error } = useUserData(user?.uid);

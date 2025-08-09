@@ -1,4 +1,3 @@
-import { sidebarContext } from "@/app/layout";
 import { useEffect, useState, useRef } from "react";
 import { useTheme } from "next-themes";
 import { isMobile } from "react-device-detect";
@@ -46,7 +45,7 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
   return (
     <div className="item-center ">
       {isHome ? (
-        <div className="md:mt-2 mt-2 text-center">
+        <div className="mt-2 text-center md:mt-2">
           <h1
             className="text-[20px] md:text-[42px]  text-slate-800 dark:text-[#EDEDED]"
             style={{ fontFamily: "Anton, sans-serif" }}
@@ -69,7 +68,7 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
 
       <div className="md:max-w-full max-w-[335px] md:mt-8 mt-6 ">
         <div
-          className="flex flex-row w-full overflow-x-auto  md:space-x-0 justify-between  space-x-6  pb-4 scroll-smooth snap-x snap-mandatory gap-8"
+          className="flex flex-row justify-between w-full gap-8 pb-4 space-x-6 overflow-x-auto md:space-x-0 scroll-smooth snap-x snap-mandatory"
           ref={scrollContainerRef}
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
@@ -96,7 +95,7 @@ const Card1 = ({}) => {
           "linear-gradient(128.03deg, #FFF5FF 10.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
       }}
     >
-      <div className="flex gap-5 item-center w-full">
+      <div className="flex w-full gap-5 item-center">
         <img
           src={
             "https://capsaistore.blob.core.windows.net/capsaiassets/1%20(2).png"
@@ -144,7 +143,7 @@ const Card2 = ({ bgimage, numberimage, title }) => {
           className="object-cover"
         />
       </div>
-      <div className="flex gap-5 item-center w-full">
+      <div className="flex w-full gap-5 item-center">
         <img
           src={
             "https://capsaistore.blob.core.windows.net/capsaiassets/2%20(1).png"
@@ -174,7 +173,7 @@ const Card3 = ({ bgimage, numberimage, title, height, width }) => {
           "linear-gradient(128.03deg, #FFF5FF 10.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
       }}
     >
-      <div className="flex gap-5 item-center w-full">
+      <div className="flex w-full gap-5 item-center">
         <img
           src={
             "https://capsaistore.blob.core.windows.net/capsaiassets/3 (1).png"

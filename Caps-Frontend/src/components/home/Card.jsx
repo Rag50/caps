@@ -1,11 +1,11 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useContext } from "react";
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import LangugageContainer from "./LangugageContainer"
 
 export default function Card() {
-  const { loggedIn } = useContext(sidebarContext);
+  const { loggedIn } = useAppContext();
 
   return (
     <div className="items-center justify-center space-y-10">

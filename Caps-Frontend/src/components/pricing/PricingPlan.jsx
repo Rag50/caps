@@ -4,7 +4,7 @@ import CustomizedSlider from "../common/sliderComp";
 import { load } from "@cashfreepayments/cashfree-js";
 import axios from "axios";
 import Image from "next/image";
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import useUserData from "@/hooks/useUserData";
 import { app } from "../../utils/firebaseConfig";
 import tick from "../../assets/tick.png";
@@ -79,10 +79,9 @@ const PricingPlan = ({ plandata }) => {
 
   const router = useRouter();
   const [success, setsuccess] = useState(false);
-  const { setOpen, loggedIn, setLoggedIn, user, video } =
-    useContext(sidebarContext);
+  const { loggedIn, user } = useAppContext();
 
-  const { userData, loading, error } = useUserData(user?.uid);
+  const { userData } = useUserData(user?.uid);
 
   const [customer, setcustomer] = useState({
     email: userData?.email,
