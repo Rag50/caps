@@ -41,7 +41,7 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
 } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore, doc, setDoc } from "firebase/firestore";
 import { useVideoState } from "../../hooks/useVideoState";
 
 import Slider from "@mui/material/Slider";
@@ -148,7 +148,7 @@ const Editor = ({
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
-  const [showExportpopup, setshowExportpopup] = useState(false);
+
   const [showRefresh, setshowRefresh] = useState(false);
   const [ispremium, setIspremium] = useState(false);
   const [captionSounds, setCaptionSounds] = useState([]);
@@ -161,17 +161,112 @@ const Editor = ({
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  const handelExportType = (condition) => {
-    isClicked.current = true;
-    if (condition) {
-      handleExportClick(true);
+
+
+
+
+  // New function to handle direct export with save
+  const handleDirectExport = async () => {
+    // If user is not logged in, handle login first
+    if (!user) {
+      const provider = new GoogleAuthProvider();
+      try {
+        const result = await signInWithPopup(auth, provider);
+        user = result.user;
+        const additionalUserInfo = getAdditionalUserInfo(result);
+        userData = useUserData(user.uid);
+
+        if (additionalUserInfo.isNewUser) {
+          const userDoc = await setDoc(doc(db, "users", user.uid), {
+            name: user.displayName,
+            email: user.email,
+            username: user.email.split("@")[0],
+            image: user.photoURL,
+            usertype: "free",
+            videomins: 3,
+          });
+          sendWelcomeEmail(user.displayName, user.email);
+        }
+        // After successful login, proceed with export
+        await handleExportWithSave();
+      } catch (error) {
+        console.error("Error signing up with Google: ", error);
+        return;
+      }
     } else {
-      handleExportClick(false);
+      // User is already logged in, proceed directly
+      await handleExportWithSave();
     }
   };
 
-  const handleExportPopup = () => {
-    setshowExportpopup(true);
+  // Function to handle the actual export with save
+  const handleExportWithSave = async () => {
+    if (textPosition == "Shuffled text") {
+      await downloadMp4FileFromUrl(inputVideo);
+      router.push("/workspace/projects");
+    } else {
+      setShowWelcome(true);
+      const xPosition = "45.6";
+      const font = selectedStyle;
+      const uid = user?.uid;
+      let userdata;
+      if (userData) {
+        userdata = userData;
+      }
+
+      let srtUrl = srt;
+      // Show a loading toast
+      const loadingToastId = toast.custom(<CustomToast />, {
+        duration: Infinity,
+      });
+      try {
+        const captionsToSend = captions;
+
+        const response = await axios.post(
+          `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
+          {
+            inputVideo: videourl,
+            Fontsize,
+            srtUrl,
+            font,
+            color: selectedfontcolor,
+            xPosition,
+            yPosition,
+            userdata,
+            uid,
+            save: true, // Always save
+            keyS3,
+            transcriptions: captionsToSend,
+            isOneword,
+            videoResolution,
+            soundEffects: captionSounds,
+          }
+        );
+
+        let vid = response.data.videoUrl;
+
+        let playvid = vid.replace(
+          "http://localhost:3000",
+          "https://captioncraftbackend.lol"
+        );
+        inputVideo = playvid;
+        await downloadMp4FileFromUrl(inputVideo);
+        toast.dismiss(loadingToastId);
+        toast.custom(<SuccessToast />);
+        setShowDone(true);
+        if (userdata.videomins <= 1) {
+          sendCreditsRefuleemail(userData.name, userData.email);
+        }
+        // Redirect to workspace/p after successful export
+        router.push("/workspace/projects");
+      } catch (error) {
+        console.error("Error customizing subtitles: ", error);
+        setShowWelcome(false);
+      } finally {
+        setShowWelcome(false);
+        toast.dismiss(loadingToastId);
+      }
+    }
   };
 
   useEffect(() => {
@@ -477,8 +572,8 @@ const Editor = ({
         });
         sendWelcomeEmail(user.displayName, user.email);
       }
-      handelExportType(false);
-      // router.push("/upload-video");
+      // After successful login, proceed with export
+      await handleExportWithSave();
     } catch (error) {
       console.error("Error signing up with Google: ", error);
     }
@@ -513,18 +608,7 @@ const Editor = ({
         setIspremium(true);
       }
     }
-
-    if (showExportpopup) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-
-    // Clean up function to reset the overflow when the component unmoclassNameunts
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [showExportpopup]);
+  }, [userData]);
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [videoResolution, setVideoResolution] = useState("9:16"); // Default resolution
@@ -603,30 +687,28 @@ const Editor = ({
     setAiemoji(false);
   };
   return (
-    <div className="relative ">
+    <div className="relative">
       <div
-        className="absolute z-50 overflow-hidden text-transparent break-words bg-transparent -top-10 right-5 md:hidden"
+        className="overflow-hidden absolute right-5 -top-10 z-50 text-transparent break-words bg-transparent md:hidden"
         style={{ pointerEvents: "auto", userSelect: "none" }}
         //onClick={() => handelExportType(true)}
         onClick={(e) => {
           e.stopPropagation();
           if (ispremium) {
-          
-            handleExportPopup();
-            // console.log("ispremium");
+            handleDirectExport();
           } else {
             setisexportDropdownOpen(!isexportDropdownOpen);
           }
         }}
       >
-        Exportfffffffffff
+        Export
       </div>
       {isexportDropdownOpen && (
         <div className="md:hidden flex absolute right-0 top-0 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
           <div className="flex flex-col gap-[20px] text-center">
             <div
               className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
-              onClick={handleExportPopup}
+              onClick={handleDirectExport}
             >
               With watermark
             </div>
@@ -642,11 +724,11 @@ const Editor = ({
 
       {showRefresh && (
         <>
-          <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full">
+          <div className="flex absolute inset-0 z-50 justify-center items-center w-full h-full">
             <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
             <div className="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-              <div className="flex flex-col items-center ">
-                <div className="flex items-center justify-between text-sm font-semibold ">
+              <div className="flex flex-col items-center">
+                <div className="flex justify-between items-center text-sm font-semibold">
                   <div className="flex items-center justify-between text-[20px] ">
                     <Image src={foldericon} width={22} height={22} />
                     <h1 className="ml-[10px]">Save Your Video</h1>
@@ -663,12 +745,12 @@ const Editor = ({
                 </div>
                 <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
                 <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
-                  <button onClick={() => handelExportType(true)}>
+                  <button onClick={handleDirectExport}>
                     <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
                       Save & Export
                     </div>
                   </button>
-                  <button onClick={() => handelExportType(false)}>
+                  <button onClick={handleDirectExport}>
                     <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] bg-black rounded-[32px] w-[140px]">
                       Export Anyway
                     </div>
@@ -680,7 +762,7 @@ const Editor = ({
                     This video includes a watermark. To remove it, switch to{" "}
                     <a
                       href="/pricing"
-                      className="font-semibold text-blue-500 hover:underline "
+                      className="font-semibold text-blue-500 hover:underline"
                     >
                       CapsAI Premium
                     </a>
@@ -692,82 +774,14 @@ const Editor = ({
           </div>
         </>
       )}
-      {showExportpopup && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full bg-black bg-opacity-50">
-          <div className="fixed inset-0 z-50 w-full h-full bg-black bg-opacity-0"></div>
-          {!user ? (
-            <div
-              className="p-4 sm:p-6 border-2 shadow-md bg-white dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px] md:w-[453px] lg:w-[453px]"
-              style={{ fontFamily: "Anton, sans-serif" }}
-            >
-              <div
-                className="text-center mt-3 text-[28px] font-bold text-gray-700 dark:text-white"
-                style={{ fontFamily: "Anton, sans-serif" }}
-              >
-                One Click Away
-              </div>
-              <div className="text-center mt-4 md:text-[18px] text-[16px] text-gray-700 dark:text-white">
-                Sign in to export your video and enjoy free subtitle
-                customization!
-              </div>
-              <div className="flex flex-col w-full gap-5 mt-4 mb-4">
-                <div className="flex justify-center">
-                  <button
-                    onClick={handleGoogleSignIn()} // Correctly call the function here
-                    className="border border-[#1F87FC] rounded-full flex gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
-                  >
-                    {" "}
-                    <Image src={googleIcon} width={22} height={22} />
-                    Continue with Google
-                  </button>
-                </div>
-              </div>
-              <LoginFooter />
-            </div>
-          ) : (
-            <div className="w-[346px] h-auto rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-              <div className="flex flex-col items-center justify-center">
-                <div className="flex items-center justify-between text-sm font-semibold">
-                  <div className="flex items-center justify-between text-[20px]">
-                    <Image src={foldericon} width={22} height={22} />
-                    <h1 className="ml-[10px]">Save Your Video</h1>
-                  </div>
-                  <button onClick={() => setshowExportpopup(false)}>
-                    <IoClose className="ml-[70px] w-[33px] h-[33px]" />
-                  </button>
-                </div>
-                <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
-                  <div className="flex flex-col justify-center dark:text-[#DEDEE0] items-center self-stretch w-full min-h-[73px] text-[#757575]">
-                    Your video will be stored for{" "}
-                    {ispremium ? "24 hours" : "07 days"} in your folders so you
-                    can make any edits later.
-                  </div>
-                </div>
-                <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
-                <div className="flex justify-between item-center gap-[20px] mt-3 text-sm">
-                  <button onClick={() => handelExportType(true)}>
-                    <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
-                      Save & Export
-                    </div>
-                  </button>
-                  <button onClick={() => handelExportType(false)}>
-                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] bg-black rounded-[32px] w-[140px]">
-                      Export Anyway
-                    </div>
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
+
       {showfreepopup && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full">
+        <div className="flex absolute inset-0 z-50 justify-center items-center w-full h-full">
           <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
           <div className="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
-            <div className="flex flex-col items-center ">
+            <div className="flex flex-col items-center">
               <Image src={freeuserPopupImg} width={100} height={90} />
-              <div className="flex flex-col items-center w-full mt-5">
+              <div className="flex flex-col items-center mt-5 w-full">
                 <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
                   <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
                     Unlock with CapsAI Premium
@@ -805,8 +819,8 @@ const Editor = ({
       <div className=" bg-[#F7F7F7] flex flex-col dark:bg-[#27272A] max-h-screen max-w-[1470px] mx-auto">
         {/* navbar */}
 
-        <div className="items-center justify-between hidden p-3 bg-white border-b dark:bg-black md:flex">
-          <div className="flex items-center justify-between text-black">
+        <div className="hidden justify-between items-center p-3 bg-white border-b dark:bg-black md:flex">
+          <div className="flex justify-between items-center text-black">
             <Link href="/" className="">
               <Image
                 width={120}
@@ -829,7 +843,7 @@ const Editor = ({
             ref={buttonRef}
               onClick={() => {
                 if (ispremium) {
-                  handleExportPopup();
+                  handleDirectExport();
                 } else {
                   setisexportDropdownOpen(!isexportDropdownOpen);
                 }
@@ -839,7 +853,7 @@ const Editor = ({
               <Image
                 src={videoIcon}
                 alt="video"
-                className="w-4 "
+                className="w-4"
                 style={{ filter: theme === "dark" ? "" : "invert(1)" }}
               />
               Export
@@ -864,7 +878,7 @@ const Editor = ({
                   <div className="flex flex-col gap-[20px] text-center">
                     <div
                       className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
-                      onClick={handleExportPopup}
+                      onClick={handleDirectExport}
                     >
                       With watermark
                     </div>
@@ -877,10 +891,11 @@ const Editor = ({
                   </div>
                 </div>
               )}
+
               {isPopupOpen && (
-                <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50">
+                <div className="flex fixed inset-0 z-50 flex-col gap-3 justify-center items-center p-4 bg-black/50">
                   <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white">
-                    <div className="flex justify-between gap-8">
+                    <div className="flex gap-8 justify-between">
                       <div className="text-black">
                         <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
                         <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
@@ -976,7 +991,7 @@ const Editor = ({
               Aiemoji={Aiemoji}
             />
             {Aiemoji ? (
-              <div className="flex items-center justify-center h-full">
+              <div className="flex justify-center items-center h-full">
                 <div className="px-4 py-6 flex flex-col w-[200px] text-center justify-center items-center bg-white border-[#F0F0F0] border-[1px] shadow-xl rounded-[10px]">
                   <div>
                     {" "}
@@ -1028,7 +1043,7 @@ const Editor = ({
                 AIEmojiHadler={AIEmojiHadler}
               />
               {Aiemoji ? (
-                <div className="flex items-center justify-center h-full">
+                <div className="flex justify-center items-center h-full">
                   <div className="px-4 py-6 flex flex-col w-[200px] text-center justify-center items-center bg-white border-[#F0F0F0] border-[1px] shadow-xl rounded-[10px]">
                     <div>
                       {" "}
@@ -1070,12 +1085,12 @@ const Editor = ({
           {/* bottom app bar */}
           <div
             className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 ${
-              isBottomSheetOpen ? " translate-y-full" : "translate-y-0"
+              isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
             }`}
           >
             <div className="py-2 bg-white h-17">
               <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9]"></div>
-              <div className="flex items-center justify-between px-6 py-2 rounded-full">
+              <div className="flex justify-between items-center px-6 py-2 rounded-full">
                 {addOptions.map((option, index) => (
                   <React.Fragment key={index}>
                     <div
@@ -1100,7 +1115,7 @@ const Editor = ({
           {/* videoPreivw */}
 
           <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
-            <div className="items-center justify-center hidden md:flex">
+            <div className="hidden justify-center items-center md:flex">
               <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
@@ -1172,9 +1187,9 @@ const Editor = ({
 
             {/* controls */}
             <div className="relative h-full  bg-[#ffffff] dark:bg-black md:pt-5 pt-0 px-2">
-              <div className="flex items-center justify-between gap-5 p-2 md:justify-around">
+              <div className="flex gap-5 justify-between items-center p-2 md:justify-around">
                 {/* Resolution Dropdown */}
-                <div className="relative inline-block">
+                <div className="inline-block relative">
                   <button
                     className="md:hidden border rounded-[4px] p-2 flex items-center cursor-pointer"
                     onClick={toggleDropdown}
@@ -1220,7 +1235,7 @@ const Editor = ({
                     </svg>
                   </button>
                   {isDropdownOpen && (
-                    <div className="absolute left-0 z-10 items-center w-full mb-2 bg-white border rounded-lg shadow-lg bottom-full">
+                    <div className="absolute left-0 bottom-full z-10 items-center mb-2 w-full bg-white rounded-lg border shadow-lg">
                       {resolutions.map((resolution) => (
                         <div
                           key={resolution}
@@ -1258,7 +1273,7 @@ const Editor = ({
                 </div>
 
                 {/* Playback Controls */}
-                <div className="flex items-center justify-around gap-2 ml-0 md:ml-10">
+                <div className="flex gap-2 justify-around items-center ml-0 md:ml-10">
                   <div className="font-semibold">{currentTime.toFixed(1)}</div>
                   <button
                     type="button"
