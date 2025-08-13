@@ -40,38 +40,73 @@ function FramePreviews({
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
 
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
+      const handleError = (error) => {
+        console.error("Error in extractFramesWithSubtitles:", error);
+        reject(error);
+      };
+
+      video.onerror = handleError;
+
       video.onloadedmetadata = async () => {
-        const frameData = [];
+        try {
+          const frameData = [];
+          
+          for (let i = 0; i < rawWords.length; i++) {
+            const { start, end, word } = rawWords[i];
+            
+            // Skip invalid time ranges
+            if (!isFinite(start) || !isFinite(end) || start < 0 || end <= start) {
+              console.warn(`Skipping invalid time range: ${start} - ${end}`);
+              continue;
+            }
 
-        for (let i = 0; i < rawWords.length; i++) {
-          const { start, end, word } = rawWords[i];
-          const duration = end - start;
-          const videoWidth = duration * pixelsPerSecond;
-          const textWidth = measureTextWidth(word) + 16;
-          const width = Math.max(videoWidth, textWidth, 40);
+            const duration = end - start;
+            const videoWidth = duration * pixelsPerSecond;
+            const textWidth = measureTextWidth(word) + 16;
+            const width = Math.max(videoWidth, textWidth, 40);
 
-          canvas.width = width;
-          canvas.height = frameHeight;
+            canvas.width = width;
+            canvas.height = frameHeight;
 
-          video.currentTime = start;
-          await new Promise((res) =>
-            video.addEventListener("seeked", res, { once: true })
-          );
+            try {
+              // Ensure the time is within video duration
+              const safeTime = Math.max(0, Math.min(start, video.duration || 0));
+              video.currentTime = safeTime;
+              
+              await new Promise((res, rej) => {
+                const timeout = setTimeout(() => {
+                  video.removeEventListener("seeked", res);
+                  rej(new Error("Seek timed out"));
+                }, 2000); // 2 second timeout
 
-          ctx.clearRect(0, 0, width, frameHeight);
-          ctx.drawImage(video, 0, 0, width, frameHeight);
+                video.addEventListener("seeked", () => {
+                  clearTimeout(timeout);
+                  res();
+                }, { once: true });
+              });
 
-          frameData.push({
-            src: canvas.toDataURL("image/jpeg", 0.6),
-            width,
-            word,
-            startTime: start,
-            endTime: end,
-          });
+              ctx.clearRect(0, 0, width, frameHeight);
+              ctx.drawImage(video, 0, 0, width, frameHeight);
+
+              frameData.push({
+                src: canvas.toDataURL("image/jpeg", 0.6),
+                width,
+                word,
+                startTime: start,
+                endTime: end,
+              });
+            } catch (error) {
+              console.error(`Error processing frame ${i}:`, error);
+              // Continue with next frame even if one fails
+              continue;
+            }
+          }
+
+          resolve(frameData);
+        } catch (error) {
+          handleError(error);
         }
-
-        resolve(frameData);
       };
     });
   };

@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { useVideoContext } from "../../context/videoContext";
+import { useAppContext } from "../../context/AppContext";
 import Editor from "./editor";
 
 export default function Edit() {
-  const { videoData } = useVideoContext();
+  const { videoData } = useAppContext();
   // Handle missing video data with a loading skeleton
   if (!videoData) {
     const skeletonStyle = {

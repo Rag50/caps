@@ -15,6 +15,9 @@ export const AppProvider = ({ children }) => {
 
   // --- Sidebar State ---
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  
+  // --- Video Data State ---
+  const [videoData, setVideoData] = useState(null);
 
   // The authentication logic from your old layout.js
   useEffect(() => {
@@ -41,6 +44,8 @@ export const AppProvider = ({ children }) => {
     loggedIn,
     isSidebarOpen,
     toggleSidebar,
+    videoData,
+    setVideoData,
   };
 
   // Render children only after auth check is complete

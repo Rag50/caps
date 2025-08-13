@@ -52,29 +52,30 @@ const VideoWithSubtitles = ({
     );
   }
 
-  const handleProgress = ({ playedSeconds }) => {
-    setCurrentTime(playedSeconds);
-    // if (!isDragging) {
-    // console.log("playedSeconds",playedSeconds)
-    updateCurrentSubtitle(playedSeconds);
-    // }
+  const handleProgress = (state) => {
+    if (!isInternalSeeking && isFinite(state.playedSeconds)) {
+      setCurrentTime(state.playedSeconds);
+      onProgress?.(state.playedSeconds);
+    }
   };
+
   const debounceSeek = useRef(null);
   useEffect(() => {
-    // console.log("before Seeking to:", currentTime);
-    if (videoRef.current && !isPlaying) {
-      try {
-        if (debounceSeek.current) clearTimeout(debounceSeek.current);
-        debounceSeek.current = setTimeout(() => {
-          if (videoRef.current) {
-            videoRef.current.seekTo(currentTime, "seconds");
-          }
-        }, 300);
-      } catch (error) {
-        console.error("Error seeking video:", error);
+    const handleSeek = () => {
+      if (videoRef.current && !isInternalSeeking && isFinite(currentTime) && currentTime >= 0) {
+        try {
+          videoRef.current.seekTo(currentTime, "seconds");
+        } catch (error) {
+          console.error("Error seeking video:", error);
+        }
       }
-    }
-  }, [currentTime, isPlaying]);
+    };
+
+    // Add a small delay to ensure the player is ready
+    const timer = setTimeout(handleSeek, 100);
+    
+    return () => clearTimeout(timer);
+  }, [currentTime, isPlaying, isInternalSeeking]);
 
   const updateCurrentSubtitle = (playedSeconds) => {
     if (!captions.length || isInternalSeeking) return;
