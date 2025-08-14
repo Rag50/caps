@@ -51,6 +51,7 @@ import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
 import ThumbSlide from './ThumbSlide'
 import TimelineComponent from "./timeline";
+import srtParser2 from "srt-parser-2";
 
 const Editor = ({
   transcriptions,
@@ -62,7 +63,19 @@ const Editor = ({
   videourl,
   textPosition,
 }) => {
-  const [captions, setCaptions] = useState(transcriptions);
+  // Debug: Log all props to see what we're receiving
+  console.log("Editor props:", {
+    transcriptions,
+    inputVideo,
+    srt,
+    raw,
+    keyS3,
+    isOneword,
+    videourl,
+    textPosition
+  });
+  
+  const [captions, setCaptions] = useState(transcriptions || []);
   const [currentCaption, setCurrentCaption] = useState(0);
   const containerRef = useRef(null);
   const router = useRouter();
@@ -519,26 +532,36 @@ const Editor = ({
   }, []);
   useEffect(() => {
     const fetchSubtitles = async () => {
+      if (!srt) {
+        console.error("No SRT URL provided");
+        return;
+      }
+      
       try {
         const response = await fetch(srt);
         if (!response.ok) {
           throw new Error(`HTTP error! Status: ${response.status}`);
         }
         const data = await response.text();
-        // console.log("SRT data:", data); // Log the raw SRT data
+        console.log("SRT data fetched successfully"); // Log the raw SRT data
 
         const parser = new srtParser2();
         const parsedSubtitles = parser.fromSrt(data);
-        // console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
+        console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
 
         setCaptions(parsedSubtitles);
       } catch (error) {
         console.error("Error fetching or parsing SRT file:", error);
+        // Try to use transcriptions as fallback if SRT fetch fails
+        if (transcriptions && Array.isArray(transcriptions)) {
+          console.log("Using transcriptions as fallback");
+          setCaptions(transcriptions);
+        }
       }
     };
 
     fetchSubtitles();
-  }, [srt]);
+  }, [srt, transcriptions]);
 
   const handleEdit = (index, newValue, type) => {
     // console.log("index, newValue",index, newValue)
