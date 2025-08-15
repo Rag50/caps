@@ -212,6 +212,13 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/pop1.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/pop2.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/i1.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/i2.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/i3.png"/>
+      <link rel="preconnect" href="https://caps-85254.firebaseapp.com"/>
       <Reels />
     </>
   );
