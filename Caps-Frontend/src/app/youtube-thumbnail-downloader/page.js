@@ -3,7 +3,7 @@ import Thumbnail from "@/components/thumbnail/Thumbnail";
 // --- 1. Enhanced Metadata ---
 export const metadata = {
   // SEO Title: The main title that appears in the browser tab and search results.
-  title: "YouTube Thumbnail Downloader - Free & HD",
+  title: "YouTube Thumbnail Downloader",
 
   // SEO Description: A brief summary of the page, shown under the title in search results.
   description:
@@ -122,7 +122,7 @@ const jsonLd = {
           "@type": "Question",
           "name": "Do I need to install any software?",
           "acceptedAnswer": {
-            "@type":- "Answer",
+            "@type": "Answer",
             "text": "No, our tool is fully online. You don't need to install any software or browser extensions. It works on any device with a web browser."
           }
         }
