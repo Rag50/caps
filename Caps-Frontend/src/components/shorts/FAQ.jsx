@@ -92,9 +92,9 @@ const FAQ = () => {
                     </svg>
                     </button>
                     {openItem === faq.id && (
-                    <div className="pt-2 pb-4 my-2 text-sm leading-relaxed sm:text-base text-muted-foreground" style={{ fontFamily: 'gilroy, sans-serif' }}>
+                    <h2 className="pt-2 pb-4 my-2 text-sm leading-relaxed sm:text-base text-muted-foreground" style={{ fontFamily: 'gilroy, sans-serif' }}>
                         {faq.answer}
-                    </div>
+                    </h2>
                     )}
                 </div>
                 ))}

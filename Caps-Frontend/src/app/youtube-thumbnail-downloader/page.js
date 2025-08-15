@@ -40,7 +40,7 @@ export const metadata = {
     title: "Free YouTube Thumbnail Downloader (HD)",
     description:
       "Instantly download YouTube thumbnails in HD quality for free. Fast, secure, and easy to use.",
-    url: "/youtube-thumbnail-downloader",
+    url: "https://capsai.co/youtube-thumbnail-downloader",
     siteName: "CapsAI",
     images: [
       {

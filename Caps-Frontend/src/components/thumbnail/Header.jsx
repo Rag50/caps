@@ -36,14 +36,14 @@ const Header = () => {
         Downloader
       </h2>
 
-      <p className="max-w-xl mx-auto text-center text-gray-500 text-md dark:text-gray-700">
+      <h3 className="max-w-xl mx-auto text-center text-gray-500 text-md dark:text-gray-700">
         Paste any YouTube video URL
         <span className="sm:hidden"><br /></span>
         <span className="hidden sm:inline"> below </span>
         <span className="inline sm:hidden"> to download its thumbnail in </span>
         <span className="hidden sm:inline">to download its thumbnail in</span> HD, SD, or 4K.
         <span className="sm:hidden"><br /></span> 100% free and instant!
-      </p>
+      </h3>
     </div>
   )
 }
