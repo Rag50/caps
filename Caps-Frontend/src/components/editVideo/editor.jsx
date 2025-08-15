@@ -479,19 +479,83 @@ const Editor = ({
 
   const downloadMp4FileFromUrl = async (url) => {
     try {
-      const response = await fetch(url);
-      const mp4Data = await response.arrayBuffer();
-      const file = new Blob([mp4Data], { type: "video/mp4" });
-
+      // First, try direct download without fetching (avoids CORS entirely)
       const element = document.createElement("a");
-      element.href = URL.createObjectURL(file);
+      element.href = url;
       element.download = "video-" + Date.now() + ".mp4";
-
+      element.target = "_blank";
+      element.setAttribute("crossorigin", "anonymous");
+      
       document.body.appendChild(element);
       element.click();
       document.body.removeChild(element);
+      
     } catch (error) {
-      console.error("Error downloading the MP4 file:", error);
+      console.error("Direct download failed:", error);
+      
+      // Fallback: Try server-side download to avoid CORS
+      try {
+        const response = await axios.post(
+          `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}download-proxy`,
+          {
+            videoUrl: url,
+            filename: "video-" + Date.now() + ".mp4"
+          },
+          {
+            responseType: 'blob'
+          }
+        );
+        
+        const blob = new Blob([response.data], { type: "video/mp4" });
+        const downloadUrl = window.URL.createObjectURL(blob);
+        
+        const element = document.createElement("a");
+        element.href = downloadUrl;
+        element.download = "video-" + Date.now() + ".mp4";
+        
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element);
+        
+        // Clean up the object URL
+        window.URL.revokeObjectURL(downloadUrl);
+        
+      } catch (fallbackError) {
+        console.error("Server-side download failed:", fallbackError);
+        
+        // Final fallback: Try original fetch method with CORS handling
+        try {
+          const response = await fetch(url, {
+            mode: 'cors',
+            credentials: 'omit'
+          });
+          
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          
+          const mp4Data = await response.arrayBuffer();
+          const file = new Blob([mp4Data], { type: "video/mp4" });
+
+          const element = document.createElement("a");
+          element.href = URL.createObjectURL(file);
+          element.download = "video-" + Date.now() + ".mp4";
+
+          document.body.appendChild(element);
+          element.click();
+          document.body.removeChild(element);
+          
+        } catch (fetchError) {
+          console.error("All download methods failed:", fetchError);
+          
+          // Ultimate fallback: Open video in new tab
+          const newWindow = window.open(url, '_blank');
+          if (!newWindow) {
+            alert("Please disable your popup blocker and try again, or right-click the video link to download manually.");
+          }
+        }
+      }
+      
       setShowWelcome(false);
     }
   };
