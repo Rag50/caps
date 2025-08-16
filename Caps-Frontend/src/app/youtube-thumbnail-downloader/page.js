@@ -3,7 +3,7 @@ import Thumbnail from "@/components/thumbnail/Thumbnail";
 // --- 1. Enhanced Metadata ---
 export const metadata = {
   // SEO Title: The main title that appears in the browser tab and search results.
-  title: "YouTube Thumbnail Downloader - Free & HD",
+  title: "YouTube Thumbnail Downloader",
 
   // SEO Description: A brief summary of the page, shown under the title in search results.
   description:
@@ -40,7 +40,7 @@ export const metadata = {
     title: "Free YouTube Thumbnail Downloader (HD)",
     description:
       "Instantly download YouTube thumbnails in HD quality for free. Fast, secure, and easy to use.",
-    url: "/youtube-thumbnail-downloader",
+    url: "https://capsai.co/youtube-thumbnail-downloader",
     siteName: "CapsAI",
     images: [
       {
@@ -122,7 +122,7 @@ const jsonLd = {
           "@type": "Question",
           "name": "Do I need to install any software?",
           "acceptedAnswer": {
-            "@type":- "Answer",
+            "@type": "Answer",
             "text": "No, our tool is fully online. You don't need to install any software or browser extensions. It works on any device with a web browser."
           }
         }
@@ -139,6 +139,13 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/icons/thumbnail.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/pop1.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/pop2.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/g1.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/g2.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/g3.png"/>
+      <link rel="preconnect" href="https://caps-85254.firebaseapp.com"/>
       <Thumbnail />
     </>
   );

@@ -17,9 +17,9 @@ const Header = () => {
         <h2 className="mb-6 text-4xl text-black md:text-6xl" style={{ fontFamily: 'Anton, sans-serif' }}>
           Downloader
         </h2>
-        <p className="max-w-xl mx-auto text-gray-500 text-md">
+        <h3 className="max-w-xl mx-auto text-gray-500 text-md">
           Download any YouTube Shorts video in HD format - no <span className='hidden sm:block'></span> watermark, no signup. Fast, <span className='sm:hidden'><br /></span> free & mobile-optimized.
-        </p>
+        </h3>
 
     </div>
   )

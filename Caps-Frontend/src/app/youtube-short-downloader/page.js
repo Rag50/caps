@@ -31,7 +31,7 @@ export const metadata = {
     title: "YouTube Shorts Downloader",
     description:
       "Easily download any YouTube Shorts video in high definition (HD, 4K) for free. Our fast, secure, and watermark-free online tool makes saving Shorts simple.",
-    url: "/youtube-short-downloader",
+    url: "https://capsai.co/youtube-short-downloader",
     siteName: "CapsAI",
     images: [
       {
@@ -103,6 +103,13 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/pop1.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/pop2.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/g1.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/g2.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/g3.png"/>
+      <link rel="preconnect" href="https://caps-85254.firebaseapp.com"/>
       <YtShorts />
     </>
   );

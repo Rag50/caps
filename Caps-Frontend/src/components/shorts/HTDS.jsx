@@ -28,9 +28,9 @@ const HTDS = () => {
             <h2 className="mb-2 text-4xl" style={{ fontFamily: 'Anton, sans-serif' }}>
               How to Download <span className="text-red-500" style={{ fontFamily: 'Anton, sans-serif' }}>YouTube</span> Shorts
             </h2>
-            <p className="text-4xl font-semibold text-transparent bg-clip-text" style={{ fontFamily: 'Playfair Display, sans-serif', backgroundImage: 'linear-gradient(91.12deg, #D100D5 32.8%, #FF9820 54.02%, #FF371E 76.11%)', }}>
+            <h3 className="text-4xl font-semibold text-transparent bg-clip-text" style={{ fontFamily: 'Playfair Display, sans-serif', backgroundImage: 'linear-gradient(91.12deg, #D100D5 32.8%, #FF9820 54.02%, #FF371E 76.11%)', }}>
               in 3 steps
-            </p>
+            </h3>
           </div>
           <div
             className="px-4 py-12"
@@ -44,7 +44,7 @@ const HTDS = () => {
             }}
                 >
                   <h2 className="mb-4 text-4xl font-black text-black">{step.id}</h2>
-                  <p className="mb-6 text-xl font-black text-black">{step.text}</p>
+                  <h3 className="mb-6 text-xl font-black text-black">{step.text}</h3>
                   <img
                     src={step.image}
                     alt={`Step ${step.id}`}

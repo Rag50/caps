@@ -36,7 +36,7 @@ const HTDS = () => {
                         </span>{' '}
                         Thumbnail
                     </h2>
-                    <p
+                    <h3
                         className="text-4xl font-semibold text-transparent bg-clip-text"
                         style={{
                             fontFamily: 'Playfair Display, sans-serif',
@@ -45,7 +45,7 @@ const HTDS = () => {
                         }}
                     >
                         in 3 steps
-                    </p>
+                    </h3>
                 </div>
 
                 <div className="px-4 py-12 lg:px-16">
@@ -62,9 +62,9 @@ const HTDS = () => {
                                 <h2 className="mb-4 text-3xl font-black text-black dark:text-black">
                                     {step.id}
                                 </h2>
-                                <p className="mb-6 text-lg font-black text-black dark:text-gray-400">
+                                <h3 className="mb-6 text-lg font-black text-black dark:text-gray-400">
                                     {step.text}
-                                </p>
+                                </h3>
                                 <img
                                     src={step.image}
                                     alt={`Step ${step.id}`}
