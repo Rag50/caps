@@ -35,7 +35,7 @@ const templateSlice = (set: any, get: any) => ({
       },
     },
     {
-      //zap
+      //zap//
       tempNo: 2,
       style: {
         color: "#FFE305",

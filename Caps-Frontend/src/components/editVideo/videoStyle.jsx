@@ -10,7 +10,7 @@ const VideoStyleComponent = ({
   handleColorChange,
 }) => {
   const { theme } = useTheme();
-
+//
   
   const fonts = [
     theme === "dark"
