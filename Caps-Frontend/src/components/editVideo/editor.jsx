@@ -721,6 +721,23 @@ const Editor = ({
           </div>
         </div>
       )}
+      
+      {isPopupOpen && (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
+          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
+            <div className="flex justify-between gap-8">
+              <Plan plandata={planData} />
+            </div>
+          </div>
+          <div
+            className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
+            onClick={() => setIsPopupOpen(false)}
+          >
+            Close
+            <Close className="pt-1" />
+          </div>
+        </div>
+      )}
 
       {showRefresh && (
         <>
@@ -1354,7 +1371,7 @@ const Editor = ({
                   raw={raw}
                 />
                 </FrameProvider>
-                <ThumbSlide/>
+                {!isMobile && <ThumbSlide/>}
               </div>
             </div>
           </div>
