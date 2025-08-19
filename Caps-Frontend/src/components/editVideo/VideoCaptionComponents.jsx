@@ -137,7 +137,7 @@ const VideoCaptionComponents = ({
   captions,
 }) => {
   const [editMode, setEditMode] = useState(false);
-  const [editedValue, setEditedValue] = useState(item.value);
+  const [editedValue, setEditedValue] = useState(item.text || item.value);
   const inputRef = useRef(null);
   const containerRef = useRef(null);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
@@ -148,18 +148,35 @@ const VideoCaptionComponents = ({
 
   // Function to convert time format (provided earlier)
   function convertTimeFormat(time) {
-    const [hours, minutes, seconds] = time.split(":");
-    const [sec, ms] = seconds.split(",");
-    return (
-      parseFloat(hours) * 3600 +
-      parseFloat(minutes) * 60 +
-      parseFloat(sec) +
-      parseFloat(ms) / 1000
-    );
+    if (!time || typeof time !== 'string') return 0; // Handle undefined/invalid time values
+    
+    try {
+      const timeParts = time.split(":");
+      if (timeParts.length !== 3) return 0; // Invalid format
+      
+      const [hours, minutes, seconds] = timeParts;
+      if (!seconds) return 0; // No seconds part
+      
+      const secondsParts = seconds.split(",");
+      if (secondsParts.length !== 2) return 0; // Invalid seconds format
+      
+      const [sec, ms] = secondsParts;
+      
+      return (
+        parseFloat(hours || 0) * 3600 +
+        parseFloat(minutes || 0) * 60 +
+        parseFloat(sec || 0) +
+        parseFloat(ms || 0) / 1000
+      );
+    } catch (error) {
+      console.error("Error parsing time format:", time, error);
+      return 0;
+    }
   }
 
-  const timeStart = convertTimeFormat(item.timeStart);
-  const timeEnd = convertTimeFormat(item.timeEnd);
+  // Use the correct property names from srt-parser-2, with fallbacks
+  const timeStart = item.startSeconds || convertTimeFormat(item.startTime || item.timeStart) || 0;
+  const timeEnd = item.endSeconds || convertTimeFormat(item.endTime || item.timeEnd) || 0;
   const isActive = currentTime >= timeStart && currentTime <= timeEnd;
 
   // Scroll into view when active
@@ -196,7 +213,14 @@ const VideoCaptionComponents = ({
     // console.log("timeStart", timeStart);
     const selectedEmoji = sounds.find((s) => s.name === sound)?.emoji || null; // Find the emoji for the selected sound
     setSelectedSound(selectedEmoji);
-    updateCaptionSound(timeStart, sound); // Update sound for the caption
+    
+    // Ensure timeStart is a valid number before using it
+    if (typeof timeStart === 'number' && !isNaN(timeStart)) {
+      updateCaptionSound(timeStart, sound); // Update sound for the caption
+    } else {
+      console.warn("Invalid timeStart value:", timeStart);
+    }
+    
     setShowSoundPicker(false);
   };
   const toggleEmojiPicker = (event) => {

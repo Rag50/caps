@@ -66,6 +66,7 @@ import CaptionTrack from "./captiontrack";
 import FramePreviews from "./FramePreviews";
 import Timeline from "./timeline";
 import { secondsToPixels } from "../../utils/time";
+import srtParser2 from "srt-parser-2";
 const Slider = styled.input`
   width: 90%;
 `;
@@ -294,10 +295,21 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       duration: Infinity,
     });
     try {
-      // console.log("Captions:", captions);
-      // console.log("Transcriptions:", transcriptions);
-
-      const captionsToSend = captions;
+      // Clean and validate captions before sending
+      const captionsToSend = captions.map(caption => ({
+        ...caption,
+        // Ensure text/value properties exist
+        text: caption.text || caption.value || "",
+        value: caption.value || caption.text || "",
+        // Ensure time properties are valid
+        startTime: caption.startTime || caption.timeStart || "00:00:00,000",
+        endTime: caption.endTime || caption.timeEnd || "00:00:01,000",
+        timeStart: caption.timeStart || caption.startTime || "00:00:00,000",
+        timeEnd: caption.timeEnd || caption.endTime || "00:00:01,000",
+        // Include numeric time values if available
+        startSeconds: caption.startSeconds || 0,
+        endSeconds: caption.endSeconds || 1,
+      }));
 
       const response = await axios.post(
         //`${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
@@ -438,21 +450,46 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   }, []);
   useEffect(() => {
     const fetchSubtitles = async () => {
+      if (!srt) {
+        console.error("No SRT URL provided");
+        return;
+      }
+      
       try {
-        const response = await fetch(srt);
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
+        // Try direct fetch first (in case CORS is configured)
+        let data;
+        
+        try {
+          const response = await fetch(srt);
+          if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+          data = await response.text();
+          console.log("SRT data fetched successfully via direct fetch");
+        } catch (directFetchError) {
+          console.log("Direct fetch failed due to CORS, using proxy:", directFetchError.message);
+          
+          // Use our Next.js API proxy to avoid CORS issues
+          try {
+            const response = await axios.post('/api/fetch-srt', {
+              srtUrl: srt
+            });
+            data = response.data.content;
+            console.log("SRT data fetched successfully via API proxy");
+          } catch (proxyError) {
+            console.error("API proxy fetch failed:", proxyError);
+            throw new Error("Failed to fetch SRT file due to CORS restrictions");
+          }
         }
-        const data = await response.text();
-        // console.log("SRT data:", data); // Log the raw SRT data
 
         const parser = new srtParser2();
         const parsedSubtitles = parser.fromSrt(data);
-        // console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
+        console.log("Parsed subtitles:", parsedSubtitles);
 
         setCaptions(parsedSubtitles);
       } catch (error) {
         console.error("Error fetching or parsing SRT file:", error);
+        // If all methods fail, we could try to use transcriptions as fallback if available
       }
     };
 
@@ -464,7 +501,12 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     const updatedCaptions = captions.map((caption, i) => {
       if (i === index) {
         if (type === "text") {
-          return { ...caption, value: newValue };
+          // Update both text and value properties to maintain compatibility
+          return { 
+            ...caption, 
+            text: newValue, 
+            value: newValue 
+          };
         }
         // Add logic for handling timeStart and timeEnd if needed
       }

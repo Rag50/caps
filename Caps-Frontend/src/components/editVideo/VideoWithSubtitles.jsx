@@ -42,6 +42,7 @@ const VideoWithSubtitles = ({
   const videoRef = useRef(null);
   // console.log(usertype);
   function formatTimeToSeconds(time) {
+    if (!time) return 0;
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
     return (
@@ -54,8 +55,7 @@ const VideoWithSubtitles = ({
 
   const handleProgress = (state) => {
     if (!isInternalSeeking && isFinite(state.playedSeconds)) {
-      setCurrentTime(state.playedSeconds);
-      onProgress?.(state.playedSeconds);
+      updateCurrentSubtitle(state.playedSeconds);
     }
   };
 
@@ -82,12 +82,16 @@ const VideoWithSubtitles = ({
 
     setCurrentTime(playedSeconds);
     const current = captions.find(
-      (sub) =>
-        playedSeconds >= formatTimeToSeconds(sub.timeStart) &&
-        playedSeconds <= formatTimeToSeconds(sub.timeEnd)
+      (sub) => {
+        const startTime = sub.startSeconds || formatTimeToSeconds(sub.startTime || sub.timeStart);
+        const endTime = sub.endSeconds || formatTimeToSeconds(sub.endTime || sub.timeEnd);
+        
+        return playedSeconds >= startTime && playedSeconds <= endTime;
+      }
     );
+    
     onProgress?.(playedSeconds);
-    setCurrentSubtitle(current ? current.value : "");
+    setCurrentSubtitle(current ? (current.text || current.value) : "");
   };
 
   const calculateDimensions = () => {
