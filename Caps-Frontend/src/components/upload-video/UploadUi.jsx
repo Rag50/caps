@@ -262,7 +262,7 @@ const checkLimit = (event) => {
               className="relative flex justify-between items-center bg-[#F0F0F0] dark:bg-[#262729] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
               onClick={() => setShowLanguage(!showLanguage)}
             >
-              <div className="flex items-center gap-2 p-2 font-bold">
+              <div className="flex gap-2 items-center p-2 font-bold">
                 {selectedLanguage &&
                   language.find((lang) => lang.value === selectedLanguage)?.img && (
                     <Image
@@ -339,7 +339,7 @@ const checkLimit = (event) => {
 
             {/* 👇 Error below dropdown */}
             {languageError && (
-              <div className="flex items-center gap-2 mt-1 text-sm font-semibold text-red-600">
+              <div className="flex gap-2 items-center mt-1 text-sm font-semibold text-red-600">
                 <MdErrorOutline className="text-lg" />
                 <span>{languageError}</span>
               </div>
@@ -376,7 +376,7 @@ const checkLimit = (event) => {
           </div>
         ) : (
           <>
-            <div className="px-3 space-y-3 text-center ">
+            <div className="px-3 space-y-3 text-center">
               <h1
                 className="text-3xl font-semibold"
                 style={{ fontFamily: "Anton, sans-serif" }}
@@ -418,7 +418,7 @@ const checkLimit = (event) => {
               }}
             >
               <div className="flex flex-col items-center w-full text-center pointer-events-none">
-                <div className="flex items-center justify-center w-16 h-16">
+                <div className="flex justify-center items-center w-16 h-16">
                   {/* Light theme image */}
                   <img
                     src="../../assets/Vector.png"
@@ -437,8 +437,8 @@ const checkLimit = (event) => {
                   Drag and drop video or{" "}
                   <span className="text-blue-600 font-[900]">browse</span>
                 </p>
-                <p className="px-8 mb-4 text-gray-500">
-                  Accepted formats: MP4 and MOV, with a 9:16, <br /> 16:9 & 1:1 aspect ratio supported only
+                <p className="mb-4 text-gray-500 md:px-8">
+                  Accepted formats: MP4 and MOV, with a 9:16, <br className="hidden md:block" /> 16:9 & 1:1 aspect ratio supported only
                 </p>
                 <div
                   className="mt-4 md:mt-2 dark:bg-[#1C1D1F]"
