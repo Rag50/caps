@@ -284,8 +284,10 @@ const Editor = ({
         if (userdata.videomins <= 1) {
           sendCreditsRefuleemail(userData.name, userData.email);
         }
-        // Redirect to workspace/p after successful export
-        router.push("/workspace/projects");
+        // Wait a moment for download to start before redirecting
+        setTimeout(() => {
+          router.push("/workspace/projects");
+        }, 2000);
       } catch (error) {
         console.error("Error customizing subtitles: ", error);
         setShowWelcome(false);
@@ -464,6 +466,12 @@ const Editor = ({
         if (userdata.usertype === "premium") {
           router.push("/workspace/projects");
         }
+        // Ensure all users are redirected to projects page
+        if (userdata.usertype !== "premium") {
+          setTimeout(() => {
+            router.push("/workspace/projects");
+          }, 2000);
+        }
       } catch (error) {
         console.error("Error customizing subtitles: ", error);
         setShowWelcome(false);
@@ -504,27 +512,56 @@ const Editor = ({
 
   const downloadMp4FileFromUrl = async (url) => {
     try {
-      // First, try direct download without fetching (avoids CORS entirely)
-      const element = document.createElement("a");
-      element.href = url;
-      element.download = "video-" + Date.now() + ".mp4";
-      element.target = "_blank";
-      element.setAttribute("crossorigin", "anonymous");
+      console.log("Starting download from URL:", url);
       
+      // Try to fetch the video data first
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Accept': 'video/mp4,video/*,*/*'
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      // Get the video data as blob
+      const videoBlob = await response.blob();
+      console.log("Video blob created, size:", videoBlob.size);
+      
+      // Create object URL from blob
+      const downloadUrl = window.URL.createObjectURL(videoBlob);
+      
+      // Create download element
+      const element = document.createElement("a");
+      element.href = downloadUrl;
+      element.download = `caps-video-${Date.now()}.mp4`;
+      element.style.display = "none";
+      
+      // Add to DOM, click, and remove
       document.body.appendChild(element);
       element.click();
       document.body.removeChild(element);
       
-    } catch (error) {
-      console.error("Direct download failed:", error);
+      // Clean up the object URL after a short delay
+      setTimeout(() => {
+        window.URL.revokeObjectURL(downloadUrl);
+      }, 1000);
       
-      // Fallback: Try server-side download to avoid CORS
+      console.log("Download initiated successfully");
+      
+    } catch (error) {
+      console.error("Fetch download failed:", error);
+      
+      // Fallback: Try server-side proxy download
       try {
+        console.log("Trying server proxy download...");
         const response = await axios.post(
           `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}download-proxy`,
           {
             videoUrl: url,
-            filename: "video-" + Date.now() + ".mp4"
+            filename: `caps-video-${Date.now()}.mp4`
           },
           {
             responseType: 'blob'
@@ -536,52 +573,59 @@ const Editor = ({
         
         const element = document.createElement("a");
         element.href = downloadUrl;
-        element.download = "video-" + Date.now() + ".mp4";
+        element.download = `caps-video-${Date.now()}.mp4`;
+        element.style.display = "none";
         
         document.body.appendChild(element);
         element.click();
         document.body.removeChild(element);
         
         // Clean up the object URL
-        window.URL.revokeObjectURL(downloadUrl);
+        setTimeout(() => {
+          window.URL.revokeObjectURL(downloadUrl);
+        }, 1000);
         
-      } catch (fallbackError) {
-        console.error("Server-side download failed:", fallbackError);
+        console.log("Server proxy download successful");
         
-        // Final fallback: Try original fetch method with CORS handling
+      } catch (proxyError) {
+        console.error("Server proxy download failed:", proxyError);
+        
+        // Final fallback: Try our own video download API
         try {
-          const response = await fetch(url, {
-            mode: 'cors',
-            credentials: 'omit'
+          console.log("Trying custom video download API...");
+          const response = await axios.post('/api/download-video', {
+            videoUrl: url,
+            filename: `caps-video-${Date.now()}.mp4`
+          }, {
+            responseType: 'blob'
           });
           
-          if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-          }
+          const blob = new Blob([response.data], { type: "video/mp4" });
+          const downloadUrl = window.URL.createObjectURL(blob);
           
-          const mp4Data = await response.arrayBuffer();
-          const file = new Blob([mp4Data], { type: "video/mp4" });
-
           const element = document.createElement("a");
-          element.href = URL.createObjectURL(file);
-          element.download = "video-" + Date.now() + ".mp4";
-
+          element.href = downloadUrl;
+          element.download = `caps-video-${Date.now()}.mp4`;
+          element.style.display = "none";
+          
           document.body.appendChild(element);
           element.click();
           document.body.removeChild(element);
           
-        } catch (fetchError) {
-          console.error("All download methods failed:", fetchError);
+          // Clean up the object URL
+          setTimeout(() => {
+            window.URL.revokeObjectURL(downloadUrl);
+          }, 1000);
           
-          // Ultimate fallback: Open video in new tab
-          const newWindow = window.open(url, '_blank');
-          if (!newWindow) {
-            alert("Please disable your popup blocker and try again, or right-click the video link to download manually.");
-          }
+          console.log("Custom video download API successful");
+          
+        } catch (finalError) {
+          console.error("All download methods failed:", finalError);
+          
+          // Show user-friendly message
+          alert("Download failed. Please try again or contact support if the issue persists.");
         }
       }
-      
-      setShowWelcome(false);
     }
   };
 
