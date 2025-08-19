@@ -161,7 +161,7 @@ export default async function BlogContent({ params }) {
   return (
     <>
       {/* <AdDialog /> */}
-      <article className="flex flex-col items-start w-full px-0 md:px-[125px] mt-20 gap-8 ">
+      <article className="flex flex-col items-start w-full px-0 md:px-[125px] mt-20 gap-8 dark:bg-black md:mt-0 md:pt-20">
         <div className="flex flex-col items-center justify-between w-full gap-4 md:gap-0 md:flex-row">
           <div className="w-full px-4 md:px-0 md:w-1/2">
             <h1
@@ -194,7 +194,7 @@ export default async function BlogContent({ params }) {
             )}
           </div>
         </div>
-        <div className="px-5 md:px-0 flex md:flex-row flex-col w-full gap-0 md:gap-20 mt-0 md:mt-[64px]">
+        <div className="px-5 md:px-0 flex md:flex-row flex-col w-full gap-0 md:gap-20 mt-0 md:mt-[64px] dark:bg-black">
           <div className="w-full md:w-2/3">
             {blog.body && (
               <>
@@ -217,7 +217,7 @@ export default async function BlogContent({ params }) {
           </div>
 
           {/* 👉 Desktop promotional banner, sticky */}
-          <div className="hidden md:block md:w-1/3">
+          <div className="hidden dark:bg-black md:block md:w-1/3">
             <div className="sticky top-20">
               <PromotionalBannerBlog />
             </div>

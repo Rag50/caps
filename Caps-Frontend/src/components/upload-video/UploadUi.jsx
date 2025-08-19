@@ -208,7 +208,7 @@ const checkLimit = (event) => {
   return (
     <>
       
-      
+
       {getPremium && (<GetPremium/>)}
       
       {isLimitExceeded && (<LimitExceeded/> )}
@@ -218,7 +218,7 @@ const checkLimit = (event) => {
       {showFreeSizePopup && (<SizeLimit/>)}
 
       
-      <div className="py-5 sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px] md:mt-16">
+      <div className="py-5 sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px] md:mt-16 pb-[420px] md:py-15">
         {showVideo ? (
           <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0 ">
             <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729]  w-full rounded-[10px]">
@@ -390,7 +390,7 @@ const checkLimit = (event) => {
               </p>
             </div>
 
-            <div className="mt-1.5 w-full px-3">
+            <div className="mt-1.5 w-full px-3 dark:bg-black pb-[270px] md:pb-0">
             {/* Hidden input for file upload */}
             <input
               type="file"

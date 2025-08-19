@@ -137,7 +137,7 @@ const AppSideBar = () => {
               {userData.usertype === "free" ? "Free" : "Premium"}
             </div>
           )}
-          <div className="w-full">
+          <div className="w-full ">
             <div>
               <span className="mr-2 font-semibold text-stone-800 dark:text-white">
                 {userData?.videomins ?? ".."}
@@ -170,7 +170,7 @@ const AppSideBar = () => {
 
   const renderUserTypeInfo = () =>
     userData?.usertype === "free" ? (
-      <div className="bg-[#FFFFFF] p-3 flex gap-2 items-center justify-center w-full rounded-lg">
+      <div className="bg-[#FFFFFF] p-3 flex gap-2 items-center justify-center w-full rounded-lg dark:bg-black">
         <Image
           src={timeIcon}
           className="w-[20px] h-[20px] mt-2"

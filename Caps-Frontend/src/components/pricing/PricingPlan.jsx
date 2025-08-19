@@ -18,7 +18,7 @@ import {
   orderBy,
   updateDoc,
 } from "firebase/firestore";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
 import { components } from "react-select";
@@ -41,7 +41,7 @@ const CustomOption = ({ data, innerRef, innerProps }) => (
   <div
     ref={innerRef}
     {...innerProps}
-    className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100"
+    className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100 dark:text-black"
   >
     <img
       src={data.image}
@@ -385,7 +385,7 @@ const PricingPlan = ({ plandata }) => {
     <div className="relative w-fit">
       {paymentSuccess && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-                <div className="relative p-6 text-center bg-[#22C55E] shadow-lg rounded-xl w-96 border-8 m-4 border-white/40">
+                <div className="relative p-6 text-center bg-[#22C55E] shadow-lg rounded-xl w-96 border-8 m-4 dark:bg-black border-white/40">
                   {/* Icon Image */}
                   <div className="flex justify-center">
                     <img src="https://capsaistore.blob.core.windows.net/capsaiassets/p1.png" className="w-80 h-fit z-60" />
@@ -416,10 +416,9 @@ const PricingPlan = ({ plandata }) => {
                 </div>
         </div>
       )}
-
       {paymentFailure && (
         <div className="fixed top-0 left-0 z-50 flex items-center justify-center w-full h-full bg-black bg-opacity-50">
-          <div className="p-6 text-center bg-white rounded-lg shadow-lg">
+          <div className="p-6 text-center bg-white rounded-lg shadow-lg dark:bg-black dark:border dark:border-gray-600">
             <h2 className="text-2xl font-bold text-red-600">Payment Failed!</h2>
             <p>There was an error processing your payment. Please try again.</p>
             <button
@@ -432,7 +431,7 @@ const PricingPlan = ({ plandata }) => {
         </div>
       )}
       <div
-        className={`border-2 md:mt-0 mt-6 border-[#F0F0F0]
+        className={`border-2 md:mt-0 mt-6 border-[#F0F0F0] dark:border-gray-700
             rounded-[14px] px-[3px] py-[2px] flex relative `}
       >
         <div className="rounded-[13px] py-6 px-7 bg-white dark:bg-[#1A191D] flex flex-col gap-5">
@@ -455,7 +454,7 @@ const PricingPlan = ({ plandata }) => {
                     onChange={handleChange}
                   />
                 </div>
-                <div className="flex flex-col text-[#6B6B6B] dark:text-white">
+                <div className="flex flex-col text-[#6B6B6B] ">
                   <span className="font-semibold text-[16px]">
                     {selectedCountry === "INR" ? "Rs" : "$"} {" "}
                     <span className="text-3xl font-extrabold text-black dark:text-white">
@@ -515,7 +514,7 @@ const PricingPlan = ({ plandata }) => {
                   style={{
                     background:
                       index === 0 && theme === "dark"
-                        ? "#29292B"
+                        ? "#27272A"
                         : index === 0
                           ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
                           : "",

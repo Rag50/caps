@@ -689,7 +689,7 @@ const Editor = ({
   return (
     <div className="relative">
       <div
-        className="overflow-hidden absolute right-5 -top-10 z-50 text-transparent break-words bg-transparent md:hidden"
+        className="absolute z-50 overflow-hidden text-transparent break-words bg-transparent right-5 -top-10 md:hidden"
         style={{ pointerEvents: "auto", userSelect: "none" }}
         //onClick={() => handelExportType(true)}
         onClick={(e) => {
@@ -704,7 +704,7 @@ const Editor = ({
         Export
       </div>
       {isexportDropdownOpen && (
-        <div className="md:hidden flex absolute right-0 top-0 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
+        <div className="md:hidden flex absolute right-0 top-0 mb-2 w-[208px] bg-white dark:bg-black border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
           <div className="flex flex-col gap-[20px] text-center">
             <div
               className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
@@ -724,11 +724,11 @@ const Editor = ({
 
       {showRefresh && (
         <>
-          <div className="flex absolute inset-0 z-50 justify-center items-center w-full h-full">
+          <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full">
             <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
             <div className="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
               <div className="flex flex-col items-center">
-                <div className="flex justify-between items-center text-sm font-semibold">
+                <div className="flex items-center justify-between text-sm font-semibold">
                   <div className="flex items-center justify-between text-[20px] ">
                     <Image src={foldericon} width={22} height={22} />
                     <h1 className="ml-[10px]">Save Your Video</h1>
@@ -776,19 +776,19 @@ const Editor = ({
       )}
 
       {showfreepopup && (
-        <div className="flex absolute inset-0 z-50 justify-center items-center w-full h-full">
+        <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full ">
           <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
-          <div className="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
+          <div className="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50 dark:bg-black">
             <div className="flex flex-col items-center">
               <Image src={freeuserPopupImg} width={100} height={90} />
-              <div className="flex flex-col items-center mt-5 w-full">
+              <div className="flex flex-col items-center w-full mt-5">
                 <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
-                  <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
+                  <div className="self-stretch w-full text-xl font-semibold text-zinc-800 dark:text-white">
                     Unlock with CapsAI Premium
                   </div>
-                  <div className="mt-3.5 text-sm text-center text-black">
+                  <div className="mt-3.5 text-sm text-center text-black  dark:text-gray-600">
                     Plans starting at just Rs{" "}
-                    <span className="text-lg font-semibold text-black">
+                    <span className="text-lg font-semibold text-black dark:text-white">
                       29{" "}
                     </span>
                     no monthly <br />
@@ -819,8 +819,8 @@ const Editor = ({
       <div className=" bg-[#F7F7F7] flex flex-col dark:bg-[#27272A] max-h-screen max-w-[1470px] mx-auto">
         {/* navbar */}
 
-        <div className="hidden justify-between items-center p-3 bg-white border-b dark:bg-black md:flex">
-          <div className="flex justify-between items-center text-black">
+        <div className="items-center justify-between hidden p-3 bg-white border-b dark:bg-black md:flex">
+          <div className="flex items-center justify-between text-black">
             <Link href="/" className="">
               <Image
                 width={120}
@@ -874,7 +874,7 @@ const Editor = ({
                 />
               </svg>
               {isexportDropdownOpen && (
-                <div className="absolute right-0 top-12 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
+                <div className="absolute right-0 top-12 mb-2 w-[208px] bg-white dark:bg-black border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
                   <div className="flex flex-col gap-[20px] text-center">
                     <div
                       className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
@@ -893,10 +893,10 @@ const Editor = ({
               )}
 
               {isPopupOpen && (
-                <div className="flex fixed inset-0 z-50 flex-col gap-3 justify-center items-center p-4 bg-black/50">
-                  <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white">
-                    <div className="flex gap-8 justify-between">
-                      <div className="text-black">
+                <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
+                  <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
+                    <div className="flex justify-between gap-8">
+                      <div className="text-black dark:text-white">
                         <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
                         <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
                         <Image
@@ -991,7 +991,7 @@ const Editor = ({
               Aiemoji={Aiemoji}
             />
             {Aiemoji ? (
-              <div className="flex justify-center items-center h-full">
+              <div className="flex items-center justify-center h-full">
                 <div className="px-4 py-6 flex flex-col w-[200px] text-center justify-center items-center bg-white border-[#F0F0F0] border-[1px] shadow-xl rounded-[10px]">
                   <div>
                     {" "}
@@ -1034,7 +1034,7 @@ const Editor = ({
             isOpen={isBottomSheetOpen}
             onClose={() => setBottomSheetOpen(false)}
           >
-            <div className="flex-1 px-3 w-full  h-full border-r bg-[#FFFFFF] dark:bg-[#272629] rounded-xl z-100">
+            <div className="flex-1 px-3 w-full  h-full border-r bg-[#FFFFFF] dark:bg-black rounded-xl z-100">
               <TopOptionsBar
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}
@@ -1043,7 +1043,7 @@ const Editor = ({
                 AIEmojiHadler={AIEmojiHadler}
               />
               {Aiemoji ? (
-                <div className="flex justify-center items-center h-full">
+                <div className="flex items-center justify-center h-full">
                   <div className="px-4 py-6 flex flex-col w-[200px] text-center justify-center items-center bg-white border-[#F0F0F0] border-[1px] shadow-xl rounded-[10px]">
                     <div>
                       {" "}
@@ -1088,9 +1088,9 @@ const Editor = ({
               isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
             }`}
           >
-            <div className="py-2 bg-white h-17">
-              <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9]"></div>
-              <div className="flex justify-between items-center px-6 py-2 rounded-full">
+            <div className="py-2 bg-white h-17 dark:bg-black">
+              <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9] dark:bg-black"></div>
+              <div className="flex items-center justify-between px-6 py-2 rounded-full">
                 {addOptions.map((option, index) => (
                   <React.Fragment key={index}>
                     <div
@@ -1098,13 +1098,13 @@ const Editor = ({
                         setBottomSheetOpen(true);
                         handleOptionClick(option);
                       }}
-                      className="w-32 h-10 flex justify-center items-center gap-2 rounded-full font-semibold text-[#00000099]"
+                      className="w-32 h-10 flex justify-center items-center gap-2 rounded-full font-semibold text-[#00000099] dark:text-white"
                     >
                       {index === 0 ? <FaClosedCaptioning /> : <Palette />}
                       {option}
                     </div>
                     {index === 0 && (
-                      <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9]"></div>
+                      <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9] "></div>
                     )}
                   </React.Fragment>
                 ))}
@@ -1115,7 +1115,7 @@ const Editor = ({
           {/* videoPreivw */}
 
           <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
-            <div className="hidden justify-center items-center md:flex">
+            <div className="items-center justify-center hidden md:flex">
               <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
@@ -1187,9 +1187,9 @@ const Editor = ({
 
             {/* controls */}
             <div className="relative h-full  bg-[#ffffff] dark:bg-black md:pt-5 pt-0 px-2">
-              <div className="flex gap-5 justify-between items-center p-2 md:justify-around">
+              <div className="flex items-center justify-between gap-5 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
-                <div className="inline-block relative">
+                <div className="relative inline-block">
                   <button
                     className="md:hidden border rounded-[4px] p-2 flex items-center cursor-pointer"
                     onClick={toggleDropdown}
@@ -1235,14 +1235,14 @@ const Editor = ({
                     </svg>
                   </button>
                   {isDropdownOpen && (
-                    <div className="absolute left-0 bottom-full z-10 items-center mb-2 w-full bg-white rounded-lg border shadow-lg">
+                    <div className="absolute left-0 z-10 items-center w-full mb-2 bg-white border rounded-lg shadow-lg bottom-full">
                       {resolutions.map((resolution) => (
                         <div
                           key={resolution}
                           className={`p-2 ${
                             videoResolution === resolution
-                              ? "bg-[#F0F0F0]"
-                              : "bg-white"
+                              ? "bg-[#F0F0F0] dark:bg-black"
+                              : "bg-white dark:bg-black"
                           } cursor-pointer`}
                           onClick={() => selectResolution(resolution)}
                         >
@@ -1273,7 +1273,7 @@ const Editor = ({
                 </div>
 
                 {/* Playback Controls */}
-                <div className="flex gap-2 justify-around items-center ml-0 md:ml-10">
+                <div className="flex items-center justify-around gap-2 ml-0 md:ml-10">
                   <div className="font-semibold">{currentTime.toFixed(1)}</div>
                   <button
                     type="button"
@@ -1310,7 +1310,7 @@ const Editor = ({
 
                   {/* Slider */}
                   {isSliderVisible && (
-                    <div className="absolute bottom-8 -right-1 md:right-0  w-30 h-[125px] border rounded  bg-white py-2 shadow-xl">
+                    <div className="absolute bottom-8 -right-1 md:right-0  w-30 h-[125px] border rounded  bg-white py-2 shadow-xl dark:bg-black">
                       <Slider
                         value={volume}
                         onChange={handleVolumeChange}
@@ -1321,19 +1321,19 @@ const Editor = ({
                         aria-labelledby="volume-slider"
                         sx={{
                           "& .MuiSlider-track": {
-                            background: "#000000",
+                            background: theme === "dark" ? "white" : "000000",
                             height: 8,
                             border: "none",
                           },
                           "& .MuiSlider-thumb": {
-                            backgroundColor: "#000000",
+                            backgroundColor: theme === "dark" ? "white" : "000000",
                             borderRadius: "50%",
                             width: 8,
                             height: 8,
                             border: "1px solid #000000",
                           },
                           "& .MuiSlider-rail": {
-                            backgroundColor: "#4A494D",
+                            backgroundColor: theme === "dark" ? "white" : "#4A494D",
                           },
                         }}
                       />
@@ -1341,7 +1341,7 @@ const Editor = ({
                   )}
                 </div>
               </div>
-              <div className="mt-[30px]">
+              <div className="mt-[30px] pb-[200px] md:pb-[0px]">
                 <FrameProvider>
                 <TimelineComponent
                   captions={captions}
