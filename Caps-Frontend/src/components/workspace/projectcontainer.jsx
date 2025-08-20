@@ -102,8 +102,11 @@ const ProjectContainer = ({
         </video>
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100">
           <button
-            className="p-4 bg-white rounded-full"
-            onClick={hadleEditvideo}
+            className="bg-white p-4 rounded-full"
+            onClick={(e) => {
+              e.stopPropagation();
+              hadleEditvideo(projectid);
+            }}
           >
             {" "}
             <Image

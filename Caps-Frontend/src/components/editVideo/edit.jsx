@@ -1,11 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { useVideoContext } from "../../context/videoContext";
+import { useAppContext } from "../../context/AppContext";
 import Editor from "./editor";
 
 export default function Edit() {
-  const { videoData } = useVideoContext();
+  const { videoData } = useAppContext();
+  
+  // Debug: Log video data to see what we're receiving
+  console.log("VideoData in Edit component:", videoData);
+  
   // Handle missing video data with a loading skeleton
   if (!videoData) {
     const skeletonStyle = {
@@ -72,6 +76,7 @@ export default function Edit() {
         srt={videoData.srt}
         raw={videoData.raw}
         keyS3={videoData.key}
+        isOneword={videoData.isOneword}
       />
     </div>
   );

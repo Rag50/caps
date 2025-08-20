@@ -102,6 +102,15 @@ const PricingPlan = ({ plandata }) => {
     fetchCountry();
   }, []);
 
+  // Update selectedPrice whenever currency or index changes
+  useEffect(() => {
+    if (selectedCountry === "USD") {
+      setSelectedPrice(usdPrices[selectedIndex]);
+    } else {
+      setSelectedPrice(inrPrices[selectedIndex]);
+    }
+  }, [selectedCountry, selectedIndex]);
+
   const handleChange = (option) => {
     setSelectedCountry(option.value);
     setSelectedIndex(1); // reset to default index when currency changes
@@ -232,7 +241,7 @@ const PricingPlan = ({ plandata }) => {
 
         // Initialize Dodo Payments Checkout
         DodoPayments.Initialize({
-          mode: 'test', // Change to 'live' in production
+          mode: 'live', // Changed to live mode for production
           onEvent: (event) => {
             console.log('Checkout event:', event);
           },
@@ -274,7 +283,7 @@ const PricingPlan = ({ plandata }) => {
             );
             await addDoc(transactionsRef, {
               userId: user?.uid,
-              amount: inrPrices[selectedIndex],
+              amount: selectedPrice,
               currency: selectedCountry,
               status: "success",
               createdAt: new Date(),
@@ -309,7 +318,9 @@ const PricingPlan = ({ plandata }) => {
   };
 
   const currentPlan =
-    plandata.find((planload) => planload.price === inrPrices[selectedIndex]) || { features: [] };
+    selectedCountry === "USD" 
+      ? plandata.find((planload) => planload.usdprize === usdPrices[selectedIndex]) || { features: [] }
+      : plandata.find((planload) => planload.price === inrPrices[selectedIndex]) || { features: [] };
 
   // Get the current price based on selected currency
   const getCurrentPrice = () => {

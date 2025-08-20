@@ -37,15 +37,15 @@ const Project = ({}) => {
   const { theme } = useTheme();
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [videos, setVideos] = useState([]);
+  const [videoData, setVideoData] = useState(null);
   const user = auth.currentUser;
-  const { loggedIn } = useAppContext();
+  const { loggedIn, setVideoData: setGlobalVideoData } = useAppContext();
   const pathname = usePathname();
   const router = useRouter();
   const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);
   const hideBar = HIDE_NAVBAR_ROUTES.includes(pathname);
 
   const hadleEditvideo = useCallback(async (videoId) => {
-    router.push("/edit-video");
     try {
       const user = auth.currentUser;
 
@@ -61,26 +61,41 @@ const Project = ({}) => {
           const data = docSnap.data();
           // console.log("Fetched video data:", data); // Debugging log
 
-          setVideoData({
+          // Create the video data object
+          const videoData = {
             inputFile: data.videoUrl,
+            inputFileExport: data.videoUrl, // Make sure this is set
             transcription: data.transcriptions,
             raw: data.transcriptions,
             srt: data.srt,
             lang: data.lang,
             key: data.key,
             isOneword: "true",
-          });
+            videoId: videoId,
+            textPosition: data.textPosition || "Bottom center" // Add default text position
+          };
+          
+          // Update both local state and global context
+          setVideoData(videoData);
+          setGlobalVideoData(videoData);
+          
+          // Use a small timeout to ensure state updates are processed
+          // before navigation
+          setTimeout(() => {
+            router.push("/edit-video");
+          }, 100);
         } else {
           console.log("No such document!");
-          // setError("No such document!");
           setVideoData(null);
+          setGlobalVideoData(null);
         }
       }
     } catch (error) {
       console.error("Error fetching video:", error);
-      // setError("Error fetching video.");
+      // Optionally show an error message to the user
+      toast.error("Failed to load video. Please try again.");
     }
-  });
+  }, [router, setGlobalVideoData]);
   const updateVideoName = async (videoId, newName) => {
     try {
       if (!user || !videoId) {
@@ -318,7 +333,7 @@ const Project = ({}) => {
         videoUrl={video.videoUrl}
         createdAt={formatDate(video.createdAt)}
         projectid={video.id}
-        hadleEditvideo={() => hadleEditvideo(video.id)}
+        hadleEditvideo={hadleEditvideo}
         deleteVideo={() => deleteVideo(video.id)}
         videoindex={index}
         downloadVideo={() => downloadVideo(video.id)}

@@ -42,6 +42,7 @@ const VideoWithSubtitles = ({
   const videoRef = useRef(null);
   // console.log(usertype);
   function formatTimeToSeconds(time) {
+    if (!time) return 0;
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
     return (
@@ -52,41 +53,45 @@ const VideoWithSubtitles = ({
     );
   }
 
-  const handleProgress = ({ playedSeconds }) => {
-    setCurrentTime(playedSeconds);
-    // if (!isDragging) {
-    // console.log("playedSeconds",playedSeconds)
-    updateCurrentSubtitle(playedSeconds);
-    // }
+  const handleProgress = (state) => {
+    if (!isInternalSeeking && isFinite(state.playedSeconds)) {
+      updateCurrentSubtitle(state.playedSeconds);
+    }
   };
+
   const debounceSeek = useRef(null);
   useEffect(() => {
-    // console.log("before Seeking to:", currentTime);
-    if (videoRef.current && !isPlaying) {
-      try {
-        if (debounceSeek.current) clearTimeout(debounceSeek.current);
-        debounceSeek.current = setTimeout(() => {
-          if (videoRef.current) {
-            videoRef.current.seekTo(currentTime, "seconds");
-          }
-        }, 300);
-      } catch (error) {
-        console.error("Error seeking video:", error);
+    const handleSeek = () => {
+      if (videoRef.current && !isInternalSeeking && isFinite(currentTime) && currentTime >= 0) {
+        try {
+          videoRef.current.seekTo(currentTime, "seconds");
+        } catch (error) {
+          console.error("Error seeking video:", error);
+        }
       }
-    }
-  }, [currentTime, isPlaying]);
+    };
+
+    // Add a small delay to ensure the player is ready
+    const timer = setTimeout(handleSeek, 100);
+    
+    return () => clearTimeout(timer);
+  }, [currentTime, isPlaying, isInternalSeeking]);
 
   const updateCurrentSubtitle = (playedSeconds) => {
     if (!captions.length || isInternalSeeking) return;
 
     setCurrentTime(playedSeconds);
     const current = captions.find(
-      (sub) =>
-        playedSeconds >= formatTimeToSeconds(sub.timeStart) &&
-        playedSeconds <= formatTimeToSeconds(sub.timeEnd)
+      (sub) => {
+        const startTime = sub.startSeconds || formatTimeToSeconds(sub.startTime || sub.timeStart);
+        const endTime = sub.endSeconds || formatTimeToSeconds(sub.endTime || sub.timeEnd);
+        
+        return playedSeconds >= startTime && playedSeconds <= endTime;
+      }
     );
+    
     onProgress?.(playedSeconds);
-    setCurrentSubtitle(current ? current.value : "");
+    setCurrentSubtitle(current ? (current.text || current.value) : "");
   };
 
   const calculateDimensions = () => {

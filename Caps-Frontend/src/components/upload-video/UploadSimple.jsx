@@ -11,7 +11,6 @@ import BottomSheet from "../common/bottomsheet";
 import { useTheme } from "../../context/ThemeContext";
 import TopRightNotification from "../common/topnotification";
 import { useRouter } from "next/navigation";
-import { useVideoContext } from "../../context/videoContext";
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
@@ -34,7 +33,7 @@ const UploadSimple = () => {
   const [textPosition, setTextPosition] = useState("Clean layout");
   const { theme } = useTheme();
   const router = useRouter();
-  const { setVideoData } = useVideoContext();
+  const { setVideoData } = useAppContext();
   let videoSize=0;
 
   
@@ -87,6 +86,11 @@ const UploadSimple = () => {
           headers: { "Content-Type": "multipart/form-data" },
         }
       );
+      
+      // Debug: Log the actual response structure
+      console.log("Backend response:", response.data);
+      
+      // Handle the AWS S3 response structure - backend returns the correct property names
       setTranscription(response.data.transcription);
       setVideodata(response.data);
       setRaw(response.data.rawData);
@@ -95,7 +99,7 @@ const UploadSimple = () => {
       setLang(response.data.lang);
       setKeys3(response.data.key);
 
-      setVideoData({
+      const videoDataToSet = {
         inputFile:
           textPosition == "Shuffled text"
             ? response.data.inputFile
@@ -108,10 +112,16 @@ const UploadSimple = () => {
         lang: response.data.lang,
         key: response.data.key,
         isOneword: isOneword,
-      });
+      };
 
-      setShowProgressDialog(false);
-      router.push("/edit-video");
+      console.log("Setting video data:", videoDataToSet);
+      setVideoData(videoDataToSet);
+      
+      // Add a small delay to ensure context is updated before navigation
+      setTimeout(() => {
+        setShowProgressDialog(false);
+        router.push("/edit-video");
+      }, 100);
 
     } catch (error) {
       console.error("Error uploading file:", error);
