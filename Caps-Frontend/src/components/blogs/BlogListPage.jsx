@@ -88,8 +88,8 @@ const BlogListPage = () => {
             key={tab.value}
             className={`px-4 md:px-6 md:py-4 py-3 rounded-[10px] text-[16px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
               tabname === tab.value
-                ? "bg-black text-white"
-                : "bg-[#F0F0F0] text-black"
+                ? "bg-black text-white dark:bg-white dark:text-black"
+                : "bg-[#F0F0F0] text-black dark:bg-black dark:text-white"
             }`}
             onClick={() => setTabname(tab.value)}
           >
