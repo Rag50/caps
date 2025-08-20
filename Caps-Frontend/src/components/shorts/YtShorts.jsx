@@ -164,17 +164,17 @@ const YtShorts = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5]">
+    <div className="min-h-screen bg-[#F5F5F5] dark:bg-black">
       <Header/>
       
       <div className="max-w-3xl px-4 pb-16 mx-auto">
-        <div className="p-5 bg-white shadow-lg rounded-3xl">
+        <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-[#27272A]">
           {!videoData ? (
             <>
               {/* Input Section */}
               <div className="flex flex-col gap-4 mb-2 md:flex-row">
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-[#F5F5F5]">
+                  <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-[#F5F5F5] dark:bg-black">
                     <img
                       src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
                       alt="YT shorts"
@@ -191,13 +191,13 @@ const YtShorts = () => {
                           setError('');
                         }
                       }}
-                      className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none bg-[#F5F5F5]"
+                      className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none bg-[#F5F5F5] dark:bg-black"
                     />
                   </div>
                 </div>
                 {/* --- UPDATED: Submit Button with Percentage Loader --- */}
                 {isFetching ? (
-                  <div className='flex items-center justify-center gap-2 px-4 py-3 text-md font-semibold text-white bg-black rounded-2xl md:w-[170px]'>
+                  <div className='flex items-center justify-center gap-2 px-4 py-3 text-md font-semibold text-white bg-black rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]'>
                     <HashLoader
                       size={28}
                       color="#ff0000"
@@ -208,7 +208,7 @@ const YtShorts = () => {
                 ) : (
                   <button
                     onClick={handleGetVideo}
-                    className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl md:w-[170px]"
+                    className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                   >
                     <Download />
                     Get Video
@@ -229,12 +229,12 @@ const YtShorts = () => {
                 {/* Video Preview Section */}
                 <div className="flex flex-col gap-6 mb-6 md:flex-row">
                   <div className="relative flex-1 min-w-0">
-                    <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50">
+                    <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black">
                       <img src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png" alt="YT shorts" className="inline-block w-6 h-6 align-middle"/>
                       <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
                     </div>
                   </div>
-                  <button disabled className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl md:w-[170px]">
+                  <button disabled className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]">
                     <Download />
                     Get Video
                   </button>
@@ -250,7 +250,7 @@ const YtShorts = () => {
                     />
                     <button
                       onClick={resetToInput}
-                      className="absolute flex items-center justify-center h-9 w-9 rounded-xl top-2 right-2 bg-white/80 hover:bg-white"
+                      className="absolute flex items-center justify-center h-9 w-9 rounded-xl top-2 right-2 bg-white/80 hover:bg-white dark:bg-gray-700"
                     >
                       <X size={18} />
                     </button>
@@ -260,7 +260,7 @@ const YtShorts = () => {
                     <div className="mt-2 md:mt-12">
                           <button 
                           onClick={handleDownload}
-                          className="flex items-center justify-center w-full py-3 mt-0 mb-1 text-lg font-semibold text-white bg-black md:mb-3 sm:mt-8 hover:bg-gray-800 rounded-xl"
+                          className="flex items-center justify-center w-full py-3 mt-0 mb-1 text-lg font-semibold text-white bg-black md:mb-3 sm:mt-8 hover:bg-gray-800 rounded-xl dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                         >
                           <Download className="mr-2" size={20} />
                           Download Now
@@ -268,7 +268,7 @@ const YtShorts = () => {
 
                         <button 
                           onClick={handleClear}
-                          className="w-full py-3 mt-1 text-lg font-semibold bg-gray-100 border border-gray-200 md:mt-3 rounded-xl"
+                          className="w-full py-3 mt-1 text-lg font-semibold bg-gray-100 border border-gray-200 md:mt-3 rounded-xl dark:bg-black"
                         >
                           Clear
                         </button>
