@@ -35,45 +35,50 @@ const FullScreenLoader = () => (
 export function Providers({ children }) {
   const { theme } = useTheme();
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true); // 1. Add loading state for auth check
+  const [loading, setLoading] = useState(true);
   const { userData } = useUserData(user?.uid);
   const pathname = usePathname();
   const router = useRouter();
 
   useEffect(() => {
-    // This effect now only handles setting the user state from Firebase
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user || null);
-      setLoading(false); // 2. Stop loading once auth state is known
+      setLoading(false);
     });
     return () => unsubscribe();
-  }, []); // Run only once on mount
+  }, []);
 
-  // 3. Define the routes that DO NOT require login
   const publicRoutes = useMemo(() => [
     '/',
     '/pricing',
     '/feedback',
     '/privacy-policy',
     '/terms-and-conditions',
-    '/blog',
+    '/blog', // This will now match /blog/anything
     '/youTube-short-downloader',
     '/youTube-thumbnail-downloader',
     '/instagram-reels-downloader'
   ], []);
 
-  // 4. This new useEffect handles all routing logic
+  // --- THIS IS THE UPDATED LOGIC ---
   useEffect(() => {
-    // Wait until the authentication check is complete
     if (loading) {
-      return;
+      return; // Wait until authentication check is complete
     }
 
-    const isPublicPage = publicRoutes.includes(pathname);
+    // UPDATED CHECK: Handle nested routes correctly
+    const isPublicPage = publicRoutes.some(route => {
+      // Use exact match for the homepage
+      if (route === '/') {
+        return pathname === route;
+      }
+      // Use startsWith for all other routes to include their sub-paths
+      return pathname.startsWith(route);
+    });
 
     // Rule 1: If user is not logged in and tries to access a private page
     if (!user && !isPublicPage) {
-      router.push('/login'); // Redirect to your login page
+      router.push('/login');
     }
 
     // Rule 2: If user is logged in and is on the homepage, redirect to dashboard
@@ -91,9 +96,8 @@ export function Providers({ children }) {
     "/workspace/referEarn", "/workspace/p",
   ], []);
 
-  const shouldHideNavbar = hideNavbarRoutes.includes(pathname) && !isMobile;
+  const shouldHideNavbar = hideNavbarRoutes.some(route => pathname.startsWith(route)) && !isMobile;
   
-  // 5. While loading, show a loader to prevent screen flicker
   if (loading) {
     return <FullScreenLoader />;
   }
