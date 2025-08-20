@@ -46,7 +46,7 @@ const CustomOption = ({ data, innerRef, innerProps }) => (
     <img
       src={data.image}
       alt={data.label}
-      className="mr-2 w-6 h-4 rounded-sm"
+      className="w-6 h-4 mr-2 rounded-sm"
     />
     <span className="text-sm">{data.label}</span>
   </div>
@@ -59,7 +59,7 @@ const CustomSingleValue = (props) => (
       <img
         src={props.data.image}
         alt={props.data.label}
-        className="mr-2 w-6 h-4 rounded-sm"
+        className="w-6 h-4 mr-2 rounded-sm"
       />
       <span className="text-sm">{props.data.label}</span>
     </div>
@@ -384,7 +384,7 @@ const PricingPlan = ({ plandata }) => {
   return (
     <div className="relative w-fit">
       {paymentSuccess && (
-        <div className="flex fixed inset-0 z-50 justify-center items-center bg-black bg-opacity-50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
                 <div className="relative p-6 text-center bg-[#22C55E] shadow-lg rounded-xl w-96 border-8 m-4 border-white/40">
                   {/* Icon Image */}
                   <div className="flex justify-center">
@@ -409,7 +409,7 @@ const PricingPlan = ({ plandata }) => {
                   {/* Button */}
                   <button
                     onClick={redirect}
-                    className="px-6 py-3 mt-6 w-full text-white bg-black rounded-full hover:bg-gray-800 focus:outline-none"
+                    className="w-full px-6 py-3 mt-6 text-white bg-black rounded-full hover:bg-gray-800 focus:outline-none"
                   >
                     Let's Go!
                   </button>
@@ -417,7 +417,7 @@ const PricingPlan = ({ plandata }) => {
         </div>
       )}
       {paymentFailure && (
-        <div className="flex fixed top-0 left-0 z-50 justify-center items-center w-full h-full bg-black bg-opacity-50">
+        <div className="fixed top-0 left-0 z-50 flex items-center justify-center w-full h-full bg-black bg-opacity-50">
           <div className="p-6 text-center bg-white rounded-lg shadow-lg dark:bg-black dark:border dark:border-gray-600">
             <h2 className="text-2xl font-bold text-red-600">Payment Failed!</h2>
             <p>There was an error processing your payment. Please try again.</p>
@@ -438,7 +438,7 @@ const PricingPlan = ({ plandata }) => {
           <div className="flex flex-col gap-[17px]">
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-5">
-                <div className="flex justify-between items-center">
+                <div className="flex items-center justify-between">
                   <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
                     {currentPlan.plan}
                   </div>
@@ -460,6 +460,7 @@ const PricingPlan = ({ plandata }) => {
                     <span className="text-3xl font-extrabold text-black dark:text-white">
                       {getCurrentPrice()}
                     </span>
+                      <span className="text-sm font-extralight">/ One Time</span>
                   </span>
                 </div>
               </div>
@@ -495,7 +496,7 @@ const PricingPlan = ({ plandata }) => {
             </button>
           </div>
 
-          <div className="py-2 w-full">
+          <div className="w-full py-2">
             <Image
               src={
                 theme === "dark"
@@ -575,7 +576,7 @@ const PricingPlan = ({ plandata }) => {
         </div>
       </div>
 
-      <div className="hidden absolute right-0 left-0 -top-3 justify-center items-center w-full md:flex">
+      <div className="absolute left-0 right-0 items-center justify-center hidden w-full -top-3 md:flex">
         <div className=" rounded-full w-fit text-center px-6 py-1 bg-[#FFEBE8] font-bold text-sm ">
           <div className="bg-gradient-to-r from-[#D100D5] via-[#FF9820] to-[#FF371E]  bg-clip-text text-transparent">
             {currentPlan.Creator}

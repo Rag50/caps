@@ -1,7 +1,7 @@
 'use client'
 
-import { useRef, useState, useEffect } from 'react'; // Import useEffect
-import { Download, X, ChevronDown } from 'lucide-react';
+import { useRef, useState, useEffect } from 'react';
+import { Download, X } from 'lucide-react';
 import "@fontsource/playfair-display/600-italic.css";
 import Footer from '../home/Footer';
 import FAQ from './FAQ'
@@ -17,15 +17,11 @@ const YtShorts = () => {
   const [showPromo, setShowPromo] = useState(false);
   const promoRef = useRef(null);
   const [videoData, setVideoData] = useState(null);
-  // const [isOpen, setIsOpen] = useState(false);
-  // const formatOptions = ['mp4 (360p)', 'mp4 (720p)', 'mp4 (1080p)'];
-  // const [format, setFormat] = useState(formatOptions[0]);
-  const [isFetching, setIsFetching] = useState(false); 
-  // const [fetchStatus, setFetchStatus] = useState(''); // For more detailed loading text
+  const [isFetching, setIsFetching] = useState(false);
+  // --- NEW: State for loading percentage ---
+  const [fetchPercentage, setFetchPercentage] = useState(0);
 
-  // --- NEW: Effect for cleaning up blob URL ---
-  // This ensures that if the component unmounts or videoData changes,
-  // we release the memory used by the blob URL.
+  // Effect for cleaning up blob URL
   useEffect(() => {
     return () => {
       if (videoData?.localUrl) {
@@ -34,23 +30,47 @@ const YtShorts = () => {
     };
   }, [videoData]);
 
+  // --- NEW: Effect for percentage loading animation ---
+  useEffect(() => {
+    let intervalId;
 
-  // const handleSelect = (option) => {  //Quality Format
-  //   setFormat(option);
-  //   setIsOpen(false);
-  // };
+    if (isFetching) {
+      // Start an interval to increment the percentage
+      intervalId = setInterval(() => {
+        setFetchPercentage(prev => {
+          // Stop incrementing once it reaches 90%
+          if (prev >= 90) {
+            clearInterval(intervalId);
+            return 90;
+          }
+          // Increment the percentage
+          return prev + 1;
+        });
+      }, 130); // Adjust the interval time (in ms) to control speed
+    } else {
+      // If not fetching, ensure percentage is reset to 0
+      setFetchPercentage(0);
+    }
+
+    // Cleanup function: clear the interval when the component unmounts
+    // or when isFetching becomes false.
+    return () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+    };
+  }, [isFetching]);
+
 
   const validateYouTubeShorts = (url) => {
     const shortsPattern = /youtube\.com\/shorts\/[a-zA-Z0-9_-]+/;
     return shortsPattern.test(url);
   };
   
-  // --- UPDATED: handleGetVideo function ---
   const handleGetVideo = async () => {
     setError('');
     setVideoData(null);
-    setIsFetching(true);
-    // setFetchStatus('Getting video info...');
+    setIsFetching(true); // This will trigger the percentage animation
 
     if (!url.trim() || !validateYouTubeShorts(url)) {
       setError('Please enter a valid YouTube Shorts URL.');
@@ -59,7 +79,6 @@ const YtShorts = () => {
     }
 
     try {
-      // Step 1: Fetch metadata from your API
       const metaResponse = await fetch('https://capsaiop.shop/api/download-shorts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -71,35 +90,31 @@ const YtShorts = () => {
       if (!metaResponse.ok || !metaData.success) {
         throw new Error(metaData.error || 'Failed to get video information.');
       }
+      
+      // Once metadata is fetched, the loading continues until the blob is ready.
+      // The percentage will keep increasing towards 90.
 
-      // setFetchStatus('Downloading to browser...'); // Update status for the user
-
-      // Step 2: Fetch the actual video file using the temporary URL
       const videoResponse = await fetch(`https://capsaiop.shop${metaData.downloadUrl}`);
       if (!videoResponse.ok) {
           throw new Error('Failed to download video file.');
       }
 
-      // Step 3: Convert the video response to a Blob
       const videoBlob = await videoResponse.blob();
-
-      // Step 4: Create a local, stable URL from the Blob
       const localUrl = URL.createObjectURL(videoBlob);
       
-      // Step 5: Store the new local URL and other data in state
+      // When data is ready, we set it, and the normal flow continues.
       setVideoData({
         title: metaData.title,
         duration: `${metaData.duration}s`,
-        localUrl: localUrl, // Use the local blob URL
+        localUrl: localUrl,
       });
 
     } catch (err) {
       console.error(err);
       setError(err.message || 'Something went wrong. Please try again.');
-      setVideoData(null); // Ensure no old data is shown on error
+      setVideoData(null);
     } finally {
-      setIsFetching(false);
-      // setFetchStatus('');
+      setIsFetching(false); // This will stop the animation and reset the percentage
     }
   };
   
@@ -110,34 +125,28 @@ const YtShorts = () => {
   };
 
   const handleClear = () => {
-    revokeCurrentBlobUrl(); // Clean up memory
+    revokeCurrentBlobUrl();
     setUrl('');
     setError('');
     setVideoData(null);
     setShowPromo(false);
   };
   
-  // --- UPDATED: handleDownload function ---
   const handleDownload = () => {
     setShowPromo(true);
 
-    // No need to fetch again, we use the local URL
     if (!videoData?.localUrl) {
       setError('No video to download.');
       return;
     }
 
-    // Create a link element to trigger the download
     const a = document.createElement('a');
-    a.href = videoData.localUrl; // Use the stable blob URL
+    a.href = videoData.localUrl;
     a.download = `${videoData.title || 'video'}.mp4`;
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-
-    // No need to revoke here, as the user might want to play it still.
-    // The URL will be revoked when they clear or get a new video.
 
     setTimeout(() => {
         promoRef.current?.scrollIntoView({
@@ -148,7 +157,7 @@ const YtShorts = () => {
   };
 
   const resetToInput = () => {
-    revokeCurrentBlobUrl(); // Clean up memory
+    revokeCurrentBlobUrl();
     setVideoData(null);
     setError('');
     setShowPromo(false);
@@ -186,18 +195,20 @@ const YtShorts = () => {
                     />
                   </div>
                 </div>
-                {/* Submit Button */}
+                {/* --- UPDATED: Submit Button with Percentage Loader --- */}
                 {isFetching ? (
-                  <div className='flex items-center justify-center gap-2 px-4 py-2 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl'>
+                  <div className='flex items-center justify-center gap-2 px-4 py-3 text-md font-semibold text-white bg-black rounded-2xl md:w-[170px]'>
                     <HashLoader
-                    size={40}
-                    color="#ff0000"
-                    speedMultiplier={1.5}
-                  /> Fetching </div> 
+                      size={28}
+                      color="#ff0000"
+                      speedMultiplier={1.5}
+                    />
+                    Fetching {fetchPercentage}%
+                  </div>
                 ) : (
                   <button
                     onClick={handleGetVideo}
-                    className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl"
+                    className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl md:w-[170px]"
                   >
                     <Download />
                     Get Video
@@ -223,7 +234,7 @@ const YtShorts = () => {
                       <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
                     </div>
                   </div>
-                  <button disabled className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl">
+                  <button disabled className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl md:w-[170px]">
                     <Download />
                     Get Video
                   </button>
@@ -231,9 +242,7 @@ const YtShorts = () => {
 
                 {/* Video Preview Card */}
                 <div className="flex flex-col items-center gap-6 lg:flex-row">
-                  {/* Image Section */}
                   <div className="relative flex items-center justify-center w-full lg:w-[60%] h-full bg-gray-400 rounded-xl">
-                    {/* --- UPDATED: Use the localUrl for the video source --- */}
                     <video 
                       src={videoData.localUrl}
                       controls
@@ -247,7 +256,6 @@ const YtShorts = () => {
                     </button>
                   </div>
 
-                  {/* Right Side - Form and Buttons */}
                   <div ref={promoRef} className="relative flex flex-col flex-1 w-full gap-0 space-y-3 md:gap-8 lg:h-80">
                     <div className="mt-2 md:mt-12">
                           <button 

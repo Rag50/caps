@@ -24,11 +24,47 @@ const Reels = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
+  // --- NEW: State for loading percentage ---
+    const [fetchPercentage, setFetchPercentage] = useState(0);
+
+    
 // Utility Functions
 const generateFilename = (prefix = "instagram", extension = "mp4") => {
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
   return `${prefix}-${timestamp}.${extension}`;
 };
+
+
+// --- NEW: Effect for percentage loading animation ---
+  useEffect(() => {
+    let intervalId;
+
+    if (isFetching) {
+      // Start an interval to increment the percentage
+      intervalId = setInterval(() => {
+        setFetchPercentage(prev => {
+          // Stop incrementing once it reaches 90%
+          if (prev >= 90) {
+            clearInterval(intervalId);
+            return 90;
+          }
+          // Increment the percentage
+          return prev + 1;
+        });
+      }, 130); // Adjust the interval time (in ms) to control speed
+    } else {
+      // If not fetching, ensure percentage is reset to 0
+      setFetchPercentage(0);
+    }
+
+    // Cleanup function: clear the interval when the component unmounts
+    // or when isFetching becomes false.
+    return () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+    };
+  }, [isFetching]);
 
 const validateInstagramURL = (postUrl) => {
   if (!postUrl) {
@@ -405,15 +441,15 @@ class InstagramDownloaderCore {
       <Header/>
       
       {/* Main Container */}
-      <div className="px-4 pb-16 mx-auto max-w-3xl">
-        <div className="p-5 bg-white rounded-3xl shadow-lg">
+      <div className="max-w-3xl px-4 pb-16 mx-auto">
+        <div className="p-5 bg-white shadow-lg rounded-3xl">
           {!videoData ? (
             <>
               {/* Input Section */}
               <div className="flex flex-col gap-4 mb-2 md:flex-row">
                 {/* Input Wrapper */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex gap-3 items-center p-4 w-full bg-gray-50 rounded-2xl border">
+                  <div className="flex items-center w-full gap-3 p-4 border bg-gray-50 rounded-2xl">
                     <img
                       src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"
                       alt="YT shorts"
@@ -432,7 +468,7 @@ class InstagramDownloaderCore {
                 {/* Submit Button */}
                 <button
                   onClick={handleSubmit}
-                  className="flex gap-2 justify-center items-center px-4 py-1 text-lg font-semibold text-white bg-black rounded-2xl hover:bg-gray-800 disabled:bg-gray-500"
+                  className="flex items-center justify-center gap-2 px-4 py-1 font-semibold text-white bg-black text-md rounded-2xl hover:bg-gray-800 disabled:bg-gray-500"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -440,12 +476,12 @@ class InstagramDownloaderCore {
                   ) : (
                     <Download />
                   )}
-                  {isLoading ? 'Getting Reel...' : 'Get Reel'}
+                  {isLoading ? `Fetching ${fetchPercentage}%` : 'Get Reel'}
                 </button>
               </div>
               {error && (
-                <div className="flex gap-2 items-center mb-2 text-red-500">
-                  <div className="flex justify-center items-center w-6 h-6 rounded-full border-2 border-red-500">
+                <div className="flex items-center gap-2 mb-2 text-red-500">
+                  <div className="flex items-center justify-center w-6 h-6 border-2 border-red-500 rounded-full">
                     <span className="text-sm font-bold">!</span>
                   </div>
                   <span className="text-lg">{error}</span>
@@ -457,19 +493,19 @@ class InstagramDownloaderCore {
                 {/* Video Preview Section */}
                 <div className="flex flex-col gap-6 mb-6 md:flex-row">
                   <div className="relative flex-1 min-w-0">
-                    <div className="flex gap-3 items-center p-4 bg-gray-50 rounded-2xl border">
+                    <div className="flex items-center gap-3 p-4 border bg-gray-50 rounded-2xl">
                       <img src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png" alt="Reels" className="inline-block w-6 h-6 align-middle"/>
                       <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
                     </div>
                   </div>
-                  <button disabled className="flex gap-2 justify-center items-center px-4 py-1 text-lg font-semibold text-white bg-black rounded-2xl cursor-not-allowed">
+                  <button disabled className="flex items-center justify-center gap-2 px-4 py-1 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl">
                     <Download />
                     Get Reel
                   </button>
                 </div>
 
                 {/* Video Info Card */}
-                <div className="flex flex-col gap-6 items-center lg:flex-row">
+                <div className="flex flex-col items-center gap-6 lg:flex-row">
                   <div className="relative flex items-center justify-center w-full lg:w-[60%] h-full bg-gray-400 rounded-xl">
                     <img 
                       src={videoData.thumbnailUrl}
@@ -478,32 +514,32 @@ class InstagramDownloaderCore {
                     />
                     <button
                       onClick={resetToInput}
-                      className="flex absolute top-2 right-2 justify-center items-center w-9 h-9 rounded-xl bg-white/80 hover:bg-white"
+                      className="absolute flex items-center justify-center top-2 right-2 w-9 h-9 rounded-xl bg-white/80 hover:bg-white"
                     >
                       <X size={18} />
                     </button>
                   </div>
 
-                  <div className="flex flex-col flex-1 space-y-3 w-full lg:h-80">
+                  <div className="flex flex-col flex-1 w-full space-y-3 lg:h-80">
                     {/* Caption/Title */}
                     <p className="font-semibold text-gray-800 line-clamp-2" title={videoData.caption}>
                       {videoData.caption || "No caption available"}
                     </p>
                     
                     {/* Format Selector */}
-                    <div className="relative mt-6 w-full">
+                    <div className="relative w-full mt-6">
                       <label className="block mb-1 font-medium text-gray-700 text-md">
                         Select format
                       </label>
                       <div
                         onClick={() => setIsOpen(!isOpen)}
-                        className="flex justify-between items-center px-4 pr-10 w-full h-12 text-base font-extrabold bg-gray-100 rounded-xl border border-gray-300 cursor-pointer hover:bg-gray-50 focus:outline-none"
+                        className="flex items-center justify-between w-full h-12 px-4 pr-10 text-base font-extrabold bg-gray-100 border border-gray-300 cursor-pointer rounded-xl hover:bg-gray-50 focus:outline-none"
                       >
                         {format}
                         <ChevronDown className="text-gray-500 group-hover:text-black" />
                       </div>
                       {isOpen && (
-                        <div className="absolute left-0 top-full z-10 w-full bg-gray-100 rounded-xl border border-gray-200 shadow-lg">
+                        <div className="absolute left-0 z-10 w-full bg-gray-100 border border-gray-200 shadow-lg top-full rounded-xl">
                           {formatOptions.map((option) => (
                             <div
                               key={option}
@@ -522,7 +558,7 @@ class InstagramDownloaderCore {
                     <button 
                       onClick={handleDownload}
                       disabled={isDownloading}
-                      className="flex justify-center items-center py-3 w-full text-lg font-semibold text-white bg-black rounded-xl hover:bg-gray-800 disabled:bg-gray-500"
+                      className="flex items-center justify-center w-full py-3 text-lg font-semibold text-white bg-black rounded-xl hover:bg-gray-800 disabled:bg-gray-500"
                     >
                       {isDownloading ? (
                         <Loader2 className="mr-2 animate-spin" size={20} />
@@ -533,7 +569,7 @@ class InstagramDownloaderCore {
                     </button>
                     <button 
                       onClick={handleClear}
-                      className="py-3 w-full text-lg font-semibold bg-gray-100 rounded-xl border border-gray-200"
+                      className="w-full py-3 text-lg font-semibold bg-gray-100 border border-gray-200 rounded-xl"
                     >
                       Clear
                     </button>
