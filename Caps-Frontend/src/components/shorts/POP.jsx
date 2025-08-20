@@ -8,7 +8,7 @@ const POP = () => {
               <Link href="/">
                 {/* Large screen image */}
                 <img
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/pop1.png"
+                  src="https://capsaistore.blob.core.windows.net/capsaiassets/pop3.png"
                   alt="Text to subtitle"
                   className="hidden w-full cursor-pointer sm:block"
                 />
