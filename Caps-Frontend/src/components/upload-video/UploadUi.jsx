@@ -367,8 +367,7 @@ const checkLimit = (event) => {
               className={`
                 w-full 
                 py-3 
-                px-5 
-                font-semibold 
+                px-5
                 rounded-3xl 
                 transition-colors 
                 duration-300
