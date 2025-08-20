@@ -59,12 +59,12 @@ const ProjectContainer = ({
     };
   }, []);
   return (
-    <div className="w-[188px] bg-[#F7F7F7]">
+    <div className="w-[188px] bg-[#F7F7F7] dark:bg-black">
       {Rename && (
-        <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+        <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full">
+          <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
           <div className="w-[346px]  rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-            <div className=" flex flex-col gap-5 items-center">
+            <div className="flex flex-col items-center gap-5 ">
               <div
                 className="text-[24px] font-normal"
                 style={{ fontFamily: "Anton, sans-serif" }}
@@ -78,14 +78,14 @@ const ProjectContainer = ({
               />
               <div className="flex justify-between w-full gap-4">
                 <button
-                  className="py-2 px-4 bg-white border border-black rounded-full w-full"
+                  className="w-full px-4 py-2 bg-white border border-black rounded-full"
                   onClick={() => setRename(!Rename)}
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleRenameSubmit}
-                  className="py-2 px-4 bg-black text-white border border-black rounded-full w-full"
+                  className="w-full px-4 py-2 text-white bg-black border border-black rounded-full"
                 >
                   Rename
                 </button>
@@ -102,7 +102,7 @@ const ProjectContainer = ({
         </video>
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100">
           <button
-            className="bg-white p-4 rounded-full"
+            className="p-4 bg-white rounded-full"
             onClick={hadleEditvideo}
           >
             {" "}
@@ -119,7 +119,7 @@ const ProjectContainer = ({
       </div>
 
       <div className="flex mt-[8px] flex-col">
-        <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row items-center justify-between">
           <div className="text-gray-800 dark:text-white text-[14px]">
             {videoName} 
           </div>

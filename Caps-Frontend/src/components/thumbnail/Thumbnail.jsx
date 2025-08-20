@@ -43,6 +43,44 @@ const Thumbnail = () => {
   const [isFetching, setIsFetching] = useState(false);
   const [videoData, setVideoData] = useState(null);
   const [hasMounted, setHasMounted] = useState(false);
+  // --- NEW: State for loading percentage ---
+  const [fetchPercentage, setFetchPercentage] = useState(0);
+
+
+
+
+  // --- NEW: Effect for percentage loading animation ---
+    useEffect(() => {
+      let intervalId;
+  
+      if (isFetching) {
+        // Start an interval to increment the percentage
+        intervalId = setInterval(() => {
+          setFetchPercentage(prev => {
+            // Stop incrementing once it reaches 90%
+            if (prev >= 90) {
+              clearInterval(intervalId);
+              return 90;
+            }
+            // Increment the percentage
+            return prev + 1;
+          });
+        }, 130); // Adjust the interval time (in ms) to control speed
+      } else {
+        // If not fetching, ensure percentage is reset to 0
+        setFetchPercentage(0);
+      }
+  
+      // Cleanup function: clear the interval when the component unmounts
+      // or when isFetching becomes false.
+      return () => {
+        if (intervalId) {
+          clearInterval(intervalId);
+        }
+      };
+    }, [isFetching]);
+  
+  
 
   useEffect(() => {
     setHasMounted(true);
@@ -156,8 +194,8 @@ const Thumbnail = () => {
                   </div>
                 </div>
                 {isFetching ? (
-                  <div className='flex items-center justify-center gap-2 px-4 py-2 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl'>
-                    <HashLoader size={40} color="#ff0000" speedMultiplier={1.5} /> Fetching
+                  <div className='flex items-center justify-center gap-2 px-4 py-2 font-semibold text-white bg-black text-md hover:bg-gray-800 rounded-2xl'>
+                    <HashLoader size={40} color="#ff0000" speedMultiplier={1.5} /> Fetching {fetchPercentage}%
                   </div>
                 ) : (
                   <button onClick={handleGetVideo} className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl">

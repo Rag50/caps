@@ -306,7 +306,7 @@ export default function Navbar() {
                 </div>
               </>
             )}
-            {/* <ThemeToggle/> */}
+            <ThemeToggle/>
           </div>
         </>
         <div

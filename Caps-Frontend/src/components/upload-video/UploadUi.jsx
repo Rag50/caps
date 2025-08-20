@@ -262,7 +262,7 @@ const checkLimit = (event) => {
               className="relative flex justify-between items-center bg-[#F0F0F0] dark:bg-[#262729] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
               onClick={() => setShowLanguage(!showLanguage)}
             >
-              <div className="flex gap-2 items-center p-2 font-bold">
+              <div className="flex items-center gap-2 p-2 font-bold">
                 {selectedLanguage &&
                   language.find((lang) => lang.value === selectedLanguage)?.img && (
                     <Image
@@ -339,7 +339,7 @@ const checkLimit = (event) => {
 
             {/* 👇 Error below dropdown */}
             {languageError && (
-              <div className="flex gap-2 items-center mt-1 text-sm font-semibold text-red-600">
+              <div className="flex items-center gap-2 mt-1 text-sm font-semibold text-red-600">
                 <MdErrorOutline className="text-lg" />
                 <span>{languageError}</span>
               </div>
@@ -354,24 +354,33 @@ const checkLimit = (event) => {
                   onClick={() => handleOptionSubtitleLength(item)}
                   className={`rounded-[10px] justify-evenly py-2 items-start w-full text-center ${
                     item === styleoption
-                      ? "bg-white text-[#007BFF] font-bold dark:bg-black dark:text-white"
-                      : "font-medium  px-8 "
+                      ? "bg-white text-white font-bold dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                      : "font-medium "
                   }`}
                 >
                   {item}
                 </div>
               ))}
             </div>
-            <Button
-              name={"Proceed"}
+            <button
               onClick={onProceedClick}
-              wfull={true}
-              buttonColor={
-                theme === "dark"
-                  ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                  : "bg-black"
-              }
-            />
+              className={`
+                w-full 
+                py-3 
+                px-5 
+                font-semibold 
+                rounded-3xl 
+                transition-colors 
+                duration-300
+                font-black
+                ${theme === 'dark' 
+                    ? 'bg-white text-black hover:bg-gray-200' 
+                    : 'bg-black text-white hover:bg-gray-700'
+                }
+              `}
+            >
+              Proceed
+            </button>
             {!showUploadError && showProgressDialog && (<Loader isCounting={isCounting} count={count}/>)}
           </div>
         ) : (
@@ -418,7 +427,7 @@ const checkLimit = (event) => {
               }}
             >
               <div className="flex flex-col items-center w-full text-center pointer-events-none">
-                <div className="flex justify-center items-center w-16 h-16">
+                <div className="flex items-center justify-center w-16 h-16">
                   {/* Light theme image */}
                   <img
                     src="../../assets/Vector.png"
