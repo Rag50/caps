@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react';
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo,useEffect } from 'react';
 import { Download, X, ChevronDown, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import "@fontsource/playfair-display/600-italic.css";
@@ -39,7 +39,7 @@ const generateFilename = (prefix = "instagram", extension = "mp4") => {
   useEffect(() => {
     let intervalId;
 
-    if (isFetching) {
+    if (isLoading) {
       // Start an interval to increment the percentage
       intervalId = setInterval(() => {
         setFetchPercentage(prev => {
@@ -64,7 +64,7 @@ const generateFilename = (prefix = "instagram", extension = "mp4") => {
         clearInterval(intervalId);
       }
     };
-  }, [isFetching]);
+  }, [isLoading]);
 
 const validateInstagramURL = (postUrl) => {
   if (!postUrl) {
@@ -436,20 +436,20 @@ class InstagramDownloaderCore {
   };
 
   return (
-    <div className="min-h-scree bg-[#F5F5F5]">
+    <div className="min-h-scree bg-[#F5F5F5] dark:bg-black">
       {/* Header */}
       <Header/>
       
       {/* Main Container */}
       <div className="max-w-3xl px-4 pb-16 mx-auto">
-        <div className="p-5 bg-white shadow-lg rounded-3xl">
+        <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-[#27272A]">
           {!videoData ? (
             <>
               {/* Input Section */}
               <div className="flex flex-col gap-4 mb-2 md:flex-row">
                 {/* Input Wrapper */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center w-full gap-3 p-4 border bg-gray-50 rounded-2xl">
+                  <div className="flex items-center w-full gap-3 p-4 border bg-gray-50 rounded-2xl dark:bg-black">
                     <img
                       src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"
                       alt="YT shorts"
@@ -468,7 +468,7 @@ class InstagramDownloaderCore {
                 {/* Submit Button */}
                 <button
                   onClick={handleSubmit}
-                  className="flex items-center justify-center gap-2 px-4 py-1 font-semibold text-white bg-black text-md rounded-2xl hover:bg-gray-800 disabled:bg-gray-500"
+                  className="flex items-center justify-center gap-2 px-4 py-1 font-semibold text-white bg-black text-md rounded-2xl hover:bg-gray-800 disabled:bg-gray-500 dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -493,12 +493,12 @@ class InstagramDownloaderCore {
                 {/* Video Preview Section */}
                 <div className="flex flex-col gap-6 mb-6 md:flex-row">
                   <div className="relative flex-1 min-w-0">
-                    <div className="flex items-center gap-3 p-4 border bg-gray-50 rounded-2xl">
+                    <div className="flex items-center gap-3 p-4 border bg-gray-50 rounded-2xl dark:bg-black">
                       <img src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png" alt="Reels" className="inline-block w-6 h-6 align-middle"/>
                       <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
                     </div>
                   </div>
-                  <button disabled className="flex items-center justify-center gap-2 px-4 py-1 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl">
+                  <button disabled className="flex items-center justify-center gap-2 px-4 py-1 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]">
                     <Download />
                     Get Reel
                   </button>
@@ -514,7 +514,7 @@ class InstagramDownloaderCore {
                     />
                     <button
                       onClick={resetToInput}
-                      className="absolute flex items-center justify-center top-2 right-2 w-9 h-9 rounded-xl bg-white/80 hover:bg-white"
+                      className="absolute flex items-center justify-center top-2 right-2 w-9 h-9 rounded-xl bg-white/80 hover:bg-white dark:bg-gray-700"
                     >
                       <X size={18} />
                     </button>
@@ -558,7 +558,7 @@ class InstagramDownloaderCore {
                     <button 
                       onClick={handleDownload}
                       disabled={isDownloading}
-                      className="flex items-center justify-center w-full py-3 text-lg font-semibold text-white bg-black rounded-xl hover:bg-gray-800 disabled:bg-gray-500"
+                      className="flex items-center justify-center w-full py-3 text-lg font-semibold text-white bg-black rounded-xl hover:bg-gray-800 disabled:bg-gray-500 dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                     >
                       {isDownloading ? (
                         <Loader2 className="mr-2 animate-spin" size={20} />
