@@ -707,7 +707,7 @@ const Editor = ({
         <div className="md:hidden flex absolute right-0 top-0 mb-2 w-[208px] bg-white dark:bg-black border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
           <div className="flex flex-col gap-[20px] text-center">
             <div
-              className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
+              className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer dark:text-white dark:border-none rounded-[6px] cursor-pointer dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
               onClick={handleDirectExport}
             >
               With watermark
@@ -726,6 +726,17 @@ const Editor = ({
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
           <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
             <div className="flex justify-between gap-8">
+              <div className="hidden text-black dark:text-white sm:block">
+                <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
+                <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
+                <Image
+                  src="https://capsaistore.blob.core.windows.net/capsaiassets/pay.png"
+                  alt="AI"
+                  width={500}
+                  height={900}
+                  className="mt-12"
+                />
+              </div>
               <Plan plandata={planData} />
             </div>
           </div>
@@ -894,7 +905,7 @@ const Editor = ({
                 <div className="absolute right-0 top-12 mb-2 w-[208px] bg-white dark:bg-black border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
                   <div className="flex flex-col gap-[20px] text-center">
                     <div
-                      className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
+                      className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] dark:text-white dark:border-none rounded-[6px] cursor-pointer dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                       onClick={handleDirectExport}
                     >
                       With watermark
@@ -913,7 +924,7 @@ const Editor = ({
                 <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
                   <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
                     <div className="flex justify-between gap-8">
-                      <div className="text-black dark:text-white">
+                      <div className="hidden text-black dark:text-white sm:block">
                         <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
                         <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
                         <Image
