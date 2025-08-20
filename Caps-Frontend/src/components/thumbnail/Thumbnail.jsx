@@ -170,15 +170,15 @@ const Thumbnail = () => {
   };
 
   return (
-    <div className="min-h-scree bg-[#F5F5F5] dark:bg-[#0D0D0D]">
+    <div className="min-h-scree bg-[#F5F5F5] dark:bg-black">
       <Header />
       <div className="max-w-3xl px-4 pb-16 mx-auto">
-        <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-gray-900/40">
+        <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-[#27272A]">
           {!videoData ? (
             <>
               <div className="flex flex-col gap-4 mb-2 md:flex-row">
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-[#1A1A1A] dark:border-gray-700">
+                  <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black dark:border-gray-700">
                     <img src="https://capsaistore.blob.core.windows.net/capsaiassets/thumbnail.png" alt="Thumbnail" className="inline-block w-10 h-10 shrink-0" />
                     <input
                       type="text"
@@ -198,7 +198,7 @@ const Thumbnail = () => {
                     <HashLoader size={40} color="#ff0000" speedMultiplier={1.5} /> Fetching {fetchPercentage}%
                   </div>
                 ) : (
-                  <button onClick={handleGetVideo} className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl">
+                  <button onClick={handleGetVideo} className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]">
                     <Download /> Get Thumbnail
                   </button>
                 )}
@@ -244,7 +244,7 @@ const Thumbnail = () => {
 
                 <div ref={promoRef} className="relative flex flex-col flex-1 w-full gap-0 space-y-3 md:gap-8 lg:h-80">
                   <div className="mt-2 md:mt-[80px]">
-                    <button onClick={handleDownload} className="flex items-center justify-center w-full py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-xl">
+                    <button onClick={handleDownload} className="flex items-center justify-center w-full py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-xl dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]">
                       <Download className="mr-2" size={20} /> Download Now
                     </button>
                     <button onClick={handleClear} className="w-full py-3 mt-3 text-lg font-semibold bg-gray-100 dark:bg-[#1A1A1A] dark:border-gray-700 border border-gray-200 rounded-xl">

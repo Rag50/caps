@@ -2,7 +2,7 @@ import React from 'react'
 
 const Header = () => {
   return (
-    <div className="px-4 py-10 text-center bg-[#F5F5F5] dark:bg-[#0D0D0D]">
+    <div className="px-4 py-10 text-center bg-[#F5F5F5] dark:bg-black">
       <h1
         className="mb-4 text-4xl md:text-6xl"
         style={{ fontFamily: 'Anton, sans-serif' }}
@@ -22,7 +22,7 @@ const Header = () => {
           />
         </span>
         <span
-          className="text-black dark:text-gray-300"
+          className="text-black dark:text-white"
           style={{ fontFamily: 'Anton, sans-serif' }}
         >
           Thumbnail
@@ -30,13 +30,13 @@ const Header = () => {
       </h1>
 
       <h2
-        className="mb-6 text-4xl text-black md:text-6xl dark:text-gray-300"
+        className="mb-6 text-4xl text-black md:text-6xl dark:text-white"
         style={{ fontFamily: 'Anton, sans-serif' }}
       >
         Downloader
       </h2>
 
-      <h3 className="max-w-xl mx-auto text-center text-gray-500 text-md dark:text-gray-700">
+      <h3 className="max-w-xl mx-auto text-center text-gray-500 text-md dark:text-white">
         Paste any YouTube video URL
         <span className="sm:hidden"><br /></span>
         <span className="hidden sm:inline"> below </span>
