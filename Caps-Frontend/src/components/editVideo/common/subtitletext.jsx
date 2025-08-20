@@ -24,9 +24,10 @@ const SubtitleText = ({
   const textRef = useRef(null);
   const contentRef = useRef(null);
   const [highlightIndex, setHighlightIndex] = useState(0);
-  const words = currentSubtitle.split(" ");
+  const words = currentSubtitle ? currentSubtitle.split(" ") : [];
   const [height,setheight]=useState(200);
   const [width,Setwidth]=useState(200)
+  
   // console.log(style)
   useEffect(() => {
     if (isPlaying) {
@@ -131,6 +132,8 @@ const SubtitleText = ({
         userSelect: "none",
         touchAction: "none",
         lineHeight: "1.2",
+        zIndex: 10, // Ensure subtitles appear above video
+        pointerEvents: isDragging ? "auto" : "auto",
       }}
       onMouseDown={handleStart}
       onTouchStart={handleStart}
@@ -143,33 +146,25 @@ const SubtitleText = ({
           className="whitespace-pre-wrap p-1"
           style={{ ...style, color: selectedfontcolor || style.color , fontSize: `${fontsize}px`}}
         >
-        {styletempno === 3 ? (<>{words.map((word, index) => (
-            <span
-              key={index}
-              style={{
-                backgroundColor:
-                  index === highlightIndex ? "yellow" : "transparent",
-                  color: index === highlightIndex ?"black": "white"
-              }}
-              
-            >
-              {word}{" "}
-            </span>
-          ))} </>):(<>{currentSubtitle}</>)}
-          {/* {words.map((word, index) => (
-            <span
-              key={index}
-              style={{
-                backgroundColor:
-                  index === highlightIndex ? "yellow" : "transparent",
-                  color: index === highlightIndex ?"black": "white"
-              }}
-              
-            >
-              {word}{" "}
-            </span>
-          ))} */}
-          {/* {currentSubtitle} */}
+        {currentSubtitle && (
+          styletempno === 3 ? (
+            <>{words.map((word, index) => (
+              <span
+                key={index}
+                style={{
+                  backgroundColor:
+                    index === highlightIndex ? "yellow" : "transparent",
+                    color: index === highlightIndex ?"black": "white"
+                }}
+                
+              >
+                {word}{" "}
+              </span>
+            ))} </>
+          ) : (
+            <>{currentSubtitle}</>
+          )
+        )}
         </div>
 
         {[

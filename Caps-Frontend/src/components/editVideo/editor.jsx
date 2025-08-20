@@ -51,6 +51,7 @@ import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
 import ThumbSlide from './ThumbSlide'
 import TimelineComponent from "./timeline";
+import srtParser2 from "srt-parser-2";
 
 const Editor = ({
   transcriptions,
@@ -62,7 +63,19 @@ const Editor = ({
   videourl,
   textPosition,
 }) => {
-  const [captions, setCaptions] = useState(transcriptions);
+  // Debug: Log all props to see what we're receiving
+  console.log("Editor props:", {
+    transcriptions,
+    inputVideo,
+    srt,
+    raw,
+    keyS3,
+    isOneword,
+    videourl,
+    textPosition
+  });
+  
+  const [captions, setCaptions] = useState(transcriptions || []);
   const [currentCaption, setCurrentCaption] = useState(0);
   const containerRef = useRef(null);
   const router = useRouter();
@@ -220,7 +233,21 @@ const Editor = ({
         duration: Infinity,
       });
       try {
-        const captionsToSend = captions;
+        // Clean and validate captions before sending
+        const captionsToSend = captions.map(caption => ({
+          ...caption,
+          // Ensure text/value properties exist
+          text: caption.text || caption.value || "",
+          value: caption.value || caption.text || "",
+          // Ensure time properties are valid
+          startTime: caption.startTime || caption.timeStart || "00:00:00,000",
+          endTime: caption.endTime || caption.timeEnd || "00:00:01,000",
+          timeStart: caption.timeStart || caption.startTime || "00:00:00,000",
+          timeEnd: caption.timeEnd || caption.endTime || "00:00:01,000",
+          // Include numeric time values if available
+          startSeconds: caption.startSeconds || 0,
+          endSeconds: caption.endSeconds || 1,
+        }));
 
         const response = await axios.post(
           `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
@@ -257,8 +284,10 @@ const Editor = ({
         if (userdata.videomins <= 1) {
           sendCreditsRefuleemail(userData.name, userData.email);
         }
-        // Redirect to workspace/p after successful export
-        router.push("/workspace/projects");
+        // Wait a moment for download to start before redirecting
+        setTimeout(() => {
+          router.push("/workspace/projects");
+        }, 2000);
       } catch (error) {
         console.error("Error customizing subtitles: ", error);
         setShowWelcome(false);
@@ -328,7 +357,7 @@ const Editor = ({
 
   const handleExportClick = async (saveCond) => {
     // console.log("clicked");
-    if (!user) {
+    if (!user) {       
       const provider = new GoogleAuthProvider();
       try {
         const result = await signInWithPopup(auth, provider);
@@ -380,10 +409,21 @@ const Editor = ({
         duration: Infinity,
       });
       try {
-        // console.log("Captions:", captions);
-        // console.log("Transcriptions:", transcriptions);
-
-        const captionsToSend = captions;
+        // Clean and validate captions before sending
+        const captionsToSend = captions.map(caption => ({
+          ...caption,
+          // Ensure text/value properties exist
+          text: caption.text || caption.value || "",
+          value: caption.value || caption.text || "",
+          // Ensure time properties are valid
+          startTime: caption.startTime || caption.timeStart || "00:00:00,000",
+          endTime: caption.endTime || caption.timeEnd || "00:00:01,000",
+          timeStart: caption.timeStart || caption.startTime || "00:00:00,000",
+          timeEnd: caption.timeEnd || caption.endTime || "00:00:01,000",
+          // Include numeric time values if available
+          startSeconds: caption.startSeconds || 0,
+          endSeconds: caption.endSeconds || 1,
+        }));
 
         const response = await axios.post(
           // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style-remotion`,
@@ -426,6 +466,12 @@ const Editor = ({
         if (userdata.usertype === "premium") {
           router.push("/workspace/projects");
         }
+        // Ensure all users are redirected to projects page
+        if (userdata.usertype !== "premium") {
+          setTimeout(() => {
+            router.push("/workspace/projects");
+          }, 2000);
+        }
       } catch (error) {
         console.error("Error customizing subtitles: ", error);
         setShowWelcome(false);
@@ -466,20 +512,120 @@ const Editor = ({
 
   const downloadMp4FileFromUrl = async (url) => {
     try {
-      const response = await fetch(url);
-      const mp4Data = await response.arrayBuffer();
-      const file = new Blob([mp4Data], { type: "video/mp4" });
-
+      console.log("Starting download from URL:", url);
+      
+      // Try to fetch the video data first
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Accept': 'video/mp4,video/*,*/*'
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      // Get the video data as blob
+      const videoBlob = await response.blob();
+      console.log("Video blob created, size:", videoBlob.size);
+      
+      // Create object URL from blob
+      const downloadUrl = window.URL.createObjectURL(videoBlob);
+      
+      // Create download element
       const element = document.createElement("a");
-      element.href = URL.createObjectURL(file);
-      element.download = "video-" + Date.now() + ".mp4";
-
+      element.href = downloadUrl;
+      element.download = `caps-video-${Date.now()}.mp4`;
+      element.style.display = "none";
+      
+      // Add to DOM, click, and remove
       document.body.appendChild(element);
       element.click();
       document.body.removeChild(element);
+      
+      // Clean up the object URL after a short delay
+      setTimeout(() => {
+        window.URL.revokeObjectURL(downloadUrl);
+      }, 1000);
+      
+      console.log("Download initiated successfully");
+      
     } catch (error) {
-      console.error("Error downloading the MP4 file:", error);
-      setShowWelcome(false);
+      console.error("Fetch download failed:", error);
+      
+      // Fallback: Try server-side proxy download
+      try {
+        console.log("Trying server proxy download...");
+        const response = await axios.post(
+          `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}download-proxy`,
+          {
+            videoUrl: url,
+            filename: `caps-video-${Date.now()}.mp4`
+          },
+          {
+            responseType: 'blob'
+          }
+        );
+        
+        const blob = new Blob([response.data], { type: "video/mp4" });
+        const downloadUrl = window.URL.createObjectURL(blob);
+        
+        const element = document.createElement("a");
+        element.href = downloadUrl;
+        element.download = `caps-video-${Date.now()}.mp4`;
+        element.style.display = "none";
+        
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element);
+        
+        // Clean up the object URL
+        setTimeout(() => {
+          window.URL.revokeObjectURL(downloadUrl);
+        }, 1000);
+        
+        console.log("Server proxy download successful");
+        
+      } catch (proxyError) {
+        console.error("Server proxy download failed:", proxyError);
+        
+        // Final fallback: Try our own video download API
+        try {
+          console.log("Trying custom video download API...");
+          const response = await axios.post('/api/download-video', {
+            videoUrl: url,
+            filename: `caps-video-${Date.now()}.mp4`
+          }, {
+            responseType: 'blob'
+          });
+          
+          const blob = new Blob([response.data], { type: "video/mp4" });
+          const downloadUrl = window.URL.createObjectURL(blob);
+          
+          const element = document.createElement("a");
+          element.href = downloadUrl;
+          element.download = `caps-video-${Date.now()}.mp4`;
+          element.style.display = "none";
+          
+          document.body.appendChild(element);
+          element.click();
+          document.body.removeChild(element);
+          
+          // Clean up the object URL
+          setTimeout(() => {
+            window.URL.revokeObjectURL(downloadUrl);
+          }, 1000);
+          
+          console.log("Custom video download API successful");
+          
+        } catch (finalError) {
+          console.error("All download methods failed:", finalError);
+          
+          // Show user-friendly message
+          alert("Download failed. Please try again or contact support if the issue persists.");
+        }
+      }
     }
   };
 
@@ -519,33 +665,67 @@ const Editor = ({
   }, []);
   useEffect(() => {
     const fetchSubtitles = async () => {
+      if (!srt) {
+        console.error("No SRT URL provided");
+        return;
+      }
+      
       try {
-        const response = await fetch(srt);
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
+       
+        let data;
+        
+        try {
+          const response = await fetch(srt);
+          if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+          data = await response.text();
+          console.log("SRT data fetched successfully via direct fetch");
+        } catch (directFetchError) {
+          console.log("Direct fetch failed due to CORS, using proxy:", directFetchError.message);
+          
+          // Use our Next.js API proxy to avoid CORS issues
+          try {
+            const response = await axios.post('/api/fetch-srt', {
+              srtUrl: srt
+            });
+            data = response.data.content;
+            console.log("SRT data fetched successfully via API proxy");
+          } catch (proxyError) {
+            console.error("API proxy fetch failed:", proxyError);
+            throw new Error("Failed to fetch SRT file due to CORS restrictions");
+          }
         }
-        const data = await response.text();
-        // console.log("SRT data:", data); // Log the raw SRT data
 
         const parser = new srtParser2();
         const parsedSubtitles = parser.fromSrt(data);
-        // console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
+        console.log("Parsed subtitles:", parsedSubtitles);
 
         setCaptions(parsedSubtitles);
       } catch (error) {
         console.error("Error fetching or parsing SRT file:", error);
+        // Try to use transcriptions as fallback if SRT fetch fails
+        if (transcriptions && Array.isArray(transcriptions)) {
+          console.log("Using transcriptions as fallback");
+          setCaptions(transcriptions);
+        }
       }
     };
 
     fetchSubtitles();
-  }, [srt]);
+  }, [srt, transcriptions]);
 
   const handleEdit = (index, newValue, type) => {
     // console.log("index, newValue",index, newValue)
     const updatedCaptions = captions.map((caption, i) => {
       if (i === index) {
         if (type === "text") {
-          return { ...caption, value: newValue };
+          // Update both text and value properties to maintain compatibility
+          return { 
+            ...caption, 
+            text: newValue, 
+            value: newValue 
+          };
         }
         // Add logic for handling timeStart and timeEnd if needed
       }
