@@ -27,7 +27,7 @@ export default function ThemeToggle() {
         10
       );
       // Set dark mode from 6 PM (18:00) to 5:59 AM
-      currentTheme = hourInIST >= 18 || hourInIST < 6 ? 'dark' : 'light';
+      currentTheme = hourInIST >= 21 || hourInIST < 6 ? 'dark' : 'light';
     } else {
       // If not in auto mode, the effective theme is the user-selected theme
       currentTheme = theme;
