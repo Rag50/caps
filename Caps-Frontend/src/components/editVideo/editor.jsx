@@ -893,7 +893,7 @@ const Editor = ({
               With watermark
             </div>
             <div
-              className="bg-[#2CC46D] px-[31px] py-[10px] text-white rounded-[6px] cursor-pointer"
+              className="bg-[#2CC46D] px-[31px] py-[10px] text-white dark:text-black rounded-[6px] cursor-pointer"
               onClick={() => setIsPopupOpen(true)}
             >
               Remove Watermark
@@ -930,7 +930,7 @@ const Editor = ({
         </div>
       )}
 
-      {showRefresh && (
+      {false && (
         <>
           <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full">
             <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
@@ -1091,7 +1091,7 @@ const Editor = ({
                       With watermark
                     </div>
                     <div
-                      className="bg-[#2CC46D] px-[31px] py-[10px] text-white rounded-[6px] cursor-pointer"
+                      className="bg-[#2CC46D] px-[31px] py-[10px] text-white dark:text-black rounded-[6px] cursor-pointer"
                       onClick={() => setIsPopupOpen(true)}
                     >
                       Remove Watermark

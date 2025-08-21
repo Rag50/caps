@@ -468,7 +468,7 @@ class InstagramDownloaderCore {
                 {/* Submit Button */}
                 <button
                   onClick={handleSubmit}
-                  className="flex items-center justify-center gap-2 px-4 py-1 font-semibold text-white bg-black text-md rounded-2xl hover:bg-gray-800 disabled:bg-gray-500 dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                  className="flex items-center justify-center gap-2 px-4 py-3 md:py-1 font-semibold text-white bg-black text-md rounded-2xl hover:bg-gray-800 disabled:bg-gray-500 dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                   disabled={isLoading}
                 >
                   {isLoading ? (

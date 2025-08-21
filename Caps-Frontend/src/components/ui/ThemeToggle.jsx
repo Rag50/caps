@@ -68,7 +68,7 @@ export default function ThemeToggle() {
         {/* Moon Icon */}
         <FiMoon
           className={`w-5 h-5 transition-colors duration-300 ${
-            isDarkMode ? 'text-blue-500' : 'text-gray-400 dark:text-gray-500'
+            isDarkMode ? 'text-white' : 'text-gray-400 dark:text-gray-500'
           }`}
         />
       </div>

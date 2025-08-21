@@ -12,7 +12,7 @@ export const metadata = {
 
 const page = () => {
   return (
-    <div className="bg-[#F7F7F7] h-full dark:bg-gray-700">
+    <div className="bg-[#F7F7F7] h-full dark:bg-blue-700">
       <Project />
     </div>
   );

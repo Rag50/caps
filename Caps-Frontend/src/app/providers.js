@@ -11,6 +11,7 @@ import { AppProvider } from '@/context/AppContext';
 import { SidebarProvider } from '@/context/SidebarContext';
 import { VideoProvider } from "../context/videoContext";
 import { ExportProvider } from "../context/exportContext";
+import { useAppContext } from '@/context/AppContext';
 
 // Import components
 import Navbar from "../components/common/Navbar";
@@ -21,6 +22,7 @@ import useUserData from "@/hooks/useUserData";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { app } from "../utils/firebaseConfig";
 import { isMobile } from "react-device-detect";
+import LoginPage from "./login/page";
 
 const auth = getAuth(app);
 
@@ -77,9 +79,9 @@ export function Providers({ children }) {
     });
 
     // Rule 1: If user is not logged in and tries to access a private page
-    if (!user && !isPublicPage) {
-      router.push('/login');
-    }
+    // if (!isPublicPage && !user) {
+    //   router.push('/login');
+    // }
 
     // Rule 2: If user is logged in and is on the homepage, redirect to dashboard
     if (user && pathname === '/') {
