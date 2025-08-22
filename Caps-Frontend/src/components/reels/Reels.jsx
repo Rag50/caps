@@ -45,20 +45,28 @@ const Reels = () => {
     setVideoData(null);
 
     try {
-      const response = await fetch('https://capsaiop.shop/api/instagram/info', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ url }),
-      });
+      // Use the external API endpoint
+      const apiUrl = `https://reeldowloader-cloned.vercel.app/api/video?postUrl=${encodeURIComponent(url)}`;
+      const response = await fetch(apiUrl);
 
       const result = await response.json();
+      console.log('API Response:', result); // Debug log
 
-      if (result.success) {
-        setVideoData(result.data);
+      if (result.status === 'success' && result.data) {
+        // Try to create a video preview using the video URL
+        const videoPreviewUrl = result.data.videoUrl;
+        
+        // Transform the response to match our expected format
+        setVideoData({
+          thumbnailUrl: videoPreviewUrl, // Use video URL as thumbnail for preview
+          caption: 'Instagram Reel - Ready to Download',
+          videoUrl: result.data.videoUrl,
+          filename: result.data.filename,
+          width: result.data.width,
+          height: result.data.height
+        });
       } else {
-        setError(result.message || 'Failed to fetch video information.');
+        setError('Failed to fetch video information. Please try again.');
       }
     } catch (err) {
       setError('An error occurred. Please check the server and try again.');
@@ -76,44 +84,43 @@ const Reels = () => {
   };
   
   const handleDownload = async () => {
-    if (!url) {
-        setError('URL is missing. Please start over.');
+    if (!videoData || !videoData.videoUrl) {
+        setError('Video data is missing. Please try getting the reel again.');
         return;
     }
     setIsDownloading(true);
     setError('');
 
     try {
-        const response = await fetch('https://capsaiop.shop/api/instagram/download', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ url }),
-        });
-
-        const result = await response.json();
-
-        if (result.success) {
-            // Create a temporary link to trigger the download
-            const link = document.createElement('a');
-            link.href = `https://capsaiop.shop${result.downloadUrl}`;
-            link.setAttribute('download', result.filename || 'instagram-video.mp4');
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-
-            // Show promo section after download is initiated
-            setShowPromo(true);
-            setTimeout(() => {
-                promoRef.current?.scrollIntoView({ 
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }, 100);
-        } else {
-            setError(result.message || 'Failed to prepare download link.');
+        // Fetch the video as a blob
+        const response = await fetch(videoData.videoUrl);
+        
+        if (!response.ok) {
+            throw new Error('Failed to fetch video');
         }
+        
+        const blob = await response.blob();
+        
+        // Create a blob URL and trigger download
+        const blobUrl = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = videoData.filename || 'instagram-video.mp4';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Clean up the blob URL
+        window.URL.revokeObjectURL(blobUrl);
+
+        // Show promo section after download is initiated
+        setShowPromo(true);
+        setTimeout(() => {
+            promoRef.current?.scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }, 100);
     } catch (err) {
         setError('An error occurred during download. Please try again.');
         console.error('Download error:', err);
@@ -199,12 +206,27 @@ const Reels = () => {
 
                 {/* Video Info Card */}
                 <div className="flex flex-col items-center gap-6 lg:flex-row">
-                  <div className="relative flex items-center justify-center w-full lg:w-[60%] h-full bg-gray-400 rounded-xl">
-                    <img 
-                      src={videoData.thumbnailUrl}
-                      alt={videoData.caption ? videoData.caption.substring(0, 30) : 'Video thumbnail'}
-                      className="object-cover w-[200px] max-w-sm h-[270px] rounded-2xl"
-                    />
+                  <div className="relative flex items-center justify-center w-full lg:w-[60%] h-full bg-gray-400 rounded-xl overflow-hidden">
+                    {videoData.thumbnailUrl && videoData.thumbnailUrl.includes('.mp4') ? (
+                      <video 
+                        src={videoData.thumbnailUrl}
+                        controls
+                        className="object-cover w-[200px] max-w-sm h-[270px] rounded-2xl"
+                        poster="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"
+                      >
+                        Your browser does not support the video tag.
+                      </video>
+                    ) : (
+                      <div className="flex flex-col items-center justify-center w-[200px] h-[270px] bg-gradient-to-br from-purple-400 to-pink-400 rounded-2xl">
+                        <img 
+                          src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png" 
+                          alt="Instagram Reel"
+                          className="w-16 h-16 mb-2"
+                        />
+                        <p className="text-white text-sm font-semibold text-center">Instagram Reel</p>
+                        <p className="text-white text-xs text-center mt-1">Ready to Download</p>
+                      </div>
+                    )}
                     <button
                       onClick={resetToInput}
                       className="absolute flex items-center justify-center h-9 w-9 rounded-xl top-2 right-2 bg-white/80 hover:bg-white"
