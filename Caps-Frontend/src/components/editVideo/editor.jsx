@@ -5,7 +5,7 @@ import videoIcon from "../../assets/video/video-icon.png";
 import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
 import LoginFooter from "../auth/LoginFooter";
-import { Close } from "@mui/icons-material";
+import { Close, RawOnSharp } from "@mui/icons-material";
 import foldericon from "../../assets/icon/folderImage.png";
 import iIcon from "../../assets/icon/iIcon.png";
 import { FaClosedCaptioning } from "react-icons/fa";
@@ -1560,6 +1560,7 @@ const Editor = ({
                   inputVideo={inputVideo}
                   isPlaying={isPlaying}
                   raw={raw}
+                  transcriptions={transcriptions}
                 />
                 </FrameProvider>
                 {!isMobile && <ThumbSlide/>}

@@ -14,6 +14,7 @@ function CaptionTrack({
   onCaptionClick,
   setCurrentTime,
   raw,
+  transcriptions
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -91,7 +92,7 @@ function CaptionTrack({
             onClick={() => onCaptionClick && onCaptionClick(item.start)}
           >
             <div className="py-[2px] text-[11px] text-black truncate text-center dark:text-[#FFFFFFB2]/70">
-              {item.word}
+              {transcriptions[index].value}
             </div>
           </div>
         ))}
