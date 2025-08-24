@@ -186,7 +186,7 @@ const UploadSimple = () => {
   );
 
   return (
-    <div className="md:mb-44">
+    <div className="md:mb-44 ">
       <TopRightNotification isVisible={showBottomSheet} />
       {showUploadError && renderUploadErrorPopup()}
       <UploadUi

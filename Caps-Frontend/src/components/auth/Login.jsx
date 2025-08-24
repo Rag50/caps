@@ -256,7 +256,7 @@ export default function Login({ type, api }) {
                 {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
                 <button
                   onClick={handleEmailLogin}
-                  className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${
+                  className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white dark:bg-white dark:text-black font-bold px-8 sm:px-12 py-3 duration-300 ${
                     isLoading
                       ? "opacity-50 pointer-events-none"
                       : "hover:opacity-80"

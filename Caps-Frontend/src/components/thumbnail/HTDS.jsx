@@ -1,6 +1,8 @@
 import React from 'react'
+import { useTheme } from '../../context/ThemeContext';
 
 const HTDS = () => {
+    const { theme } = useTheme();
     const steps = [
         {
             id: 1,
@@ -20,7 +22,7 @@ const HTDS = () => {
     ];
 
     return (
-        <div className="py-5 bg-[#F5F5F5] dark:bg-[#0D0D0D]">
+        <div className="py-5 bg-[#F5F5F5] dark:bg-black">
             <div className="max-w-6xl px-4 mx-auto">
                 <div className="mb-12 text-center">
                     <h2
@@ -55,14 +57,13 @@ const HTDS = () => {
                                 key={step.id}
                                 className="flex-1 p-6 shadow-xl rounded-3xl bg-opacity-60 backdrop-blur-xl dark:shadow-none"
                                 style={{
-                                    background:
-                                        'linear-gradient(123.98deg, #FFF5FF 4.25%, #E8F4FF 49.4%, #FFE7E9 100.03%)',
+                                    background: theme==='dark' ? '#262729' :  'linear-gradient(123.98deg, #FFF5FF 4.25%, #E8F4FF 49.4%, #FFE7E9 100.03%)',
                                 }}
                             >
-                                <h2 className="mb-4 text-3xl font-black text-black dark:text-black">
+                                <h2 className="mb-4 text-3xl font-black text-black dark:text-white">
                                     {step.id}
                                 </h2>
-                                <h3 className="mb-6 text-lg font-black text-black dark:text-gray-400">
+                                <h3 className="mb-6 text-lg font-black text-black dark:text-white">
                                     {step.text}
                                 </h3>
                                 <img

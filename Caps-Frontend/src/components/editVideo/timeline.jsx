@@ -12,6 +12,7 @@ const Timeline = ({
   inputVideo,
   isPlaying,
   raw,
+  transcriptions,
 }) => {
   const timelineRef = useRef(null);
   const containerRef = useRef(null);
@@ -114,6 +115,7 @@ const Timeline = ({
             pixelsPerSecond={pixelsPerSecond}
             onCaptionClick={setCurrentTime}
             raw={raw}
+            transcriptions={transcriptions}
           />
           <FramePreviews
             videoSrc={inputVideo}

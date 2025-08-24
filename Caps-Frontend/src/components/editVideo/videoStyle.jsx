@@ -66,7 +66,7 @@ const VideoStyleComponent = ({
   return (
     <div className="flex flex-col gap-4 ">
       <div className="flex flex-col gap-2">
-        <div className="text-black ">Select caption style</div>
+        <div className="text-black dark:text-white">Select caption style</div>
 
         <div className="flex flex-wrap justify-between grid-cols-2 gap-3 md:grid-cols-3">
           {fonts.map((font, index) => (

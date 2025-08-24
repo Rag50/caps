@@ -27,7 +27,7 @@ const SidebarMenu = ({
         open ? 'visible' : '-translate-x-[50rem] invisible'
       } flex flex-col gap-7 h-screen w-[80%] z-50 bg-transperant dark:bg-[#29292B] dark:border-[#29292B] p-5 pl-7 sm:pl-15`}
     >
-      <div className="flex justify-between items-center text-black">
+      <div className="flex items-center justify-between text-black">
         <Link href="/">
           <Image
             width={150}
@@ -36,7 +36,7 @@ const SidebarMenu = ({
             alt="Logo"
           />
         </Link>
-        <button onClick={() => setOpen(false)} className="bg-tertiary rounded">
+        <button onClick={() => setOpen(false)} className="rounded bg-tertiary">
           <RxCross1
             className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white dark:bg-[#FFFFFF0F] dark:border dark:border-[#29292B] rounded-lg"
             style={{
@@ -60,9 +60,9 @@ const SidebarMenu = ({
         )}
       </div>
       {loggedIn && (
-        <div className="h-full flex flex-col justify-end items-center py-4">
+        <div className="flex flex-col items-center justify-end h-full py-4">
           <div className="text-stone-800 dark:text-[#EDEDED]">
-            <span className="font-semibold mr-2">{userVideoMins}</span>
+            <span className="mr-2 font-semibold">{userVideoMins}</span>
             <span className="text-stone-600 dark:text-[#EDEDED]">mins remaining</span>
           </div>
           <div className="w-[200px] bg-gray-200 rounded-full h-2 mt-2">
@@ -79,10 +79,10 @@ const SidebarMenu = ({
                   height={25}
                   src={userData.image}
                   alt="User"
-                  className="rounded-full object-cover"
+                  className="object-cover rounded-full"
                 />
               ) : (
-                <div className="font-semibold py-1 px-2 text-white rounded-full bg-gray-800">
+                <div className="px-2 py-1 font-semibold text-white bg-gray-800 rounded-full">
                   <h1>C</h1>
                 </div>
               )}
@@ -97,7 +97,7 @@ const SidebarMenu = ({
               className="flex items-center gap-1 cursor-pointer"
               onClick={handleLogout}
             >
-              <p className="text-stone-700 dark:text-white font-medium">Logout</p>
+              <p className="font-medium text-stone-700 dark:text-white">Logout</p>
               <Image
                 src={logoutArrow}
                 alt="Logout"

@@ -31,7 +31,7 @@ const SizeLimit = () => {
           Get CapsAI Premium
         </Link>
         <Link
-          className="dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] text-black font-black dark:text-white py-2 px-4 w-full block rounded-full text-base transition duration-300"
+          className="dark:bg-[#FFFFFF08] dark:mt-4 dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] text-black font-black dark:text-white py-2 px-4 w-full block rounded-full text-base transition duration-300"
           href={"onboarding/projects"}
         >
           Upload Another Video

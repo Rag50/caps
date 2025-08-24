@@ -1,10 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import {useTheme} from "../../context/ThemeContext";
+
 
 const ThumbSlide = () => {
   const [showThumb, setShowThumb] = useState(true);
   const [showText, setShowText] = useState(true);
+  const { theme } = useTheme();
+
 
   useEffect(() => {
     const thumbTimer = setTimeout(() => setShowThumb(false), 4000);
@@ -25,11 +29,12 @@ const ThumbSlide = () => {
     flexDirection: "column",
     alignItems: "center",
     zIndex: 9999,
+    marginBottom:"5px",
   };
 
   const textStyle = {
     fontSize: "16px",
-    color: "black",
+    color: theme === "dark" ? "white" : "black",
     fontWeight: "bold",
     textAlign: "center",
     whiteSpace: "nowrap",

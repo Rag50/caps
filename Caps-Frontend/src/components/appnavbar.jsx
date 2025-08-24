@@ -61,7 +61,7 @@ const AppNavBar = () => {
             onMouseEnter={handleClickLogoutBtn}
             onMouseLeave={handleMouseLeave}
           >
-            <div className="flex items-center border rounded-[24px] p-[6px]">
+            <div className="flex items-center border rounded-[24px] p-[6px] ">
               {userData ? (
                 <div className="px-1">
                   <Image

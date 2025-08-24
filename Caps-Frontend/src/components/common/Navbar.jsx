@@ -110,7 +110,7 @@ export default function Navbar() {
 
   return (
     <div
-      className={`w-full dark:bg-black bg-white`}
+      className={`w-full bg-white dark:bg-black`}
     >
       <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
@@ -166,10 +166,10 @@ export default function Navbar() {
               <>
                 <div className="flex items-center justify-center gap-5">
                   <div
-                    className= {`flex items-center gap-2 border p-2 ${isHomePage ? "bg-black text-white" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
+                    className= {`flex items-center gap-2 border p-2 ${isHomePage ? "text-white bg-black" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
                     onClick={() => router.push("/workspace/projects")}
                   >
-                    <div className="flex items-center ">
+                    <div className="flex items-center">
                       {userData ? (
                         <div className="px-1">
                           <Image
@@ -204,7 +204,7 @@ export default function Navbar() {
 
                     {!isHomePage && (
                       <IoIosArrowDown
-                        className=" text-stone-600"
+                        className="text-stone-600"
                         onClick={handleClickLogoutBtn}
                       />
                     )}
@@ -306,7 +306,7 @@ export default function Navbar() {
                 </div>
               </>
             )}
-            {/* <ThemeToggle/> */}
+            <ThemeToggle/>
           </div>
         </>
         <div

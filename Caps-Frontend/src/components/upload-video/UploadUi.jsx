@@ -208,7 +208,7 @@ const checkLimit = (event) => {
   return (
     <>
       
-      
+
       {getPremium && (<GetPremium/>)}
       
       {isLimitExceeded && (<LimitExceeded/> )}
@@ -218,7 +218,7 @@ const checkLimit = (event) => {
       {showFreeSizePopup && (<SizeLimit/>)}
 
       
-      <div className="py-5 sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px] md:mt-16">
+      <div className="py-5 sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px] md:mt-16 pb-[420px] md:py-15">
         {showVideo ? (
           <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0 ">
             <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729]  w-full rounded-[10px]">
@@ -354,29 +354,37 @@ const checkLimit = (event) => {
                   onClick={() => handleOptionSubtitleLength(item)}
                   className={`rounded-[10px] justify-evenly py-2 items-start w-full text-center ${
                     item === styleoption
-                      ? "bg-white text-[#007BFF] font-bold dark:bg-black dark:text-white"
-                      : "font-medium  px-8 "
+                      ? "bg-white text-white font-bold dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                      : "font-medium "
                   }`}
                 >
                   {item}
                 </div>
               ))}
             </div>
-            <Button
-              name={"Proceed"}
+            <button
               onClick={onProceedClick}
-              wfull={true}
-              buttonColor={
-                theme === "dark"
-                  ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                  : "bg-black"
-              }
-            />
+              className={`
+                w-full 
+                py-3 
+                px-5
+                rounded-3xl 
+                transition-colors 
+                duration-300
+                font-black
+                ${theme === 'dark' 
+                    ? 'bg-white text-black hover:bg-gray-200' 
+                    : 'bg-black text-white hover:bg-gray-700'
+                }
+              `}
+            >
+              Proceed
+            </button>
             {!showUploadError && showProgressDialog && (<Loader isCounting={isCounting} count={count}/>)}
           </div>
         ) : (
           <>
-            <div className="px-3 space-y-3 text-center ">
+            <div className="px-3 space-y-3 text-center">
               <h1
                 className="text-3xl font-semibold"
                 style={{ fontFamily: "Anton, sans-serif" }}
@@ -390,7 +398,7 @@ const checkLimit = (event) => {
               </p>
             </div>
 
-            <div className="mt-1.5 w-full px-3">
+            <div className="mt-1.5 w-full px-3 dark:bg-black pb-[270px] md:pb-0">
             {/* Hidden input for file upload */}
             <input
               type="file"
@@ -437,8 +445,8 @@ const checkLimit = (event) => {
                   Drag and drop video or{" "}
                   <span className="text-blue-600 font-[900]">browse</span>
                 </p>
-                <p className="px-8 mb-4 text-gray-500">
-                  Accepted formats: MP4 and MOV, with a 9:16, <br /> 16:9 & 1:1 aspect ratio supported only
+                <p className="mb-4 text-gray-500 md:px-8">
+                  Accepted formats: MP4 and MOV, with a 9:16, <br className="hidden md:block" /> 16:9 & 1:1 aspect ratio supported only
                 </p>
                 <div
                   className="mt-4 md:mt-2 dark:bg-[#1C1D1F]"

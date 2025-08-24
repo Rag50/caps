@@ -302,12 +302,12 @@ const Project = ({}) => {
       <div>
         <h2 className="mb-2 text-xl font-semibold text-left">Latest Edits</h2>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black">
+        <div className="grid grid-cols-2 gap-7 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black">
           {showSkeleton ? (
             renderSkeletons(5)
           ) : videos.length === 0 ? (
             <div className="w-[165px] h-[169px]">
-              <div className="w-full h-full rounded-lg" />
+              <div className="w-full h-full rounded-lg " />
             </div>
           ) : (
             renderVideos(videos)
@@ -408,7 +408,7 @@ const Project = ({}) => {
                     Add subtitle in few seconds of time
                   </div>
                 </div>
-                <div className="flex flex-col items-end justify-end h-full ">
+                <div className="flex flex-col items-end justify-end h-full">
                   <Image
                     src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Cluster 2.png"
                     alt="generate-subtitle"
@@ -430,7 +430,7 @@ const Project = ({}) => {
                     Extract highlights from a longer video
                   </div>
                 </div>
-                <div className="flex flex-col items-end justify-end h-full ">
+                <div className="flex flex-col items-end justify-end h-full">
                   <Image
                     src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
                     alt="generate-subtitle"

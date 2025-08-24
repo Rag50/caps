@@ -75,7 +75,7 @@ const AppSideBar = () => {
     ${theme === "dark" ? "bg-[#27272A]" : "bg-custom-light-gradient"}`}
     >
       {hideBar ? (
-        <div className="flex flex-col items-center justify-between h-full space-y-3 text-center">
+        <div className="flex flex-col justify-between items-center space-y-3 h-full text-center">
           <div className="flex flex-col space-y-1">
             <h1
               className="text-[16px] dark:text-black"
@@ -125,7 +125,7 @@ const AppSideBar = () => {
           `}</style>
         </div>
       ) : (
-        <div className="flex flex-col items-start justify-center h-full gap-4">
+        <div className="flex flex-col gap-4 justify-center items-start h-full">
           {userData && (
             <div
               className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full dark:bg-black ${
@@ -170,13 +170,13 @@ const AppSideBar = () => {
 
   const renderUserTypeInfo = () =>
     userData?.usertype === "free" ? (
-      <div className="bg-[#FFFFFF] p-3 flex gap-2 items-center justify-center w-full rounded-lg">
+      <div className="bg-[#FFFFFF] p-3 flex gap-2 items-center justify-center w-full rounded-lg dark:bg-black overflow-hidden">
         <Image
           src={timeIcon}
-          className="w-[20px] h-[20px] mt-2"
+          className="w-[20px] h-[20px] mt-2 flex-shrink-0"
           alt="Info Icon"
         />
-        <span className="text-[#007BFF] dark:text-white  font-semibold text-[14px]">
+        <span className="text-[#007BFF] dark:text-white  font-semibold text-[14px] break-words text-center">
           Never run out of mins, switch to{" "}
         <Link href="/workspace/pricing" className="font-bold underline text-[#007BFF]">Premium</Link>
         </span>
@@ -196,7 +196,7 @@ const AppSideBar = () => {
     <div className="hidden md:block">
       <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-black dark:border-[#29292B] justify-between p-5 pl-7 sm:pl-15">
         <div>
-          <div className="flex items-center justify-between text-black dark:text-white">
+          <div className="flex justify-between items-center text-black dark:text-white">
             <Link href="/">
               <Image
                 width={120}

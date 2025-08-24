@@ -9,9 +9,9 @@ const BottomAppBar = ({
   theme,
 }) => {
   return (
-    <div className="fixed  flex flex-col md:hidden bottom-0 left-0 right-0">
+    <div className="fixed bottom-0 left-0 right-0 flex flex-col md:hidden">
       {/* Gradient */}
-      <div className="h-20 fixed bottom-0 left-0 w-full -z-10">
+      <div className="fixed bottom-0 left-0 w-full h-20 -z-10">
         <div
           style={{
             opacity: "32%",

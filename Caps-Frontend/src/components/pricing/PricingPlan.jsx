@@ -18,7 +18,7 @@ import {
   orderBy,
   updateDoc,
 } from "firebase/firestore";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
 import { components } from "react-select";
@@ -41,7 +41,7 @@ const CustomOption = ({ data, innerRef, innerProps }) => (
   <div
     ref={innerRef}
     {...innerProps}
-    className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100"
+    className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100 dark:text-black"
   >
     <img
       src={data.image}
@@ -410,7 +410,7 @@ const PricingPlan = ({ plandata }) => {
                   <p className="mt-2 text-white text-md">
                     You're all set! Dive into a seamless Capsai
                   </p>
-                  <p className="text-white text-md ">
+                  <p className="text-white text-md">
                     experience and watch your content shine
                   </p>
                   <p className="text-white text-md">
@@ -427,10 +427,9 @@ const PricingPlan = ({ plandata }) => {
                 </div>
         </div>
       )}
-
       {paymentFailure && (
         <div className="fixed top-0 left-0 z-50 flex items-center justify-center w-full h-full bg-black bg-opacity-50">
-          <div className="p-6 text-center bg-white rounded-lg shadow-lg">
+          <div className="p-6 text-center bg-white rounded-lg shadow-lg dark:bg-black dark:border dark:border-gray-600">
             <h2 className="text-2xl font-bold text-red-600">Payment Failed!</h2>
             <p>There was an error processing your payment. Please try again.</p>
             <button
@@ -443,13 +442,13 @@ const PricingPlan = ({ plandata }) => {
         </div>
       )}
       <div
-        className={`border-2 md:mt-0 mt-6 border-[#F0F0F0]
+        className={`border-2 md:mt-0 mt-6 border-[#F0F0F0] dark:border-gray-700
             rounded-[14px] px-[3px] py-[2px] flex relative `}
       >
         <div className="rounded-[13px] py-6 px-7 bg-white dark:bg-[#1A191D] flex flex-col gap-5">
           <div className="flex flex-col gap-[17px]">
             <div className="flex flex-col gap-3">
-              <div className="flex flex-col gap-5 ">
+              <div className="flex flex-col gap-5">
                 <div className="flex items-center justify-between">
                   <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
                     {currentPlan.plan}
@@ -466,12 +465,13 @@ const PricingPlan = ({ plandata }) => {
                     onChange={handleChange}
                   />
                 </div>
-                <div className="flex flex-col text-[#6B6B6B] dark:text-white">
+                <div className="flex flex-col text-[#6B6B6B] ">
                   <span className="font-semibold text-[16px]">
                     {selectedCountry === "INR" ? "Rs" : "$"} {" "}
                     <span className="text-3xl font-extrabold text-black dark:text-white">
                       {getCurrentPrice()}
                     </span>
+                      <span className="text-sm font-extralight">/ One Time</span>
                   </span>
                 </div>
               </div>
@@ -485,7 +485,7 @@ const PricingPlan = ({ plandata }) => {
               />
               <div className=" flex gap-5 -mt-[13px]  justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
                 <div>min {minMaxPrices.min}</div>
-                <div className="text-center ">
+                <div className="text-center">
                   max {minMaxPrices.max}
                 </div>
               </div>
@@ -526,7 +526,7 @@ const PricingPlan = ({ plandata }) => {
                   style={{
                     background:
                       index === 0 && theme === "dark"
-                        ? "#29292B"
+                        ? "#27272A"
                         : index === 0
                           ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
                           : "",
@@ -563,7 +563,7 @@ const PricingPlan = ({ plandata }) => {
                               /\d+/.test(part) ? (
                                 <span
                                   key={idx}
-                                  className="text-lg font-semibold "
+                                  className="text-lg font-semibold"
                                 >
                                   {part}
                                 </span>
@@ -587,7 +587,7 @@ const PricingPlan = ({ plandata }) => {
         </div>
       </div>
 
-      <div className="absolute left-0 right-0 items-center justify-center hidden w-full md:flex -top-3">
+      <div className="absolute left-0 right-0 items-center justify-center hidden w-full -top-3 md:flex">
         <div className=" rounded-full w-fit text-center px-6 py-1 bg-[#FFEBE8] font-bold text-sm ">
           <div className="bg-gradient-to-r from-[#D100D5] via-[#FF9820] to-[#FF371E]  bg-clip-text text-transparent">
             {currentPlan.Creator}

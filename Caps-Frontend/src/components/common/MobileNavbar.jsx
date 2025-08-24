@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { RxCross1 } from "./Icons";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import iIcon from "../../assets/icon/iIcon.png";
 import timeIcon from "../../assets/Vector.png";
 import arrow from "../../assets/icon/logoutArrow.png";
@@ -142,7 +142,9 @@ const MobileNavbar = ({
           className="w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
           style={{
             background:
-              "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
+              theme === "dark"
+              ? "black" // 🌑 dark mode bg
+              : "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
           }}
         >
           <div className="flex flex-col items-start justify-center h-full gap-4">
@@ -150,8 +152,8 @@ const MobileNavbar = ({
               <div
                 className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
                   userData.usertype === "free"
-                    ? "text-[#3FB81B] bg-[#E8FFE7]"
-                    : "bg-[#FFFFFF] text-[#A043E4]"
+                    ? "text-[#3FB81B] bg-[#E8FFE7] dark:bg-gray-700"
+                    : "bg-[#FFFFFF] text-[#A043E4] dark:bg-gray-900"
                 }`}
               >
                 {userData.usertype === "free" ? "Free" : "Premium"}
@@ -200,7 +202,7 @@ const MobileNavbar = ({
                 </span>
               </div>
             ) : (
-              <div className="bg-[#FFFFFF] p-3 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
+              <div className="bg-[#FFFFFF] dark:bg-gray-900 p-3 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
                 <Image
                   src={timeIcon}
                   className="w-[20px] h-[20px] mt-1"
