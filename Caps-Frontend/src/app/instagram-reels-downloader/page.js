@@ -33,7 +33,7 @@ export const metadata = {
     siteName: "CapsAI",
     images: [
       {
-        url: "https://capsaistore.blob.core.windows.net/capsaiassets/i4.png", // Ensure this is a 1200x630px image
+        url: "https://capsaistore.blob.core.windows.net/capsaiassets/i4.png", 
         width: 1200,
         height: 630,
         alt: "A logo for the Instagram reels Downloader tool",
@@ -212,12 +212,7 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"/>
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/pop1.png"/>
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/pop2.png"/>
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/i1.png"/>
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/i2.png"/>
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/i3.png"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net"/>
       <link rel="preconnect" href="https://caps-85254.firebaseapp.com"/>
       <Reels />
     </>
