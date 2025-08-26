@@ -68,7 +68,7 @@ export default function Home() {
       />
 
       <div className="dark:bg-black">
-        <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 bg-center bg-no-repeat bg-cover rounded-3xl h-[393px] md:h-[781px] bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/bgmobile.png')] md:bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/Bg%20for%20the%20main%20Banner%20(3).png')]">
+        <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 bg-center bg-no-repeat bg-cover rounded-3xl h-[393px] md:h-[781px] bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/bgmobile1.webp')] md:bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/Bg for the main Banner (3)1.webp')]">
           <div className="w-full h-full">
             <div className="relative">
               <Hero />
