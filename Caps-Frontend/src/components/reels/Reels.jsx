@@ -447,7 +447,7 @@ class InstagramDownloaderCore {
   };
   
 
-  const handleDownload = async () => {
+  const handleVideoDownload = async () => {
     if (!videoData || !videoData.videoUrl) {
         setError('Video data is missing. Please try getting the reel again.');
         return;
@@ -636,7 +636,7 @@ class InstagramDownloaderCore {
                     </div>
 
                     <button 
-                      onClick={handleDownload}
+                      onClick={handleVideoDownload}
                       disabled={isDownloading}
                       className="flex items-center justify-center w-full py-3 text-lg font-semibold text-white bg-black rounded-xl hover:bg-gray-800 disabled:bg-gray-500 dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                     >
