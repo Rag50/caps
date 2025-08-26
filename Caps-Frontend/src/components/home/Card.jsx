@@ -16,7 +16,7 @@ export default function Card() {
             {/* Image centered horizontally, no top margin */}
             <div className="flex justify-center mt-0 mb-4">
               <Image
-                src="https://capsaistore.blob.core.windows.net/capsaiassets/frame.png"
+                src="https://capsaistore.blob.core.windows.net/capsaiassets/frame1.webp"
                 alt="Card 1"
                 width={386}
                 height={433}
