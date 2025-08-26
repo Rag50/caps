@@ -9,6 +9,7 @@ import HTDS from './HTDS'
 import Header from './Header'
 import POP from './POP'
 import { HashLoader } from 'react-spinners';
+import GoogleAd from "@/components/ads/GoogleAds";
 
 
 const YtShorts = () => {
@@ -281,7 +282,7 @@ const YtShorts = () => {
 
         {showPromo && (<POP/>)}
       </div>
-      
+      <GoogleAd adSlot="7443245201" />
       <HTDS/>
       <FAQ/>
       <Footer/>
