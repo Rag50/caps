@@ -125,6 +125,8 @@ const jsonLd = {
 const Page = () => {
   return (
     <>
+
+
       {/* Add JSON-LD to the page */}
       <script
         type="application/ld+json"
@@ -133,6 +135,7 @@ const Page = () => {
       <link rel="preconnect" href="https://capsaistore.blob.core.windows.net"/>
       <link rel="preconnect" href="https://caps-85254.firebaseapp.com"/>
       <YtShorts />
+
     </>
   );
 };
