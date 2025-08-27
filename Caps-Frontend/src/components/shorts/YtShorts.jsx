@@ -282,7 +282,7 @@ const YtShorts = () => {
 
         {showPromo && (<POP/>)}
       </div>
-      <GoogleAd adSlot="7443245201" />
+      {/* <GoogleAd adSlot="7443245201" /> */}
       <HTDS/>
       <FAQ/>
       <Footer/>
