@@ -17,6 +17,7 @@ import {
   deleteDoc,
 } from "firebase/firestore";
 import { getAuth, signOut } from "firebase/auth";
+import { signOut as nextAuthSignOut } from "next-auth/react";
 import { useTheme } from "next-themes";
 import toast from "react-hot-toast";
 import Button from "../common/Button";
@@ -138,8 +139,24 @@ export default function ProjectContainer() {
     setAnchor(null); // Reset the anchor element
   }, []);
   
-  const handleLogout = useCallback(() => {
-    signOut(auth);
+  const handleLogout = useCallback(async () => {
+    try {
+      // Sign out from both Firebase and NextAuth simultaneously
+      await Promise.all([
+        signOut(auth),
+        nextAuthSignOut({ redirect: false })
+      ]);
+      
+      // Clear any session storage
+      sessionStorage.removeItem("redirected");
+      
+      // Force redirect to home page
+      window.location.href = "/";
+    } catch (error) {
+      console.error("Logout error:", error);
+      // Fallback: still redirect even if there's an error
+      window.location.href = "/";
+    }
   }, []);
 
   const hadleEditvideo = useCallback(async (videoId) => {
