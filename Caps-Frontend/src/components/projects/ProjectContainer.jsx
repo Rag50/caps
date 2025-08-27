@@ -321,7 +321,7 @@ export default function ProjectContainer() {
     <div className="hidden md:block">
       <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-between p-5 pl-7 sm:pl-15">
         <div className="">
-          <div className="flex items-center justify-between text-black">
+          <div className="flex justify-between items-center text-black">
             <Link href="/" className="">
               <Image
                 width={120}
@@ -367,7 +367,7 @@ export default function ProjectContainer() {
           "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
       }}
     >
-      <div className="flex flex-col items-start justify-center h-full gap-4">
+      <div className="flex flex-col gap-4 justify-center items-start h-full">
         {userData && (
           <div
             className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
@@ -439,7 +439,7 @@ export default function ProjectContainer() {
 
   const renderHeader = () => (
     <div className="hidden w-full md:block">
-      <div className="flex flex-row justify-between w-full py-4 bg-white px-11 item-center">
+      <div className="flex flex-row justify-between px-11 py-4 w-full bg-white item-center">
         <h1 className="text-[20px] font-[#000000] text-center item-center p-1">
           Hello {userData ? userData.name : "User"}👋🏼,
         </h1>
@@ -487,7 +487,7 @@ export default function ProjectContainer() {
             </div> */}
               <Link
                 href="/"
-                className="flex justify-center gap-3 p-3 border rounded-full item-center border-stone-300 text-stone-700 dark:text-stone-400"
+                className="flex gap-3 justify-center p-3 rounded-full border item-center border-stone-300 text-stone-700 dark:text-stone-400"
                 onClick={handleLogout}
               >
                 <p>Logout</p>
@@ -503,8 +503,7 @@ export default function ProjectContainer() {
   const renderDragDropArea = () => (
     <div
       className={`hidden md:block bg-white rounded-3xl border-2 border-dotted border-gray-300 w-full items-center mb-8 ${
-        isDragging ? "border-blue bg-blue-50" : ""
-      }`}
+        isDragging ? "bg-blue-50 border-blue" : ""}`}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
@@ -513,7 +512,7 @@ export default function ProjectContainer() {
       <div className="flex flex-col items-center py-4 text-center">
         <div className="flex mt-4 font-semibold leading-6 text-gray-800 dark:text-white">
           <label htmlFor="video-upload">
-            <div className="flex items-center justify-center">
+            <div className="flex justify-center items-center">
               <Image
                 src={theme === "dark" ? videoIconDark : videoIcon}
                 className="w-8 h-8"
@@ -535,8 +534,8 @@ export default function ProjectContainer() {
 
   const renderSearchBar = () => (
     <div className="flex justify-between items-center min-w-[280px] w-full">
-      <div className="flex items-center justify-between w-full gap-2 sm:justify-between">
-        <div className="flex w-full gap-2">
+      <div className="flex gap-2 justify-between items-center w-full sm:justify-between">
+        <div className="flex gap-2 w-full">
           <input
             className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 py-2 px-6 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
             placeholder="Search by name"
@@ -559,7 +558,7 @@ export default function ProjectContainer() {
             }
           >
             <Image
-              className="w-10 h-full p-1 md:w-8"
+              className="p-1 w-10 h-full md:w-8"
               src={serachIcon}
               alt="search"
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
@@ -574,7 +573,7 @@ export default function ProjectContainer() {
             }
           >
             <Image
-              className="w-10 h-full p-1 md:w-8"
+              className="p-1 w-10 h-full md:w-8"
               src={filterIcons}
               alt="filter"
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
@@ -619,10 +618,10 @@ export default function ProjectContainer() {
   );
 
   const renderVideoGrid = () => (
-    <div className="w-full space-y-8">
+    <div className="space-y-8 w-full">
       <div>
         <h2 className="mb-4 text-xl font-semibold text-left">Latest Edits</h2>
-        <div className="grid h-full grid-cols-2 gap-4 md:grid-cols-5 md:gap-12">
+        <div className="grid grid-cols-2 gap-4 h-full md:grid-cols-5 md:gap-12">
           {showSkeleton ? renderSkeletons(5) : renderVideos(videos)}
         </div>
       </div>
@@ -675,7 +674,7 @@ export default function ProjectContainer() {
           }}
         />
       </div>
-      <div className="fixed bottom-0 left-0 right-0 flex items-center justify-around py-4 bg-white md:hidden dark:bg-black h-17">
+      <div className="flex fixed right-0 bottom-0 left-0 justify-around items-center py-4 bg-white md:hidden dark:bg-black h-17">
         <Link className="w-fit h-fit" href="/upload-video">
           <div
             className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
@@ -717,7 +716,7 @@ export default function ProjectContainer() {
     <div className="flex flex-row md:items-start md:justify-start justify-center md:bg-[#F7F7F7]">
       {renderSidebar()}
       <div className="bg-[#F0F0F0] p-[1px] h-[100vh]" />
-      <div className="flex flex-col items-center w-full h-full p-2 md:items-start md:justify-start md:p-0">
+      <div className="flex flex-col items-center p-2 w-full h-full md:items-start md:justify-start md:p-0">
         {renderHeader()}
         <div className="hidden md:flex bg-[#F0F0F0] p-[1px] w-full" />
         <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-11 mt-[16px] md:mt-0 md:px-11">
