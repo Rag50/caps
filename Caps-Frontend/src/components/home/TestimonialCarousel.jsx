@@ -1,147 +1,122 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "@mui/icons-material";
+import React, { useState, useRef } from "react";
+// Using inline SVGs for icons to remove dependency on @mui/icons-material
+// This makes the component more self-contained.
+
+// SVG for ChevronLeft
+const ChevronLeft = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+  </svg>
+);
+
+// SVG for ChevronRight
+const ChevronRight = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
+    <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+  </svg>
+);
+
 
 const imageTestimonials = [
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial1.png",
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial2.png",
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial3.png",
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial4.png",
+  "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial1.png",
+  "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial2.png",
 ];
 
 export default function TestimonialCarousel() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
+  // Create a ref for the scrollable container
+  const scrollContainerRef = useRef(null);
 
-  const minSwipeDistance = 50;
-
-  const next = () => {
-    setCurrentIndex((prev) => (prev + 1) % imageTestimonials.length);
+  // Function to scroll to the left
+  const scrollLeft = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: -350, behavior: 'smooth' });
+    }
   };
 
-  const prev = () => {
-    setCurrentIndex((prev) => (prev - 1 + imageTestimonials.length) % imageTestimonials.length);
-  };
-
-  const onTouchStart = (e) => {
-    setTouchEnd(null); // reset on touch start
-    setTouchStart(e.targetTouches[0].clientX);
-  };
-
-  const onTouchMove = (e) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    const distance = touchStart - touchEnd;
-    if (distance > minSwipeDistance) next(); // swipe left
-    if (distance < -minSwipeDistance) prev(); // swipe right
+  // Function to scroll to the right
+  const scrollRight = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: 350, behavior: 'smooth' });
+    }
   };
 
   return (
     <div
-      className="relative flex flex-col items-center justify-center mx-auto mb-12 md:mb-48 space-y-2 w-[97%] md:w-[90%] md:space-y-6"
-      onTouchStart={onTouchStart}
-      onTouchMove={onTouchMove}
-      onTouchEnd={onTouchEnd}
+      className="flex relative flex-col justify-center items-center py-8 pl-4 w-full font-sans bg-white dark:bg-black md:py-24"
     >
-      {/* Heading 1 */}
-      <h1
-        className="text-[69px] md:text-[230px] font-black text-center text-black/5 dark:text-white/15 md:py-[105px] md:mt-[80px] mt-[40px] leading-[.9] md:leading-[0] tracking-[-0.02em] md:tracking-[0]"
-        style={{ fontFamily: "Anton, sans-serif" }}
-      >
-        KIND WORDS BY
-      </h1>
-
-      {/* Heading 2 */}
-      <h1
-        className="text-[132px] md:text-[240px] font-black text-center text-black/5 dark:text-white/15 md:py-[125px] tracking-wider md:tracking-wide leading-[1] md:leading-[0]"
-        style={{ fontFamily: "Anton, sans-serif" }}
-      >
-        <span className="block md:inline" style={{ fontFamily: "Anton, sans-serif" }}>CAPSAI</span>
-        <span className="block md:inline" style={{ fontFamily: "Anton, sans-serif" }}>USERS!</span>
-
-      </h1>
-
-      {/* Testimonial Image */}
-      <div className="absolute flex justify-center w-[75%] md:w-full max-w-4xl mx-auto top-[20%] md:top-[35%]">
-        <Image
-          src={imageTestimonials[currentIndex]}
-          alt={`Testimonial`}
-          width={387}
-          height={498}
-          className="object-contain"
-        />
+      {/* Main container for the carousel */}
+      <div className="relative w-[88%] mx-auto">
+        {/* Carousel viewport with overflow hidden */}
+        <div className="overflow-hidden relative">
+            {/* Inner container that is now scrollable */}
+            <div
+                ref={scrollContainerRef}
+                className="flex overflow-x-auto items-center space-x-8 scroll-smooth scrollbar-hide"
+            >
+                {/* Mapping through the images to create slides */}
+                {imageTestimonials.map((src, index) => (
+                    <div key={index} className="flex-shrink-0">
+                         <img
+                            src={src}
+                            alt={`Testimonial card ${index + 1}`}
+                            className="object-contain w-auto h-auto max-w-[80vw] md:max-w-sm rounded-lg"
+                        />
+                    </div>
+                ))}
+            </div>
+        </div>
       </div>
 
-      {/* Heart Emoji */}
-      <div className="absolute top-[60px] md:top-[7%] right-[25px] md:right-[200px] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px]">
-        <Image
+      {/* Heart Emoji - positioned relative to the main container */}
+      <div className="absolute top-[8%] right-[5%] md:top-[15%] md:right-[15%] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none">
+        <img
           src="https://capsaistore.blob.core.windows.net/capsaiassets/heart.png"
-          alt="Heart"
-          width={130}
-          height={130}
-          className="object-contain"
+          alt="Heart Emoji"
+          className="object-contain w-full h-full"
         />
-        <style jsx>{`
-            .float-emoji {
-            animation: float 2s ease-in-out infinite;
-            }
-
-            @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-            }
-        `}</style>
       </div>
 
-      {/* Thumb Emoji */}
-      <div className="absolute top-[80%] md:top-[60%] left-[10px] md:left-[240px] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px]">
-        <Image
+      {/* Thumb Emoji - positioned relative to the main container */}
+      <div className="absolute bottom-[10%] left-[15%] md:bottom-[15%] md:left-[15%] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none">
+        <img
           src="https://capsaistore.blob.core.windows.net/capsaiassets/thumb.png"
-          alt="Thumb"
-          width={130}
-          height={130}
-          className="object-contain"
+          alt="Thumbs Up Emoji"
+          className="object-contain w-full h-full"
         />
-        <style jsx>{`
-            .float-emoji {
-            animation: float 2s ease-in-out infinite;
-            }
-
-            @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-            }
-        `}</style>
       </div>
 
-      {/* Arrows */}
-      <button
-        onClick={prev}
-        className="absolute  left-[8%] -bottom-[70px] md:left-[31%] md:-translate-y-1/2 bg-white dark:text-black rounded-full p-1 "
-      >
-        <ChevronLeft fontSize="small" />
-      </button>
+      {/* Styles for the floating animation and scrollbar hiding */}
+      <style jsx global>{`
+        .float-emoji {
+          animation: float 3s ease-in-out infinite;
+        }
 
-      <button
-        onClick={next}
-        className="absolute right-[8%]  -bottom-[70px] md:right-[31%] md:-translate-y-1/2 bg-white dark:text-black rounded-full p-1 "
-      >
-        <ChevronRight fontSize="small" />
-      </button>
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-25px);
+          }
+        }
+        
+        /* For Chrome, Safari and Opera */
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+
+        /* For IE, Edge and Firefox */
+        .scrollbar-hide {
+          -ms-overflow-style: none;  /* IE and Edge */
+          scrollbar-width: none;  /* Firefox */
+        }
+      `}</style>
     </div>
   );
 }
