@@ -23,6 +23,7 @@ import {
   signOut,
   getAuth,
 } from "firebase/auth";
+import { signOut as nextAuthSignOut } from "next-auth/react";
 import { app } from "../../utils/firebaseConfig";
 import MobileNavbar from "./MobileNavbar";
 
@@ -94,9 +95,26 @@ export default function Navbar() {
     router.push(path);
   };
 
-  const handleLogout = useCallback(() => {
-    deleteCookie("accessToken");
-    signOut(auth);
+  const handleLogout = useCallback(async () => {
+    try {
+      // Clear access token cookie
+      deleteCookie("accessToken");
+      
+      // Sign out from both Firebase and NextAuth simultaneously
+      await Promise.all([
+        signOut(auth),
+        nextAuthSignOut({ redirect: false })
+      ]);
+      
+      // Clear any session storage
+      sessionStorage.removeItem("redirected");
+      
+      // Force redirect to home page
+    } catch (error) {
+      console.error("Logout error:", error);
+      // Fallback: still redirect even if there's an error
+      window.location.href = "/";
+    }
   }, []);
 
   const [anchor, setAnchor] = useState(null);
@@ -127,7 +145,7 @@ export default function Navbar() {
               Pricing
             </Link>
             {" "}
-                <div className="relative inline-block text-left">
+                <div className="inline-block relative text-left">
                   <Link href="/blog" className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]">Blogs</Link>
                   <button
                     onClick={() => setIsOpen(!isOpen)}
@@ -141,19 +159,19 @@ export default function Navbar() {
                       <div className="">
                         <button
                           onClick={() => handleSelect('/youtube-short-downloader')}
-                          className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
                           YouTube Shorts Downloader
                         </button>
                         <button
                           onClick={() => handleSelect('/youtube-thumbnail-downloader')}
-                          className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
                           YouTube Thumbnail Downloader
                         </button>
                         <button
                           onClick={() => handleSelect('/instagram-reels-downloader')}
-                          className="block w-full px-4 py-2 text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
                           Instagram Reels Downloader
                         </button>
@@ -164,7 +182,7 @@ export default function Navbar() {
                 </div>
             {loggedIn ? (
               <>
-                <div className="flex items-center justify-center gap-5">
+                <div className="flex gap-5 justify-center items-center">
                   <div
                     className= {`flex items-center gap-2 border p-2 ${isHomePage ? "text-white bg-black" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
                     onClick={() => router.push("/workspace/projects")}
@@ -275,7 +293,7 @@ export default function Navbar() {
 
                     <Link
                       href="/"
-                      className="flex items-center gap-3 px-5 py-2 my-3 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400"
+                      className="flex gap-3 items-center px-5 py-2 my-3 rounded-full border border-stone-300 text-stone-700 dark:text-stone-400"
                       onClick={handleLogout}
                     >
                       <p>Logout</p>
@@ -288,7 +306,7 @@ export default function Navbar() {
               
             ) : (
               <>
-                <div className="flex items-center justify-center gap-5">
+                <div className="flex gap-5 justify-center items-center">
                   <Button
                     name={"Get Started"}
                     buttonColor={
@@ -329,7 +347,7 @@ export default function Navbar() {
               </Link>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-2 text-2xl border rounded-full border-slate-400"
+                className="p-2 text-2xl rounded-full border border-slate-400"
               >
                 <IoMenu />
               </button>
@@ -338,7 +356,7 @@ export default function Navbar() {
             <>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-2 text-2xl border rounded-full border-slate-400"
+                className="p-2 text-2xl rounded-full border border-slate-400"
               >
                 <IoMenu />
               </button>
@@ -371,7 +389,7 @@ export default function Navbar() {
             <>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-2 text-2xl border rounded-full border-slate-400"
+                className="p-2 text-2xl rounded-full border border-slate-400"
               >
                 <IoMenu />
               </button>

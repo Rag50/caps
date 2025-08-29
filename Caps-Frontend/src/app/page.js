@@ -68,7 +68,7 @@ export default function Home() {
       />
 
       <div className="dark:bg-black">
-        <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 bg-center bg-no-repeat bg-cover rounded-3xl h-[393px] md:h-[781px] bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/bgmobile1.webp')] md:bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/Bg for the main Banner (3)1.webp')]">
+        <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 bg-center bg-no-repeat bg-cover rounded-3xl h-[393px] md:h-[781px] bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/bgmobile1.webp')] md:bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/bg1.webp')]">
           <div className="w-full h-full">
             <div className="relative">
               <Hero />
@@ -80,7 +80,7 @@ export default function Home() {
         </div>
 
         <div className="mt-[160px] md:mt-[390px]">
-          <div className="flex flex-col items-center justify-center w-full md:mb-20 md:mx-30">
+          <div className="flex flex-col justify-center items-center w-full md:mb-20 md:mx-30">
             <Card />
           </div>
           <h2 className="text-center text-[44px] md:text-6xl px-2 md:px-0 mt-6 md:mt-[120px] leading-[1.2] md:leading-[1] tracking-[-0.02em] md:tracking-[0]" style={{ fontFamily: "Anton, sans-serif" }}>Trusted by <br className="block md:hidden"/> 10,000 + Creators Across Globe</h2>

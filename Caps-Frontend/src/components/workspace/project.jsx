@@ -215,8 +215,8 @@ const Project = ({}) => {
 
   const renderSearchBar = () => (
     <div className="flex justify-between items-center min-w-[280px] w-full">
-      <div className="flex items-center justify-between w-full gap-2 sm:justify-between">
-        <div className="flex w-full gap-2">
+      <div className="flex gap-2 justify-between items-center w-full sm:justify-between">
+        <div className="flex gap-2 w-full">
           <input
             className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 py-2 px-6 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
             placeholder="Search by name"
@@ -239,7 +239,7 @@ const Project = ({}) => {
             }
           >
             <Image
-              className="w-10 h-full p-1 md:w-8"
+              className="p-1 w-10 h-full md:w-8"
               src={serachIcon}
               alt="search"
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
@@ -254,7 +254,7 @@ const Project = ({}) => {
             }
           >
             <Image
-              className="w-10 h-full p-1 md:w-8"
+              className="p-1 w-10 h-full md:w-8"
               src={filterIcons}
               alt="filter"
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
@@ -298,7 +298,7 @@ const Project = ({}) => {
     </div>
   );
   const renderVideoGrid = () => (
-    <div className="w-full space-y-8">
+    <div className="space-y-8 w-full">
       <div>
         <h2 className="mb-2 text-xl font-semibold text-left">Latest Edits</h2>
 
@@ -307,7 +307,7 @@ const Project = ({}) => {
             renderSkeletons(5)
           ) : videos.length === 0 ? (
             <div className="w-[165px] h-[169px]">
-              <div className="w-full h-full rounded-lg " />
+              <div className="w-full h-full rounded-lg" />
             </div>
           ) : (
             renderVideos(videos)
@@ -317,10 +317,10 @@ const Project = ({}) => {
     </div>
   );
   const renderSmartclips = () => {
-    <div className="w-full space-y-8">
+    <div className="space-y-8 w-full">
       <div>
         <h2 className="mb-4 text-xl font-semibold text-left">Latest Edits</h2>
-        <div className="grid h-full grid-cols-2 gap-4 md:grid-cols-5 md:gap-12">
+        <div className="grid grid-cols-2 gap-4 h-full md:grid-cols-5 md:gap-12">
           {showSkeleton ? renderSkeletons(5) : renderVideos(videos)}
         </div>
       </div>
@@ -408,7 +408,7 @@ const Project = ({}) => {
                     Add subtitle in few seconds of time
                   </div>
                 </div>
-                <div className="flex flex-col items-end justify-end h-full">
+                <div className="flex flex-col justify-end items-end h-full">
                   <Image
                     src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Cluster 2.png"
                     alt="generate-subtitle"
@@ -430,7 +430,7 @@ const Project = ({}) => {
                     Extract highlights from a longer video
                   </div>
                 </div>
-                <div className="flex flex-col items-end justify-end h-full">
+                <div className="flex flex-col justify-end items-end h-full">
                   <Image
                     src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
                     alt="generate-subtitle"

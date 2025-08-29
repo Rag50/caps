@@ -85,7 +85,12 @@ export function Providers({ children }) {
 
     // Rule 2: If user is logged in and is on the homepage, redirect to dashboard
     if (user && pathname === '/') {
+      // Use a small delay to prevent redirect loops during logout
+      const timeoutId = setTimeout(() => {
         router.push('/workspace/projects');
+      }, 100);
+      
+      return () => clearTimeout(timeoutId);
     }
 
   }, [user, loading, pathname, router, publicRoutes]);

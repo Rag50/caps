@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
+import { signOut as nextAuthSignOut } from "next-auth/react";
 import { app } from "../../utils/firebaseConfig";
 import { Toaster } from "react-hot-toast";
 import { deleteCookie } from "../../utils/cookieUtil";
@@ -62,9 +63,27 @@ export default function ClientLayout({ children }) {
     return () => unsubscribe();
   }, [auth, pathname, router]); // Dependencies are stable and safe
 
-  const handleLogout = useCallback(() => {
-    deleteCookie("accessToken");
-    signOut(auth);
+  const handleLogout = useCallback(async () => {
+    try {
+      // Clear access token cookie
+      deleteCookie("accessToken");
+      
+      // Sign out from both Firebase and NextAuth simultaneously
+      await Promise.all([
+        signOut(auth),
+        nextAuthSignOut({ redirect: false })
+      ]);
+      
+      // Clear any session storage
+      sessionStorage.removeItem("redirected");
+      
+      // Force redirect to home page
+      window.location.href = "/";
+    } catch (error) {
+      console.error("Logout error:", error);
+      // Fallback: still redirect even if there's an error
+      window.location.href = "/";
+    }
   }, [auth]);
 
   // We can derive this without a memo hook for simplicity

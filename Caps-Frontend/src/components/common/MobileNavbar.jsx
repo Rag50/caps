@@ -16,7 +16,6 @@ const MobileNavbar = ({
   setOpen,
   loggedIn,
   userData,
-
   handleLogout,
   router,
 }) => {
