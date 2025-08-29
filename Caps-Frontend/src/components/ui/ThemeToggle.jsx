@@ -48,17 +48,17 @@ export default function ThemeToggle() {
     <div
       onClick={handleToggle}
       // Reverted to a two-state container
-      className="relative flex items-center w-16 h-8 p-1 transition-colors duration-300 bg-gray-200 rounded-full cursor-pointer dark:bg-gray-700"
+      className="flex relative items-center p-1 w-16 h-8 bg-gray-200 rounded-full transition-colors duration-300 cursor-pointer dark:bg-[#1C1D1F]"
     >
       {/* The sliding circle element */}
       <div
-        className={`absolute w-6 h-6 bg-white dark:bg-gray-900 border dark:border-gray-600 rounded-full transition-transform duration-300 transform ${
+        className={`absolute w-6 h-6 bg-white dark:bg-[#313131] border dark:border-[#313131] rounded-full transition-transform duration-300 transform ${
           isDarkMode ? 'translate-x-[30px]' : 'translate-x-[2px]'
         }`}
       ></div>
 
       {/* Container for the two icons */}
-      <div className="relative z-10 flex items-center justify-between w-full h-full px-1">
+      <div className="flex relative z-10 justify-between items-center px-1 w-full h-full">
         {/* Sun Icon */}
         <FiSun
           className={`w-5 h-5 transition-colors duration-300 ${
