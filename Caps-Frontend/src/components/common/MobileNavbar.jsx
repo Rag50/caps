@@ -11,6 +11,7 @@ import { useTheme } from "../../context/ThemeContext";
 import iIcon from "../../assets/icon/iIcon.png";
 import timeIcon from "../../assets/Vector.png";
 import arrow from "../../assets/icon/logoutArrow.png";
+import ThemeToggle from "../ui/ThemeToggle";
 const MobileNavbar = ({
   open,
   setOpen,
@@ -230,13 +231,14 @@ const MobileNavbar = ({
       {loggedIn && (
         <Link
           href="/"
-          className="flex items-center justify-center gap-3 px-0 py-2 mb-10 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[75%]"
+          className="flex items-center justify-center gap-3 px-0 py-2 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[75%]"
           onClick={handleLogout}
         >
           <h2 className="font-bold">Logout</h2>
           <Image src={arrow} alt="logout" />
         </Link>
       )}
+      <ThemeToggle/>
     </div>
   );
 };
