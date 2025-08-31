@@ -168,7 +168,7 @@ const YtShorts = () => {
     <div className="min-h-screen bg-[#F5F5F5] dark:bg-black">
       <Header/>
       
-      <div className="max-w-3xl px-4 pb-16 mx-auto">
+      <div className="max-w-3xl px-4 pb-16 mx-auto dark:bg-black">
         <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-[#27272A]">
           {!videoData ? (
             <>
