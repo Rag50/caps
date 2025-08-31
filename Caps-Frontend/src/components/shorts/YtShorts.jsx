@@ -282,8 +282,19 @@ const YtShorts = () => {
 
         {showPromo && (<POP/>)}
       </div>
-      {/* <GoogleAd adSlot="7443245201" /> */}
+      
+      {/* Ad placement after main content */}
+      <div className="my-8">
+        <GoogleAd adSlot="7443245201" />
+      </div>
+      
       <HTDS/>
+      
+      {/* Ad placement between sections */}
+      <div className="my-8">
+        <GoogleAd adSlot="7443245202" />
+      </div>
+      
       <FAQ/>
       <Footer/>
     </div>
