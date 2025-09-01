@@ -21,6 +21,10 @@ const YtShorts = () => {
   const [isFetching, setIsFetching] = useState(false);
   // --- NEW: State for loading percentage ---
   const [fetchPercentage, setFetchPercentage] = useState(0);
+  // --- NEW: State for quality selection ---
+  const [selectedQuality, setSelectedQuality] = useState('720p');
+  const [showQualityDropdown, setShowQualityDropdown] = useState(false);
+  const qualityDropdownRef = useRef(null);
 
   // Effect for cleaning up blob URL
   useEffect(() => {
@@ -62,6 +66,20 @@ const YtShorts = () => {
     };
   }, [isFetching]);
 
+  // --- NEW: Effect for handling clicks outside quality dropdown ---
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (qualityDropdownRef.current && !qualityDropdownRef.current.contains(event.target)) {
+        setShowQualityDropdown(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
 
   const validateYouTubeShorts = (url) => {
     const shortsPattern = /youtube\.com\/shorts\/[a-zA-Z0-9_-]+/;
@@ -83,7 +101,7 @@ const YtShorts = () => {
       const metaResponse = await fetch('https://capsaiop.shop/api/download-shorts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url }),
+        body: JSON.stringify({ url, quality: selectedQuality }),
       });
 
       const metaData = await metaResponse.json();
@@ -131,6 +149,7 @@ const YtShorts = () => {
     setError('');
     setVideoData(null);
     setShowPromo(false);
+    setShowQualityDropdown(false);
   };
   
   const handleDownload = () => {
@@ -162,6 +181,7 @@ const YtShorts = () => {
     setVideoData(null);
     setError('');
     setShowPromo(false);
+    setShowQualityDropdown(false);
   };
 
   return (
@@ -195,6 +215,43 @@ const YtShorts = () => {
                       className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none bg-[#F5F5F5] dark:bg-black"
                     />
                   </div>
+                </div>
+                
+                {/* Quality Dropdown */}
+                <div className="relative" ref={qualityDropdownRef}>
+                  <button
+                    onClick={() => setShowQualityDropdown(!showQualityDropdown)}
+                    className="flex items-center justify-between gap-2 px-4 py-3 text-lg font-semibold bg-gray-100 border border-gray-200 rounded-2xl md:w-[120px] dark:bg-[#27272A] dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-700"
+                  >
+                    <span>{selectedQuality}</span>
+                    <svg
+                      className={`w-4 h-4 transition-transform ${showQualityDropdown ? 'rotate-180' : ''}`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  
+                  {showQualityDropdown && (
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-2xl shadow-lg z-10 dark:bg-[#27272A] dark:border-gray-600">
+                      {['360p', '420p', '720p', '1080p'].map((quality) => (
+                        <button
+                          key={quality}
+                          onClick={() => {
+                            setSelectedQuality(quality);
+                            setShowQualityDropdown(false);
+                          }}
+                          className={`w-full px-4 py-3 text-left text-lg hover:bg-gray-100 dark:hover:bg-gray-700 first:rounded-t-2xl last:rounded-b-2xl ${
+                            selectedQuality === quality ? 'bg-gray-100 dark:bg-gray-700 font-semibold' : ''
+                          }`}
+                        >
+                          {quality}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 {/* --- UPDATED: Submit Button with Percentage Loader --- */}
                 {isFetching ? (
