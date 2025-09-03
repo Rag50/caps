@@ -78,7 +78,7 @@ export default function Login({ type, api }) {
   const sendWelcomeEmail = async (userName, email) => {
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/send-welcome-email",
+        "https://capsaicoop.shop/api/send-welcome-email",
         {
           email,
           userName
@@ -115,7 +115,7 @@ export default function Login({ type, api }) {
 
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/sendVerificationCode-email-auth",
+        "https://capsaicoop.shop/api/sendVerificationCode-email-auth",
         { email }
       );
       setIsLoading(false);
@@ -132,7 +132,7 @@ export default function Login({ type, api }) {
 
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/verifyCode-email-auth",
+        "https://capsaicoop.shop/api/verifyCode-email-auth",
         { email, code, uid }
       );
       const customToken = response.data.token;

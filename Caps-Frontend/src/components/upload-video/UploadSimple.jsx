@@ -80,7 +80,7 @@ const UploadSimple = () => {
     
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/process-video",
+        "https://capsaicoop.shop/api/process-video",
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },

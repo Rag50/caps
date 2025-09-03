@@ -267,7 +267,7 @@ export default function ProjectContainer() {
             console.log(" setShowWelcome(true)", showWelcome);
             let playvid = vid.replace(
               "http://localhost:3000",
-              "https://captioncraftbackend.lol"
+              "https://capsaicoop.shop"
             );
             inputVideo = playvid;
             await downloadMp4FileFromUrl(inputVideo);

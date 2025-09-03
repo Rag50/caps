@@ -151,7 +151,7 @@ const PricingPlan = ({ plandata }) => {
 
   const verifyPayment = async (orderId) => {
     try {
-      let res = await axios.post("https://captioncraftbackend.lol/api/verify", {
+      let res = await axios.post("https://capsaicoop.shop/api/verify", {
         orderId: orderId,
       });
 
@@ -167,7 +167,7 @@ const PricingPlan = ({ plandata }) => {
     try {
       console.log(selectedPrice);
 
-      let res = await axios.get("https://captioncraftbackend.lol/api/payment", {
+      let res = await axios.get("https://capsaicoop.shop/api/payment", {
         params: {
           order_amount: selectedPrice,
           customer_name: userData?.name,
@@ -220,7 +220,7 @@ const PricingPlan = ({ plandata }) => {
         return_url: `https://capsai.co/dodo/payment`
       };
 
-      const response = await axios.post("https://captioncraftbackend.lol/api/dodo-payment", requestData);
+      const response = await axios.post("https://capsaicoop.shop/api/dodo-payment", requestData);
 
       if (response.data?.payment_url) {
         setCurrentPaymentId(response.data.payment_id);

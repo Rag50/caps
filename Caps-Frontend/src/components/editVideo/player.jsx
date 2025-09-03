@@ -338,7 +338,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       // console.log(" setShowWelcome(true)", showWelcome);
       let playvid = vid.replace(
         "http://localhost:3000",
-        "https://captioncraftbackend.lol"
+        "https://capsaicoop.shop"
       );
       inputVideo = playvid;
       await downloadMp4FileFromUrl(inputVideo);
@@ -376,7 +376,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const sendWelcomeEmail = async (userName, email) => {
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/send-welcome-email",
+        "https://capsaicoop.shop/api/send-welcome-email",
         {
           email,
           userName,
@@ -471,7 +471,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
   const sendCreditsRefuleemail = async (userName, email) => {
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/creds-refuel",
+        "https://capsaicoop.shop/api/creds-refuel",
         {
           email,
           userName,
