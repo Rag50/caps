@@ -30,7 +30,7 @@ const darkModeTestimonials = [
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial1d.png",
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial2d.png",
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial3d.png",
-  // "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial4d.png",
+  "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial4d.png",
 ];
 
 export default function TestimonialCarousel() {
