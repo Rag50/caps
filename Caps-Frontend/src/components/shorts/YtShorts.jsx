@@ -9,7 +9,7 @@ import HTDS from './HTDS'
 import Header from './Header'
 import POP from './POP'
 import { HashLoader } from 'react-spinners';
-import GoogleAd from "@/components/ads/GoogleAds";
+import GoogleAd from "../../app/youtube-short-downloader/GoogleAd";
 
 
 const YtShorts = () => {
@@ -166,134 +166,132 @@ const YtShorts = () => {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] dark:bg-black">
-      <Header/>
-      
-      <div className="max-w-3xl px-4 pb-16 mx-auto dark:bg-black">
-        <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-[#27272A]">
-          {!videoData ? (
-            <>
-              {/* Input Section */}
-              <div className="flex flex-col gap-4 mb-2 md:flex-row">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-[#F5F5F5] dark:bg-black">
-                    <img
-                      src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
-                      alt="YT shorts"
-                      className="inline-block w-6 h-6 shrink-0"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Drop YouTube Shorts link"
-                      value={url}
-                      onChange={(e) => {
-                        const input = e.target.value;
-                        setUrl(input);
-                        if (input.trim() === '') {
-                          setError('');
-                        }
-                      }}
-                      className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none bg-[#F5F5F5] dark:bg-black"
-                    />
-                  </div>
-                </div>
-                {/* --- UPDATED: Submit Button with Percentage Loader --- */}
-                {isFetching ? (
-                  <div className='flex items-center justify-center gap-2 px-4 py-3 text-md font-semibold text-white bg-black rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]'>
-                    <HashLoader
-                      size={28}
-                      color="#ff0000"
-                      speedMultiplier={1.5}
-                    />
-                    Fetching {fetchPercentage}%
-                  </div>
-                ) : (
-                  <button
-                    onClick={handleGetVideo}
-                    className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                  >
-                    <Download />
-                    Get Video
-                  </button>
-                )}
-              </div>
+      <div className='flex w-full'>
+        <GoogleAd adSlot="2176586988" className='hidden md:w-[10%] sm:block'/>
 
-              {error &&  (
-                <div className="flex items-center gap-2 mb-2 text-red-500">
-                  <div className="flex items-center justify-center w-6 h-6 border-2 border-red-500 rounded-full">
-                    <span className="text-sm font-bold">!</span>
-                  </div>
-                  <span className="text-lg">{error}</span>
-                </div>
-              )}
-            </>
-          ):(<>
-                {/* Video Preview Section */}
-                <div className="flex flex-col gap-6 mb-6 md:flex-row">
-                  <div className="relative flex-1 min-w-0">
-                    <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black">
-                      <img src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png" alt="YT shorts" className="inline-block w-6 h-6 align-middle"/>
-                      <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
+        <div className='md:w-[80%]'>
+          <Header/>
+          <div className="max-w-3xl px-4 pb-16 mx-auto dark:bg-black">
+            <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-[#27272A]">
+              {!videoData ? (
+                <>
+                  {/* Input Section */}
+                  <div className="flex flex-col gap-4 mb-2 md:flex-row">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-[#F5F5F5] dark:bg-black">
+                        <img
+                          src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
+                          alt="YT shorts"
+                          className="inline-block w-6 h-6 shrink-0"
+                        />
+                        <input
+                          type="text"
+                          placeholder="Drop YouTube Shorts link"
+                          value={url}
+                          onChange={(e) => {
+                            const input = e.target.value;
+                            setUrl(input);
+                            if (input.trim() === '') {
+                              setError('');
+                            }
+                          }}
+                          className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none bg-[#F5F5F5] dark:bg-black"
+                        />
+                      </div>
                     </div>
-                  </div>
-                  <button disabled className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]">
-                    <Download />
-                    Get Video
-                  </button>
-                </div>
-
-                {/* Video Preview Card */}
-                <div className="flex flex-col items-center gap-6 lg:flex-row">
-                  <div className="relative flex items-center justify-center w-full lg:w-[60%] h-full bg-gray-400 rounded-xl">
-                    <video 
-                      src={videoData.localUrl}
-                      controls
-                      className="object-cover w-[200px] max-w-sm h-[270px] rounded-2xl"
-                    />
-                    <button
-                      onClick={resetToInput}
-                      className="absolute flex items-center justify-center h-9 w-9 rounded-xl top-2 right-2 bg-white/80 hover:bg-white dark:bg-gray-700"
-                    >
-                      <X size={18} />
-                    </button>
+                    {/* --- UPDATED: Submit Button with Percentage Loader --- */}
+                    {isFetching ? (
+                      <div className='flex items-center justify-center gap-2 px-4 py-3 text-md font-semibold text-white bg-black rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]'>
+                        <HashLoader
+                          size={28}
+                          color="#ff0000"
+                          speedMultiplier={1.5}
+                        />
+                        Fetching {fetchPercentage}%
+                      </div>
+                    ) : (
+                      <button
+                        onClick={handleGetVideo}
+                        className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                      >
+                        <Download />
+                        Get Video
+                      </button>
+                    )}
                   </div>
 
-                  <div ref={promoRef} className="relative flex flex-col flex-1 w-full gap-0 space-y-3 md:gap-8 lg:h-80">
-                    <div className="mt-2 md:mt-12">
-                          <button 
-                          onClick={handleDownload}
-                          className="flex items-center justify-center w-full py-3 mt-0 mb-1 text-lg font-semibold text-white bg-black md:mb-3 sm:mt-8 hover:bg-gray-800 rounded-xl dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                        >
-                          <Download className="mr-2" size={20} />
-                          Download Now
-                        </button>
-
-                        <button 
-                          onClick={handleClear}
-                          className="w-full py-3 mt-1 text-lg font-semibold bg-gray-100 border border-gray-200 md:mt-3 rounded-xl dark:bg-black"
-                        >
-                          Clear
-                        </button>
-                      
+                  {error &&  (
+                    <div className="flex items-center gap-2 mb-2 text-red-500">
+                      <div className="flex items-center justify-center w-6 h-6 border-2 border-red-500 rounded-full">
+                        <span className="text-sm font-bold">!</span>
+                      </div>
+                      <span className="text-lg">{error}</span>
                     </div>
-                  </div>
-                </div>
-          </>)}
+                  )}
+                </>
+              ):(<>
+                    {/* Video Preview Section */}
+                    <div className="flex flex-col gap-6 mb-6 md:flex-row">
+                      <div className="relative flex-1 min-w-0">
+                        <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black">
+                          <img src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png" alt="YT shorts" className="inline-block w-6 h-6 align-middle"/>
+                          <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
+                        </div>
+                      </div>
+                      <button disabled className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black cursor-not-allowed rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]">
+                        <Download />
+                        Get Video
+                      </button>
+                    </div>
+
+                    {/* Video Preview Card */}
+                    <div className="flex flex-col items-center gap-6 lg:flex-row">
+                      <div className="relative flex items-center justify-center w-full lg:w-[60%] h-full bg-gray-400 rounded-xl">
+                        <video 
+                          src={videoData.localUrl}
+                          controls
+                          className="object-cover w-[200px] max-w-sm h-[270px] rounded-2xl"
+                        />
+                        <button
+                          onClick={resetToInput}
+                          className="absolute flex items-center justify-center h-9 w-9 rounded-xl top-2 right-2 bg-white/80 hover:bg-white dark:bg-gray-700"
+                        >
+                          <X size={18} />
+                        </button>
+                      </div>
+
+                      <div ref={promoRef} className="relative flex flex-col flex-1 w-full gap-0 space-y-3 md:gap-8 lg:h-80">
+                        <div className="mt-2 md:mt-12">
+                              <button 
+                              onClick={handleDownload}
+                              className="flex items-center justify-center w-full py-3 mt-0 mb-1 text-lg font-semibold text-white bg-black md:mb-3 sm:mt-8 hover:bg-gray-800 rounded-xl dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                            >
+                              <Download className="mr-2" size={20} />
+                              Download Now
+                            </button>
+
+                            <button 
+                              onClick={handleClear}
+                              className="w-full py-3 mt-1 text-lg font-semibold bg-gray-100 border border-gray-200 md:mt-3 rounded-xl dark:bg-black"
+                            >
+                              Clear
+                            </button>
+                          
+                        </div>
+                      </div>
+                    </div>
+              </>)}
+            </div>
+
+            {showPromo && (<POP/>)}
+          </div>
         </div>
 
-        {showPromo && (<POP/>)}
+        <GoogleAd adSlot="9634622219" className='hidden sm:block md:w-[10%]'/>
       </div>
       
-      {/* Ad placement after main content */}
-      <div className="my-8">
-        <GoogleAd adSlot="7443245201" />
-      </div>
       
       <HTDS/>
-      
-      {/* Ad placement between sections */}
-      <div className="my-8">
-        <GoogleAd adSlot="7443245202" />
-      </div>
       
       <FAQ/>
       <Footer/>
