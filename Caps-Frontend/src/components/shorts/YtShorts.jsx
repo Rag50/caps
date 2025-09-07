@@ -167,9 +167,9 @@ const YtShorts = () => {
   return (
     <div className="min-h-screen bg-[#F5F5F5] dark:bg-black">
       <div className='flex w-full'>
-        <GoogleAd adSlot="2176586988" className='hidden md:w-[10%] sm:block'/>
+        <GoogleAd adSlot="2176586988" className='hidden md:w-[20%] sm:block'/>
 
-        <div className='md:w-[80%]'>
+        <div className='md:w-[60%]'>
           <Header/>
           <div className="max-w-3xl px-4 pb-16 mx-auto dark:bg-black">
             <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-[#27272A]">
@@ -287,7 +287,7 @@ const YtShorts = () => {
           </div>
         </div>
 
-        <GoogleAd adSlot="9634622219" className='hidden sm:block md:w-[10%]'/>
+        <GoogleAd adSlot="9634622219" className='hidden sm:block md:w-[20%]'/>
       </div>
       
       
