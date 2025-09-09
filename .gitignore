@@ -1,3 +1,5 @@
 node_modules
 .next
 uploads.DS_Store
+.DS_Store
+Caps-Frontend/src/.DS_Store

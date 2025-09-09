@@ -100,7 +100,7 @@ const MobileNavbar = ({
               className="flex items-center w-full text-left p-4 rounded-[8px] gap-4 text-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
             >
               <Image
-                src="https://capsaistore.blob.core.windows.net/capsaiassets/tool.jpeg"
+                src={theme === 'dark' ? "https://capsaistore.blob.core.windows.net/capsaiassets/toold.png" : "https://capsaistore.blob.core.windows.net/capsaiassets/tool.jpeg"}
                 alt="Free Tools"
                 width={24}
                 height={24}
@@ -191,7 +191,7 @@ const MobileNavbar = ({
             </div>
 
             {userData?.usertype === "free" ? (
-              <div className="bg-[#FFFFFF] p-3 flex gap-2 item-center justify-center w-full rounded-lg">
+              <div className="bg-[#FFFFFF] p-3 flex gap-2 item-center justify-center w-full rounded-lg dark:bg-black">
                 <Image
                   src={iIcon}
                   className="w-[20px] h-[20px] mt-2"

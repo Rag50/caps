@@ -1,4 +1,5 @@
 "use client";
+import { useTheme } from "../../context/ThemeContext";
 
 import React, { useState, useRef } from "react";
 // Using inline SVGs for icons to remove dependency on @mui/icons-material
@@ -18,19 +19,27 @@ const ChevronRight = () => (
   </svg>
 );
 
-
-const imageTestimonials = [
+const lightModeTestimonials = [
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial1.png",
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial2.png",
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial3.png",
   "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial4.png",
-  "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial1.png",
-  "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial2.png",
+];
+
+const darkModeTestimonials = [
+  "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial1d.png",
+  "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial2d.png",
+  "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial3d.png",
+  "https://capsaistore.blob.core.windows.net/capsaiassets/testimonial4d.png",
 ];
 
 export default function TestimonialCarousel() {
+  const { theme } = useTheme();
   // Create a ref for the scrollable container
   const scrollContainerRef = useRef(null);
+
+  // Select the appropriate testimonial images based on theme
+  const imageTestimonials = theme === 'dark' ? darkModeTestimonials : lightModeTestimonials;
 
   // Function to scroll to the left
   const scrollLeft = () => {
@@ -48,16 +57,16 @@ export default function TestimonialCarousel() {
 
   return (
     <div
-      className="flex relative flex-col justify-center items-center py-8 pl-4 w-full font-sans bg-white dark:bg-black md:py-24"
+      className="relative flex flex-col items-center justify-center w-full py-8 pl-4 font-sans bg-white dark:bg-black md:py-24"
     >
       {/* Main container for the carousel */}
       <div className="relative w-[88%] mx-auto">
         {/* Carousel viewport with overflow hidden */}
-        <div className="overflow-hidden relative">
+        <div className="relative overflow-hidden">
             {/* Inner container that is now scrollable */}
             <div
                 ref={scrollContainerRef}
-                className="flex overflow-x-auto items-center space-x-8 scroll-smooth scrollbar-hide"
+                className="flex items-center space-x-8 overflow-x-auto scroll-smooth scrollbar-hide"
             >
                 {/* Mapping through the images to create slides */}
                 {imageTestimonials.map((src, index) => (

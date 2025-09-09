@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 const POP = () => {
   return (
-    <div  className="mt-8">
+    <div  className="mt-8 dark:bg-black">
             <div className="overflow-hidden text-white shadow-lg rounded-3xl">
               <Link href="/">
                 {/* Large screen image */}

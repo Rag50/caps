@@ -5,6 +5,8 @@ import client from "../../sanity";
 import Link from "next/link";
 import Image from "next/image";
 import { urlFor } from "../../imageUrlBuilder";
+import Script from "next/script";
+
 
 const tabs = [
   { name: "All Posts", value: "all" },
@@ -74,6 +76,25 @@ const BlogListPage = () => {
   
   return (
     <div className="flex flex-col justify-center items-center mt-24 md:pt-[42px] md:mt-0 mb-24 md:pb-[42px] md:mb-0 dark:bg-black">
+      {/* ✅ Google AdSense ad unit */}
+      <Script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039378945132607"
+        crossOrigin="anonymous"
+      />
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block" }}
+        data-ad-client="ca-pub-7039378945132607"
+        data-ad-slot="5256393506"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
+
+      <Script id="ads-init">
+        {`(adsbygoogle = window.adsbygoogle || []).push({});`}
+      </Script>
+      {/* ✅ End of Ad unit */}
       <div
         className="text-[32px] md:text-[48px] text-center font-normal"
         style={{ fontFamily: "Anton, sans-serif" }}

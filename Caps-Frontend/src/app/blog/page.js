@@ -26,6 +26,7 @@ export default async function BlogList() {
 
   return (
     <>
+      
       {/* Pass the fetched data down as a prop */}
       <BlogListPage posts={posts} />
       <footer>

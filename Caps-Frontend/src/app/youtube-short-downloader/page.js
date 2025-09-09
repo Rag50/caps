@@ -1,5 +1,7 @@
 import YtShorts from "@/components/shorts/YtShorts";
 import { Metadata } from "next";
+import GoogleAd from './GoogleAd';
+import Script from 'next/script';
 
 // SEO-optimized metadata
 export const metadata = {
@@ -125,8 +127,6 @@ const jsonLd = {
 const Page = () => {
   return (
     <>
-
-
       {/* Add JSON-LD to the page */}
       <script
         type="application/ld+json"
@@ -134,8 +134,28 @@ const Page = () => {
       />
       <link rel="preconnect" href="https://capsaistore.blob.core.windows.net"/>
       <link rel="preconnect" href="https://caps-85254.firebaseapp.com"/>
+      
+      {/* Load the main AdSense script once in your layout or at the top of the page */}
+      <Script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039378945132607"
+        crossOrigin="anonymous"
+        strategy="afterInteractive" // Good strategy for ad scripts
+      />
+
+      {/* First Ad - Only on Mobile */}
+      <GoogleAd 
+        adSlot="2354897993" 
+        className='block md:hidden' // This is the key part!
+      />
+
       <YtShorts />
 
+      {/* Second Ad - Only on Mobile */}
+      <GoogleAd 
+        adSlot="1887994133" 
+        className='block md:hidden' // This is the key part!
+      />
     </>
   );
 };
