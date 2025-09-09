@@ -21,10 +21,6 @@ const YtShorts = () => {
   const [isFetching, setIsFetching] = useState(false);
   // --- NEW: State for loading percentage ---
   const [fetchPercentage, setFetchPercentage] = useState(0);
-  // --- NEW: State for quality selection ---
-  const [selectedQuality, setSelectedQuality] = useState('720p');
-  const [showQualityDropdown, setShowQualityDropdown] = useState(false);
-  const qualityDropdownRef = useRef(null);
 
   // Effect for cleaning up blob URL
   useEffect(() => {
@@ -66,20 +62,6 @@ const YtShorts = () => {
     };
   }, [isFetching]);
 
-  // --- NEW: Effect for handling clicks outside quality dropdown ---
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (qualityDropdownRef.current && !qualityDropdownRef.current.contains(event.target)) {
-        setShowQualityDropdown(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
-
 
   const validateYouTubeShorts = (url) => {
     const shortsPattern = /youtube\.com\/shorts\/[a-zA-Z0-9_-]+/;
@@ -101,7 +83,7 @@ const YtShorts = () => {
       const metaResponse = await fetch('https://capsaiop.shop/api/download-shorts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url, quality: selectedQuality }),
+        body: JSON.stringify({ url }),
       });
 
       const metaData = await metaResponse.json();
@@ -149,7 +131,6 @@ const YtShorts = () => {
     setError('');
     setVideoData(null);
     setShowPromo(false);
-    setShowQualityDropdown(false);
   };
   
   const handleDownload = () => {
@@ -181,61 +162,63 @@ const YtShorts = () => {
     setVideoData(null);
     setError('');
     setShowPromo(false);
-    setShowQualityDropdown(false);
   };
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] dark:bg-black">
-      <Header/>
-      
-      <div className="max-w-3xl px-4 pb-16 mx-auto">
-        <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-[#27272A]">
-          {!videoData ? (
-            <>
-              {/* Input Section */}
-              <div className="flex flex-col gap-4 mb-2 md:flex-row">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-[#F5F5F5] dark:bg-black">
-                    <img
-                      src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
-                      alt="YT shorts"
-                      className="inline-block w-6 h-6 shrink-0"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Drop YouTube Shorts link"
-                      value={url}
-                      onChange={(e) => {
-                        const input = e.target.value;
-                        setUrl(input);
-                        if (input.trim() === '') {
-                          setError('');
-                        }
-                      }}
-                      className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none bg-[#F5F5F5] dark:bg-black"
-                    />
+      <div className='flex w-full'>
+        <GoogleAd adSlot="2176586988" className='hidden md:w-[20%] sm:block'/>
+
+        <div className='md:w-[60%]'>
+          <Header/>
+          <div className="max-w-3xl px-4 pb-16 mx-auto dark:bg-black">
+            <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-[#27272A]">
+              {!videoData ? (
+                <>
+                  {/* Input Section */}
+                  <div className="flex flex-col gap-4 mb-2 md:flex-row">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-[#F5F5F5] dark:bg-black">
+                        <img
+                          src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
+                          alt="YT shorts"
+                          className="inline-block w-6 h-6 shrink-0"
+                        />
+                        <input
+                          type="text"
+                          placeholder="Drop YouTube Shorts link"
+                          value={url}
+                          onChange={(e) => {
+                            const input = e.target.value;
+                            setUrl(input);
+                            if (input.trim() === '') {
+                              setError('');
+                            }
+                          }}
+                          className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none bg-[#F5F5F5] dark:bg-black"
+                        />
+                      </div>
+                    </div>
+                    {/* --- UPDATED: Submit Button with Percentage Loader --- */}
+                    {isFetching ? (
+                      <div className='flex items-center justify-center gap-2 px-4 py-3 text-md font-semibold text-white bg-black rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]'>
+                        <HashLoader
+                          size={28}
+                          color="#ff0000"
+                          speedMultiplier={1.5}
+                        />
+                        Fetching {fetchPercentage}%
+                      </div>
+                    ) : (
+                      <button
+                        onClick={handleGetVideo}
+                        className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                      >
+                        <Download />
+                        Get Video
+                      </button>
+                    )}
                   </div>
-                </div>
-                {/* --- UPDATED: Submit Button with Percentage Loader --- */}
-                {isFetching ? (
-                  <div className='flex items-center justify-center gap-2 px-4 py-3 text-md font-semibold text-white bg-black rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]'>
-                    <HashLoader
-                      size={28}
-                      color="#ff0000"
-                      speedMultiplier={1.5}
-                    />
-                    Fetching {fetchPercentage}%
-                  </div>
-                ) : (
-                  <button
-                    onClick={handleGetVideo}
-                    className="flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold text-white bg-black hover:bg-gray-800 rounded-2xl md:w-[170px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                  >
-                    <Download />
-                    Get Video
-                  </button>
-                )}
-              </div>
 
                   {error &&  (
                     <div className="flex items-center gap-2 mb-2 text-red-500">
