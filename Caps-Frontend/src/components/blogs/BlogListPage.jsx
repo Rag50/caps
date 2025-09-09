@@ -67,13 +67,13 @@ const BlogListPage = () => {
   const SkeletonCard = () => (
     <div className="w-full md:w-[372px] h-fit gap-4 flex flex-col animate-pulse">
       <div className="w-full h-[200px] bg-gray-200 rounded-lg"></div>
-      <div className="h-4 w-1/3 bg-gray-200 rounded"></div>
-      <div className="h-6 w-3/4 bg-gray-300 rounded"></div>
+      <div className="w-1/3 h-4 bg-gray-200 rounded"></div>
+      <div className="w-3/4 h-6 bg-gray-300 rounded"></div>
     </div>
   );
   
   return (
-    <div className="flex flex-col justify-center items-center mt-24 md:mt-[42px] mb-24 md:mb-[42px]">
+    <div className="flex flex-col justify-center items-center mt-24 md:pt-[42px] md:mt-0 mb-24 md:pb-[42px] md:mb-0 dark:bg-black">
       <div
         className="text-[32px] md:text-[48px] text-center font-normal"
         style={{ fontFamily: "Anton, sans-serif" }}
@@ -82,14 +82,14 @@ const BlogListPage = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 p-2 md:p-4 overflow-x-auto w-full justify-center items-center">
+      <div className="flex items-center justify-center w-full gap-2 p-2 overflow-x-auto md:p-4">
         {tabs.map((tab) => (
           <div
             key={tab.value}
             className={`px-4 md:px-6 md:py-4 py-3 rounded-[10px] text-[16px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
               tabname === tab.value
-                ? "bg-black text-white"
-                : "bg-[#F0F0F0] text-black"
+                ? "bg-black text-white dark:bg-white dark:text-black"
+                : "bg-[#F0F0F0] text-black dark:bg-black dark:text-white"
             }`}
             onClick={() => setTabname(tab.value)}
           >
@@ -99,11 +99,11 @@ const BlogListPage = () => {
       </div>
 
       {/* Blog Grid */}
-      <div className="w-full mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4 md:px-32">
+      <div className="grid w-full grid-cols-1 gap-6 px-4 mt-10 md:grid-cols-2 lg:grid-cols-3 md:px-32">
         {loading ? (
           Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)
         ) : currentBlogs.length === 0 ? (
-          <p className="col-span-full text-center text-lg text-gray-500">
+          <p className="text-lg text-center text-gray-500 col-span-full">
             No blogs found for <strong>{tabname}</strong>.
           </p>
         ) : (
@@ -117,12 +117,12 @@ const BlogListPage = () => {
                 <Image
                   src={urlFor(blog.titleImage).url()}
                   alt={blog.title}
-                  className="w-full h-full object-fit rounded-lg"
+                  className="w-full h-full rounded-lg object-fit"
                   width={370}
                   height={200}
                 />
               )}
-              <div className="text-gray-500 text-sm">
+              <div className="text-sm text-gray-500">
                 {new Date(blog.publishedAt).toLocaleDateString("en-US", {
                   month: "short",
                   day: "2-digit",
@@ -141,7 +141,7 @@ const BlogListPage = () => {
           <button
             onClick={handlePrevPage}
             disabled={currentPage === 1}
-            className={`px-4 py-2 rounded bg-gray-200 ${
+            className={`px-4 py-2 rounded bg-gray-200 dark:bg-black dark:border dark:border-gray-700 ${
               currentPage === 1 ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >
@@ -153,7 +153,7 @@ const BlogListPage = () => {
           <button
             onClick={handleNextPage}
             disabled={currentPage === totalPages}
-            className={`px-4 py-2 rounded bg-gray-200 ${
+            className={`px-4 py-2 rounded bg-gray-200 dark:bg-black dark:border dark:border-gray-700 ${
               currentPage === totalPages ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >

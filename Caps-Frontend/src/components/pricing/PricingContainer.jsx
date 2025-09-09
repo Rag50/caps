@@ -4,20 +4,20 @@ import Link from "next/link";
 import planData from "../../data/planData";
 import Plan from "./PricingPlan.jsx";
 import PricingPlanTrialBussiness from "./common/pricingPlanTrial";
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import useUserData from "@/hooks/useUserData";
 import { useContext, useEffect, useState } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 
 const PricingContainer = () => {
-  const { setOpen, loggedIn, setLoggedIn, user } = useContext(sidebarContext);
+  const { setOpen, loggedIn, setLoggedIn, user } = useAppContext();
   const { userData, error } = useUserData(user?.uid);
   const { theme } = useTheme();
 
   return (
     <>
-      <div className="flex flex-col h-full mt-7 gap-7 justify-between items-center">
+      <div className="flex flex-col items-center justify-between h-full mt-7 md:mt-0 md:pt-20 gap-7 dark:bg-black dark:h-">
         {user && (
           <div className="flex md:mt-0 mt-6 items-center border dark:border-0 rounded-lg p-2 text-[#9898A8] dark:text-[#EDEDED] dark:bg-[#1D1C20] max-w-[90vw] mb-5">
             <Image src={require("./fuel.svg")} width={40} height={40} />
@@ -27,11 +27,11 @@ const PricingContainer = () => {
             </p>
           </div>
         )}
-        {/* {!user && <div className="md:mt-0 mt-6"></div>} */}
+        {/* {!user && <div className="mt-6 md:mt-0"></div>} */}
         {/* {!user && (
           <div className="flex md:mt-0 mt-8 md:mb-[36px] text-[#2c2b30]">
             <span
-              className=" text-2xl sm:text-4xl text-center"
+              className="text-2xl text-center sm:text-4xl"
               style={{ fontFamily: "Anton" }}
             >
               Achieve tasks{" "}
@@ -41,7 +41,7 @@ const PricingContainer = () => {
               >
                 100 times faster
               </span>{" "}
-              with our <br className=" hidden sm:flex " />
+              with our <br className="hidden sm:flex" />
               streamlined process.
             </span>
           </div>
@@ -59,7 +59,7 @@ const PricingContainer = () => {
           )}
           <div className="flex gap-2">
             <Plan plandata={planData} />
-            <div className="hidden md:block mt-10">
+            <div className="hidden mt-10 md:block">
               <Image
                 src={
                   theme === "dark"
@@ -84,7 +84,7 @@ const PricingContainer = () => {
       </div>
 
       {user && (
-        <div className="flex justify-center items-center py-10">
+        <div className="flex items-center justify-center py-12 md:pt-5 dark:bg-black">
           <Image
             src={
               theme === "dark"
@@ -96,12 +96,12 @@ const PricingContainer = () => {
         </div>
       )}
 
-      <div className="flex justify-center items-center place-items-end h-full mt-24 gap-5 text-sm font-light mb-5">
-        <Link href={"/terms-and-conditions"} className=" duration-300">
+      <div className="flex items-center justify-center h-full gap-5 mt-24 mb-5 text-sm font-light md:mb-0 md:mt-0 md:pt-24 md:pb-11 place-items-end dark:bg-black">
+        <Link href={"/terms-and-conditions"} className="duration-300 ">
           Terms & Conditions
         </Link>
         <div className="h-[6px] w-[6px] rounded-full bg-[#727272]"></div>
-        <Link href={"/privacy-and-policy"} className=" duration-300">
+        <Link href={"/privacy-and-policy"} className="duration-300 ">
           Privacy Policy
         </Link>
       </div>

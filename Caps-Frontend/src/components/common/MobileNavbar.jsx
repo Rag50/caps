@@ -1,29 +1,27 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from 'react';
 import Button from "./Button";
+import { useRouter } from 'next/navigation';
 import { RxCross1 } from "./Icons";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
-import logoutArrow from "../../assets/icon/logoutArrow.png";
-import Sun from "../../assets/Frame-1.svg";
-import Moon from "../../assets/Frame-3.svg";
-import SunF from "../../assets/Frame-1-fade.svg";
-import MoonF from "../../assets/Frame-3-fade.svg";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import iIcon from "../../assets/icon/iIcon.png";
 import timeIcon from "../../assets/Vector.png";
 import arrow from "../../assets/icon/logoutArrow.png";
+import ThemeToggle from "../ui/ThemeToggle";
 const MobileNavbar = ({
   open,
   setOpen,
   loggedIn,
   userData,
-
   handleLogout,
   router,
 }) => {
   const { systemTheme, theme, setTheme } = useTheme();
+  const [isOpen, setIsOpen] = useState(false);
   const menuItems = [
     {
       icon: "https://capsaistore.blob.core.windows.net/capsaiassets/folderIcon.png",
@@ -41,14 +39,21 @@ const MobileNavbar = ({
       href: "/feedback",
     },
   ];
+
+  const handleNavigate = (path) => {
+    setIsOpen(false);
+    router.push(path);
+  };
+
+  
   return (
     <div
       className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
                 flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-white dark:bg-[#29292B] dark:border-[#29292B]  duration-300 p-5 pl-7 sm:pl-15`}
     >
-      <div className="text-black flex justify-between items-center">
-        <Link href="/" className=" ">
+      <div className="flex items-center justify-between text-black">
+        <Link href="/" className="">
           <Image
             width={150}
             height={60}
@@ -56,7 +61,7 @@ const MobileNavbar = ({
             alt="Image"
           />
         </Link>
-        <button onClick={() => setOpen(false)} className="bg-tertiary rounded">
+        <button onClick={() => setOpen(false)} className="rounded bg-tertiary">
           <RxCross1
             className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white bg-[#E6E6E6] dark:bg-[#FFFFFF0F] border-[#E6E6E6] dark:border-1 dark:border-[#29292B] rounded-lg"
             style={{
@@ -67,87 +72,88 @@ const MobileNavbar = ({
         </button>
       </div>
 
-      {loggedIn ? (
-        <div className="flex flex-col">
-          {/* <Link href="/projects" className=" w-fit">
-            My folder
-          </Link>
-          <Link href="/pricing" className=" w-fit">
-            Increase min
-          </Link>
-          <Link href="/feedback" className=" w-fit">
-            Feedback
-          </Link> */}
-          <ul className="">
-            {menuItems.map((item, index) => (
-              <li key={index}>
-                <Link
-                  href={item.href}
-                  className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
-                >
-                  {item.icon && (
-                    <Image
-                      src={item.icon}
-                      alt="Item Icon"
-                      width={24} // Replace with your desired width
-                      height={24} // Replace with your desired height
-                    />
-                  )}
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <div className="mt-[50px] flex flex-col gap-7">
-          {/* <Link href="/pricing" className=" w-fit">
-            Pricing
-          </Link>
-          <Link href="/#features" className=" w-fit">
-            features
-          </Link> */}
-          {/* <Link href="/features" className=" w-fit">
-                    How it Works
-                  </Link> */}
-          <ul className="">
-            {menuItems.map((item, index) => (
-              <li key={index}>
-                <Link
-                  href={item.href}
-                  className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
-                >
-                  {item.icon && (
-                    <Image
-                      src={item.icon}
-                      alt="Item Icon"
-                      width={24} // Replace with your desired width
-                      height={24} // Replace with your desired height
-                    />
-                  )}
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <div className={`flex flex-col ${!loggedIn ? 'mt-[50px] gap-7' : ''}`}>
+        <ul>
+          {menuItems.map((item, index) => (
+            <li key={index}>
+              <Link
+                href={item.href}
+                className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
+              >
+                {item.icon && (
+                  <Image
+                    src={item.icon}
+                    alt="Item Icon"
+                    width={24}
+                    height={24}
+                  />
+                )}
+                <span>{item.label}</span>
+              </Link>
+            </li>
+          ))}
+
+          {/* Free Tools Dropdown */}
+          <li className="relative">
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="flex items-center w-full text-left p-4 rounded-[8px] gap-4 text-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+            >
+              <Image
+                src="https://capsaistore.blob.core.windows.net/capsaiassets/tool.jpeg"
+                alt="Free Tools"
+                width={24}
+                height={24}
+              />
+              <span>Free Tools</span>
+            </button>
+
+            {isOpen && (
+              <div className="absolute left-0 top-10 z-10 mt-2 w-64 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
+                <div className="py-1">
+                  <button
+                    onClick={() => handleNavigate('/youtube-short-downloader')}
+                    className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    YouTube Shorts Downloader
+                  </button>
+                  <button
+                    onClick={() => handleNavigate('/youtube-thumbnail-downloader')}
+                    className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    YouTube Thumbnail Downloader
+                  </button>
+                  <button
+                    onClick={() => handleNavigate('/instagram-reels-downloader')}
+                    className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    Instagam Reels Downloader
+                  </button>
+                </div>
+              </div>
+            )}
+          </li>
+        </ul>
+      </div>
+
 
       {loggedIn ? (
         <div
           className="w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
           style={{
             background:
-              "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
+              theme === "dark"
+              ? "black" // 🌑 dark mode bg
+              : "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
           }}
         >
-          <div className="h-full flex flex-col justify-center gap-4 items-start">
+          <div className="flex flex-col items-start justify-center h-full gap-4">
             {userData && (
               <div
                 className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
                   userData.usertype === "free"
-                    ? "text-[#3FB81B] bg-[#E8FFE7]"
-                    : "bg-[#FFFFFF] text-[#A043E4]"
+                    ? "text-[#3FB81B] bg-[#E8FFE7] dark:bg-gray-700"
+                    : "bg-[#FFFFFF] text-[#A043E4] dark:bg-gray-900"
                 }`}
               >
                 {userData.usertype === "free" ? "Free" : "Premium"}
@@ -196,35 +202,17 @@ const MobileNavbar = ({
                 </span>
               </div>
             ) : (
-              <div className="bg-[#FFFFFF] p-3 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
+              <div className="bg-[#FFFFFF] dark:bg-gray-900 p-3 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
                 <Image
                   src={timeIcon}
                   className="w-[20px] h-[20px] mt-1"
                   alt="Time Icon"
                 />
-                {/* <span className="text-[#9898A8] mt-1">valid till</span>{" "}
-                <span className="text-[#007BFF]  mt-1">
-                  {userData?.validity ?? 10}
-                </span> */}
                 <span className="underline text-[#007BFF]">
                   Increase Minutes
                 </span>
               </div>
             )}
-
-            {/* <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
-              <span className="text-[#9898A8]">valid till</span>{" "}
-              <span className="text-[#007BFF]">{userData?.validity ?? 10}</span>
-            </div>
-
-            <div className="mt-5 space-x-3 text-[12px]">
-              <Link href="/terms-conditions" className="text-[#72727]">
-                Terms & Conditions
-              </Link>
-              <Link href="/privacy-policy" className="text-[#72727]">
-                Privacy Policy
-              </Link>
-            </div> */}
           </div>
         </div>
       ) : (
@@ -240,44 +228,17 @@ const MobileNavbar = ({
           />
         </div>
       )}
-
-      {/* <div
-        className={`${
-          loggedIn ? "" : "pt-56"
-        } flex items-center justify-center space-x-2 px-2 rounded-full w-fit`}
-      >
-        <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
-          <button
-            className={`p-1 rounded-full  ${
-              theme === "dark" ? "bg-gray-600" : ""
-            }`}
-            onClick={() => setTheme("dark")}
-          >
-            <Image src={theme == "light" ? MoonF : Moon} className="h-6 w-6 " />
-          </button>
-          <button
-            className={`p-1 rounded-full ${
-              theme === "light" ? "bg-[#000000]" : ""
-            }`}
-            onClick={() => setTheme("light")}
-          >
-            <Image src={theme == "dark" ? SunF : Sun} className="h-6 w-6" />
-          </button>
-        </div>
-      </div> */}
       {loggedIn && (
         <Link
           href="/"
-          className="flex items-center gap-3 mb-10 justify-center border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
+          className="flex items-center justify-center gap-3 px-0 py-2 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[75%]"
           onClick={handleLogout}
         >
           <h2 className="font-bold">Logout</h2>
           <Image src={arrow} alt="logout" />
         </Link>
       )}
-      {/* <div className="border p-2 rounded-[30px] border-[# 6B6B6B] items-center justify-center">
-        <h2 className="text-center text-[18px] text-[#6B6B6B]">Logout</h2>
-      </div> */}
+      <ThemeToggle/>
     </div>
   );
 };

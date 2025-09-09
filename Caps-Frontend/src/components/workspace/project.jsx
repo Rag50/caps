@@ -1,8 +1,9 @@
 "use client";
-import React, { useCallback, useEffect, useState, useRef } from "react";
+import React, { useCallback, useEffect, useState, useRef, useContext } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useTheme } from "next-themes";
+export const dynamic = 'force-dynamic';
+import { useTheme } from "../../context/ThemeContext";
 import {
   collection,
   doc,
@@ -15,11 +16,11 @@ import {
 } from "firebase/firestore";
 import { getAuth, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
+import { useAppContext } from '@/context/AppContext';
 import { app } from "../../utils/firebaseConfig";
-import useUserData from "@/hooks/useUserData";
 import serachIcon from "./icons/search-icon.svg";
 import filterIcons from "./icons/filter-icons.svg";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import Skeleton from "@mui/material/Skeleton";
 import ProjectContainer from "./projectcontainer";
@@ -36,15 +37,15 @@ const Project = ({}) => {
   const { theme } = useTheme();
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [videos, setVideos] = useState([]);
+  const [videoData, setVideoData] = useState(null);
   const user = auth.currentUser;
-   const pathname = usePathname();
-  const { userData, loading, error } = useUserData(user?.uid);
+  const { loggedIn, setVideoData: setGlobalVideoData } = useAppContext();
+  const pathname = usePathname();
   const router = useRouter();
   const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);
   const hideBar = HIDE_NAVBAR_ROUTES.includes(pathname);
 
   const hadleEditvideo = useCallback(async (videoId) => {
-    router.push("/edit-video");
     try {
       const user = auth.currentUser;
 
@@ -60,26 +61,41 @@ const Project = ({}) => {
           const data = docSnap.data();
           // console.log("Fetched video data:", data); // Debugging log
 
-          setVideoData({
+          // Create the video data object
+          const videoData = {
             inputFile: data.videoUrl,
+            inputFileExport: data.videoUrl, // Make sure this is set
             transcription: data.transcriptions,
             raw: data.transcriptions,
             srt: data.srt,
             lang: data.lang,
             key: data.key,
             isOneword: "true",
-          });
+            videoId: videoId,
+            textPosition: data.textPosition || "Bottom center" // Add default text position
+          };
+          
+          // Update both local state and global context
+          setVideoData(videoData);
+          setGlobalVideoData(videoData);
+          
+          // Use a small timeout to ensure state updates are processed
+          // before navigation
+          setTimeout(() => {
+            router.push("/edit-video");
+          }, 100);
         } else {
           console.log("No such document!");
-          // setError("No such document!");
           setVideoData(null);
+          setGlobalVideoData(null);
         }
       }
     } catch (error) {
       console.error("Error fetching video:", error);
-      // setError("Error fetching video.");
+      // Optionally show an error message to the user
+      toast.error("Failed to load video. Please try again.");
     }
-  });
+  }, [router, setGlobalVideoData]);
   const updateVideoName = async (videoId, newName) => {
     try {
       if (!user || !videoId) {
@@ -199,8 +215,8 @@ const Project = ({}) => {
 
   const renderSearchBar = () => (
     <div className="flex justify-between items-center min-w-[280px] w-full">
-      <div className="flex justify-between w-full sm:justify-between items-center gap-2">
-        <div className="flex w-full gap-2">
+      <div className="flex gap-2 justify-between items-center w-full sm:justify-between">
+        <div className="flex gap-2 w-full">
           <input
             className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 py-2 px-6 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
             placeholder="Search by name"
@@ -223,7 +239,7 @@ const Project = ({}) => {
             }
           >
             <Image
-              className="w-10 md:w-8 h-full p-1"
+              className="p-1 w-10 h-full md:w-8"
               src={serachIcon}
               alt="search"
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
@@ -238,14 +254,14 @@ const Project = ({}) => {
             }
           >
             <Image
-              className="w-10 md:w-8 h-full p-1"
+              className="p-1 w-10 h-full md:w-8"
               src={filterIcons}
               alt="filter"
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
             />
           </div>
         </div>
-        <Link className="w-fit h-fit hidden md:flex ml-20" href="/upload-video">
+        <Link className="hidden ml-20 w-fit h-fit md:flex" href="/upload-video">
           <div
             className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
             style={
@@ -275,7 +291,7 @@ const Project = ({}) => {
                 width={24}
               />
             </div>
-            <h1 className="text-white ml-2">Upload New video</h1>
+            <h1 className="ml-2 text-white">Upload New video</h1>
           </div>
         </Link>
       </div>
@@ -284,9 +300,9 @@ const Project = ({}) => {
   const renderVideoGrid = () => (
     <div className="space-y-8 w-full">
       <div>
-        <h2 className="text-xl font-semibold mb-2 text-left">Latest Edits</h2>
+        <h2 className="mb-2 text-xl font-semibold text-left">Latest Edits</h2>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7]">
+        <div className="grid grid-cols-2 gap-7 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black">
           {showSkeleton ? (
             renderSkeletons(5)
           ) : videos.length === 0 ? (
@@ -303,8 +319,8 @@ const Project = ({}) => {
   const renderSmartclips = () => {
     <div className="space-y-8 w-full">
       <div>
-        <h2 className="text-xl font-semibold mb-4 text-left">Latest Edits</h2>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-12 h-full">
+        <h2 className="mb-4 text-xl font-semibold text-left">Latest Edits</h2>
+        <div className="grid grid-cols-2 gap-4 h-full md:grid-cols-5 md:gap-12">
           {showSkeleton ? renderSkeletons(5) : renderVideos(videos)}
         </div>
       </div>
@@ -317,7 +333,7 @@ const Project = ({}) => {
         videoUrl={video.videoUrl}
         createdAt={formatDate(video.createdAt)}
         projectid={video.id}
-        hadleEditvideo={() => hadleEditvideo(video.id)}
+        hadleEditvideo={hadleEditvideo}
         deleteVideo={() => deleteVideo(video.id)}
         videoindex={index}
         downloadVideo={() => downloadVideo(video.id)}
@@ -342,7 +358,7 @@ const Project = ({}) => {
 
   const renderMobileUploadButton = () => (
     <>
-      <div className="md:hidden h-20 fixed bottom-0 left-0 w-full">
+      <div className="fixed bottom-0 left-0 w-full h-20 md:hidden">
         <div
           style={{
             opacity: "32%",
@@ -359,41 +375,6 @@ const Project = ({}) => {
           }}
         />
       </div>
-      {/* <div className="fixed flex md:hidden bg-white dark:bg-black bottom-0 left-0 right-0 h-17 justify-around items-center py-4">
-        <Link className="w-fit h-fit" href="/upload-video">
-          <div
-            className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
-            style={
-              theme === "dark"
-                ? {
-                    background: "#FFFFFF08",
-                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                    border: "1px solid #373739",
-                  }
-                : {
-                    background: "#1F1F1F",
-                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                  }
-            }
-          >
-            <div>
-              <Lottie
-                options={{
-                  loop: true,
-                  autoplay: true,
-                  animationData: animationData,
-                  rendererSettings: {
-                    preserveAspectRatio: "xMidYMid slice",
-                  },
-                }}
-                height={24}
-                width={24}
-              />
-            </div>
-            <h1 className="text-white ml-2">Upload New vsdsdsdideo</h1>
-          </div>
-        </Link>
-      </div> */}
     </>
   );
   return (
@@ -406,7 +387,7 @@ const Project = ({}) => {
           />
         </div>
       )}
-      <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full bg-[#F7F7F7] md:p-0 p-2">
+      <div className="flex flex-col md:items-start items-center md:justify-start w-full h-full bg-[#F7F7F7] dark:bg-black md:p-0 p-2">
         <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
           {/* {renderDragDropArea()} */}
           {/* {renderSearchBar()} */}
@@ -414,11 +395,12 @@ const Project = ({}) => {
           <div className="mt-[10px] w-full space-y-4">
             <h1 className="font-bold text-[20px]">Lets...</h1>
             <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
+              
               <Link
-                className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden "
-                href= {!hideBar ? "/upload-video" : "/login"}
+                className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                href= {loggedIn ? "/upload-video" : "/login"}
               >
-                <div className="flex flex-col md:px-10 px-5">
+                <div className="flex flex-col px-5 md:px-10">
                   <div className="md:text-[20px] text-[16px] font-bold">
                     Generate Subtitles
                   </div>
@@ -426,7 +408,7 @@ const Project = ({}) => {
                     Add subtitle in few seconds of time
                   </div>
                 </div>
-                <div className=" flex flex-col justify-end   items-end  h-full ">
+                <div className="flex flex-col justify-end items-end h-full">
                   <Image
                     src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Cluster 2.png"
                     alt="generate-subtitle"
@@ -437,15 +419,10 @@ const Project = ({}) => {
                 </div>
               </Link>
               <div
-                className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px]"
+                className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                 onClick={() => setShowcommingsoonPopup(true)}
               >
-                <div className="absolute -top-3 md:left-9 left-5">
-                  <div className="bg-[#007BFF] py-1 px-2 rounded-[4px] text-white font-bold  text-[12px]  md:text-[12px]">
-                    Comming Soon
-                  </div>
-                </div>
-                <div className="flex flex-col  md:px-10 px-5">
+                <div className="flex flex-col px-5 md:px-10">
                   <div className="md:text-[20px] text-[16px] font-bold">
                     Smart Clips
                   </div>
@@ -453,7 +430,7 @@ const Project = ({}) => {
                     Extract highlights from a longer video
                   </div>
                 </div>
-                <div className=" flex flex-col justify-end  items-end  h-full ">
+                <div className="flex flex-col justify-end items-end h-full">
                   <Image
                     src="https://capsaistore.blob.core.windows.net/capsaiassets/images/cluster2.png"
                     alt="generate-subtitle"
@@ -467,7 +444,7 @@ const Project = ({}) => {
             { !hideBar && renderVideoGrid()}
           </div>
         </div>
-        {/* {renderMobileUploadButton()} */}
+
       </div>
     </>
   );

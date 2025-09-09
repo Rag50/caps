@@ -4,7 +4,7 @@ import CustomizedSlider from "../common/sliderComp";
 import { load } from "@cashfreepayments/cashfree-js";
 import axios from "axios";
 import Image from "next/image";
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import useUserData from "@/hooks/useUserData";
 import { app } from "../../utils/firebaseConfig";
 import tick from "../../assets/tick.png";
@@ -18,7 +18,7 @@ import {
   orderBy,
   updateDoc,
 } from "firebase/firestore";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
 import { components } from "react-select";
@@ -41,7 +41,7 @@ const CustomOption = ({ data, innerRef, innerProps }) => (
   <div
     ref={innerRef}
     {...innerProps}
-    className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100"
+    className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100 dark:text-black"
   >
     <img
       src={data.image}
@@ -79,10 +79,9 @@ const PricingPlan = ({ plandata }) => {
 
   const router = useRouter();
   const [success, setsuccess] = useState(false);
-  const { setOpen, loggedIn, setLoggedIn, user, video } =
-    useContext(sidebarContext);
+  const { loggedIn, user } = useAppContext();
 
-  const { userData, loading, error } = useUserData(user?.uid);
+  const { userData } = useUserData(user?.uid);
 
   const [customer, setcustomer] = useState({
     email: userData?.email,
@@ -102,6 +101,15 @@ const PricingPlan = ({ plandata }) => {
     }
     fetchCountry();
   }, []);
+
+  // Update selectedPrice whenever currency or index changes
+  useEffect(() => {
+    if (selectedCountry === "USD") {
+      setSelectedPrice(usdPrices[selectedIndex]);
+    } else {
+      setSelectedPrice(inrPrices[selectedIndex]);
+    }
+  }, [selectedCountry, selectedIndex]);
 
   const handleChange = (option) => {
     setSelectedCountry(option.value);
@@ -143,7 +151,7 @@ const PricingPlan = ({ plandata }) => {
 
   const verifyPayment = async (orderId) => {
     try {
-      let res = await axios.post("https://captioncraftbackend.lol/api/verify", {
+      let res = await axios.post("https://capsaicoop.shop/api/verify", {
         orderId: orderId,
       });
 
@@ -159,7 +167,7 @@ const PricingPlan = ({ plandata }) => {
     try {
       console.log(selectedPrice);
 
-      let res = await axios.get("https://captioncraftbackend.lol/api/payment", {
+      let res = await axios.get("https://capsaicoop.shop/api/payment", {
         params: {
           order_amount: selectedPrice,
           customer_name: userData?.name,
@@ -212,7 +220,7 @@ const PricingPlan = ({ plandata }) => {
         return_url: `https://capsai.co/dodo/payment`
       };
 
-      const response = await axios.post("https://captioncraftbackend.lol/api/dodo-payment", requestData);
+      const response = await axios.post("https://capsaicoop.shop/api/dodo-payment", requestData);
 
       if (response.data?.payment_url) {
         setCurrentPaymentId(response.data.payment_id);
@@ -233,7 +241,7 @@ const PricingPlan = ({ plandata }) => {
 
         // Initialize Dodo Payments Checkout
         DodoPayments.Initialize({
-          mode: 'test', // Change to 'live' in production
+          mode: 'live', // Changed to live mode for production
           onEvent: (event) => {
             console.log('Checkout event:', event);
           },
@@ -275,7 +283,7 @@ const PricingPlan = ({ plandata }) => {
             );
             await addDoc(transactionsRef, {
               userId: user?.uid,
-              amount: inrPrices[selectedIndex],
+              amount: selectedPrice,
               currency: selectedCountry,
               status: "success",
               createdAt: new Date(),
@@ -310,7 +318,9 @@ const PricingPlan = ({ plandata }) => {
   };
 
   const currentPlan =
-    plandata.find((planload) => planload.price === inrPrices[selectedIndex]) || { features: [] };
+    selectedCountry === "USD" 
+      ? plandata.find((planload) => planload.usdprize === usdPrices[selectedIndex]) || { features: [] }
+      : plandata.find((planload) => planload.price === inrPrices[selectedIndex]) || { features: [] };
 
   // Get the current price based on selected currency
   const getCurrentPrice = () => {
@@ -383,49 +393,47 @@ const PricingPlan = ({ plandata }) => {
   const minMaxPrices = getMinMaxPrices();
 
   return (
-    <div className=" relative w-fit ">
+    <div className="relative w-fit">
       {paymentSuccess && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-          <div className="bg-white rounded-xl shadow-lg p-6 text-center w-96 relative">
-            {/* Icon Image */}
-            <div className="flex justify-center">
-              <Image src={tick} className="w-80 h-fit" />
-            </div>
-
-            {/* Title */}
-            <h1 className="mt-2 text-xl font-semibold text-gray-800">
-              Minutes Successfully Added!
-            </h1>
-
-            {/* Description */}
-            <p className="mt-2 text-sm text-gray-600">
-              You're all set! Dive into a seamless Capsai
-            </p>
-            <p className=" text-sm text-gray-600">
-              experience and watch your content shine
-            </p>
-            <p className="text-sm text-gray-600">
-              brighter than ever. Happy subtitling!
-            </p>
-
-            {/* Button */}
-            <button
-              onClick={redirect}
-              className="mt-6 w-full bg-black text-white py-3 px-6 rounded-full hover:bg-gray-800 focus:outline-none"
-            >
-              Let's Go!
-            </button>
-          </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+                <div className="relative p-6 text-center bg-[#22C55E] shadow-lg rounded-xl w-96 border-8 m-4 border-white/40">
+                  {/* Icon Image */}
+                  <div className="flex justify-center">
+                    <img src="https://capsaistore.blob.core.windows.net/capsaiassets/p1.png" className="w-80 h-fit z-60" />
+                  </div>
+                  {/* Title */}
+                  <h1 className="mt-1 text-2xl font-semibold text-white" style={{ fontFamily: 'Anton, sans-serif' }}>
+                    Minutes Successfully Added!
+                  </h1>
+      
+                  {/* Description */}
+                  <p className="mt-2 text-white text-md">
+                    You're all set! Dive into a seamless Capsai
+                  </p>
+                  <p className="text-white text-md">
+                    experience and watch your content shine
+                  </p>
+                  <p className="text-white text-md">
+                    brighter than ever. Happy subtitling!
+                  </p>
+      
+                  {/* Button */}
+                  <button
+                    onClick={redirect}
+                    className="w-full px-6 py-3 mt-6 text-white bg-black rounded-full hover:bg-gray-800 focus:outline-none"
+                  >
+                    Let's Go!
+                  </button>
+                </div>
         </div>
       )}
-
       {paymentFailure && (
-        <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-black bg-opacity-50 z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg text-center">
+        <div className="fixed top-0 left-0 z-50 flex items-center justify-center w-full h-full bg-black bg-opacity-50">
+          <div className="p-6 text-center bg-white rounded-lg shadow-lg dark:bg-black dark:border dark:border-gray-600">
             <h2 className="text-2xl font-bold text-red-600">Payment Failed!</h2>
             <p>There was an error processing your payment. Please try again.</p>
             <button
-              className="mt-4 bg-red-600 text-white px-4 py-2 rounded"
+              className="px-4 py-2 mt-4 text-white bg-red-600 rounded"
               onClick={() => setPaymentFailure(false)}
             >
               Close
@@ -434,13 +442,13 @@ const PricingPlan = ({ plandata }) => {
         </div>
       )}
       <div
-        className={`border-2 md:mt-0 mt-6 border-[#F0F0F0]
+        className={`border-2 md:mt-0 mt-6 border-[#F0F0F0] dark:border-gray-700
             rounded-[14px] px-[3px] py-[2px] flex relative `}
       >
         <div className="rounded-[13px] py-6 px-7 bg-white dark:bg-[#1A191D] flex flex-col gap-5">
           <div className="flex flex-col gap-[17px]">
             <div className="flex flex-col gap-3">
-              <div className=" flex flex-col gap-5">
+              <div className="flex flex-col gap-5">
                 <div className="flex items-center justify-between">
                   <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
                     {currentPlan.plan}
@@ -457,12 +465,13 @@ const PricingPlan = ({ plandata }) => {
                     onChange={handleChange}
                   />
                 </div>
-                <div className="flex flex-col text-[#6B6B6B] dark:text-white">
+                <div className="flex flex-col text-[#6B6B6B] ">
                   <span className="font-semibold text-[16px]">
-                    {selectedCountry == "INR" ? "Rs" : "$"} {" "}
-                    <span className="text-3xl text-black dark:text-white font-extrabold">
+                    {selectedCountry === "INR" ? "Rs" : "$"} {" "}
+                    <span className="text-3xl font-extrabold text-black dark:text-white">
                       {getCurrentPrice()}
                     </span>
+                      <span className="text-sm font-extralight">/ One Time</span>
                   </span>
                 </div>
               </div>
@@ -476,7 +485,7 @@ const PricingPlan = ({ plandata }) => {
               />
               <div className=" flex gap-5 -mt-[13px]  justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
                 <div>min {minMaxPrices.min}</div>
-                <div className="text-center ">
+                <div className="text-center">
                   max {minMaxPrices.max}
                 </div>
               </div>
@@ -517,7 +526,7 @@ const PricingPlan = ({ plandata }) => {
                   style={{
                     background:
                       index === 0 && theme === "dark"
-                        ? "#29292B"
+                        ? "#27272A"
                         : index === 0
                           ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
                           : "",
@@ -542,7 +551,7 @@ const PricingPlan = ({ plandata }) => {
                     >
                       {index === 0 ? (
                         <>
-                          <span className="font-semibold text-lg">
+                          <span className="text-lg font-semibold">
                             {feature.split(" ")[0]}
                           </span>{" "}
                           {feature.split(" ").slice(1).join(" ")}
@@ -554,7 +563,7 @@ const PricingPlan = ({ plandata }) => {
                               /\d+/.test(part) ? (
                                 <span
                                   key={idx}
-                                  className="font-semibold text-lg "
+                                  className="text-lg font-semibold"
                                 >
                                   {part}
                                 </span>
@@ -578,7 +587,7 @@ const PricingPlan = ({ plandata }) => {
         </div>
       </div>
 
-      <div className=" md:flex hidden absolute -top-3 w-full  items-center justify-center left-0 right-0 ">
+      <div className="absolute left-0 right-0 items-center justify-center hidden w-full -top-3 md:flex">
         <div className=" rounded-full w-fit text-center px-6 py-1 bg-[#FFEBE8] font-bold text-sm ">
           <div className="bg-gradient-to-r from-[#D100D5] via-[#FF9820] to-[#FF371E]  bg-clip-text text-transparent">
             {currentPlan.Creator}

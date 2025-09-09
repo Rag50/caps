@@ -2,6 +2,7 @@ import React, { useCallback, useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getAuth, signOut } from "firebase/auth";
+import { signOut as nextAuthSignOut } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import useUserData from "@/hooks/useUserData";
 import { IoIosArrowDown } from "react-icons/io";
@@ -37,14 +38,30 @@ const AppNavBar = () => {
     setAnchor(null);
   }, []);
 
-  const handleLogout = useCallback(() => {
-    signOut(auth);
+  const handleLogout = useCallback(async () => {
+    try {
+      // Sign out from both Firebase and NextAuth simultaneously
+      await Promise.all([
+        signOut(auth),
+        nextAuthSignOut({ redirect: false })
+      ]);
+      
+      // Clear any session storage
+      sessionStorage.removeItem("redirected");
+      
+      // Force redirect to home page
+      window.location.href = "/";
+    } catch (error) {
+      console.error("Logout error:", error);
+      // Fallback: still redirect even if there's an error
+      window.location.href = "/";
+    }
   }, []);
 
   return (
-    <div className="hidden md:block w-full">
-      <div className="flex justify-between w-full py-4 px-11 bg-white items-center">
-        <h1 className="text-[20px] font-bold text-center p-1">
+    <div className="hidden w-full md:block dark:bg-black">
+      <div className="flex justify-between items-center px-11 py-4 w-full bg-white dark:bg-black">
+        <h1 className="text-[20px] font-bold text-center p-1 dark:text-white">
           {shouldHideNavbar
             ? "👋 Welcome to CapsAI"
             : `Hello ${userData?.name || "User"} 👋🏼`}
@@ -61,7 +78,7 @@ const AppNavBar = () => {
             onMouseEnter={handleClickLogoutBtn}
             onMouseLeave={handleMouseLeave}
           >
-            <div className="flex items-center border rounded-[24px] p-[6px]">
+            <div className="flex items-center border rounded-[24px] p-[6px] ">
               {userData ? (
                 <div className="px-1">
                   <Image
@@ -69,18 +86,17 @@ const AppNavBar = () => {
                     height={25}
                     src={userData.image}
                     alt="User"
-                    className="rounded-full object-cover"
+                    className="object-cover rounded-full"
                   />
                 </div>
               ) : (
-                <div className="font-semibold py-1 px-2 text-white rounded-full">
+                <div className="px-2 py-1 font-semibold text-white rounded-full">
                   <h1>C</h1>
                 </div>
               )}
               <IoIosArrowDown
                 className={`text-stone-600 transform transition-transform duration-300 ${
-                  open ? "rotate-180" : ""
-                }`}
+                  open ? "rotate-180" : ""}`}
                 onClick={handleClickLogoutBtn}
               />
             </div>
@@ -94,7 +110,7 @@ const AppNavBar = () => {
                 <div className="shadow-lg rounded-[12px] bg-white dark:bg-[#29292B] p-5 w-60">
                   <Link
                     href="/"
-                    className="flex justify-center items-center gap-3 border border-stone-300 rounded-full p-3 text-stone-700 dark:text-stone-400"
+                    className="flex gap-3 justify-center items-center p-3 rounded-full border border-stone-300 text-stone-700 dark:text-stone-400"
                     onClick={handleLogout}
                   >
                     <p>Logout</p>

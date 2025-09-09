@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import ReactDOM from "react-dom";
 import GradientBorderBox from "../ui/GradientBorderBox";
 import { isMobile } from "react-device-detect";
@@ -12,7 +12,7 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
     top: `${position.top}px`,
     left: `${isMobile ? "50%" : 390}px`,
     zIndex: 1000,
-    backgroundColor: `${theme === "dark" ? "#333333" : "#ffffff"}`,
+    backgroundColor: `${theme === "dark" ? "#272629" : "#ffffff"}`,
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
     padding: "12px",
     borderRadius: "10px",
@@ -22,7 +22,7 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
 
   return ReactDOM.createPortal(
     <div style={popupStyle}>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 dark:bg-[#272629]">
         <div className="text-sm font-bold">
           How can AI make your subtitles better?
         </div>
@@ -31,19 +31,19 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
             title: "Add Auto Emojis",
             description: "Add playful emojis",
             cta: "coming soon",
-            iconSrc:
-              "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803.png",
+            iconSrc: theme === "dark" ? "https://capsaistore.blob.core.windows.net/capsaiassets/emoji.png"
+             : "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803.png",
           },
           {
             title: "Add Sound Effects",
             description: "Sync with sound effects",
             cta: "coming soon",
-            iconSrc:
-              "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803 (1).png",
+            iconSrc: theme === "dark" ? "https://capsaistore.blob.core.windows.net/capsaiassets/music.png"
+             : "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803 (1).png",
           },
         ].map((item, index) => (
           <div key={index} className="flex items-center justify-between gap-2">
-            <div className="flex gap-2 items-center">
+            <div className="flex items-center gap-2">
               <Image
                 src={item.iconSrc}
                 className="w-[36px] h-[36px]"
@@ -52,10 +52,10 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
                 alt="Union Icon"
               />
               <div className="flex flex-col">
-                <div className="font-bold text-[13px] text-[#000000]">
+                <div className="font-bold text-[13px] text-[#000000] dark:text-white">
                   {item.title}
                 </div>
-                <div className="font-normal text-[#B0B0B0] text-[12px] overflow-hidden">
+                <div className="font-normal text-[#B0B0B0] text-[12px] overflow-hidden dark:text-[#6C6C6D]">
                   {item.description}
                 </div>
               </div>
@@ -65,7 +65,7 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
                 item.cta === "coming soon"
                   ? "bg-[#F0F0F0] text-[#B0B0B0]"
                   : "bg-[#ffffff] text-black"
-              } p-1 text-[13px] border border-[#F0F0F0] rounded-md text-center items-center justify-center w-[100px] h-[30px]`}
+              } p-1 text-[13px] border border-[#F0F0F0] rounded-md text-center dark:bg-black dark:border-none items-center justify-center w-[100px] h-[30px]`}
               onClick={item.cta === "coming soon" ? null : AIEmojiHadler}
             >
               {item.cta === "coming soon"
@@ -90,6 +90,7 @@ const TopOptionsBar = ({
 }) => {
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
   const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
+  const { theme } = useTheme();
 
   // Add useEffect to watch isBottomSheetOpen changes
   useEffect(() => {
@@ -107,14 +108,14 @@ const TopOptionsBar = ({
   };
   return (
     <div className="flex items-center justify-between gap-3">
-      <div className="flex w-full justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-[6px] p-1.5">
+      <div className="flex w-full justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-[6px] ">
         {addOptions?.map((item, index) => (
           <div
             key={index}
             onClick={() => handleOptionClick(item)}
             className={`w-full h-10 flex justify-center items-center rounded-[6px] font-semibold ${
               item === videoOptionSession
-                ? "bg-white shadow py-1.5 px-4 font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF29] dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29]"
+                ? "bg-white shadow py-1.5 px-4 font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                 : "font-normal text-[#757575] py-1.5 px-4"
             }`}
           >
@@ -123,8 +124,8 @@ const TopOptionsBar = ({
         ))}
       </div>
       <Image
-        src={
-          "https://capsaistore.blob.core.windows.net/capsaiassets/images/frame.png"
+        src={ theme === "dark" ? "https://capsaistore.blob.core.windows.net/capsaiassets/pen.png"
+         : "https://capsaistore.blob.core.windows.net/capsaiassets/images/frame.png"
         }
         className="w-[36px] h-[36px] md:w-[44px] md:h-[44px]"
         width={44}

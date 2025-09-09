@@ -59,12 +59,12 @@ const ProjectContainer = ({
     };
   }, []);
   return (
-    <div className="w-[188px] bg-[#F7F7F7]">
+    <div className="w-[188px] bg-[#F7F7F7] dark:bg-black">
       {Rename && (
-        <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+        <div className="flex absolute inset-0 z-50 justify-center items-center w-full h-full">
+          <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
           <div className="w-[346px]  rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-            <div className=" flex flex-col gap-5 items-center">
+            <div className="flex flex-col gap-5 items-center">
               <div
                 className="text-[24px] font-normal"
                 style={{ fontFamily: "Anton, sans-serif" }}
@@ -76,16 +76,16 @@ const ProjectContainer = ({
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
               />
-              <div className="flex justify-between w-full gap-4">
+              <div className="flex gap-4 justify-between w-full">
                 <button
-                  className="py-2 px-4 bg-white border border-black rounded-full w-full"
+                  className="px-4 py-2 w-full bg-white rounded-full border border-black"
                   onClick={() => setRename(!Rename)}
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleRenameSubmit}
-                  className="py-2 px-4 bg-black text-white border border-black rounded-full w-full"
+                  className="px-4 py-2 w-full text-white bg-black rounded-full border border-black"
                 >
                   Rename
                 </button>
@@ -100,10 +100,13 @@ const ProjectContainer = ({
           <source src={videoUrl} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100">
+        <div className="flex absolute inset-0 justify-center items-center opacity-0 group-hover:opacity-100">
           <button
-            className="bg-white p-4 rounded-full"
-            onClick={hadleEditvideo}
+            className="p-4 bg-white rounded-full"
+            onClick={(e) => {
+              e.stopPropagation();
+              hadleEditvideo(projectid);
+            }}
           >
             {" "}
             <Image
@@ -123,7 +126,7 @@ const ProjectContainer = ({
           <div className="text-gray-800 dark:text-white text-[14px]">
             {videoName} 
           </div>
-          <div className="relative inline-block text-left" ref={dropdownRef}>
+          <div className="inline-block relative text-left" ref={dropdownRef}>
             <button
               onClick={toggleDropdown}
               className="rounded-full hover:bg-gray-200 focus:outline-none"
@@ -142,7 +145,7 @@ const ProjectContainer = ({
                     <Image
                       src={editicon}
                       alt="dot icon"
-                      className="ml-1 mr-2 h-[18px] w-[18px]"
+                      className="ml-1 mr-2 h-[18px] w-[18px] "
                     />
                     Rename
                   </button>

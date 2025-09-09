@@ -18,7 +18,7 @@ export function useVideoState() {
 
   const togglePlay = useCallback(() => {
     setIsPlaying((prev) => !prev);
-  }, [isPlaying]);
+  },[]);
 
   const pause = useCallback(() => {
     if (videoRef.current) {
@@ -29,13 +29,16 @@ export function useVideoState() {
   }, []);
 
   const seek = useCallback((time) => {
-    if (videoRef.current) {
-      videoRef.current.currentTime = time;
-      setIsSeeking(true);
-      console.log("time", time);
-      setCurrentTime(time);
-      // Reset seeking state after a small delay
-      setTimeout(() => setIsSeeking(false), 100);
+    if (videoRef.current && isFinite(time) && time >= 0) {
+      try {
+        videoRef.current.currentTime = time;
+        setIsSeeking(true);
+        setCurrentTime(time);
+        // Reset seeking state after a small delay
+        setTimeout(() => setIsSeeking(false), 100);
+      } catch (error) {
+        console.error("Error seeking video:", error);
+      }
     }
   }, []);
 

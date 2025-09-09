@@ -4,17 +4,18 @@ import { Suspense, useContext, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import PaymentStatus from '@/components/paymentStatus/PaymentStatus';
 import useUserData from '@/hooks/useUserData';
-import { sidebarContext } from '@/app/layout';
+import { useAppContext } from '@/context/AppContext';
 import { collection, doc, getDocs, getFirestore, query, updateDoc, where } from 'firebase/firestore';
 import { app } from '../../../utils/firebaseConfig';
-
+// routing errors
 const db = getFirestore(app);
+
 
 function DodoPaymentContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [statusText, setStatusText] = useState('Processing your payment...');
-  const { user } = useContext(sidebarContext);
+  const { user } = useAppContext();
   const { userData, loading, error } = useUserData(user?.uid);
   let planData;
 
@@ -32,7 +33,7 @@ function DodoPaymentContent() {
     async function verifyPayment() {
       try {
         const res = await fetch(
-          `https://captioncraftbackend.lol/api/verify-dodo-payment?payment_id=${paymentId}&status=${status}`
+          `https://capsaicoop.shop/api/verify-dodo-payment?payment_id=${paymentId}&status=${status}`
         );
         const data = await res.json();
 
@@ -62,7 +63,7 @@ function DodoPaymentContent() {
           });
 
           setStatusText('Payment processed! Redirecting...');
-          setTimeout(() => router.push('/'), 3000);
+          setTimeout(() => router.push('/workspace/projects'), 3000);
         } catch (dbError) {
           console.error('Database update error:', dbError);
           setStatusText('Payment verified but failed to update user data.');

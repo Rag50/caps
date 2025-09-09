@@ -16,7 +16,7 @@ export default function Footer() {
         </div>
 
         <h1
-          className=" text-center md:text-3xl text-2xl md:px-0 px-10"
+          className="px-10 text-2xl text-center md:text-3xl md:px-0"
           style={{
             fontFamily: "'Playfair Display', serif",
             fontStyle: "italic",
@@ -25,7 +25,7 @@ export default function Footer() {
           Save around hundreds of hours with CapsAI
         </h1>
 
-        <div className="flex justify-center items-center gap-5">
+        <div className="flex items-center justify-center gap-5">
           <IconButton
             onClick={() =>
               window.open("https://www.instagram.com/caps_ai_/", "_blank")
@@ -52,11 +52,11 @@ export default function Footer() {
           </IconButton>
         </div>
 
-        <div className=" md:hidden justify-center items-center">
+        <div className="items-center justify-center md:hidden">
           <h3 className="text-center md:hidden ">Powered by</h3>
           <img
-            src="https://capsaistore.blob.core.windows.net/capsaiassets/images/poweredbyImage.png"
-            className="w-[250px] h-full m-auto mt-2"
+            src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Poweredbyimages.png"
+            className="w-[300px] h-full m-auto mt-2"
           />
         </div>
         <div className="flex flex-col mb-6 item-center justify-center text-center gap-[24px]">
@@ -66,11 +66,11 @@ export default function Footer() {
           <Link href={"/auto-subtitle-generator"}>AI Podcast Editor</Link>
           <Link href={"/blog"}>Blogs</Link>
         </div>
-        <div className="flex justify-center items-center gap-5 mb-2 text-sm font-light">
-          <Link href={"/terms-and-conditions"} className=" duration-300">
+        <div className="flex items-center justify-center gap-5 mb-2 text-sm font-light">
+          <Link href={"/terms-and-conditions"} className="duration-300 ">
             Terms & Conditions
           </Link>
-          <Link href={"/privacy-and-policy"} className=" duration-300">
+          <Link href={"/privacy-policy"} className="duration-300 ">
             Privacy Policy
           </Link>
           <a href="mailto:support@capsai.co" className="duration-300">
@@ -85,12 +85,12 @@ export default function Footer() {
 
       {/* desktop footer */}
       <div>
-        <div className="md:flex hidden flex-col bg-[#1D1C20] text-white px-[120px] ">
-          <div className="flex flex-row py-10 justify-between ">
+        <div className="md:flex hidden flex-col bg-[#1D1C20] text-white px-[30px] ">
+          <div className="flex flex-row justify-between py-10 ">
             <div className="flex flex-col justify-between">
               {" "}
               <Image width={140} height={140} src={logoDark} alt="Image" />
-              <h1 className=" text-xl mt-5">
+              <h1 className="mt-5 text-xl ">
                 Save around hundreds of hours with CapsAI
               </h1>
               <div className="mt-5 ">
@@ -103,7 +103,7 @@ export default function Footer() {
               </div>
             </div>
             <div className="flex flex-col">
-              <div className="flex justify-between items-center gap-5">
+              <div className="flex items-center justify-end gap-6">
                 <IconButton
                   onClick={() =>
                     window.open("https://www.instagram.com/caps_ai_/", "_blank")
@@ -129,7 +129,7 @@ export default function Footer() {
                   <FaLinkedin />
                 </IconButton>
               </div>
-              <div className="flex flex-row gap-10 w-full">
+              <div className="flex flex-row w-full gap-10">
                 <div className="text-[14px] flex flex-col items-end justify-end">
                   <Link
                     href={"/blog"}
@@ -145,10 +145,10 @@ export default function Footer() {
                     AI Podcast Editor
                   </Link>
                   <Link
-                    href={"/"}
+                    href={"/youtube-short-downloader"}
                     className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
-                    For LinkedIn growth
+                    Youtube short downloader
                   </Link>
                   <Link
                     href={"/auto-subtitle-generator"}
@@ -172,7 +172,7 @@ export default function Footer() {
                   </Link>
 
                   <Link
-                    href={"/terms-and-conditions"}
+                    href={"/privacy-policy"}
                     className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
                   >
                     Privacy policy
@@ -195,7 +195,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
+      </div> 
     </>
   );
 }
@@ -204,7 +204,7 @@ function IconButton({ children, onClick }) {
   return (
     <button
       onClick={onClick}
-      className="text-white bg-[#000000] px-5 py-5 hover:bg-gray-800 duration-300 rounded-full text-3xl"
+      className="text-white bg-[#000000] px-4 py-4 hover:bg-gray-800 duration-300 rounded-full text-3xl"
     >
       {children}
     </button>
@@ -214,9 +214,9 @@ function IconButton({ children, onClick }) {
 //theme toggle buttons
 
 {
-  /* <div className="flex items-center justify-center space-x-2 p-2  rounded-full">
-        <span className="text-white font-medium cursor-pointer">Preferences</span>
-        <div className="flex items-center space-x-2 bg-black p-1 rounded-full">
+  /* <div className="flex items-center justify-center p-2 space-x-2 rounded-full">
+        <span className="font-medium text-white cursor-pointer">Preferences</span>
+        <div className="flex items-center p-1 space-x-2 bg-black rounded-full">
           <button
             className={`p-2 rounded-full ${theme === 'dark' ? 'bg-gray-600' : ''}`}
             onClick={() => setTheme('dark')}
@@ -242,9 +242,9 @@ function IconButton({ children, onClick }) {
 //theme toggle buttons
 
 {
-  /* <div className="flex items-center justify-center space-x-2 p-2  rounded-full">
-        <span className="text-white font-medium cursor-pointer">Preferences</span>
-        <div className="flex items-center space-x-2 bg-black p-1 rounded-full">
+  /* <div className="flex items-center justify-center p-2 space-x-2 rounded-full">
+        <span className="font-medium text-white cursor-pointer">Preferences</span>
+        <div className="flex items-center p-1 space-x-2 bg-black rounded-full">
           <button
             className={`p-2 rounded-full ${theme === 'dark' ? 'bg-gray-600' : ''}`}
             onClick={() => setTheme('dark')}

@@ -7,10 +7,10 @@ import Button from "../common/Button";
 import { useRouter } from "next/navigation";
 import styles from "./Slider.module.css";
 import SubmittedComponent from "./Submitted";
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import useUserData from "@/hooks/useUserData";
 import axios from "axios";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 
 const Star = ({ filled, onClick, theme }) => (
   <div
@@ -35,9 +35,8 @@ const FeedbackComponent = () => {
   const [isFeedBackEmpty, setIsFeedBackEmpty] = useState(false);
   const formData = new FormData();
   const [submitted, setSubmitted] = useState(false);
-  const { setOpen, loggedIn, setLoggedIn, user, video } =
-    useContext(sidebarContext);
-  const { userData, loading, error } = useUserData(user?.uid);
+  const {user } = useAppContext();
+  const { userData} = useUserData(user?.uid);
   const [rating, setRating] = useState(3);
 
   const emojis = ["😠", "😐", "🙂", "😊", "😍"];
@@ -84,7 +83,7 @@ const FeedbackComponent = () => {
     return <SubmittedComponent />;
   } else {
     return (
-      <div className="flex flex-col items-center justify-center">
+      <div className="flex flex-col items-center justify-center dark:bg-black">
         <div className="sm:pt-8">
           <Image
             src={theme === "dark" ? require("./feedback-big-screen-dark.png") : require("./feedback-big-screen.png")}
@@ -94,7 +93,7 @@ const FeedbackComponent = () => {
           <Image
             src={theme === "dark" ? require("./feedback-small-screen-dark.png") : require("./feedback-small-screen.png")}
             alt="Feedback"
-            className="sm:hidden p-5"
+            className="p-5 sm:hidden"
           />
         </div>
         <div className="w-[90vw] sm:w-[408px]">
@@ -144,11 +143,11 @@ const FeedbackComponent = () => {
               {/* <div className={styles.emoji} style={emojiPosition}>{getEmoji(rating)}</div> */}
             </div>
             <div className="flex justify-between pt-3 pb-2 text-[#919191] dark:text-[#E6E6E6]">
-              <p className="text-sm">Not good</p>
-              <p className="text-sm">Best so far</p>
+              <p className="text-sm dark:text-[#6C6C6D]">Not good</p>
+              <p className="text-sm dark:text-[#6C6C6D]">Best so far</p>
             </div>
           </div>
-          <div className="pb-4 sm:hidden">
+          <div className="pb-4 sm:hidden ">
             <p className="text-lg font-bold">Write your Query/Review</p>
             {/* <p className="">
               Draft your issues you face or any feedback you want to give
@@ -157,7 +156,7 @@ const FeedbackComponent = () => {
             </p> */}
           </div>
           <textarea
-            className="w-full h-[169px] bg-[#F2F2F2] dark:bg-[#1D1C20] border-2 border-[#D4D4D4] dark:border-[#141416] text-black dark:text-white p-2 rounded-lg focus:border-[#000000] focus:outline-none resize-none"
+            className="w-full h-[169px] bg-[#F2F2F2] dark:bg-[#1C1D1F] border-2 border-[#D4D4D4] dark:border-[#262729] text-black  dark:text-white p-3 rounded-lg focus:border-[#000000] focus:outline-none resize-none"
             placeholder="Which feature can we add to improve? or any else issue you face 🖊️ "
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
@@ -167,12 +166,14 @@ const FeedbackComponent = () => {
           </p>
         </div>
         <div className="w-[90vw] sm:w-[388px] md:p-2">
-          <Button
-            name={"Submit"}
+          <button
             onClick={submitForm}
-            wfull={true}
-            buttonColor={(theme === "dark") ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]" : "bg-black"}
-          />
+            className="w-full px-4 py-4 rounded-3xl font-semibold text-md transition 
+                      bg-black text-white dark:bg-white dark:text-black 
+                      dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+          >
+            Submit
+          </button>
           <Button
             name={"I'll do it later"}
             onClick={() => {
@@ -182,17 +183,17 @@ const FeedbackComponent = () => {
             buttonType={1}
           />
         </div>
-        <div className="hidden sm:flex justify-center items-center place-items-end h-full mt-5 sm:mt-24 mb-5 gap-5 text-sm font-light">
+        <div className="items-center justify-center hidden h-full gap-5 mt-5 mb-5 text-sm font-light sm:flex place-items-end sm:mt-[45px]">
           <Link
             href={"/terms-and-conditions"}
-            className=" duration-300"
+            className="duration-300 "
           >
             Terms & Conditions
           </Link>
           <div className="h-[6px] w-[6px] rounded-full bg-[#727272]"></div>
           <Link
             href={"/privacy-and-policy"}
-            className=" duration-300"
+            className="duration-300 "
           >
             Privacy Policy
           </Link>

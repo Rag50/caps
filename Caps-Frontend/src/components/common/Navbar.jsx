@@ -4,49 +4,47 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useContext, useEffect, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
-import { RxCross1 } from "./Icons";
 import Button from "./Button";
 import logo from "../../assets/logo.svg";
 import logoDark from "../../assets/logo-dark.svg";
-import logo1 from "../../assets/logo1.png";
-import logoutArrow from "../../assets/icon/logoutArrow.png";
 import { IoMenu } from "../common/Icons";
-import { sidebarContext } from "../../app/layout";
+import { useAppContext } from '@/context/AppContext';
 import Link from "next/link";
-import { useSession } from "next-auth/react";
-import videoIcon from "../../assets/video/video-icon.png";
 import arrow from "../../assets/icon/logoutArrow.png";
 import { deleteCookie } from "../../utils/cookieUtil";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import { styled } from "@mui/system";
 import useUserData from "@/hooks/useUserData";
-import { useTheme } from "next-themes";
+import { useTheme } from '../../context/ThemeContext';
+import ThemeToggle from '../../components/ui/ThemeToggle'
+
+
 import {
-  signInWithPopup,
   signOut,
-  onAuthStateChanged,
   getAuth,
 } from "firebase/auth";
+import { signOut as nextAuthSignOut } from "next-auth/react";
 import { app } from "../../utils/firebaseConfig";
-import { useExportContext } from "../../context/exportContext";
 import MobileNavbar from "./MobileNavbar";
 
 const auth = getAuth(app);
 
 export default function Navbar() {
-  const { theme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
+  const { theme, toggleTheme } = useTheme();
 
-  const { loggedIn, user } = useContext(sidebarContext);
+  const [isOpen, setIsOpen] = useState(false);
+
+
+  const { loggedIn, user } = useAppContext();
   const [open, setOpen] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  const { userData, loading, error } = useUserData(user?.uid);
-  const { exportData, setExportData, processExportData } = useExportContext();
+  const { userData } = useUserData(user?.uid);
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
     const isInstagram = userAgent.includes("Instagram");
@@ -91,52 +89,50 @@ export default function Navbar() {
     }
   }, [pathname]);
 
-  const homepath = pathname === "/";
-  const UploadvideoPath = pathname === "/upload-video";
-  const editVideoPath = pathname === "/edit-video";
   const isHomePage = pathname === "/";
+  const handleSelect = (path) => {
+    setIsOpen(false);
+    router.push(path);
+  };
 
-  // useEffect(() => {
-  //   const handleStorageChange = () => {
-  //     setVideo(sessionStorage.getItem("video") || "");
-  //   };
-
-  //   window.addEventListener("storage", handleStorageChange);
-
-  //   return () => {
-  //     window.removeEventListener("storage", handleStorageChange);
-  //   };
-  // }, []);
-
-  const handleLogout = useCallback(() => {
-    deleteCookie("accessToken");
-    signOut(auth);
+  const handleLogout = useCallback(async () => {
+    try {
+      // Clear access token cookie
+      deleteCookie("accessToken");
+      
+      // Sign out from both Firebase and NextAuth simultaneously
+      await Promise.all([
+        signOut(auth),
+        nextAuthSignOut({ redirect: false })
+      ]);
+      
+      // Clear any session storage
+      sessionStorage.removeItem("redirected");
+      
+      // Force redirect to home page
+    } catch (error) {
+      console.error("Logout error:", error);
+      // Fallback: still redirect even if there's an error
+      window.location.href = "/";
+    }
   }, []);
 
   const [anchor, setAnchor] = useState(null);
 
-  const handleexport = () => {
-    const result = processExportData();
-    // console.log(result);
-  };
   const handleClickLogoutBtn = (event) => {
     setOpen(!open);
     setAnchor(event.currentTarget);
   };
-  // const open = Boolean(anchor);
+  
   const id = open ? "simple-popup" : undefined;
 
   return (
     <div
-      className={`w-full ${
-        isHomePage
-          ? "bg-[linear-gradient(282.98deg,_rgba(231,_255,_238,_0.4)_2.46%,_rgba(229,_234,_255,_0.4)_51.52%,_rgba(251,_230,_243,_0.4)_95.11%)]"
-          : "bg-white"
-      }`}
+      className={`w-full bg-white dark:bg-black`}
     >
-      <div className="relative  flex justify-between items-center md:py-3 md:px-20 md:pt-8 md:mb-[0px] mb-[60px]">
+      <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
-          <Link href="/" className=" hidden md:flex">
+          <Link href="/" className="hidden md:flex">
             <Image
               width={140}
               height={140}
@@ -145,24 +141,53 @@ export default function Navbar() {
             />
           </Link>
           <div className="hidden md:flex md:gap-10 md:items-center">
-            <Link href="/pricing" className=" dark:text-[#EDEDED]">
+            <Link href="/pricing" className="dark:font-black dark:text-[#B3B3B3]">
               Pricing
             </Link>
+            {" "}
+                <div className="inline-block relative text-left">
+                  <Link href="/blog" className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]">Blogs</Link>
+                  <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="pl-7 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
+                  >
+                    Free Tools  ▾
+                  </button>
+
+                  {isOpen && (
+                    <div className="absolute -left-12 top-9 z-10 mt-2 w-60 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
+                      <div className="">
+                        <button
+                          onClick={() => handleSelect('/youtube-short-downloader')}
+                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          YouTube Shorts Downloader
+                        </button>
+                        <button
+                          onClick={() => handleSelect('/youtube-thumbnail-downloader')}
+                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          YouTube Thumbnail Downloader
+                        </button>
+                        <button
+                          onClick={() => handleSelect('/instagram-reels-downloader')}
+                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          Instagram Reels Downloader
+                        </button>
+                        {/* Add more tools here as needed */}
+                      </div>
+                    </div>
+                  )}
+                </div>
             {loggedIn ? (
               <>
-                {/* <Link href="/workspace/projects" className="">
-                  Workspace
-                </Link>
-                <Link href="/feedback" className="dark:text-[#EDEDED]">
-                  Feedback
-                </Link> */}
                 <div className="flex gap-5 justify-center items-center">
                   <div
-                    className= {`flex items-center gap-2 border p-2 ${isHomePage ? "bg-black text-white" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
-                    // onClick={handleClickLogoutBtn}
+                    className= {`flex items-center gap-2 border p-2 ${isHomePage ? "text-white bg-black" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
                     onClick={() => router.push("/workspace/projects")}
                   >
-                    <div className="flex items-center ">
+                    <div className="flex items-center">
                       {userData ? (
                         <div className="px-1">
                           <Image
@@ -170,11 +195,11 @@ export default function Navbar() {
                             height={25}
                             src={userData.image}
                             alt="edit"
-                            className="rounded-full object-cover"
+                            className="object-cover rounded-full"
                           />
                         </div>
                       ) : (
-                        <div className="font-semibold py-1 px-2 text-white rounded-full">
+                        <div className="px-2 py-1 font-semibold text-white rounded-full">
                           <h1>C</h1>
                         </div>
                       )}
@@ -197,42 +222,17 @@ export default function Navbar() {
 
                     {!isHomePage && (
                       <IoIosArrowDown
-                        className=" text-stone-600"
+                        className="text-stone-600"
                         onClick={handleClickLogoutBtn}
                       />
                     )}
                   </div>
-                  {/* //settheme buttons */}
-                  {/* <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
-                    <button
-                      className={`p-1 rounded-full  ${
-                        theme === "dark" ? "bg-gray-600" : ""
-                      }`}
-                      onClick={() => setTheme("dark")}
-                    >
-                      <Image
-                        src={theme == "light" ? MoonF : Moon}
-                        className="h-6 w-6 "
-                      />
-                    </button>
-                    <button
-                      className={`p-1 rounded-full ${
-                        theme === "light" ? "bg-[#000000]" : ""
-                      }`}
-                      onClick={() => setTheme("light")}
-                    >
-                      <Image
-                        src={theme == "dark" ? SunF : Sun}
-                        className="h-6 w-6"
-                      />
-                    </button>
-                  </div> */}
                 </div>
                 <BasePopup id={id} open={open} anchor={anchor}>
                   <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
                     <div className="border-b border-b-[#F4F4F4] py-1">
                       <div>
-                        <span className="font-semibold mr-2 text-stone-800 dark:text-stone-100">
+                        <span className="mr-2 font-semibold text-stone-800 dark:text-stone-100">
                           {userData ? userData.videomins : 5}
                         </span>
                         <span className="text-stone-600 dark:text-stone-300">
@@ -285,11 +285,6 @@ export default function Navbar() {
                       {userData?.usertype === "premium" && (
                         <>
                           <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
-                            {/* <span className="text-[#9898A8] ">valid till</span>
-                            {"  "}
-                            <span className="text-[#007BFF]">
-                              {userData ? userData.validity : 10}
-                            </span> */}
                             <span>Increse Limit</span>
                           </div>
                         </>
@@ -298,7 +293,7 @@ export default function Navbar() {
 
                     <Link
                       href="/"
-                      className="flex items-center gap-3 my-3 border border-stone-300 rounded-full px-5 py-2 text-stone-700 dark:text-stone-400"
+                      className="flex gap-3 items-center px-5 py-2 my-3 rounded-full border border-stone-300 text-stone-700 dark:text-stone-400"
                       onClick={handleLogout}
                     >
                       <p>Logout</p>
@@ -306,13 +301,11 @@ export default function Navbar() {
                     </Link>
                   </div>
                 </BasePopup>
+                {/* <ThemeToggle/> */}
               </>
+              
             ) : (
               <>
-                {" "}
-                <Link href="/#features" className=" dark:text-[#EDEDED]">
-                  Features
-                </Link>
                 <div className="flex gap-5 justify-center items-center">
                   <Button
                     name={"Get Started"}
@@ -325,33 +318,13 @@ export default function Navbar() {
                   >
                     {" "}
                   </Button>
-                  {/* <div className="flex items-center space-x-2 dark:bg-black bg-[#EDEDED] p-1 rounded-full w-[84px] h-[36px]">
-                    <button
-                      className={`p-1 rounded-full  ${
-                        theme === "dark" ? "bg-gray-600" : ""
-                      }`}
-                      onClick={() => setTheme("dark")}
-                    >
-                      <Image
-                        src={theme == "light" ? MoonF : Moon}
-                        className="h-6 w-6 "
-                      />
-                    </button>
-                    <button
-                      className={`p-1 rounded-full ${
-                        theme === "light" ? "bg-[#000000]" : ""
-                      }`}
-                      onClick={() => setTheme("light")}
-                    >
-                      <Image
-                        src={theme == "dark" ? SunF : Sun}
-                        className="h-6 w-6"
-                      />
-                    </button>
-                  </div> */}
+                  
+                  {/* <ThemeToggle/> */}
+
                 </div>
               </>
             )}
+            <ThemeToggle/>
           </div>
         </>
         <div
@@ -359,7 +332,7 @@ export default function Navbar() {
         >
           {open && (
             <div
-              className="fixed inset-0 bg-black/10  z-40"
+              className="fixed inset-0 z-40 bg-black/10"
               onClick={() => setOpen(false)}
             />
           )}
@@ -374,7 +347,7 @@ export default function Navbar() {
               </Link>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-2 border border-slate-400 rounded-full text-2xl"
+                className="p-2 text-2xl rounded-full border border-slate-400"
               >
                 <IoMenu />
               </button>
@@ -383,7 +356,7 @@ export default function Navbar() {
             <>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-2 border border-slate-400 rounded-full text-2xl"
+                className="p-2 text-2xl rounded-full border border-slate-400"
               >
                 <IoMenu />
               </button>
@@ -416,7 +389,7 @@ export default function Navbar() {
             <>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-2 border border-slate-400 rounded-full text-2xl"
+                className="p-2 text-2xl rounded-full border border-slate-400"
               >
                 <IoMenu />
               </button>
@@ -485,68 +458,68 @@ const blue = {
   700: "#0066CC",
 };
 
-const PopupBody = styled("div")(
-  ({ theme }) => `
-  width: max-content;
-  padding: 12px 16px;
-  margin: 8px;
-  border-radius: 8px;
-  border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
-  background-color: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
-  box-shadow: ${
-    theme.palette.mode === "dark"
-      ? `0px 4px 8px rgb(0 0 0 / 0.7)`
-      : `0px 4px 8px rgb(0 0 0 / 0.1)`
-  };
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-weight: 500;
-  font-size: 0.875rem;
-  z-index: 1;
-`
-);
+// const PopupBody = styled("div")(
+//   ({ theme }) => `
+//   width: max-content;
+//   padding: 12px 16px;
+//   margin: 8px;
+//   border-radius: 8px;
+//   border: 1px solid ${theme.palette.mode === "dark" ? grey[700] : grey[200]};
+//   background-color: ${theme.palette.mode === "dark" ? grey[900] : "#fff"};
+//   box-shadow: ${
+//     theme.palette.mode === "dark"
+//       ? `0px 4px 8px rgb(0 0 0 / 0.7)`
+//       : `0px 4px 8px rgb(0 0 0 / 0.1)`
+//   };
+//   font-family: 'IBM Plex Sans', sans-serif;
+//   font-weight: 500;
+//   font-size: 0.875rem;
+//   z-index: 1;
+// `
+// );
 
-const ButtonComponent = styled("button")(
-  ({ theme }) => `
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-weight: 600;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  background-color: ${blue[500]};
-  padding: 8px 16px;
-  border-radius: 8px;
-  color: white;
-  transition: all 150ms ease;
-  cursor: pointer;
-  border: 1px solid ${blue[500]};
-  box-shadow: 0 2px 4px ${
-    theme.palette.mode === "dark"
-      ? "rgba(0, 0, 0, 0.5)"
-      : "rgba(0, 127, 255, 0.5)"
-  }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
+// const ButtonComponent = styled("button")(
+//   ({ theme }) => `
+//   font-family: 'IBM Plex Sans', sans-serif;
+//   font-weight: 600;
+//   font-size: 0.875rem;
+//   line-height: 1.5;
+//   background-color: ${blue[500]};
+//   padding: 8px 16px;
+//   border-radius: 8px;
+//   color: white;
+//   transition: all 150ms ease;
+//   cursor: pointer;
+//   border: 1px solid ${blue[500]};
+//   box-shadow: 0 2px 4px ${
+//     theme.palette.mode === "dark"
+//       ? "rgba(0, 0, 0, 0.5)"
+//       : "rgba(0, 127, 255, 0.5)"
+//   }, inset 0 1.5px 1px ${blue[400]}, inset 0 -2px 1px ${blue[600]};
 
-  &:hover {
-    background-color: ${blue[600]};
-  }
+//   &:hover {
+//     background-color: ${blue[600]};
+//   }
 
-  &:active {
-    background-color: ${blue[700]};
-    box-shadow: none;
-  }
+//   &:active {
+//     background-color: ${blue[700]};
+//     box-shadow: none;
+//   }
 
-  &:focus-visible {
-    box-shadow: 0 0 0 4px ${
-      theme.palette.mode === "dark" ? blue[300] : blue[200]
-    };
-    outline: none;
-  }
+//   &:focus-visible {
+//     box-shadow: 0 0 0 4px ${
+//       theme.palette.mode === "dark" ? blue[300] : blue[200]
+//     };
+//     outline: none;
+//   }
 
-  &.disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    box-shadow: none;
-    &:hover {
-      background-color: ${blue[500]};
-    }
-  }
-`
-);
+//   &.disabled {
+//     opacity: 0.4;
+//     cursor: not-allowed;
+//     box-shadow: none;
+//     &:hover {
+//       background-color: ${blue[500]};
+//     }
+//   }
+// `
+// );

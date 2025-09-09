@@ -4,6 +4,7 @@ import { useIsMobile } from "@/hooks/useMediaQuery";
 import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import { Close } from "@mui/icons-material";
+import Image from "next/image";
 import SubtitleText from "./common/subtitletext";
 
 import { ResizableBox } from '../../components/ui/resizable-box';
@@ -41,6 +42,7 @@ const VideoWithSubtitles = ({
   const videoRef = useRef(null);
   // console.log(usertype);
   function formatTimeToSeconds(time) {
+    if (!time) return 0;
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
     return (
@@ -51,41 +53,45 @@ const VideoWithSubtitles = ({
     );
   }
 
-  const handleProgress = ({ playedSeconds }) => {
-    setCurrentTime(playedSeconds);
-    // if (!isDragging) {
-    // console.log("playedSeconds",playedSeconds)
-    updateCurrentSubtitle(playedSeconds);
-    // }
+  const handleProgress = (state) => {
+    if (!isInternalSeeking && isFinite(state.playedSeconds)) {
+      updateCurrentSubtitle(state.playedSeconds);
+    }
   };
+
   const debounceSeek = useRef(null);
   useEffect(() => {
-    // console.log("before Seeking to:", currentTime);
-    if (videoRef.current && !isPlaying) {
-      try {
-        if (debounceSeek.current) clearTimeout(debounceSeek.current);
-        debounceSeek.current = setTimeout(() => {
-          if (videoRef.current) {
-            videoRef.current.seekTo(currentTime, "seconds");
-          }
-        }, 300);
-      } catch (error) {
-        console.error("Error seeking video:", error);
+    const handleSeek = () => {
+      if (videoRef.current && !isInternalSeeking && isFinite(currentTime) && currentTime >= 0) {
+        try {
+          videoRef.current.seekTo(currentTime, "seconds");
+        } catch (error) {
+          console.error("Error seeking video:", error);
+        }
       }
-    }
-  }, [currentTime, isPlaying]);
+    };
+
+    // Add a small delay to ensure the player is ready
+    const timer = setTimeout(handleSeek, 100);
+    
+    return () => clearTimeout(timer);
+  }, [currentTime, isPlaying, isInternalSeeking]);
 
   const updateCurrentSubtitle = (playedSeconds) => {
     if (!captions.length || isInternalSeeking) return;
 
     setCurrentTime(playedSeconds);
     const current = captions.find(
-      (sub) =>
-        playedSeconds >= formatTimeToSeconds(sub.timeStart) &&
-        playedSeconds <= formatTimeToSeconds(sub.timeEnd)
+      (sub) => {
+        const startTime = sub.startSeconds || formatTimeToSeconds(sub.startTime || sub.timeStart);
+        const endTime = sub.endSeconds || formatTimeToSeconds(sub.endTime || sub.timeEnd);
+        
+        return playedSeconds >= startTime && playedSeconds <= endTime;
+      }
     );
+    
     onProgress?.(playedSeconds);
-    setCurrentSubtitle(current ? current.value : "");
+    setCurrentSubtitle(current ? (current.text || current.value) : "");
   };
 
   const calculateDimensions = () => {
@@ -205,17 +211,25 @@ const VideoWithSubtitles = ({
 
       {/* Popup */}
       {isPopupOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col gap-3 items-center justify-center bg-black/50 p-4">
-          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
-            <div className="">
-              <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold ">
-                Go premium and say goodbye to watermarks
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50">
+          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white">
+            <div className="flex justify-between gap-8">
+              <div className="text-black">
+                <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
+                <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
+                <Image
+                  src="https://capsaistore.blob.core.windows.net/capsaiassets/pay.png"
+                  alt="AI"
+                  width={500}
+                  height={900}
+                  className="mt-12"
+                />
               </div>
               <Plan plandata={planData} />
             </div>
           </div>
           <div
-            className="w-[102px] h-[45px] bg-black rounded-[6px] text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
+            className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
             onClick={() => setIsPopupOpen(false)}
           >
             Close

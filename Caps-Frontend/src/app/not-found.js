@@ -13,7 +13,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <div className={`h-screen w-full overflow-hidden bg-custom-background-100`}>
-    <div className="grid h-full place-items-center p-4">
+    <div className="grid h-full p-4 place-items-center">
       <div className="space-y-8 text-center">
         <div className="relative mx-auto h-60 w-60 lg:h-80 lg:w-80">
           <Image src={Image404} layout="cover" alt="404- Page not found" />

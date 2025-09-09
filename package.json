@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@fontsource/playfair-display": "^5.2.6",
     "next-themes": "^0.3.0"
   }
 }

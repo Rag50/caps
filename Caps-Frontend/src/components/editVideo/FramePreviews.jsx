@@ -1,31 +1,38 @@
+// Updated FramePreviews.js
 import React, { useRef, useEffect, useState } from "react";
 import PropTypes from "prop-types";
-import { secondsToPixels } from "../../utils/time";
 import useTimelineControls from "../../hooks/useTimelineControls";
+import { useFrames } from "./FrameContext";
+
 function FramePreviews({
   videoSrc,
   duration,
   currentTime,
   pixelsPerSecond,
-  onSeek,
-  captionlength,
   setCurrentTime,
+  raw,
+  centerFrameIndex,
 }) {
   const containerRef = useRef(null);
-  const [frames, setFrames] = useState([]);
-  const frameHeight = 48;
+  const { setFrames, frames } = useFrames();
+  const frameHeight = 40;
   const [isLoading, setIsLoading] = useState(true);
-  const timelineControls = useTimelineControls(containerRef, {
+
+  useTimelineControls(containerRef, {
     currentTime,
     duration,
     pixelsPerSecond,
-
     setCurrentTime,
   });
 
-  const { dragPosition, handleStart } = timelineControls;
-  // Function to extract frames
-  const extractFrames = async (videoUrl, frameCount) => {
+  const measureTextWidth = (text) => {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    ctx.font = "11px Inter";
+    return ctx.measureText(text).width;
+  };
+
+  const extractFramesWithSubtitles = async (videoUrl, rawWords) => {
     const video = document.createElement("video");
     video.crossOrigin = "anonymous";
     video.src = videoUrl;
@@ -33,109 +40,144 @@ function FramePreviews({
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
 
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
+      const handleError = (error) => {
+        console.error("Error in extractFramesWithSubtitles:", error);
+        reject(error);
+      };
+
+      video.onerror = handleError;
+
       video.onloadedmetadata = async () => {
-        const duration = video.duration;
-        canvas.width = pixelsPerSecond;
-        canvas.height = frameHeight;
+        try {
+          const frameData = [];
+          
+          for (let i = 0; i < rawWords.length; i++) {
+            const { start, end, word } = rawWords[i];
+            
+            // Skip invalid time ranges
+            if (!isFinite(start) || !isFinite(end) || start < 0 || end <= start) {
+              console.warn(`Skipping invalid time range: ${start} - ${end}`);
+              continue;
+            }
 
-        const frameUrls = [];
-        for (let i = 0; i < frameCount; i++) {
-          const time = (i / frameCount) * duration;
-          video.currentTime = time;
+            const duration = end - start;
+            const videoWidth = duration * pixelsPerSecond;
+            const textWidth = measureTextWidth(word) + 16;
+            const width = Math.max(videoWidth, textWidth, 40);
 
-          await new Promise((res) =>
-            video.addEventListener("seeked", res, { once: true })
-          );
+            canvas.width = width;
+            canvas.height = frameHeight;
 
-          ctx.drawImage(video, 0, 0, pixelsPerSecond, frameHeight);
-          frameUrls.push(canvas.toDataURL("image/jpeg", 0.5));
+            try {
+              // Ensure the time is within video duration
+              const safeTime = Math.max(0, Math.min(start, video.duration || 0));
+              video.currentTime = safeTime;
+              
+              await new Promise((res, rej) => {
+                const timeout = setTimeout(() => {
+                  video.removeEventListener("seeked", res);
+                  rej(new Error("Seek timed out"));
+                }, 2000); // 2 second timeout
+
+                video.addEventListener("seeked", () => {
+                  clearTimeout(timeout);
+                  res();
+                }, { once: true });
+              });
+
+              ctx.clearRect(0, 0, width, frameHeight);
+              ctx.drawImage(video, 0, 0, width, frameHeight);
+
+              frameData.push({
+                src: canvas.toDataURL("image/jpeg", 0.6),
+                width,
+                word,
+                startTime: start,
+                endTime: end,
+              });
+            } catch (error) {
+              console.error(`Error processing frame ${i}:`, error);
+              // Continue with next frame even if one fails
+              continue;
+            }
+          }
+
+          resolve(frameData);
+        } catch (error) {
+          handleError(error);
         }
-        resolve(frameUrls);
       };
     });
   };
 
   useEffect(() => {
-    if (videoSrc) {
+    if (videoSrc && raw?.length) {
       setIsLoading(true);
-      const frameCount = Math.max(15, captionlength);
-      extractFrames(videoSrc, frameCount).then((frameUrls) => {
+      extractFramesWithSubtitles(videoSrc, raw).then((data) => {
+        setFrames(data);
         setIsLoading(false);
-        setFrames(
-          frameUrls.map((src, index) => ({
-            src,
-            timestamp: (index / frameCount) * duration,
-          }))
-        );
       });
     }
-  }, [videoSrc, duration, pixelsPerSecond]);
+  }, [videoSrc, duration, pixelsPerSecond, raw]);
 
-  const renderLoadingBoxes = () => {
-    const boxCount = 15;
-    return Array(boxCount)
-      .fill()
-      .map((_, index) => (
-        <div
-          key={index}
-          className="animate-pulse bg-gray-300 rounded m-1"
-          style={{
-            width: `${pixelsPerSecond - 4}px`,
-            height: `${frameHeight - 4}px`,
-          }}
-        />
-      ));
-  };
-  const [videopresent, setvideopresent] = useState(0);
-  useEffect(() => {
-    setvideopresent((currentTime / duration) * 100);
-  }, [currentTime]);
-  //console.log(videopresent);
+  const totalWidth =
+    raw?.length > 0
+      ? Math.max(raw[raw.length - 1].end * pixelsPerSecond, raw.length * 60)
+      : 1000;
 
   return (
     <div
-      // ref={containerRef}
-      className={``}
-      style={{ height: `${frameHeight}px`,userSelect: "none"  }}
-      // onMouseDown={handleStart}
-      //   onTouchStart={handleStart}
+      ref={containerRef}
+      style={{ height: `${frameHeight}px`, userSelect: "none" }}
     >
       <div
-        className="flex"
+        className="flex dark:bg-black bg-[#F5F5F5]"
         style={{
-          width: `${Math.max(duration * pixelsPerSecond, 1000)}px`,
+          width: `${totalWidth}px`,
           height: `${frameHeight}px`,
-          backgroundColor: "#F5F5F5FF",
         }}
       >
         {isLoading
-          ? renderLoadingBoxes()
-          : frames.map((frame, index) => (
-              <div
-                key={index}
-                style={{
-                  width: `${pixelsPerSecond}px`,
-                  height: `${frameHeight}px`,
-                  position: "relative",
-                  borderRight: "1px solid rgba(255, 255, 255, 0.1)",
-                }}
-              >
-                <img
-                  src={frame.src}
-                  alt={`Frame ${index}`}
-                  className="w-full h-full object-cover rounded"
-                  style={{ imageRendering: "crisp-edges" }}
+          ? Array(10)
+              .fill()
+              .map((_, index) => (
+                <div
+                  key={index}
+                  className="mx-1 bg-gray-300 rounded animate-pulse"
+                  style={{
+                    width: `${pixelsPerSecond}px`,
+                    height: `${frameHeight}px`,
+                  }}
                 />
-              </div>
-            ))}
+              ))
+          : frames.map((frame, index) => {
+              const isActive = index === centerFrameIndex;
+              return (
+                <div
+                  key={index}
+                  style={{
+                    width: `${frame.width}px`,
+                    height: `${frameHeight}px`,
+                    position: "relative",
+                    borderRight: "1px solid rgba(255,255,255,0.2)",
+                    outline: isActive ? "3px solid black" : "none",
+                    borderRadius: "4px",
+                    cursor: "pointer",
+                  }}
+                  onClick={() => setCurrentTime(frame.startTime)}
+                  title={frame.word}
+                >
+                  <img
+                    src={frame.src}
+                    alt={`Frame ${index}`}
+                    className="object-cover w-full h-full rounded"
+                    style={{ imageRendering: "crisp-edges" }}
+                  />
+                </div>
+              );
+            })}
       </div>
-      {/* <div
-        className="absolute top-0 w-1 h-full bg-black cursor-pointer"
-        style={{ left: `${dragPosition + 5}px` }}
-        onMouseDown={handleStart}
-        onTouchStart={handleStart}
-      /> */}
     </div>
   );
 }
@@ -145,7 +187,9 @@ FramePreviews.propTypes = {
   duration: PropTypes.number.isRequired,
   currentTime: PropTypes.number.isRequired,
   pixelsPerSecond: PropTypes.number.isRequired,
-  onSeek: PropTypes.func.isRequired,
+  setCurrentTime: PropTypes.func.isRequired,
+  raw: PropTypes.array.isRequired,
+  centerFrameIndex: PropTypes.number,
 };
 
 export default FramePreviews;

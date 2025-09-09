@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import soundvectorHover from "../../assets/icon/soundHover.svg";
 import soundvector from "../../assets/icon/sound.svg";
 import Picker from "emoji-picker-react";
@@ -101,7 +101,7 @@ const SoundPicker = ({ position, onClose, onSoundClick }) => {
         <button onClick={onClose} style={closeButtonStyle} className="">
           <IoClose />
         </button>
-        <div className="max-w-sm mx-auto bg-white rounded-lg shadow-md p-3">
+        <div className="max-w-sm p-3 mx-auto bg-white rounded-lg shadow-md">
           <div className="grid grid-cols-2 gap-0 text-center">
             {sounds.map((sound, index) => (
               <div
@@ -114,7 +114,7 @@ const SoundPicker = ({ position, onClose, onSoundClick }) => {
             ))}
           </div>
           <button
-            className="mt-3 w-full flex items-center justify-center p-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200"
+            className="flex items-center justify-center w-full p-2 mt-3 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200"
             onClick={() => onSoundClick("")}
           >
             <span className="mr-2">🗑</span> Remove sound
@@ -137,7 +137,7 @@ const VideoCaptionComponents = ({
   captions,
 }) => {
   const [editMode, setEditMode] = useState(false);
-  const [editedValue, setEditedValue] = useState(item.value);
+  const [editedValue, setEditedValue] = useState(item.text || item.value);
   const inputRef = useRef(null);
   const containerRef = useRef(null);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
@@ -148,18 +148,35 @@ const VideoCaptionComponents = ({
 
   // Function to convert time format (provided earlier)
   function convertTimeFormat(time) {
-    const [hours, minutes, seconds] = time.split(":");
-    const [sec, ms] = seconds.split(",");
-    return (
-      parseFloat(hours) * 3600 +
-      parseFloat(minutes) * 60 +
-      parseFloat(sec) +
-      parseFloat(ms) / 1000
-    );
+    if (!time || typeof time !== 'string') return 0; // Handle undefined/invalid time values
+    
+    try {
+      const timeParts = time.split(":");
+      if (timeParts.length !== 3) return 0; // Invalid format
+      
+      const [hours, minutes, seconds] = timeParts;
+      if (!seconds) return 0; // No seconds part
+      
+      const secondsParts = seconds.split(",");
+      if (secondsParts.length !== 2) return 0; // Invalid seconds format
+      
+      const [sec, ms] = secondsParts;
+      
+      return (
+        parseFloat(hours || 0) * 3600 +
+        parseFloat(minutes || 0) * 60 +
+        parseFloat(sec || 0) +
+        parseFloat(ms || 0) / 1000
+      );
+    } catch (error) {
+      console.error("Error parsing time format:", time, error);
+      return 0;
+    }
   }
 
-  const timeStart = convertTimeFormat(item.timeStart);
-  const timeEnd = convertTimeFormat(item.timeEnd);
+  // Use the correct property names from srt-parser-2, with fallbacks
+  const timeStart = item.startSeconds || convertTimeFormat(item.startTime || item.timeStart) || 0;
+  const timeEnd = item.endSeconds || convertTimeFormat(item.endTime || item.timeEnd) || 0;
   const isActive = currentTime >= timeStart && currentTime <= timeEnd;
 
   // Scroll into view when active
@@ -196,7 +213,14 @@ const VideoCaptionComponents = ({
     // console.log("timeStart", timeStart);
     const selectedEmoji = sounds.find((s) => s.name === sound)?.emoji || null; // Find the emoji for the selected sound
     setSelectedSound(selectedEmoji);
-    updateCaptionSound(timeStart, sound); // Update sound for the caption
+    
+    // Ensure timeStart is a valid number before using it
+    if (typeof timeStart === 'number' && !isNaN(timeStart)) {
+      updateCaptionSound(timeStart, sound); // Update sound for the caption
+    } else {
+      console.warn("Invalid timeStart value:", timeStart);
+    }
+    
     setShowSoundPicker(false);
   };
   const toggleEmojiPicker = (event) => {
@@ -232,15 +256,15 @@ const VideoCaptionComponents = ({
       onClick={() => setCurrentCaption(indexValue)}
       className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] border-[#F7F7F7] cursor-pointer border ${
         isActive || isHovered || current === indexValue
-          ? "bg-[#F0F0F0] dark:bg-[#44475AB2]"
-          : "bg-white"
+          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#27272A]"
+          : "bg-white dark:bg-[black] dark:border-[#27272A] "
       } md:mb-3 mb-[10px]`}
     >
       <div className="flex items-center justify-between">
         <div
           className={`md:px-3 md:py-1 py-1 px-[5px]  font-medium  rounded-[4px] ${
             isActive || isHovered || current === indexValue
-              ? "bg-[#ffffff] text-black"
+              ? "bg-[#ffffff] text-black dark:bg-black dark:text-[#B0B0B0]"
               : "bg-[#B0B0B01A] text-[#B0B0B0]"
           }`}
           style={{ fontSize: "12px" }}
@@ -252,13 +276,13 @@ const VideoCaptionComponents = ({
           <span
             className={` duration-300 rounded  text-stone-800 cursor-pointer  ${
               isActive || isHovered || current === indexValue
-                ? "bg-[#ffffff] text-black"
+                ? "bg-[#ffffff] text-black dark:bg-black"
                 : "bg-[#B0B0B01A]"
             }`}
             onClick={toggleEmojiPicker}
           >
             {current === indexValue
-              ? renderImage({ dark: emojiHover, light: emojiHover }, false)
+              ? renderImage({ dark: emojiicon, light: emojiHover }, false)
               : renderImage({ dark: emojiicon, light: emojiicon }, false)}
           </span>
         </div>

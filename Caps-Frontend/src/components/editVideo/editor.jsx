@@ -5,11 +5,11 @@ import videoIcon from "../../assets/video/video-icon.png";
 import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
 import LoginFooter from "../auth/LoginFooter";
-import { Close } from "@mui/icons-material";
+import { Close, RawOnSharp } from "@mui/icons-material";
 import foldericon from "../../assets/icon/folderImage.png";
 import iIcon from "../../assets/icon/iIcon.png";
 import { FaClosedCaptioning } from "react-icons/fa";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import VideoWithSubtitles from "./VideoWithSubtitles";
 import { FaPlay } from "react-icons/fa";
 import { FaPause } from "react-icons/fa";
@@ -21,14 +21,14 @@ import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import useUserData from "@/hooks/useUserData";
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import { SketchPicker } from "react-color";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
-import Lottie from "react-lottie";
+import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
-
+import { FrameProvider, useFrames } from "./FrameContext";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
@@ -41,7 +41,7 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
 } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore, doc, setDoc } from "firebase/firestore";
 import { useVideoState } from "../../hooks/useVideoState";
 
 import Slider from "@mui/material/Slider";
@@ -49,7 +49,9 @@ import { secondsToPixels } from "../../utils/time";
 
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
+import ThumbSlide from './ThumbSlide'
 import TimelineComponent from "./timeline";
+import srtParser2 from "srt-parser-2";
 
 const Editor = ({
   transcriptions,
@@ -61,7 +63,19 @@ const Editor = ({
   videourl,
   textPosition,
 }) => {
-  const [captions, setCaptions] = useState(transcriptions);
+  // Debug: Log all props to see what we're receiving
+  console.log("Editor props:", {
+    transcriptions,
+    inputVideo,
+    srt,
+    raw,
+    keyS3,
+    isOneword,
+    videourl,
+    textPosition
+  });
+  
+  const [captions, setCaptions] = useState(transcriptions || []);
   const [currentCaption, setCurrentCaption] = useState(0);
   const containerRef = useRef(null);
   const router = useRouter();
@@ -77,7 +91,7 @@ const Editor = ({
     setVolume,
   } = useVideoState();
 
-  let { user } = useContext(sidebarContext);
+  let { user } = useAppContext();
   //const { setHandleExportFunction } = useContext(ExportContext);
 
   let { userData, loading, error } = useUserData(user?.uid);
@@ -103,10 +117,7 @@ const Editor = ({
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
-
   const pixelsPerSecond = 60;
-  // console.log(userData);
-  // const { handleExportFunctionRef } = useContext(ExportContext);
 
   const handleFontClick = (index) => {
     const style = captionStyles.find(
@@ -134,25 +145,15 @@ const Editor = ({
     setselectedfontcolor(color.hex);
     handleColorChange(color.hex);
   };
+  
   const handleClickd = () => {
     setDisplayColorPicker(!displayColorPicker);
   };
-  // const handleChangeComplete = (color) => {
-  //   // console.log(color, "set hex");
-  //   setselectedfontcolor(color.hex);
-  //   handleColorChange(color.hex);
-  // };
-  // const handleClose = () => {
-  //   setDisplayColorPicker(false);
-  // };
+  
   const handleOptionClick = (item) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
   };
-  // const handleOptionchangeforstyle = (item) => {
-  //   setstyleoption(item);
-  //   sessionStorage.setItem("styleoption", item);
-  // };
 
   const [position, setPosition] = useState(300);
   const [yPosition, setYPosition] = useState(50);
@@ -160,7 +161,7 @@ const Editor = ({
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
-  const [showExportpopup, setshowExportpopup] = useState(false);
+
   const [showRefresh, setshowRefresh] = useState(false);
   const [ispremium, setIspremium] = useState(false);
   const [captionSounds, setCaptionSounds] = useState([]);
@@ -168,42 +169,135 @@ const Editor = ({
   const [lastPlayedTimestamp, setLastPlayedTimestamp] = useState(null);
   const buttonRef = useRef(null); // Ref to the button
   const isClicked = useRef(false); // Track whether the button was clicked
-  // const handleSliderChange = (axis, event) => {
-  //   const sliderValue = parseInt(event.target.value, 10);
-  //   const scaleMax = isMobile ? 280 : 400;
-  //   const scaledValue = (sliderValue / 100) * scaleMax;
-
-  //   setPosition({ ...position, [axis]: scaledValue });
-  // };
 
   const FontSizesliderValue = (Fontsize / 42) * 100;
-  // const handleFontSizeSliderChange = (event) => {
-  //   const fontsizeslidervalue = parseInt(event.target.value, 10);
-  //   const SizeValue = (fontsizeslidervalue / 100) * 42;
-  //   setFontsize(SizeValue);
-  // };
-
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  const handelExportType = (condition) => {
-    // console.log("IN IT");
-    // console.log(condition, "COND");
-    isClicked.current = true;
-    if (condition) {
-      handleExportClick(true);
+
+
+
+
+  // New function to handle direct export with save
+  const handleDirectExport = async () => {
+    // If user is not logged in, handle login first
+    if (!user) {
+      const provider = new GoogleAuthProvider();
+      try {
+        const result = await signInWithPopup(auth, provider);
+        user = result.user;
+        const additionalUserInfo = getAdditionalUserInfo(result);
+        userData = useUserData(user.uid);
+
+        if (additionalUserInfo.isNewUser) {
+          const userDoc = await setDoc(doc(db, "users", user.uid), {
+            name: user.displayName,
+            email: user.email,
+            username: user.email.split("@")[0],
+            image: user.photoURL,
+            usertype: "free",
+            videomins: 3,
+          });
+          sendWelcomeEmail(user.displayName, user.email);
+        }
+        // After successful login, proceed with export
+        await handleExportWithSave();
+      } catch (error) {
+        console.error("Error signing up with Google: ", error);
+        return;
+      }
     } else {
-      handleExportClick(false);
+      // User is already logged in, proceed directly
+      await handleExportWithSave();
     }
   };
 
-  const handleExportPopup = () => {
-    setshowExportpopup(true);
+  // Function to handle the actual export with save
+  const handleExportWithSave = async () => {
+    if (textPosition == "Shuffled text") {
+      await downloadMp4FileFromUrl(inputVideo);
+      router.push("/workspace/projects");
+    } else {
+      setShowWelcome(true);
+      const xPosition = "45.6";
+      const font = selectedStyle;
+      const uid = user?.uid;
+      let userdata;
+      if (userData) {
+        userdata = userData;
+      }
+
+      let srtUrl = srt;
+      // Show a loading toast
+      const loadingToastId = toast.custom(<CustomToast />, {
+        duration: Infinity,
+      });
+      try {
+        // Clean and validate captions before sending
+        const captionsToSend = captions.map(caption => ({
+          ...caption,
+          // Ensure text/value properties exist
+          text: caption.text || caption.value || "",
+          value: caption.value || caption.text || "",
+          // Ensure time properties are valid
+          startTime: caption.startTime || caption.timeStart || "00:00:00,000",
+          endTime: caption.endTime || caption.timeEnd || "00:00:01,000",
+          timeStart: caption.timeStart || caption.startTime || "00:00:00,000",
+          timeEnd: caption.timeEnd || caption.endTime || "00:00:01,000",
+          // Include numeric time values if available
+          startSeconds: caption.startSeconds || 0,
+          endSeconds: caption.endSeconds || 1,
+        }));
+
+        const response = await axios.post(
+          `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
+          {
+            inputVideo: videourl,
+            Fontsize,
+            srtUrl,
+            font,
+            color: selectedfontcolor,
+            xPosition,
+            yPosition,
+            userdata,
+            uid,
+            save: true, // Always save
+            keyS3,
+            transcriptions: captionsToSend,
+            isOneword,
+            videoResolution,
+            soundEffects: captionSounds,
+          }
+        );
+
+        let vid = response.data.videoUrl;
+
+        let playvid = vid.replace(
+          "http://localhost:3000",
+          "https://capsaicoop.shop"
+        );
+        inputVideo = playvid;
+        await downloadMp4FileFromUrl(inputVideo);
+        toast.dismiss(loadingToastId);
+        toast.custom(<SuccessToast />);
+        setShowDone(true);
+        if (userdata.videomins <= 1) {
+          sendCreditsRefuleemail(userData.name, userData.email);
+        }
+        // Wait a moment for download to start before redirecting
+        setTimeout(() => {
+          router.push("/workspace/projects");
+        }, 2000);
+      } catch (error) {
+        console.error("Error customizing subtitles: ", error);
+        setShowWelcome(false);
+      } finally {
+        setShowWelcome(false);
+        toast.dismiss(loadingToastId);
+      }
+    }
   };
 
-  // const convertRange = (value, oldMin, oldMax, newMin, newMax) => {
-  //   return ((value - oldMin) / (oldMax - oldMin)) * (newMax - newMin) + newMin;
-  // };
   useEffect(() => {
     captionSounds.forEach((sound) => {
       // console.log(sound.file);
@@ -263,7 +357,7 @@ const Editor = ({
 
   const handleExportClick = async (saveCond) => {
     // console.log("clicked");
-    if (!user) {
+    if (!user) {       
       const provider = new GoogleAuthProvider();
       try {
         const result = await signInWithPopup(auth, provider);
@@ -315,13 +409,25 @@ const Editor = ({
         duration: Infinity,
       });
       try {
-        // console.log("Captions:", captions);
-        // console.log("Transcriptions:", transcriptions);
-
-        const captionsToSend = captions;
+        // Clean and validate captions before sending
+        const captionsToSend = captions.map(caption => ({
+          ...caption,
+          // Ensure text/value properties exist
+          text: caption.text || caption.value || "",
+          value: caption.value || caption.text || "",
+          // Ensure time properties are valid
+          startTime: caption.startTime || caption.timeStart || "00:00:00,000",
+          endTime: caption.endTime || caption.timeEnd || "00:00:01,000",
+          timeStart: caption.timeStart || caption.startTime || "00:00:00,000",
+          timeEnd: caption.timeEnd || caption.endTime || "00:00:01,000",
+          // Include numeric time values if available
+          startSeconds: caption.startSeconds || 0,
+          endSeconds: caption.endSeconds || 1,
+        }));
 
         const response = await axios.post(
-          // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
+          // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style-remotion`,
+          // "http://localhost:3000/api/change-style",
           `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
           {
             inputVideo: videourl,
@@ -347,7 +453,7 @@ const Editor = ({
         // console.log(" setShowWelcome(true)", showWelcome);
         let playvid = vid.replace(
           "http://localhost:3000",
-          "https://captioncraftbackend.lol"
+          "https://capsaicoop.shop"
         );
         inputVideo = playvid;
         await downloadMp4FileFromUrl(inputVideo);
@@ -359,6 +465,12 @@ const Editor = ({
         }
         if (userdata.usertype === "premium") {
           router.push("/workspace/projects");
+        }
+        // Ensure all users are redirected to projects page
+        if (userdata.usertype !== "premium") {
+          setTimeout(() => {
+            router.push("/workspace/projects");
+          }, 2000);
         }
       } catch (error) {
         console.error("Error customizing subtitles: ", error);
@@ -387,7 +499,7 @@ const Editor = ({
   const sendWelcomeEmail = async (userName, email) => {
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/send-welcome-email",
+        "https://capsaicoop.shop/api/send-welcome-email",
         {
           email,
           userName,
@@ -400,27 +512,127 @@ const Editor = ({
 
   const downloadMp4FileFromUrl = async (url) => {
     try {
-      const response = await fetch(url);
-      const mp4Data = await response.arrayBuffer();
-      const file = new Blob([mp4Data], { type: "video/mp4" });
-
+      console.log("Starting download from URL:", url);
+      
+      // Try to fetch the video data first
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Accept': 'video/mp4,video/*,*/*'
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      // Get the video data as blob
+      const videoBlob = await response.blob();
+      console.log("Video blob created, size:", videoBlob.size);
+      
+      // Create object URL from blob
+      const downloadUrl = window.URL.createObjectURL(videoBlob);
+      
+      // Create download element
       const element = document.createElement("a");
-      element.href = URL.createObjectURL(file);
-      element.download = "video-" + Date.now() + ".mp4";
-
+      element.href = downloadUrl;
+      element.download = `caps-video-${Date.now()}.mp4`;
+      element.style.display = "none";
+      
+      // Add to DOM, click, and remove
       document.body.appendChild(element);
       element.click();
       document.body.removeChild(element);
+      
+      // Clean up the object URL after a short delay
+      setTimeout(() => {
+        window.URL.revokeObjectURL(downloadUrl);
+      }, 1000);
+      
+      console.log("Download initiated successfully");
+      
     } catch (error) {
-      console.error("Error downloading the MP4 file:", error);
-      setShowWelcome(false);
+      console.error("Fetch download failed:", error);
+      
+      // Fallback: Try server-side proxy download
+      try {
+        console.log("Trying server proxy download...");
+        const response = await axios.post(
+          `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}download-proxy`,
+          {
+            videoUrl: url,
+            filename: `caps-video-${Date.now()}.mp4`
+          },
+          {
+            responseType: 'blob'
+          }
+        );
+        
+        const blob = new Blob([response.data], { type: "video/mp4" });
+        const downloadUrl = window.URL.createObjectURL(blob);
+        
+        const element = document.createElement("a");
+        element.href = downloadUrl;
+        element.download = `caps-video-${Date.now()}.mp4`;
+        element.style.display = "none";
+        
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element);
+        
+        // Clean up the object URL
+        setTimeout(() => {
+          window.URL.revokeObjectURL(downloadUrl);
+        }, 1000);
+        
+        console.log("Server proxy download successful");
+        
+      } catch (proxyError) {
+        console.error("Server proxy download failed:", proxyError);
+        
+        // Final fallback: Try our own video download API
+        try {
+          console.log("Trying custom video download API...");
+          const response = await axios.post('/api/download-video', {
+            videoUrl: url,
+            filename: `caps-video-${Date.now()}.mp4`
+          }, {
+            responseType: 'blob'
+          });
+          
+          const blob = new Blob([response.data], { type: "video/mp4" });
+          const downloadUrl = window.URL.createObjectURL(blob);
+          
+          const element = document.createElement("a");
+          element.href = downloadUrl;
+          element.download = `caps-video-${Date.now()}.mp4`;
+          element.style.display = "none";
+          
+          document.body.appendChild(element);
+          element.click();
+          document.body.removeChild(element);
+          
+          // Clean up the object URL
+          setTimeout(() => {
+            window.URL.revokeObjectURL(downloadUrl);
+          }, 1000);
+          
+          console.log("Custom video download API successful");
+          
+        } catch (finalError) {
+          console.error("All download methods failed:", finalError);
+          
+          // Show user-friendly message
+          alert("Download failed. Please try again or contact support if the issue persists.");
+        }
+      }
     }
   };
 
   const sendCreditsRefuleemail = async (userName, email) => {
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/creds-refuel",
+        "https://capsaicoop.shop/api/creds-refuel",
         {
           email,
           userName,
@@ -453,33 +665,67 @@ const Editor = ({
   }, []);
   useEffect(() => {
     const fetchSubtitles = async () => {
+      if (!srt) {
+        console.error("No SRT URL provided");
+        return;
+      }
+      
       try {
-        const response = await fetch(srt);
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
+       
+        let data;
+        
+        try {
+          const response = await fetch(srt);
+          if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+          data = await response.text();
+          console.log("SRT data fetched successfully via direct fetch");
+        } catch (directFetchError) {
+          console.log("Direct fetch failed due to CORS, using proxy:", directFetchError.message);
+          
+          // Use our Next.js API proxy to avoid CORS issues
+          try {
+            const response = await axios.post('/api/fetch-srt', {
+              srtUrl: srt
+            });
+            data = response.data.content;
+            console.log("SRT data fetched successfully via API proxy");
+          } catch (proxyError) {
+            console.error("API proxy fetch failed:", proxyError);
+            throw new Error("Failed to fetch SRT file due to CORS restrictions");
+          }
         }
-        const data = await response.text();
-        // console.log("SRT data:", data); // Log the raw SRT data
 
         const parser = new srtParser2();
         const parsedSubtitles = parser.fromSrt(data);
-        // console.log("Parsed subtitles:", parsedSubtitles); // Log parsed subtitles
+        console.log("Parsed subtitles:", parsedSubtitles);
 
         setCaptions(parsedSubtitles);
       } catch (error) {
         console.error("Error fetching or parsing SRT file:", error);
+        // Try to use transcriptions as fallback if SRT fetch fails
+        if (transcriptions && Array.isArray(transcriptions)) {
+          console.log("Using transcriptions as fallback");
+          setCaptions(transcriptions);
+        }
       }
     };
 
     fetchSubtitles();
-  }, [srt]);
+  }, [srt, transcriptions]);
 
   const handleEdit = (index, newValue, type) => {
     // console.log("index, newValue",index, newValue)
     const updatedCaptions = captions.map((caption, i) => {
       if (i === index) {
         if (type === "text") {
-          return { ...caption, value: newValue };
+          // Update both text and value properties to maintain compatibility
+          return { 
+            ...caption, 
+            text: newValue, 
+            value: newValue 
+          };
         }
         // Add logic for handling timeStart and timeEnd if needed
       }
@@ -506,8 +752,8 @@ const Editor = ({
         });
         sendWelcomeEmail(user.displayName, user.email);
       }
-      handelExportType(false);
-      // router.push("/upload-video");
+      // After successful login, proceed with export
+      await handleExportWithSave();
     } catch (error) {
       console.error("Error signing up with Google: ", error);
     }
@@ -542,18 +788,7 @@ const Editor = ({
         setIspremium(true);
       }
     }
-
-    if (showExportpopup) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-
-    // Clean up function to reset the overflow when the component unmoclassNameunts
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [showExportpopup]);
+  }, [userData]);
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [videoResolution, setVideoResolution] = useState("9:16"); // Default resolution
@@ -609,16 +844,16 @@ const Editor = ({
 
   const handletimechange = (e) => {
     const newtime = e.target.value;
-    // console.log("newtime", newtime);
     setCurrentTime(newtime);
   };
+
+  
   const [isLoading, setIsLoading] = useState(true);
   const [Aiemoji, setAiemoji] = useState(false);
   const AIEmojiHadler = async () => {
     setAiemoji(true);
     const captionsToSend = captions;
     const response = await axios.post(
-      // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}aiemoji-sync`,
       `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}aiemoji-sync`,
       {
         transcriptions: captionsToSend,
@@ -632,35 +867,33 @@ const Editor = ({
     setAiemoji(false);
   };
   return (
-    <div className="relative ">
+    <div className="relative">
       <div
-        className="absolute -top-10 right-5 z-50 md:hidden overflow-hidden text-transparent bg-transparent break-words"
+        className="absolute z-50 overflow-hidden text-transparent break-words bg-transparent right-5 -top-10 md:hidden"
         style={{ pointerEvents: "auto", userSelect: "none" }}
         //onClick={() => handelExportType(true)}
         onClick={(e) => {
           e.stopPropagation();
           if (ispremium) {
-          
-            handleExportPopup();
-            // console.log("ispremium");
+            handleDirectExport();
           } else {
             setisexportDropdownOpen(!isexportDropdownOpen);
           }
         }}
       >
-        Exportfffffffffff
+        Export
       </div>
       {isexportDropdownOpen && (
-        <div className="md:hidden flex absolute right-0 top-0 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
+        <div className="md:hidden flex absolute right-0 top-0 mb-2 w-[208px] bg-white dark:bg-black border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
           <div className="flex flex-col gap-[20px] text-center">
             <div
-              className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
-              onClick={handleExportPopup}
+              className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] dark:text-white dark:border-none rounded-[6px] cursor-pointer dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+              onClick={handleDirectExport}
             >
               With watermark
             </div>
             <div
-              className="bg-[#2CC46D] px-[31px] py-[10px] text-white rounded-[6px] cursor-pointer"
+              className="bg-[#2CC46D] px-[31px] py-[10px] text-white dark:text-black rounded-[6px] cursor-pointer"
               onClick={() => setIsPopupOpen(true)}
             >
               Remove Watermark
@@ -668,14 +901,42 @@ const Editor = ({
           </div>
         </div>
       )}
+      
+      {isPopupOpen && (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
+          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
+            <div className="flex justify-between gap-8">
+              <div className="hidden text-black dark:text-white sm:block">
+                <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
+                <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
+                <Image
+                  src="https://capsaistore.blob.core.windows.net/capsaiassets/pay.png"
+                  alt="AI"
+                  width={500}
+                  height={900}
+                  className="mt-12"
+                />
+              </div>
+              <Plan plandata={planData} />
+            </div>
+          </div>
+          <div
+            className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
+            onClick={() => setIsPopupOpen(false)}
+          >
+            Close
+            <Close className="pt-1" />
+          </div>
+        </div>
+      )}
 
-      {showRefresh && (
+      {false && (
         <>
-          <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-            <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
+          <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full">
+            <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
             <div className="w-[346px] h-[306px] rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-              <div className=" flex flex-col items-center">
-                <div className="flex justify-between items-center  text-sm font-semibold ">
+              <div className="flex flex-col items-center">
+                <div className="flex items-center justify-between text-sm font-semibold">
                   <div className="flex items-center justify-between text-[20px] ">
                     <Image src={foldericon} width={22} height={22} />
                     <h1 className="ml-[10px]">Save Your Video</h1>
@@ -692,24 +953,24 @@ const Editor = ({
                 </div>
                 <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
                 <div className="flex justify-between item-center gap-[20px] mt-3 text-sm ">
-                  <button onClick={() => handelExportType(true)}>
+                  <button onClick={handleDirectExport}>
                     <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
                       Save & Export
                     </div>
                   </button>
-                  <button onClick={() => handelExportType(false)}>
+                  <button onClick={handleDirectExport}>
                     <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] bg-black rounded-[32px] w-[140px]">
                       Export Anyway
                     </div>
                   </button>
                 </div>
-                <div className="flex mt-[18px] gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg p-1 mt-1 text-[#276EF1] ">
+                <div className="flex  gap-2 p-3 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg mt-1 text-[#276EF1] ">
                   <Image src={iIcon} width={30} height={30} />
                   <span>
                     This video includes a watermark. To remove it, switch to{" "}
                     <a
                       href="/pricing"
-                      className="text-blue-500 font-semibold hover:underline "
+                      className="font-semibold text-blue-500 hover:underline"
                     >
                       CapsAI Premium
                     </a>
@@ -721,89 +982,21 @@ const Editor = ({
           </div>
         </>
       )}
-      {showExportpopup && (
-        <div className="flex justify-center items-center absolute inset-0 w-full h-full bg-black bg-opacity-50 z-50">
-          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-0 z-50"></div>
-          {!user ? (
-            <div
-              className="p-4 sm:p-6 border-2 shadow-md bg-white dark:bg-[#1D1C20] rounded-[14px] sm:w-[450px] w-[352px] md:w-[453px] lg:w-[453px]"
-              style={{ fontFamily: "Anton, sans-serif" }}
-            >
-              <div
-                className="text-center mt-3 text-[28px] font-bold text-gray-700 dark:text-white"
-                style={{ fontFamily: "Anton, sans-serif" }}
-              >
-                One Click Away
-              </div>
-              <div className="text-center mt-4 md:text-[18px] text-[16px] text-gray-700 dark:text-white">
-                Sign in to export your video and enjoy free subtitle
-                customization!
-              </div>
-              <div className="flex flex-col gap-5 mt-4 mb-4 w-full">
-                <div className="flex justify-center">
-                  <button
-                    onClick={handleGoogleSignIn()} // Correctly call the function here
-                    className="border border-[#1F87FC] rounded-full flex gap-2 hover:opacity-80 bg-[#1F87FC] text-white font-bold px-8 sm:px-12 py-3 duration-300"
-                  >
-                    {" "}
-                    <Image src={googleIcon} width={22} height={22} />
-                    Continue with Google
-                  </button>
-                </div>
-              </div>
-              <LoginFooter />
-            </div>
-          ) : (
-            <div className="w-[346px] h-auto rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
-              <div className="flex flex-col items-center justify-center">
-                <div className="flex justify-between items-center text-sm font-semibold">
-                  <div className="flex items-center justify-between text-[20px]">
-                    <Image src={foldericon} width={22} height={22} />
-                    <h1 className="ml-[10px]">Save Your Video</h1>
-                  </div>
-                  <button onClick={() => setshowExportpopup(false)}>
-                    <IoClose className="ml-[70px] w-[33px] h-[33px]" />
-                  </button>
-                </div>
-                <div className="flex flex-col items-center text-[14px] mt-2 mb-1 w-full">
-                  <div className="flex flex-col justify-center dark:text-[#DEDEE0] items-center self-stretch w-full min-h-[73px] text-[#757575]">
-                    Your video will be stored for{" "}
-                    {ispremium ? "24 hours" : "07 days"} in your folders so you
-                    can make any edits later.
-                  </div>
-                </div>
-                <div className="border-b-[2px] dark:border-[#29292B] border-[#ECECEC] mx-[10px] w-full"></div>
-                <div className="flex justify-between item-center gap-[20px] mt-3 text-sm">
-                  <button onClick={() => handelExportType(true)}>
-                    <div className="self-stretch px-4 py-2.5 font-medium text-black dark:bg-[#29292B] dark:text-[#FFFFFF] bg-white border border-[#A8A8A8] rounded-[32px] w-[140px]">
-                      Save & Export
-                    </div>
-                  </button>
-                  <button onClick={() => handelExportType(false)}>
-                    <div className="self-stretch px-4 py-2.5 font-semibold text-center text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] bg-black rounded-[32px] w-[140px]">
-                      Export Anyway
-                    </div>
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
+
       {showfreepopup && (
-        <div className="flex justify-center items-center absolute inset-0 w-full h-full z-50">
-          <div className="fixed inset-0 w-full h-full bg-black bg-opacity-50 z-40"></div>
-          <div className="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50">
-            <div className=" flex flex-col items-center">
+        <div className="absolute inset-0 z-50 flex items-center justify-center w-full h-full ">
+          <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
+          <div className="w-[332px] h-[308px] rounded-[14px] bg-white shadow-md p-5 z-50 dark:bg-black">
+            <div className="flex flex-col items-center">
               <Image src={freeuserPopupImg} width={100} height={90} />
-              <div className="flex flex-col items-center mt-5 w-full">
+              <div className="flex flex-col items-center w-full mt-5">
                 <div className="flex flex-col justify-center items-center self-stretch w-full min-h-[73px]">
-                  <div className="self-stretch w-full text-xl font-semibold text-zinc-800">
+                  <div className="self-stretch w-full text-xl font-semibold text-zinc-800 dark:text-white">
                     Unlock with CapsAI Premium
                   </div>
-                  <div className="mt-3.5 text-sm text-center text-black">
+                  <div className="mt-3.5 text-sm text-center text-black  dark:text-gray-600">
                     Plans starting at just Rs{" "}
-                    <span className="text-lg font-semibold text-black">
+                    <span className="text-lg font-semibold text-black dark:text-white">
                       29{" "}
                     </span>
                     no monthly <br />
@@ -831,11 +1024,11 @@ const Editor = ({
 
       {/* editor */}
 
-      <div className=" bg-[#F7F7F7] flex flex-col max-h-screen max-w-[1440px] mx-auto">
+      <div className=" bg-[#F7F7F7] flex flex-col dark:bg-[#27272A] max-h-screen max-w-[1470px] mx-auto">
         {/* navbar */}
 
-        <div className="hidden md:flex items-center justify-between p-3 bg-white border-b">
-          <div className="text-black flex justify-between items-center">
+        <div className="items-center justify-between hidden p-3 bg-white border-b dark:bg-black md:flex">
+          <div className="flex items-center justify-between text-black">
             <Link href="/" className="">
               <Image
                 width={120}
@@ -850,7 +1043,7 @@ const Editor = ({
             <Link
               href="/upload-video"
               // onClick={reloadPage}
-              className=" py-2 px-4 rounded-[10px] text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#B0B0B0] dark:border-[#1D1C20] font-medium"
+              className=" py-2 px-4 rounded-[10px] text-black dark:text-white bg-white dark:bg-[#1D1C20] border border-[#B0B0B0] dark:border-[#27272A] font-medium"
             >
               Upload new
             </Link>
@@ -858,26 +1051,22 @@ const Editor = ({
             ref={buttonRef}
               onClick={() => {
                 if (ispremium) {
-                  handleExportPopup();
+                  handleDirectExport();
                 } else {
                   setisexportDropdownOpen(!isexportDropdownOpen);
                 }
               }}
-              className="relative flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-black bg-stone-900 dark:bg-white border border-stone-800 font-semibold"
+              className="relative flex items-center gap-1.5 py-2 px-4 rounded-[10px] text-white dark:text-white bg-stone-900 dark:bg-black border border-stone-800 font-semibold dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
             >
               <Image
                 src={videoIcon}
                 alt="video"
-                className=" w-4"
-                style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                className="w-4"
+                style={{ filter: theme === "dark" ? "" : "invert(1)" }}
               />
-
-              {/* <button ref={buttonRef} onClick={() => handelExportType(true)}>
-                Export
-              </button> */}
               Export
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform ${
+                className={`w-4 h-4 ml-2 transform transition-transform  ${
                   isexportDropdownOpen ? "rotate-180" : "rotate-0"
                 }`}
                 xmlns="http://www.w3.org/2000/svg"
@@ -893,16 +1082,16 @@ const Editor = ({
                 />
               </svg>
               {isexportDropdownOpen && (
-                <div className="absolute right-0 top-12 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
+                <div className="absolute right-0 top-12 mb-2 w-[208px] bg-white dark:bg-black border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
                   <div className="flex flex-col gap-[20px] text-center">
                     <div
-                      className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer"
-                      onClick={handleExportPopup}
+                      className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] dark:text-white dark:border-none rounded-[6px] cursor-pointer dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                      onClick={handleDirectExport}
                     >
                       With watermark
                     </div>
                     <div
-                      className="bg-[#2CC46D] px-[31px] py-[10px] text-white rounded-[6px] cursor-pointer"
+                      className="bg-[#2CC46D] px-[31px] py-[10px] text-white dark:text-black rounded-[6px] cursor-pointer"
                       onClick={() => setIsPopupOpen(true)}
                     >
                       Remove Watermark
@@ -910,12 +1099,21 @@ const Editor = ({
                   </div>
                 </div>
               )}
+
               {isPopupOpen && (
-                <div className="fixed inset-0 z-50 flex flex-col gap-3  items-center justify-center bg-black/50 p-4">
-                  <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[450px] sm:p-6 bg-white">
-                    <div className="">
-                      <div className="pt-0 pb-4 px-2 text-center text-[18px] font-bold">
-                        Go premium and say goodbye to watermarks
+                <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
+                  <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
+                    <div className="flex justify-between gap-8">
+                      <div className="hidden text-black dark:text-white sm:block">
+                        <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
+                        <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
+                        <Image
+                          src="https://capsaistore.blob.core.windows.net/capsaiassets/pay.png"
+                          alt="AI"
+                          width={500}
+                          height={900}
+                          className="mt-12"
+                        />
                       </div>
                       <Plan plandata={planData} />
                     </div>
@@ -932,7 +1130,7 @@ const Editor = ({
             </div>
             <Link
               href="/workspace/projects"
-              className="p-[10px] rounded-[10px] text-white dark:text-black bg-white border border-[#F0F0F0] font-semibold"
+              className="p-[10px] rounded-[10px] text-white dark:text-black dark:bg-black bg-white border border-[#F0F0F0] dark:border-[#27272A] font-semibold"
             >
               <Image
                 src="https://capsaistore.blob.core.windows.net/capsaiassets/FolderIcon.svg"
@@ -944,7 +1142,7 @@ const Editor = ({
           </div>
         </div>
 
-        <div className="flex justify-between md:pl-8 pl-0">
+        <div className="flex justify-between pl-0 md:pl-8">
           {displayColorPicker ? (
             <div
               style={{
@@ -991,7 +1189,7 @@ const Editor = ({
             </div>
           ) : null}
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col md:w-[700px] w-full h-[calc(100vh-80px)] border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] rounded-t-xl ">
+          <div className="hidden md:flex flex-col md:w-[700px] w-full h-[calc(100vh-80px)] border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-t-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -1001,7 +1199,7 @@ const Editor = ({
               Aiemoji={Aiemoji}
             />
             {Aiemoji ? (
-              <div className="h-full flex justify-center items-center">
+              <div className="flex items-center justify-center h-full">
                 <div className="px-4 py-6 flex flex-col w-[200px] text-center justify-center items-center bg-white border-[#F0F0F0] border-[1px] shadow-xl rounded-[10px]">
                   <div>
                     {" "}
@@ -1044,7 +1242,7 @@ const Editor = ({
             isOpen={isBottomSheetOpen}
             onClose={() => setBottomSheetOpen(false)}
           >
-            <div className="flex-1 px-3 w-full  h-full border-r border-border bg-[#FFFFFF] dark:bg-[#1D1C20] rounded-xl">
+            <div className="flex-1 px-3 w-full  h-full border-r bg-[#FFFFFF] dark:bg-black rounded-xl z-100">
               <TopOptionsBar
                 addOptions={addOptions}
                 videoOptionSession={videoOptionSession}
@@ -1053,7 +1251,7 @@ const Editor = ({
                 AIEmojiHadler={AIEmojiHadler}
               />
               {Aiemoji ? (
-                <div className="h-full flex justify-center items-center">
+                <div className="flex items-center justify-center h-full">
                   <div className="px-4 py-6 flex flex-col w-[200px] text-center justify-center items-center bg-white border-[#F0F0F0] border-[1px] shadow-xl rounded-[10px]">
                     <div>
                       {" "}
@@ -1095,30 +1293,12 @@ const Editor = ({
           {/* bottom app bar */}
           <div
             className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 ${
-              isBottomSheetOpen ? " translate-y-full" : "translate-y-0"
+              isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
             }`}
           >
-            {/* <div className="h-19 fixed bottom-0 left-0 w-full z-40">
-              <div
-                style={{
-                  opacity: "32%",
-                  content: '""',
-                  position: "absolute",
-                  top: "-10px",
-                  left: "-10px",
-                  right: "-10px",
-                  bottom: "-10px",
-                  background:
-                    "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-                  borderRadius: "12px",
-                  filter: "blur(4px)",
-                }}
-              />
-            </div> */}
-
-            <div className="bg-white h-17 py-2">
-              <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9]"></div>
-              <div className="flex justify-between items-center rounded-full py-2 px-6">
+            <div className="py-2 bg-white h-17 dark:bg-black">
+              <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9] dark:bg-black"></div>
+              <div className="flex items-center justify-between px-6 py-2 rounded-full">
                 {addOptions.map((option, index) => (
                   <React.Fragment key={index}>
                     <div
@@ -1126,13 +1306,13 @@ const Editor = ({
                         setBottomSheetOpen(true);
                         handleOptionClick(option);
                       }}
-                      className="w-32 h-10 flex justify-center items-center gap-2 rounded-full font-semibold text-[#00000099]"
+                      className="w-32 h-10 flex justify-center items-center gap-2 rounded-full font-semibold text-[#00000099] dark:text-white"
                     >
                       {index === 0 ? <FaClosedCaptioning /> : <Palette />}
                       {option}
                     </div>
                     {index === 0 && (
-                      <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9]"></div>
+                      <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9] "></div>
                     )}
                   </React.Fragment>
                 ))}
@@ -1143,23 +1323,23 @@ const Editor = ({
           {/* videoPreivw */}
 
           <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
-            <div className="hidden md:flex  items-center justify-center">
-              <div className="border rounded-[10px] p-1 gap-2 bg-white flex items-center justify-center cursor-pointer">
+            <div className="items-center justify-center hidden md:flex">
+              <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
                     key={resolution}
                     className={`p-2 rounded ${
                       videoResolution === resolution
-                        ? "bg-[#F0F0F0]"
-                        : "bg-white"
+                        ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                        : "bg-white dark:bg-black"
                     }`}
                     onClick={() => selectResolution(resolution)}
                   >
                     <div
                       className={`rounded border-2 ${
                         videoResolution === resolution
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0] hover:border-gray-300"
+                          ? "border-blue-500 dark:border-white"
+                          : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
                       }`}
                       style={{
                         width:
@@ -1183,18 +1363,6 @@ const Editor = ({
             </div>
 
             <div className="flex min-h-[420px]  items-center justify-center">
-              {/* {isLoading && (
-                <div
-                  className="animate-pulse bg-gray-300 rounded m-1"
-                  style={{
-                    width: "220px",
-                    height: "430px",
-                    background:
-                      "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-                    animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-                  }}
-                />
-              )} */}
               <VideoWithSubtitles
                 usertype={userData?.usertype}
                 videoUrl={inputVideo}
@@ -1226,70 +1394,7 @@ const Editor = ({
             </div>
 
             {/* controls */}
-            <div className="relative h-full  bg-[#ffffff] md:pt-3 pt-0 px-2">
-              {/* <div className="w-full flex items-center mt-4">
-                <input
-                  type="range"
-                  min={0}
-                  max={duration}
-                  step={0.01}
-                  value={currentTime}
-                  onChange={(e) => handelseekbar(e)}
-                  className="w-full cursor-pointer"
-                />
-                <span className="ml-2 text-sm">
-                {Math.floor(played * duration)}/{Math.floor(duration)}s
-              </span>
-              </div> */}
-              {/* Gradient overlay - only visible on mobile */}
-              {/* <div className="relative md:hidden">
-                <div
-                  style={{
-                    opacity: "32%",
-                    content: '""',
-                    position: "absolute",
-                    top: "-10px",
-                    left: "-10px",
-                    right: "-10px",
-                    height: "10px",
-                    background:
-                      "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-                    borderRadius: "12px",
-                    filter: "blur(4px)",
-                    zIndex: "10",
-                  }}
-                />
-              </div> */}
-              <div className="w-full p-2">
-                <Slider
-                  value={currentTime}
-                  onChange={handletimechange}
-                  min={0}
-                  max={duration}
-                  step={0.1}
-                  disabled={isPlaying}
-                  aria-labelledby="volume-slider"
-                  sx={{
-                    color: "#000000",
-                    height: 10,
-                    border: "none",
-                    "& .MuiSlider-track": {
-                      background: "#000000",
-                      border: "none",
-                    },
-                    "& .MuiSlider-thumb": {
-                      height: 18,
-                      width: 18,
-                      backgroundColor: "#000000",
-                      border: "4px solid white",
-                      boxShadow: "0px 4px 8px rgba(0,0,0,0.5)",
-                    },
-                    "& .MuiSlider-rail": {
-                      backgroundColor: "#d3d3d3",
-                    },
-                  }}
-                />
-              </div>
+            <div className="relative h-full  bg-[#ffffff] dark:bg-black md:pt-5 pt-0 px-2">
               <div className="flex items-center justify-between gap-5 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">
@@ -1338,14 +1443,14 @@ const Editor = ({
                     </svg>
                   </button>
                   {isDropdownOpen && (
-                    <div className="absolute left-0 bottom-full mb-2 w-full bg-white border items-center rounded-lg shadow-lg z-10">
+                    <div className="absolute left-0 z-10 items-center w-full mb-2 bg-white border rounded-lg shadow-lg bottom-full">
                       {resolutions.map((resolution) => (
                         <div
                           key={resolution}
                           className={`p-2 ${
                             videoResolution === resolution
-                              ? "bg-[#F0F0F0]"
-                              : "bg-white"
+                              ? "bg-[#F0F0F0] dark:bg-black"
+                              : "bg-white dark:bg-black"
                           } cursor-pointer`}
                           onClick={() => selectResolution(resolution)}
                         >
@@ -1376,14 +1481,14 @@ const Editor = ({
                 </div>
 
                 {/* Playback Controls */}
-                <div className="flex items-center justify-around gap-2 md:ml-10 ml-0">
+                <div className="flex items-center justify-around gap-2 ml-0 md:ml-10">
                   <div className="font-semibold">{currentTime.toFixed(1)}</div>
                   <button
                     type="button"
                     onClick={() => {
                       setIsPlaying(!isPlaying);
                     }}
-                    className="bg-white/10 hover:bg-white/20 p-2 rounded-full cursor-pointer focus:outline-none"
+                    className="p-2 rounded-full cursor-pointer bg-white/10 hover:bg-white/20 focus:outline-none dark:bg-black"
                   >
                     {isPlaying ? (
                       <FaPause className="w-4 h-4" />
@@ -1397,13 +1502,13 @@ const Editor = ({
                 {/* Volume Control */}
                 <div className="relative">
                   <div
-                    className="border p-[6px] md:ml-0 ml-0 rounded-[4px]  border-[#F0F0F0] bg-white  cursor-pointer "
+                    className="border p-[6px] md:ml-0 ml-0 rounded-[4px]  border-[#F0F0F0] bg-white  cursor-pointer dark:bg-[#27272A] dark:border-none"
                     onClick={toggleSlider}
                   >
                     <Image
-                      src={
-                        "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon.svg"
-                      }
+                      src={theme === "dark"
+                            ? "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon-dark.png"
+                            : "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon.svg"}
                       className="w-[17px] h-[17px]"
                       height={16}
                       width={24}
@@ -1413,7 +1518,7 @@ const Editor = ({
 
                   {/* Slider */}
                   {isSliderVisible && (
-                    <div className="absolute bottom-8 -right-1 md:right-0  w-30 h-[125px] border rounded  bg-white py-2  shadow-xl">
+                    <div className="absolute bottom-8 -right-1 md:right-0  w-30 h-[125px] border rounded  bg-white py-2 shadow-xl dark:bg-black">
                       <Slider
                         value={volume}
                         onChange={handleVolumeChange}
@@ -1424,19 +1529,19 @@ const Editor = ({
                         aria-labelledby="volume-slider"
                         sx={{
                           "& .MuiSlider-track": {
-                            background: "#000000",
+                            background: theme === "dark" ? "white" : "000000",
                             height: 8,
                             border: "none",
                           },
                           "& .MuiSlider-thumb": {
-                            backgroundColor: "#000000",
+                            backgroundColor: theme === "dark" ? "white" : "000000",
                             borderRadius: "50%",
                             width: 8,
                             height: 8,
                             border: "1px solid #000000",
                           },
                           "& .MuiSlider-rail": {
-                            backgroundColor: "#4A494D",
+                            backgroundColor: theme === "dark" ? "white" : "#4A494D",
                           },
                         }}
                       />
@@ -1444,50 +1549,22 @@ const Editor = ({
                   )}
                 </div>
               </div>
-
-              {/* <div className="bg-white ">
-                <div className="overflow-x-hidden " ref={scrollContainerRef}>
-                  <div
-                    className="bg-transperant "
-                    ref={timelineContainerRef}
-                    style={{
-                      width: `${Math.max(duration * pixelsPerSecond, 2000)}px`,
-                    }}
-                  >
-                    <CaptionTrack
-                      captions={captions}
-                      currentTime={currentTime}
-                      duration={duration}
-                      pixelsPerSecond={pixelsPerSecond}
-                      setCurrentTime={setCurrentTime}
-                    />
-                    <FramePreviews
-                      videoSrc={inputVideo}
-                      duration={duration}
-                      currentTime={currentTime}
-                      setCurrentTime={setCurrentTime}
-                      pixelsPerSecond={pixelsPerSecond}
-                      captionlength={captions.length}
-                    />
-                  </div>
-                </div>
-                <div
-                  className="absolute bottom-0 w-[70px] h-[80px] right-0"
-                  style={{
-                    background: "linear-gradient(to right, transparent, white)",
-                    pointerEvents: "none",
-                  }}
+              <div className="mt-[30px] pb-[200px] md:pb-[0px]">
+                <FrameProvider>
+                <TimelineComponent
+                  captions={captions}
+                  currentTime={currentTime}
+                  duration={duration}
+                  pixelsPerSecond={60}
+                  setCurrentTime={setCurrentTime}
+                  inputVideo={inputVideo}
+                  isPlaying={isPlaying}
+                  raw={raw}
+                  transcriptions={transcriptions}
                 />
-              </div> */}
-              <TimelineComponent
-                captions={captions}
-                currentTime={currentTime}
-                duration={duration}
-                pixelsPerSecond={pixelsPerSecond}
-                setCurrentTime={setCurrentTime}
-                inputVideo={inputVideo}
-                isPlaying={isPlaying}
-              />
+                </FrameProvider>
+                {!isMobile && <ThumbSlide/>}
+              </div>
             </div>
           </div>
         </div>
@@ -1501,306 +1578,3 @@ export default Editor;
 const addOptions = ["Captions", "Style"];
 const addoptionsStyle = ["Position", "Font Size"];
 
-// const TimelineComponent = ({
-//   captions,
-//   setCurrentTime,
-//   currentTime,
-//   duration,
-//   pixelsPerSecond,
-//   inputVideo,
-//   isPlaying,
-// }) => {
-//   // const scrollRef = useRef(null);
-//   // const [containerWidth, setContainerWidth] = useState(0);
-
-//   // // Update container width on mount and when the window resizes
-//   // useEffect(() => {
-//   //   const scrollContainer = scrollRef.current;
-
-//   //   const updateContainerWidth = () => {
-//   //     if (scrollContainer) {
-//   //       setContainerWidth(scrollContainer.clientWidth);
-//   //     }
-//   //   };
-
-//   //   updateContainerWidth();
-
-//   //   window.addEventListener("resize", updateContainerWidth);
-
-//   //   return () => {
-//   //     window.removeEventListener("resize", updateContainerWidth);
-//   //   };
-//   // }, []);
-
-//   // // Effect to update container width on mount and on window resize
-//   // useEffect(() => {
-//   //   const handleResize = () => {
-//   //     if (scrollRef.current) {
-//   //       setContainerWidth(scrollRef.current.offsetWidth);
-//   //     }
-//   //   };
-
-//   //   handleResize(); // Set initial width
-//   //   window.addEventListener("resize", handleResize);
-//   //   return () => window.removeEventListener("resize", handleResize);
-//   // }, []);
-
-//   // // Scroll the timeline to keep the marker aligned with currentTime
-//   // useEffect(() => {
-//   //   const scrollContainer = scrollRef.current;
-//   //   if (scrollContainer && containerWidth > 0) {
-//   //     const markerPosition = currentTime * pixelsPerSecond * 2;
-//   //     const timelineWidth = duration * pixelsPerSecond;
-//   //     console.log(
-//   //       "markerPosition  timelineWidth",
-//   //       markerPosition,
-//   //       timelineWidth
-//   //     );
-//   //     let scrollLeft = 0;
-
-//   //     if (timelineWidth <= containerWidth) {
-//   //       // Timeline is shorter than container width
-//   //       // No need to scroll; center the timeline if you prefer
-//   //       scrollLeft = 0;
-//   //     } else {
-//   //       // Timeline is wider than container width
-//   //       // Scroll so that the marker is centered
-//   //       scrollLeft = markerPosition - containerWidth / 2;
-
-//   //       // Ensure scrollLeft is within scrollable bounds
-//   //       const maxScrollLeft = timelineWidth - containerWidth;
-//   //       scrollLeft = Math.min(Math.max(scrollLeft, 0), maxScrollLeft);
-//   //     }
-//   //     // console.log("scrollLeft", scrollLeft);
-//   //     // Scroll the container smoothly
-//   //     scrollContainer.scrollTo({
-//   //       left: scrollLeft,
-//   //       behavior: "smooth",
-//   //     });
-//   //   }
-//   // }, [currentTime, duration, pixelsPerSecond, containerWidth]);
-//   // // Handle manual scroll
-
-//   // const timelineWidth = duration * pixelsPerSecond;
-
-//   // // Style for the timeline bar
-//   // const timelineStyle = {
-//   //   position: "relative",
-//   //   width: timelineWidth,
-//   //   height: "150px",
-//   // };
-
-//   // if (timelineWidth <= containerWidth) {
-//   //   timelineStyle.margin = "0 auto";
-//   // }
-
-//   // // Center the timeline if it's shorter than the container
-//   // if (timelineWidth <= containerWidth) {
-//   //   timelineStyle.margin = "0 auto";
-//   // }
-//   // const markerRef = useRef(null);
-
-//   // // Generate an array of numbers from 0 to duration
-//   // const numbers = Array.from({ length: duration + 1 }, (_, i) => i);
-
-//   const scrollRef = useRef(null);
-//   const [containerWidth, setContainerWidth] = useState(0);
-
-//   // Automatically scroll the timeline based on current time
-//   useEffect(() => {
-//     if (scrollRef.current) {
-//       // Calculate the scroll position based on current time
-//       const scrollPosition = currentTime * pixelsPerSecond - containerWidth / 2;
-
-//       // Smooth scroll to the calculated position
-//       scrollRef.current.scrollTo({
-//         left: scrollPosition,
-//         behavior: "smooth",
-//       });
-//     }
-//   }, [currentTime, containerWidth, pixelsPerSecond]);
-
-//   // Resize observer to update container width
-//   useEffect(() => {
-//     const handleResize = () => {
-//       if (scrollRef.current) {
-//         setContainerWidth(scrollRef.current.clientWidth);
-//       }
-//     };
-
-//     // Initial width calculation
-//     handleResize();
-
-//     // Add resize listener
-//     window.addEventListener("resize", handleResize);
-
-//     // Cleanup listener
-//     return () => window.removeEventListener("resize", handleResize);
-//   }, []);
-
-//   // Update current time (simulated - replace with actual video time)
-//   // useEffect(() => {
-//   //   const timer = setInterval(() => {
-//   //     setCurrentTime(prevTime => {
-//   //       const newTime = prevTime + 0.1;
-//   //       return newTime > duration ? 0 : newTime;
-//   //     });
-//   //   }, 100);
-
-//   //   return () => clearInterval(timer);
-//   // }, [duration]);
-
-//   return (
-//     <div className="relative w-full h-[150px] overflow-hidden">
-//       {/* Scrollable timeline container */}
-//       <div
-//         ref={scrollRef}
-//         style={{ overflowX: "auto", scrollbarWidth: "none" }}
-//         className="bg-transparent custom-scrollbar"
-//       >
-//         <div
-//           className="flex flex-col relative left-1/2"
-//           style={{
-//             minWidth: `${duration * pixelsPerSecond + containerWidth}px`,
-//           }}
-//         >
-//           {/* Padding on both sides */}
-//           <div
-//             style={{ width: `${containerWidth / 2}px` }}
-//             className="flex-shrink-0 "
-//           />
-
-//           {/* Caption Track */}
-//           <CaptionTrack
-//             captions={captions}
-//             currentTime={currentTime}
-//             duration={duration}
-//             pixelsPerSecond={pixelsPerSecond}
-//           />
-
-//           {/* Frame Previews */}
-//           <FramePreviews
-//             videoSrc={inputVideo}
-//             duration={duration}
-//             currentTime={currentTime}
-//             pixelsPerSecond={pixelsPerSecond}
-//             captionlength={captions.length}
-//           />
-
-//           {/* Padding on both sides */}
-//           <div
-//             style={{ width: `${containerWidth / 2}px` }}
-//             className="flex-shrink-0"
-//           />
-//         </div>
-//       </div>
-
-//       {/* Fixed marker */}
-//       <div className="pointer-events-none absolute top-0 left-1/2 w-[2px] -translate-x-1/2 h-full bg-black" />
-//     </div>
-//   );
-// };
-// const TimelineComponent = ({
-//   captions,
-//   setCurrentTime,
-//   currentTime,
-//   duration,
-//   pixelsPerSecond,
-//   inputVideo,
-//   isPlaying,
-// }) => {
-//   const scrollRef = useRef(null);
-//   const [containerWidth, setContainerWidth] = useState(0);
-
-//   // Automatically scroll the timeline based on current time
-//   useEffect(() => {
-//     if (scrollRef.current) {
-//       // Calculate the scroll position based on current time
-//       const scrollPosition = currentTime * pixelsPerSecond - containerWidth / 2;
-
-//       // Smooth scroll to the calculated position
-//       scrollRef.current.scrollTo({
-//         left: scrollPosition,
-//         behavior: "smooth",
-//       });
-//     }
-//   }, [currentTime, containerWidth, pixelsPerSecond]);
-
-//   // Resize observer to update container width
-//   useEffect(() => {
-//     const handleResize = () => {
-//       if (scrollRef.current) {
-//         setContainerWidth(scrollRef.current.clientWidth);
-//       }
-//     };
-
-//     // Initial width calculation
-//     handleResize();
-
-//     // Add resize listener
-//     window.addEventListener("resize", handleResize);
-
-//     // Cleanup listener
-//     return () => window.removeEventListener("resize", handleResize);
-//   }, []);
-
-//   // Handle manual scroll
-//   const handleScroll = () => {
-//     if (scrollRef.current) {
-//       const scrollLeft = scrollRef.current.scrollLeft;
-//       const newTime = (scrollLeft + containerWidth / 2) / pixelsPerSecond;
-//       setCurrentTime(newTime);
-//     }
-//   };
-
-//   return (
-//     <div className="relative w-full h-[150px] overflow-hidden">
-//       {/* Scrollable timeline container */}
-//       <div
-//         ref={scrollRef}
-//         onScroll={handleScroll}
-//         style={{ overflowX: "auto", scrollbarWidth: "none" }}
-//         className="bg-transparent custom-scrollbar"
-//       >
-//         <div
-//           className="flex flex-col relative left-1/2"
-//           style={{
-//             minWidth: `${duration * pixelsPerSecond + containerWidth}px`,
-//           }}
-//         >
-//           {/* Padding on both sides */}
-//           <div
-//             style={{ width: `${containerWidth / 2}px` }}
-//             className="flex-shrink-0"
-//           />
-
-//           {/* Caption Track */}
-//           <CaptionTrack
-//             captions={captions}
-//             currentTime={currentTime}
-//             duration={duration}
-//             pixelsPerSecond={pixelsPerSecond}
-//           />
-
-//           {/* Frame Previews */}
-//           <FramePreviews
-//             videoSrc={inputVideo}
-//             duration={duration}
-//             currentTime={currentTime}
-//             pixelsPerSecond={pixelsPerSecond}
-//             captionlength={captions.length}
-//           />
-
-//           {/* Padding on both sides */}
-//           <div
-//             style={{ width: `${containerWidth / 2}px` }}
-//             className="flex-shrink-0"
-//           />
-//         </div>
-//       </div>
-
-//       {/* Fixed marker */}
-//       <div className="pointer-events-none absolute top-0 left-1/2 w-[2px] -translate-x-1/2 h-full bg-black" />
-//     </div>
-//   );
-// };

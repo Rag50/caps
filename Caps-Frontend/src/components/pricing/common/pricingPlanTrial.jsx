@@ -1,7 +1,6 @@
 import Image from "next/image";
 
-import { sidebarContext } from "@/app/layout";
-import { useContext } from "react";
+import { useAppContext } from '@/context/AppContext';
 const PricingPlanTrialBussiness = ({
   plan,
   price,
@@ -21,8 +20,8 @@ const PricingPlanTrialBussiness = ({
     { value: 999 },
     { value: 1299 },
   ];
-  const { setOpen, loggedIn, setLoggedIn, user, video } =
-    useContext(sidebarContext);
+  const {loggedIn } =
+    useAppContext();
 
   const handleClick = () => {
     if (loggedIn) {
@@ -34,14 +33,14 @@ const PricingPlanTrialBussiness = ({
   return (
     <div className=" relative w-full min-w-[300px] md:w-fit ">
       <div className={`rounded-xl px-[3px] py-[2px] flex relative w-full`}>
-        <div className="rounded-xl py-6 px-6 bg-white  border-[#EDEDED] border-2  flex flex-col gap-3 w-full">
+        <div className="rounded-xl py-6 px-6 bg-white dark:bg-[#1C1D1F] border-[#EDEDED] dark:border-[#262729] border-2  flex flex-col gap-3 w-full">
           <div className="flex flex-col gap-3">
-            <div className=" flex flex-col gap-3">
+            <div className="flex flex-col gap-3 ">
               <div className="text-xl font-bold ">Go Free </div>
               <div className="flex flex-col text-[#6B6B6B] dark:text-[#9898A8]">
                 <span className=" font-semibold text-[14px]">
                   Rs{" "}
-                  <span className="text-3xl text-black dark:text-white font-extrabold">
+                  <span className="text-3xl font-extrabold text-black dark:text-white">
                     {price}
                   </span>
                 </span>
@@ -50,7 +49,7 @@ const PricingPlanTrialBussiness = ({
                 </span>
               </div>
             </div>
-            <div className="py-2">
+            <div className="py-2 ">
               <hr />
             </div>
           </div>
@@ -58,8 +57,8 @@ const PricingPlanTrialBussiness = ({
           <div className="w-full">
             <button
               onClick={handleClick}
-              className={`w-full h-[40px] p-[10px]  border-2 border-[#EDEDED] bg-[#F6F6F6]
-               font-semibold  rounded-[10px] py-1`}
+              className={`w-full h-[40px] p-[10px]  border-2 border-[#EDEDED] dark:border-black bg-[#F6F6F6] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]
+               font-semibold  rounded-[20px] py-1`}
               style={{
                 fontFamily: "Gilroy",
                 fontSize: "16px",

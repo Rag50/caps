@@ -2,17 +2,15 @@
 import React, { useContext, useState, useEffect } from "react";
 import axios from "axios";
 import UploadUi from "./UploadUi";
-
-import { sidebarContext } from "@/app/layout";
+import { useAppContext } from '@/context/AppContext';
 import useUserData from "@/hooks/useUserData";
 import UploadFailed from "./common/uploadFailed";
 import iIcon from "../../assets/icon/iIcon.png";
 import Image from "next/image";
 import BottomSheet from "../common/bottomsheet";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import TopRightNotification from "../common/topnotification";
 import { useRouter } from "next/navigation";
-import { useVideoContext } from "../../context/videoContext";
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
@@ -25,19 +23,24 @@ const UploadSimple = () => {
   const [showProgressDialog, setShowProgressDialog] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
   const [srt, setSrt] = useState();
-  const [selectedLanguage, setselectedLanguage] = useState("Hinglish");
+  const [selectedLanguage, setselectedLanguage] = useState("");
   const [keys3, setKeys3] = useState(null);
   const [showUploadError, setShowUploadError] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
   const [isOneword, setisOneword] = useState(true);
-  const { user } = useContext(sidebarContext);
+  const { user } = useAppContext();
   const { userData } = useUserData(user?.uid);
   const [textPosition, setTextPosition] = useState("Clean layout");
   const { theme } = useTheme();
   const router = useRouter();
-  const { setVideoData } = useVideoContext();
+  const { setVideoData } = useAppContext();
+  let videoSize=0;
+
+  
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
+    videoSize=(uploadedFile.size)/(1000*1000)
+    console.log(videoSize);
     setFile(uploadedFile);
     const videoObject = URL.createObjectURL(uploadedFile);
     setVideoPreview(videoObject);
@@ -54,10 +57,11 @@ const UploadSimple = () => {
   const handleRadioChange = (value) => {
     setselectedLanguage(value);
   };
+  
   const handleTextPosition = (value) => {
-    console.log(value);
     setTextPosition(value);
   };
+  
   const confirmUpload = async () => {
     if (!file) return;
     setShowConfirmationDialog(false);
@@ -69,21 +73,24 @@ const UploadSimple = () => {
     formData.append("SelectedLang", selectedLanguage);
     formData.append("WordLimit", isOneword);
     formData.append("WordLayout", textPosition);
-    // console.log(formData);
     if (userData) {
       formData.append("userdata", JSON.stringify(userData));
       formData.append("uid", user?.uid);
     }
-    // console.log(formData);
+    
     try {
       const response = await axios.post(
-        "https://captioncraftbackend.lol/api/process-video",
+        "https://capsaicoop.shop/api/process-video",
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
         }
       );
-
+      
+      // Debug: Log the actual response structure
+      console.log("Backend response:", response.data);
+      
+      // Handle the AWS S3 response structure - backend returns the correct property names
       setTranscription(response.data.transcription);
       setVideodata(response.data);
       setRaw(response.data.rawData);
@@ -92,7 +99,7 @@ const UploadSimple = () => {
       setLang(response.data.lang);
       setKeys3(response.data.key);
 
-      setVideoData({
+      const videoDataToSet = {
         inputFile:
           textPosition == "Shuffled text"
             ? response.data.inputFile
@@ -105,10 +112,17 @@ const UploadSimple = () => {
         lang: response.data.lang,
         key: response.data.key,
         isOneword: isOneword,
-      });
+      };
 
-      setShowProgressDialog(false);
-      router.push("/edit-video");
+      console.log("Setting video data:", videoDataToSet);
+      setVideoData(videoDataToSet);
+      
+      // Add a small delay to ensure context is updated before navigation
+      setTimeout(() => {
+        setShowProgressDialog(false);
+        router.push("/edit-video");
+      }, 100);
+
     } catch (error) {
       console.error("Error uploading file:", error);
       setShowProgressDialog(false);
@@ -126,9 +140,13 @@ const UploadSimple = () => {
 
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    // console.log(userAgent)
     const isInstagram = userAgent.includes("Instagram");
+    // console.log(isInstagram)
     const isFacebook = userAgent.includes("FB");
+    // console.log(isFacebook)
     const isEdge = userAgent.includes("Edg"); // Check for Edge browser
+    // console.log(isEdge)
     if (/android/i.test(userAgent) && (isInstagram || isFacebook)) {
       // Create a download link and auto-click
       setShowBottomSheet(true);
@@ -137,22 +155,22 @@ const UploadSimple = () => {
   }, []);
 
   const renderUploadErrorPopup = () => (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
       <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg shadow-xl w-[350px] sm:w-[427px] h-[473px] sm:h-[497px] mx-auto flex flex-col justify-between">
         <div className="flex justify-center mb-1">
           <UploadFailed />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4 text-center">
+        <h2 className="mb-2 text-2xl font-bold text-center sm:text-3xl sm:mb-4">
           Upload <span className="text-red-600 dark:text-red-400">failed</span>
         </h2>
-        <p className="mb-2 sm:mb-3 text-sm sm:text-base text-gray-700 dark:text-gray-300 text-center">
+        <p className="mb-2 text-sm text-center text-gray-700 sm:mb-3 sm:text-base dark:text-gray-300">
           Something went wrong. No worries! Please try uploading the video
           again.
         </p>
 
         <button
           onClick={resetUpload}
-          className="w-full bg-black hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-full transition duration-300 text-sm sm:text-base"
+          className="w-full px-4 py-3 text-sm font-bold text-white transition duration-300 bg-black rounded-full hover:bg-gray-800 sm:text-base"
         >
           Try Again
         </button>
@@ -168,7 +186,7 @@ const UploadSimple = () => {
   );
 
   return (
-    <div>
+    <div className="md:mb-44 ">
       <TopRightNotification isVisible={showBottomSheet} />
       {showUploadError && renderUploadErrorPopup()}
       <UploadUi
@@ -191,6 +209,7 @@ const UploadSimple = () => {
         setTextPosition={setTextPosition}
         textPosition={textPosition}
         showUploadError={showUploadError}
+        videoSize={videoSize}
       />
     </div>
   );

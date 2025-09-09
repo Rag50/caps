@@ -1,0 +1,10 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://capsai.co
+
+# Sitemaps
+Sitemap: https://capsai.co/sitemap.xml
+Sitemap: https://capsai.co/server-sitemap.xml

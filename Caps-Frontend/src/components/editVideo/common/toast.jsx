@@ -1,6 +1,5 @@
 import React from "react";
-import Lottie from "react-lottie";
-import animationData from "../../../assets/exportanimation.json";
+import LottieAnimation from "@/components/common/LottieAnimation";
 
 const CustomToast = () => {
   return (
@@ -16,18 +15,7 @@ const CustomToast = () => {
         borderRadius: "12px",
       }}
     >
-      <Lottie
-        options={{
-          loop: true,
-          autoplay: true,
-          animationData: animationData,
-          rendererSettings: {
-            preserveAspectRatio: "xMidYMid slice",
-          },
-        }}
-        height={33}
-        width={33}
-      />
+      <LottieAnimation wh={24} vb={24} cx={12} r={10} sw={1.5} sd={4}/>
       Generating Video Subtitles
     </div>
   );
