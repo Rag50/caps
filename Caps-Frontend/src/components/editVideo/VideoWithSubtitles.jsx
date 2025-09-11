@@ -211,10 +211,10 @@ const VideoWithSubtitles = ({
 
       {/* Popup */}
       {isPopupOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50">
-          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white">
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
+          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
             <div className="flex justify-between gap-8">
-              <div className="text-black">
+              <div className="hidden text-black dark:text-white sm:block">
                 <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
                 <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
                 <Image
@@ -237,7 +237,6 @@ const VideoWithSubtitles = ({
           </div>
         </div>
       )}
-
       {/* Popup Overlay */}
       {isPopupOpen && (
         <div
