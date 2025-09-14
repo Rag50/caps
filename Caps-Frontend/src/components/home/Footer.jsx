@@ -63,7 +63,7 @@ export default function Footer() {
           <Link href={"/auto-subtitle-generator"}>
             Subtitles in any language
           </Link>
-          <Link href={"/auto-subtitle-generator"}>AI Podcast Editor</Link>
+          <Link href={"/instagram-video-downloader"}>Instagram Video Downloader</Link>
           <Link href={"/blog"}>Blogs</Link>
         </div>
         <div className="flex items-center justify-center gap-5 mb-2 text-sm font-light">
@@ -133,26 +133,26 @@ export default function Footer() {
                 <div className="text-[14px] flex flex-col items-end justify-end">
                   <Link
                     href={"/blog"}
-                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     Blogs
                   </Link>
 
                   <Link
-                    href={"/"}
-                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
+                    href={"/instagram-video-downloader"}
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
-                    AI Podcast Editor
+                    Instagram Video Downloader
                   </Link>
                   <Link
                     href={"/youtube-short-downloader"}
-                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     Youtube short downloader
                   </Link>
                   <Link
                     href={"/auto-subtitle-generator"}
-                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     Subtitles in any language
                   </Link>
@@ -160,26 +160,26 @@ export default function Footer() {
                 <div className="text-[14px] flex flex-col items-end">
                   <Link
                     href={"/"}
-                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     About Us
                   </Link>
                   <Link
                     href={"/"}
-                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     Contact Us
                   </Link>
 
                   <Link
                     href={"/privacy-policy"}
-                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     Privacy policy
                   </Link>
                   <Link
                     href={"/terms-and-conditions"}
-                    className="hover:text-secondary duration-300 py-2.5 whitespace-nowrap"
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     Terms & Conditions
                   </Link>
