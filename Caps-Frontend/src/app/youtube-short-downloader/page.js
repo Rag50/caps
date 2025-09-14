@@ -145,7 +145,7 @@ const Page = () => {
 
       {/* First Ad - Only on Mobile */}
       <GoogleAd 
-        adSlot="5907409435" 
+        adSlot="2354897993" 
         className='block md:hidden' // This is the key part!
       />
 
@@ -153,7 +153,7 @@ const Page = () => {
 
       {/* Second Ad - Only on Mobile */}
       <GoogleAd 
-        adSlot="1887994133" 
+        adSlot="5907409435" 
         className='block md:hidden' // This is the key part!
       />
     </>
