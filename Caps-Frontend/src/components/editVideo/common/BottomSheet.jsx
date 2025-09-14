@@ -8,7 +8,7 @@ const BottomSheet = ({ isOpen, onClose, children }) => {
       {/* Overlay */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-40"
+          className="fixed inset-0 z-40 bg-black bg-opacity-50"
           onClick={onClose}
         ></div>
       )}
@@ -23,8 +23,8 @@ const BottomSheet = ({ isOpen, onClose, children }) => {
       >
         {/* Header */}
         <div className="flex-shrink-0 items-center justify-between p-4 border-b dark:border-gray-700 mb-[10px]">
-          <div className="w-full flex justify-center">
-            <span className="w-10 h-1 bg-gray-300 dark:bg-gray-600 rounded-lg"></span>
+          <div className="flex justify-center w-full">
+            <span className="w-10 h-1 bg-gray-300 rounded-lg dark:bg-gray-600"></span>
           </div>
         </div>
 

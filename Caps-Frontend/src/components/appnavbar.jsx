@@ -8,6 +8,7 @@ import useUserData from "@/hooks/useUserData";
 import { IoIosArrowDown } from "react-icons/io";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import arrow from "../assets/icon/logoutArrow.png";
+import ThemeToggle from "./ui/ThemeToggle";
 
 const auth = getAuth();
 const hideNavbarRoutes = [
@@ -60,12 +61,14 @@ const AppNavBar = () => {
 
   return (
     <div className="hidden w-full md:block dark:bg-black">
-      <div className="flex justify-between items-center px-11 py-4 w-full bg-white dark:bg-black">
+      <div className="flex items-center justify-between w-full py-4 bg-white px-11 dark:bg-black">
         <h1 className="text-[20px] font-bold text-center p-1 dark:text-white">
           {shouldHideNavbar
             ? "👋 Welcome to CapsAI"
             : `Hello ${userData?.name || "User"} 👋🏼`}
         </h1>
+        <div className="flex items-center gap-4">
+        <ThemeToggle/>
         {shouldHideNavbar ? (
           <Link
             href="/login"
@@ -110,7 +113,7 @@ const AppNavBar = () => {
                 <div className="shadow-lg rounded-[12px] bg-white dark:bg-[#29292B] p-5 w-60">
                   <Link
                     href="/"
-                    className="flex gap-3 justify-center items-center p-3 rounded-full border border-stone-300 text-stone-700 dark:text-stone-400"
+                    className="flex items-center justify-center gap-3 p-3 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400"
                     onClick={handleLogout}
                   >
                     <p>Logout</p>
@@ -125,6 +128,7 @@ const AppNavBar = () => {
             )}
           </div>
         )}
+        </div>
       </div>
     </div>
   );

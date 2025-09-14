@@ -193,8 +193,8 @@ const AppSideBar = () => {
     );
 
   return (
-    <div className="hidden md:block">
-      <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-black dark:border-[#29292B] justify-between p-5 pl-7 sm:pl-15">
+    <div className="hidden md:block dark:bg-[#262729]">
+      <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#131416] dark:border-[#29292B] justify-between p-5 pl-7 sm:pl-15">
         <div>
           <div className="flex items-center justify-between text-black dark:text-white">
             <Link href="/">
