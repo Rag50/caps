@@ -144,10 +144,10 @@ const Page = () => {
       />
 
       {/* First Ad - Only on Mobile */}
-      <GoogleAd 
+      {/* <GoogleAd 
         adSlot="2354897993" 
         className='block md:hidden' // This is the key part!
-      />
+      /> */}
 
       <YtShorts />
 
