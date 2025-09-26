@@ -28,19 +28,7 @@ function CaptionTrack({
     setCurrentTime,
   });
 
-  const [videopresent, setvideopresent] = useState(0);
-  useEffect(() => {
-    setvideopresent((currentTime / duration) * 100);
-  }, [currentTime]);
-
-  useEffect(() => {
-    if (containerRef.current) {
-      const scrollPosition =
-        (videopresent / 100) *
-        (containerRef.current.scrollWidth - containerRef.current.clientWidth);
-      containerRef.current.scrollLeft = scrollPosition;
-    }
-  }, [videopresent]);
+  // Let the outer timeline control the centering; avoid internal auto-scroll here
 
   const measureTextWidth = (text) => {
     const canvas = document.createElement("canvas");

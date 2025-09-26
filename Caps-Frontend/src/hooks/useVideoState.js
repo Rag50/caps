@@ -7,11 +7,12 @@ export function useVideoState() {
   const [volume, setVolume] = useState(1); // Default volume is 1 (100%)
   const videoRef = useRef < HTMLVideoElement > null;
   const [isSeeking, setIsSeeking] = useState(false);
+  const [isInternalUpdate, setIsInternalUpdate] = useState(false);
+  const lastUpdateTime = useRef(0);
 
   const play = useCallback(() => {
     if (videoRef.current) {
       videoRef.current.play();
-
       setIsPlaying(true);
     }
   }, []);
@@ -31,13 +32,24 @@ export function useVideoState() {
   const seek = useCallback((time) => {
     if (videoRef.current && isFinite(time) && time >= 0) {
       try {
-        videoRef.current.currentTime = time;
-        setIsSeeking(true);
-        setCurrentTime(time);
-        // Reset seeking state after a small delay
-        setTimeout(() => setIsSeeking(false), 100);
+        // Only seek if the time difference is significant to avoid micro-seeks
+        if (Math.abs(time - lastUpdateTime.current) > 0.1) {
+          setIsInternalUpdate(true);
+          videoRef.current.currentTime = time;
+          setIsSeeking(true);
+          setCurrentTime(time);
+          lastUpdateTime.current = time;
+          
+          // Reset seeking state after a short delay
+          setTimeout(() => {
+            setIsSeeking(false);
+            setIsInternalUpdate(false);
+          }, 200);
+        }
       } catch (error) {
         console.error("Error seeking video:", error);
+        setIsSeeking(false);
+        setIsInternalUpdate(false);
       }
     }
   }, []);
@@ -49,6 +61,14 @@ export function useVideoState() {
       setVolume(clampedValue);
     }
   }, []);
+
+  const updateTime = useCallback((time) => {
+    // Only update if not an internal update and time difference is significant
+    if (!isInternalUpdate && Math.abs(time - lastUpdateTime.current) > 0.05) {
+      setCurrentTime(time);
+      lastUpdateTime.current = time;
+    }
+  }, [isInternalUpdate]);
 
   return {
     videoRef,
@@ -66,5 +86,7 @@ export function useVideoState() {
     changeVolume,
     isSeeking,
     togglePlay,
+    updateTime,
+    isInternalUpdate,
   };
 }

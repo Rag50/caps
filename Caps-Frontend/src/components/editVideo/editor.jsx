@@ -89,6 +89,8 @@ const Editor = ({
     setDuration,
     volume,
     setVolume,
+    updateTime,
+    isInternalUpdate,
   } = useVideoState();
 
   let { user } = useAppContext();
@@ -1390,6 +1392,8 @@ const Editor = ({
                 currentTime={currentTime}
                 seek={seek}
                 setYPosition={setYPosition}
+                updateTime={updateTime}
+                isInternalUpdate={isInternalUpdate}
               />
             </div>
 

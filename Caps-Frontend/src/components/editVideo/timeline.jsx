@@ -41,9 +41,7 @@ const Timeline = ({
       !timelineRef.current ||
       !frames?.length ||
       !containerWidth ||
-      frames.length !== raw.length ||
-      isUserScrolling.current ||
-      !isPlaying
+      isUserScrolling.current
     )
       return;
 
@@ -55,19 +53,22 @@ const Timeline = ({
 
     const left = frames.slice(0, index).reduce((sum, f) => sum + f.width, 0);
     const centerOfFrame = left + frames[index].width / 2;
+    // With symmetric buffers, the content X under marker equals scrollLeft
     const scrollLeft = centerOfFrame;
     setCenterFrameIndex(index);
     timelineRef.current.scrollTo({ left: scrollLeft, behavior: "auto" });
-  }, [currentTime, frames, duration, containerWidth, isPlaying, raw?.length]);
+  }, [currentTime, frames, duration, containerWidth, raw?.length]);
 
   const handleScroll = () => {
-    if (!timelineRef.current || !frames?.length || frames.length !== raw.length)
+    if (!timelineRef.current || !frames?.length)
       return;
 
     isUserScrolling.current = true;
     clearTimeout(scrollTimeout.current);
 
     const scrollLeft = timelineRef.current.scrollLeft;
+    // With symmetric left/right buffers of containerWidth/2, the content X under the
+    // center marker equals scrollLeft (buffer cancels with marker offset)
     const centerX = scrollLeft;
 
     let acc = 0;
@@ -76,12 +77,14 @@ const Timeline = ({
       const end = acc + frames[i].width;
       if (centerX >= start && centerX < end) {
         const frame = frames[i];
-        const time =
-          frame.startTime +
-          ((centerX - start) / frame.width) *
-            (frame.endTime - frame.startTime);
-        setCurrentTime(time);
-        setCenterFrameIndex(i);
+        const progress = (centerX - start) / frame.width;
+        const time = frame.startTime + progress * (frame.endTime - frame.startTime);
+        
+        // Only update if the time difference is significant to avoid micro-updates
+        if (Math.abs(time - currentTime) > 0.1) {
+          setCurrentTime(time);
+          setCenterFrameIndex(i);
+        }
         break;
       }
       acc += frames[i].width;
@@ -89,18 +92,18 @@ const Timeline = ({
 
     scrollTimeout.current = setTimeout(() => {
       isUserScrolling.current = false;
-    }, 300);
+    }, 200); // Reduced timeout for more responsive updates
   };
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-hidden bg-white h-28 cursor-grab dark:bg-black"
+      className="overflow-hidden relative w-full h-28 bg-white cursor-grab dark:bg-black"
     >
       <div
         ref={timelineRef}
         // ✨ HIDE SCROLLBAR
-        className="flex h-full overflow-x-scroll no-scrollbar"
+        className="flex overflow-x-scroll h-full no-scrollbar"
         onScroll={handleScroll}
       >
         {/* Left buffer */}

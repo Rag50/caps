@@ -193,7 +193,7 @@ const YtShorts = () => {
           <Header/>
           <div className="max-w-3xl px-4 pb-16 mx-auto dark:bg-black">
             <div className="p-5 bg-white shadow-lg rounded-3xl dark:bg-[#27272A]">
-              {!videoData ? (
+              {!videoData ? ( //videoData
                 <>
                   {/* Input Section */}
                   <div className="flex flex-col gap-4 mb-2 md:flex-row">
@@ -288,7 +288,7 @@ const YtShorts = () => {
                 </>
               ):(<>
                     {/* Video Preview Section */}
-                    <div className="flex flex-col gap-6 mb-6 md:flex-row">
+                    <div className="flex flex-col gap-6 mb-6 md:flex-row w-[360px] sm:w-full">
                       <div className="relative flex-1 min-w-0">
                         <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black">
                           <img src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png" alt="YT shorts" className="inline-block w-6 h-6 align-middle"/>
@@ -303,9 +303,10 @@ const YtShorts = () => {
 
                     {/* Video Preview Card */}
                     <div className="flex flex-col items-center gap-6 lg:flex-row">
-                      <div className="relative flex items-center justify-center w-full lg:w-[60%] h-full bg-gray-400 rounded-xl">
+                      <div className="relative flex items-center justify-center w-[200px] lg:w-[60%] h-full bg-gray-400 rounded-xl">
                         <video 
                           src={videoData.localUrl}
+                          // src='http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'
                           controls
                           className="object-cover w-[200px] max-w-sm h-[270px] rounded-2xl"
                         />
