@@ -31,6 +31,8 @@ const VideoWithSubtitles = ({
   seek,
   setFontsize,
   setYPosition,
+  updateTime,
+  isInternalUpdate,
 }) => {
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -60,13 +62,27 @@ const VideoWithSubtitles = ({
   };
 
   const debounceSeek = useRef(null);
+  const lastSeekTime = useRef(0);
+  
   useEffect(() => {
     const handleSeek = () => {
       if (videoRef.current && !isInternalSeeking && isFinite(currentTime) && currentTime >= 0) {
-        try {
-          videoRef.current.seekTo(currentTime, "seconds");
-        } catch (error) {
-          console.error("Error seeking video:", error);
+        // Only seek if the time difference is significant to avoid micro-seeks
+        if (Math.abs(currentTime - lastSeekTime.current) > 0.1) {
+          try {
+            setIsInternalSeeking(true);
+            videoRef.current.seekTo(currentTime, "seconds");
+            lastSeekTime.current = currentTime;
+
+            // Update on-video subtitle immediately on seek (even if paused)
+            updateCurrentSubtitle(currentTime);
+
+            // Reset internal seeking state after a short delay
+            setTimeout(() => setIsInternalSeeking(false), 200);
+          } catch (error) {
+            console.error("Error seeking video:", error);
+            setIsInternalSeeking(false);
+          }
         }
       }
     };
@@ -75,12 +91,21 @@ const VideoWithSubtitles = ({
     const timer = setTimeout(handleSeek, 100);
     
     return () => clearTimeout(timer);
-  }, [currentTime, isPlaying, isInternalSeeking]);
+  }, [currentTime, isInternalSeeking]);
 
   const updateCurrentSubtitle = (playedSeconds) => {
-    if (!captions.length || isInternalSeeking) return;
+    if (!captions.length) return;
 
-    setCurrentTime(playedSeconds);
+    // Update global time only when not internally seeking to avoid loops
+    if (!isInternalSeeking) {
+      if (updateTime) {
+        updateTime(playedSeconds);
+      } else if (Math.abs(playedSeconds - lastSeekTime.current) > 0.05) {
+        setCurrentTime(playedSeconds);
+        lastSeekTime.current = playedSeconds;
+      }
+    }
+    
     const current = captions.find(
       (sub) => {
         const startTime = sub.startSeconds || formatTimeToSeconds(sub.startTime || sub.timeStart);

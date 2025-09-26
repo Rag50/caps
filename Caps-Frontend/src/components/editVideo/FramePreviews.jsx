@@ -36,6 +36,7 @@ function FramePreviews({
     const video = document.createElement("video");
     video.crossOrigin = "anonymous";
     video.src = videoUrl;
+    video.preload = "metadata";
 
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
@@ -62,7 +63,7 @@ function FramePreviews({
             }
 
             const duration = end - start;
-            const videoWidth = duration * pixelsPerSecond;
+            const videoWidth = Math.max(duration * pixelsPerSecond, 40);
             const textWidth = measureTextWidth(word) + 16;
             const width = Math.max(videoWidth, textWidth, 40);
 
@@ -70,7 +71,7 @@ function FramePreviews({
             canvas.height = frameHeight;
 
             try {
-              // Ensure the time is within video duration
+              // Ensure the time is within video duration and use a more precise seek
               const safeTime = Math.max(0, Math.min(start, video.duration || 0));
               video.currentTime = safeTime;
               
@@ -78,12 +79,15 @@ function FramePreviews({
                 const timeout = setTimeout(() => {
                   video.removeEventListener("seeked", res);
                   rej(new Error("Seek timed out"));
-                }, 2000); // 2 second timeout
+                }, 1000); // Reduced timeout for better performance
 
-                video.addEventListener("seeked", () => {
+                const handleSeeked = () => {
                   clearTimeout(timeout);
+                  video.removeEventListener("seeked", handleSeeked);
                   res();
-                }, { once: true });
+                };
+
+                video.addEventListener("seeked", handleSeeked, { once: true });
               });
 
               ctx.clearRect(0, 0, width, frameHeight);
