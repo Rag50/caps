@@ -12,6 +12,8 @@ import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import { IoIosArrowDown } from "react-icons/io";
 import videoIcon from "../../assets/video/video-icon-black.png"; ///video/video-icon-black.png
+import hinglish from "../../assets/icon/hinglish.png";
+import ToastError , {showToastError} from '../ui/ToastError';
 const MagicClipUpload = ({}) => {
   const [video, setVideo] = useState(null);
   const [showVideo, setShowVideo] = useState(false);
@@ -43,6 +45,14 @@ const MagicClipUpload = ({}) => {
     sessionStorage.setItem("video", videoObject);
     handleUpload(uploadedFile);
   };
+
+  const handleLimitExceeded = (e) => {
+    setIsLimitExceeded(true);
+    setFile(null);
+    e.target.value = null; 
+    showToastError("Video length exceeded. Please upload a video less than 3 minutes.");
+    
+  }
 
   const checkLimit = (event) => {
     const file = event.target.files[0];
@@ -110,7 +120,8 @@ const MagicClipUpload = ({}) => {
     setUploading(false);
   };
   return (
-    <div className="flex flex-col items-center mt-20">
+    <div className="flex flex-col items-center mt-16 md:mt-10">
+      <ToastError />
       {!showVideo ? (
         <div className="w-full md:w-[600px] md:p-0 p-2 ">
           <div className="px-3 space-y-3 text-center ">
@@ -125,18 +136,19 @@ const MagicClipUpload = ({}) => {
             </p>
           </div>
           <div className="w-full mt-12 ">
-            <div className="flex w-full items-center rounded-[10px] border border-[#F0F0F0] justify-between px-3 py-2 bg-[#F7F7F7] ">
-              <div className="flex items-center gap-2">
+            <div className="flex w-full items-center rounded-[10px]  border border-[#F0F0F0] justify-between px-3 py-2 bg-[#F7F7F7] ">
+              <div className="flex items-center gap-4 md:w-3/4 ">
                 <Image
                   src={
                     "https://capsaistore.blob.core.windows.net/capsaiassets/icons/ytIcon.png"
                   }
+                  alt="youtube-icon"
                   width={28}
                   height={28}
                 />
                 <input
                   placeholder="Drop a YouTube link"
-                  className=" bg-[#F7F7F7] w-full focus:outline-none"
+                  className=" bg-[#F7F7F7]  w-full focus:outline-none dark:text-black"
                   value={YouTubeLink}
                   onChange={(e) => {
                     setYouTubeLink(e.target.value);
@@ -144,7 +156,7 @@ const MagicClipUpload = ({}) => {
                 />
               </div>
               <div
-                className="px-3 py-2 font-bold text-white bg-black rounded-md cursor-auto"
+                className="px-3 py-2 font-bold text-white bg-black rounded-md cursor-pointer"
                 onClick={() => {
                   if (YouTubeLink !== undefined && YouTubeLink !== "") {
                     setShowVideo(true);
@@ -244,7 +256,7 @@ const MagicClipUpload = ({}) => {
                 Your browser does not support the video tag .
               </video>
               <Link
-                className="absolute top-1 right-1 bg-white rounded-[6px] p-2 border-[#F7F7F7]"
+                className="absolute top-1 right-1 bg-white rounded-[6px] p-2 border-[#F7F7F7] dark:text-black"
                 // onClick={() => reloadPage()}
                 href={"/upload-video"}
               >
@@ -255,7 +267,7 @@ const MagicClipUpload = ({}) => {
             <h1 className="font-bold">Choose Language</h1>
 
             <div
-              className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
+              className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] dark:text-black p-2 rounded-[10px] w-full cursor-pointer"
               onClick={() => setShowLanguage(!showLanguage)}
             >
               <div className="flex items-center gap-2 p-2 font-bold ">
@@ -291,7 +303,7 @@ const MagicClipUpload = ({}) => {
                 }}
               />
               {showLanguage && (
-                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] scrollbar-hidden overflow-y-auto">
+                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] h-[240px] scrollbar-hidden overflow-y-auto z-10">
                   {language.map((lang) => (
                     <div
                       key={lang.value}
@@ -332,7 +344,7 @@ const MagicClipUpload = ({}) => {
               )}
             </div>
             <h1 className="font-bold">Max clip length</h1>
-            <div className="w-full flex justify-between p-2 bg-[#F0F0F0] rounded-[10px]">
+            <div className="w-full flex justify-between p-2 bg-[#F0F0F0] rounded-[10px] z-0">
               {["Auto", "15s", "30s", "45s", "60s"].map((duration) => (
                 <div
                   key={duration}
@@ -348,7 +360,7 @@ const MagicClipUpload = ({}) => {
               ))}
             </div>
             <div
-              className="bg-black font-bold rounded-full text-center mt-[5px] p-3 w-full text-white"
+              className="bg-black font-bold rounded-full text-center mt-[5px] p-3 w-full text-white cursor-pointer"
               onClick={confirmUpload}
             >
               Generate AI Shorts
@@ -497,7 +509,7 @@ const MagicClipUpload = ({}) => {
 
 export default MagicClipUpload;
 export const language = [
-  { value: "Hinglish", label: "Hinglish", lottie: true },
+  { value: "Hinglish", label: "Hinglish", img: hinglish },
   { value: "English", label: "English", img: Usflag },
   { value: "Hindi", label: "Hindi", img: Inflag },
   { value: "Bengali", label: "🐅 Bengali" },
