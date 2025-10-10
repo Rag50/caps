@@ -97,14 +97,13 @@ const MagicClipUpload = ({}) => {
   };
 
   const confirmUpload = async (e) => {
-    console.log("first");
     e.preventDefault();
     setUploading(true);
     try {
       const payload = {
         youtubeUrl: YouTubeLink,
       };
-      const response = await fetch("http://34.57.124.219:3000/api/smartclips", {
+      const response = await fetch("https://35.202.27.19:3000/api/smartclips", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -112,7 +111,7 @@ const MagicClipUpload = ({}) => {
         body: JSON.stringify(payload),
       });
       const data = await response.json();
-      console.log("Response data: ", data);
+      // console.log("Response data: ", data);
       router.push("/workspace/p");
     } catch (error) {
       console.log("Error in processing: ", error);

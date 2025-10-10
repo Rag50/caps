@@ -9,9 +9,9 @@
 }
 
 @layer base {
-  body {
+  /* body {
     @apply dark:bg-[url('/assets/dark-mode/common-bg.png')] bg-white dark:text-white text-black;
-  }
+  } */
   :root {
     --background: 0 0% 100%;
     --foreground: 0 0% 3.9%;
