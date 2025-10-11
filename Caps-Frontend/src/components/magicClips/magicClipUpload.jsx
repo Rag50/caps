@@ -13,8 +13,8 @@ import animationData from "../../assets/exportanimation.json";
 import { IoIosArrowDown } from "react-icons/io";
 import videoIcon from "../../assets/video/video-icon-black.png"; ///video/video-icon-black.png
 import hinglish from "../../assets/icon/hinglish.png";
-import ToastError , {showToastError} from '../ui/ToastError';
-const MagicClipUpload = ({}) => {
+import ToastError, { showToastError } from '../ui/ToastError';
+const MagicClipUpload = ({ }) => {
   const [video, setVideo] = useState(null);
   const [showVideo, setShowVideo] = useState(false);
   const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
@@ -30,6 +30,7 @@ const MagicClipUpload = ({}) => {
   const [selectedLanguage, setselectedLanguage] = useState("Hinglish");
   const [selectedDuration, setSelectedDuration] = useState("Auto");
   const [YouTubeLink, setYouTubeLink] = useState("");
+  const [thumbnailUrl, setThumbnailUrl] = useState("");
   const [uploading, setUploading] = useState(false);
   const [showUploadError, setShowUploadError] = useState(false);
   const handleUpload = async (file) => {
@@ -49,9 +50,9 @@ const MagicClipUpload = ({}) => {
   const handleLimitExceeded = (e) => {
     setIsLimitExceeded(true);
     setFile(null);
-    e.target.value = null; 
+    e.target.value = null;
     showToastError("Video length exceeded. Please upload a video less than 3 minutes.");
-    
+
   }
 
   const checkLimit = (event) => {
@@ -96,6 +97,82 @@ const MagicClipUpload = ({}) => {
     };
   };
 
+  const closeModal = () => {
+    setShowVideo(false);
+    setShowConfirmationDialog(false);
+    setVideoPreview(null);
+    setFile(null);
+    setIsLimitExceeded(false);
+    setgetPremium(false);
+    setYouTubeLink("");
+    setVideoWidth(0);
+    setVideoHeight(0);
+  }
+
+
+  const validateYouTubeUrl = (url) => {
+    const pattern = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+$/;
+    return pattern.test(url);
+  };
+
+  const getYouTubeID = (inputUrl) => {
+    try {
+      const urlObj = new URL(inputUrl);
+      const hostname = urlObj.hostname;
+
+      if (hostname.includes('youtube.com')) {
+        if (urlObj.pathname.startsWith('/watch')) {
+          return urlObj.searchParams.get('v');
+        } else if (urlObj.pathname.startsWith('/shorts/')) {
+          return urlObj.pathname.split('/shorts/')[1].split('?')[0];
+        }
+      } else if (hostname === 'youtu.be') {
+        return urlObj.pathname.slice(1);
+      }
+    } catch {
+      return null;
+    }
+  };
+
+  const handleGetVideo = async () => {
+    setError('');
+
+    if (!url.trim() || !validateYouTubeUrl(url)) {
+      setError('Please enter a valid YouTube Video or Shorts URL.');
+      setIsFetching(false);
+      return;
+    }
+
+    const videoId = getYouTubeID(url);
+    if (!videoId) {
+      setError('Invalid YouTube URL. Please check and try again.');
+      setIsFetching(false);
+      return;
+    }
+
+    const qualities = ['maxresdefault', 'hqdefault', 'sddefault', 'mqdefault'];
+    let foundThumbnail = null;
+
+    for (const quality of qualities) {
+      const testUrl = `https://img.youtube.com/vi/${videoId}/${quality}.jpg`;
+      try {
+        const response = await fetch(testUrl, { method: 'HEAD' });
+        if (response.ok) {
+          foundThumbnail = testUrl;
+          break;
+        }
+      } catch (_) { }
+    }
+
+    if (foundThumbnail) {
+      setThumbnailUrl(foundThumbnail);
+    } else {
+      setError('Thumbnail not found. Try another video.');
+    }
+
+    setIsFetching(false);
+  };
+
   const confirmUpload = async (e) => {
     e.preventDefault();
     setUploading(true);
@@ -119,7 +196,7 @@ const MagicClipUpload = ({}) => {
     setUploading(false);
   };
   return (
-    <div className="flex flex-col items-center mt-16 md:mt-10">
+    <div className="flex flex-col items-center pt-6 dark:bg-black">
       <ToastError />
       {!showVideo ? (
         <div className="w-full md:w-[600px] md:p-0 p-2 ">
@@ -254,13 +331,32 @@ const MagicClipUpload = ({}) => {
                 <source src={videoPreview || YouTubeLink} type="video/mp4" />
                 Your browser does not support the video tag .
               </video>
-              <Link
+              {/* <Link
                 className="absolute top-1 right-1 bg-white rounded-[6px] p-2 border-[#F7F7F7] dark:text-black"
-                // onClick={() => reloadPage()}
-                href={"/upload-video"}
+                onClick={() => closeModal()}
+                href={"/smart-clips"}
               >
                 <IoClose />
-              </Link>
+              </Link> */}
+            </div>
+
+            {/* video preview implemented over here */}
+            <div className="w-full flex flex-col gap-2 h-[200px] max-h-[200px] max-w-[320px] md:max-w-[480px] text-center  mx-auto items-center">
+              <div className="w-full mx-auto max-h-[300px] max-w-[480px] border-2 bg-slate-500 aspect-[16/9] rounded-xl overflow-hidden relative">
+                <img
+                  src={thumbnailUrl}
+                  controls
+                  className="w-full h-full object-contain"
+                />
+                <button
+                  // onClick={resetToInput}
+                  className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-white hover:bg-gray-100"
+                >
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 1L13 13M1 13L13 1" stroke="black" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <h1 className="font-bold">Choose Language</h1>
@@ -272,24 +368,24 @@ const MagicClipUpload = ({}) => {
               <div className="flex items-center gap-2 p-2 font-bold ">
                 {language.find((lang) => lang.value === selectedLanguage)
                   ?.img && (
-                  <Image
-                    src={
-                      language.find((lang) => lang.value === selectedLanguage)
-                        .img
-                    }
-                    className="w-6 h-6"
-                    alt={selectedLanguage}
-                  />
-                )}
+                    <Image
+                      src={
+                        language.find((lang) => lang.value === selectedLanguage)
+                          .img
+                      }
+                      className="w-6 h-6"
+                      alt={selectedLanguage}
+                    />
+                  )}
                 {language.find((lang) => lang.value === selectedLanguage)
                   ?.lottie && (
-                  <Lottie
-                    options={{ loop: true, autoplay: true, animationData }}
-                    height={24}
-                    width={24}
-                    className="w-6 h-6"
-                  />
-                )}
+                    <Lottie
+                      options={{ loop: true, autoplay: true, animationData }}
+                      height={24}
+                      width={24}
+                      className="w-6 h-6"
+                    />
+                  )}
                 {
                   language.find((lang) => lang.value === selectedLanguage)
                     ?.label
@@ -308,11 +404,10 @@ const MagicClipUpload = ({}) => {
                       key={lang.value}
                       onClick={() => setselectedLanguage(lang.value)}
                       className={`font-bold flex items-center gap-2 p-2 bg-[#F0F0F0] rounded-[10px]
-                          ${
-                            lang.value === selectedLanguage
-                              ? "border-2 border-black"
-                              : "border border-[#F7F7F7]"
-                          }`}
+                          ${lang.value === selectedLanguage
+                          ? "border-2 border-black"
+                          : "border border-[#F7F7F7]"
+                        }`}
                     >
                       {lang.lottie && (
                         <div className="w-6 h-6">
@@ -348,18 +443,17 @@ const MagicClipUpload = ({}) => {
                 <div
                   key={duration}
                   onClick={() => setSelectedDuration(duration)}
-                  className={`cursor-pointer  px-4 py-2 rounded-[8px] ${
-                    selectedDuration === duration
-                      ? "bg-white  border-2 border-[#007BFF] text-[#007BFF] font-semibold"
-                      : "text-black opacity-50 hover:bg-white/50"
-                  }`}
+                  className={`cursor-pointer  px-4 py-2 rounded-[8px] ${selectedDuration === duration
+                    ? "bg-white  border-2 border-[#007BFF] text-[#007BFF] font-semibold"
+                    : "text-black opacity-50 hover:bg-white/50"
+                    }`}
                 >
                   {duration}
                 </div>
               ))}
             </div>
             <div
-              className="bg-black font-bold rounded-full text-center mt-[5px] p-3 w-full text-white cursor-pointer"
+              className="bg-black font-bold rounded-full text-center mt-[5px] p-3 w-full text-white cursor-pointer  hover:bg-gray-800  dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
               onClick={confirmUpload}
             >
               Generate AI Shorts

@@ -38,19 +38,24 @@ const AppSideBar = () => {
       },
     ];
     if (isOnboarding) {
-      // baseItems.push({
-      //   icon: "https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/Refer & Earn Icon.png",
-      //   label: "Get Free Minutes",
-      //   href: "/onboarding/pricing",
-      // });
+      baseItems.push({
+        icon: "https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/Refer & Earn Icon.png",
+        label: "Get Free Minutes",
+        href: "/onboarding/pricing",
+      });
     }
     if (!hideBar) {
       baseItems.push(
         // {
-        //   icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
-        //   label: "Earn Free Mins",
-        //   href: "/workspace/referEarn",
+        //   icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Dashboard.png",
+        //   label: "Dashboard",
+        //   href: "/workspace/dashboard",
         // },
+        {
+          icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
+          label: "Earn Free Mins",
+          href: "/workspace/referEarn",
+        },
         {
           icon: "https://capsaistore.blob.core.windows.net/capsaiassets/Fuel.png",
           label: "Fuel Mins",
@@ -193,7 +198,7 @@ const AppSideBar = () => {
     );
 
   return (
-    <div className="hidden md:block dark:bg-[#262729]">
+    <div className="md:block  dark:border-r-2 dark:border-r-[#262729] dark:bg-[#262729]">
       <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#131416] dark:border-[#29292B] justify-between p-5 pl-7 sm:pl-15">
         <div>
           <div className="flex items-center justify-between text-black dark:text-white">
@@ -216,7 +221,7 @@ const AppSideBar = () => {
                     className={`flex items-center p-4 rounded-[8px] gap-4 ${
                       selectedItem === index
                         ? "text-black dark:text-white font-bold bg-[#F5F5F5] dark:bg-[#27272A]"
-                        : "text-gray-700 hover:text-black hover:font-bold dark:text-white dark:hover:bg-[#27272A]"
+                        : "text-gray-700 hover:text-black hover:bg-[#F5F5F5] hover:font-bold dark:text-white dark:hover:bg-[#27272A]"
                     }`}
                   >
                     {item.icon && (
