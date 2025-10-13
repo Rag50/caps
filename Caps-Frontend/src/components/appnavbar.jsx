@@ -60,7 +60,7 @@ const AppNavBar = () => {
   }, []);
 
   return (
-    <div className="dark:border-b-2 dark:border-b-[#262729]  w-full md:block dark:bg-black">
+    <div className="hidden dark:border-b-2 dark:border-b-[#262729]  w-full md:block dark:bg-black">
       <div className="flex items-center justify-between w-full py-4 bg-white px-11 dark:bg-black">
         <h1 className="text-[20px] font-bold text-center p-1 dark:text-white">
           {shouldHideNavbar
