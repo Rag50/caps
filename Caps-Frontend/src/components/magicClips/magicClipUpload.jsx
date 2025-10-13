@@ -3,7 +3,7 @@
 import Image from "next/image";
 import React, { useState } from "react";
 import { IoClose } from "react-icons/io5";
-import { Close } from "@mui/icons-material";
+import { Close, YouTube } from "@mui/icons-material";
 import Inflag from "../../assets/Ind.png";
 import Usflag from "../../assets/Usflag.png";
 import Link from "next/link";
@@ -32,6 +32,8 @@ const MagicClipUpload = ({ }) => {
   const [YouTubeLink, setYouTubeLink] = useState("");
   const [thumbnailUrl, setThumbnailUrl] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [isFetching, setIsFetching] = useState(false);
+  const [error , setError] = useState("");
   const [showUploadError, setShowUploadError] = useState(false);
   const handleUpload = async (file) => {
     if (!file) return;
@@ -108,7 +110,7 @@ const MagicClipUpload = ({ }) => {
     setVideoWidth(0);
     setVideoHeight(0);
   }
-
+     
 
   const validateYouTubeUrl = (url) => {
     const pattern = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+$/;
@@ -134,7 +136,7 @@ const MagicClipUpload = ({ }) => {
     }
   };
 
-  const handleGetVideo = async () => {
+  const handleGetVideo = async (url) => {
     setError('');
 
     if (!url.trim() || !validateYouTubeUrl(url)) {
@@ -169,6 +171,7 @@ const MagicClipUpload = ({ }) => {
     } else {
       setError('Thumbnail not found. Try another video.');
     }
+    // console.log("thumbnail url is : " , thumbnailUrl);
 
     setIsFetching(false);
   };
@@ -234,6 +237,7 @@ const MagicClipUpload = ({ }) => {
               <div
                 className="px-3 py-2 font-bold text-white bg-black rounded-md cursor-pointer"
                 onClick={() => {
+                  handleGetVideo(YouTubeLink);
                   if (YouTubeLink !== undefined && YouTubeLink !== "") {
                     setShowVideo(true);
                   }
@@ -349,7 +353,7 @@ const MagicClipUpload = ({ }) => {
                   className="w-full h-full object-contain"
                 />
                 <button
-                  // onClick={resetToInput}
+                  onClick={closeModal}
                   className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-white hover:bg-gray-100"
                 >
                   <svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
