@@ -912,7 +912,7 @@ const Editor = ({
                 <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
                 <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
                 <Image
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/pay.png"
+                  src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pay.png"
                   alt="AI"
                   width={500}
                   height={900}
@@ -1110,7 +1110,7 @@ const Editor = ({
                         <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
                         <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
                         <Image
-                          src="https://capsaistore.blob.core.windows.net/capsaiassets/pay.png"
+                          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pay.png"
                           alt="AI"
                           width={500}
                           height={900}
@@ -1135,7 +1135,7 @@ const Editor = ({
               className="p-[10px] rounded-[10px] text-white dark:text-black dark:bg-black bg-white border border-[#F0F0F0] dark:border-[#27272A] font-semibold"
             >
               <Image
-                src="https://capsaistore.blob.core.windows.net/capsaiassets/FolderIcon.svg"
+                src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/FolderIcon.svg"
                 alt="folder Icon"
                 width={24}
                 height={24}
@@ -1511,8 +1511,8 @@ const Editor = ({
                   >
                     <Image
                       src={theme === "dark"
-                            ? "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon-dark.png"
-                            : "https://capsaistore.blob.core.windows.net/capsaiassets/icons/volumeIcon.svg"}
+                            ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/volumeIcon-dark.png"
+                            : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/volumeIcon.svg"}
                       className="w-[17px] h-[17px]"
                       height={16}
                       width={24}

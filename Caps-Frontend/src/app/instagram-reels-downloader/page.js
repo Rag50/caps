@@ -33,7 +33,7 @@ export const metadata = {
     siteName: "CapsAI",
     images: [
       {
-        url: "https://capsaistore.blob.core.windows.net/capsaiassets/i4.png", 
+        url: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/i4.png", 
         width: 1200,
         height: 630,
         alt: "A logo for the Instagram reels Downloader tool",
@@ -46,7 +46,7 @@ export const metadata = {
     title: "Instagram reels Downloader",
     description:
       "Easily download Instagram reelss, Reels, and Stories in high definition. Our free and secure online tool makes saving Instagram content simple.",
-    images: ["https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"],
+    images: ["https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/i4.png"],
   },
 };
 

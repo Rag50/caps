@@ -29,7 +29,7 @@ const AdDialog = () => {
       >
         <div className="space-y-6 flex flex-col max-w-[450px] items-center justify-center rounded-full">
           <Image
-            src="https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/image12.png"
+            src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/referEarn/image12.png"
             alt="blog capsai"
             width={400}
             height={400}

@@ -44,7 +44,7 @@ export const metadata = {
     siteName: "CapsAI",
     images: [
       {
-        url: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/thumbnail.png",
+        url: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/thumbnail.png",
         width: 1200,
         height: 630,
         alt: "A logo for a free YouTube Thumbnail Downloader tool",
@@ -60,7 +60,7 @@ export const metadata = {
     description:
       "Instantly download YouTube thumbnails in HD quality for free. Fast, secure, and easy to use.",
     images: [
-      "https://capsaistore.blob.core.windows.net/capsaiassets/icons/thumbnail.png",
+      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/thumbnail.png",
     ],
   },
   
@@ -139,12 +139,12 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/icons/thumbnail.png"/>
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/pop1.png"/>
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/pop2.png"/>
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/g1.png"/>
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/g2.png"/>
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net/capsaiassets/g3.png"/>
+      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/thumbnail.png"/>
+      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pop1.png"/>
+      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pop2.png"/>
+      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/g1.png"/>
+      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/g2.png"/>
+      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/g3.png"/>
       <link rel="preconnect" href="https://caps-85254.firebaseapp.com"/>
       <Thumbnail />
     </>

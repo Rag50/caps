@@ -12,7 +12,7 @@ const GetPremium = () => {
           <div className="flex justify-center mb-3">
             <Image
               src={
-                "https://capsaistore.blob.core.windows.net/capsaiassets/images/fuelLimit.png"
+                "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/fuelLimit.png"
               }
               width={83}
               height={102}

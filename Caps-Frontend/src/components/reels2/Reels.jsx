@@ -516,7 +516,7 @@ class InstagramDownloaderCore {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center w-full gap-3 p-4 border bg-gray-50 rounded-2xl dark:bg-black">
                     <img
-                      src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"
+                      src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/i4.png"
                       alt="YT shorts"
                       className="inline-block w-6 h-6 shrink-0"
                     />
@@ -559,7 +559,7 @@ class InstagramDownloaderCore {
                 <div className="flex flex-col gap-6 mb-6 md:flex-row">
                   <div className="relative flex-1 min-w-0">
                     <div className="flex items-center gap-3 p-4 border bg-gray-50 rounded-2xl dark:bg-black">
-                      <img src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png" alt="Reels" className="inline-block w-6 h-6 align-middle"/>
+                      <img src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/i4.png" alt="Reels" className="inline-block w-6 h-6 align-middle"/>
                       <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
                     </div>
                   </div>
@@ -577,14 +577,14 @@ class InstagramDownloaderCore {
                         src={videoData.thumbnailUrl}
                         controls
                         className="object-cover w-[200px] max-w-sm h-[270px] rounded-2xl"
-                        poster="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png"
+                        poster="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/i4.png"
                       >
                         Your browser does not support the video tag.
                       </video>
                     ) : (
                       <div className="flex flex-col items-center justify-center w-[200px] h-[270px] bg-gradient-to-br from-purple-400 to-pink-400 rounded-2xl">
                         <img 
-                          src="https://capsaistore.blob.core.windows.net/capsaiassets/i4.png" 
+                          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/i4.png" 
                           alt="Instagram Reel"
                           className="w-16 h-16 mb-2"
                         />

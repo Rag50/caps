@@ -112,7 +112,7 @@ const ProjectContainer = ({
             <Image
               alt="edit icon"
               src={
-                "https://capsaistore.blob.core.windows.net/capsaiassets/icons/editIcon.png"
+                "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/editIcon.png"
               }
               width={24}
               height={24}

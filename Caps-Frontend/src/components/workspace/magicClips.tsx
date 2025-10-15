@@ -25,7 +25,7 @@ const MagicClips = ({}) => {
         <div className="flex flex-col md:flex-row items-center justify-between w-full gap-4 md:gap-0">
           <div className="flex  items-center justify-center gap-4">
             <Image
-              src="https://capsaistore.blob.core.windows.net/capsaiassets/images/content.png"
+              src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/content.png"
               alt=""
               height={90}
               width={150}
@@ -60,7 +60,7 @@ const MagicClips = ({}) => {
             <div key={index}>
               <div className="relative group">
                 <Image
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/images/ss.png"
+                  src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/ss.png"
                   alt=""
                   height={300}
                   width={200}
@@ -73,7 +73,7 @@ const MagicClips = ({}) => {
                   <Image
                     alt="edit icon"
                     src={
-                      "https://capsaistore.blob.core.windows.net/capsaiassets/icons/editIcon.png"
+                      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/editIcon.png"
                     }
                     width={24}
                     height={24}

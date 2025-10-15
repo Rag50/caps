@@ -69,7 +69,7 @@ export default function ComingSoonPopup({
                 >
                   <Image
                     src={
-                      "https://capsaistore.blob.core.windows.net/capsaiassets/images/magicclippopup.png"
+                      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/magicclippopup.png"
                     }
                     width={280}
                     height={180}
@@ -80,7 +80,7 @@ export default function ComingSoonPopup({
                   <div className="p-1.5 sm:p-2 bg-white rounded-full absolute left-1 sm:left-2 top-2 sm:top-3">
                     <Image
                       src={
-                        "https://capsaistore.blob.core.windows.net/capsaiassets/images/Money Mouth Face.png"
+                        "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Money Mouth Face.png"
                       }
                       width={30}
                       height={30}
@@ -91,7 +91,7 @@ export default function ComingSoonPopup({
                   <div className="p-1.5 sm:p-2 bg-white rounded-full absolute right-4 sm:right-7 top-4 sm:top-7">
                     <Image
                       src={
-                        "https://capsaistore.blob.core.windows.net/capsaiassets/images/insta.png"
+                        "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/insta.png"
                       }
                       width={30}
                       height={30}
@@ -102,7 +102,7 @@ export default function ComingSoonPopup({
                   <div className="p-1.5 sm:p-2 bg-white rounded-full absolute left-3 sm:left-5 bottom-3 sm:bottom-5">
                     <Image
                       src={
-                        "https://capsaistore.blob.core.windows.net/capsaiassets/images/yt.png"
+                        "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/yt.png"
                       }
                       width={30}
                       height={30}
@@ -113,7 +113,7 @@ export default function ComingSoonPopup({
                   <div className="p-1.5 sm:p-2 bg-white rounded-full absolute right-1 sm:right-2 bottom-2 sm:bottom-3">
                     <Image
                       src={
-                        "https://capsaistore.blob.core.windows.net/capsaiassets/images/Fire.png"
+                        "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Fire.png"
                       }
                       width={30}
                       height={30}
@@ -177,7 +177,7 @@ export default function ComingSoonPopup({
           >
             <Image
               src={
-                "https://capsaistore.blob.core.windows.net/capsaiassets/images/Success.png"
+                "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Success.png"
               }
               width={180}
               height={140}
