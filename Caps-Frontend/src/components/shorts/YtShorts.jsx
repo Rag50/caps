@@ -177,7 +177,7 @@ export default function YtShorts() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-[#F5F5F5] dark:bg-black">
                         <img
-                          src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
+                          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/YTshorts.png"
                           alt="YT shorts"
                           className="inline-block w-6 h-6 shrink-0"
                         />
@@ -319,7 +319,7 @@ export default function YtShorts() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black">
                         <img
-                          src="https://capsaistore.blob.core.windows.net/capsaiassets/icons/YTshorts.png"
+                          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/YTshorts.png"
                           alt="YT shorts"
                           className="inline-block w-6 h-6 align-middle"
                         />

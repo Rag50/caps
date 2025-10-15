@@ -31,15 +31,15 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
             title: "Add Auto Emojis",
             description: "Add playful emojis",
             cta: "coming soon",
-            iconSrc: theme === "dark" ? "https://capsaistore.blob.core.windows.net/capsaiassets/emoji.png"
-             : "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803.png",
+            iconSrc: theme === "dark" ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/emoji.png"
+             : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Frame 1707480803.png",
           },
           {
             title: "Add Sound Effects",
             description: "Sync with sound effects",
             cta: "coming soon",
-            iconSrc: theme === "dark" ? "https://capsaistore.blob.core.windows.net/capsaiassets/music.png"
-             : "https://capsaistore.blob.core.windows.net/capsaiassets/images/Frame 1707480803 (1).png",
+            iconSrc: theme === "dark" ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/music.png"
+             : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Frame 1707480803 (1).png",
           },
         ].map((item, index) => (
           <div key={index} className="flex items-center justify-between gap-2">
@@ -124,8 +124,8 @@ const TopOptionsBar = ({
         ))}
       </div>
       <Image
-        src={ theme === "dark" ? "https://capsaistore.blob.core.windows.net/capsaiassets/pen.png"
-         : "https://capsaistore.blob.core.windows.net/capsaiassets/images/frame.png"
+        src={ theme === "dark" ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pen.png"
+         : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/frame.png"
         }
         className="w-[36px] h-[36px] md:w-[44px] md:h-[44px]"
         width={44}

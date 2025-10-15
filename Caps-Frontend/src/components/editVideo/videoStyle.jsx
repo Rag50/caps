@@ -14,41 +14,41 @@ const VideoStyleComponent = ({
   
   const fonts = [
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Bamd.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Bam.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Bamd.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Bam.png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Zapd.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Zap.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Zapd.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Zap.png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzzd.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzz.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Buzzd.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Buzz.png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/PopAnimated.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/PopAnimate.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/PopAnimated.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/PopAnimate.png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Iced.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Ice.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Iced.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Ice.png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Waved.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/wave (1).png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Waved.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/wave (1).png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Shined.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Shine.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Shined.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Shine.png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Glowd.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Glow.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Glowd.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Glow.png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Slimed.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Slime.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Slimed.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Slime.png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzzyd.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Buzzy.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Buzzyd.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Buzzy.png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Clashd.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Clash.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Clashd.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Clash.png",
     theme === "dark"
-      ? "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Dragd.png"
-      : "https://capsaistore.blob.core.windows.net/capsaiassets/fontStyleImages/Drag.png",
+      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Dragd.png"
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Drag.png",
   ];
 
   
@@ -93,7 +93,7 @@ const VideoStyleComponent = ({
         >
           <Image
             src={
-              "https://capsaistore.blob.core.windows.net/capsaiassets/images/rgbBG.png"
+              "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/rgbBG.png"
             }
             width={200}
             height={80}

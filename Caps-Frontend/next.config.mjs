@@ -31,7 +31,7 @@ const baseConfig = {
     ];
   },
   images: {
-    domains: ['lh3.googleusercontent.com', 'cdn.sanity.io','capsaistore.blob.core.windows.net', 'api.dicebear.com'],
+    domains: ['lh3.googleusercontent.com', 'cdn.sanity.io','capsaistore.blob.core.windows.net','assetssitecaps.s3.ap-south-1.amazonaws.com', 'api.dicebear.com'],
   },
   webpack(config, { isServer }) {
     if (!isServer) {

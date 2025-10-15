@@ -24,17 +24,17 @@ const MobileNavbar = ({
   const [isOpen, setIsOpen] = useState(false);
   const menuItems = [
     {
-      icon: "https://capsaistore.blob.core.windows.net/capsaiassets/folderIcon.png",
+      icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/folderIcon.png",
       label: "My Videos",
       href: "/workspace/projects",
     },
     {
-      icon: "https://capsaistore.blob.core.windows.net/capsaiassets/fuelMinIcon.png",
+      icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fuelMinIcon.png",
       label: "Fuel Mins",
       href: "/pricing",
     },
     {
-      icon: "https://capsaistore.blob.core.windows.net/capsaiassets/helpIcon.png",
+      icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/helpIcon.png",
       label: "Help",
       href: "/feedback",
     },
@@ -100,7 +100,7 @@ const MobileNavbar = ({
               className="flex items-center w-full text-left p-4 rounded-[8px] gap-4 text-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
             >
               <Image
-                src={theme === 'dark' ? "https://capsaistore.blob.core.windows.net/capsaiassets/toold.png" : "https://capsaistore.blob.core.windows.net/capsaiassets/tool.jpeg"}
+                src={theme === 'dark' ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/toold.png" : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/tool.jpeg"}
                 alt="Free Tools"
                 width={24}
                 height={24}

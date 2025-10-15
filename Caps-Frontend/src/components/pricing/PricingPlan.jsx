@@ -399,7 +399,7 @@ const PricingPlan = ({ plandata }) => {
                 <div className="relative p-6 text-center bg-[#22C55E] shadow-lg rounded-xl w-96 border-8 m-4 border-white/40">
                   {/* Icon Image */}
                   <div className="flex justify-center">
-                    <img src="https://capsaistore.blob.core.windows.net/capsaiassets/p1.png" className="w-80 h-fit z-60" />
+                    <img src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/p1.png" className="w-80 h-fit z-60" />
                   </div>
                   {/* Title */}
                   <h1 className="mt-1 text-2xl font-semibold text-white" style={{ fontFamily: 'Anton, sans-serif' }}>

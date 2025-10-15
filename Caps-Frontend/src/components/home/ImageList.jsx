@@ -54,7 +54,7 @@ export default function ImageList() {
       <div className="w-full sm:max-w-[70%] md:max-w-[80%] lg:max-w-[98%] mt-5 md:mt-20 " >
         <div className="relative w-full overflow-hidden bg-white rounded-2xl">
           <video
-            src="https://capsaistore.blob.core.windows.net/capsaiassets/TBDMRBeast1.mp4"
+            src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/TBDMRBeast1.mp4"
             className="w-full h-auto max-h-[90vh] md:h-[500px] object-contain rounded-2xl"
             autoPlay
             muted

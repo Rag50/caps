@@ -60,7 +60,7 @@ export default function Home() {
   return (
     <>
       <div className="dark:bg-black">
-        <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 bg-center bg-no-repeat bg-cover rounded-3xl h-[393px] md:h-[781px] bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/bgmobile1.webp')] md:bg-[url('https://capsaistore.blob.core.windows.net/capsaiassets/bg1.webp')]">
+        <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 bg-center bg-no-repeat bg-cover rounded-3xl h-[393px] md:h-[781px] bg-[url('https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/bgmobile1.webp')] md:bg-[url('https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/bg1.webp')]">
           <div className="w-full h-full">
             <div className="relative">
               <Hero />

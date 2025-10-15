@@ -9,7 +9,7 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [bgimage, setbgimage] = useState(
     bgimageget ||
-      "https://capsaistore.blob.core.windows.net/capsaiassets/Group%201686554440.png"
+      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/Group%201686554440.png"
   );
 
   const checkScrollButtons = () => {
@@ -98,7 +98,7 @@ const Card1 = ({}) => {
       <div className="flex w-full gap-5 item-center">
         <img
           src={
-            "https://capsaistore.blob.core.windows.net/capsaiassets/1%20(2).png"
+            "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/1%20(2).png"
           }
           alt={"1"}
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
@@ -117,7 +117,7 @@ const Card1 = ({}) => {
       <div className="md:w-[335px]  w-[185px] mt-2 md:mt-0">
         <img
           src={
-            "https://capsaistore.blob.core.windows.net/capsaiassets/Group%201686554467.png"
+            "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/Group%201686554467.png"
           }
           alt={"video subtitl generation step 1"}
           className="object-cover"
@@ -146,7 +146,7 @@ const Card2 = ({ bgimage, numberimage, title }) => {
       <div className="flex w-full gap-5 item-center">
         <img
           src={
-            "https://capsaistore.blob.core.windows.net/capsaiassets/2%20(1).png"
+            "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/2%20(1).png"
           }
           alt="1"
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
@@ -176,7 +176,7 @@ const Card3 = ({ bgimage, numberimage, title, height, width }) => {
       <div className="flex w-full gap-5 item-center">
         <img
           src={
-            "https://capsaistore.blob.core.windows.net/capsaiassets/3 (1).png"
+            "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/3 (1).png"
           }
           alt={`profile`}
           className="w-[24px] h-[42px] md:w-[35px] md:h-[70px] mt-2"
@@ -194,7 +194,7 @@ const Card3 = ({ bgimage, numberimage, title, height, width }) => {
       <div className="md:w-[300px]  w-[185px] md:ml-4">
         <img
           src={
-            "https://capsaistore.blob.core.windows.net/capsaiassets/Frame%201686554468%20(1)%201.png"
+            "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/Frame%201686554468%20(1)%201.png"
           }
           alt="video subtitl generation step 3"
           className="object-cover"

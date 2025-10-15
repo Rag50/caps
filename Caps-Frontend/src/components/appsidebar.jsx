@@ -32,14 +32,14 @@ const AppSideBar = () => {
   const menuItems = useMemo(() => {
     const baseItems = [
       {
-        icon: "https://capsaistore.blob.core.windows.net/capsaiassets/folderIcon.png",
+        icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/folderIcon.png",
         label: "My Videos",
         href: `${isOnboarding ? "/onboarding/projects" : "/workspace/projects"}`,
       },
     ];
     if (isOnboarding) {
       baseItems.push({
-        icon: "https://capsaistore.blob.core.windows.net/capsaiassets/images/referEarn/Refer & Earn Icon.png",
+        icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/referEarn/Refer & Earn Icon.png",
         label: "Get Free Minutes",
         href: "/onboarding/pricing",
       });
@@ -47,22 +47,22 @@ const AppSideBar = () => {
     if (!hideBar) {
       baseItems.push(
         // {
-        //   icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Dashboard.png",
+        //   icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/Dashboard.png",
         //   label: "Dashboard",
         //   href: "/workspace/dashboard",
         // },
         {
-          icon: "https://capsaistore.blob.core.windows.net/capsaiassets/icons/Refer & Earn Icon.svg",
+          icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/Refer & Earn Icon.svg",
           label: "Earn Free Mins",
           href: "/workspace/referEarn",
         },
         {
-          icon: "https://capsaistore.blob.core.windows.net/capsaiassets/Fuel.png",
+          icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/Fuel.png",
           label: "Fuel Mins",
           href: "/workspace/pricing",
         },
         {
-          icon: "https://capsaistore.blob.core.windows.net/capsaiassets/helpIcon.png",
+          icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/helpIcon.png",
           label: "Help",
           href: "/workspace/help",
         },

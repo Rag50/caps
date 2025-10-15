@@ -9,9 +9,9 @@ import ReactDOM from "react-dom";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 // Popup component that uses ReactDOM.createPortal
 const emojiicon =
-  "https://capsaistore.blob.core.windows.net/capsaiassets/icons/emojiicon.svg";
+  "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/emojiicon.svg";
 const emojiHover =
-  "https://capsaistore.blob.core.windows.net/capsaiassets/icons/emojiHover.svg";
+  "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/emojiHover.svg";
 const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   const { theme } = useTheme();
   const isMobile = useIsMobile();

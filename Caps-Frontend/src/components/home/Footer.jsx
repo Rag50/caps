@@ -55,7 +55,7 @@ export default function Footer() {
         <div className="items-center justify-center md:hidden">
           <h3 className="text-center md:hidden ">Powered by</h3>
           <img
-            src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Poweredbyimages.png"
+            src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Poweredbyimages.png"
             className="w-[300px] h-full m-auto mt-2"
           />
         </div>
@@ -96,7 +96,7 @@ export default function Footer() {
               <div className="mt-5 ">
                 <h3 className="mb-2">Powered by</h3>
                 <img
-                  src="https://capsaistore.blob.core.windows.net/capsaiassets/images/Poweredbyimages.png"
+                  src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Poweredbyimages.png"
                   className="w-1/2 h-2/3"
                   alt="Powered by capsai"
                 />
