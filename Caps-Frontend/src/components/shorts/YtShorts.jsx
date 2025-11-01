@@ -87,7 +87,7 @@ export default function YtShorts() {
 
     try {
       // Step 1: Resolve the video (gets session_id and metadata)
-      const resolveResponse = await fetch("http://3.236.83.134:8000/api/resolve", {
+      const resolveResponse = await fetch("https://capsaiop.shop/api/resolve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
@@ -145,7 +145,7 @@ export default function YtShorts() {
 
     try {
       // Step 2: Get the actual download URL using session_id
-      const downloadResponse = await fetch(`http://3.236.83.134:8000/api/download/${sessionId}`)
+      const downloadResponse = await fetch(`https://capsaiop.shop/api/download/${sessionId}`)
       
       if (!downloadResponse.ok) {
         const errorData = await downloadResponse.json()
