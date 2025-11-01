@@ -24,6 +24,7 @@ export default function YtShorts() {
   const [showMobileQualityDropdown, setShowMobileQualityDropdown] = useState(false)
   const desktopDropdownRef = useRef(null)
   const mobileDropdownRef = useRef(null)
+  const [sessionId, setSessionId] = useState(null)
 
   useEffect(() => {
     return () => {
@@ -71,10 +72,11 @@ export default function YtShorts() {
     return shortsPattern.test(value)
   }
 
-  // main function hitting the api to download the video
+  // main function hitting the new backend api
   const handleDownload = async () => {
     setError("")
     setVideoData(null)
+    setSessionId(null)
     setIsFetching(true)
 
     if (!url.trim() || !validateYouTubeShorts(url)) {
@@ -84,33 +86,37 @@ export default function YtShorts() {
     }
 
     try {
-      const metaResponse = await fetch("https://capsaiop.shop/api/download-shorts", {
+      // Step 1: Resolve the video (gets session_id and metadata)
+      const resolveResponse = await fetch("http://3.236.83.134:8000/api/resolve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, quality: selectedQuality }),
+        body: JSON.stringify({ url }),
       })
 
-      const metaData = await metaResponse.json()
-      if (!metaResponse.ok || !metaData?.success) {
-        throw new Error(metaData?.error || "Failed to get video information.")
+      if (!resolveResponse.ok) {
+        const errorData = await resolveResponse.json()
+        throw new Error(errorData.detail || "Failed to process video.")
       }
 
-      const videoResponse = await fetch(`https://capsaiop.shop${metaData.downloadUrl}`)
-      if (!videoResponse.ok) throw new Error("Failed to download video file.")
+      const resolveData = await resolveResponse.json()
+      
+      // Store session ID for later download
+      setSessionId(resolveData.session_id)
 
-      const videoBlob = await videoResponse.blob()
-      const localUrl = URL.createObjectURL(videoBlob)
-
+      // Set video metadata for preview
       setVideoData({
-        title: metaData.title,
-        duration: `${metaData.duration}s`,
-        localUrl,
+        title: resolveData.video_title || "Untitled Video",
+        duration: resolveData.video_duration || "Unknown",
+        thumbnail: resolveData.video_thumbnail,
+        sessionId: resolveData.session_id,
       })
+      
       setFetchPercentage(100)
     } catch (err) {
       console.error(err)
       setError(err?.message || "Something went wrong. Please try again.")
       setVideoData(null)
+      setSessionId(null)
     } finally {
       setIsFetching(false)
     }
@@ -125,33 +131,47 @@ export default function YtShorts() {
     setUrl("")
     setError("")
     setVideoData(null)
+    setSessionId(null)
     setShowPromo(false)
     setShowQualityDropdown(false)
     setShowMobileQualityDropdown(false)
   }
 
-  const handleDownloadVideo = () => {
-    if (!videoData?.localUrl) {
-      setError("No video to download.")
+  const handleDownloadVideo = async () => {
+    if (!sessionId) {
+      setError("No session available. Please try again.")
       return
     }
-    const a = document.createElement("a")
-    a.href = videoData.localUrl
-    a.download = `${videoData.title || "video"}.mp4`
-    a.style.display = "none"
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    setShowPromo(true)
 
-    setTimeout(() => {
-      promoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-    }, 200)
+    try {
+      // Step 2: Get the actual download URL using session_id
+      const downloadResponse = await fetch(`http://3.236.83.134:8000/api/download/${sessionId}`)
+      
+      if (!downloadResponse.ok) {
+        const errorData = await downloadResponse.json()
+        throw new Error(errorData.detail || "Failed to get download link.")
+      }
+
+      const downloadData = await downloadResponse.json()
+      
+      // Open the download URL in a new tab
+      window.open(downloadData.download_url, '_blank')
+      
+      setShowPromo(true)
+
+      setTimeout(() => {
+        promoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+      }, 200)
+    } catch (err) {
+      console.error(err)
+      setError(err?.message || "Failed to download video. Please try again.")
+    }
   }
 
   const resetToInput = () => {
     revokeCurrentBlobUrl()
     setVideoData(null)
+    setSessionId(null)
     setError("")
     setShowPromo(false)
     setShowQualityDropdown(false)
@@ -342,13 +362,19 @@ export default function YtShorts() {
                   <div className="relative w-full overflow-hidden">
                     {/* Close button */}
                     <div className="flex sm:flex-row flex-col gap-6">
-                      {/* Video container */}
+                      {/* Video/Thumbnail container */}
                       <div className="w-full mx-auto max-w-[480px] border-2 bg-slate-500 aspect-[4/3] rounded-xl overflow-hidden relative">
-                        <video
-                          src={videoData?.localUrl}
-                          controls
-                          className="w-full h-full object-contain"
-                        />
+                        {videoData?.thumbnail ? (
+                          <img
+                            src={videoData.thumbnail}
+                            alt={videoData.title}
+                            className="w-full h-full object-contain"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-white">
+                            <Download className="w-16 h-16" />
+                          </div>
+                        )}
                         <button
                           onClick={resetToInput}
                           className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-white hover:bg-gray-100"
@@ -377,6 +403,12 @@ export default function YtShorts() {
                           Download Now
                         </button>
                       </div>
+                    </div>
+                    
+                    {/* Video Info */}
+                    <div className="mt-6 p-4 bg-gray-50 dark:bg-black rounded-xl">
+                      <h2 className="text-lg font-semibold mb-2 dark:text-white">{videoData.title}</h2>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Duration: {videoData.duration}</p>
                     </div>
                   </div>
                 </>
