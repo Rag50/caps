@@ -76,7 +76,8 @@ npm run build
 
 ```bash
 # Start the CapsAI application with PM2
-pm2 start capsai
+pm2 start npm --name "capsai" -- run start
+
 ```
 
 ### 9. Verify Deployment
