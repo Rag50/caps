@@ -12,7 +12,7 @@ import POP from "./POP";
 import { HashLoader } from "react-spinners";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY;
-const BACKEND_BASE = "http://localhost:8000"; // ← change this
+const BACKEND_BASE = "https://capsaiop.shop/"; // ← change this
 
 export default function YtShorts() {
   const [url, setUrl] = useState("");
