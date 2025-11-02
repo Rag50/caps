@@ -2,7 +2,6 @@
 
 import { useRef, useState, useEffect } from "react";
 import { Download } from "lucide-react";
-import Turnstile from "react-turnstile";
 import "@fontsource/playfair-display/600-italic.css";
 import Footer from "../home/Footer";
 import FAQ from "./FAQ";
@@ -11,7 +10,6 @@ import Header from "./Header";
 import POP from "./POP";
 import { HashLoader } from "react-spinners";
 
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY;
 const BACKEND_BASE = "https://capsaiop.shop"; // ← change this
 
 export default function YtShorts() {
@@ -28,7 +26,6 @@ export default function YtShorts() {
   const desktopDropdownRef = useRef(null);
   const mobileDropdownRef = useRef(null);
   const [sessionId, setSessionId] = useState(null);
-  const [turnstileToken, setTurnstileToken] = useState(null);
   const [isDownloading, setIsDownloading] = useState(false); // for button animation
 
   // --- Cleanup Blob URLs ---
@@ -92,17 +89,11 @@ export default function YtShorts() {
     }
 
     try {
-      if (!turnstileToken) {
-        setError("Verification failed. Please reload and try again.");
-        setIsFetching(false);
-        return;
-      }
 
       const response = await fetch(`${BACKEND_BASE}/api/info`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "CF-Turnstile-Response": turnstileToken,
         },
         body: JSON.stringify({ url }),
       });
@@ -140,15 +131,9 @@ export default function YtShorts() {
     setIsDownloading(true); // Start download animation
 
     try {
-      if (!turnstileToken) {
-        setError("Verification failed. Please refresh and try again.");
-        setIsDownloading(false); // End download animation
-        return;
-      }
-
+      
       const res = await fetch(
-        `${BACKEND_BASE}/api/download/${sessionId}?quality=${selectedQuality}`,
-        { headers: { "CF-Turnstile-Response": turnstileToken } }
+        `${BACKEND_BASE}/api/download/${sessionId}?quality=${selectedQuality}`
       );
 
       if (!res.ok) {
@@ -344,15 +329,6 @@ export default function YtShorts() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Centered Invisible CAPTCHA */}
-      <div className="flex justify-center items-center mt-6">
-        <Turnstile
-          sitekey={TURNSTILE_SITE_KEY}
-          options={{ size: "invisible" }}
-          onVerify={(token) => setTurnstileToken(token)}
-        />
       </div>
 
       <POP />
