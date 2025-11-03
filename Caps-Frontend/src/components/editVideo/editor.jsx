@@ -53,6 +53,49 @@ import ThumbSlide from './ThumbSlide'
 import TimelineComponent from "./timeline";
 import srtParser2 from "srt-parser-2";
 
+// Helper to convert SRT time (HH:MM:SS,ms) to seconds (float)
+const parseSrtTimeToSeconds = (time) => {
+  if (!time || typeof time !== "string") return 0;
+  try {
+    const parts = time.split(":");
+    if (parts.length !== 3) return 0;
+    const [hh, mm, ssMs] = parts;
+    const [ss, ms] = ssMs.split(",");
+    const hours = parseInt(hh || 0, 10);
+    const minutes = parseInt(mm || 0, 10);
+    const seconds = parseInt(ss || 0, 10);
+    const millis = parseInt(ms || 0, 10);
+    return hours * 3600 + minutes * 60 + seconds + millis / 1000;
+  } catch (e) {
+    console.error("Error parsing SRT time:", time, e);
+    return 0;
+  }
+};
+
+// Normalize an array of subtitle-like objects (from srt-parser-2 or from raw transcriptions)
+const normalizeCaptionsArray = (arr) => {
+  if (!Array.isArray(arr)) return [];
+  return arr.map((item, idx) => {
+    // srt-parser-2 typically returns { id, startTime, endTime, text }
+    const startTime = item.startTime ?? item.start ?? item.timeStart ?? item.start_time ?? "";
+    const endTime = item.endTime ?? item.end ?? item.timeEnd ?? item.end_time ?? "";
+    const text = (item.text ?? item.value ?? item.caption ?? item.content ?? "").toString().trim();
+    const startSeconds = typeof item.start === 'number' ? item.start : parseSrtTimeToSeconds(startTime);
+    const endSeconds = typeof item.end === 'number' ? item.end : parseSrtTimeToSeconds(endTime);
+    return {
+      // keep original properties for debugging if needed
+      ...item,
+      id: item.id ?? idx,
+      startTime,
+      endTime,
+      text,
+      value: text,
+      startSeconds: isNaN(startSeconds) ? 0 : startSeconds,
+      endSeconds: isNaN(endSeconds) ? 0 : endSeconds,
+    };
+  });
+};
+
 const Editor = ({
   transcriptions,
   inputVideo,
@@ -68,14 +111,14 @@ const Editor = ({
     transcriptions,
     inputVideo,
     srt,
-    raw,
+    raw,  // captions come over here . 
     keyS3,
     isOneword,
     videourl,
     textPosition
   });
-  
-  const [captions, setCaptions] = useState(transcriptions || []);
+
+  const [captions, setCaptions] = useState(raw || []);
   const [currentCaption, setCurrentCaption] = useState(0);
   const containerRef = useRef(null);
   const router = useRouter();
@@ -112,7 +155,7 @@ const Editor = ({
   );
   // console.log("captionstyle color", captionStyles[10]['style']['color'])
   const [selectedStyle, setSelectedStyle] = useState(captionStyles[9]["style"]);
-  const  [styletempno, setStyletempno] = useState(10);
+  const [styletempno, setStyletempno] = useState(10);
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -147,11 +190,11 @@ const Editor = ({
     setselectedfontcolor(color.hex);
     handleColorChange(color.hex);
   };
-  
+
   const handleClickd = () => {
     setDisplayColorPicker(!displayColorPicker);
   };
-  
+
   const handleOptionClick = (item) => {
     setVideoOptionSession(item);
     sessionStorage.setItem("videoOption", item);
@@ -176,7 +219,63 @@ const Editor = ({
   const auth = getAuth(app);
   const db = getFirestore(app);
 
+  useEffect(() => {
 
+    console.log("Fetch Subtitles called .");
+
+    const fetchSubtitles = async () => {
+      if (!srt) {
+        console.error("No SRT URL provided");
+        return;
+      }
+
+      try {
+
+        let data;
+
+
+        // Use our Next.js API proxy to avoid CORS issues
+        try {
+          const token = await auth.currentUser?.getIdToken?.();
+          if (!token) {
+            console.log("Auth token not available; proceeding without Authorization header");
+          } else {
+            console.log("Auth token acquired; attaching Authorization header");
+          }
+          const response = await axios.get(
+            `http://34.131.197.30:8000/api/download-srt?srt_url=${encodeURIComponent(srt)}`,
+            {
+              headers: token ? { Authorization: `Bearer ${token}` } : {},
+            }
+          );
+          data = response.data;
+          console.log("SRT data fetched successfully via API proxy");
+        } catch (proxyError) {
+          console.error("API proxy fetch failed:", proxyError);
+          throw new Error("Failed to fetch SRT file due to CORS restrictions");
+        }
+
+
+        const parser = new srtParser2();
+        const parsedSubtitles = parser.fromSrt(data);
+        console.log("Parsed subtitles:", parsedSubtitles);
+
+        const normalized = normalizeCaptionsArray(parsedSubtitles);
+        console.log("Normalized subtitles:", normalized);
+        setCaptions(normalized);
+      } catch (error) {
+        console.error("Error fetching or parsing SRT file:", error);
+        // Try to use transcriptions as fallback if SRT fetch fails
+        // if (transcriptions && Array.isArray(transcriptions)) {
+        //   console.log("Using transcriptions as fallback");
+        //   const normalized = normalizeCaptionsArray(transcriptions);
+        //   setCaptions(normalized);
+        // }
+      }
+    };
+
+    fetchSubtitles();
+  }, []);
 
 
 
@@ -235,44 +334,79 @@ const Editor = ({
         duration: Infinity,
       });
       try {
-        // Clean and validate captions before sending
-        const captionsToSend = captions.map(caption => ({
-          ...caption,
-          // Ensure text/value properties exist
-          text: caption.text || caption.value || "",
-          value: caption.value || caption.text || "",
-          // Ensure time properties are valid
-          startTime: caption.startTime || caption.timeStart || "00:00:00,000",
-          endTime: caption.endTime || caption.timeEnd || "00:00:01,000",
-          timeStart: caption.timeStart || caption.startTime || "00:00:00,000",
-          timeEnd: caption.timeEnd || caption.endTime || "00:00:01,000",
-          // Include numeric time values if available
-          startSeconds: caption.startSeconds || 0,
-          endSeconds: caption.endSeconds || 1,
-        }));
+        // Convert captions into the new backend format:
+        // [{ id, start, end, text, words: [{ word, start, end, probability }] }]
+        const captionsToSend = captions.map((caption, idx) => {
+          const id = caption.id ?? idx + 1;
+          const start = Number(
+            caption.start ?? caption.startSeconds ?? caption.startTime ?? caption.timeStart
+          );
+          const end = Number(
+            caption.end ?? caption.endSeconds ?? caption.endTime ?? caption.timeEnd
+          );
+
+          // If start/end are not numeric (e.g., are SRT strings), parse them
+          const parsedStart = isFinite(start) ? start : parseSrtTimeToSeconds(caption.startTime ?? caption.timeStart);
+          const parsedEnd = isFinite(end) ? end : parseSrtTimeToSeconds(caption.endTime ?? caption.timeEnd);
+
+          const text = (caption.text ?? caption.value ?? caption.content ?? "").toString().trim();
+
+          // Normalize words array if present. Backend expects objects with word/start/end/probability
+          let words = [];
+          if (Array.isArray(caption.words) && caption.words.length > 0) {
+            words = caption.words.map((w) => ({
+              word: (w.word ?? w.text ?? "").toString(),
+              start: Number(w.start ?? w.startSeconds ?? 0),
+              end: Number(w.end ?? w.endSeconds ?? 0),
+              probability: typeof w.probability === 'number' ? w.probability : (w.confidence ?? 1),
+            }));
+          }
+
+          return {
+            id,
+            start: parsedStart || 0,
+            end: parsedEnd || parsedStart + 1 || 1,
+            text,
+            words,
+          };
+        });
+
+        const token = await auth.currentUser?.getIdToken?.();
+        const formData = new FormData();
+
+        formData.append("videoUrl", videourl);
+
+        // Backend expects a JSON string here
+        formData.append("subtitles", JSON.stringify(captionsToSend));
+
+        // Combine all your visual styling into one object
+        const stylePayload = {
+          fontFamily: font,
+          fontSize: Fontsize,
+          color: selectedfontcolor,
+          xPosition,
+          yPosition,
+          isOneWord: isOneword,
+          videoResolution,
+          soundEffects: captionSounds,
+        };
+
+        formData.append("style", JSON.stringify(stylePayload));
 
         const response = await axios.post(
-          `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
+          "http://34.131.197.30:8000/api/change-style-remotion",
+          formData,
           {
-            inputVideo: videourl,
-            Fontsize,
-            srtUrl,
-            font,
-            color: selectedfontcolor,
-            xPosition,
-            yPosition,
-            userdata,
-            uid,
-            save: true, // Always save
-            keyS3,
-            transcriptions: captionsToSend,
-            isOneword,
-            videoResolution,
-            soundEffects: captionSounds,
+            headers: {
+              Authorization: token ? `Bearer ${token}` : "",
+              "Content-Type": "multipart/form-data",
+            },
           }
         );
 
+
         let vid = response.data.videoUrl;
+        console.log("response from change style remotion : ", response);
 
         let playvid = vid.replace(
           "http://localhost:3000",
@@ -359,7 +493,7 @@ const Editor = ({
 
   const handleExportClick = async (saveCond) => {
     // console.log("clicked");
-    if (!user) {       
+    if (!user) {
       const provider = new GoogleAuthProvider();
       try {
         const result = await signInWithPopup(auth, provider);
@@ -411,26 +545,45 @@ const Editor = ({
         duration: Infinity,
       });
       try {
-        // Clean and validate captions before sending
-        const captionsToSend = captions.map(caption => ({
-          ...caption,
-          // Ensure text/value properties exist
-          text: caption.text || caption.value || "",
-          value: caption.value || caption.text || "",
-          // Ensure time properties are valid
-          startTime: caption.startTime || caption.timeStart || "00:00:00,000",
-          endTime: caption.endTime || caption.timeEnd || "00:00:01,000",
-          timeStart: caption.timeStart || caption.startTime || "00:00:00,000",
-          timeEnd: caption.timeEnd || caption.endTime || "00:00:01,000",
-          // Include numeric time values if available
-          startSeconds: caption.startSeconds || 0,
-          endSeconds: caption.endSeconds || 1,
-        }));
+        // Convert captions into the new backend format:
+        // [{ id, start, end, text, words: [{ word, start, end, probability }] }]
+        const captionsToSend = captions.map((caption, idx) => {
+          const id = caption.id ?? idx + 1;
+          const start = Number(
+            caption.start ?? caption.startSeconds ?? caption.startTime ?? caption.timeStart
+          );
+          const end = Number(
+            caption.end ?? caption.endSeconds ?? caption.endTime ?? caption.timeEnd
+          );
+
+          const parsedStart = isFinite(start) ? start : parseSrtTimeToSeconds(caption.startTime ?? caption.timeStart);
+          const parsedEnd = isFinite(end) ? end : parseSrtTimeToSeconds(caption.endTime ?? caption.timeEnd);
+
+          const text = (caption.text ?? caption.value ?? caption.content ?? "").toString().trim();
+
+          let words = [];
+          if (Array.isArray(caption.words) && caption.words.length > 0) {
+            words = caption.words.map((w) => ({
+              word: (w.word ?? w.text ?? "").toString(),
+              start: Number(w.start ?? w.startSeconds ?? 0),
+              end: Number(w.end ?? w.endSeconds ?? 0),
+              probability: typeof w.probability === 'number' ? w.probability : (w.confidence ?? 1),
+            }));
+          }
+
+          return {
+            id,
+            start: parsedStart || 0,
+            end: parsedEnd || parsedStart + 1 || 1,
+            text,
+            words,
+          };
+        });
 
         const response = await axios.post(
           // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style-remotion`,
           // "http://localhost:3000/api/change-style",
-          `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
+          `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style-remotion`,
           {
             inputVideo: videourl,
             Fontsize,
@@ -501,7 +654,7 @@ const Editor = ({
   const sendWelcomeEmail = async (userName, email) => {
     try {
       const response = await axios.post(
-        "https://capsaicoop.shop/api/send-welcome-email",
+        "http://34.131.197.30:8000/api/send-welcome-email",
         {
           email,
           userName,
@@ -515,7 +668,7 @@ const Editor = ({
   const downloadMp4FileFromUrl = async (url) => {
     try {
       console.log("Starting download from URL:", url);
-      
+
       // Try to fetch the video data first
       const response = await fetch(url, {
         method: 'GET',
@@ -523,39 +676,39 @@ const Editor = ({
           'Accept': 'video/mp4,video/*,*/*'
         }
       });
-      
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      
+
       // Get the video data as blob
       const videoBlob = await response.blob();
       console.log("Video blob created, size:", videoBlob.size);
-      
+
       // Create object URL from blob
       const downloadUrl = window.URL.createObjectURL(videoBlob);
-      
+
       // Create download element
       const element = document.createElement("a");
       element.href = downloadUrl;
       element.download = `caps-video-${Date.now()}.mp4`;
       element.style.display = "none";
-      
+
       // Add to DOM, click, and remove
       document.body.appendChild(element);
       element.click();
       document.body.removeChild(element);
-      
+
       // Clean up the object URL after a short delay
       setTimeout(() => {
         window.URL.revokeObjectURL(downloadUrl);
       }, 1000);
-      
+
       console.log("Download initiated successfully");
-      
+
     } catch (error) {
       console.error("Fetch download failed:", error);
-      
+
       // Fallback: Try server-side proxy download
       try {
         console.log("Trying server proxy download...");
@@ -569,61 +722,64 @@ const Editor = ({
             responseType: 'blob'
           }
         );
-        
+
         const blob = new Blob([response.data], { type: "video/mp4" });
         const downloadUrl = window.URL.createObjectURL(blob);
-        
+
         const element = document.createElement("a");
         element.href = downloadUrl;
         element.download = `caps-video-${Date.now()}.mp4`;
         element.style.display = "none";
-        
+
         document.body.appendChild(element);
         element.click();
         document.body.removeChild(element);
-        
+
         // Clean up the object URL
         setTimeout(() => {
           window.URL.revokeObjectURL(downloadUrl);
         }, 1000);
-        
+
         console.log("Server proxy download successful");
-        
+
       } catch (proxyError) {
         console.error("Server proxy download failed:", proxyError);
-        
+
         // Final fallback: Try our own video download API
         try {
           console.log("Trying custom video download API...");
-          const response = await axios.post('/api/download-video', {
-            videoUrl: url,
-            filename: `caps-video-${Date.now()}.mp4`
-          }, {
+          const token = await auth.currentUser?.getIdToken?.();
+          const response = await axios.get('http://34.131.197.30:8000/api/download-video', {
+            params: {
+              videoUrl: url,
+              filename: `caps-video-${Date.now()}.mp4`
+            },
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
             responseType: 'blob'
           });
-          
+
           const blob = new Blob([response.data], { type: "video/mp4" });
           const downloadUrl = window.URL.createObjectURL(blob);
-          
+
           const element = document.createElement("a");
           element.href = downloadUrl;
           element.download = `caps-video-${Date.now()}.mp4`;
           element.style.display = "none";
-          
+
           document.body.appendChild(element);
           element.click();
           document.body.removeChild(element);
-          
+
           // Clean up the object URL
           setTimeout(() => {
             window.URL.revokeObjectURL(downloadUrl);
           }, 1000);
-          
+
           console.log("Custom video download API successful");
-          
+
         } catch (finalError) {
           console.error("All download methods failed:", finalError);
-          
+
           // Show user-friendly message
           alert("Download failed. Please try again or contact support if the issue persists.");
         }
@@ -634,7 +790,7 @@ const Editor = ({
   const sendCreditsRefuleemail = async (userName, email) => {
     try {
       const response = await axios.post(
-        "https://capsaicoop.shop/api/creds-refuel",
+        "http://34.131.197.30:8000/api/creds-refuel",
         {
           email,
           userName,
@@ -645,10 +801,10 @@ const Editor = ({
     }
   };
 
-  const handelePopupForFreeuser = ({}) => {
+  const handelePopupForFreeuser = ({ }) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({}) => {
+  const handlwnavigationtoPricing = ({ }) => {
     setshowfreepopup(true);
   };
 
@@ -665,57 +821,9 @@ const Editor = ({
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
   }, []);
-  useEffect(() => {
-    const fetchSubtitles = async () => {
-      if (!srt) {
-        console.error("No SRT URL provided");
-        return;
-      }
-      
-      try {
-       
-        let data;
-        
-        try {
-          const response = await fetch(srt);
-          if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-          }
-          data = await response.text();
-          console.log("SRT data fetched successfully via direct fetch");
-        } catch (directFetchError) {
-          console.log("Direct fetch failed due to CORS, using proxy:", directFetchError.message);
-          
-          // Use our Next.js API proxy to avoid CORS issues
-          try {
-            const response = await axios.post('/api/fetch-srt', {
-              srtUrl: srt
-            });
-            data = response.data.content;
-            console.log("SRT data fetched successfully via API proxy");
-          } catch (proxyError) {
-            console.error("API proxy fetch failed:", proxyError);
-            throw new Error("Failed to fetch SRT file due to CORS restrictions");
-          }
-        }
 
-        const parser = new srtParser2();
-        const parsedSubtitles = parser.fromSrt(data);
-        console.log("Parsed subtitles:", parsedSubtitles);
 
-        setCaptions(parsedSubtitles);
-      } catch (error) {
-        console.error("Error fetching or parsing SRT file:", error);
-        // Try to use transcriptions as fallback if SRT fetch fails
-        if (transcriptions && Array.isArray(transcriptions)) {
-          console.log("Using transcriptions as fallback");
-          setCaptions(transcriptions);
-        }
-      }
-    };
 
-    fetchSubtitles();
-  }, [srt, transcriptions]);
 
   const handleEdit = (index, newValue, type) => {
     // console.log("index, newValue",index, newValue)
@@ -723,17 +831,17 @@ const Editor = ({
       if (i === index) {
         if (type === "text") {
           // Update both text and value properties to maintain compatibility
-          return { 
-            ...caption, 
-            text: newValue, 
-            value: newValue 
+          return {
+            ...caption,
+            text: newValue,
+            value: newValue
           };
         }
         // Add logic for handling timeStart and timeEnd if needed
       }
       return caption;
     });
-    // console.log("updatedCaptions", updatedCaptions);
+    console.log("updatedCaptions", updatedCaptions);
     setCaptions(updatedCaptions);
   };
   const handleGoogleSignIn = async () => {
@@ -849,7 +957,7 @@ const Editor = ({
     setCurrentTime(newtime);
   };
 
-  
+
   const [isLoading, setIsLoading] = useState(true);
   const [Aiemoji, setAiemoji] = useState(false);
   const AIEmojiHadler = async () => {
@@ -869,9 +977,9 @@ const Editor = ({
     setAiemoji(false);
   };
   return (
-    <div className="relative">
+    <div className="relative border-4">
       <div
-        className="absolute z-50 overflow-hidden text-transparent break-words bg-transparent right-5 -top-10 md:hidden"
+        className="absolute z-50 overflow-hidden text-transparent break-words border-6 border-lime-500 bg-transparent right-5 -top-10 md:hidden"
         style={{ pointerEvents: "auto", userSelect: "none" }}
         //onClick={() => handelExportType(true)}
         onClick={(e) => {
@@ -903,7 +1011,7 @@ const Editor = ({
           </div>
         </div>
       )}
-      
+
       {isPopupOpen && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
           <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
@@ -1050,7 +1158,7 @@ const Editor = ({
               Upload new
             </Link>
             <div
-            ref={buttonRef}
+              ref={buttonRef}
               onClick={() => {
                 if (ispremium) {
                   handleDirectExport();
@@ -1068,9 +1176,8 @@ const Editor = ({
               />
               Export
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform  ${
-                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
-                }`}
+                className={`w-4 h-4 ml-2 transform transition-transform  ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                  }`}
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -1294,9 +1401,8 @@ const Editor = ({
 
           {/* bottom app bar */}
           <div
-            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 ${
-              isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
-            }`}
+            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 ${isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
+              }`}
           >
             <div className="py-2 bg-white h-17 dark:bg-black">
               <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9] dark:bg-black"></div>
@@ -1330,32 +1436,30 @@ const Editor = ({
                 {["9:16", "1:1", "16:9"].map((resolution) => (
                   <div
                     key={resolution}
-                    className={`p-2 rounded ${
-                      videoResolution === resolution
-                        ? "bg-[#F0F0F0] dark:bg-[#272629]"
-                        : "bg-white dark:bg-black"
-                    }`}
+                    className={`p-2 rounded ${videoResolution === resolution
+                      ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                      : "bg-white dark:bg-black"
+                      }`}
                     onClick={() => selectResolution(resolution)}
                   >
                     <div
-                      className={`rounded border-2 ${
-                        videoResolution === resolution
-                          ? "border-blue-500 dark:border-white"
-                          : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
-                      }`}
+                      className={`rounded border-2 ${videoResolution === resolution
+                        ? "border-blue-500 dark:border-white"
+                        : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
+                        }`}
                       style={{
                         width:
                           resolution === "1:1"
                             ? "14px"
                             : resolution === "9:16"
-                            ? "14px"
-                            : "20px",
+                              ? "14px"
+                              : "20px",
                         height:
                           resolution === "1:1"
                             ? "14px"
                             : resolution === "9:16"
-                            ? "20px"
-                            : "14px",
+                              ? "20px"
+                              : "14px",
                       }}
                       aria-label={`${resolution} aspect ratio`}
                     />
@@ -1370,6 +1474,7 @@ const Editor = ({
                 videoUrl={inputVideo}
                 srtUrl={srt}
                 captions={captions}
+                setCaptions={setCaptions}
                 style={selectedStyle}
                 styletempno={styletempno}
                 selectedfontcolor={selectedfontcolor}
@@ -1408,31 +1513,29 @@ const Editor = ({
                   >
                     {/* Selected Resolution Box */}
                     <div
-                      className={`rounded border-2 ${
-                        videoResolution === "1:1" || videoResolution === "9:16"
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0]"
-                      }`}
+                      className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
+                        ? "border-blue-500"
+                        : "border-[#B0B0B0]"
+                        }`}
                       style={{
                         width:
                           videoResolution === "1:1" ||
-                          videoResolution === "9:16"
+                            videoResolution === "9:16"
                             ? "14px"
                             : "20px",
                         height:
                           videoResolution === "1:1"
                             ? "14px"
                             : videoResolution === "9:16"
-                            ? "20px"
-                            : "14px",
+                              ? "20px"
+                              : "14px",
                         marginRight: "8px",
                       }}
                     />
                     {/* Dropdown Arrow */}
                     <svg
-                      className={`w-4 h-4 ml-2 transform transition-transform ${
-                        isDropdownOpen ? "rotate-180" : "rotate-0"
-                      }`}
+                      className={`w-4 h-4 ml-2 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
+                        }`}
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
@@ -1451,19 +1554,17 @@ const Editor = ({
                       {resolutions.map((resolution) => (
                         <div
                           key={resolution}
-                          className={`p-2 ${
-                            videoResolution === resolution
-                              ? "bg-[#F0F0F0] dark:bg-black"
-                              : "bg-white dark:bg-black"
-                          } cursor-pointer`}
+                          className={`p-2 ${videoResolution === resolution
+                            ? "bg-[#F0F0F0] dark:bg-black"
+                            : "bg-white dark:bg-black"
+                            } cursor-pointer`}
                           onClick={() => selectResolution(resolution)}
                         >
                           <div
-                            className={`rounded border-2 ${
-                              videoResolution === resolution
-                                ? "border-blue-500"
-                                : "border-[#B0B0B0] hover:border-gray-300"
-                            }`}
+                            className={`rounded border-2 ${videoResolution === resolution
+                              ? "border-blue-500"
+                              : "border-[#B0B0B0] hover:border-gray-300"
+                              }`}
                             style={{
                               width:
                                 resolution === "1:1" || resolution === "9:16"
@@ -1473,8 +1574,8 @@ const Editor = ({
                                 resolution === "1:1"
                                   ? "14px"
                                   : resolution === "9:16"
-                                  ? "20px"
-                                  : "14px",
+                                    ? "20px"
+                                    : "14px",
                             }}
                             aria-label={`${resolution} aspect ratio`}
                           />
@@ -1511,8 +1612,8 @@ const Editor = ({
                   >
                     <Image
                       src={theme === "dark"
-                            ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/volumeIcon-dark.png"
-                            : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/volumeIcon.svg"}
+                        ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/volumeIcon-dark.png"
+                        : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/volumeIcon.svg"}
                       className="w-[17px] h-[17px]"
                       height={16}
                       width={24}
@@ -1553,21 +1654,23 @@ const Editor = ({
                   )}
                 </div>
               </div>
-              <div className="mt-[30px] pb-[200px] md:pb-[0px]">
-                <FrameProvider>
-                <TimelineComponent
-                  captions={captions}
-                  currentTime={currentTime}
-                  duration={duration}
-                  pixelsPerSecond={60}
-                  setCurrentTime={setCurrentTime}
-                  inputVideo={inputVideo}
-                  isPlaying={isPlaying}
-                  raw={raw}
-                  transcriptions={transcriptions}
-                />
-                </FrameProvider>
-                {!isMobile && <ThumbSlide/>}
+              <div className="mt-[30px] pb-[200px] md:pb-[0px] w-full">
+                <div className="w-full bg-white dark:bg-[#1D1C20] rounded-lg overflow-hidden">
+                  <FrameProvider>
+                    <TimelineComponent
+                      captions={captions}
+                      currentTime={currentTime}
+                      duration={duration}
+                      pixelsPerSecond={60}
+                      setCurrentTime={setCurrentTime}
+                      inputVideo={inputVideo}
+                      isPlaying={isPlaying}
+                      raw={captions}
+                      transcriptions={transcriptions ?? captions}
+                    />
+                  </FrameProvider>
+                </div>
+                {!isMobile && <ThumbSlide />}
               </div>
             </div>
           </div>

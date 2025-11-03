@@ -51,47 +51,15 @@ import { BiCloset } from "react-icons/bi";
 import { IoClose } from "react-icons/io5";
 import { app } from "../../utils/firebaseConfig";
 import {
-  getAdditionalUserInfo,
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  getAdditionalUserInfo,
 } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
-import BottomAppBar from "./bottomAppBar";
-import StyleOptions from "./StyleOptions";
-import ShadeOptions from "./ShadeOptions";
-import VideoTimeline from "./videotimeline";
-import { useVideoState } from "../../hooks/useVideoState";
-import CaptionTrack from "./captiontrack";
-import FramePreviews from "./FramePreviews";
-import Timeline from "./timeline";
-import { secondsToPixels } from "../../utils/time";
-import srtParser2 from "srt-parser-2";
-const Slider = styled.input`
-  width: 90%;
-`;
+import { getFirestore, setDoc, doc } from "firebase/firestore";
 
-const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
-  const [captions, setCaptions] = useState(transcriptions);
-  const [currentCaption, setCurrentCaption] = useState(0);
-  // const [currentTime, setCurrentTime] = useState(0);
+const Player = (props) => {
   const router = useRouter();
-  const {
-    currentTime,
-    setCurrentTime,
-    play,
-    pause,
-    seek,
-    duration,
-    setDuration,
-  } = useVideoState();
-  let { user } = useAppContext();
-  let { userData } = useUserData(user?.uid);
-  // console.log(userData);
-  const [videoOptionSession, setVideoOptionSession] = useState(addOptions[1]);
-  const [styleoption, setstyleoption] = useState(addoptionsStyle[0]);
-
-  const captionStyles = useAppStore((state) => state?.captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [selectedFont, setSelectedFont] = useState(null);
   // const [color, setColor] = useState("#FFFFFFFF");
@@ -503,16 +471,21 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     };
   }, []);
   useEffect(() => {
+    // Only fetch SRT inside this component if the parent hasn't provided a captions setter.
+    // If `setCaptionsProp` exists, the parent (editor) is responsible for fetching/parsing SRT
+    // and calling the setter. This ensures captions are only set from the editor when provided.
+    if (typeof setCaptionsProp === "function") return;
+
     const fetchSubtitles = async () => {
       if (!srt) {
         console.error("No SRT URL provided");
         return;
       }
-      
+
       try {
         // Try direct fetch first (in case CORS is configured)
         let data;
-        
+
         try {
           const response = await fetch(srt);
           if (!response.ok) {
@@ -522,7 +495,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
           console.log("SRT data fetched successfully via direct fetch");
         } catch (directFetchError) {
           console.log("Direct fetch failed due to CORS, using proxy:", directFetchError.message);
-          
+
           // Use our Next.js API proxy to avoid CORS issues
           try {
             const response = await axios.post('/api/fetch-srt', {
@@ -538,9 +511,9 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
 
         const parser = new srtParser2();
         const parsedSubtitles = parser.fromSrt(data);
-        console.log("Parsed subtitles:", parsedSubtitles);
+        console.log("Parsed subtitles (player):", parsedSubtitles);
 
-        setCaptions(parsedSubtitles);
+        updateCaptions(parsedSubtitles);
       } catch (error) {
         console.error("Error fetching or parsing SRT file:", error);
         // If all methods fail, we could try to use transcriptions as fallback if available
@@ -548,7 +521,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
     };
 
     fetchSubtitles();
-  }, [srt]);
+  }, [srt, setCaptionsProp]);
 
   const handleEdit = (index, newValue, type) => {
     // console.log("index, newValue",index, newValue)
@@ -567,7 +540,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
       return caption;
     });
     // console.log("updatedCaptions", updatedCaptions);
-    setCaptions(updatedCaptions);
+    updateCaptions(updatedCaptions);
   };
   const handleGoogleSignIn = async () => {
     const provider = new GoogleAuthProvider();
@@ -1291,7 +1264,7 @@ const Player = ({ transcriptions, inputVideo, srt, raw, keyS3, isOneword }) => {
                   captions={captions}
                   currentTime={currentTime}
                   duration={duration}
-                  onSeek={seek}
+                  onCaptionClick={setCurrentTime}
                   pixelsPerSecond={pixelsPerSecond}
                 />
                 <FramePreviews

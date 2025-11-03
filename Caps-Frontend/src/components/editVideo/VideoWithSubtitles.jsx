@@ -34,6 +34,35 @@ const VideoWithSubtitles = ({
   updateTime,
   isInternalUpdate,
 }) => {
+
+  console.log("VideoWithSubtitles props:", {
+    usertype,
+    videoUrl,
+    style,
+    styletempno,
+    selectedfontcolor,
+    captions,
+    position,
+    setPosition,
+    fontsize,
+    onProgress,
+    videoResolution,
+    setDuration,
+    setIsPlaying,
+    isPlaying,
+    volume,
+    setVolume,
+    currentTime,
+    setCurrentTime,
+    onLoadedMetadata,
+    seek,
+    setFontsize,
+    setYPosition,
+    updateTime,
+    isInternalUpdate,
+  });
+  
+
   const [currentSubtitle, setCurrentSubtitle] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isDraggingSubtitle, setIsDraggingSubtitle] = useState(false);

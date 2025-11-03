@@ -80,7 +80,7 @@ const UploadSimple = () => {
     
     try {
       const response = await axios.post(
-        "https://capsaicoop.shop/api/process-video",
+        "http://34.131.197.30:8000/api/process-video",
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
@@ -88,29 +88,37 @@ const UploadSimple = () => {
       );
       
       // Debug: Log the actual response structure
-      console.log("Backend response:", response.data);
-      
-      // Handle the AWS S3 response structure - backend returns the correct property names
-      setTranscription(response.data.transcription);
-      setVideodata(response.data);
-      setRaw(response.data.rawData);
-      setInputfile(response.data.inputFile);
-      setSrt(response.data.srt);
-      setLang(response.data.lang);
-      setKeys3(response.data.key);
+      console.log("Response is : ", response);
+      console.log("Backend response (raw):", response.data);
+
+      // The backend sometimes returns the useful payload nested under response.data.data
+      // e.g. response.data = { success, message, data: { transcription, rawData, ... } }
+      // or it may return the payload directly as response.data = { transcription, rawData, ... }
+      // Resolve the actual payload in a resilient way.
+      const payload = response?.data?.data ?? response?.data;
+      console.log("Resolved payload:", payload);
+
+      // Handle the response fields from the resolved payload
+      setTranscription(payload?.transcription ?? null);
+      setVideodata(payload ?? null);
+      setRaw(payload?.rawData ?? payload?.raw ?? null);
+      setInputfile(payload?.inputFile ?? payload?.input_file ?? null);
+      setSrt(payload?.srt ?? null);
+      setLang(payload?.lang ?? null);
+      setKeys3(payload?.key ?? payload?.key3 ?? null);
 
       const videoDataToSet = {
         inputFile:
           textPosition == "Shuffled text"
-            ? response.data.inputFile
+            ? payload?.inputFile ?? payload?.input_file ?? videoPreview
             : videoPreview,
-        inputFileExport: response.data.inputFile,
+        inputFileExport: payload?.inputFile ?? payload?.input_file ?? null,
         textPosition: textPosition,
-        transcription: response.data.transcription,
-        raw: response.data.rawData,
-        srt: response.data.srt,
-        lang: response.data.lang,
-        key: response.data.key,
+        transcription: payload?.transcription ?? null,
+        raw: payload?.rawData ?? payload?.raw ?? null,
+        srt: payload?.srt ?? null,
+        lang: payload?.lang ?? null,
+        key: payload?.key ?? payload?.key3 ?? null,
         isOneword: isOneword,
       };
 
