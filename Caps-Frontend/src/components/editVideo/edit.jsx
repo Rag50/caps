@@ -50,11 +50,11 @@ export default function Edit() {
   return (
     <div>
       <Editor
-        inputVideo={'./sample.mp4'}
+        inputVideo={videoData.inputFile}
         videourl={videoData.inputFileExport}
         textPosition={videoData.textPosition}
         transcriptions={transcriptionData}
-        srt={'./sample.srt'}
+        srt={videoData.srt}
         raw={videoData.raw}
         keyS3={videoData.key}
         isOneword={videoData.isOneword}

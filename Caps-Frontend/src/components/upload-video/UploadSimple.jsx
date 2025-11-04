@@ -27,7 +27,7 @@ const UploadSimple = () => {
   const [keys3, setKeys3] = useState(null);
   const [showUploadError, setShowUploadError] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
-  const [isOneword, setisOneword] = useState(true);
+  const [isOneword, setisOneword] = useState(false);
   const { user } = useAppContext();
   const { userData } = useUserData(user?.uid);
   const [textPosition, setTextPosition] = useState("Clean layout");
@@ -35,6 +35,8 @@ const UploadSimple = () => {
   const router = useRouter();
   const { setVideoData } = useAppContext();
   let videoSize=0;
+
+  console.log("Base url is : " , process.env.NEXT_PUBLIC_API_BASE_URL);
 
   
   const handleFileChange = (e) => {
@@ -73,6 +75,9 @@ const UploadSimple = () => {
     formData.append("SelectedLang", selectedLanguage);
     formData.append("WordLimit", isOneword);
     formData.append("WordLayout", textPosition);
+    if(isOneword){
+      formData.append("word_count", 1);
+    }
     if (userData) {
       formData.append("userdata", JSON.stringify(userData));
       formData.append("uid", user?.uid);
@@ -80,7 +85,7 @@ const UploadSimple = () => {
     
     try {
       const response = await axios.post(
-        "http://34.131.197.30:8000/api/process-video",
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video`,
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },

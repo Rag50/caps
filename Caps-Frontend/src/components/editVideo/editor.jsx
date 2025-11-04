@@ -118,6 +118,9 @@ const Editor = ({
     textPosition
   });
 
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+  console.log("Base URL is : ", baseUrl);
+
   const [captions, setCaptions] = useState(raw || []);
   const [currentCaption, setCurrentCaption] = useState(0);
   const containerRef = useRef(null);
@@ -243,7 +246,7 @@ const Editor = ({
             console.log("Auth token acquired; attaching Authorization header");
           }
           const response = await axios.get(
-            `http://34.131.197.30:8000/api/download-srt?srt_url=${encodeURIComponent(srt)}`,
+            `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-srt?srt_url=${encodeURIComponent(srt)}`,
             {
               headers: token ? { Authorization: `Bearer ${token}` } : {},
             }
@@ -373,8 +376,10 @@ const Editor = ({
 
         const token = await auth.currentUser?.getIdToken?.();
         const formData = new FormData();
+        // in the gcs path only pass the file name not the completevideourl
+        const filename = videourl.split("/").pop();
 
-        formData.append("videoUrl", videourl);
+        formData.append("gcsPath", filename);
 
         // Backend expects a JSON string here
         formData.append("subtitles", JSON.stringify(captionsToSend));
@@ -391,10 +396,10 @@ const Editor = ({
           soundEffects: captionSounds,
         };
 
-        formData.append("style", JSON.stringify(stylePayload));
+        formData.append("stylePreset", JSON.stringify(stylePayload));
 
         const response = await axios.post(
-          "http://34.131.197.30:8000/api/change-style-remotion",
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
           formData,
           {
             headers: {
@@ -404,16 +409,106 @@ const Editor = ({
           }
         );
 
+        // const response = {
+        //   "data": {
+        //     "success": true,
+        //     "message": "Remotion video generated successfully",
+        //     "data": {
+        //       "success": true,
+        //       "gsUrl": "gs://subtitlegen-output/rendered-1762221281073.mp4",
+        //       "filename": "rendered-1762221281073.mp4",
+        //       "bucket": "subtitlegen-output",
+        //       "styleUsed": {},
+        //       "message": "Video rendered and uploaded successfully"
+        //     }
+        //   },
+        //   "status": 200,
+        //   "statusText": "OK",
+        //   "headers": {
+        //     "content-length": "289",
+        //     "content-type": "application/json"
+        //   },
+        //   "config": {
+        //     "transitional": {
+        //       "silentJSONParsing": true,
+        //       "forcedJSONParsing": true,
+        //       "clarifyTimeoutError": false
+        //     },
+        //     "adapter": [
+        //       "xhr",
+        //       "http",
+        //       "fetch"
+        //     ],
+        //     "transformRequest": [
+        //       null
+        //     ],
+        //     "transformResponse": [
+        //       null
+        //     ],
+        //     "timeout": 0,
+        //     "xsrfCookieName": "XSRF-TOKEN",
+        //     "xsrfHeaderName": "X-XSRF-TOKEN",
+        //     "maxContentLength": -1,
+        //     "maxBodyLength": -1,
+        //     "env": {},
+        //     "headers": {
+        //       "Accept": "application/json, text/plain, */*",
+        //       "Content-Type": "multipart/form-data",
+        //       "Authorization": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjU0NTEzMjA5OWFkNmJmNjEzODJiNmI0Y2RlOWEyZGZlZDhjYjMwZjAiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQW1pdCBLdW1hciIsInBpY3R1cmUiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NJUk1ad3Y1T0xkY3Byd3VfMHNERERiNkNvNGJ0QS1Jd2VrNm9YTFE3MlVVZFZEeVM5Vz1zOTYtYyIsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS9jYXBzLTg1MjU0IiwiYXVkIjoiY2Fwcy04NTI1NCIsImF1dGhfdGltZSI6MTc2MDU0Njg3OCwidXNlcl9pZCI6IjUwaEZaVzN4dUdlRTJORmhTdXJwVjdMcU5sazEiLCJzdWIiOiI1MGhGWlczeHVHZUUyTkZoU3VycFY3THFObGsxIiwiaWF0IjoxNzYyMjIxMjE3LCJleHAiOjE3NjIyMjQ4MTcsImVtYWlsIjoiYW1pdGd1cHRhNTQyMTczQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTEwNzIwODY5MjU3NTczMzI5MzEzIl0sImVtYWlsIjpbImFtaXRndXB0YTU0MjE3M0BnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.ZrI61uKlhlkTdBeC51rcFi2XDeGgSK2X3pvDadrHCdWiVheyrplRRuojzUsGMWUk4jMlmnUs1FdaPXni1Zm4bc_oKRd0PTayLPgfuE1-munzqtpFdeOeaiULfIqg7zzngryMKJWkKzsqiFaDuWIIUwG76L5XsRyIjqFaE7GT2s3UXWN10mSq_cGKQXNUfRHOmCQYxbccvSQgfCu3xAHwYvfpd3m7QuOJEDXjYriaeR2p9kY_66_oFlyNC9CRgRLmvaGsTrfIr74b5f3Q-TlTXgrQ_hPS0g_ZnmRG3_NvMmDXcds-NoTWuBoRryCM_1t6eH5TiNinqszZXcuTeIi9Nw"
+        //     },
+        //     "method": "post",
+        //     "url": "http://34.131.197.30:8000/api/change-style-remotion",
+        //     "data": {}
+        //   },
+        //   "request": {}
+        // }
 
-        let vid = response.data.videoUrl;
         console.log("response from change style remotion : ", response);
 
-        let playvid = vid.replace(
-          "http://localhost:3000",
-          "https://capsaicoop.shop"
-        );
-        inputVideo = playvid;
-        await downloadMp4FileFromUrl(inputVideo);
+        // Format the GCS URL properly
+        const outputFilename = response.data.data.filename;// Get the filename from the GCS path
+        console.log("Output file name is : ", outputFilename);
+        const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${outputFilename}`;
+        console.log("Formatted GCS URL for download:", gcsUrl);
+        // Download the video from formatted GCS URL through our API
+        try {
+          const token = await auth.currentUser?.getIdToken?.();
+
+          console.log("Formatted GCS URL:", gcsUrl);
+          console.log("downloading the video ep will be called here now , ,,,,,,,,,  ------------------  ")
+
+          const downloadResponse = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
+            params: {
+              video_url: gcsUrl // Using the properly formatted GCS URL
+            },
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
+            responseType: 'blob' // Important: We want the response as a blob
+          });
+
+          console.warn("download response : ", downloadResponse);
+
+          // Create a blob from the video data
+          const videoBlob = new Blob([downloadResponse.data], { type: 'video/mp4' });
+          const downloadUrl = window.URL.createObjectURL(videoBlob);
+
+          // Create and trigger download
+          const element = document.createElement("a");
+          element.href = downloadUrl;
+          element.download = `caps-video-${Date.now()}.mp4`;
+          document.body.appendChild(element);
+          element.click();
+          document.body.removeChild(element);
+
+          // Clean up the object URL
+          setTimeout(() => {
+            window.URL.revokeObjectURL(downloadUrl);
+          }, 1000);
+
+        } catch (downloadError) {
+          console.error("Error downloading video:", downloadError);
+          throw downloadError;
+        }
+
         toast.dismiss(loadingToastId);
         toast.custom(<SuccessToast />);
         setShowDone(true);
@@ -654,7 +749,7 @@ const Editor = ({
   const sendWelcomeEmail = async (userName, email) => {
     try {
       const response = await axios.post(
-        "http://34.131.197.30:8000/api/send-welcome-email",
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/send-welcome-email`,
         {
           email,
           userName,
@@ -669,128 +764,51 @@ const Editor = ({
     try {
       console.log("Starting download from URL:", url);
 
-      // Try to fetch the video data first
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: {
-          'Accept': 'video/mp4,video/*,*/*'
-        }
+      // Format the GCS URL properly
+      const filename = url.split("/").pop().split("?")[0];
+      const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${filename}`;
+
+      console.log("Formatted GCS URL:", gcsUrl);
+      const token = await auth.currentUser?.getIdToken?.();
+
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
+        params: {
+          video_url: gcsUrl,
+          filename: `caps-video-${Date.now()}.mp4`
+        },
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        responseType: 'blob'
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
+      const blob = new Blob([response.data], { type: "video/mp4" });
+      const downloadUrl = window.URL.createObjectURL(blob);
 
-      // Get the video data as blob
-      const videoBlob = await response.blob();
-      console.log("Video blob created, size:", videoBlob.size);
-
-      // Create object URL from blob
-      const downloadUrl = window.URL.createObjectURL(videoBlob);
-
-      // Create download element
       const element = document.createElement("a");
       element.href = downloadUrl;
       element.download = `caps-video-${Date.now()}.mp4`;
       element.style.display = "none";
 
-      // Add to DOM, click, and remove
       document.body.appendChild(element);
       element.click();
       document.body.removeChild(element);
 
-      // Clean up the object URL after a short delay
+      // Clean up the object URL
       setTimeout(() => {
         window.URL.revokeObjectURL(downloadUrl);
       }, 1000);
 
-      console.log("Download initiated successfully");
+      console.log("Video download successful");
 
     } catch (error) {
-      console.error("Fetch download failed:", error);
-
-      // Fallback: Try server-side proxy download
-      try {
-        console.log("Trying server proxy download...");
-        const response = await axios.post(
-          `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}download-proxy`,
-          {
-            videoUrl: url,
-            filename: `caps-video-${Date.now()}.mp4`
-          },
-          {
-            responseType: 'blob'
-          }
-        );
-
-        const blob = new Blob([response.data], { type: "video/mp4" });
-        const downloadUrl = window.URL.createObjectURL(blob);
-
-        const element = document.createElement("a");
-        element.href = downloadUrl;
-        element.download = `caps-video-${Date.now()}.mp4`;
-        element.style.display = "none";
-
-        document.body.appendChild(element);
-        element.click();
-        document.body.removeChild(element);
-
-        // Clean up the object URL
-        setTimeout(() => {
-          window.URL.revokeObjectURL(downloadUrl);
-        }, 1000);
-
-        console.log("Server proxy download successful");
-
-      } catch (proxyError) {
-        console.error("Server proxy download failed:", proxyError);
-
-        // Final fallback: Try our own video download API
-        try {
-          console.log("Trying custom video download API...");
-          const token = await auth.currentUser?.getIdToken?.();
-          const response = await axios.get('http://34.131.197.30:8000/api/download-video', {
-            params: {
-              videoUrl: url,
-              filename: `caps-video-${Date.now()}.mp4`
-            },
-            headers: token ? { Authorization: `Bearer ${token}` } : {},
-            responseType: 'blob'
-          });
-
-          const blob = new Blob([response.data], { type: "video/mp4" });
-          const downloadUrl = window.URL.createObjectURL(blob);
-
-          const element = document.createElement("a");
-          element.href = downloadUrl;
-          element.download = `caps-video-${Date.now()}.mp4`;
-          element.style.display = "none";
-
-          document.body.appendChild(element);
-          element.click();
-          document.body.removeChild(element);
-
-          // Clean up the object URL
-          setTimeout(() => {
-            window.URL.revokeObjectURL(downloadUrl);
-          }, 1000);
-
-          console.log("Custom video download API successful");
-
-        } catch (finalError) {
-          console.error("All download methods failed:", finalError);
-
-          // Show user-friendly message
-          alert("Download failed. Please try again or contact support if the issue persists.");
-        }
-      }
+      console.error("Download failed:", error);
+      alert("Download failed. Please try again or contact support if the issue persists.");
     }
   };
 
   const sendCreditsRefuleemail = async (userName, email) => {
     try {
       const response = await axios.post(
-        "http://34.131.197.30:8000/api/creds-refuel",
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/creds-refuel`,
         {
           email,
           userName,
