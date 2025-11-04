@@ -4,7 +4,6 @@ import React, { useEffect } from "react";
 import { useAppContext } from "../../context/AppContext";
 import { useRouter } from "next/navigation";
 import Editor from "./editor";
-import transcriptionData from './transcription.jsx'
 
 export default function Edit() {
   const { videoData } = useAppContext();
@@ -53,7 +52,7 @@ export default function Edit() {
         inputVideo={videoData.inputFile}
         videourl={videoData.inputFileExport}
         textPosition={videoData.textPosition}
-        transcriptions={transcriptionData}
+        transcriptions={videoData.transcriptions}
         srt={videoData.srt}
         raw={videoData.raw}
         keyS3={videoData.key}
