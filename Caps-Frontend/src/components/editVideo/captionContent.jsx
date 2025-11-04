@@ -15,8 +15,20 @@ const CaptionContent = ({
   currentTime,
   updateCaptionSound,
 }) => {
+  // console.log("CaptionContent props:", {
+  //   videoOptionSession,
+  //   handleClickd,
+  //   handleColorChange,
+  //   captions,
+  //   setCurrentCaption,
+  //   currentCaption,
+  //   handleEdit,
+  //   currentTime,
+  //   updateCaptionSound,
+  //   handleFontClick,
+  // });
   return (
-    <div className="max-h-full mt-5 overflow-y-auto rounded-t-xl scrollbar-hidden">
+    <div className="max-h-full  mt-5 overflow-y-auto rounded-t-xl scrollbar-hidden">
       {videoOptionSession === "Style" ? (
         <VideoStyleComponent
           handleFontClick={handleFontClick}
@@ -24,21 +36,26 @@ const CaptionContent = ({
           handleColorChange={handleColorChange}
         />
       ) : (
-        <div className="overflow-y-auto">
-          {captions?.map((caption, index) => (
-            <VideoCaptionComponents
-              key={index}
-              indexValue={index}
-              setCurrentCaption={setCurrentCaption}
-              current={currentCaption}
-              item={caption}
-              updateCaptionValue={(newValue) => {
-                handleEdit(index, newValue, "text");
-              }}
-              currentTime={currentTime}
-              updateCaptionSound={updateCaptionSound}
-            />
-          ))}
+        <div className="overflow-y-auto p-3">
+          {captions && captions.length > 0 ? (
+            captions.map((caption, index) => (
+              <VideoCaptionComponents
+                key={index}
+                indexValue={index}
+                setCurrentCaption={setCurrentCaption}
+                current={currentCaption}
+                item={caption}
+                updateCaptionValue={(newValue) => {
+                  handleEdit(index, newValue, "text");
+                }}
+                updateCaptionSound={updateCaptionSound}
+                currentTime={currentTime}
+                captions={captions}
+              />
+            ))
+          ) : (
+            <div className="text-sm text-gray-500">No captions available</div>
+          )}
         </div>
       )}
     </div>

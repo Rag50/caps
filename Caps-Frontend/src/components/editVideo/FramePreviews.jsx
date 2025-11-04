@@ -3,6 +3,7 @@ import React, { useRef, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import useTimelineControls from "../../hooks/useTimelineControls";
 import { useFrames } from "./FrameContext";
+import { buildSegments, measureTextWidth } from "./segmentUtils";
 
 function FramePreviews({
   videoSrc,
@@ -13,6 +14,16 @@ function FramePreviews({
   raw,
   centerFrameIndex,
 }) {
+
+  // console.log("FramePreviews props:", {
+  //   videoSrc,
+  //   duration,
+  //   currentTime,
+  //   pixelsPerSecond,
+  //   setCurrentTime,
+  //   raw,
+  //   centerFrameIndex,
+  // });
   const containerRef = useRef(null);
   const { setFrames, frames } = useFrames();
   const frameHeight = 40;
@@ -25,16 +36,41 @@ function FramePreviews({
     setCurrentTime,
   });
 
-  const measureTextWidth = (text) => {
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
-    ctx.font = "11px Inter";
-    return ctx.measureText(text).width;
-  };
+  // console.log("Frames are : " , frames);
+
+  // local text measurement uses shared util for parity with CaptionTrack
+  // parse helper will be passed into buildSegments if needed
+
+  // Build integer-positioned segments using shared util (includes left and width)
+  const segments = buildSegments(raw || [], pixelsPerSecond, {
+    parseSrtTimeToSeconds: (t) => {
+      if (t == null) return 0;
+      if (typeof t === "number") return t;
+      try {
+        const parts = t.split(":");
+        if (parts.length !== 3) return Number(t) || 0;
+        const [hh, mm, ssMs] = parts;
+        const [ss, ms] = (ssMs || "").includes(",") ? ssMs.split(",") : (ssMs || "").split(".");
+        const hours = parseInt(hh || 0, 10);
+        const minutes = parseInt(mm || 0, 10);
+        const seconds = parseInt(ss || 0, 10);
+        const millis = parseInt(ms || 0, 10) || 0;
+        return hours * 3600 + minutes * 60 + seconds + millis / 1000;
+      } catch (e) {
+        return Number(t) || 0;
+      }
+    },
+    font: "11px Inter",
+    minWidth: 40,
+    textPadding: 16,
+  });
 
   const extractFramesWithSubtitles = async (videoUrl, rawWords) => {
     const video = document.createElement("video");
+    // help with seeking/autoplay policies
     video.crossOrigin = "anonymous";
+    video.muted = true;
+    video.playsInline = true;
     video.src = videoUrl;
     video.preload = "metadata";
 
@@ -52,9 +88,33 @@ function FramePreviews({
       video.onloadedmetadata = async () => {
         try {
           const frameData = [];
-          
-          for (let i = 0; i < rawWords.length; i++) {
-            const { start, end, word } = rawWords[i];
+
+          // Use shared builder so widths match caption boxes exactly
+          const normalized = buildSegments(rawWords, pixelsPerSecond, {
+            parseSrtTimeToSeconds: (t) => {
+              if (t == null) return 0;
+              if (typeof t === "number") return t;
+              try {
+                const parts = t.split(":");
+                if (parts.length !== 3) return Number(t) || 0;
+                const [hh, mm, ssMs] = parts;
+                const [ss, ms] = (ssMs || "").includes(",") ? ssMs.split(",") : (ssMs || "").split(".");
+                const hours = parseInt(hh || 0, 10);
+                const minutes = parseInt(mm || 0, 10);
+                const seconds = parseInt(ss || 0, 10);
+                const millis = parseInt(ms || 0, 10) || 0;
+                return hours * 3600 + minutes * 60 + seconds + millis / 1000;
+              } catch (e) {
+                return Number(t) || 0;
+              }
+            },
+            font: "11px Inter",
+            minWidth: 40,
+            textPadding: 16,
+          });
+
+          for (let i = 0; i < normalized.length; i++) {
+            const { start, end, word, width, left } = normalized[i];
             
             // Skip invalid time ranges
             if (!isFinite(start) || !isFinite(end) || start < 0 || end <= start) {
@@ -62,12 +122,9 @@ function FramePreviews({
               continue;
             }
 
-            const duration = end - start;
-            const videoWidth = Math.max(duration * pixelsPerSecond, 40);
-            const textWidth = measureTextWidth(word) + 16;
-            const width = Math.max(videoWidth, textWidth, 40);
+            // width already computed by buildSegments
 
-            canvas.width = width;
+              canvas.width = width;
             canvas.height = frameHeight;
 
             try {
@@ -96,6 +153,7 @@ function FramePreviews({
               frameData.push({
                 src: canvas.toDataURL("image/jpeg", 0.6),
                 width,
+                left,
                 word,
                 startTime: start,
                 endTime: end,
@@ -116,71 +174,81 @@ function FramePreviews({
   };
 
   useEffect(() => {
-    if (videoSrc && raw?.length) {
+    if (videoSrc && segments.length) {
       setIsLoading(true);
-      extractFramesWithSubtitles(videoSrc, raw).then((data) => {
+      extractFramesWithSubtitles(videoSrc, segments).then((data) => {
         setFrames(data);
         setIsLoading(false);
       });
     }
-  }, [videoSrc, duration, pixelsPerSecond, raw]);
+  }, [videoSrc, duration, pixelsPerSecond, raw?.length]);
 
-  const totalWidth =
-    raw?.length > 0
-      ? Math.max(raw[raw.length - 1].end * pixelsPerSecond, raw.length * 60)
-      : 1000;
+  // total width derived from last segment left+width (segments use integer px)
+  const totalWidth = segments.length > 0 ? Math.max(duration * pixelsPerSecond, segments[segments.length - 1].left + segments[segments.length - 1].width) : 1000;
 
   return (
     <div
       ref={containerRef}
+      className="w-full"
       style={{ height: `${frameHeight}px`, userSelect: "none" }}
     >
       <div
-        className="flex dark:bg-black bg-[#F5F5F5]"
+        className="relative dark:bg-[#1D1C20] bg-[#F5F5F5]"
         style={{
           width: `${totalWidth}px`,
           height: `${frameHeight}px`,
+          boxSizing: 'border-box',
         }}
       >
-        {isLoading
-          ? Array(10)
-              .fill()
-              .map((_, index) => (
-                <div
-                  key={index}
-                  className="mx-1 bg-gray-300 rounded animate-pulse"
-                  style={{
-                    width: `${pixelsPerSecond}px`,
-                    height: `${frameHeight}px`,
-                  }}
+        {isLoading ? (
+          Array(10)
+            .fill()
+            .map((_, index) => (
+              <div
+                key={index}
+                className="absolute bg-gray-300 rounded animate-pulse"
+                style={{
+                  left: `${index * pixelsPerSecond}px`,
+                  width: `${pixelsPerSecond}px`,
+                  height: `${frameHeight}px`,
+                  boxSizing: "border-box",
+                }}
+              />
+            ))
+        ) : (
+          // Absolutely position frames using the identical `left` and `width` from segments/frames
+          frames.map((frame, index) => {
+            const isActive = index === centerFrameIndex;
+            return (
+              <div
+                key={index}
+                style={{
+                  position: "absolute",
+                  left: `${frame.left}px`,
+                  width: `${frame.width}px`,
+                  height: `${frameHeight}px`,
+                  boxSizing: "border-box",
+                  margin: 0,
+                  padding: 0,
+                  border: "1px solid rgba(255,255,255,0.2)",
+                  outline: isActive ? "3px solid black" : "none",
+                  borderRadius: "4px",
+                  overflow: "hidden",
+                  cursor: "pointer",
+                }}
+                onClick={() => setCurrentTime(frame.startTime)}
+                title={frame.word}
+              >
+                <img
+                  src={frame.src}
+                  alt={`Frame ${index}`}
+                  className="object-cover w-full h-full"
+                  style={{ imageRendering: "crisp-edges", display: "block" }}
                 />
-              ))
-          : frames.map((frame, index) => {
-              const isActive = index === centerFrameIndex;
-              return (
-                <div
-                  key={index}
-                  style={{
-                    width: `${frame.width}px`,
-                    height: `${frameHeight}px`,
-                    position: "relative",
-                    borderRight: "1px solid rgba(255,255,255,0.2)",
-                    outline: isActive ? "3px solid black" : "none",
-                    borderRadius: "4px",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => setCurrentTime(frame.startTime)}
-                  title={frame.word}
-                >
-                  <img
-                    src={frame.src}
-                    alt={`Frame ${index}`}
-                    className="object-cover w-full h-full rounded"
-                    style={{ imageRendering: "crisp-edges" }}
-                  />
-                </div>
-              );
-            })}
+              </div>
+            );
+          })
+        )}
       </div>
     </div>
   );

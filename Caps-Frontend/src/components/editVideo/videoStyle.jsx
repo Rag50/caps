@@ -33,7 +33,7 @@ const VideoStyleComponent = ({
       : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/wave (1).png",
     theme === "dark"
       ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Shined.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Shine.png",
+      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/shine.png",
     theme === "dark"
       ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Glowd.png"
       : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Glow.png",

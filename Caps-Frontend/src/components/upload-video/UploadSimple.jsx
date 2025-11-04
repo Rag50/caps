@@ -27,7 +27,7 @@ const UploadSimple = () => {
   const [keys3, setKeys3] = useState(null);
   const [showUploadError, setShowUploadError] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
-  const [isOneword, setisOneword] = useState(true);
+  const [isOneword, setisOneword] = useState(false);
   const { user } = useAppContext();
   const { userData } = useUserData(user?.uid);
   const [textPosition, setTextPosition] = useState("Clean layout");
@@ -35,6 +35,8 @@ const UploadSimple = () => {
   const router = useRouter();
   const { setVideoData } = useAppContext();
   let videoSize=0;
+
+  // console.log("Base url is : " , process.env.NEXT_PUBLIC_API_BASE_URL);
 
   
   const handleFileChange = (e) => {
@@ -73,6 +75,9 @@ const UploadSimple = () => {
     formData.append("SelectedLang", selectedLanguage);
     formData.append("WordLimit", isOneword);
     formData.append("WordLayout", textPosition);
+    if(isOneword){
+      formData.append("word_count", 1);
+    }
     if (userData) {
       formData.append("userdata", JSON.stringify(userData));
       formData.append("uid", user?.uid);
@@ -80,7 +85,7 @@ const UploadSimple = () => {
     
     try {
       const response = await axios.post(
-        "https://capsaicoop.shop/api/process-video",
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video`,
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
@@ -88,33 +93,41 @@ const UploadSimple = () => {
       );
       
       // Debug: Log the actual response structure
-      console.log("Backend response:", response.data);
-      
-      // Handle the AWS S3 response structure - backend returns the correct property names
-      setTranscription(response.data.transcription);
-      setVideodata(response.data);
-      setRaw(response.data.rawData);
-      setInputfile(response.data.inputFile);
-      setSrt(response.data.srt);
-      setLang(response.data.lang);
-      setKeys3(response.data.key);
+      // console.log("Response is : ", response);
+      // console.log("Backend response (raw):", response.data);
+
+      // The backend sometimes returns the useful payload nested under response.data.data
+      // e.g. response.data = { success, message, data: { transcription, rawData, ... } }
+      // or it may return the payload directly as response.data = { transcription, rawData, ... }
+      // Resolve the actual payload in a resilient way.
+      const payload = response?.data?.data ?? response?.data;
+      // console.log("Resolved payload:", payload);
+
+      // Handle the response fields from the resolved payload
+      setTranscription(payload?.transcription ?? null);
+      setVideodata(payload ?? null);
+      setRaw(payload?.rawData ?? payload?.raw ?? null);
+      setInputfile(payload?.inputFile ?? payload?.input_file ?? null);
+      setSrt(payload?.srt ?? null);
+      setLang(payload?.lang ?? null);
+      setKeys3(payload?.key ?? payload?.key3 ?? null);
 
       const videoDataToSet = {
         inputFile:
           textPosition == "Shuffled text"
-            ? response.data.inputFile
+            ? payload?.inputFile ?? payload?.input_file ?? videoPreview
             : videoPreview,
-        inputFileExport: response.data.inputFile,
+        inputFileExport: payload?.inputFile ?? payload?.input_file ?? null,
         textPosition: textPosition,
-        transcription: response.data.transcription,
-        raw: response.data.rawData,
-        srt: response.data.srt,
-        lang: response.data.lang,
-        key: response.data.key,
+        transcription: payload?.transcription ?? null,
+        raw: payload?.rawData ?? payload?.raw ?? null,
+        srt: payload?.srt ?? null,
+        lang: payload?.lang ?? null,
+        key: payload?.key ?? payload?.key3 ?? null,
         isOneword: isOneword,
       };
 
-      console.log("Setting video data:", videoDataToSet);
+      // console.log("Setting video data:", videoDataToSet);
       setVideoData(videoDataToSet);
       
       // Add a small delay to ensure context is updated before navigation

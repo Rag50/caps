@@ -136,6 +136,16 @@ const VideoCaptionComponents = ({
   currentTime,
   captions,
 }) => {
+  // console.log("VideoCaptionComponents props:", {
+  //   indexValue,
+  //   setCurrentCaption,
+  //   current,
+  //   item,
+  //   updateCaptionValue,
+  //   updateCaptionSound,
+  //   currentTime,
+  //   captions,
+  // }); 
   const [editMode, setEditMode] = useState(false);
   const [editedValue, setEditedValue] = useState(item.text || item.value);
   const inputRef = useRef(null);
@@ -175,8 +185,8 @@ const VideoCaptionComponents = ({
   }
 
   // Use the correct property names from srt-parser-2, with fallbacks
-  const timeStart = item.startSeconds || convertTimeFormat(item.startTime || item.timeStart) || 0;
-  const timeEnd = item.endSeconds || convertTimeFormat(item.endTime || item.timeEnd) || 0;
+  const timeStart = item.startSeconds || convertTimeFormat(item.startSeconds || item.startSeconds) || 0;
+  const timeEnd = item.endSeconds || convertTimeFormat(item.endSeconds || item.endSeconds) || 0;
   const isActive = currentTime >= timeStart && currentTime <= timeEnd;
 
   // Scroll into view when active

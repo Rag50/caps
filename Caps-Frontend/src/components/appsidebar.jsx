@@ -37,13 +37,13 @@ const AppSideBar = () => {
         href: `${isOnboarding ? "/onboarding/projects" : "/workspace/projects"}`,
       },
     ];
-    if (isOnboarding) {
-      baseItems.push({
-        icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/referEarn/Refer & Earn Icon.png",
-        label: "Get Free Minutes",
-        href: "/onboarding/pricing",
-      });
-    }
+    // if (isOnboarding) {
+    //   baseItems.push({
+    //     icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/referEarn/Refer & Earn Icon.png",
+    //     label: "Get Free Minutes",
+    //     href: "/onboarding/pricing",
+    //   });
+    // }
     if (!hideBar) {
       baseItems.push(
         // {
@@ -51,11 +51,11 @@ const AppSideBar = () => {
         //   label: "Dashboard",
         //   href: "/workspace/dashboard",
         // },
-        {
-          icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/Refer & Earn Icon.svg",
-          label: "Earn Free Mins",
-          href: "/workspace/referEarn",
-        },
+        // {
+        //   icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/Refer & Earn Icon.svg",
+        //   label: "Earn Free Mins",
+        //   href: "/workspace/referEarn",
+        // },
         {
           icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/Fuel.png",
           label: "Fuel Mins",

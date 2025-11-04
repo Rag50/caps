@@ -14,7 +14,7 @@ export default function HomePageClient() {
   const { theme } = useTheme();
   const [showAppBar, setShowAppBar] = useState(false);
   const [appbarcolor, setAppbarcolor] = useState(false);
-  const [showMaintenanceModal, setShowMaintenanceModal] = useState(true); // Show by default, user can close it
+  const [showMaintenanceModal, setShowMaintenanceModal] = useState(false); // Show by default, user can close it
   
   // This hook is kept for functional consistency, but CSS is preferred for responsiveness.
   const [isClientMobile, setIsClientMobile] = useState(false);

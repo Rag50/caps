@@ -151,7 +151,7 @@ const PricingPlan = ({ plandata }) => {
 
   const verifyPayment = async (orderId) => {
     try {
-      let res = await axios.post("https://capsaicoop.shop/api/verify", {
+      let res = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/verify`, {
         orderId: orderId,
       });
 
@@ -167,7 +167,7 @@ const PricingPlan = ({ plandata }) => {
     try {
       console.log(selectedPrice);
 
-      let res = await axios.get("https://capsaicoop.shop/api/payment", {
+      let res = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/payment`, {
         params: {
           order_amount: selectedPrice,
           customer_name: userData?.name,
