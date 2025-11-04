@@ -15,17 +15,17 @@ const Timeline = ({
   transcriptions,
 }) => {
 
-  console.log("Timeline props:", {
-    captions,
-    setCurrentTime,
-    currentTime,
-    duration,
-    pixelsPerSecond,
-    inputVideo,
-    isPlaying,
-    raw,
-    transcriptions
-  });
+  // console.log("Timeline props:", {
+  //   captions,
+  //   setCurrentTime,
+  //   currentTime,
+  //   duration,
+  //   pixelsPerSecond,
+  //   inputVideo,
+  //   isPlaying,
+  //   raw,
+  //   transcriptions
+  // });
 
   useEffect(() => {
     console.log("Timeline: captions changed", {

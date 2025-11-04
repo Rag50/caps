@@ -72,6 +72,39 @@ const parseSrtTimeToSeconds = (time) => {
   }
 };
 
+
+const downloadVideo = async (signedUrl) => {
+  try {
+    // Use axios instead of fetch to handle the download
+    const response = await axios({
+      url: signedUrl,
+      method: 'GET',
+      responseType: 'blob',
+      withCredentials: false // Disable sending credentials to avoid CORS preflight
+    });
+
+    // Create blob from response
+    const blob = new Blob([response.data], { type: 'video/mp4' });
+
+    // Create download link
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `capsAI-video-${Date.now()}.mp4`);
+
+    // Append to document, click, and cleanup
+    document.body.appendChild(link);
+    link.click();
+    link.parentNode.removeChild(link);
+    window.URL.revokeObjectURL(url);
+
+    toast.success('Video download started!');
+  } catch (error) {
+    console.error('Error downloading video:', error);
+    toast.error('Failed to download video. Please try again.');
+  }
+};
+
 // Normalize an array of subtitle-like objects (from srt-parser-2 or from raw transcriptions)
 const normalizeCaptionsArray = (arr) => {
   if (!Array.isArray(arr)) return [];
@@ -410,94 +443,71 @@ const Editor = ({
         );
 
         // const response = {
+        //   "success": true,
+        //   "message": "Remotion video generated successfully",
         //   "data": {
         //     "success": true,
-        //     "message": "Remotion video generated successfully",
-        //     "data": {
-        //       "success": true,
-        //       "gsUrl": "gs://subtitlegen-output/rendered-1762221281073.mp4",
-        //       "filename": "rendered-1762221281073.mp4",
-        //       "bucket": "subtitlegen-output",
-        //       "styleUsed": {},
-        //       "message": "Video rendered and uploaded successfully"
-        //     }
-        //   },
-        //   "status": 200,
-        //   "statusText": "OK",
-        //   "headers": {
-        //     "content-length": "289",
-        //     "content-type": "application/json"
-        //   },
-        //   "config": {
-        //     "transitional": {
-        //       "silentJSONParsing": true,
-        //       "forcedJSONParsing": true,
-        //       "clarifyTimeoutError": false
-        //     },
-        //     "adapter": [
-        //       "xhr",
-        //       "http",
-        //       "fetch"
-        //     ],
-        //     "transformRequest": [
-        //       null
-        //     ],
-        //     "transformResponse": [
-        //       null
-        //     ],
-        //     "timeout": 0,
-        //     "xsrfCookieName": "XSRF-TOKEN",
-        //     "xsrfHeaderName": "X-XSRF-TOKEN",
-        //     "maxContentLength": -1,
-        //     "maxBodyLength": -1,
-        //     "env": {},
-        //     "headers": {
-        //       "Accept": "application/json, text/plain, */*",
-        //       "Content-Type": "multipart/form-data",
-        //       "Authorization": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjU0NTEzMjA5OWFkNmJmNjEzODJiNmI0Y2RlOWEyZGZlZDhjYjMwZjAiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQW1pdCBLdW1hciIsInBpY3R1cmUiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NJUk1ad3Y1T0xkY3Byd3VfMHNERERiNkNvNGJ0QS1Jd2VrNm9YTFE3MlVVZFZEeVM5Vz1zOTYtYyIsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS9jYXBzLTg1MjU0IiwiYXVkIjoiY2Fwcy04NTI1NCIsImF1dGhfdGltZSI6MTc2MDU0Njg3OCwidXNlcl9pZCI6IjUwaEZaVzN4dUdlRTJORmhTdXJwVjdMcU5sazEiLCJzdWIiOiI1MGhGWlczeHVHZUUyTkZoU3VycFY3THFObGsxIiwiaWF0IjoxNzYyMjIxMjE3LCJleHAiOjE3NjIyMjQ4MTcsImVtYWlsIjoiYW1pdGd1cHRhNTQyMTczQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTEwNzIwODY5MjU3NTczMzI5MzEzIl0sImVtYWlsIjpbImFtaXRndXB0YTU0MjE3M0BnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.ZrI61uKlhlkTdBeC51rcFi2XDeGgSK2X3pvDadrHCdWiVheyrplRRuojzUsGMWUk4jMlmnUs1FdaPXni1Zm4bc_oKRd0PTayLPgfuE1-munzqtpFdeOeaiULfIqg7zzngryMKJWkKzsqiFaDuWIIUwG76L5XsRyIjqFaE7GT2s3UXWN10mSq_cGKQXNUfRHOmCQYxbccvSQgfCu3xAHwYvfpd3m7QuOJEDXjYriaeR2p9kY_66_oFlyNC9CRgRLmvaGsTrfIr74b5f3Q-TlTXgrQ_hPS0g_ZnmRG3_NvMmDXcds-NoTWuBoRryCM_1t6eH5TiNinqszZXcuTeIi9Nw"
-        //     },
-        //     "method": "post",
-        //     "url": "http://34.131.197.30:8000/api/change-style-remotion",
-        //     "data": {}
-        //   },
-        //   "request": {}
-        // }
+        //     "gsUrl": "gs://subtitlegen-output/rendered-1762278849783.mp4",
+        //     "filename": "rendered-1762278849783.mp4",
+        //     "bucket": "subtitlegen-output",
+        //     "styleUsed": {},
+        //     "message": "Video rendered and uploaded successfully"
+        //   }
+        // };
 
-        console.log("response from change style remotion : ", response);
+        // console.log(" ----------------------------------------------------------------------------------------------- filename from gcs path ", response.data.data.filename);
+        // console.log("response from change style remotion : ", response);
 
         // Format the GCS URL properly
         const outputFilename = response.data.data.filename;// Get the filename from the GCS path
-        console.log("Output file name is : ", outputFilename);
+        // console.log("Output file name is : ", outputFilename);
         const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${outputFilename}`;
-        console.log("Formatted GCS URL for download:", gcsUrl);
+        // console.log("Formatted GCS URL for download:", gcsUrl);
         // Download the video from formatted GCS URL through our API
         try {
           const token = await auth.currentUser?.getIdToken?.();
 
-          console.log("Formatted GCS URL:", gcsUrl);
-          console.log("downloading the video ep will be called here now , ,,,,,,,,,  ------------------  ")
+          // console.log("Formatted GCS URL:", gcsUrl);
+          // console.log("downloading the video ep will be called here now------------------  ")
 
-          const downloadResponse = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
+          const downloadVideoResponse = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
             params: {
               video_url: gcsUrl // Using the properly formatted GCS URL
             },
             headers: token ? { Authorization: `Bearer ${token}` } : {},
-            responseType: 'blob' // Important: We want the response as a blob
+
           });
 
-          console.warn("download response : ", downloadResponse);
+          // console.warn("download response : ", downloadVideoResponse);
 
-          // Create a blob from the video data
-          const videoBlob = new Blob([downloadResponse.data], { type: 'video/mp4' });
-          const downloadUrl = window.URL.createObjectURL(videoBlob);
+          const signedUrl = downloadVideoResponse.data.signed_url;
+          // console.log("Signed URL received for download:", signedUrl);
+          downloadVideo(signedUrl);
 
-          // Create and trigger download
-          const element = document.createElement("a");
-          element.href = downloadUrl;
-          element.download = `caps-video-${Date.now()}.mp4`;
-          document.body.appendChild(element);
-          element.click();
-          document.body.removeChild(element);
+          // const downloadResponse = await axios.get(signedUrl, {
+          //   responseType: 'blob',
+          // });
+          // // Create a blob from the video data
+          // const videoBlob = new Blob([downloadResponse.data], { type: 'video/mp4' });
+          // const downloadUrl = window.URL.createObjectURL(videoBlob);
+          // const link = document.createElement('a');
+          // link.href = signedUrl;
+          // link.download = `capsAI-video-${Date.now()}.mp4`;
+          // document.body.appendChild(link);
+
+          // link.click();
+
+          // document.body.removeChild(link);
+
+          // toast.success('Video download started!');
+
+          // // Create and trigger download
+          // const element = document.createElement("a");
+          // element.href = downloadUrl;
+          // element.download = `caps-video-${Date.now()}.mp4`;
+          // document.body.appendChild(element);
+          // element.click();
+          // document.body.removeChild(element);
 
           // Clean up the object URL
           setTimeout(() => {
@@ -762,13 +772,13 @@ const Editor = ({
 
   const downloadMp4FileFromUrl = async (url) => {
     try {
-      console.log("Starting download from URL:", url);
+      // console.log("Starting download from URL:", url);
 
       // Format the GCS URL properly
       const filename = url.split("/").pop().split("?")[0];
       const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${filename}`;
 
-      console.log("Formatted GCS URL:", gcsUrl);
+      // console.log("Formatted GCS URL:", gcsUrl);
       const token = await auth.currentUser?.getIdToken?.();
 
       const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
@@ -859,7 +869,7 @@ const Editor = ({
       }
       return caption;
     });
-    console.log("updatedCaptions", updatedCaptions);
+    // console.log("updatedCaptions", updatedCaptions);
     setCaptions(updatedCaptions);
   };
   const handleGoogleSignIn = async () => {

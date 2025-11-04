@@ -36,7 +36,7 @@ const UploadSimple = () => {
   const { setVideoData } = useAppContext();
   let videoSize=0;
 
-  console.log("Base url is : " , process.env.NEXT_PUBLIC_API_BASE_URL);
+  // console.log("Base url is : " , process.env.NEXT_PUBLIC_API_BASE_URL);
 
   
   const handleFileChange = (e) => {
@@ -93,15 +93,15 @@ const UploadSimple = () => {
       );
       
       // Debug: Log the actual response structure
-      console.log("Response is : ", response);
-      console.log("Backend response (raw):", response.data);
+      // console.log("Response is : ", response);
+      // console.log("Backend response (raw):", response.data);
 
       // The backend sometimes returns the useful payload nested under response.data.data
       // e.g. response.data = { success, message, data: { transcription, rawData, ... } }
       // or it may return the payload directly as response.data = { transcription, rawData, ... }
       // Resolve the actual payload in a resilient way.
       const payload = response?.data?.data ?? response?.data;
-      console.log("Resolved payload:", payload);
+      // console.log("Resolved payload:", payload);
 
       // Handle the response fields from the resolved payload
       setTranscription(payload?.transcription ?? null);
@@ -127,7 +127,7 @@ const UploadSimple = () => {
         isOneword: isOneword,
       };
 
-      console.log("Setting video data:", videoDataToSet);
+      // console.log("Setting video data:", videoDataToSet);
       setVideoData(videoDataToSet);
       
       // Add a small delay to ensure context is updated before navigation

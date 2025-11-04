@@ -19,16 +19,16 @@ function CaptionTrack({
   transcriptions
 }) {
 
-  console.log("captionTrack props:", {
-    currentTime,
-    duration,
-    captions,
-    pixelsPerSecond,
-    onCaptionClick,
-    setCurrentTime,
-    raw,
-    transcriptions
-  });
+  // console.log("captionTrack props:", {
+  //   currentTime,
+  //   duration,
+  //   captions,
+  //   pixelsPerSecond,
+  //   onCaptionClick,
+  //   setCurrentTime,
+  //   raw,
+  //   transcriptions
+  // });
 
   useEffect(() => {
     console.log("CaptionTrack: captions changed", {

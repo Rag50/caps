@@ -15,18 +15,18 @@ const CaptionContent = ({
   currentTime,
   updateCaptionSound,
 }) => {
-  console.log("CaptionContent props:", {
-    videoOptionSession,
-    handleClickd,
-    handleColorChange,
-    captions,
-    setCurrentCaption,
-    currentCaption,
-    handleEdit,
-    currentTime,
-    updateCaptionSound,
-    handleFontClick,
-  });
+  // console.log("CaptionContent props:", {
+  //   videoOptionSession,
+  //   handleClickd,
+  //   handleColorChange,
+  //   captions,
+  //   setCurrentCaption,
+  //   currentCaption,
+  //   handleEdit,
+  //   currentTime,
+  //   updateCaptionSound,
+  //   handleFontClick,
+  // });
   return (
     <div className="max-h-full  mt-5 overflow-y-auto rounded-t-xl scrollbar-hidden">
       {videoOptionSession === "Style" ? (
