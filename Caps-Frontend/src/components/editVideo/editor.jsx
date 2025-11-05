@@ -140,19 +140,19 @@ const Editor = ({
   textPosition,
 }) => {
   // Debug: Log all props to see what we're receiving
-  console.log("Editor props:", {
-    transcriptions,
-    inputVideo,
-    srt,
-    raw,  // captions come over here . 
-    keyS3,
-    isOneword,
-    videourl,
-    textPosition
-  });
+  // console.log("Editor props:", {
+  //   transcriptions,
+  //   inputVideo,
+  //   srt,
+  //   raw,  // captions come over here . 
+  //   keyS3,
+  //   isOneword,
+  //   videourl,
+  //   textPosition
+  // });
 
   const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-  console.log("Base URL is : ", baseUrl);
+  // console.log("Base URL is : ", baseUrl);
 
   const [captions, setCaptions] = useState(raw || []);
   const [currentCaption, setCurrentCaption] = useState(0);
@@ -400,8 +400,8 @@ const Editor = ({
 
           return {
             id,
-            start: parsedStart || 0,
-            end: parsedEnd || parsedStart + 1 || 1,
+            startTime: parsedStart || 0,
+            endTime: parsedEnd || parsedStart + 1 || 1,
             text,
             words,
           };
@@ -428,8 +428,8 @@ const Editor = ({
           videoResolution,
           soundEffects: captionSounds,
         };
-
-        formData.append("stylePreset", JSON.stringify(stylePayload));
+        formData.append("stylePreset" , "minimal-white");
+        formData.append("style", JSON.stringify(stylePayload));
 
         const response = await axios.post(
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
@@ -510,9 +510,9 @@ const Editor = ({
           // document.body.removeChild(element);
 
           // Clean up the object URL
-          setTimeout(() => {
-            window.URL.revokeObjectURL(downloadUrl);
-          }, 1000);
+          // setTimeout(() => {
+          //   window.URL.revokeObjectURL(downloadUrl);
+          // }, 1000);
 
         } catch (downloadError) {
           console.error("Error downloading video:", downloadError);
