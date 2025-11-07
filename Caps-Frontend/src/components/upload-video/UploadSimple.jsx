@@ -77,9 +77,11 @@ const UploadSimple = () => {
     formData.append("WordLayout", textPosition);
     if(isOneword){
       formData.append("word_count", 1);
+    }else{
+      formData.append("word_count", 3);
     }
     if (userData) {
-      formData.append("userdata", JSON.stringify(userData));
+      formData.append("useerdata", JSON.stringify(userData));
       formData.append("uid", user?.uid);
     }
     

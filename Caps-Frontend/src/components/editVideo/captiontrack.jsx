@@ -95,13 +95,13 @@ function CaptionTrack({
 
 
 
-  console.log("subtitles:", subtitles);
+  // console.log("subtitles:", subtitles);
 
   const totalWidth = Math.max(
     duration * pixelsPerSecond,
     subtitles[subtitles.length - 1]?.left + subtitles[subtitles.length - 1]?.width || 1000
   );
-  console.log("totalWidth:", totalWidth);
+  // console.log("totalWidth:", totalWidth);
 
   return (
     <div className="w-full " ref={containerRef}>
