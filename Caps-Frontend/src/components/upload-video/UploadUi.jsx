@@ -507,7 +507,7 @@ const checkLimit = (event) => {
 
 export default UplooadUi;
 export const language = [
-  { value: "Hinglish", label: "Hinglish", lottie: true },
+  // { value: "Hinglish", label: "Hinglish", lottie: true },
   { value: "English", label: "English", img: Usflag },
   { value: "Hindi", label: "Hindi", img: Inflag },
   { value: "Bengali", label: "🐅 Bengali" },
@@ -520,5 +520,5 @@ export const language = [
   { value: "Punjabi", label: "🌻 Punjabi" },
 ];
 
-const optionSubtitle = ["One Word", "Multiword"];
+const optionSubtitle = ["Multiword" , "One Word"];
 const optionSubtitlePosition = ["Shuffled text", "Clean layout"];

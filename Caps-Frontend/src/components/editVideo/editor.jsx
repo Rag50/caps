@@ -181,6 +181,8 @@ const Editor = ({
   const [styleoption, setstyleoption] = useState(addoptionsStyle[0]);
 
   const captionStyles = useAppStore((state) => state?.captionStyles);
+
+  // console.log("captionStyles from store:", captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [played, setPlayed] = useState(0); // Store the played progress
   const [selectedFont, setSelectedFont] = useState(null);
@@ -433,6 +435,7 @@ const Editor = ({
 
         const response = await axios.post(
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
+          // "http://34.131.197.30:8000/api/change-style-remotion",
           formData,
           {
             headers: {
@@ -481,7 +484,7 @@ const Editor = ({
           // console.warn("download response : ", downloadVideoResponse);
 
           const signedUrl = downloadVideoResponse.data.signed_url;
-          // console.log("Signed URL received for download:", signedUrl);
+          console.log("Signed URL received for download:", signedUrl);
           downloadVideo(signedUrl);
 
           // const downloadResponse = await axios.get(signedUrl, {
