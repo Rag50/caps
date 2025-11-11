@@ -27,7 +27,7 @@ const UploadSimple = () => {
   const [keys3, setKeys3] = useState(null);
   const [showUploadError, setShowUploadError] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
-  const [isOneword, setisOneword] = useState(false);
+  const [isOneword, setisOneword] = useState(true);
   const { user } = useAppContext();
   const { userData } = useUserData(user?.uid);
   const [textPosition, setTextPosition] = useState("Clean layout");
