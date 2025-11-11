@@ -520,5 +520,5 @@ export const language = [
   { value: "Punjabi", label: "🌻 Punjabi" },
 ];
 
-const optionSubtitle = ["Multiword" , "One Word"];
+const optionSubtitle = ["One Word" , "Multiword"];
 const optionSubtitlePosition = ["Shuffled text", "Clean layout"];
