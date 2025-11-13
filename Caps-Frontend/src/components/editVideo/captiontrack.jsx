@@ -31,11 +31,11 @@ function CaptionTrack({
   // });
 
   useEffect(() => {
-    console.log("CaptionTrack: captions changed", {
-      isArray: Array.isArray(captions),
-      length: Array.isArray(captions) ? captions.length : undefined,
-      first: Array.isArray(captions) && captions.length > 0 ? captions[0] : undefined,
-    });
+    // console.log("CaptionTrack: captions changed", {
+    //   isArray: Array.isArray(captions),
+    //   length: Array.isArray(captions) ? captions.length : undefined,
+    //   first: Array.isArray(captions) && captions.length > 0 ? captions[0] : undefined,
+    // });
   }, [captions]);
   const containerRef = useRef(null);
   const canvasRef = useRef(null);

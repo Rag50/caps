@@ -247,6 +247,20 @@ const VideoWithSubtitles = ({
       )}
 
       {/* Subtitle Overlay */}
+      {/* {console.log("Rendering SubtitleText with props:", {
+        style,
+        styletempno,
+        position,
+        fontsize,
+        selectedfontcolor,
+        isDraggingSubtitle,
+        currentSubtitle,
+        videoHeight: height,
+        videoWidth: width,
+        setYPosition,
+        isPlaying,
+      })} */}
+
       <SubtitleText
         style={style}
         styletempno={styletempno}

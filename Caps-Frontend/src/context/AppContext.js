@@ -21,13 +21,13 @@ export const AppProvider = ({ children }) => {
 
   // Debug function to log video data changes
   const setVideoDataWithLogging = (data) => {
-    console.log("AppContext: Setting video data:", data);
+    // console.log("AppContext: Setting video data:", data);
     setVideoData(data);
   };
 
   // Debug: Track video data changes
   useEffect(() => {
-    console.log("AppContext: VideoData changed:", videoData);
+    // console.log("AppContext: VideoData changed:", videoData);
   }, [videoData]);
 
   // The authentication logic from your old layout.js
