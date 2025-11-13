@@ -78,7 +78,7 @@ export default function Login({ type, api }) {
   const sendWelcomeEmail = async (userName, email) => {
     try {
       const response = await axios.post(
-        "https://capsaicoop.shop/api/send-welcome-email",
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/send-welcome-email`,
         {
           email,
           userName
@@ -115,8 +115,10 @@ export default function Login({ type, api }) {
 
     try {
       const response = await axios.post(
-        "https://capsaicoop.shop/api/sendVerificationCode-email-auth",
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/sendVerificationCode-email-auth`,
         { email }
+        /// setMessage state is not defined that is not catching the error message . 
+        
       );
       setIsLoading(false);
       setOtpsent(true);
@@ -132,7 +134,7 @@ export default function Login({ type, api }) {
 
     try {
       const response = await axios.post(
-        "https://capsaicoop.shop/api/verifyCode-email-auth",
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/verifyCode-email-auth`,
         { email, code, uid }
       );
       const customToken = response.data.token;

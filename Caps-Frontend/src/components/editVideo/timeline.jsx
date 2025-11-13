@@ -28,11 +28,11 @@ const Timeline = ({
   // });
 
   useEffect(() => {
-    console.log("Timeline: captions changed", {
-      isArray: Array.isArray(captions),
-      length: Array.isArray(captions) ? captions.length : undefined,
-      first: Array.isArray(captions) && captions.length > 0 ? captions[0] : undefined,
-    });
+    // console.log("Timeline: captions changed", {
+    //   isArray: Array.isArray(captions),
+    //   length: Array.isArray(captions) ? captions.length : undefined,
+    //   first: Array.isArray(captions) && captions.length > 0 ? captions[0] : undefined,
+    // });
   }, [captions]);
 
   const timelineRef = useRef(null);

@@ -172,7 +172,9 @@ const Editor = ({
     isInternalUpdate,
   } = useVideoState();
 
-  let { user } = useAppContext();
+  let { user, videoData } = useAppContext();
+  // Safe accessor for projectId stored in global videoData (set by UploadSimple)
+  const projectId = videoData?.projectId ?? videoData?.projectID ?? null;
   //const { setHandleExportFunction } = useContext(ExportContext);
 
   let { userData, loading, error } = useUserData(user?.uid);
@@ -207,7 +209,9 @@ const Editor = ({
       (style) => style.tempNo === index + 1
     )?.style;
     // console.log("Selected Style:", index);
-    setStyletempno(index);
+    // console.log("selected font details" , captionStyles[index]);
+    // store a 1-based temp number so it matches the templateSlice.tempNo values
+    setStyletempno(index + 1);
     setSelectedStyle(style);
     setselectedfontcolor(captionStyles[index]["style"]["color"]);
   };
@@ -259,7 +263,7 @@ const Editor = ({
 
   useEffect(() => {
 
-    console.log("Fetch Subtitles called .");
+    // console.log("Fetch Subtitles called .");
 
     const fetchSubtitles = async () => {
       if (!srt) {
@@ -296,10 +300,10 @@ const Editor = ({
 
         const parser = new srtParser2();
         const parsedSubtitles = parser.fromSrt(data);
-        console.log("Parsed subtitles:", parsedSubtitles);
+        // console.log("Parsed subtitles:", parsedSubtitles);
 
         const normalized = normalizeCaptionsArray(parsedSubtitles);
-        console.log("Normalized subtitles:", normalized);
+        // console.log("Normalized subtitles:", normalized);
         setCaptions(normalized);
       } catch (error) {
         console.error("Error fetching or parsing SRT file:", error);
@@ -430,8 +434,28 @@ const Editor = ({
           videoResolution,
           soundEffects: captionSounds,
         };
-        formData.append("stylePreset" , "minimal-white");
-        formData.append("style", JSON.stringify(stylePayload));
+        // Map numeric style index (styletempno) to backend preset names
+        const presetNameMap = {
+          1: "bam",
+          2: "zap",
+          3: "buzz",
+          4: "pop",
+          5: "ice",
+          6: "wave",
+          7: "shine",
+          8: "glow",
+          9: "slime",
+          10: "buzzy",
+          11: "clash",
+          12: "drag",
+        };
+
+        // styletempno is stored as a 1-based tempNo (set in handleFontClick)
+        const selectedTempNo = typeof styletempno === "number" ? styletempno : null;
+        const presetName = (selectedTempNo && presetNameMap[selectedTempNo]) || "minimal-white";
+        formData.append("stylePreset", presetName);
+        formData.append("projectId", projectId);
+        // formData.append("style", JSON.stringify(stylePayload));
 
         const response = await axios.post(
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
@@ -484,38 +508,9 @@ const Editor = ({
           // console.warn("download response : ", downloadVideoResponse);
 
           const signedUrl = downloadVideoResponse.data.signed_url;
-          console.log("Signed URL received for download:", signedUrl);
+          // console.log("Signed URL received for download:", signedUrl);
           downloadVideo(signedUrl);
 
-          // const downloadResponse = await axios.get(signedUrl, {
-          //   responseType: 'blob',
-          // });
-          // // Create a blob from the video data
-          // const videoBlob = new Blob([downloadResponse.data], { type: 'video/mp4' });
-          // const downloadUrl = window.URL.createObjectURL(videoBlob);
-          // const link = document.createElement('a');
-          // link.href = signedUrl;
-          // link.download = `capsAI-video-${Date.now()}.mp4`;
-          // document.body.appendChild(link);
-
-          // link.click();
-
-          // document.body.removeChild(link);
-
-          // toast.success('Video download started!');
-
-          // // Create and trigger download
-          // const element = document.createElement("a");
-          // element.href = downloadUrl;
-          // element.download = `caps-video-${Date.now()}.mp4`;
-          // document.body.appendChild(element);
-          // element.click();
-          // document.body.removeChild(element);
-
-          // Clean up the object URL
-          // setTimeout(() => {
-          //   window.URL.revokeObjectURL(downloadUrl);
-          // }, 1000);
 
         } catch (downloadError) {
           console.error("Error downloading video:", downloadError);
@@ -599,155 +594,7 @@ const Editor = ({
     }
   }, [currentTime, captionSounds, lastPlayedTimestamp]);
 
-  const handleExportClick = async (saveCond) => {
-    // console.log("clicked");
-    if (!user) {
-      const provider = new GoogleAuthProvider();
-      try {
-        const result = await signInWithPopup(auth, provider);
-        user = result.user;
-        const additionalUserInfo = getAdditionalUserInfo(result);
-        userData = useUserData(user.uid);
-
-        if (additionalUserInfo.isNewUser) {
-          const userDoc = await setDoc(doc(db, "users", user.uid), {
-            name: user.displayName,
-            email: user.email,
-            username: user.email.split("@")[0],
-            image: user.photoURL,
-            usertype: "free",
-            videomins: 3,
-          });
-          sendWelcomeEmail(user.displayName, user.email);
-        }
-      } catch (error) {
-        console.error("Error   signing up with Google: ", error);
-        return;
-      }
-    }
-
-    if (textPosition == "Shuffled text") {
-      await downloadMp4FileFromUrl(inputVideo);
-    } else {
-      // setColor(selectedfontcolor)
-      setshowExportpopup(false);
-      setShowWelcome(true);
-      let save = saveCond;
-      // event.preventDefault();
-      const xPosition = "45.6";
-      const font = selectedStyle;
-      // console.log("font", font);
-      const uid = user?.uid;
-      let userdata;
-      if (userData) {
-        userdata = userData;
-      }
-      // if (userData.videomins <= 0) {
-      //   router.push("/");
-      //   return;
-      // }
-
-      let srtUrl = srt;
-      // Show a loading toast
-      const loadingToastId = toast.custom(<CustomToast />, {
-        duration: Infinity,
-      });
-      try {
-        // Convert captions into the new backend format:
-        // [{ id, start, end, text, words: [{ word, start, end, probability }] }]
-        const captionsToSend = captions.map((caption, idx) => {
-          const id = caption.id ?? idx + 1;
-          const start = Number(
-            caption.start ?? caption.startSeconds ?? caption.startTime ?? caption.timeStart
-          );
-          const end = Number(
-            caption.end ?? caption.endSeconds ?? caption.endTime ?? caption.timeEnd
-          );
-
-          const parsedStart = isFinite(start) ? start : parseSrtTimeToSeconds(caption.startTime ?? caption.timeStart);
-          const parsedEnd = isFinite(end) ? end : parseSrtTimeToSeconds(caption.endTime ?? caption.timeEnd);
-
-          const text = (caption.text ?? caption.value ?? caption.content ?? "").toString().trim();
-
-          let words = [];
-          if (Array.isArray(caption.words) && caption.words.length > 0) {
-            words = caption.words.map((w) => ({
-              word: (w.word ?? w.text ?? "").toString(),
-              start: Number(w.start ?? w.startSeconds ?? 0),
-              end: Number(w.end ?? w.endSeconds ?? 0),
-              probability: typeof w.probability === 'number' ? w.probability : (w.confidence ?? 1),
-            }));
-          }
-
-          return {
-            id,
-            start: parsedStart || 0,
-            end: parsedEnd || parsedStart + 1 || 1,
-            text,
-            words,
-          };
-        });
-
-        const response = await axios.post(
-          // `${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style-remotion`,
-          // "http://localhost:3000/api/change-style",
-          `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style-remotion`,
-          {
-            inputVideo: videourl,
-            Fontsize,
-            srtUrl,
-            font,
-            color: selectedfontcolor,
-            xPosition,
-            yPosition,
-            userdata,
-            uid,
-            save,
-            keyS3,
-            transcriptions: captionsToSend,
-            isOneword,
-            videoResolution,
-            soundEffects: captionSounds,
-          }
-        );
-
-        let vid = response.data.videoUrl;
-
-        // console.log(" setShowWelcome(true)", showWelcome);
-        let playvid = vid.replace(
-          "http://localhost:3000",
-          "https://capsaicoop.shop"
-        );
-        inputVideo = playvid;
-        await downloadMp4FileFromUrl(inputVideo);
-        toast.dismiss(loadingToastId);
-        toast.custom(<SuccessToast />);
-        setShowDone(true);
-        if (userdata.videomins <= 1) {
-          sendCreditsRefuleemail(userData.name, userData.email);
-        }
-        if (userdata.usertype === "premium") {
-          router.push("/workspace/projects");
-        }
-        // Ensure all users are redirected to projects page
-        if (userdata.usertype !== "premium") {
-          setTimeout(() => {
-            router.push("/workspace/projects");
-          }, 2000);
-        }
-      } catch (error) {
-        console.error("Error customizing subtitles: ", error);
-        setShowWelcome(false);
-        // const loadingToastId = toast.custom(<CustomToast />, {
-        //   id: loadingToastId,
-        // });
-        // alert("Failed to customize subtitles");
-      } finally {
-        setShowWelcome(false);
-        toast.dismiss(loadingToastId);
-      }
-    }
-  };
+  
 
   // const hadleUploadNewClick = async (event) => toast("Here is your toast.");
 
@@ -810,7 +657,7 @@ const Editor = ({
         window.URL.revokeObjectURL(downloadUrl);
       }, 1000);
 
-      console.log("Video download successful");
+      // console.log("Video download successful");
 
     } catch (error) {
       console.error("Download failed:", error);
@@ -995,7 +842,7 @@ const Editor = ({
     setAiemoji(true);
     const captionsToSend = captions;
     const response = await axios.post(
-      `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}aiemoji-sync`,
+      `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}/aiemoji-sync`,
       {
         transcriptions: captionsToSend,
       }

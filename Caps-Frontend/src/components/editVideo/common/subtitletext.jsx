@@ -135,7 +135,7 @@ const SubtitleText = ({
         zIndex: 10, // Ensure subtitles appear above video
         pointerEvents: isDragging ? "auto" : "auto",
       }}
-      className="border-4 border-green-600"
+      
       onMouseDown={handleStart}
       onTouchStart={handleStart}
     >
