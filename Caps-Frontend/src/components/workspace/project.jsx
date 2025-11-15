@@ -4,17 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 export const dynamic = 'force-dynamic';
 import { useTheme } from "../../context/ThemeContext";
-import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  getFirestore,
-  deleteDoc,
-  updateDoc,
-  serverTimestamp,
-} from "firebase/firestore";
-import { getAuth, signOut } from "firebase/auth";
+import { getAuth } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useAppContext } from '@/context/AppContext';
 import { app } from "../../utils/firebaseConfig";
@@ -24,15 +14,18 @@ import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import Skeleton from "@mui/material/Skeleton";
 import ProjectContainer from "./projectcontainer";
-const db = getFirestore(app);
 const auth = getAuth(app);
 import { usePathname } from "next/navigation";
 import ComingSoonPopup from "./commingsoonPopup";
+
 const HIDE_NAVBAR_ROUTES = [
   "/onboarding",
   "/onboarding/projects",
   "/onboarding/pricing",
 ];
+
+const API_BASE_URL = "http://34.131.197.30:8000/api";
+
 const Project = ({}) => {
   const { theme } = useTheme();
   const [showSkeleton, setShowSkeleton] = useState(true);
@@ -45,96 +38,109 @@ const Project = ({}) => {
   const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);
   const hideBar = HIDE_NAVBAR_ROUTES.includes(pathname);
 
+  // Get auth token from Firebase user
+  const getAuthToken = async () => {
+    if (user) {
+      try {
+        return await user.getIdToken();
+      } catch (error) {
+        console.error("Error getting auth token:", error);
+        return null;
+      }
+    }
+    return null;
+  };
+
   const hadleEditvideo = useCallback(async (videoId) => {
     try {
-      const user = auth.currentUser;
+      const token = await getAuthToken();
+      
+      if (!token) {
+        console.error("No authentication token available");
+        return;
+      }
 
-      if (user && videoId) {
-        console.log(
-          `Fetching video data for user: ${user.uid}, video ID: ${videoId}`
-        );
-        const videoDocRef = doc(db, "users", user.uid, "videos", videoId);
-
-        // Fetch the document
-        const docSnap = await getDoc(videoDocRef);
-        if (docSnap.exists()) {
-          const data = docSnap.data();
-          // console.log("Fetched video data:", data); // Debugging log
-
-          // Create the video data object
-          const videoData = {
-            inputFile: data.videoUrl,
-            inputFileExport: data.videoUrl, // Make sure this is set
-            transcription: data.transcriptions,
-            raw: data.transcriptions,
-            srt: data.srt,
-            lang: data.lang,
-            key: data.key,
-            isOneword: "true",
-            videoId: videoId,
-            textPosition: data.textPosition || "Bottom center" // Add default text position
-          };
-          
-          // Update both local state and global context
-          setVideoData(videoData);
-          setGlobalVideoData(videoData);
-          
-          // Use a small timeout to ensure state updates are processed
-          // before navigation
-          setTimeout(() => {
-            router.push("/edit-video");
-          }, 100);
-        } else {
-          console.log("No such document!");
-          setVideoData(null);
-          setGlobalVideoData(null);
+      // Fetch specific project details from API
+      const response = await fetch(`${API_BASE_URL}/projects/${videoId}`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'accept': 'application/json'
         }
+      });
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch project: ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      if (data.success && data.project) {
+        const project = data.project;
+        
+        // Create the video data object matching the expected format
+        const videoData = {
+          inputFile: project.rawVideoUrl,
+          inputFileExport: project.rawVideoUrl,
+          transcription: [], // You might need to fetch this separately or from another field
+          raw: [],
+          srt: "",
+          lang: "en", // Default or from project data if available
+          key: "",
+          isOneword: "true",
+          videoId: project.id,
+          textPosition: "Bottom center"
+        };
+        
+        // Update both local state and global context
+        setVideoData(videoData);
+        setGlobalVideoData(videoData);
+        
+        // Navigate to edit page
+        setTimeout(() => {
+          router.push("/edit-video");
+        }, 100);
+      } else {
+        console.log("Project not found!");
+        setVideoData(null);
+        setGlobalVideoData(null);
       }
     } catch (error) {
       console.error("Error fetching video:", error);
       // Optionally show an error message to the user
-      toast.error("Failed to load video. Please try again.");
     }
-  }, [router, setGlobalVideoData]);
+  }, [router, setGlobalVideoData, user]);
+
   const updateVideoName = async (videoId, newName) => {
     try {
-      if (!user || !videoId) {
-        throw new Error("User or video ID is missing");
+      const token = await getAuthToken();
+      
+      if (!token || !videoId) {
+        throw new Error("Authentication token or video ID is missing");
       }
 
-      const videoDocRef = doc(db, "users", user.uid, "videos", videoId);
+      // Update project name via API
+      const response = await fetch(`${API_BASE_URL}/projects/${videoId}`, {
+        method: 'PATCH',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          'accept': 'application/json'
+        },
+        body: JSON.stringify({
+          title: newName
+        })
+      });
 
-      // First check if the document and name field exist
-      const docSnap = await getDoc(videoDocRef);
-
-      if (!docSnap.exists()) {
-        throw new Error("Video document not found");
+      if (!response.ok) {
+        throw new Error(`Failed to update project name: ${response.status}`);
       }
 
-      const videoData = docSnap.data();
-
-      // Check if name field exists
-      if (!videoData.hasOwnProperty("name")) {
-        // Create name field if it doesn't exist
-        await updateDoc(videoDocRef, {
-          name: newName || `Video ${videoId.slice(0, 6)}`, // Default name if none provided
-          updatedAt: serverTimestamp(),
-        });
-        console.log("Name field created successfully");
-      } else {
-        // Update existing name
-        await updateDoc(videoDocRef, {
-          name: newName,
-          updatedAt: serverTimestamp(),
-        });
-        console.log("Name updated successfully");
-      }
-
-     // Update local state
+      // Update local state
       setVideos(prevVideos =>
         prevVideos.map(video =>
           video.id === videoId
-            ? { ...video, name: newName || `Video ${videoId.slice(0, 6)}` }
+            ? { ...video, name: newName }
             : video
         )
       );
@@ -145,17 +151,33 @@ const Project = ({}) => {
       return false;
     }
   };
+
   const deleteVideo = useCallback(
     async (videoId) => {
       try {
-        if (user) {
-          const userRef = doc(db, "users", user.uid);
-          const videoDocRef = doc(userRef, "videos", videoId);
-          await deleteDoc(videoDocRef);
-          setVideos((prevVideos) =>
-            prevVideos.filter((video) => video.id !== videoId)
-          );
+        const token = await getAuthToken();
+        
+        if (!token) {
+          throw new Error("No authentication token available");
         }
+
+        // Delete project via API
+        const response = await fetch(`${API_BASE_URL}/projects/${videoId}`, {
+          method: 'DELETE',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'accept': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to delete project: ${response.status}`);
+        }
+
+        // Update local state
+        setVideos((prevVideos) =>
+          prevVideos.filter((video) => video.id !== videoId)
+        );
       } catch (error) {
         console.error("Error deleting video: ", error);
       }
@@ -164,20 +186,57 @@ const Project = ({}) => {
   );
 
   useEffect(() => {
+    console.log("useEffect called ......")
     const fetchVideos = async () => {
+      console.log("Fetching videos for user:", user ? user.uid : "No user");
       try {
-        if (user) {
-          const userRef = doc(db, "users", user.uid);
-          const videosCollectionRef = collection(userRef, "videos");
-          const videosSnapshot = await getDocs(videosCollectionRef);
-          const videosList = videosSnapshot.docs.map((doc) => ({
-            id: doc.id,
-            ...doc.data(),
+        const token = await getAuthToken();
+        
+        if (!token) {
+          console.error("No authentication token available");
+          setShowSkeleton(false);
+          return;
+        }
+
+        // Fetch projects from new API
+        const response = await fetch(`${API_BASE_URL}/projects?limit=50`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'accept': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to fetch projects: ${response.status}`);
+        }
+
+        const data = await response.json();
+        
+        if (data.success && data.projects) {
+          // Transform API response to match existing video structure
+          const videosList = data.projects.map((project) => ({
+            id: project.id,
+            videoUrl: project.rawVideoUrl,
+            name: project.title || project.originalFilename || "Untitled",
+            createdAt: {
+              seconds: Math.floor(new Date(project.createdAt).getTime() / 1000),
+              nanoseconds: 0
+            },
+            duration: project.duration,
+            status: project.status,
+            width: project.width,
+            height: project.height,
+            fps: project.fps
           }));
+
+          // Sort by creation date (newest first)
           const sortedVideosList = videosList.sort(
-            (a, b) => b.createdAt.toDate() - a.createdAt.toDate()
+            (a, b) => b.createdAt.seconds - a.createdAt.seconds
           );
+          
           setVideos(sortedVideosList);
+          console.log("Videos fetched: ", sortedVideosList);
         }
       } catch (error) {
         console.error("Error fetching videos: ", error);
@@ -297,6 +356,7 @@ const Project = ({}) => {
       </div>
     </div>
   );
+  
   const renderVideoGrid = () => (
     <div className="w-full space-y-8">
       <div>
@@ -316,6 +376,7 @@ const Project = ({}) => {
       </div>
     </div>
   );
+  
   const renderSmartclips = () => {
     <div className="w-full space-y-8">
       <div>
@@ -326,6 +387,7 @@ const Project = ({}) => {
       </div>
     </div>;
   };
+  
   const renderVideos = (videoList) =>
     videoList.map((video, index) => (
       <ProjectContainer
@@ -341,6 +403,7 @@ const Project = ({}) => {
         videoName={video.name || "video"}
       />
     ));
+    
   const renderSkeletons = (count) =>
     [...Array(count)].map((_, index) => (
       <div key={index} className="w-[165px] h-[169px]">
@@ -377,6 +440,7 @@ const Project = ({}) => {
       </div>
     </>
   );
+  
   return (
     <>
       {showcommingsoonPopup && (
@@ -451,6 +515,7 @@ const Project = ({}) => {
 };
 
 export default Project;
+
 function formatDate(timestamp) {
   const date = new Date(
     timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000
