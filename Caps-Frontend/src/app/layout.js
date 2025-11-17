@@ -3,7 +3,7 @@ import Script from 'next/script';
 import "./globals.css";
 
 // Import your fonts and the new Providers component
-import { bangers, blackHanSans, voyage, futura } from '../lib/fonts';
+import { bangers, blackHanSans, voyage, futura, schibstedGrotesk, bangersGoogle, shojumaru } from '../lib/fonts';
 import { Providers } from './providers';
 import { ThemeProvider } from '../context/ThemeContext'; // Your main theme provider
 
@@ -45,7 +45,7 @@ export default function RootLayout({ children }) {
       </head>
       
       <body
-        className={`${inter.className} min-h-screen ${bangers.variable} ${blackHanSans.variable} ${voyage.variable} ${futura.variable}`}
+        className={`${inter.className} min-h-screen ${bangers.variable} ${blackHanSans.variable} ${voyage.variable} ${futura.variable} ${schibstedGrotesk.variable} ${bangersGoogle.variable} ${shojumaru.variable}`}
       >
         <ThemeProvider>
             {/* Wrap the application with your new client-side provider component */}

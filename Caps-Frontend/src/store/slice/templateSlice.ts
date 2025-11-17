@@ -112,7 +112,7 @@ const templateSlice = (set: any, get: any) => ({
         color: "#FFFFFF",
         textShadow:
           "0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 4px 20px rgba(0, 0, 0, 0.40), 0px 4px 30px rgba(0, 0, 0, 0.40), 0px 7px 20px rgba(0, 0, 0, 0.46)",
-        fontFamily: "Schibsted Grotesk",
+        fontFamily: "var(--font-schibsted-grotesk), 'Schibsted Grotesk', sans-serif",
         fontSize: "24px", // Updated font size
         fontStyle: "normal",
         fontWeight: "700",
@@ -168,7 +168,7 @@ const templateSlice = (set: any, get: any) => ({
         color: "#FFE23B",
         textShadow:
           "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Bangers",
+        fontFamily: "var(--font-bangers-google), Bangers, sans-serif",
         fontSize: "24px",
         fontStyle: "normal",
         fontWeight: "400",
@@ -180,7 +180,7 @@ const templateSlice = (set: any, get: any) => ({
       tempNo: 11,
       style: {
         color: "#ebff05",
-        fontFamily: "Shojumaru",
+        fontFamily: "var(--font-shojumaru), Shojumaru, sans-serif",
         fontSize: "24px",
         fontStyle: "normal",
         textShadow:

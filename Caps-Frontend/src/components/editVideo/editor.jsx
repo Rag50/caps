@@ -174,6 +174,7 @@ const Editor = ({
 
   let { user, videoData } = useAppContext();
   // Safe accessor for projectId stored in global videoData (set by UploadSimple)
+  // console.log("videoData in editor:", videoData);
   const projectId = videoData?.projectId ?? videoData?.projectID ?? null;
   //const { setHandleExportFunction } = useContext(ExportContext);
 
