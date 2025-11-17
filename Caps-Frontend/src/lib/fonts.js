@@ -1,6 +1,31 @@
 import localFont from 'next/font/local'
+import { Schibsted_Grotesk, Bangers as BangersGoogle, Shojumaru } from 'next/font/google'
 
-// Configure the Bangers font
+// Configure the Schibsted Grotesk font from Google Fonts
+export const schibstedGrotesk = Schibsted_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  display: 'swap',
+  variable: '--font-schibsted-grotesk',
+})
+
+// Configure the Bangers font from Google Fonts
+export const bangersGoogle = BangersGoogle({
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+  variable: '--font-bangers-google',
+})
+
+// Configure the Shojumaru font from Google Fonts
+export const shojumaru = Shojumaru({
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+  variable: '--font-shojumaru',
+})
+
+// Configure the Bangers font (local)
 export const bangers = localFont({
   src: '../fonts/Bangers.ttf',
   display: 'swap',

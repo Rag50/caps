@@ -21,6 +21,7 @@ const SubtitleText = ({
   const [startX, setStartX] = useState(0);
   const [offsetY, setOffsetY] = useState(0);
   const [initialFontSize, setInitialFontSize] = useState(fontsize);
+  const [resizeHandle, setResizeHandle] = useState(null);
   const textRef = useRef(null);
   const contentRef = useRef(null);
   const [highlightIndex, setHighlightIndex] = useState(0);
@@ -59,8 +60,10 @@ const SubtitleText = ({
     setStartX(clientX);
     setStartY(clientY);
     setInitialFontSize(fontsize);
+    setResizeHandle(handle);
 
     e.preventDefault();
+    e.stopPropagation(); // Prevent dragging while resizing
   };
 
   const handleMove = (e) => {
@@ -79,16 +82,54 @@ const SubtitleText = ({
     }
 
     if (isResizing) {
+      // Calculate distance from the starting point
       const deltaX = clientX - startX;
       const deltaY = clientY - startY;
-      const diagonal = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-      const direction = deltaY > 0 ? 1 : -1;
       
-      // Calculate new font size based on diagonal movement
-      // Adjust the division factor (20) to control resize sensitivity
-      const newFontSize = Math.max(12, initialFontSize + (diagonal * direction) /10);
-      // console.log(newFontSize);
-      setFontsize(Math.min(newFontSize, 72)); // Set maximum font size to 72px
+      // Calculate diagonal distance (moving away = positive, moving towards = negative)
+      let distance = 0;
+      
+      if (resizeHandle?.type === "corner") {
+        // For corners, calculate based on the direction of the corner
+        const xDirection = resizeHandle.x; // -1 for left, 1 for right
+        const yDirection = resizeHandle.y; // -1 for top, 1 for bottom
+        
+        // Moving in the same direction as corner = increase (positive)
+        // Moving opposite = decrease (negative)
+        distance = (deltaX * xDirection + deltaY * yDirection) / Math.sqrt(2);
+      } else {
+        // For side handles, use horizontal distance
+        distance = Math.abs(deltaX);
+        // Determine if moving away or towards based on which side
+        if (resizeHandle?.position?.includes("left")) {
+          distance = -deltaX; // Moving left (away) = positive
+        } else {
+          distance = deltaX; // Moving right (away) = positive
+        }
+      }
+      
+      // Moving away = increase size, moving towards = decrease size
+      const fontSizeChange = distance / 5;
+      const newFontSize = initialFontSize + fontSizeChange;
+      
+      // Constrain between 12px and 72px with smooth clamping
+      const clampedFontSize = Math.max(12, Math.min(newFontSize, 72));
+      
+      setFontsize(clampedFontSize);
+      
+      // After resizing, ensure subtitle stays within video bounds
+      // Use requestAnimationFrame to wait for DOM update
+      requestAnimationFrame(() => {
+        if (textRef.current) {
+          const currentHeight = textRef.current.offsetHeight;
+          const maxY = videoHeight - currentHeight;
+          
+          // If current position would put subtitle outside bounds, adjust it
+          if (position > maxY) {
+            setPosition(Math.max(0, maxY));
+          }
+        }
+      });
     }
 
     e.preventDefault();
@@ -97,6 +138,7 @@ const SubtitleText = ({
   const handleEnd = () => {
     setIsDragging(false);
     setIsResizing(false);
+    setResizeHandle(null);
   };
 
   useEffect(() => {
@@ -132,10 +174,10 @@ const SubtitleText = ({
         userSelect: "none",
         touchAction: "none",
         lineHeight: "1.2",
-        zIndex: 10, // Ensure subtitles appear above video
-        pointerEvents: isDragging ? "auto" : "auto",
+        zIndex: 10,
+        pointerEvents: "auto",
       }}
-      
+      // className={"border-4 border-green-500"}
       onMouseDown={handleStart}
       onTouchStart={handleStart}
     >
@@ -176,11 +218,12 @@ const SubtitleText = ({
         ].map((corner) => (
           <div
             key={corner.position}
-            className={`resize-handle absolute w-4 h-4 bg-white  border border-[#C5C7CD] rounded-full 
-                opacity-0 group-hover:opacity-100 cursor-nwse-resize hover:border-[#8781FF]
+            className={`resize-handle absolute w-4 h-4 bg-white border-2 rounded-full 
+                opacity-0 group-hover:opacity-100 cursor-ns-resize transition-all
+                hover:bg-blue-500 hover:border-blue-600 hover:scale-125
                 ${corner.position.includes("top") ? "-top-2" : "-bottom-2"} 
                 ${corner.position.includes("left") ? "-left-1" : "-right-1"}
-                group/handle`}
+                ${isResizing ? 'opacity-100 bg-blue-500 border-blue-600 scale-125' : 'border-[#C5C7CD]'}`}
             onMouseDown={(e) => handleResizeStart(e, corner)}
             onTouchStart={(e) => handleResizeStart(e, corner)}
           />
@@ -193,8 +236,9 @@ const SubtitleText = ({
           <div
             key={`bar-${index}`}
             className={`absolute top-1/2 ${side.position} -translate-y-1/2 h-6 w-1 
-                bg-white border border-[#C5C7CD] rounded-full opacity-0 group-hover:opacity-100 
-                transition-opacity cursor-ew-resize`}
+                bg-white border rounded-full opacity-0 group-hover:opacity-100 
+                transition-all cursor-ns-resize hover:bg-blue-500 hover:border-blue-600 hover:w-1.5
+                ${isResizing ? 'opacity-100 bg-blue-500 border-blue-600 w-1.5' : 'border-[#C5C7CD]'}`}
             onMouseDown={(e) => handleResizeStart(e, side)}
             onTouchStart={(e) => handleResizeStart(e, side)}
           />
