@@ -4,6 +4,7 @@ import PropTypes from "prop-types";
 import useTimelineControls from "../../hooks/useTimelineControls";
 import { useFrames } from "./FrameContext";
 import { buildSegments, measureTextWidth } from "./segmentUtils";
+import { uploadProjectThumbnail } from "../../utils/projectThumbnail";
 
 function FramePreviews({
   videoSrc,
@@ -13,6 +14,7 @@ function FramePreviews({
   setCurrentTime,
   raw,
   centerFrameIndex,
+  projectId,
 }) {
 
   // console.log("FramePreviews props:", {
@@ -179,9 +181,30 @@ function FramePreviews({
       extractFramesWithSubtitles(videoSrc, segments).then((data) => {
         setFrames(data);
         setIsLoading(false);
+        
+        console.log("[FramePreviews] Frames extracted:", data?.length, "frames");
+        console.log("[FramePreviews] ProjectId:", projectId);
+        
+        // Upload thumbnail when frames are generated
+        if (projectId && data && data.length > 0) {
+          console.log("[FramePreviews] Starting thumbnail upload...");
+          uploadProjectThumbnail(projectId, data)
+            .then((thumbnailUrl) => {
+              console.log("[FramePreviews] ✅ Thumbnail uploaded successfully:", thumbnailUrl);
+            })
+            .catch((error) => {
+              console.error("[FramePreviews] ❌ Failed to upload thumbnail:", error);
+            });
+        } else {
+          console.warn("[FramePreviews] ⚠️ Skipping thumbnail upload:", {
+            hasProjectId: !!projectId,
+            hasData: !!data,
+            dataLength: data?.length
+          });
+        }
       });
     }
-  }, [videoSrc, duration, pixelsPerSecond, raw?.length]);
+  }, [videoSrc, duration, pixelsPerSecond, raw?.length, projectId]);
 
   // total width derived from last segment left+width (segments use integer px)
   const totalWidth = segments.length > 0 ? Math.max(duration * pixelsPerSecond, segments[segments.length - 1].left + segments[segments.length - 1].width) : 1000;

@@ -13,6 +13,7 @@ const Timeline = ({
   isPlaying,
   raw,
   transcriptions,
+  projectId,
 }) => {
 
   // console.log("Timeline props:", {
@@ -149,6 +150,7 @@ const Timeline = ({
             setCurrentTime={setCurrentTime}
             raw={raw}
             centerFrameIndex={centerFrameIndex}
+            projectId={projectId}
           />
         </div>
 

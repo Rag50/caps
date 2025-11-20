@@ -41,8 +41,9 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
 } from "firebase/auth";
-import { getFirestore, doc, setDoc } from "firebase/firestore";
+import { getFirestore, doc, setDoc, updateDoc } from "firebase/firestore";
 import { useVideoState } from "../../hooks/useVideoState";
+import { uploadProjectThumbnail } from "../../utils/projectThumbnail";
 
 import Slider from "@mui/material/Slider";
 import { secondsToPixels } from "../../utils/time";
@@ -153,6 +154,10 @@ const Editor = ({
 
   const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
   // console.log("Base URL is : ", baseUrl);
+  
+  // Access frames from FrameContext (with safety check)
+  const framesContext = useFrames();
+  const frames = framesContext?.frames || [];
 
   const [captions, setCaptions] = useState(raw || []);
   const [currentCaption, setCurrentCaption] = useState(0);
@@ -364,7 +369,7 @@ const Editor = ({
     } else {
       setShowWelcome(true);
       const xPosition = "45.6";
-      const font = selectedStyle;
+      const fontFamily = selectedStyle?.fontFamily || "Montserrat";
       const uid = user?.uid;
       let userdata;
       if (userData) {
@@ -424,17 +429,6 @@ const Editor = ({
         // Backend expects a JSON string here
         formData.append("subtitles", JSON.stringify(captionsToSend));
 
-        // Combine all your visual styling into one object
-        const stylePayload = {
-          fontFamily: font,
-          fontSize: Fontsize,
-          color: selectedfontcolor,
-          xPosition,
-          yPosition,
-          isOneWord: isOneword,
-          videoResolution,
-          soundEffects: captionSounds,
-        };
         // Map numeric style index (styletempno) to backend preset names
         const presetNameMap = {
           1: "bam",
@@ -454,9 +448,37 @@ const Editor = ({
         // styletempno is stored as a 1-based tempNo (set in handleFontClick)
         const selectedTempNo = typeof styletempno === "number" ? styletempno : null;
         const presetName = (selectedTempNo && presetNameMap[selectedTempNo]) || "minimal-white";
+        
+        // Build style object according to SubtitleStyle schema from styleguides.md
+        const styleOverrides = {
+          // Core Layout & Colors
+          primaryColor: selectedfontcolor,
+          // position: yPosition <= 33 ? 'top' : yPosition >= 67 ? 'bottom' : 'center',
+          
+          // Typography
+        
+          fontSize: Fontsize,
+          fontWeight: selectedStyle?.fontWeight,
+          fontStyle: selectedStyle?.fontStyle,
+          textTransform: selectedStyle?.textTransform,
+          letterSpacing: selectedStyle?.letterSpacing,
+          lineHeight: selectedStyle?.lineHeight,
+          
+          // Effects & Shadows
+          textShadow: selectedStyle?.textShadow,
+          backgroundColor: selectedStyle?.backgroundColor,
+        };
+
+        // Remove undefined values to keep payload clean
+        Object.keys(styleOverrides).forEach(key => {
+          if (styleOverrides[key] === undefined) {
+            delete styleOverrides[key];
+          }
+        });
+
         formData.append("stylePreset", presetName);
         formData.append("projectId", projectId);
-        // formData.append("style", JSON.stringify(stylePayload));
+        formData.append("style", JSON.stringify(styleOverrides));
 
         const response = await axios.post(
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
@@ -511,6 +533,8 @@ const Editor = ({
           const signedUrl = downloadVideoResponse.data.signed_url;
           // console.log("Signed URL received for download:", signedUrl);
           downloadVideo(signedUrl);
+          
+          // Thumbnail is already uploaded when frames are generated in FramePreviews
 
 
         } catch (downloadError) {
@@ -1546,6 +1570,7 @@ const Editor = ({
                       isPlaying={isPlaying}
                       raw={captions}
                       transcriptions={transcriptions ?? captions}
+                      projectId={projectId}
                     />
                   </FrameProvider>
                 </div>

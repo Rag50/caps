@@ -24,7 +24,7 @@ const HIDE_NAVBAR_ROUTES = [
   "/onboarding/pricing",
 ];
 
-const API_BASE_URL = "http://34.131.197.30:8000/api";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 const Project = ({}) => {
   const { theme } = useTheme();
@@ -61,7 +61,7 @@ const Project = ({}) => {
       }
 
       // Fetch specific project details from API
-      const response = await fetch(`${API_BASE_URL}/projects/${videoId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/projects/${videoId}`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -199,12 +199,12 @@ const Project = ({}) => {
         }
 
         // Fetch projects from new API
-        const response = await fetch(`${API_BASE_URL}/projects?limit=50`, {
+        const response = await fetch(`${API_BASE_URL}/api/projects?limit=50`, {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${token}`,
             'accept': 'application/json'
-          }
+          } 
         });
 
         if (!response.ok) {
@@ -393,6 +393,7 @@ const Project = ({}) => {
       <ProjectContainer
         key={video.id}
         videoUrl={video.videoUrl}
+        thumbnailUrl={'./capsailogo.png'}
         createdAt={formatDate(video.createdAt)}
         projectid={video.id}
         hadleEditvideo={hadleEditvideo}

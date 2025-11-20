@@ -1,5 +1,5 @@
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import doticon from "../../assets/icon/dots.png";
 import editicon from "../../assets/icon/edit1.png";
 import exporticon from "../../assets/icon/exporticon.png";
@@ -9,6 +9,7 @@ import { useTheme } from "next-themes";
 const Project = ({
   projectid,
   videoUrl,
+  thumbnailUrl,
   createdAt,
   deleteVideo,
   hadleEditvideo,
@@ -36,10 +37,20 @@ const Project = ({
   return (
     <div className="">
       <div className="">
-        <video className="w-[165px] h-[136px] object-cover rounded-lg">
-          <source src={videoUrl} type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+        {thumbnailUrl ? (
+          <Image 
+            src={thumbnailUrl} 
+            alt={`Video ${videoindex + 1} thumbnail`}
+            width={165}
+            height={136}
+            className="w-[165px] h-[136px] object-cover rounded-lg"
+          />
+        ) : (
+          <video className="w-[165px] h-[136px] object-cover rounded-lg">
+            <source src={videoUrl} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        )}
       </div>
 
       <div className="flex  mt-[8px]  flex-col ">
