@@ -215,6 +215,7 @@ const Project = ({ }) => {
         }
 
         const data = await response.json();
+        console.log("data is : " , data);
 
         if (data.success && data.projects) {
           // Transform API response to match existing video structure
@@ -230,7 +231,9 @@ const Project = ({ }) => {
             status: project.status,
             width: project.width,
             height: project.height,
-            fps: project.fps
+            fps: project.fps,
+            outputVideoUrl: project.outputVideoUrl,
+
           }));
 
           // Sort by creation date (newest first)
@@ -239,7 +242,7 @@ const Project = ({ }) => {
           );
 
           setVideos(sortedVideosList);
-          console.log("Videos fetched: ", sortedVideosList);
+          // console.log("Videos fetched: ", sortedVideosList);
         }
       } catch (error) {
         console.error("Error fetching videos: ", error);
@@ -410,21 +413,24 @@ const Project = ({ }) => {
   };
 
   const renderVideos = (videoList) =>
-    videoList.map((video, index) => (
-      <ProjectContainer
-        key={video.id}
-        videoUrl={video.videoUrl}
-        thumbnailUrl={'./capsailogo.png'}
-        createdAt={formatDate(video.createdAt)}
-        projectid={video.id}
-        hadleEditvideo={hadleEditvideo}
-        deleteVideo={() => deleteVideo(video.id)}
-        videoindex={index}
-        downloadVideo={() => downloadVideo(video.id)}
-        updateVideoName={updateVideoName}
-        videoName={video.name || "video"}
-      />
-    ));
+    videoList.map((video, index) => {     
+      return (
+        <ProjectContainer
+          key={video.id}
+          videoUrl={video.videoUrl}
+          thumbnailUrl={'./capsailogo.png'}
+          createdAt={formatDate(video.createdAt)}
+          projectid={video.id}
+          hadleEditvideo={hadleEditvideo}
+          deleteVideo={() => deleteVideo(video.id)}
+          videoindex={index}
+          downloadVideo={() => downloadVideo(video.id)}
+          updateVideoName={updateVideoName}
+          outputVideoUrl={video.outputVideoUrl}
+          videoName={video.name || "video"}
+        />
+      );
+    });                                
 
   const renderSkeletons = (count) =>
     [...Array(count)].map((_, index) => (
@@ -473,7 +479,7 @@ const Project = ({ }) => {
           />
         </div>
       )}
-      {showGeneratePopup && (
+      {!showGeneratePopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div className="fixed inset-0 bg-black bg-opacity-50"></div>
           <div ref={generatePopupRef} className="relative z-50">
