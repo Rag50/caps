@@ -2,9 +2,15 @@ import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import doticon from "../../assets/icon/dots.png";
 import editicon from "../../assets/icon/edit1.png";
+import download from "../../assets/icon/Download.png";
+import downloaddark from "../../assets/icon/Download--Streamline-Lucide (2).png";
 import exporticon from "../../assets/icon/exporticon.png";
 import deleteicon from "../../assets/icon/deleteIcon.png";
 import Link from "next/link";
+import {getAuth} from "firebase/auth";
+import { app } from "../../utils/firebaseConfig";
+import axios from "axios";
+import { toast } from "react-hot-toast";
 import { useTheme } from "next-themes";
 
 const ProjectContainer = ({
@@ -16,22 +22,26 @@ const ProjectContainer = ({
   deleteVideo,
   hadleEditvideo,
   downloadVideo,
+  outputVideoUrl,
   videoindex,
   updateVideoName,
 }) => {
 
-  console.log("thumbnail url is : " , thumbnailUrl);
+  // console.log("thumbnail url is : ", thumbnailUrl);
   const [isOpen, setIsOpen] = useState(false);
   const { theme } = useTheme();
   const [Rename, setRename] = useState(false);
   const [newName, setNewName] = useState(videoName);
   // console.log("date", createdAt);
+  const auth = getAuth(app);
+  // console.log("outPutvideo url received as prop is : ", outputVideoUrl);
 
   const dropdownRef = useRef(null);
   // console.log("date", createdAt);const dropdownRef = useRef(null);
   // console.log("date", createdAt);
   const toggleDropdown = () => setIsOpen(!isOpen);
-
+  // console.log("download is : ", download);
+  const downloadicon = theme === "dark" ? download : downloaddark;
   // const handleDelete = () => {
   //   deleteVideo();
   // };
@@ -46,7 +56,71 @@ const ProjectContainer = ({
       }
     }
   };
-   
+
+
+  const getsignedUrl = async (gcsUrl) => {
+    const token = await auth.currentUser?.getIdToken?.();
+    console.log("token is : ", token);
+
+    try {
+      const downloadVideoResponse = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
+        params: {
+          video_url: gcsUrl // Using the properly formatted GCS URL
+        },
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+
+      });
+      const signedUrl = downloadVideoResponse.data.signed_url;
+      return signedUrl;
+
+    } catch (downloaderror) {
+      console.error('Error downloading video:', downloaderror);
+      throw downloaderror;
+    }
+
+
+  }
+
+  const handledownloadVideo = async (outputVideoUrl) => {
+    // "outputVideoUrl": "gs://subtitlegen-output/rendered-1763667079532.mp4",
+    // extract the filename from the gcs url
+    const filename = outputVideoUrl.split('/').pop();
+    const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${filename}`;
+
+    const signedUrl = await getsignedUrl(gcsUrl);
+
+    try {
+      // Use axios instead of fetch to handle the download
+      const response = await axios({
+        url: signedUrl,
+        method: 'GET',
+        responseType: 'blob',
+        withCredentials: false // Disable sending credentials to avoid CORS preflight
+      });
+
+      // Create blob from response
+      const blob = new Blob([response.data], { type: 'video/mp4' });
+
+      // Create download link
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `capsAI-video-${Date.now()}.mp4`);
+
+      // Append to document, click, and cleanup
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      toast.success('Video download started!');
+    } catch (error) {
+      console.error('Error downloading video:', error);
+      toast.error('Failed to download video. Please try again.');
+    }
+  };
+
+
 
   // 🔽 Close dropdown on click outside
   useEffect(() => {
@@ -113,7 +187,7 @@ const ProjectContainer = ({
             Your browser does not support the video tag.
           </video>
         )}
-        <div className="flex absolute inset-0 justify-center items-center opacity-0 group-hover:opacity-100">
+        {/* <div className="flex absolute inset-0 justify-center items-center opacity-0 group-hover:opacity-100">
           <button
             className="p-4 bg-white rounded-full"
             onClick={(e) => {
@@ -131,13 +205,13 @@ const ProjectContainer = ({
               height={24}
             />
           </button>
-        </div>
+        </div> */}
       </div>
 
       <div className="flex mt-[8px] flex-col">
         <div className="flex flex-row justify-between items-center">
           <div className="text-gray-800 dark:text-white text-[14px]">
-            {videoName} 
+            {videoName}
           </div>
           <div className="inline-block relative text-left" ref={dropdownRef}>
             <button
@@ -145,13 +219,13 @@ const ProjectContainer = ({
               className="rounded-full hover:bg-gray-200 focus:outline-none"
               style={theme === "dark" ? { filter: "invert(1)" } : {}}
             >
-              <Image src={doticon} alt="dot icon" className="" />
+              <Image src={doticon} alt="dot icon" className="dark:text-white" />
             </button>
 
             {isOpen && (
               <div className="absolute right-4 mt-3 w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
                 <div className="p-[10px] flex flex-col gap-[6px]">
-                  <button
+                  {/* <button
                     onClick={() => setRename(!Rename)}
                     className="flex items-center p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                   >
@@ -161,6 +235,18 @@ const ProjectContainer = ({
                       className="ml-1 mr-2 h-[18px] w-[18px] "
                     />
                     Rename
+                  </button>
+                  <div className="border-t border-gray-200" /> */}
+                  <button
+                    onClick={() => handledownloadVideo(outputVideoUrl)}
+                    className="flex items-center p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
+                  >
+                    <Image
+                      src={downloadicon}
+                      alt="dot icon"
+                      className="ml-1 mr-2 h-[18px] w-[18px] "
+                    />
+                    Download
                   </button>
                   <div className="border-t border-gray-200" />
                   <button
