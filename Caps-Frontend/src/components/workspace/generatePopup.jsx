@@ -2,7 +2,7 @@
 
 const GeneratePopup = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+    <div className="min-h-screen flex items-center justify-center  p-4">
       {/* Card Container */}
       <div className="bg-white w-full max-w-md rounded-[32px] shadow-2xl overflow-hidden flex flex-col">
         
@@ -16,7 +16,7 @@ const GeneratePopup = () => {
           />
           {/* Fallback text if no image is present */}
           <div className="absolute inset-0 flex items-center justify-center">
-             <span className="text-white/20 text-4xl font-bold rotate-[-10deg]">Illustration Area</span>
+             <span className="text-white/20 text-4xl font-bold rotate-[-10deg]"></span>
           </div>
         </div>
 

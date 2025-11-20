@@ -154,7 +154,7 @@ const Editor = ({
 
   const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
   // console.log("Base URL is : ", baseUrl);
-  
+
   // Access frames from FrameContext (with safety check)
   const framesContext = useFrames();
   const frames = framesContext?.frames || [];
@@ -361,6 +361,10 @@ const Editor = ({
     }
   };
 
+  useEffect(() => {
+    console.log("y postion adn x postino is : ", yPosition, position);
+  }, [yPosition]);
+
   // Function to handle the actual export with save
   const handleExportWithSave = async () => {
     if (textPosition == "Shuffled text") {
@@ -375,6 +379,8 @@ const Editor = ({
       if (userData) {
         userdata = userData;
       }
+
+      console.log("userData in export:", userdata);
 
       let srtUrl = srt;
       // Show a loading toast
@@ -448,22 +454,22 @@ const Editor = ({
         // styletempno is stored as a 1-based tempNo (set in handleFontClick)
         const selectedTempNo = typeof styletempno === "number" ? styletempno : null;
         const presetName = (selectedTempNo && presetNameMap[selectedTempNo]) || "minimal-white";
-        
+
         // Build style object according to SubtitleStyle schema from styleguides.md
         const styleOverrides = {
           // Core Layout & Colors
           primaryColor: selectedfontcolor,
-          // position: yPosition <= 33 ? 'top' : yPosition >= 67 ? 'bottom' : 'center',
-          
+          position: yPosition <= 33 ? 'top' : yPosition >= 67 ? 'bottom' : 'center',
+
           // Typography
-        
+
           fontSize: Fontsize,
           fontWeight: selectedStyle?.fontWeight,
           fontStyle: selectedStyle?.fontStyle,
           textTransform: selectedStyle?.textTransform,
           letterSpacing: selectedStyle?.letterSpacing,
           lineHeight: selectedStyle?.lineHeight,
-          
+
           // Effects & Shadows
           textShadow: selectedStyle?.textShadow,
           backgroundColor: selectedStyle?.backgroundColor,
@@ -478,6 +484,17 @@ const Editor = ({
 
         formData.append("stylePreset", presetName);
         formData.append("projectId", projectId);
+        // usertype free or paid . 
+        // get usertype form the firebase and then pass free or paid here . 
+        const userType = userdata?.usertype;
+
+        if (userType === "premium") {
+          formData.append(
+            "watermarkConfig",
+            JSON.stringify({ type: userType }) // <-- THIS is valid JSON
+          );
+        }                                         
+
         formData.append("style", JSON.stringify(styleOverrides));
 
         const response = await axios.post(
@@ -533,7 +550,7 @@ const Editor = ({
           const signedUrl = downloadVideoResponse.data.signed_url;
           // console.log("Signed URL received for download:", signedUrl);
           downloadVideo(signedUrl);
-          
+
           // Thumbnail is already uploaded when frames are generated in FramePreviews
 
 
@@ -619,7 +636,7 @@ const Editor = ({
     }
   }, [currentTime, captionSounds, lastPlayedTimestamp]);
 
-  
+
 
   // const hadleUploadNewClick = async (event) => toast("Here is your toast.");
 
