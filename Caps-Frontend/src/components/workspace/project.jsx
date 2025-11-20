@@ -12,6 +12,7 @@ import serachIcon from "./icons/search-icon.svg";
 import filterIcons from "./icons/filter-icons.svg";
 import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
+import GeneratePopup from "./generatePopup";
 import Skeleton from "@mui/material/Skeleton";
 import ProjectContainer from "./projectcontainer";
 const auth = getAuth(app);
@@ -26,9 +27,11 @@ const HIDE_NAVBAR_ROUTES = [
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-const Project = ({}) => {
+const Project = ({ }) => {
   const { theme } = useTheme();
   const [showSkeleton, setShowSkeleton] = useState(true);
+  const [showGeneratePopup, setShowGeneratePopup] = useState(true);
+  const [projectStatus, setProjectStatus] = useState(null);
   const [videos, setVideos] = useState([]);
   const [videoData, setVideoData] = useState(null);
   const user = auth.currentUser;
@@ -54,7 +57,7 @@ const Project = ({}) => {
   const hadleEditvideo = useCallback(async (videoId) => {
     try {
       const token = await getAuthToken();
-      
+
       if (!token) {
         console.error("No authentication token available");
         return;
@@ -74,10 +77,10 @@ const Project = ({}) => {
       }
 
       const data = await response.json();
-      
+
       if (data.success && data.project) {
         const project = data.project;
-        
+
         // Create the video data object matching the expected format
         const videoData = {
           inputFile: project.rawVideoUrl,
@@ -91,11 +94,11 @@ const Project = ({}) => {
           videoId: project.id,
           textPosition: "Bottom center"
         };
-        
+
         // Update both local state and global context
         setVideoData(videoData);
         setGlobalVideoData(videoData);
-        
+
         // Navigate to edit page
         setTimeout(() => {
           router.push("/edit-video");
@@ -114,7 +117,7 @@ const Project = ({}) => {
   const updateVideoName = async (videoId, newName) => {
     try {
       const token = await getAuthToken();
-      
+
       if (!token || !videoId) {
         throw new Error("Authentication token or video ID is missing");
       }
@@ -156,7 +159,7 @@ const Project = ({}) => {
     async (videoId) => {
       try {
         const token = await getAuthToken();
-        
+
         if (!token) {
           throw new Error("No authentication token available");
         }
@@ -191,7 +194,7 @@ const Project = ({}) => {
       console.log("Fetching videos for user:", user ? user.uid : "No user");
       try {
         const token = await getAuthToken();
-        
+
         if (!token) {
           console.error("No authentication token available");
           setShowSkeleton(false);
@@ -204,7 +207,7 @@ const Project = ({}) => {
           headers: {
             'Authorization': `Bearer ${token}`,
             'accept': 'application/json'
-          } 
+          }
         });
 
         if (!response.ok) {
@@ -212,7 +215,7 @@ const Project = ({}) => {
         }
 
         const data = await response.json();
-        
+
         if (data.success && data.projects) {
           // Transform API response to match existing video structure
           const videosList = data.projects.map((project) => ({
@@ -234,7 +237,7 @@ const Project = ({}) => {
           const sortedVideosList = videosList.sort(
             (a, b) => b.createdAt.seconds - a.createdAt.seconds
           );
-          
+
           setVideos(sortedVideosList);
           console.log("Videos fetched: ", sortedVideosList);
         }
@@ -254,8 +257,9 @@ const Project = ({}) => {
 
   // Add useRef for popup container
   const popupRef = useRef(null);
+  const generatePopupRef = useRef(null);
 
-  // Add useEffect for click outside handler
+  // Add useEffect for click outside handler for coming soon popup
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (popupRef.current && !popupRef.current.contains(event.target)) {
@@ -272,6 +276,23 @@ const Project = ({}) => {
     };
   }, [showcommingsoonPopup]);
 
+  // Add useEffect for click outside handler for generate popup
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (generatePopupRef.current && !generatePopupRef.current.contains(event.target)) {
+        setShowGeneratePopup(false);
+      }
+    };
+
+    if (showGeneratePopup) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showGeneratePopup]);
+
   const renderSearchBar = () => (
     <div className="flex justify-between items-center min-w-[280px] w-full dark:bg-[#262729]">
       <div className="flex items-center justify-between w-full gap-2 sm:justify-between">
@@ -282,10 +303,10 @@ const Project = ({}) => {
             style={
               theme === "dark"
                 ? {
-                    border: "1px solid",
-                    borderImageSource:
-                      "linear-gradient(180deg, #343236 0%, #38343F 100%)",
-                  }
+                  border: "1px solid",
+                  borderImageSource:
+                    "linear-gradient(180deg, #343236 0%, #38343F 100%)",
+                }
                 : { border: "1px solid #D4D4D4" }
             }
           />
@@ -326,14 +347,14 @@ const Project = ({}) => {
             style={
               theme === "dark"
                 ? {
-                    background: "#FFFFFF08",
-                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                    border: "1px solid #373739",
-                  }
+                  background: "#FFFFFF08",
+                  boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                  border: "1px solid #373739",
+                }
                 : {
-                    background: "#1F1F1F",
-                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                  }
+                  background: "#1F1F1F",
+                  boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                }
             }
           >
             <div>
@@ -356,7 +377,7 @@ const Project = ({}) => {
       </div>
     </div>
   );
-  
+
   const renderVideoGrid = () => (
     <div className="w-full space-y-8">
       <div>
@@ -376,7 +397,7 @@ const Project = ({}) => {
       </div>
     </div>
   );
-  
+
   const renderSmartclips = () => {
     <div className="w-full space-y-8">
       <div>
@@ -387,7 +408,7 @@ const Project = ({}) => {
       </div>
     </div>;
   };
-  
+
   const renderVideos = (videoList) =>
     videoList.map((video, index) => (
       <ProjectContainer
@@ -404,7 +425,7 @@ const Project = ({}) => {
         videoName={video.name || "video"}
       />
     ));
-    
+
   const renderSkeletons = (count) =>
     [...Array(count)].map((_, index) => (
       <div key={index} className="w-[165px] h-[169px]">
@@ -441,7 +462,7 @@ const Project = ({}) => {
       </div>
     </>
   );
-  
+
   return (
     <>
       {showcommingsoonPopup && (
@@ -452,6 +473,14 @@ const Project = ({}) => {
           />
         </div>
       )}
+      {showGeneratePopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div className="fixed inset-0 bg-black bg-opacity-50"></div>
+          <div ref={generatePopupRef} className="relative z-50">
+            <GeneratePopup />
+          </div>
+        </div>
+      )}
       <div className=" flex flex-col md:items-start items-center md:justify-start w-full h-full bg-[#F7F7F7] dark:bg-black md:p-0 ">
         <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
           {/* {renderDragDropArea()} */}
@@ -460,10 +489,10 @@ const Project = ({}) => {
           <div className="mt-[10px] w-full space-y-4">
             <h1 className="font-bold text-[20px]">Lets...</h1>
             <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
-              
+
               <Link
                 className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                href= {loggedIn ? "/upload-video" : "/login"}
+                href={loggedIn ? "/upload-video" : "/login"}
               >
                 <div className="flex flex-col px-5 md:px-10">
                   <div className="md:text-[20px] text-[16px] font-bold">
@@ -506,7 +535,7 @@ const Project = ({}) => {
                 </div>
               </div>
             </div>
-            { !hideBar && renderVideoGrid()}
+            {!hideBar && renderVideoGrid()}
           </div>
         </div>
 
