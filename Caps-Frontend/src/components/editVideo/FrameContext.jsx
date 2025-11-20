@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState } from "react";
 
-const FrameContext = createContext();
+const FrameContext = createContext({ frames: [], setFrames: () => {} });
 
 export const FrameProvider = ({ children }) => {
   const [frames, setFrames] = useState([]);
@@ -12,4 +12,11 @@ export const FrameProvider = ({ children }) => {
   );
 };
 
-export const useFrames = () => useContext(FrameContext);
+export const useFrames = () => {
+  const context = useContext(FrameContext);
+  if (!context) {
+    console.warn("useFrames must be used within a FrameProvider");
+    return { frames: [], setFrames: () => {} };
+  }
+  return context;
+};

@@ -11,6 +11,8 @@ import BottomSheet from "../common/bottomsheet";
 import { useTheme } from "../../context/ThemeContext";
 import TopRightNotification from "../common/topnotification";
 import { useRouter } from "next/navigation";
+import { extractThumbnailFromFile } from "../../utils/videoThumbnail";
+
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
@@ -84,6 +86,23 @@ const UploadSimple = () => {
     if (userData) {
       formData.append("useerdata", JSON.stringify(userData));
       formData.append("uid", user?.uid);
+    }
+
+    // Extract and add thumbnail
+    try {
+      console.log("[Upload] Extracting thumbnail from video...");
+      const thumbnailData = await extractThumbnailFromFile(file, 1);
+      console.log("[Upload] Thumbnail extracted:", {
+        size: thumbnailData.blob.size,
+        width: thumbnailData.width,
+        height: thumbnailData.height,
+      });
+      
+      // Add thumbnail blob to form data
+      formData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
+    } catch (thumbnailError) {
+      console.error("[Upload] Failed to extract thumbnail:", thumbnailError);
+      // Continue with upload even if thumbnail extraction fails
     }
 
     try {

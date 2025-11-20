@@ -10,6 +10,7 @@ import { useTheme } from "next-themes";
 const ProjectContainer = ({
   projectid,
   videoUrl,
+  thumbnailUrl,
   createdAt,
   videoName,
   deleteVideo,
@@ -18,6 +19,8 @@ const ProjectContainer = ({
   videoindex,
   updateVideoName,
 }) => {
+
+  console.log("thumbnail url is : " , thumbnailUrl);
   const [isOpen, setIsOpen] = useState(false);
   const { theme } = useTheme();
   const [Rename, setRename] = useState(false);
@@ -96,10 +99,20 @@ const ProjectContainer = ({
       )}
 
       <div className="relative group w-[188px] h-[136px]">
-        <video className="h-full object-cover rounded-lg group-hover:opacity-80 w-[188px] ">
-          <source src={videoUrl} type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+        {thumbnailUrl ? (
+          <Image
+            src={'/capsailogo.png'}
+            alt={videoName || `Video ${videoindex + 1}`}
+            width={188}
+            height={136}
+            className="h-full object-cover rounded-lg group-hover:opacity-80 w-[188px]"
+          />
+        ) : (
+          <video className="h-full object-cover rounded-lg group-hover:opacity-80 w-[188px] ">
+            <source src={videoUrl} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        )}
         <div className="flex absolute inset-0 justify-center items-center opacity-0 group-hover:opacity-100">
           <button
             className="p-4 bg-white rounded-full"

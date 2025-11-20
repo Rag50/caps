@@ -49,7 +49,7 @@ const BlogListPage = () => {
         setError("Failed to load blogs.");
         setLoading(false);
       }
-    };
+    }; 
 
     fetchBlogs();
   }, [tabname]);

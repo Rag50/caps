@@ -244,7 +244,7 @@ export default function ProjectContainer() {
             const isOneword = "false";
             const response = await axios.post(
               //`${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
-              `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style`,
+              `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style-remotion`,
               {
                 inputVideo,
                 Fontsize,
@@ -647,6 +647,7 @@ export default function ProjectContainer() {
       <Project
         key={video.id}
         videoUrl={video.videoUrl}
+        thumbnailUrl={video.thumbnailUrl}
         createdAt={formatDate(video.createdAt)}
         projectid={video.id}
         hadleEditvideo={() => hadleEditvideo(video.id)}
