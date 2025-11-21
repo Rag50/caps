@@ -74,90 +74,101 @@ const AppSideBar = () => {
 
   const handleMenuItemClick = (index) => setSelectedItem(index);
 
-  const renderUserInfo = () => (
-    <div
-      className={`w-[252px] h-[191px] mt-[50px] px-3 py-5 rounded-lg flex flex-col gap-0 justify-between
-    ${theme === "dark" ? "bg-[#27272A]" : "bg-custom-light-gradient"}`}
-    >
-      {hideBar ? (
-        <div className="flex flex-col items-center justify-between h-full space-y-3 text-center">
-          <div className="flex flex-col space-y-1">
-            <h1
-              className="text-[16px] dark:text-white"
-              style={{ fontFamily: "Anton, sans-serif" }}
-            >
-              Level Up Your Content with AI
-            </h1>
-            <h3 className="text-[13px] text-[#7f7f7f] px-6">
-              Save hours. Create better. Publish faster.
-            </h3>
-          </div>
-          <div
-            className="w-[70%] rounded-lg flex flex-col gap-0"
-            style={{
-              background: "#FFFFFF",
-              border: "1px solid #FFFFFF",
-            }}
-          />
-          <Link
-            href="/login"
-            className="px-14 py-3 text-[#FFFFFF] rounded-full font-semibold relative overflow-hidden"
-            style={{
-              background: "#000000",
-              boxShadow: "0px 4px 10px 0px #0000001A",
-            }}
-          >
-            <span className="relative z-10">Login/Signup</span>
+  const renderUserInfo = () => {
+    const formatMins = (mins) => {
+      if (mins === null || mins === undefined) return "..";
+      const num = Number(mins);
+      if (Number.isNaN(num)) return "..";
+      return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(
+        num
+      );
+    };
+
+    return (
+      <div
+        className={`w-[252px] h-[191px] mt-[50px] px-3 py-5 rounded-lg flex flex-col gap-0 justify-between
+      ${theme === "dark" ? "bg-[#27272A]" : "bg-custom-light-gradient"}`}
+      >
+        {hideBar ? (
+          <div className="flex flex-col items-center justify-between h-full space-y-3 text-center">
+            <div className="flex flex-col space-y-1">
+              <h1
+                className="text-[16px] dark:text-white"
+                style={{ fontFamily: "Anton, sans-serif" }}
+              >
+                Level Up Your Content with AI
+              </h1>
+              <h3 className="text-[13px] text-[#7f7f7f] px-6">
+                Save hours. Create better. Publish faster.
+              </h3>
+            </div>
             <div
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-40 animate-shine"
+              className="w-[70%] rounded-lg flex flex-col gap-0"
               style={{
-                transform: "translateX(-100%)",
+                background: "#FFFFFF",
+                border: "1px solid #FFFFFF",
               }}
             />
-          </Link>
-          <style jsx>{`
-            @keyframes shine {
-              0% {
-                transform: translateX(-100%);
-              }
-              100% {
-                transform: translateX(100%);
-              }
-            }
-            .animate-shine {
-              animation: shine 2s infinite;
-            }
-          `}</style>
-        </div>
-      ) : (
-        <div className="flex flex-col items-start justify-center h-full gap-4">
-          {userData && (
-            <div
-              className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full dark:bg-black ${
-                userData.usertype === "free"
-                  ? "text-[#3FB81B] bg-[#E8FFE7]"
-                  : "bg-[#FFFFFF] text-[#A043E4]"
-              }`}
+            <Link
+              href="/login"
+              className="px-14 py-3 text-[#FFFFFF] rounded-full font-semibold relative overflow-hidden"
+              style={{
+                background: "#000000",
+                boxShadow: "0px 4px 10px 0px #0000001A",
+              }}
             >
-              {userData.usertype === "free" ? "Free" : "Premium"}
-            </div>
-          )}
-          <div className="w-full">
-            <div>
-              <span className="mr-2 font-semibold text-stone-800 dark:text-white">
-                {userData?.videomins ?? ".."}
-              </span>
-              <span className="text-stone-600 dark:text-white">
-                mins remaining
-              </span>
-            </div>
-            {renderProgressBar()}
+              <span className="relative z-10">Login/Signup</span>
+              <div
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-40 animate-shine"
+                style={{
+                  transform: "translateX(-100%)",
+                }}
+              />
+            </Link>
+            <style jsx>{`
+              @keyframes shine {
+                0% {
+                  transform: translateX(-100%);
+                }
+                100% {
+                  transform: translateX(100%);
+                }
+              }
+              .animate-shine {
+                animation: shine 2s infinite;
+              }
+            `}</style>
           </div>
-          {renderUserTypeInfo()}
-        </div>
-      )}
-    </div>
-  );
+        ) : (
+          <div className="flex flex-col items-start justify-center h-full gap-4">
+            {userData && (
+              <div
+                className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full dark:bg-black ${
+                  userData.usertype === "free"
+                    ? "text-[#3FB81B] bg-[#E8FFE7]"
+                    : "bg-[#FFFFFF] text-[#A043E4]"
+                }`}
+              >
+                {userData.usertype === "free" ? "Free" : "Premium"}
+              </div>
+            )}
+            <div className="w-full">
+              <div>
+                <span className="mr-2 font-semibold text-stone-800 dark:text-white">
+                  {formatMins(userData?.videomins)}
+                </span>
+                <span className="text-stone-600 dark:text-white">
+                  mins remaining
+                </span>
+              </div>
+              {renderProgressBar()}
+            </div>
+            {renderUserTypeInfo()}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   const renderProgressBar = () => {
     const progressWidth = getDynamicWidth(userData?.videomins);
