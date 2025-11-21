@@ -38,11 +38,12 @@ const Project = ({ }) => {
   const [videoData, setVideoData] = useState(null);
   const [userData, setUserData] = useState(null);
   const user = auth.currentUser;
-  const { loggedIn, setVideoData: setGlobalVideoData } = useAppContext();
+  const { loggedIn, setVideoData: setGlobalVideoData, renderingProjectId } = useAppContext();
   const pathname = usePathname();
   const router = useRouter();
   const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);
   const hideBar = HIDE_NAVBAR_ROUTES.includes(pathname);
+  const prevVideosRef = useRef([]);
 
   // Get auth token from Firebase user
   const getAuthToken = async () => {
@@ -360,6 +361,23 @@ const Project = ({ }) => {
           });
 
           setVideos(filteredVideos);
+          
+          // Check if renderingProjectId exists and if that project just became "rendered"
+          if (renderingProjectId) {
+            const renderingProject = filteredVideos.find(v => v.id === renderingProjectId);
+            const prevRenderingProject = prevVideosRef.current.find(v => v.id === renderingProjectId);
+            
+            // If project status changed from "processing" to "rendered"
+            if (renderingProject && 
+                renderingProject.status === "rendered" && 
+                prevRenderingProject?.status === "processing") {
+              // The status change will trigger auto-download in ProjectContainer
+              console.log("Project rendered, auto-download will trigger");
+            }
+          }
+          
+          // Update ref for next comparison
+          prevVideosRef.current = filteredVideos;
         }
       } catch (error) {
         console.error("Error polling videos: ", error);

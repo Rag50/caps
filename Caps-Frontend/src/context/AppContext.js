@@ -18,6 +18,9 @@ export const AppProvider = ({ children }) => {
   
   // --- Video Data State ---
   const [videoData, setVideoData] = useState(null);
+  
+  // --- Rendering Project State ---
+  const [renderingProjectId, setRenderingProjectId] = useState(null);
 
   // Debug function to log video data changes
   const setVideoDataWithLogging = (data) => {
@@ -57,6 +60,8 @@ export const AppProvider = ({ children }) => {
     toggleSidebar,
     videoData,
     setVideoData: setVideoDataWithLogging,
+    renderingProjectId,
+    setRenderingProjectId,
   };
 
   // Render children only after auth check is complete

@@ -167,7 +167,7 @@ const PricingPlan = ({ plandata }) => {
     try {
       console.log(selectedPrice);
 
-      let res = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/pymnt`, {
+      let res = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/payment`, {
         params: {
           order_amount: selectedPrice,
           customer_name: userData?.name,
