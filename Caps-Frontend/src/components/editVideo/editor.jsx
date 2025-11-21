@@ -362,7 +362,7 @@ const Editor = ({
   };
 
   useEffect(() => {
-    console.log("y postion adn x postino is : ", yPosition, position);
+    // console.log("y postion adn x postino is : ", yPosition, position);
   }, [yPosition]);
 
   // Function to handle the actual export with save
@@ -455,15 +455,24 @@ const Editor = ({
         const selectedTempNo = typeof styletempno === "number" ? styletempno : null;
         const presetName = (selectedTempNo && presetNameMap[selectedTempNo]) || "minimal-white";
 
-        // Build style object according to SubtitleStyle schema from styleguides.md
+        // Calculate fontSize scaling factor
+        // Frontend preview is ~257px wide (9:16), backend renders at 1080px (for 9:16 portrait)
+        // For other aspect ratios: 1:1 = 1080px, 16:9 = 1920px width
+        const previewWidth = isMobile ? 222 : 257; // Default 9:16 preview width
+        const renderWidth = videoResolution === "16:9" ? 1920 : 1080; // Backend render width
+        const fontSizeScaleFactor = renderWidth / previewWidth;
+        const scaledFontSize = Math.round(Fontsize * fontSizeScaleFactor);
+
+        // Build style object according to SubtitleStyle schema from style_guide.md
         const styleOverrides = {
           // Core Layout & Colors
+          position: yPosition <= 30 ? 'top' : yPosition >= 70 ? 'bottom' : 'center',
           primaryColor: selectedfontcolor,
-          position: yPosition <= 33 ? 'top' : yPosition >= 67 ? 'bottom' : 'center',
+          backgroundColor: selectedStyle?.backgroundColor,
 
           // Typography
-
-          fontSize: Fontsize,
+          fontSize: scaledFontSize, // Scaled font size for backend rendering
+          fontFamily: selectedStyle?.fontFamily,
           fontWeight: selectedStyle?.fontWeight,
           fontStyle: selectedStyle?.fontStyle,
           textTransform: selectedStyle?.textTransform,
@@ -472,8 +481,18 @@ const Editor = ({
 
           // Effects & Shadows
           textShadow: selectedStyle?.textShadow,
-          backgroundColor: selectedStyle?.backgroundColor,
         };
+
+        // console.log('Style payload:', { 
+        //   stylePreset: presetName,
+        //   yPosition, 
+        //   position: styleOverrides.position,
+        //   frontendFontSize: Fontsize,
+        //   scaledFontSize: scaledFontSize,
+        //   scaleFactor: fontSizeScaleFactor,
+        //   videoResolution,
+        //   styleOverrides 
+        // });
 
         // Remove undefined values to keep payload clean
         Object.keys(styleOverrides).forEach(key => {

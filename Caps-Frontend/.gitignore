@@ -3,4 +3,20 @@ node_modules/
 *.log
 *.env
 
+# Test/Sample files
+sample.srt
+sample.mp4
+public/sample.srt
+public/sample.mp4
 
+# Style guides and documentation
+styleguides.md
+style_guide.md
+src/components/editVideo/style_guide.md
+src/components/editVideo/styleguides.md
+
+# Transcription test data
+transcription.jsx
+transcriptionData.jsx
+src/components/editVideo/transcription.jsx
+src/components/editVideo/transcriptionData.jsx

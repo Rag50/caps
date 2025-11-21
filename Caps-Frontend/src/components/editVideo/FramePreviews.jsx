@@ -186,22 +186,22 @@ function FramePreviews({
         // console.log("[FramePreviews] ProjectId:", projectId);
         
         // Upload thumbnail when frames are generated
-        if (projectId && data && data.length > 0) {
-          //  console.log("[FramePreviews] Starting thumbnail upload...");
-          uploadProjectThumbnail(projectId, data)
-            .then((thumbnailUrl) => {
-              console.log("[FramePreviews] ✅ Thumbnail uploaded successfully:", thumbnailUrl);
-            })      
-            .catch((error) => {
-              console.error("[FramePreviews] ❌ Failed to upload thumbnail:", error);
-            });
-        } else {
-          console.warn("[FramePreviews] ⚠️ Skipping thumbnail upload:", {
-            hasProjectId: !!projectId,
-            hasData: !!data,
-            dataLength: data?.length
-          });
-        }
+        // if (projectId && data && data.length > 0) {
+        //   //  console.log("[FramePreviews] Starting thumbnail upload...");
+        //   uploadProjectThumbnail(projectId, data)
+        //     .then((thumbnailUrl) => {
+        //       console.log("[FramePreviews] ✅ Thumbnail uploaded successfully:", thumbnailUrl);
+        //     })      
+        //     .catch((error) => {
+        //       console.error("[FramePreviews] ❌ Failed to upload thumbnail:", error);
+        //     });
+        // } else {
+        //   console.warn("[FramePreviews] ⚠️ Skipping thumbnail upload:", {
+        //     hasProjectId: !!projectId,
+        //     hasData: !!data,
+        //     dataLength: data?.length
+        //   });
+        // }
       });
     }
   }, [videoSrc, duration, pixelsPerSecond, raw?.length, projectId]);
