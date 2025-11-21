@@ -185,7 +185,7 @@ const ProjectContainer = ({
       )}
 
       <div className="relative group w-[188px] h-[136px]">
-        {console.log("thumbnail url is : ", thumbnailUrl)}
+        {/* {console.log("thumbnail url is : ", thumbnailUrl)} */}
         {thumbnailUrl ? (
           <Image
             src={thumbnailUrl}

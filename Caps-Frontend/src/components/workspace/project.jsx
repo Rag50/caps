@@ -5,6 +5,7 @@ import Link from "next/link";
 export const dynamic = 'force-dynamic';
 import { useTheme } from "../../context/ThemeContext";
 import { getAuth } from "firebase/auth";
+import { getFirestore, doc, getDoc } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import { useAppContext } from '@/context/AppContext';
 import { app } from "../../utils/firebaseConfig";
@@ -16,6 +17,7 @@ import GeneratePopup from "./generatePopup";
 import Skeleton from "@mui/material/Skeleton";
 import ProjectContainer from "./projectcontainer";
 const auth = getAuth(app);
+const db = getFirestore(app);
 import { usePathname } from "next/navigation";
 import ComingSoonPopup from "./commingsoonPopup";
 
@@ -34,6 +36,7 @@ const Project = ({ }) => {
   const [projectStatus, setProjectStatus] = useState(null);
   const [videos, setVideos] = useState([]);
   const [videoData, setVideoData] = useState(null);
+  const [userData, setUserData] = useState(null);
   const user = auth.currentUser;
   const { loggedIn, setVideoData: setGlobalVideoData } = useAppContext();
   const pathname = usePathname();
@@ -50,6 +53,25 @@ const Project = ({ }) => {
         console.error("Error getting auth token:", error);
         return null;
       }
+    }
+    return null;
+  };
+
+  // Fetch user data from Firestore
+  const fetchUserData = async () => {
+    if (!user?.uid) return null;
+    
+    try {
+      const userDocRef = doc(db, 'users', user.uid);
+      const userDocSnap = await getDoc(userDocRef);
+      
+      if (userDocSnap.exists()) {
+        const data = userDocSnap.data();
+        setUserData(data);
+        return data;
+      }
+    } catch (error) {
+      console.error("Error fetching user data:", error);
     }
     return null;
   };
@@ -189,9 +211,9 @@ const Project = ({ }) => {
   );
 
   useEffect(() => {
-    console.log("useEffect called ......")
+    // console.log("useEffect called ......")
     const fetchVideos = async () => {
-      console.log("Fetching videos for user:", user ? user.uid : "No user");
+      // console.log("Fetching videos for user:", user ? user.uid : "No user");
       try {
         const token = await getAuthToken();
 
@@ -200,6 +222,9 @@ const Project = ({ }) => {
           setShowSkeleton(false);
           return;
         }
+
+        // Fetch user data first
+        const currentUserData = await fetchUserData();
 
         // Fetch projects from new API
         const response = await fetch(`${API_BASE_URL}/api/projects?limit=50`, {
@@ -215,7 +240,7 @@ const Project = ({ }) => {
         }
 
         const data = await response.json();
-        console.log("data is : " , data);
+        // console.log("data is : " , data);
 
         if (data.success && data.projects) {
           // Transform API response to match existing video structure
@@ -242,8 +267,21 @@ const Project = ({ }) => {
             (a, b) => b.createdAt.seconds - a.createdAt.seconds
           );
 
-          setVideos(sortedVideosList);
-          // console.log("Videos fetched: ", sortedVideosList);
+          // Filter based on user type
+          const now = Date.now() / 1000; // Current time in seconds
+          const isPremium = currentUserData?.usertype === 'premium' || currentUserData?.usertype === 'paid';
+          // console.log("User type:", currentUserData?.usertype, "isPremium:", isPremium);
+          const hourLimit = isPremium ? 48 : 24;
+          const timeLimit = hourLimit * 60 * 60; // Convert to seconds
+          
+          const filteredVideos = sortedVideosList.filter(video => {
+            const createdAtSeconds = video.createdAt.seconds;
+            const timeDiff = now - createdAtSeconds;
+            return timeDiff <= timeLimit;
+          });
+
+          setVideos(filteredVideos);
+          // console.log("Videos fetched: ", filteredVideos);
         }
       } catch (error) {
         console.error("Error fetching videos: ", error);
@@ -309,7 +347,19 @@ const Project = ({ }) => {
             (a, b) => b.createdAt.seconds - a.createdAt.seconds
           );
 
-          setVideos(sortedVideosList);
+          // Filter based on user type (same logic as initial fetch)
+          const now = Date.now() / 1000;
+          const isPremium = userData?.usertype === 'premium' || userData?.usertype === 'paid';
+          const hourLimit = isPremium ? 48 : 24;
+          const timeLimit = hourLimit * 60 * 60;
+          
+          const filteredVideos = sortedVideosList.filter(video => {
+            const createdAtSeconds = video.createdAt.seconds;
+            const timeDiff = now - createdAtSeconds;
+            return timeDiff <= timeLimit;
+          });
+
+          setVideos(filteredVideos);
         }
       } catch (error) {
         console.error("Error polling videos: ", error);
@@ -317,7 +367,7 @@ const Project = ({ }) => {
     }, 15000); // Poll every 10 seconds
 
     return () => clearInterval(pollInterval);
-  }, [videos, user]);
+  }, [videos, user, userData]);
 
   // Add useRef for popup container
   const popupRef = useRef(null);

@@ -9,28 +9,31 @@ const Processing = ({
   useEffect(() => {
     if (!isLoading) return;
 
-    // Total duration: 45 seconds (45000ms)
+    // Total duration: 45 seconds (45000ms) but stop at 90%
     const totalDuration = 45000;
+    const maxProgress = 90; // Stop at 90%
     const startTime = Date.now();
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
-      const newProgress = Math.min((elapsed / totalDuration) * 100, 100);
+      const calculatedProgress = (elapsed / totalDuration) * 100;
+      const newProgress = Math.min(calculatedProgress, maxProgress);
       
       setProgress(Math.floor(newProgress));
 
-      // Calculate remaining time
-      const remainingMs = totalDuration - elapsed;
+      // Calculate remaining time based on reaching 90%
+      const timeToNinety = (totalDuration * maxProgress) / 100;
+      const remainingMs = timeToNinety - elapsed;
       const remainingSec = Math.max(Math.ceil(remainingMs / 1000), 0);
       
-      if (remainingSec > 0) {
+      if (remainingSec > 0 && newProgress < maxProgress) {
         setEta(`${remainingSec}s`);
       } else {
-        setEta("");
+        setEta(""); // Clear ETA when we reach 90%
       }
 
-      // Stop when we reach 100%
-      if (newProgress >= 100) {
+      // Stop updating when we reach 90%
+      if (newProgress >= maxProgress) {
         clearInterval(interval);
       }
     }, 100); // Update every 100ms for smooth animation
@@ -57,7 +60,7 @@ const Processing = ({
           viewBox="15 13 19 19" 
           fill="none" 
           xmlns="http://www.w3.org/2000/svg"
-          className={`flex-shrink-0 text-[#007BFF] ${isLoading && progress < 100 ? 'animate-spin-slow' : ''}`}
+          className="flex-shrink-0 text-[#007BFF] animate-spin-slow"
         >
           <g clipPath="url(#clip0_icon)">
             <path 
@@ -85,7 +88,7 @@ const Processing = ({
         {/* Text */}
         <div className="text-[#007BFF] text-sm leading-none font-medium whitespace-nowrap font-sans">
           <span>{progress}%</span>
-          {eta && progress < 100 && (
+          {eta && (
              <span className="opacity-80 font-normal ml-1 text-[11px]">(ETA {eta})</span>
           )}
         </div>
