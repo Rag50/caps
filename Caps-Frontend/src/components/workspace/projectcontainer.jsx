@@ -14,6 +14,7 @@ import { toast } from "react-hot-toast";
 import { useTheme } from "next-themes";
 import Processing from './processing';
 import GeneratePopup from './generatePopup';
+import { useAppContext } from '@/context/AppContext';
 
 const ProjectContainer = ({
   projectid,
@@ -36,6 +37,7 @@ const ProjectContainer = ({
   const { theme } = useTheme();
   const [Rename, setRename] = useState(false);
   const [newName, setNewName] = useState(videoName);
+  const { renderingProjectId, setRenderingProjectId } = useAppContext();
   // console.log("date", createdAt);
   const auth = getAuth(app);
   // console.log("outPutvideo url received as prop is : ", outputVideoUrl);
@@ -112,7 +114,7 @@ const ProjectContainer = ({
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', `capsAI-video-${Date.now()}.mp4`);
+      link.setAttribute('download', `capsAI-video-${videoName || 'untitled'}.mp4`);
 
       // Append to document, click, and cleanup
       document.body.appendChild(link);
@@ -128,6 +130,24 @@ const ProjectContainer = ({
   };
 
 
+                            
+  // 🔽 Auto-download logic when project is rendered
+  useEffect(() => {
+    // Only run if this project matches the renderingProjectId
+    if (!renderingProjectId || renderingProjectId !== projectid) {
+      return;
+    }
+
+    // Check if this project is already rendered
+    if (status === "rendered" && outputVideoUrl) {
+      // Trigger auto-download immediately
+      toast.success("Video is ready! Downloading now...");
+      handledownloadVideo(outputVideoUrl);
+      
+      // Clear renderingProjectId to prevent re-triggering
+      setRenderingProjectId(null);
+    }
+  }, [renderingProjectId, projectid, status, outputVideoUrl]);
 
   // 🔽 Close dropdown on click outside
   useEffect(() => {

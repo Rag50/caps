@@ -181,6 +181,7 @@ const Editor = ({
   // Safe accessor for projectId stored in global videoData (set by UploadSimple)
   // console.log("videoData in editor:", videoData);
   const projectId = videoData?.projectId ?? videoData?.projectID ?? null;
+  const { setRenderingProjectId } = useAppContext();
   //const { setHandleExportFunction } = useContext(ExportContext);
 
   let { userData, loading, error } = useUserData(user?.uid);
@@ -537,6 +538,9 @@ const Editor = ({
         // Dismiss loading toast and navigate immediately
         toast.dismiss(loadingToastId);
         toast.success("Video is being processed! You'll be notified when it's ready.");
+        
+        // Set the rendering project ID in context for auto-download
+        setRenderingProjectId(projectId);
         
         // Navigate to workspace immediately
         router.push("/workspace/projects");
