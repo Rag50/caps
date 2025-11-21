@@ -173,9 +173,10 @@ const ProjectContainer = ({
       )}
 
       <div className="relative group w-[188px] h-[136px]">
+        {console.log("thumbnail url is : ", thumbnailUrl)}
         {thumbnailUrl ? (
           <Image
-            src={'/capsailogo.png'}
+            src={thumbnailUrl}
             alt={videoName || `Video ${videoindex + 1}`}
             width={188}
             height={136}
