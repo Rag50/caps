@@ -1,6 +1,6 @@
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
-import doticon from "../../assets/icon/dots.png";
+import { MoreVertical } from "lucide-react";
 import editicon from "../../assets/icon/edit1.png";
 import download from "../../assets/icon/Download.png";
 import downloaddark from "../../assets/icon/Download--Streamline-Lucide (2).png";
@@ -12,6 +12,8 @@ import { app } from "../../utils/firebaseConfig";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import { useTheme } from "next-themes";
+import Processing from './processing';
+import GeneratePopup from './generatePopup';
 
 const ProjectContainer = ({
   projectid,
@@ -23,12 +25,14 @@ const ProjectContainer = ({
   hadleEditvideo,
   downloadVideo,
   outputVideoUrl,
+  status,
   videoindex,
   updateVideoName,
 }) => {
 
   // console.log("thumbnail url is : ", thumbnailUrl);
   const [isOpen, setIsOpen] = useState(false);
+  const [showGeneratePopup, setShowGeneratePopup] = useState(false);
   const { theme } = useTheme();
   const [Rename, setRename] = useState(false);
   const [newName, setNewName] = useState(videoName);
@@ -137,6 +141,14 @@ const ProjectContainer = ({
   }, []);
   return (
     <div className="w-[188px] bg-[#F7F7F7] dark:bg-black">
+      {showGeneratePopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setShowGeneratePopup(false)}></div>
+          <div className="relative z-50">
+            <GeneratePopup onClose={() => setShowGeneratePopup(false)} />
+          </div>
+        </div>
+      )}
       {Rename && (
         <div className="flex absolute inset-0 z-50 justify-center items-center w-full h-full">
           <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
@@ -188,6 +200,14 @@ const ProjectContainer = ({
             Your browser does not support the video tag.
           </video>
         )}
+        {status === "processing" && (
+          <div 
+            className="absolute inset-0 z-10 bg-black bg-opacity-50 mb-4 flex items-end justify-center rounded-lg cursor-pointer"
+            onClick={() => setShowGeneratePopup(true)}
+          >
+            <Processing  isLoading={true} />
+          </div>
+        )}
         {/* <div className="flex absolute inset-0 justify-center items-center opacity-0 group-hover:opacity-100">
           <button
             className="p-4 bg-white rounded-full"
@@ -217,10 +237,9 @@ const ProjectContainer = ({
           <div className="inline-block relative text-left" ref={dropdownRef}>
             <button
               onClick={toggleDropdown}
-              className="rounded-full hover:bg-gray-200 focus:outline-none"
-              style={theme === "dark" ? { filter: "invert(1)" } : {}}
+              className="rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none p-1"
             >
-              <Image src={doticon} alt="dot icon" className="dark:text-white" />
+              <MoreVertical className="w-5 h-5 text-gray-800 dark:text-white" />
             </button>
 
             {isOpen && (

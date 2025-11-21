@@ -30,7 +30,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 const Project = ({ }) => {
   const { theme } = useTheme();
   const [showSkeleton, setShowSkeleton] = useState(true);
-  const [showGeneratePopup, setShowGeneratePopup] = useState(true);
+  const [showGeneratePopup, setShowGeneratePopup] = useState(false);
   const [projectStatus, setProjectStatus] = useState(null);
   const [videos, setVideos] = useState([]);
   const [videoData, setVideoData] = useState(null);
@@ -425,6 +425,7 @@ const Project = ({ }) => {
           hadleEditvideo={hadleEditvideo}
           deleteVideo={() => deleteVideo(video.id)}
           videoindex={index}
+          status={video.status}
           downloadVideo={() => downloadVideo(video.id)}
           updateVideoName={updateVideoName}
           outputVideoUrl={video.outputVideoUrl}
@@ -480,11 +481,11 @@ const Project = ({ }) => {
           />
         </div>
       )}
-      {!showGeneratePopup && (
+      {showGeneratePopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div className="fixed inset-0 bg-black bg-opacity-50"></div>
           <div ref={generatePopupRef} className="relative z-50">
-            <GeneratePopup />
+            <GeneratePopup onClose={() => setShowGeneratePopup(false)} />
           </div>
         </div>
       )}

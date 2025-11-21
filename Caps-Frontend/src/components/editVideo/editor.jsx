@@ -497,9 +497,9 @@ const Editor = ({
 
         formData.append("style", JSON.stringify(styleOverrides));
 
-        const response = await axios.post(
+        // Start the API call without awaiting - fire and forget
+        axios.post(
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
-          // "http://34.131.197.30:8000/api/change-style-remotion",
           formData,
           {
             headers: {
@@ -507,68 +507,20 @@ const Editor = ({
               "Content-Type": "multipart/form-data",
             },
           }
-        );
+        ).then((response) => {
+          console.log("Video processing started successfully");
+          // You can add additional success handling here if needed
+        }).catch((error) => {
+          console.error("Error starting video processing:", error);
+          toast.error("Failed to start video processing");
+        });
 
-        // const response = {
-        //   "success": true,
-        //   "message": "Remotion video generated successfully",
-        //   "data": {
-        //     "success": true,
-        //     "gsUrl": "gs://subtitlegen-output/rendered-1762278849783.mp4",
-        //     "filename": "rendered-1762278849783.mp4",
-        //     "bucket": "subtitlegen-output",
-        //     "styleUsed": {},
-        //     "message": "Video rendered and uploaded successfully"
-        //   }
-        // };
-
-        // console.log(" ----------------------------------------------------------------------------------------------- filename from gcs path ", response.data.data.filename);
-        // console.log("response from change style remotion : ", response);
-
-        // Format the GCS URL properly
-        const outputFilename = response.data.data.filename;// Get the filename from the GCS path
-        // console.log("Output file name is : ", outputFilename);
-        const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${outputFilename}`;
-        // console.log("Formatted GCS URL for download:", gcsUrl);
-        // Download the video from formatted GCS URL through our API
-        try {
-          const token = await auth.currentUser?.getIdToken?.();
-
-          // console.log("Formatted GCS URL:", gcsUrl);
-          // console.log("downloading the video ep will be called here now------------------  ")
-
-          const downloadVideoResponse = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
-            params: {
-              video_url: gcsUrl // Using the properly formatted GCS URL
-            },
-            headers: token ? { Authorization: `Bearer ${token}` } : {},
-
-          });
-
-          // console.warn("download response : ", downloadVideoResponse);
-
-          const signedUrl = downloadVideoResponse.data.signed_url;
-          // console.log("Signed URL received for download:", signedUrl);
-          downloadVideo(signedUrl);
-
-          // Thumbnail is already uploaded when frames are generated in FramePreviews
-
-
-        } catch (downloadError) {
-          console.error("Error downloading video:", downloadError);
-          throw downloadError;
-        }
-
+        // Dismiss loading toast and navigate immediately
         toast.dismiss(loadingToastId);
-        toast.custom(<SuccessToast />);
-        setShowDone(true);
-        if (userdata.videomins <= 1) {
-          sendCreditsRefuleemail(userData.name, userData.email);
-        }
-        // Wait a moment for download to start before redirecting
-        setTimeout(() => {
-          router.push("/workspace/projects");
-        }, 2000);
+        toast.success("Video is being processed! You'll be notified when it's ready.");
+        
+        // Navigate to workspace immediately
+        router.push("/workspace/projects");
       } catch (error) {
         console.error("Error customizing subtitles: ", error);
         setShowWelcome(false);

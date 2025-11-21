@@ -1,6 +1,6 @@
 "use client";
 
-const GeneratePopup = () => {
+const GeneratePopup = ({ onClose }) => {
   return (
     <div className="min-h-screen flex items-center justify-center  p-4">
       {/* Card Container */}
@@ -52,7 +52,10 @@ const GeneratePopup = () => {
           </div>
 
           {/* Action Button */}
-          <button className="w-full bg-black hover:bg-gray-900 text-white font-bold text-lg py-4 rounded-full transition-colors duration-200">
+          <button 
+            onClick={onClose}
+            className="w-full bg-black hover:bg-gray-900 text-white font-bold text-lg py-4 rounded-full transition-colors duration-200"
+          >
             Got it
           </button>
         </div>
