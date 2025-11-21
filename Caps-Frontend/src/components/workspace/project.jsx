@@ -259,6 +259,66 @@ const Project = ({ }) => {
     return () => clearTimeout(timer);
   }, [user]);
 
+  // Polling for processing videos
+  useEffect(() => {
+    // Check if there are any processing videos
+    const hasProcessingVideos = videos.some(video => video.status === 'processing');
+    
+    if (!hasProcessingVideos) {
+      return; // No need to poll if no videos are processing
+    }
+
+    // Poll every 5 seconds
+    const pollInterval = setInterval(async () => {
+      try {
+        const token = await getAuthToken();
+        
+        if (!token) return;
+
+        const response = await fetch(`${API_BASE_URL}/api/projects?limit=50`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'accept': 'application/json'
+          }
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (data.success && data.projects) {
+          const videosList = data.projects.map((project) => ({
+            id: project.id,
+            videoUrl: project.rawVideoUrl,
+            name: project.title || project.originalFilename || "Untitled",
+            createdAt: {
+              seconds: Math.floor(new Date(project.createdAt).getTime() / 1000),
+              nanoseconds: 0
+            },
+            duration: project.duration,
+            status: project.status,
+            width: project.width,
+            height: project.height,
+            fps: project.fps,
+            outputVideoUrl: project.outputVideoUrl,
+            thumbnailUrl: project.thumbnailUrl,
+          }));
+
+          const sortedVideosList = videosList.sort(
+            (a, b) => b.createdAt.seconds - a.createdAt.seconds
+          );
+
+          setVideos(sortedVideosList);
+        }
+      } catch (error) {
+        console.error("Error polling videos: ", error);
+      }
+    }, 15000); // Poll every 10 seconds
+
+    return () => clearInterval(pollInterval);
+  }, [videos, user]);
+
   // Add useRef for popup container
   const popupRef = useRef(null);
   const generatePopupRef = useRef(null);
