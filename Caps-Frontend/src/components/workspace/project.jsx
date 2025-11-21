@@ -233,6 +233,7 @@ const Project = ({ }) => {
             height: project.height,
             fps: project.fps,
             outputVideoUrl: project.outputVideoUrl,
+            thumbnailUrl: project.thumbnailUrl,
 
           }));
 
@@ -418,7 +419,7 @@ const Project = ({ }) => {
         <ProjectContainer
           key={video.id}
           videoUrl={video.videoUrl}
-          thumbnailUrl={'./capsailogo.png'}
+          thumbnailUrl={video.thumbnailUrl || '/capsailogo.png'}
           createdAt={formatDate(video.createdAt)}
           projectid={video.id}
           hadleEditvideo={hadleEditvideo}
