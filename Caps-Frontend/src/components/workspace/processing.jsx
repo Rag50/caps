@@ -1,15 +1,48 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 const Processing = ({ 
-  progress = 40, 
-  eta = "3m", 
   isLoading = true 
 }) => {
+  const [progress, setProgress] = useState(0);
+  const [eta, setEta] = useState("45s");
+
+  useEffect(() => {
+    if (!isLoading) return;
+
+    // Total duration: 45 seconds (45000ms)
+    const totalDuration = 45000;
+    const startTime = Date.now();
+
+    const interval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const newProgress = Math.min((elapsed / totalDuration) * 100, 100);
+      
+      setProgress(Math.floor(newProgress));
+
+      // Calculate remaining time
+      const remainingMs = totalDuration - elapsed;
+      const remainingSec = Math.max(Math.ceil(remainingMs / 1000), 0);
+      
+      if (remainingSec > 0) {
+        setEta(`${remainingSec}s`);
+      } else {
+        setEta("");
+      }
+
+      // Stop when we reach 100%
+      if (newProgress >= 100) {
+        clearInterval(interval);
+      }
+    }, 100); // Update every 100ms for smooth animation
+
+    return () => clearInterval(interval);
+  }, [isLoading]);
+
   return (
     <div className="relative w-[140px] h-[44px] bg-white rounded-lg overflow-hidden shadow-sm select-none">
       {/* 1. Animated Progress Background Layer */}
       <div 
-        className="absolute top-0 left-0 h-full bg-[#007BFF] opacity-[0.15] transition-all duration-700 ease-in-out"
+        className="absolute top-0 left-0 h-full bg-[#007BFF] opacity-[0.15] transition-all duration-300 ease-out"
         style={{ width: `${Math.min(Math.max(progress, 0), 100)}%` }}
       />
 
