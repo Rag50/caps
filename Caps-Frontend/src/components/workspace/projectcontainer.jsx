@@ -64,7 +64,7 @@ const ProjectContainer = ({
 
   const getsignedUrl = async (gcsUrl) => {
     const token = await auth.currentUser?.getIdToken?.();
-    console.log("token is : ", token);
+    // console.log("token is : ", token);
 
     try {
       const downloadVideoResponse = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
@@ -91,9 +91,12 @@ const ProjectContainer = ({
     const filename = outputVideoUrl.split('/').pop();
     const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${filename}`;
 
-    const signedUrl = await getsignedUrl(gcsUrl);
+    // Show downloading toast
+    const downloadingToast = toast.loading('Downloading video...');
 
     try {
+      const signedUrl = await getsignedUrl(gcsUrl);
+
       // Use axios instead of fetch to handle the download
       const response = await axios({
         url: signedUrl,
@@ -117,10 +120,10 @@ const ProjectContainer = ({
       link.parentNode.removeChild(link);
       window.URL.revokeObjectURL(url);
 
-      toast.success('Video download started!');
+      toast.success('Video downloaded successfully!', { id: downloadingToast });
     } catch (error) {
       console.error('Error downloading video:', error);
-      toast.error('Failed to download video. Please try again.');
+      toast.error('Failed to download video. Please try again.', { id: downloadingToast });
     }
   };
 
@@ -243,7 +246,7 @@ const ProjectContainer = ({
             </button>
 
             {isOpen && (
-              <div className="absolute right-4 mt-3 w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
+              <div className="absolute right-4 mt-3 w-[170px] rounded-[16px] z-10 shadow-lg  bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
                 <div className="p-[10px] flex flex-col gap-[6px]">
                   {/* <button
                     onClick={() => setRename(!Rename)}

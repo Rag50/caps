@@ -90,13 +90,13 @@ const UploadSimple = () => {
 
     // Extract and add thumbnail
     try {
-      console.log("[Upload] Extracting thumbnail from video...");
+      // console.log("[Upload] Extracting thumbnail from video...");
       const thumbnailData = await extractThumbnailFromFile(file, 1);
-      console.log("[Upload] Thumbnail extracted:", {
-        size: thumbnailData.blob.size,
-        width: thumbnailData.width,
-        height: thumbnailData.height,
-      });
+      // console.log("[Upload] Thumbnail extracted:", {
+      //   size: thumbnailData.blob.size,
+      //   width: thumbnailData.width,
+      //   height: thumbnailData.height,
+      // });
       
       // Add thumbnail blob to form data
       formData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");

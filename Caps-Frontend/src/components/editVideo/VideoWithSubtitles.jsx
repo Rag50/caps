@@ -183,8 +183,11 @@ const VideoWithSubtitles = ({
   const videoHeight = 280; // Height of the video in the ffmpeg command
 
   useEffect(() => {
-    setYPosition(videoHeight - (position / height) * videoHeight);
-  }, [position]);
+    // Convert pixel position to percentage (0-100)
+    // position is in pixels from top, height is total video height
+    const percentageFromTop = (position / height) * 100;
+    setYPosition(percentageFromTop);
+  }, [position, height]);
   return (
     <div
       style={{
