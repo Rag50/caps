@@ -182,16 +182,16 @@ function FramePreviews({
         setFrames(data);
         setIsLoading(false);
         
-        console.log("[FramePreviews] Frames extracted:", data?.length, "frames");
-        console.log("[FramePreviews] ProjectId:", projectId);
+        // console.log("[FramePreviews] Frames extracted:", data?.length, "frames");
+        // console.log("[FramePreviews] ProjectId:", projectId);
         
         // Upload thumbnail when frames are generated
         if (projectId && data && data.length > 0) {
-          console.log("[FramePreviews] Starting thumbnail upload...");
+          //  console.log("[FramePreviews] Starting thumbnail upload...");
           uploadProjectThumbnail(projectId, data)
             .then((thumbnailUrl) => {
               console.log("[FramePreviews] ✅ Thumbnail uploaded successfully:", thumbnailUrl);
-            })
+            })      
             .catch((error) => {
               console.error("[FramePreviews] ❌ Failed to upload thumbnail:", error);
             });
