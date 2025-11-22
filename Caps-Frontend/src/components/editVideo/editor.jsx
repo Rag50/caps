@@ -499,17 +499,17 @@ const Editor = ({
           textShadow: selectedStyle?.textShadow,
         };
 
-        console.log('Style payload:', { 
-          stylePreset: presetName,
-          yPosition, 
-          position: styleOverrides.position,
-          frontendFontSize: Fontsize,
-          scaledFontSize: scaledFontSize,
-          scaleFactor: fontSizeScaleFactor,
-          videoResolution,
-          backendRenderWidth,
-          styleOverrides 
-        });
+        // console.log('Style payload:', { 
+        //   stylePreset: presetName,
+        //   yPosition, 
+        //   position: styleOverrides.position,
+        //   frontendFontSize: Fontsize,
+        //   scaledFontSize: scaledFontSize,
+        //   scaleFactor: fontSizeScaleFactor,
+        //   videoResolution,
+        //   backendRenderWidth,
+        //   styleOverrides 
+        // });
 
         // Remove undefined values to keep payload clean
         Object.keys(styleOverrides).forEach(key => {
