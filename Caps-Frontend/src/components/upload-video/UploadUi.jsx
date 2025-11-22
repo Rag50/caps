@@ -507,17 +507,17 @@ const checkLimit = (event) => {
 
 export default UplooadUi;
 export const language = [
-  { value: "English", label: "Hinglish", lottie: true },
-  { value: "English", label: "English", img: Usflag },
-  { value: "Hindi", label: "Hindi", img: Inflag },
-  { value: "Bengali", label: "🐅 Bengali" },
-  { value: "Telugu", label: "🛕 Telugu" },
-  { value: "Marathi", label: "🚩 Marathi" },
-  { value: "Tamil", label: "🌴 Tamil" },
-  { value: "Urdu", label: "🕌 Urdu" },
-  { value: "Gujarati", label: "🦁 Gujarati" },
-  { value: "Kannada", label: "🐘 Kannada" },
-  { value: "Punjabi", label: "🌻 Punjabi" },
+  { value: "en", label: "Hinglish", lottie: true },
+  { value: "en", label: "English", img: Usflag },
+  { value: "hi", label: "Hindi", img: Inflag },
+  { value: "bn", label: "🐅 Bengali" },
+  { value: "te", label: "🛕 Telugu" },
+  { value: "mr", label: "🚩 Marathi" },
+  { value: "ta", label: "🌴 Tamil" },
+  { value: "ur", label: "🕌 Urdu" },
+  { value: "gu", label: "🦁 Gujarati" },
+  { value: "kn", label: "🐘 Kannada" },
+  { value: "pa", label: "🌻 Punjabi" },
 ];
 
 const optionSubtitle = ["One Word" , "Multiword"];
