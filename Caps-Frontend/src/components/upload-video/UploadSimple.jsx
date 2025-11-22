@@ -75,7 +75,7 @@ const UploadSimple = () => {
     const formData = new FormData();
     formData.append("video", file);
     formData.append("originalFileName", file.name);
-    formData.append("language", selectedLanguage);
+    formData.append("SelectedLang", selectedLanguage);
     formData.append("WordLimit", isOneword);
     formData.append("WordLayout", textPosition);
     if (isOneword) {

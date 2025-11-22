@@ -456,12 +456,27 @@ const Editor = ({
         const selectedTempNo = typeof styletempno === "number" ? styletempno : null;
         const presetName = (selectedTempNo && presetNameMap[selectedTempNo]) || "minimal-white";
 
-        // Calculate fontSize scaling factor
-        // Frontend preview is ~257px wide (9:16), backend renders at 1080px (for 9:16 portrait)
-        // For other aspect ratios: 1:1 = 1080px, 16:9 = 1920px width
-        const previewWidth = isMobile ? 222 : 257; // Default 9:16 preview width
-        const renderWidth = videoResolution === "16:9" ? 1920 : 1080; // Backend render width
-        const fontSizeScaleFactor = renderWidth / previewWidth;
+        // Calculate fontSize scaling factor based on preview vs backend render dimensions
+        // Backend (Remotion) renders at fixed dimensions:
+        // - 9:16 portrait: 1080x1920
+        // - 1:1 square: 1080x1080
+        // - 16:9 landscape: 1920x1080
+        
+        const previewWidth = isMobile ? 222 : 257; // Base preview width for 9:16
+        
+        // Backend Remotion render dimensions (fixed)
+        let backendRenderWidth;
+        if (videoResolution === "16:9") {
+          backendRenderWidth = 1920; // Landscape: 1920x1080
+        } else if (videoResolution === "1:1") {
+          backendRenderWidth = 1080; // Square: 1080x1080
+        } else {
+          backendRenderWidth = 1080; // Portrait 9:16: 1080x1920
+        }
+        
+        // Apply a dampening factor (0.75) to make text smaller than pure scaling
+        // This prevents text from appearing too large on the rendered video
+        const fontSizeScaleFactor = (backendRenderWidth / previewWidth) * 0.65;
         const scaledFontSize = Math.round(Fontsize * fontSizeScaleFactor);
 
         // Build style object according to SubtitleStyle schema from style_guide.md
@@ -484,16 +499,17 @@ const Editor = ({
           textShadow: selectedStyle?.textShadow,
         };
 
-        // console.log('Style payload:', { 
-        //   stylePreset: presetName,
-        //   yPosition, 
-        //   position: styleOverrides.position,
-        //   frontendFontSize: Fontsize,
-        //   scaledFontSize: scaledFontSize,
-        //   scaleFactor: fontSizeScaleFactor,
-        //   videoResolution,
-        //   styleOverrides 
-        // });
+        console.log('Style payload:', { 
+          stylePreset: presetName,
+          yPosition, 
+          position: styleOverrides.position,
+          frontendFontSize: Fontsize,
+          scaledFontSize: scaledFontSize,
+          scaleFactor: fontSizeScaleFactor,
+          videoResolution,
+          backendRenderWidth,
+          styleOverrides 
+        });
 
         // Remove undefined values to keep payload clean
         Object.keys(styleOverrides).forEach(key => {
