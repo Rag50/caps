@@ -553,7 +553,9 @@ const Editor = ({
 
         // Dismiss loading toast and navigate immediately
         toast.dismiss(loadingToastId);
-        toast.success("Video is being processed! You'll be notified when it's ready.");
+        toast.success("Video is being processed! You'll be notified when it's ready.", {
+          duration: 5000,
+        });
         
         // Set the rendering project ID in context for auto-download
         setRenderingProjectId(projectId);

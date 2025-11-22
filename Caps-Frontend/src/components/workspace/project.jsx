@@ -515,16 +515,18 @@ const Project = ({ }) => {
       <div>
         <h2 className="mb-2 text-xl font-semibold text-left">Latest Edits</h2>
 
-        <div className="grid grid-cols-2 gap-7 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black">
-          {showSkeleton ? (
-            renderSkeletons(5)
-          ) : videos.length === 0 ? (
-            <div className="w-[165px] h-[169px]">
-              <div className="w-full h-full rounded-lg" />
-            </div>
-          ) : (
-            renderVideos(videos)
-          )}
+        <div className="max-h-[600px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent">
+          <div className="grid grid-cols-2 gap-7 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black">
+            {showSkeleton ? (
+              renderSkeletons(5)
+            ) : videos.length === 0 ? (
+              <div className="w-[165px] h-[169px]">
+                <div className="w-full h-full rounded-lg" />
+              </div>
+            ) : (
+              renderVideos(videos)
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -547,7 +549,7 @@ const Project = ({ }) => {
         <ProjectContainer
           key={video.id}
           videoUrl={video.videoUrl}
-          thumbnailUrl={video.thumbnailUrl || '/capsailogo.png'}
+          thumbnailUrl={video.thumbnailUrl || '/thumbnail.webp'}
           createdAt={formatDate(video.createdAt)}
           projectid={video.id}
           hadleEditvideo={hadleEditvideo}
