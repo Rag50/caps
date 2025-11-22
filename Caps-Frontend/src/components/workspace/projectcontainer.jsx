@@ -255,7 +255,7 @@ const ProjectContainer = ({
       <div className="flex mt-[8px] flex-col">
         <div className="flex flex-row justify-between items-center">
           <div className="text-gray-800 dark:text-white text-[14px]">
-            {videoName}
+            {videoName && videoName.length > 15 ? `${videoName.slice(0, 15)}...` : videoName}
           </div>
           <div className="inline-block relative text-left" ref={dropdownRef}>
             <button
