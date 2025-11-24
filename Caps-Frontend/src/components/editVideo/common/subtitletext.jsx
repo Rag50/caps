@@ -166,9 +166,10 @@ const SubtitleText = ({
         top: `${position}px`,
         left: "50%",
         transform: "translateX(-50%)",
-        maxWidth: `${videoWidth - 40}px`,
+        width: `${videoWidth * 0.95}px`,
+        maxWidth: `${videoWidth * 0.95}px`,
         textAlign: "center",
-        padding: "0 10px",
+        padding: "0",
         fontSize: `${fontsize}px`,
         cursor: isDragging ? "grabbing" : "grab",
         userSelect: "none",
@@ -177,17 +178,18 @@ const SubtitleText = ({
         zIndex: 10,
         pointerEvents: "auto",
       }}
-      // className={"border-4 border-green-500"}
+      className={"border-4 border-green-500"}
       onMouseDown={handleStart}
       onTouchStart={handleStart}
     >
       <div
         ref={contentRef}
         className="relative group border-2 border-transparent hover:border-[#8781FF]"
+        style={{ width: "100%", minWidth: "90%" }}
       >
         <div
           className="whitespace-pre-wrap p-1"
-          style={{ ...style, color: selectedfontcolor || style.color , fontSize: `${fontsize}px`}}
+          style={{ ...style, color: selectedfontcolor || style.color , fontSize: `${fontsize}px`, width: "100%" }}
         >
         {currentSubtitle && (
           styletempno === 3 ? (

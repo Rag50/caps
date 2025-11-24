@@ -251,7 +251,7 @@ const Editor = ({
 
   const [position, setPosition] = useState(300);
   const [yPosition, setYPosition] = useState(50);
-  const [Fontsize, setFontsize] = useState(isMobile ? 30 : 22);
+  const [Fontsize, setFontsize] = useState(isMobile ? 24 : 18);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
@@ -381,7 +381,7 @@ const Editor = ({
         userdata = userData;
       }
 
-      console.log("userData in export:", userdata);
+      // console.log("userData in export:", userdata);
 
       let srtUrl = srt;
       // Show a loading toast
@@ -462,7 +462,8 @@ const Editor = ({
         // - 1:1 square: 1080x1080
         // - 16:9 landscape: 1920x1080
         
-        const previewWidth = isMobile ? 222 : 257; // Base preview width for 9:16
+        // Use actual preview width based on device
+        const previewWidth = isMobile ? 222 : 257;
         
         // Backend Remotion render dimensions (fixed)
         let backendRenderWidth;
@@ -474,15 +475,26 @@ const Editor = ({
           backendRenderWidth = 1080; // Portrait 9:16: 1080x1920
         }
         
-        // Apply a dampening factor (0.75) to make text smaller than pure scaling
-        // This prevents text from appearing too large on the rendered video
-        const fontSizeScaleFactor = (backendRenderWidth / previewWidth) * 0.65;
+        // Apply a dampening factor (0.5) to make text appropriately sized
+        // This scaling ensures preview matches final render proportionally
+        const fontSizeScaleFactor = (backendRenderWidth / previewWidth) * 0.6;
         const scaledFontSize = Math.round(Fontsize * fontSizeScaleFactor);
 
         // Build style object according to SubtitleStyle schema from style_guide.md
+        // Improved positioning thresholds for better pixel-perfect placement
+        // Top: 0-25%, Center: 25-75%, Bottom: 75-100%
+        let verticalPosition;
+        if (yPosition <= 25) {
+          verticalPosition = 'top';
+        } else if (yPosition >= 75) {
+          verticalPosition = 'bottom';
+        } else {
+          verticalPosition = 'center';
+        }
+        
         const styleOverrides = {
           // Core Layout & Colors
-          position: yPosition <= 30 ? 'top' : yPosition >= 70 ? 'bottom' : 'center',
+          position: verticalPosition,
           primaryColor: selectedfontcolor,
           backgroundColor: selectedStyle?.backgroundColor,
 
