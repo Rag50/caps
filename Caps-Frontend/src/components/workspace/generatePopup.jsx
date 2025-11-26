@@ -8,9 +8,9 @@ const GeneratePopup = ({ onClose }) => {
         
         {/* Top Section: Image Banner */}
         {/* In a real project, replace the src below with your exported MrBeast/Phone illustration */}
-        <div className="relative w-full h-64 bg-[#001f54] flex items-center justify-center overflow-hidden">
+        <div className="relative w-full h-48 sm:h-56 md:h-64 bg-[#001f54] flex items-center justify-center overflow-hidden">
           <img 
-            src="/generatePopup.webp" 
+            src="/generatePopup.png" 
             alt="Generating Subtitles Preview" 
             className="w-full h-full object-cover opacity-90"
           />

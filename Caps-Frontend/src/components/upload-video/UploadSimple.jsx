@@ -105,7 +105,7 @@ const UploadSimple = () => {
       
       // Add thumbnail blob to form data
       formData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
-    } catch (thumbnailError) {
+    } catch (thumbnailError) {   
       console.error("[Upload] Failed to extract thumbnail:", thumbnailError);
       // Continue with upload even if thumbnail extraction fails
     }
