@@ -264,15 +264,15 @@ const checkLimit = (event) => {
             >
               <div className="flex gap-2 items-center p-2 font-bold">
                 {selectedLanguage &&
-                  language.find((lang) => lang.value === selectedLanguage)?.img && (
+                  language.find((lang) => lang.id === selectedLanguage)?.img && (
                     <Image
-                      src={language.find((lang) => lang.value === selectedLanguage).img}
+                      src={language.find((lang) => lang.id === selectedLanguage).img}
                       className="w-6 h-6"
                       alt={selectedLanguage}
                     />
                   )}
                 {selectedLanguage &&
-                  language.find((lang) => lang.value === selectedLanguage)?.lottie && (
+                  language.find((lang) => lang.id === selectedLanguage)?.lottie && (
                     <Lottie
                       options={{ loop: true, autoplay: true, animationData }}
                       height={24}
@@ -281,7 +281,7 @@ const checkLimit = (event) => {
                     />
                   )}
                 {selectedLanguage ? (
-                  language.find((lang) => lang.value === selectedLanguage)?.label
+                  language.find((lang) => lang.id === selectedLanguage)?.label
                 ) : (
                   <span className="text-gray-400">Select</span>
                 )}
@@ -300,15 +300,15 @@ const checkLimit = (event) => {
                 <div className="absolute w-full flex flex-col p-2 gap-2 bg-white dark:bg-[#262729] top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] dark:border-[#262729] h-[240px] scrollbar-hidden overflow-y-auto z-50">
                   {language.map((lang) => (
                     <div
-                      key={lang.value}
+                      key={lang.id}
                       onClick={() => {
-                        setselectedLanguage(lang.value);
+                        setselectedLanguage(lang.id);
                         setLanguageError(""); // clear error on valid selection
                         setShowLanguage(false);
                       }}
                       className={`font-bold flex items-center gap-2 p-2 bg-[#F0F0F0] dark:bg-black rounded-[10px]
                         ${
-                          lang.value === selectedLanguage
+                          lang.id === selectedLanguage
                             ? "border-2 border-black dark:border-l dark:border-r dark:border-gray-700"
                             : "border border-[#F7F7F7] dark:border-none"
                         }`}
@@ -507,17 +507,17 @@ const checkLimit = (event) => {
 
 export default UplooadUi;
 export const language = [
-  { value: "en", label: "Hinglish", lottie: true },
-  { value: "en", label: "English", img: Usflag },
-  { value: "hi", label: "Hindi", img: Inflag },
-  { value: "bn", label: "🐅 Bengali" },
-  { value: "te", label: "🛕 Telugu" },
-  { value: "mr", label: "🚩 Marathi" },
-  { value: "ta", label: "🌴 Tamil" },
-  { value: "ur", label: "🕌 Urdu" },
-  { value: "gu", label: "🦁 Gujarati" },
-  { value: "kn", label: "🐘 Kannada" },
-  { value: "pa", label: "🌻 Punjabi" },
+  { id: "hinglish", value: "en", label: "Hinglish", lottie: true },
+  { id: "english", value: "en", label: "English", img: Usflag },
+  { id: "hindi", value: "hi", label: "Hindi", img: Inflag },
+  { id: "bengali", value: "bn", label: "🐅 Bengali" },
+  { id: "telugu", value: "te", label: "🛕 Telugu" },
+  { id: "marathi", value: "mr", label: "🚩 Marathi" },
+  { id: "tamil", value: "ta", label: "🌴 Tamil" },
+  { id: "urdu", value: "ur", label: "🕌 Urdu" },
+  { id: "gujarati", value: "gu", label: "🦁 Gujarati" },
+  { id: "kannada", value: "kn", label: "🐘 Kannada" },
+  { id: "punjabi", value: "pa", label: "🌻 Punjabi" },
 ];
 
 const optionSubtitle = ["One Word" , "Multiword"];
