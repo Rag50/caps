@@ -1,7 +1,7 @@
 "use client";
 import React, { useContext, useState, useEffect } from "react";
 import axios from "axios";
-import UploadUi from "./UploadUi";
+import UploadUi, { language } from "./UploadUi";
 import { useAppContext } from '@/context/AppContext';
 import useUserData from "@/hooks/useUserData";
 import UploadFailed from "./common/uploadFailed";
@@ -75,7 +75,12 @@ const UploadSimple = () => {
     const formData = new FormData();
     formData.append("video", file);
     formData.append("originalFileName", file.name);
-    formData.append("language", selectedLanguage);
+    
+    // Convert language ID to backend value
+    const selectedLang = language.find(lang => lang.id === selectedLanguage);
+    const languageValue = selectedLang?.value || selectedLanguage;
+    formData.append("language", languageValue);
+    
     formData.append("WordLimit", isOneword);
     formData.append("WordLayout", textPosition);
     if (isOneword) {
@@ -100,7 +105,7 @@ const UploadSimple = () => {
       
       // Add thumbnail blob to form data
       formData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
-    } catch (thumbnailError) {
+    } catch (thumbnailError) {   
       console.error("[Upload] Failed to extract thumbnail:", thumbnailError);
       // Continue with upload even if thumbnail extraction fails
     }

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 const GeneratePopup = ({ onClose }) => {
   return (
@@ -8,14 +9,16 @@ const GeneratePopup = ({ onClose }) => {
         
         {/* Top Section: Image Banner */}
         {/* In a real project, replace the src below with your exported MrBeast/Phone illustration */}
-        <div className="relative w-full h-64 bg-[#001f54] flex items-center justify-center overflow-hidden">
-          <img 
-            src="/generatePopup.webp" 
+        <div className="relative w-full h-48 sm:h-56 md:h-64 bg-[#001f54] flex items-center justify-center overflow-hidden">
+          <Image 
+            src="/generatePopup.png" 
             alt="Generating Subtitles Preview" 
-            className="w-full h-full object-cover opacity-90"
+            fill
+            className="object-cover opacity-90"
+            sizes="(max-width: 768px) 100vw, 448px"
           />
           {/* Fallback text if no image is present */}
-          <div className="absolute inset-0 flex items-center justify-center">
+          <div className="absolute inset-0 flex items-center justify-center z-10">
              <span className="text-white/20 text-4xl font-bold rotate-[-10deg]"></span>
           </div>
         </div>

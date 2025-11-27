@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Script from 'next/script';
 
 // Import components that will be rendered on the server
@@ -59,29 +60,64 @@ export const metadata = {
 export default function Home() {
   return (
     <>
-      <div className="dark:bg-black">
-        <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 bg-center bg-no-repeat bg-cover rounded-3xl h-[393px] md:h-[781px] bg-[url('https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/bgmobile1.webp')] md:bg-[url('https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/bg1.webp')]">
-          <div className="w-full h-full">
+       <div className="dark:bg-black">
+
+        {/* 🔥 FIXED LCP HERO WRAPPER */}
+        <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 rounded-2xl h-[393px] md:h-[781px] ">
+
+          {/* Mobile Background LCP Image */}
+          <Image
+            src="/assets/landing/bgmobile1.webp"
+            alt="Capsai background"
+            fill
+            priority
+            className="object-cover rounded-3xl sm:hidden"
+            sizes="(max-width: 640px) 100vw, 0px"
+            quality={90}
+          />
+
+          {/* Desktop Background LCP Image */}
+          <Image
+            src="/assets/landing/bg1.webp"
+            alt="Capsai background desktop"
+            fill
+            priority
+            className="object-cover rounded-xl hidden sm:block"
+            sizes="(min-width: 640px) 100vw, 0px"
+            quality={90}
+          />
+
+          {/* CONTENT OVERLAY */}
+          <div className="relative w-full h-full">
             <div className="relative">
               <Hero />
             </div>
+
             <div className="absolute flex flex-col items-center mt-8 md:mx-0 mx-2 top-[65%] md:top-[55%] md:left-[20%]">
               <ImageList />
             </div>
           </div>
         </div>
 
+        {/* REST OF PAGE */}
         <div className="mt-[160px] md:mt-[390px]">
           <div className="flex flex-col items-center justify-center w-full md:mb-20 md:mx-30">
             <Card />
           </div>
-          <h2 className="text-center text-[44px] md:text-6xl px-2 md:px-0 mt-6 md:mt-[120px] leading-[1.2] md:leading-[1] tracking-[-0.02em] md:tracking-[0]" style={{ fontFamily: "Anton, sans-serif" }}>Trusted by <br className="block md:hidden"/> 10,000 + Creators Across Globe</h2>
+
+          <h2 
+            className="text-center text-[44px] md:text-6xl px-2 md:px-0 mt-6 md:mt-[120px] leading-[1.2] md:leading-[1] tracking-[-0.02em] md:tracking-[0]"
+            style={{ fontFamily: "Anton, sans-serif" }}
+          >
+            Trusted by <br className="block md:hidden"/> 10,000 + Creators Across Globe
+          </h2>
+
           <TestimonialCarousel />
         </div>
 
         <FAQSection />
 
-        <div className="md:mb-[120px] mb-[80px] md:mt-[120px] ">
+        <div className="md:mb-[120px] mb-[80px] md:mt-[120px]">
           <CTAfooter />
         </div>
 
@@ -89,7 +125,6 @@ export default function Home() {
           <Footer />
         </footer>
 
-        {/* This renders the client-side component which handles the mobile nav bar and other interactive logic */}
         <HomePageClient />
       </div>
     </>
