@@ -7,7 +7,7 @@ const HTDS = () => {
         {
             id: 1,
             text: "Copy the URL of any YouTube Shorts video.",
-            image: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/g1.png", // Replace with actual path
+            image: "/assets/landing/g1.png", // Replace with actual path
         },
         {
             id: 2,
@@ -60,5 +60,4 @@ const HTDS = () => {
       </div>
   )
 }
-
-export default HTDS
+export default HTDS 

@@ -1,4 +1,5 @@
 // src/components/common/topnotification.jsx
+"use client";
 import React from "react";
 import topbanner from "../../assets/banner.png";
 import Image from "next/image";

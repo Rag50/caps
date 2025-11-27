@@ -178,7 +178,7 @@ const SubtitleText = ({
         zIndex: 10,
         pointerEvents: "auto",
       }}
-      className={"border-4 border-green-500"}
+      // className={"border-4 border-green-500"}
       onMouseDown={handleStart}
       onTouchStart={handleStart}
     >
