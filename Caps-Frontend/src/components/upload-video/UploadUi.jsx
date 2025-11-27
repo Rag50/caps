@@ -23,6 +23,7 @@ import LimitExceeded from "./popups/LimitExceeded"
 import FreeUserTimeLimit from "./popups/FreeUserTimeLimit"
 import SizeLimit from "./popups/SizeLimit"
 import Loader from "./popups/Loader"
+import Demopopup from "./popups/DemoPopup"
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
@@ -50,6 +51,7 @@ const UplooadUi = ({
   const [showLanguage, setShowLanguage] = useState(false);
   const [languageError, setLanguageError] = useState(""); // new for error handling
   const [isDragOver,setIsDragOver]=useState(false);
+  const [showDemoPopup, setShowDemoPopup] = useState(false);
 
   const handleFileClick = () => {
     if (!loggedIn) {
@@ -207,7 +209,8 @@ const checkLimit = (event) => {
   
   return (
     <>
-      
+
+      {showDemoPopup && <Demopopup onClose={() => setShowDemoPopup(false)} />}
 
       {getPremium && (<GetPremium/>)}
       
@@ -346,7 +349,15 @@ const checkLimit = (event) => {
             )}
 
 
-            <h1 className="font-bold dark:text-[#6C6C6D]">Subtitle length</h1>
+            <div className="flex justify-between items-center mb-1 w-full">
+              <h1 className="font-bold dark:text-[#6C6C6D]">Subtitle length</h1>
+              <button 
+                onClick={() => setShowDemoPopup(true)}
+                className="text-blue-500 hover:text-blue-700 text-base font-semibold"
+              >
+                See Demo
+              </button>
+            </div>
             <div className=" flex py-1 bg-[#F0F0F0] dark:bg-[#262729]  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
               {optionSubtitle.map((item, index) => (
                 <div
@@ -469,6 +480,7 @@ const checkLimit = (event) => {
 
           </>
         )} 
+        
         <style jsx>{`
           .upload-button {
             margin-top: 20px;
