@@ -23,7 +23,7 @@ import LimitExceeded from "./popups/LimitExceeded"
 import FreeUserTimeLimit from "./popups/FreeUserTimeLimit"
 import SizeLimit from "./popups/SizeLimit"
 import Loader from "./popups/Loader"
-import Demopopup from "./popups/DemoPopup"
+import Demopopup from "./popups/Demopopup"
 const UplooadUi = ({
   handleFileChange,
   confirmUpload,
