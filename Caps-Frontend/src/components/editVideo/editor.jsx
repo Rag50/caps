@@ -363,7 +363,7 @@ const Editor = ({
   };
 
   useEffect(() => {
-    // console.log("y postion adn x postino is : ", yPosition, position);
+    // console.log("y postion and x position is : ", yPosition, position);
   }, [yPosition]);
 
   // Function to handle the actual export with save
@@ -494,7 +494,7 @@ const Editor = ({
         
         const styleOverrides = {
           // Core Layout & Colors
-          position: verticalPosition,
+          position: yPosition + '%', // Exact percentage for fine-tuned placement
           primaryColor: selectedfontcolor,
           backgroundColor: selectedStyle?.backgroundColor,
 
