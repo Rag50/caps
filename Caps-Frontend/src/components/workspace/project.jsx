@@ -515,8 +515,8 @@ const Project = ({ }) => {
       <div>
         <h2 className="mb-2 text-xl font-semibold text-left">Latest Edits</h2>
 
-        <div className="max-h-[600px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent">
-          <div className="grid grid-cols-2 gap-7 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black">
+        <div className="max-h-[600px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent overflow-x-visible">
+          <div className="grid grid-cols-2 gap-7 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black overflow-visible">
             {showSkeleton ? (
               renderSkeletons(5)
             ) : videos.length === 0 ? (
@@ -624,7 +624,7 @@ const Project = ({ }) => {
           {/* {renderDragDropArea()} */}
           {/* {renderSearchBar()} */}
           {/* {rendermagicLink()} */}
-          <div className="mt-[10px] w-full space-y-4">
+          <div className="p-4 mt-[10px]  w-full space-y-4">
             <h1 className="font-bold text-[20px]">Lets...</h1>
             <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
 

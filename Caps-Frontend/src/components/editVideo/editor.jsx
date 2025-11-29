@@ -368,6 +368,7 @@ const Editor = ({
 
   // Function to handle the actual export with save
   const handleExportWithSave = async () => {
+    console.log("Starting export with save...");
     if (textPosition == "Shuffled text") {
       await downloadMp4FileFromUrl(inputVideo);
       router.push("/workspace/projects");
@@ -491,10 +492,12 @@ const Editor = ({
         } else {
           verticalPosition = 'center';
         }
+        // convert the y-position to intergers only . 
+        const integerYPosition = Math.round(yPosition);
         
         const styleOverrides = {
           // Core Layout & Colors
-          position: yPosition + '%', // Exact percentage for fine-tuned placement
+          position: integerYPosition + '%', // Exact percentage for fine-tuned placement
           primaryColor: selectedfontcolor,
           backgroundColor: selectedStyle?.backgroundColor,
 
@@ -511,7 +514,7 @@ const Editor = ({
           textShadow: selectedStyle?.textShadow,
         };
 
-        // console.log('Style payload:', { 
+        // console.log("Style payload:"  , { 
         //   stylePreset: presetName,
         //   yPosition, 
         //   position: styleOverrides.position,
