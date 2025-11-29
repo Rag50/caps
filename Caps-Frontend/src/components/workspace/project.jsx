@@ -61,11 +61,11 @@ const Project = ({ }) => {
   // Fetch user data from Firestore
   const fetchUserData = async () => {
     if (!user?.uid) return null;
-    
+
     try {
       const userDocRef = doc(db, 'users', user.uid);
       const userDocSnap = await getDoc(userDocRef);
-      
+
       if (userDocSnap.exists()) {
         const data = userDocSnap.data();
         setUserData(data);
@@ -274,7 +274,7 @@ const Project = ({ }) => {
           // console.log("User type:", currentUserData?.usertype, "isPremium:", isPremium);
           const hourLimit = isPremium ? 48 : 24;
           const timeLimit = hourLimit * 60 * 60; // Convert to seconds
-          
+
           const filteredVideos = sortedVideosList.filter(video => {
             const createdAtSeconds = video.createdAt.seconds;
             const timeDiff = now - createdAtSeconds;
@@ -302,7 +302,7 @@ const Project = ({ }) => {
   useEffect(() => {
     // Check if there are any processing videos
     const hasProcessingVideos = videos.some(video => video.status === 'processing');
-    
+
     if (!hasProcessingVideos) {
       return; // No need to poll if no videos are processing
     }
@@ -311,7 +311,7 @@ const Project = ({ }) => {
     const pollInterval = setInterval(async () => {
       try {
         const token = await getAuthToken();
-        
+
         if (!token) return;
 
         const response = await fetch(`${API_BASE_URL}/api/projects?limit=50`, {
@@ -353,7 +353,7 @@ const Project = ({ }) => {
           const isPremium = userData?.usertype === 'premium' || userData?.usertype === 'paid';
           const hourLimit = isPremium ? 48 : 24;
           const timeLimit = hourLimit * 60 * 60;
-          
+
           const filteredVideos = sortedVideosList.filter(video => {
             const createdAtSeconds = video.createdAt.seconds;
             const timeDiff = now - createdAtSeconds;
@@ -361,21 +361,21 @@ const Project = ({ }) => {
           });
 
           setVideos(filteredVideos);
-          
+
           // Check if renderingProjectId exists and if that project just became "rendered"
           if (renderingProjectId) {
             const renderingProject = filteredVideos.find(v => v.id === renderingProjectId);
             const prevRenderingProject = prevVideosRef.current.find(v => v.id === renderingProjectId);
-            
+
             // If project status changed from "processing" to "rendered"
-            if (renderingProject && 
-                renderingProject.status === "rendered" && 
-                prevRenderingProject?.status === "processing") {
+            if (renderingProject &&
+              renderingProject.status === "rendered" &&
+              prevRenderingProject?.status === "processing") {
               // The status change will trigger auto-download in ProjectContainer
               console.log("Project rendered, auto-download will trigger");
             }
           }
-          
+
           // Update ref for next comparison
           prevVideosRef.current = filteredVideos;
         }
@@ -515,8 +515,8 @@ const Project = ({ }) => {
       <div>
         <h2 className="mb-2 text-xl font-semibold text-left">Latest Edits</h2>
 
-        <div className="max-h-[600px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent overflow-x-visible">
-          <div className="grid grid-cols-2 gap-7 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black overflow-visible">
+        <div className="max-h-[600px] overflow-y-auto overflow-x-visible pr-2 scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent" style={{overflowClipMargin: '200px'}}>
+          <div className="grid grid-cols-2 gap-7 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black">
             {showSkeleton ? (
               renderSkeletons(5)
             ) : videos.length === 0 ? (
@@ -544,25 +544,23 @@ const Project = ({ }) => {
   };
 
   const renderVideos = (videoList) =>
-    videoList.map((video, index) => {     
-      return (
-        <ProjectContainer
-          key={video.id}
-          videoUrl={video.videoUrl}
-          thumbnailUrl={video.thumbnailUrl || '/thumbnail.webp'}
-          createdAt={formatDate(video.createdAt)}
-          projectid={video.id}
-          hadleEditvideo={hadleEditvideo}
-          deleteVideo={() => deleteVideo(video.id)}
-          videoindex={index}
-          status={video.status}
-          downloadVideo={() => downloadVideo(video.id)}
-          updateVideoName={updateVideoName}
-          outputVideoUrl={video.outputVideoUrl}
-          videoName={video.name || "video"}
-        />
-      );
-    });                                
+    videoList.map((video, index) => (
+      <ProjectContainer
+        key={video.id}
+        videoUrl={video.videoUrl}
+        thumbnailUrl={video.thumbnailUrl || '/thumbnail.webp'}
+        createdAt={formatDate(video.createdAt)}
+        projectid={video.id}
+        hadleEditvideo={hadleEditvideo}
+        deleteVideo={() => deleteVideo(video.id)}
+        videoindex={index}
+        status={video.status}
+        downloadVideo={() => downloadVideo(video.id)}
+        updateVideoName={updateVideoName}
+        outputVideoUrl={video.outputVideoUrl}
+        videoName={video.name || "video"}
+      />
+    ));
 
   const renderSkeletons = (count) =>
     [...Array(count)].map((_, index) => (

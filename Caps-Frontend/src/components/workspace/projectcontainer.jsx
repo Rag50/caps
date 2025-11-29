@@ -163,7 +163,7 @@ const ProjectContainer = ({
     };
   }, []);
   return (
-    <div className="w-full sm:w-[188px] bg-[#F7F7F7] dark:bg-black overflow-visible">
+    <div className="w-full   sm:w-[188px] bg-[#F7F7F7] dark:bg-black overflow-visible">
       {showGeneratePopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setShowGeneratePopup(false)}></div>
@@ -252,7 +252,7 @@ const ProjectContainer = ({
         </div> */}
       </div>
 
-      <div className="flex mt-[8px] flex-col relative">
+      <div className={`flex mt-[8px] flex-col relative`}>
         <div className="flex flex-row justify-between items-center">
           <div className="text-gray-800 dark:text-white text-[14px]">
             {videoName && videoName.length > 15 ? `${videoName.slice(0, 15)}...` : videoName}
@@ -266,7 +266,7 @@ const ProjectContainer = ({
             </button>
 
             {isOpen && (
-              <div className="absolute right-0 mt-3 w-[170px] rounded-[16px] z-[100] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
+              <div className="absolute right-0 top-full mt-1 w-[170px] rounded-[16px] z-[100] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
                 <div className="p-[10px] flex flex-col gap-[6px]">
                   {/* <button
                     onClick={() => setRename(!Rename)}
