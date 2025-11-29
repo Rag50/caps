@@ -1,16 +1,16 @@
 "use client";
-import React, { useContext, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import UploadUi, { language } from "./UploadUi";
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from "@/context/AppContext";
 import useUserData from "@/hooks/useUserData";
 import UploadFailed from "./common/uploadFailed";
 import iIcon from "../../assets/icon/iIcon.png";
 import Image from "next/image";
-import BottomSheet from "../common/bottomsheet";
-import { useTheme } from "../../context/ThemeContext";
 import TopRightNotification from "../common/topnotification";
+import { useTheme } from "../../context/ThemeContext";
 import { useRouter } from "next/navigation";
+import BottomSheet from "../common/bottomsheet"; // you were importing this too
 import { extractThumbnailFromFile } from "../../utils/videoThumbnail";
 
 const UploadSimple = () => {
@@ -30,22 +30,21 @@ const UploadSimple = () => {
   const [showUploadError, setShowUploadError] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
   const [isOneword, setisOneword] = useState(true);
-  const [projectId , setProjectId] = useState(null);
-  const { user } = useAppContext();
-  const { userData } = useUserData(user?.uid);
+  const [projectId, setProjectId] = useState(null);
   const [textPosition, setTextPosition] = useState("Clean layout");
+  const [videoSize, setVideoSize] = useState(0);
+
+  const { user, setVideoData } = useAppContext();
+  const { userData } = useUserData(user?.uid);
   const { theme } = useTheme();
   const router = useRouter();
-  const { setVideoData } = useAppContext();
-  let videoSize = 0;
-
-  // console.log("Base url is : " , process.env.NEXT_PUBLIC_API_BASE_URL);
-
 
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
-    videoSize = (uploadedFile.size) / (1000 * 1000)
-    console.log(videoSize);
+    if (!uploadedFile) return;
+    const sizeMb = uploadedFile.size / (1000 * 1000);
+    setVideoSize(sizeMb);
+
     setFile(uploadedFile);
     const videoObject = URL.createObjectURL(uploadedFile);
     setVideoPreview(videoObject);
@@ -72,61 +71,49 @@ const UploadSimple = () => {
     setShowConfirmationDialog(false);
     setShowProgressDialog(true);
 
-    const formData = new FormData();
-    formData.append("video", file);
-    formData.append("originalFileName", file.name);
-    
-    // Convert language ID to backend value
-    const selectedLang = language.find(lang => lang.id === selectedLanguage);
-    const languageValue = selectedLang?.value || selectedLanguage;
-    formData.append("language", languageValue);
-    
-    formData.append("WordLimit", isOneword);
-    formData.append("WordLayout", textPosition);
-    if (isOneword) {
-      formData.append("word_count", 1);
-    } else {
-      formData.append("word_count", 3);
-    }
-    if (userData) {
-      formData.append("useerdata", JSON.stringify(userData));
-      formData.append("uid", user?.uid);
-    }
-
-    // Extract and add thumbnail
     try {
-      // console.log("[Upload] Extracting thumbnail from video...");
-      const thumbnailData = await extractThumbnailFromFile(file, 1);
-      // console.log("[Upload] Thumbnail extracted:", {
-      //   size: thumbnailData.blob.size,
-      //   width: thumbnailData.width,
-      //   height: thumbnailData.height,
-      // });
-      
-      // Add thumbnail blob to form data
-      formData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
-    } catch (thumbnailError) {   
-      console.error("[Upload] Failed to extract thumbnail:", thumbnailError);
-      // Continue with upload even if thumbnail extraction fails
-    }
+      // 1) Build form data for INIT (no 'video' here)
+      const initFormData = new FormData();
+      initFormData.append("originalFilename", file.name);
 
-    try {
+      const selectedLangObj = language.find(
+        (langItem) => langItem.id === selectedLanguage
+      );
+      const languageValue = selectedLangObj?.value || selectedLanguage || "en";
+      initFormData.append("language", languageValue);
 
+      initFormData.append("WordLimit", String(isOneword));
+      initFormData.append("WordLayout", textPosition);
+      initFormData.append("word_count", isOneword ? "1" : "3");
+
+      if (userData) {
+        initFormData.append("useerdata", JSON.stringify(userData));
+        initFormData.append("uid", user?.uid || "");
+      }
+
+      // thumbnail
+      try {
+        const thumbnailData = await extractThumbnailFromFile(file, 1);
+        initFormData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
+      } catch (thumbnailError) {
+        console.error("[Upload] Failed to extract thumbnail:", thumbnailError);
+      }
+
+      // 2) Firebase ID token
       let idToken = null;
       if (user && user.getIdToken) {
         idToken = await user.getIdToken();
       } else if (user && user.uid && window.firebase?.auth) {
-        // fallback for firebase v9+ modular
         const currentUser = window.firebase.auth().currentUser;
         if (currentUser) {
           idToken = await currentUser.getIdToken();
         }
       }
 
-
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video`,
-        formData,
+      // 3) Call INIT endpoint (backend: /api/process-video-init)
+      const uploadUrlResponse = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init`,
+        initFormData,
         {
           headers: {
             "Content-Type": "multipart/form-data",
@@ -135,39 +122,40 @@ const UploadSimple = () => {
         }
       );
 
-    // {
-    //   "success": true,
-    //   "message": "Video processed successfully",
-    //   "data": {
-    //       "transcription": "1\n00:00:00,000 --> 00:00:00,160\nI\n\n2\n00:00:00,160 --> 00:00:00,440\nthink\n\n3\n00:00:00,440 --> 00:00:00,580\nlike\n\n4\n00:00:00,580 --> 00:00:00,760\nif\n\n5\n00:00:00,760 --> 00:00:00,880\nthey\n\n6\n00:00:00,880 --> 00:00:01,000\ncan\n\n7\n00:00:01,000 --> 00:00:01,180\ndo\n\n8\n00:00:01,180 --> 00:00:01,300\nit,\n\n9\n00:00:01,340 --> 00:00:01,420\nso\n\n10\n00:00:01,420 --> 00:00:01,580\ncan\n\n11\n00:00:01,580 --> 00:00:01,780\nI.\n\n12\n00:00:02,240 --> 00:00:02,560\nNow\n\n13\n00:00:02,560 --> 00:00:02,720\nyou're\n\n14\n00:00:02,720 --> 00:00:02,860\nlike,\n\n15\n00:00:02,920 --> 00:00:03,020\nwell,\n\n16\n00:00:03,180 --> 00:00:03,620\ndid\n\n17\n00:00:03,620 --> 00:00:03,760\nthey\n\n18\n00:00:03,760 --> 00:00:03,940\nhave\n\n19\n00:00:03,940 --> 00:00:04,060\na\n\n20\n00:00:04,060 --> 00:00:04,260\nhappy\n\n21\n00:00:04,260 --> 00:00:04,560\nexistence?\n\n22\n00:00:04,920 --> 00:00:05,240\nWell,\n\n23\n00:00:05,320 --> 00:00:05,440\nthey\n\n24\n00:00:05,440 --> 00:00:05,620\ndidn't\n\n25\n00:00:05,620 --> 00:00:05,660\nget\n\n26\n00:00:05,660 --> 00:00:05,760\nto\n\n27\n00:00:05,760 --> 00:00:05,920\npick\n\n28\n00:00:05,920 --> 00:00:06,060\nthe\n\n29\n00:00:06,060 --> 00:00:06,180\nwork\n\n30\n00:00:06,180 --> 00:00:06,320\nthey\n\n31\n00:00:06,320 --> 00:00:06,520\ndid,\n\n32\n00:00:06,580 --> 00:00:06,820\nbut\n\n33\n00:00:06,820 --> 00:00:06,900\nit\n\n34\n00:00:06,900 --> 00:00:07,060\nmeans\n\n35\n00:00:07,060 --> 00:00:07,140\nthat\n\n36\n00:00:07,140 --> 00:00:07,360\nyou\n\n37\n00:00:07,360 --> 00:00:07,540\ncan\n\n38\n00:00:07,540 --> 00:00:07,860\nwork.\n\n39\n00:00:08,020 --> 00:00:08,340\nThat's\n\n40\n00:00:08,340 --> 00:00:08,420\nif\n\n41\n00:00:08,420 --> 00:00:08,560\nyou\n\n42\n00:00:08,560 --> 00:00:08,740\nhave\n\n43\n00:00:08,740 --> 00:00:09,320\nthe\n\n44\n00:00:09,320 --> 00:00:09,480\ncat\n\n45\n00:00:09,480 --> 00:00:09,760\nbehind\n\n46\n00:00:09,760 --> 00:00:10,020\nyou.\n\n47\n00:00:10,240 --> 00:00:10,560\nYou\n\n48\n00:00:10,560 --> 00:00:10,700\ncan\n\n49\n00:00:10,700 --> 00:00:10,960\nwork\n\n50\n00:00:10,960 --> 00:00:11,180\nevery\n\n51\n00:00:11,180 --> 00:00:11,260\nhour.\n",
-    //       "inputFile": "gs://subtitlegen-input/1763049037_3b3176f386bf4d83820f8052b5cfb2a3.mp4",
-    //       "lang": "en",
-    //       "key": "1763049037_3b3176f386bf4d83820f8052b5cfb2a3.mp4",
-    //       "srt": "gs://subtitlegen-input/1763049037_3b3176f386bf4d83820f8052b5cfb2a3.srt",
-    //       "originalFilename": "Hormozi alex  (1).mp4",
-    //       "projectId": "bb4789b210c447148805a1b0e6624ba2",
-    //       "duration": 11.337007,
-    //       "fps": 30.0,
-    //       "width": 1080,
-    //       "height": 1920
-    //     }
-    // }
+      const initPayload =
+        uploadUrlResponse?.data?.data ?? uploadUrlResponse?.data;
+      const uploadUrl = initPayload?.uploadUrl;
+      const newProjectId = initPayload?.projectId;
 
+      if (!uploadUrl || !newProjectId) {
+        throw new Error("Backend did not return uploadUrl/projectId");
+      }
 
+      setProjectId(newProjectId);
 
+      // 4) Upload the video file directly to the signed URL
+      await axios.put(uploadUrl, file, {
+        headers: {
+          "Content-Type": "video/*",
+        },
+      });
 
-      // Debug: Log the actual response structure
-      // console.log("Response is : ", response);
-      // console.log("Backend response (raw):", response.data);
+      // 5) Call TRANSCRIBE endpoint
+      const transcribeFormData = new FormData();
+      transcribeFormData.append("projectId", newProjectId);
 
-      // The backend sometimes returns the useful payload nested under response.data.data
-      // e.g. response.data = { success, message, data: { transcription, rawData, ... } }
-      // or it may return the payload directly as response.data = { transcription, rawData, ... }
-      // Resolve the actual payload in a resilient way.
-      const payload = response?.data?.data ?? response?.data;
-      // console.log("Resolved payload:", payload);
+      const transcribeResponse = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-transcribe`,
+        transcribeFormData,
+        {
+          headers: {
+            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+          },
+        }
+      );
 
-      // Handle the response fields from the resolved payload
+      const payload =
+        transcribeResponse?.data?.data ?? transcribeResponse?.data;
 
       setTranscription(payload?.transcription ?? null);
       setVideodata(payload ?? null);
@@ -175,12 +163,12 @@ const UploadSimple = () => {
       setInputfile(payload?.inputFile ?? payload?.input_file ?? null);
       setSrt(payload?.srt ?? null);
       setLang(payload?.lang ?? null);
-      setProjectId(payload?.projectId ?? null);
+      setProjectId(payload?.projectId ?? newProjectId);
       setKeys3(payload?.key ?? payload?.key3 ?? null);
 
       const videoDataToSet = {
         inputFile:
-          textPosition == "Shuffled text"
+          textPosition === "Shuffled text"
             ? payload?.inputFile ?? payload?.input_file ?? videoPreview
             : videoPreview,
         inputFileExport: payload?.inputFile ?? payload?.input_file ?? null,
@@ -188,21 +176,18 @@ const UploadSimple = () => {
         transcription: payload?.transcription ?? null,
         raw: payload?.rawData ?? payload?.raw ?? null,
         srt: payload?.srt ?? null,
-        projectId : payload?.projectId ?? null,
+        projectId: payload?.projectId ?? newProjectId,
         lang: payload?.lang ?? null,
         key: payload?.key ?? payload?.key3 ?? null,
         isOneword: isOneword,
       };
 
-      // console.log("Setting video data:", videoDataToSet);
       setVideoData(videoDataToSet);
 
-      // Add a small delay to ensure context is updated before navigation
       setTimeout(() => {
         setShowProgressDialog(false);
         router.push("/edit-video");
       }, 100);
-
     } catch (error) {
       console.error("Error uploading file:", error);
       setShowProgressDialog(false);
@@ -215,20 +200,23 @@ const UploadSimple = () => {
     setVideoPreview(null);
     setShowVideo(false);
     setShowUploadError(false);
+    setTranscription(null);
+    setVideodata(null);
+    setRaw(null);
+    setInputfile(null);
+    setSrt(null);
+    setLang("");
+    setProjectId(null);
+    setKeys3(null);
     sessionStorage.removeItem("video");
   };
 
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    // console.log(userAgent)
     const isInstagram = userAgent.includes("Instagram");
-    // console.log(isInstagram)
     const isFacebook = userAgent.includes("FB");
-    // console.log(isFacebook)
-    const isEdge = userAgent.includes("Edg"); // Check for Edge browser
-    // console.log(isEdge)
+    const isEdge = userAgent.includes("Edg");
     if (/android/i.test(userAgent) && (isInstagram || isFacebook)) {
-      // Create a download link and auto-click
       setShowBottomSheet(true);
       return;
     }
@@ -254,8 +242,8 @@ const UploadSimple = () => {
         >
           Try Again
         </button>
-        <div class="flex mt-[18px] gap-2 p-2 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg text-[#276EF1] ">
-          <Image src={iIcon} width={24} height={24} />
+        <div className="flex mt-[18px] gap-2 p-2 items-center justify-center bg-[#D9EBFF] dark:bg-[#D9EBFF1A] text-[14px] rounded-lg text-[#276EF1] ">
+          <Image src={iIcon} width={24} height={24} alt="info" />
           <span>
             Ensure your video has clear speech and matches the selected
             language.
