@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import useAppStore from "@/store";
+import across from '../../../public/buzzy.png';
+import beast from '../../../public/Beast.png';
+
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import { useTheme } from "../../context/ThemeContext";
 import rgbImage from "../../assets/video/rgb.png";
@@ -49,6 +52,12 @@ const VideoStyleComponent = ({
     theme === "dark"
       ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Dragd.png"
       : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Drag.png",
+    theme === "dark"
+      ? across 
+      : across,
+    theme === "dark"
+      ? beast
+      : beast
   ];
 
   
