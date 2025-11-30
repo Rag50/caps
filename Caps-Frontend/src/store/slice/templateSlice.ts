@@ -203,32 +203,85 @@ const templateSlice = (set: any, get: any) => ({
         textTransform: "capitalize",
       },
     },
+    // {
+    //   //SPICY
+    //   tempNo: 13,
+    //   style: {
+    //     color: "#3BFFAA",
+    //     textShadow:
+    //       "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
+    //     fontFamily: "Spicy Rice",
+    //     fontSize: "24px",
+    //     fontStyle: "normal",
+    //     fontWeight: "400",
+    //     lineHeight: "normal",
+    //   },
+    // },
     {
-      //SPICY
+      // ACROSS
       tempNo: 13,
       style: {
-        color: "#3BFFAA",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60),-2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Spicy Rice",
+        fontFamily: "Impact, Arial Black, sans-serif",
         fontSize: "24px",
         fontStyle: "normal",
-        fontWeight: "400",
+        fontWeight: "900",
         lineHeight: "normal",
+        textTransform: "uppercase",
+
+
+        // Gradient fill for the text (bright cyan like the reference image)
+        background: "linear-gradient(180deg, #00FFFF 0%, #00DDFF 50%, #00BBFF 100%)",
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+        backgroundClip: "text",
+
+        // Stroke outline
+        WebkitTextStrokeWidth: "0.1px",
+        WebkitTextStrokeColor: "#003C52",
+        
+        // Drop shadow behind the text (renders below the gradient) + Neon glow effect
+        filter: "drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0px 0px 0px rgba(0, 255, 255, 0.8)) drop-shadow(0px 0px 0px rgba(0, 200, 255, 0.6))",
+
       },
     },
+
     {
-      //CAVE
+      //BEAST
       tempNo: 14,
       style: {
-        color: "#FFFFFF",
-        textShadow:
-          "2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60), 0px 4px 40px rgba(0, 0, 0, 0.60), 2px 2px 40px rgba(0, 0, 0, 0.40), 2px 2px 40px rgba(0, 0, 0, 0.60), -2px -2px 40px rgba(0, 0, 0, 0.60), 2px 2px 20px rgba(0, 0, 0, 0.60)",
-        fontFamily: "Arbutus",
-        fontSize: "24px", // Updated font size
-        fontStyle: "normal",
+        position: "40%",
+
+        fontSize: 150,
+        primaryColor: "#09F827",
+        secondaryColor: "#09F827",
+        // fontFamily: "Bangers, sans-serif",
+
+        strokeWidth: 0,
+        strokeColor: "transparent",
+
+        // === IMPROVED BEAST LOOK ===
+        color: "#09F827",
+        fontFamily: "Bangers",
         fontWeight: "400",
+        fontStyle: "normal",
         lineHeight: "normal",
+        textTransform: "uppercase",
+        letterSpacing: "0.6px",
+
+        // 🔥 Outer + inner glow + thick outline + depth
+      //   textShadow: `
+      //   0 0 12px rgba(0, 255, 0, 0.8),
+      //   0 0 24px rgba(0, 255, 0, 0.6),
+      //   2px 2px 0 #000,
+      //   -2px -2px 0 #000,
+      //   2px -2px 0 #000,
+      //   -2px 2px 0 #000,
+      //   4px 6px 12px rgba(0,0,0,0.7)
+      // `,
+
+        // Black cartoon stroke (thicker)
+        WebkitTextStrokeWidth: "3px",
+        WebkitTextStrokeColor: "#000",
       },
     },
     {

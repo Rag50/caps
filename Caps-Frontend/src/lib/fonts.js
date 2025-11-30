@@ -1,5 +1,5 @@
 import localFont from 'next/font/local'
-import { Schibsted_Grotesk, Bangers as BangersGoogle, Shojumaru } from 'next/font/google'
+import { Schibsted_Grotesk, Bangers as BangersGoogle, Shojumaru, Anton, Jost } from 'next/font/google'
 
 // Configure the Schibsted Grotesk font from Google Fonts
 export const schibstedGrotesk = Schibsted_Grotesk({
@@ -23,6 +23,23 @@ export const shojumaru = Shojumaru({
   weight: ['400'],
   display: 'swap',
   variable: '--font-shojumaru',
+})
+
+// Configure the Anton font from Google Fonts (Impact alternative)
+export const anton = Anton({
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+  variable: '--font-anton',
+})
+
+// Configure the Jost font from Google Fonts
+export const jost = Jost({
+  subsets: ['latin'],
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-jost',
 })
 
 // Configure the Bangers font (local)
