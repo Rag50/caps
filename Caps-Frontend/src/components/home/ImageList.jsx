@@ -50,11 +50,12 @@ import React, { useEffect, useRef, useState } from "react";
 
 export default function ImageList() {
   return (
-    <div className="flex justify-center w-full px-2 overflow-hidden">
+    <div className="flex justify-center w-full  overflow-hidden">
       <div className="w-full sm:max-w-[70%] md:max-w-[80%] lg:max-w-[98%] mt-5 md:mt-20 " >
         <div className="relative w-full overflow-hidden bg-white rounded-2xl">
           <video
-            src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/landingpagevideomrbeast.mp4"
+            // src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/landingpagevideomrbeast.mp4"
+            src="/herovideo.mp4"
             className="w-full h-auto max-h-[90vh] md:h-[500px] object-contain rounded-2xl"
             autoPlay
             muted
