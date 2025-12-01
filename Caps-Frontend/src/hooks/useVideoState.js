@@ -19,7 +19,7 @@ export function useVideoState() {
 
   const togglePlay = useCallback(() => {
     setIsPlaying((prev) => !prev);
-  },[]);
+  }, []);
 
   const pause = useCallback(() => {
     if (videoRef.current) {
@@ -39,7 +39,7 @@ export function useVideoState() {
           setIsSeeking(true);
           setCurrentTime(time);
           lastUpdateTime.current = time;
-          
+
           // Reset seeking state after a short delay
           setTimeout(() => {
             setIsSeeking(false);

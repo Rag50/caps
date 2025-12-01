@@ -87,6 +87,6 @@ export default function Edit() {
         keyS3={dataToUse.key}
         isOneword={dataToUse.isOneword}
       />
-    </div>  
+    </div>
   );
 }

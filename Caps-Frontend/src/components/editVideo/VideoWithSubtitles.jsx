@@ -101,7 +101,7 @@ const VideoWithSubtitles = ({
 
   // Calculate duration for Remotion (assuming 30 fps)
   const remotionFps = 30;
-  const duration = transformedCaptions.length > 0 
+  const duration = transformedCaptions.length > 0
     ? Math.max(...transformedCaptions.map(cap => cap.endTime || 0))
     : 10; // default 10 seconds if no captions
   const durationInFrames = Math.round(duration * remotionFps);
@@ -122,7 +122,6 @@ const VideoWithSubtitles = ({
     >
       {/* Remotion Player - uses stylePresets.ts */}
       <RemotionPreview
-        key={`${presetName}-${fontsize}-${yPositionPercent}-${selectedfontcolor}`}
         videoSrc={videoUrl}
         subtitles={transformedCaptions}
         presetName={presetName}
@@ -157,9 +156,9 @@ const VideoWithSubtitles = ({
           onMouseLeave={() => setIsHovered(false)}
         >
           <div className="border-transparent border-2 hover:border-[#96FF02]">
-            <div 
-              style={{ 
-                width: "70px", 
+            <div
+              style={{
+                width: "70px",
                 height: "27px",
                 background: "transparent"
               }}

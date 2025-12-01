@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, useMemo } from "react";
 import { Player } from "@remotion/player";
 import { SubtitleRenderer } from "../../remotion/SubtitleRenderer";
 import { getStylePreset } from "../../remotion/stylePresets";
@@ -8,7 +8,7 @@ import { getStylePreset } from "../../remotion/stylePresets";
 const RemotionPreview = ({
   videoSrc,
   subtitles,
-  presetName = 'slime', // Preset name from stylePresets.ts
+  presetName = 'slime',
   fontSize,
   yPosition,
   primaryColor,
@@ -25,47 +25,33 @@ const RemotionPreview = ({
   setCurrentTime,
 }) => {
   const playerRef = useRef(null);
-  const [videoDuration, setVideoDuration] = useState(0);
   const [isPlayerReady, setIsPlayerReady] = useState(false);
-  const [playerKey, setPlayerKey] = useState(0);
 
   // Build final styleOverrides from preset + user controls
-  const preset = getStylePreset(presetName);
-  const styleOverrides = {
-    ...preset,
-    fontSize: fontSize ? Number(fontSize) : preset.fontSize,
-    position: yPosition !== undefined ? `${yPosition}%` : preset.position,
-    primaryColor: primaryColor || preset.primaryColor,
-    backgroundColor: backgroundColor || preset.backgroundColor,
-  };
+  // Memoize to prevent unnecessary updates
+  const styleOverrides = useMemo(() => {
+    const preset = getStylePreset(presetName);
+    return {
+      ...preset,
+      fontSize: fontSize ? Number(fontSize) : preset.fontSize,
+      position: yPosition !== undefined ? `${yPosition}%` : preset.position,
+      primaryColor: primaryColor || preset.primaryColor,
+      backgroundColor: backgroundColor || preset.backgroundColor,
+    };
+  }, [presetName, fontSize, yPosition, primaryColor, backgroundColor]);
 
-  console.log('RemotionPreview:', {
-    presetName,
-    fontSize,
-    yPosition,
-    primaryColor,
-    styleOverrides,
-  });
-
-  // Force player re-render when style changes
-  useEffect(() => {
-    setPlayerKey(prev => prev + 1);
-  }, [fontSize, primaryColor, yPosition, presetName]);
-
-  // Get video duration when video loads
+  // Handle video metadata loading
   useEffect(() => {
     if (videoSrc && typeof window !== "undefined") {
       const video = document.createElement("video");
       video.src = videoSrc;
       video.onloadedmetadata = () => {
-        setVideoDuration(video.duration);
         setIsPlayerReady(true);
       };
       video.onerror = () => {
         console.error("Failed to load video metadata");
-        setIsPlayerReady(true); // Still set ready to avoid blocking
+        setIsPlayerReady(true);
       };
-      
       return () => {
         video.onloadedmetadata = null;
         video.onerror = null;
@@ -76,13 +62,10 @@ const RemotionPreview = ({
   // Sync play/pause
   useEffect(() => {
     if (!playerRef.current || !isPlayerReady) return;
-
     try {
       if (isPlaying) {
-        console.log('Playing video...');
         playerRef.current.play();
       } else {
-        console.log('Pausing video...');
         playerRef.current.pause();
       }
     } catch (error) {
@@ -93,7 +76,6 @@ const RemotionPreview = ({
   // Sync volume
   useEffect(() => {
     if (!playerRef.current || !isPlayerReady) return;
-    
     try {
       playerRef.current.setVolume(volume);
     } catch (error) {
@@ -101,23 +83,25 @@ const RemotionPreview = ({
     }
   }, [volume, isPlayerReady]);
 
-  // Sync seek with debouncing to prevent excessive seeks
+  // Sync seek
   const lastSeekTime = useRef(null);
-  
   useEffect(() => {
     if (!playerRef.current || currentTime === undefined || !isPlayerReady) return;
-    
+
     // Don't seek if the time came from onFrameUpdate (avoid circular updates)
-    if (lastSeekTime.current && Math.abs(lastSeekTime.current - currentTime) < 0.1) {
+    if (lastSeekTime.current && Math.abs(lastSeekTime.current - currentTime) < 0.05) {
       return;
     }
-    
+
     try {
       const frame = Math.round(currentTime * fps);
-      // Only seek if frame is within valid range
       if (frame >= 0 && frame < durationInFrames) {
-        playerRef.current.seekTo(frame);
-        lastSeekTime.current = currentTime;
+        // Only seek if the player's current time is significantly different
+        const currentPlayerTime = playerRef.current.getCurrentFrame() / fps;
+        if (Math.abs(currentPlayerTime - currentTime) > 0.1) {
+          playerRef.current.seekTo(frame);
+          lastSeekTime.current = currentTime;
+        }
       }
     } catch (error) {
       console.error("Error seeking:", error);
@@ -139,23 +123,12 @@ const RemotionPreview = ({
       }}
     >
       {!isPlayerReady && (
-        <div
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            color: "white",
-            fontSize: "14px",
-            zIndex: 10,
-          }}
-        >
+        <div className="absolute text-white text-sm z-10">
           Loading...
         </div>
       )}
-      
+
       <Player
-        // key={playerKey}
         ref={playerRef}
         component={SubtitleRenderer}
         inputProps={{
@@ -175,7 +148,6 @@ const RemotionPreview = ({
         loop={false}
         showVolumeControls={false}
         allowFullscreen={false}
-        spaceKeyToPlayOrPause={false}
         style={{
           width: "100%",
           height: "100%",
@@ -191,32 +163,17 @@ const RemotionPreview = ({
         }}
         onFrameUpdate={({ frame }) => {
           const time = typeof frame === "number" ? frame / fps : NaN;
-          console.log('Remotion onFrameUpdate:', { frame, time, fps, durationInFrames });
-          if (typeof setCurrentTime === 'function') {
-            setCurrentTime(time);
+          // console.log("Remotion Frame:", frame, "Time:", time, "IsPlaying:", isPlaying);
+          if (typeof setCurrentTime === 'function' && !isNaN(time)) {
+            // If playing, always update. If not playing, only update if significant change (seek)
+            if (isPlaying || Math.abs(currentTime - time) > 0.1) {
+              setCurrentTime(time);
+            }
           }
         }}
-        onPlay={() => {
-          console.log('Remotion onPlay');
-          if (setIsPlaying) {
-            setIsPlaying(true);
-          }
-        }}
-        onPause={() => {
-          console.log('Remotion onPause');
-          if (setIsPlaying) {
-            setIsPlaying(false);
-          }
-        }}
-        onEnded={() => {
-          console.log('Remotion onEnded');
-          if (setIsPlaying) {
-            setIsPlaying(false);
-          }
-        }}
-        onError={(error) => {
-          console.error("Player error:", error);
-        }}
+        onPlay={() => setIsPlaying && setIsPlaying(true)}
+        onPause={() => setIsPlaying && setIsPlaying(false)}
+        onEnded={() => setIsPlaying && setIsPlaying(false)}
       />
     </div>
   );
