@@ -79,8 +79,10 @@ const RemotionPreview = ({
 
     try {
       if (isPlaying) {
+        console.log('Playing video...');
         playerRef.current.play();
       } else {
+        console.log('Pausing video...');
         playerRef.current.pause();
       }
     } catch (error) {
@@ -100,14 +102,22 @@ const RemotionPreview = ({
   }, [volume, isPlayerReady]);
 
   // Sync seek with debouncing to prevent excessive seeks
+  const lastSeekTime = useRef(null);
+  
   useEffect(() => {
     if (!playerRef.current || currentTime === undefined || !isPlayerReady) return;
+    
+    // Don't seek if the time came from onFrameUpdate (avoid circular updates)
+    if (lastSeekTime.current && Math.abs(lastSeekTime.current - currentTime) < 0.1) {
+      return;
+    }
     
     try {
       const frame = Math.round(currentTime * fps);
       // Only seek if frame is within valid range
       if (frame >= 0 && frame < durationInFrames) {
         playerRef.current.seekTo(frame);
+        lastSeekTime.current = currentTime;
       }
     } catch (error) {
       console.error("Error seeking:", error);
@@ -145,7 +155,7 @@ const RemotionPreview = ({
       )}
       
       <Player
-        key={playerKey}
+        // key={playerKey}
         ref={playerRef}
         component={SubtitleRenderer}
         inputProps={{
@@ -161,6 +171,11 @@ const RemotionPreview = ({
         controls={false}
         clickToPlay={false}
         doubleClickToFullscreen={false}
+        autoPlay={false}
+        loop={false}
+        showVolumeControls={false}
+        allowFullscreen={false}
+        spaceKeyToPlayOrPause={false}
         style={{
           width: "100%",
           height: "100%",
@@ -169,23 +184,32 @@ const RemotionPreview = ({
           opacity: isPlayerReady ? 1 : 0.5,
           transition: "opacity 0.3s ease-in-out",
         }}
-        onFrameUpdate={(frame) => {
-          const time = frame / fps;
-          if (setCurrentTime) {
+        renderLoading={() => <div>Loading...</div>}
+        errorFallback={({ error }) => {
+          console.error("Player render error:", error);
+          return <div>Error loading video</div>;
+        }}
+        onFrameUpdate={({ frame }) => {
+          const time = typeof frame === "number" ? frame / fps : NaN;
+          console.log('Remotion onFrameUpdate:', { frame, time, fps, durationInFrames });
+          if (typeof setCurrentTime === 'function') {
             setCurrentTime(time);
           }
         }}
         onPlay={() => {
+          console.log('Remotion onPlay');
           if (setIsPlaying) {
             setIsPlaying(true);
           }
         }}
         onPause={() => {
+          console.log('Remotion onPause');
           if (setIsPlaying) {
             setIsPlaying(false);
           }
         }}
         onEnded={() => {
+          console.log('Remotion onEnded');
           if (setIsPlaying) {
             setIsPlaying(false);
           }
