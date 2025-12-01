@@ -17,15 +17,15 @@ function FramePreviews({
   projectId,
 }) {
 
-  // console.log("FramePreviews props:", {
-  //   videoSrc,
-  //   duration,
-  //   currentTime,
-  //   pixelsPerSecond,
-  //   setCurrentTime,
-  //   raw,
-  //   centerFrameIndex,
-  // });
+  console.log("FramePreviews props:", {
+    videoSrc,
+    duration,
+    currentTime,
+    pixelsPerSecond,
+    setCurrentTime,
+    raw,
+    centerFrameIndex,
+  });
   const containerRef = useRef(null);
   const { setFrames, frames } = useFrames();
   const frameHeight = 40;
@@ -37,6 +37,30 @@ function FramePreviews({
     pixelsPerSecond,
     setCurrentTime,
   });
+
+  // Calculate active frame index based on currentTime (same logic as VideoCaptionComponents)
+  const activeFrameIndex = React.useMemo(() => {
+    if (!frames.length) return -1;
+    
+    const index = frames.findIndex(frame => {
+      const timeStart = frame.startTime;
+      const timeEnd = frame.endTime;
+      return currentTime >= timeStart && currentTime <= timeEnd;
+    });
+    
+    console.log("Active frame calculation:", {
+      currentTime,
+      activeFrameIndex: index,
+      totalFrames: frames.length,
+      sampleFrame: frames[0] ? {
+        startTime: frames[0].startTime,
+        endTime: frames[0].endTime,
+        word: frames[0].word
+      } : null
+    });
+    
+    return index;
+  }, [currentTime, frames]);
 
   // console.log("Frames are : " , frames);
 
@@ -241,7 +265,7 @@ function FramePreviews({
         ) : (
           // Absolutely position frames using the identical `left` and `width` from segments/frames
           frames.map((frame, index) => {
-            const isActive = index === centerFrameIndex;
+            const isActive = index === activeFrameIndex;
             return (
               <div
                 key={index}
@@ -253,11 +277,14 @@ function FramePreviews({
                   boxSizing: "border-box",
                   margin: 0,
                   padding: 0,
-                  border: "1px solid rgba(255,255,255,0.2)",
-                  outline: isActive ? "3px solid black" : "none",
+                  border: isActive ? "2px solid #007BFF" : "1px solid rgba(255,255,255,0.2)",
                   borderRadius: "4px",
                   overflow: "hidden",
                   cursor: "pointer",
+                  boxShadow: isActive ? "0 0 10px rgba(0, 123, 255, 0.8)" : "none",
+                  transform: isActive ? "scale(1.05)" : "scale(1)",
+                  transition: "all 0.2s ease",
+                  zIndex: isActive ? 10 : 1,
                 }}
                 onClick={() => setCurrentTime(frame.startTime)}
                 title={frame.word}

@@ -83,6 +83,9 @@ importers:
       '@radix-ui/react-slot':
         specifier: ^1.1.2
         version: 1.1.2(@types/react@18.3.5)(react@18.3.1)
+      '@remotion/player':
+        specifier: ^4.0.379
+        version: 4.0.379(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@sajari/react-search-ui':
         specifier: ^6.0.0
         version: 6.0.0(@types/react@18.3.5)(autoprefixer@10.4.20(postcss@8.4.44))(postcss@8.4.44)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -243,8 +246,8 @@ importers:
         specifier: ^10.1.0
         version: 10.1.0(react@18.3.1)
       remotion:
-        specifier: ^4.0.251
-        version: 4.0.255(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: ^4.0.379
+        version: 4.0.379(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       rsuite:
         specifier: ^5.67.0
         version: 5.70.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -2326,6 +2329,12 @@ packages:
     resolution: {integrity: sha512-wZ+uF1+Zc43qG+cOJzioBmLUNjRa7ApdcT0LI1VvaYvH5GdfjzUJOorLX9V/vAci0XMJ50UZ+qsh79aUlw2yqg==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0
+
+  '@remotion/player@4.0.379':
+    resolution: {integrity: sha512-3SS2PbIWQpXCLmvhFzEw9x+noKZh4mnAAFvHlWdr7yWqygFcXdatt4griaJ1lQrzfOCVZPBN3jLvx2OeiwRIzw==}
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
 
   '@rsuite/icon-font@4.0.0':
     resolution: {integrity: sha512-rZTgpTH3H3HLczCA2rnkWfoMKm0ZXoRzsrkVujfP/FfslnKUMvO6w56pa8pCvhWGpNEPUsLS2ULnFGpTEcup/Q==}
@@ -4974,8 +4983,8 @@ packages:
     resolution: {integrity: sha512-NcDiDkTLuPR+++OCKB0nWafEmhg/Da8aUPLPMQbK+bxKKCm1/S5he+AqYa4PlMCVBalb4/yxIRub6qkEx5yJbw==}
     engines: {node: '>= 0.4'}
 
-  remotion@4.0.255:
-    resolution: {integrity: sha512-4vqrkluEfEccOjqDuFb7PdkcFMvGiJv4KTw2Q2YNIM0trwDzFboXbd7rQXSHyUVOrHrHkmZALVqLojYeevbEpQ==}
+  remotion@4.0.379:
+    resolution: {integrity: sha512-yduqrrCHBD+Ob/aPfP7TmRxveP6eyqjSt4c+XQ0iq8uPSV0yTDCLVShhqEhJclWwcKc0Nsxsp7dXeXnPGZVgZg==}
     peerDependencies:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
@@ -8098,6 +8107,12 @@ snapshots:
       '@react-types/shared': 3.24.1(react@18.3.1)
       react: 18.3.1
 
+  '@remotion/player@4.0.379(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+      remotion: 4.0.379(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+
   '@rsuite/icon-font@4.0.0': {}
 
   '@rsuite/icons@1.0.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
@@ -11029,7 +11044,7 @@ snapshots:
       es-errors: 1.3.0
       set-function-name: 2.0.2
 
-  remotion@4.0.255(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+  remotion@4.0.379(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
