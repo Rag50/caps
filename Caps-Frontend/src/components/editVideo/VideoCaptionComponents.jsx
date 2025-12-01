@@ -185,17 +185,40 @@ const VideoCaptionComponents = ({
   }
 
   // Use the correct property names from srt-parser-2, with fallbacks
-  const timeStart = item.startSeconds || convertTimeFormat(item.startSeconds || item.startSeconds) || 0;
-  const timeEnd = item.endSeconds || convertTimeFormat(item.endSeconds || item.endSeconds) || 0;
+  // If startSeconds/endSeconds exist as numbers, use them directly
+  // Otherwise, parse from startTime/endTime strings
+  const timeStart = typeof item.startSeconds === 'number' 
+    ? item.startSeconds 
+    : convertTimeFormat(item.startTime);
+  const timeEnd = typeof item.endSeconds === 'number' 
+    ? item.endSeconds 
+    : convertTimeFormat(item.endTime);
   const isActive = currentTime >= timeStart && currentTime <= timeEnd;
 
   // Scroll into view when active
   useEffect(() => {
     if (isActive && containerRef.current) {
-      containerRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
+      // Find the scrollable parent container
+      const scrollableParent = containerRef.current.closest('.overflow-y-auto, .overflow-auto, [style*="overflow-y"]');
+      
+      if (scrollableParent) {
+        // Get element position relative to scrollable parent
+        const elementRect = containerRef.current.getBoundingClientRect();
+        const parentRect = scrollableParent.getBoundingClientRect();
+        const relativeTop = elementRect.top - parentRect.top + scrollableParent.scrollTop;
+        
+        // Scroll to center the element
+        scrollableParent.scrollTo({
+          top: relativeTop - (parentRect.height / 2) + (elementRect.height / 2),
+          behavior: 'smooth'
+        });
+      } else {
+        // Fallback to default scrollIntoView
+        containerRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
     }
   }, [isActive]);
 
@@ -264,8 +287,10 @@ const VideoCaptionComponents = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => setCurrentCaption(indexValue)}
-      className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] border-[#F7F7F7] cursor-pointer border ${
-        isActive || isHovered || current === indexValue
+      className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] border-[#F7F7F7] cursor-pointer border transition-all duration-200 ${
+        isActive
+          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#27272A] shadow-lg ring-2 ring-blue-400 dark:ring-blue-600"
+          : isHovered || current === indexValue
           ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#27272A]"
           : "bg-white dark:bg-[black] dark:border-[#27272A] "
       } md:mb-3 mb-[10px]`}

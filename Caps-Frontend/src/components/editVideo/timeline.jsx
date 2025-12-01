@@ -16,25 +16,17 @@ const Timeline = ({
   projectId,
 }) => {
 
-  // console.log("Timeline props:", {
-  //   captions,
-  //   setCurrentTime,
-  //   currentTime,
-  //   duration,
-  //   pixelsPerSecond,
-  //   inputVideo,
-  //   isPlaying,
-  //   raw,
-  //   transcriptions
-  // });
-
-  useEffect(() => {
-    // console.log("Timeline: captions changed", {
-    //   isArray: Array.isArray(captions),
-    //   length: Array.isArray(captions) ? captions.length : undefined,
-    //   first: Array.isArray(captions) && captions.length > 0 ? captions[0] : undefined,
-    // });
-  }, [captions]);
+  console.log("Timeline props:", {
+    captions,
+    setCurrentTime,
+    currentTime,
+    duration,
+    pixelsPerSecond,
+    inputVideo,
+    isPlaying,
+    raw,
+    transcriptions
+  });
 
   const timelineRef = useRef(null);
   const containerRef = useRef(null);

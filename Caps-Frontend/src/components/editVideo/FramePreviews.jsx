@@ -17,15 +17,15 @@ function FramePreviews({
   projectId,
 }) {
 
-  // console.log("FramePreviews props:", {
-  //   videoSrc,
-  //   duration,
-  //   currentTime,
-  //   pixelsPerSecond,
-  //   setCurrentTime,
-  //   raw,
-  //   centerFrameIndex,
-  // });
+  console.log("FramePreviews props:", {
+    videoSrc,
+    duration,
+    currentTime,
+    pixelsPerSecond,
+    setCurrentTime,
+    raw,
+    centerFrameIndex,
+  });
   const containerRef = useRef(null);
   const { setFrames, frames } = useFrames();
   const frameHeight = 40;
@@ -253,8 +253,7 @@ function FramePreviews({
                   boxSizing: "border-box",
                   margin: 0,
                   padding: 0,
-                  border: "1px solid rgba(255,255,255,0.2)",
-                  outline: isActive ? "3px solid black" : "none",
+                  border: isActive ? "3px solid #000000" : "1px solid rgba(255,255,255,0.2)",
                   borderRadius: "4px",
                   overflow: "hidden",
                   cursor: "pointer",

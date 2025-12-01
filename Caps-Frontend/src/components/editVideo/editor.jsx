@@ -53,6 +53,7 @@ import logo from "../../assets/logo.svg";
 import ThumbSlide from './ThumbSlide'
 import TimelineComponent from "./timeline";
 import srtParser2 from "srt-parser-2";
+import { getStylePreset } from "@/remotion/stylePresets";
 
 // Helper to convert SRT time (HH:MM:SS,ms) to seconds (float)
 const parseSrtTimeToSeconds = (time) => {
@@ -190,28 +191,17 @@ const Editor = ({
   const [styleoption, setstyleoption] = useState(addoptionsStyle[0]);
 
   const captionStyles = useAppStore((state) => state?.captionStyles);
-
-  // console.log("captionStyles from store:", captionStyles);
+  const availablePresets = useAppStore((state) => state?.availablePresets);
   const captionColors = useAppStore((state) => state.captionColors);
-  const [played, setPlayed] = useState(0); // Store the played progress
+  const [played, setPlayed] = useState(0);
   const [selectedFont, setSelectedFont] = useState(null);
 
-  // const [color, setColor] = useState("#FFFFFFFF");
-  const [selectedfontcolor, setselectedfontcolor] = useState(
-    captionStyles[9]["style"]["color"]
-  );
-  // console.log("captionstyle color", captionStyles[10]['style']['color'])
-  const [selectedStyle, setSelectedStyle] = useState(captionStyles[9]["style"]);
+  // Preset selection (now uses preset names from stylePresets.ts)
+  const [selectedPresetName, setSelectedPresetName] = useState('slime'); // Default preset
+  const [selectedPresetIndex, setSelectedPresetIndex] = useState(0); // For UI mapping
+  const [selectedfontcolor, setselectedfontcolor] = useState('#FFE23B'); // Default from slime preset
   const [styletempno, setStyletempno] = useState(10);
-  
-  // Debug: Log whenever selectedStyle changes
-  useEffect(() => {
-    console.log("==== Selected Style Updated ====");
-    console.log("Current Selected Style:", selectedStyle);
-    console.log("Style Temp Number:", styletempno);
-    console.log("Selected Font Color:", selectedfontcolor);
-    console.log("================================");
-  }, [selectedStyle, styletempno, selectedfontcolor]);
+
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -221,28 +211,18 @@ const Editor = ({
   const pixelsPerSecond = 60;
 
   const handleFontClick = (index) => {
-    const style = captionStyles.find(
-      (style) => style.tempNo === index + 1
-    )?.style;
-    console.log("==== Font Selection Debug ====");
-    console.log("Selected Index:", index);
-    console.log("Selected Template Number (1-based):", index + 1);
-    console.log("Selected Font Details:", captionStyles[index]);
-    console.log("Selected Style Object:", style);
-    console.log("Font Family:", style?.fontFamily);
-    console.log("Font Weight:", style?.fontWeight);
-    console.log("Font Size:", style?.fontSize);
-    console.log("Font Color:", captionStyles[index]?.["style"]?.["color"]);
-    console.log("Text Shadow:", style?.textShadow);
-    console.log("Background Color:", style?.backgroundColor);
-    console.log("Letter Spacing:", style?.letterSpacing);
-    console.log("Line Height:", style?.lineHeight);
-    console.log("Text Transform:", style?.textTransform);
-    console.log("==============================");
-    // store a 1-based temp number so it matches the templateSlice.tempNo values
+    // Get preset name from captionStyles mapping
+    const presetName = captionStyles[index]?.presetName || availablePresets[index] || 'slime';
+    const preset = getStylePreset(presetName);
+    
+    setSelectedPresetIndex(index);
+    setSelectedPresetName(presetName);
     setStyletempno(index + 1);
-    setSelectedStyle(style);
-    setselectedfontcolor(captionStyles[index]["style"]["color"]);
+    
+    // Set default color from preset if available
+    if (preset.primaryColor) {
+      setselectedfontcolor(preset.primaryColor);
+    }
   };
 
   const handleColorChange = (color) => {
@@ -390,21 +370,22 @@ const Editor = ({
 
   // Function to handle the actual export with save
   const handleExportWithSave = async () => {
-    console.log("Starting export with save...");
     if (textPosition == "Shuffled text") {
       await downloadMp4FileFromUrl(inputVideo);
       router.push("/workspace/projects");
     } else {
       setShowWelcome(true);
       const xPosition = "45.6";
-      const fontFamily = selectedStyle?.fontFamily || "Montserrat";
+      
+      // Get current preset for font family
+      const currentPreset = getStylePreset(selectedPresetName);
+      const fontFamily = currentPreset?.fontFamily || "Montserrat";
+      
       const uid = user?.uid;
       let userdata;
       if (userData) {
         userdata = userData;
       }
-
-      // console.log("userData in export:", userdata);
 
       let srtUrl = srt;
       // Show a loading toast
@@ -459,26 +440,9 @@ const Editor = ({
         // Backend expects a JSON string here
         formData.append("subtitles", JSON.stringify(captionsToSend));
 
-        // Map numeric style index (styletempno) to backend preset names
-        const presetNameMap = {
-          1: "bam",
-          2: "zap",
-          3: "buzz",
-          4: "pop",
-          5: "ice",
-          6: "wave",
-          7: "shine",
-          8: "glow",
-          9: "slime",
-          10: "buzzy",
-          11: "clash",
-          12: "drag",
-          13: "across",
-        };
-
-        // styletempno is stored as a 1-based tempNo (set in handleFontClick)
-        const selectedTempNo = typeof styletempno === "number" ? styletempno : null;
-        const presetName = (selectedTempNo && presetNameMap[selectedTempNo]) || "minimal-white";
+        // Use the selected preset name directly
+        // Frontend now uses same preset names as backend (from stylePresets.ts)
+        const presetName = selectedPresetName || "slime";
 
         // Calculate fontSize scaling factor based on preview vs backend render dimensions
         // Backend (Remotion) renders at fixed dimensions:
@@ -518,23 +482,26 @@ const Editor = ({
         // convert the y-position to intergers only . 
         const integerYPosition = Math.round(yPosition);
         
+        // Get current preset to extract style properties
+        const currentPreset = getStylePreset(selectedPresetName);
+        
         const styleOverrides = {
           // Core Layout & Colors
           position: integerYPosition + '%', // Exact percentage for fine-tuned placement
           primaryColor: selectedfontcolor,
-          backgroundColor: selectedStyle?.backgroundColor,
+          backgroundColor: currentPreset?.backgroundColor,
 
           // Typography
           fontSize: scaledFontSize, // Scaled font size for backend rendering
-          fontFamily: selectedStyle?.fontFamily,
-          fontWeight: selectedStyle?.fontWeight,
-          fontStyle: selectedStyle?.fontStyle,
-          textTransform: selectedStyle?.textTransform,
-          letterSpacing: selectedStyle?.letterSpacing,
-          lineHeight: selectedStyle?.lineHeight,
+          fontFamily: currentPreset?.fontFamily,
+          fontWeight: currentPreset?.fontWeight,
+          fontStyle: currentPreset?.fontStyle,
+          textTransform: currentPreset?.textTransform,
+          letterSpacing: currentPreset?.letterSpacing,
+          lineHeight: currentPreset?.lineHeight,
 
           // Effects & Shadows
-          textShadow: selectedStyle?.textShadow,
+          textShadow: currentPreset?.textShadow,
         };
 
         // console.log("Style payload:"  , { 
@@ -1426,7 +1393,7 @@ const Editor = ({
                 srtUrl={srt}
                 captions={captions}
                 setCaptions={setCaptions}
-                style={selectedStyle}
+                presetName={selectedPresetName}
                 styletempno={styletempno}
                 selectedfontcolor={selectedfontcolor}
                 position={position}
@@ -1606,6 +1573,56 @@ const Editor = ({
                 </div>
               </div>
               <div className="mt-[30px] pb-[200px] md:pb-[0px] w-full">
+                {/* Caption Controls Box - Above Timeline */}
+                <div className="w-full bg-white dark:bg-[#1D1C20] rounded-lg p-4 mb-3">
+                  <div className="grid grid-cols-2 gap-4">
+                    {/* X Position Slider */}
+                    <div>
+                      <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
+                        X Position: {Math.round((position / 420) * 100)}%
+                      </label>
+                      <input
+                        type="range"
+                        min="0"
+                        max="420"
+                        value={position}
+                        onChange={(e) => setPosition(Number(e.target.value))}
+                        className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
+                        style={{
+                          accentColor: theme === "dark" ? "#96FF02" : "#4A90E2",
+                        }}
+                      />
+                      <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        <span>Top</span>
+                        <span>Bottom</span>
+                      </div>
+                    </div>
+
+                    {/* Font Size Slider */}
+                    <div>
+                      <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
+                        Font Size: {Fontsize}px
+                      </label>
+                      <input
+                        type="range"
+                        min="40"  
+                        max="250"
+                        value={Fontsize}
+                        onChange={(e) => setFontsize(Number(e.target.value))}
+                        className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
+                        style={{
+                          accentColor: theme === "dark" ? "#96FF02" : "#4A90E2",
+                        }}
+                      />
+                      <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        <span>40px</span>
+                        <span>250px</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Timeline Component */}
                 <div className="w-full bg-white dark:bg-[#1D1C20] rounded-lg overflow-hidden">
                   <FrameProvider>
                     <TimelineComponent
