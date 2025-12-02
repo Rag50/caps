@@ -519,7 +519,7 @@ const checkLimit = (event) => {
 
 export default UplooadUi;
 export const language = [
-  { id: "hinglish", value: "en", label: "Hinglish", lottie: true },
+  { id: "hinglish", value: "he", label: "Hinglish", lottie: true },
   { id: "english", value: "en", label: "English", img: Usflag },
   { id: "hindi", value: "hi", label: "Hindi", img: Inflag },
   { id: "bengali", value: "bn", label: "🐅 Bengali" },
