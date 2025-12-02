@@ -912,21 +912,32 @@ const Editor = ({
   const [isLoading, setIsLoading] = useState(true);
   const [Aiemoji, setAiemoji] = useState(false);
   const AIEmojiHadler = async () => {
+  try {
     setAiemoji(true);
+
     const captionsToSend = captions;
+
+    const token = await auth.currentUser?.getIdToken?.();
+
     const response = await axios.post(
-      `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}/aiemoji-sync`,
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/aiemoji-sync`, // ✅ fixed URL
+      { transcriptions: captionsToSend },
       {
-        transcriptions: captionsToSend,
+        headers: token
+          ? { Authorization: `Bearer ${token}` } // ✅ send Bearer token if present
+          : {},
       }
     );
 
-    let updatedtransciptions = response.data.transcriptions;
-
-    setCaptions(updatedtransciptions);
-
+    const updatedtranscriptions = response.data?.transcriptions || [];
+    setCaptions(updatedtranscriptions);
+  } catch (err) {
+    console.error("AI Emoji sync failed:", err);
+    toast.error("Failed to apply AI Emojis. Please try again.");
+  } finally {
     setAiemoji(false);
-  };
+  }
+};
   return (
     <div className="relative border-4">
       <div
