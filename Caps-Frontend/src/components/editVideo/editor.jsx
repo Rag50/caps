@@ -206,11 +206,11 @@ const Editor = ({
 
   // Debug: Log whenever selectedStyle changes
   useEffect(() => {
-    console.log("==== Selected Style Updated ====");
-    console.log("Current Selected Style:", selectedStyle);
-    console.log("Style Temp Number:", styletempno);
-    console.log("Selected Font Color:", selectedfontcolor);
-    console.log("================================");
+    // console.log("==== Selected Style Updated ====");
+    // console.log("Current Selected Style:", selectedStyle);
+    // console.log("Style Temp Number:", styletempno);
+    // console.log("Selected Font Color:", selectedfontcolor);
+    // console.log("================================");
   }, [selectedStyle, styletempno, selectedfontcolor]);
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
@@ -224,21 +224,21 @@ const Editor = ({
     const style = captionStyles.find(
       (style) => style.tempNo === index + 1
     )?.style;
-    console.log("==== Font Selection Debug ====");
-    console.log("Selected Index:", index);
-    console.log("Selected Template Number (1-based):", index + 1);
-    console.log("Selected Font Details:", captionStyles[index]);
-    console.log("Selected Style Object:", style);
-    console.log("Font Family:", style?.fontFamily);
-    console.log("Font Weight:", style?.fontWeight);
-    console.log("Font Size:", style?.fontSize);
-    console.log("Font Color:", captionStyles[index]?.["style"]?.["color"]);
-    console.log("Text Shadow:", style?.textShadow);
-    console.log("Background Color:", style?.backgroundColor);
-    console.log("Letter Spacing:", style?.letterSpacing);
-    console.log("Line Height:", style?.lineHeight);
-    console.log("Text Transform:", style?.textTransform);
-    console.log("==============================");
+    // console.log("==== Font Selection Debug ====");
+    // console.log("Selected Index:", index);
+    // console.log("Selected Template Number (1-based):", index + 1);
+    // console.log("Selected Font Details:", captionStyles[index]);
+    // console.log("Selected Style Object:", style);
+    // console.log("Font Family:", style?.fontFamily);
+    // console.log("Font Weight:", style?.fontWeight);
+    // console.log("Font Size:", style?.fontSize);
+    // console.log("Font Color:", captionStyles[index]?.["style"]?.["color"]);
+    // console.log("Text Shadow:", style?.textShadow);
+    // console.log("Background Color:", style?.backgroundColor);
+    // console.log("Letter Spacing:", style?.letterSpacing);
+    // console.log("Line Height:", style?.lineHeight);
+    // console.log("Text Transform:", style?.textTransform);
+    // console.log("==============================");
     // store a 1-based temp number so it matches the templateSlice.tempNo values
     setStyletempno(index + 1);
     setSelectedStyle(style);

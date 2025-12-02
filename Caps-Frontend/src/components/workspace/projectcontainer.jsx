@@ -7,7 +7,7 @@ import downloaddark from "../../assets/icon/Download--Streamline-Lucide (2).png"
 import exporticon from "../../assets/icon/exporticon.png";
 import deleteicon from "../../assets/icon/deleteIcon.png";
 import Link from "next/link";
-import {getAuth} from "firebase/auth";
+import { getAuth } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
 import axios from "axios";
 import { toast } from "react-hot-toast";
@@ -15,6 +15,8 @@ import { useTheme } from "next-themes";
 import Processing from './processing';
 import GeneratePopup from './generatePopup';
 import { useAppContext } from '@/context/AppContext';
+
+import { createPortal } from "react-dom";
 
 const ProjectContainer = ({
   projectid,
@@ -33,6 +35,7 @@ const ProjectContainer = ({
 
   // console.log("thumbnail url is : ", thumbnailUrl);
   const [isOpen, setIsOpen] = useState(false);
+  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
   const [showGeneratePopup, setShowGeneratePopup] = useState(false);
   const { theme } = useTheme();
   const [Rename, setRename] = useState(false);
@@ -43,9 +46,20 @@ const ProjectContainer = ({
   // console.log("outPutvideo url received as prop is : ", outputVideoUrl);
 
   const dropdownRef = useRef(null);
+  const dropdownContentRef = useRef(null);
   // console.log("date", createdAt);const dropdownRef = useRef(null);
   // console.log("date", createdAt);
-  const toggleDropdown = () => setIsOpen(!isOpen);
+
+  const toggleDropdown = () => {
+    if (!isOpen && dropdownRef.current) {
+      const rect = dropdownRef.current.getBoundingClientRect();
+      setDropdownPosition({
+        top: rect.bottom + window.scrollY + 4,
+        left: rect.right - 170 + window.scrollX // Align right edge, width is 170px
+      });
+    }
+    setIsOpen(!isOpen);
+  };
   // console.log("download is : ", download);
   const downloadicon = theme === "dark" ? download : downloaddark;
   // const handleDelete = () => {
@@ -130,7 +144,7 @@ const ProjectContainer = ({
   };
 
 
-                            
+
   // 🔽 Auto-download logic when project is rendered
   useEffect(() => {
     // Only run if this project matches the renderingProjectId
@@ -143,7 +157,7 @@ const ProjectContainer = ({
       // Trigger auto-download immediately
       toast.success("Video is ready! Downloading now...");
       handledownloadVideo(outputVideoUrl);
-      
+
       // Clear renderingProjectId to prevent re-triggering
       setRenderingProjectId(null);
     }
@@ -152,7 +166,11 @@ const ProjectContainer = ({
   // 🔽 Close dropdown on click outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target) &&
+        (!dropdownContentRef.current || !dropdownContentRef.current.contains(event.target))
+      ) {
         setIsOpen(false);
       }
     };
@@ -224,11 +242,11 @@ const ProjectContainer = ({
           </video>
         )}
         {status === "processing" && (
-          <div 
+          <div
             className="absolute inset-0 z-10 bg-black bg-opacity-50 mb-4 flex items-end justify-center rounded-lg cursor-pointer"
             onClick={() => setShowGeneratePopup(true)}
           >
-            <Processing  isLoading={true} />
+            <Processing isLoading={true} />
           </div>
         )}
         {/* <div className="flex absolute inset-0 justify-center items-center opacity-0 group-hover:opacity-100">
@@ -265,8 +283,17 @@ const ProjectContainer = ({
               <MoreVertical className="w-5 h-5 text-gray-800 dark:text-white" />
             </button>
 
-            {isOpen && (
-              <div className="absolute right-0 top-full mt-1 w-[170px] rounded-[16px] z-[100] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5">
+            {isOpen && typeof document !== 'undefined' && createPortal(
+              <div
+                ref={dropdownContentRef}
+                style={{
+                  position: 'absolute',
+                  top: `${dropdownPosition.top}px`,
+                  left: `${dropdownPosition.left}px`,
+                  zIndex: 9999
+                }} 
+                className="w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5"
+              >
                 <div className="p-[10px] flex flex-col gap-[6px]">
                   {/* <button
                     onClick={() => setRename(!Rename)}
@@ -304,7 +331,8 @@ const ProjectContainer = ({
                     Delete
                   </button>
                 </div>
-              </div>
+              </div>,
+              document.body
             )}
           </div>
         </div>

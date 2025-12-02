@@ -515,7 +515,7 @@ const Project = ({ }) => {
       <div>
         <h2 className="mb-2 text-xl font-semibold text-left">Latest Edits</h2>
 
-        <div className="max-h-[600px] overflow-y-auto overflow-x-visible pr-2 scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent" style={{overflowClipMargin: '200px'}}>
+        <div className="max-h-[600px] overflow-y-auto overflow-x-visible pr-2 scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent" style={{ overflowClipMargin: '200px' }}>
           <div className="grid grid-cols-2 gap-7 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black">
             {showSkeleton ? (
               renderSkeletons(5)
