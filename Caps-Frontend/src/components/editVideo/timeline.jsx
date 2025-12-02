@@ -16,25 +16,17 @@ const Timeline = ({
   projectId,
 }) => {
 
-  // console.log("Timeline props:", {
-  //   captions,
-  //   setCurrentTime,
-  //   currentTime,
-  //   duration,
-  //   pixelsPerSecond,
-  //   inputVideo,
-  //   isPlaying,
-  //   raw,
-  //   transcriptions
-  // });
-
-  useEffect(() => {
-    // console.log("Timeline: captions changed", {
-    //   isArray: Array.isArray(captions),
-    //   length: Array.isArray(captions) ? captions.length : undefined,
-    //   first: Array.isArray(captions) && captions.length > 0 ? captions[0] : undefined,
-    // });
-  }, [captions]);
+  console.log("Timeline props:", {
+    captions,
+    setCurrentTime,
+    currentTime,
+    duration,
+    pixelsPerSecond,
+    inputVideo,
+    isPlaying,
+    raw,
+    transcriptions
+  });
 
   const timelineRef = useRef(null);
   const containerRef = useRef(null);
@@ -44,7 +36,7 @@ const Timeline = ({
   const [containerWidth, setContainerWidth] = useState(0);
   const [centerFrameIndex, setCenterFrameIndex] = useState(null);
 
-  // ... (all the hooks from the previous step remain the same) ...
+  // Measure container width
   useEffect(() => {
     if (!containerRef.current) return;
     const observer = new ResizeObserver(([entry]) => {
@@ -101,7 +93,7 @@ const Timeline = ({
         const frame = frames[i];
         const progress = (centerX - start) / frame.width;
         const time = frame.startTime + progress * (frame.endTime - frame.startTime);
-        
+
         // Only update if the time difference is significant to avoid micro-updates
         if (Math.abs(time - currentTime) > 0.1) {
           setCurrentTime(time);
@@ -132,7 +124,7 @@ const Timeline = ({
         <div style={{ width: `${containerWidth / 2}px`, flexShrink: 0 }} />
 
         {/* Timeline content */}
-        <div style={{ width: `${totalFramesWidth}px`, position: "relative",zIndex:0 }}>
+        <div style={{ width: `${totalFramesWidth}px`, position: "relative", zIndex: 0 }}>
           <CaptionTrack
             captions={captions}
             currentTime={currentTime}
@@ -172,7 +164,7 @@ const Timeline = ({
         />
         <div className="w-[4px] flex-1 bg-black dark:bg-white" />
       </div>
-    </div>
+    </div >
   );
 };
 

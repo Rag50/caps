@@ -1,17 +1,15 @@
 import React, { useRef, useState, useEffect } from "react";
-import ReactPlayer from "react-player";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import { Close } from "@mui/icons-material";
 import Image from "next/image";
-import SubtitleText from "./common/subtitletext";
+import RemotionPreview from "./RemotionPreview";
 
-import { ResizableBox } from '../../components/ui/resizable-box';
 const VideoWithSubtitles = ({
   usertype,
   videoUrl,
-  style,
+  presetName = 'slime', // Now we accept preset name instead of style object
   styletempno,
   selectedfontcolor,
   captions,
@@ -35,45 +33,15 @@ const VideoWithSubtitles = ({
   isInternalUpdate,
 }) => {
 
-  // console.log("VideoWithSubtitles props:", {
-  //   usertype,
-  //   videoUrl,
-  //   style,
-  //   styletempno,
-  //   selectedfontcolor,
-  //   captions,
-  //   position,
-  //   setPosition,
-  //   fontsize,
-  //   onProgress,
-  //   videoResolution,
-  //   setDuration,
-  //   setIsPlaying,
-  //   isPlaying,
-  //   volume,
-  //   setVolume,
-  //   currentTime,
-  //   setCurrentTime,
-  //   onLoadedMetadata,
-  //   seek,
-  //   setFontsize,
-  //   setYPosition,
-  //   updateTime,
-  //   isInternalUpdate,
-  // });
-  
-
-  const [currentSubtitle, setCurrentSubtitle] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [isDraggingSubtitle, setIsDraggingSubtitle] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [xPosition, setXPosition] = useState(50); // 0-100% (left to right)
   const isMobile = useIsMobile();
-  const [isInternalSeeking, setIsInternalSeeking] = useState(false);
-  const videoRef = useRef(null);
-  // console.log(usertype);
-  function formatTimeToSeconds(time) {
+
+  // Transform captions to Remotion format
+  const formatTimeToSeconds = (time) => {
     if (!time) return 0;
+    if (typeof time === 'number') return time;
     const [hours, minutes, seconds] = time.split(":");
     const [sec, ms] = seconds.split(",");
     return (
@@ -82,71 +50,14 @@ const VideoWithSubtitles = ({
       parseInt(sec, 10) +
       parseInt(ms, 10) / 1000
     );
-  }
-
-  const handleProgress = (state) => {
-    if (!isInternalSeeking && isFinite(state.playedSeconds)) {
-      updateCurrentSubtitle(state.playedSeconds);
-    }
   };
 
-  const debounceSeek = useRef(null);
-  const lastSeekTime = useRef(0);
-  
-  useEffect(() => {
-    const handleSeek = () => {
-      if (videoRef.current && !isInternalSeeking && isFinite(currentTime) && currentTime >= 0) {
-        // Only seek if the time difference is significant to avoid micro-seeks
-        if (Math.abs(currentTime - lastSeekTime.current) > 0.1) {
-          try {
-            setIsInternalSeeking(true);
-            videoRef.current.seekTo(currentTime, "seconds");
-            lastSeekTime.current = currentTime;
-
-            // Update on-video subtitle immediately on seek (even if paused)
-            updateCurrentSubtitle(currentTime);
-
-            // Reset internal seeking state after a short delay
-            setTimeout(() => setIsInternalSeeking(false), 200);
-          } catch (error) {
-            console.error("Error seeking video:", error);
-            setIsInternalSeeking(false);
-          }
-        }
-      }
-    };
-
-    // Add a small delay to ensure the player is ready
-    const timer = setTimeout(handleSeek, 100);
-    
-    return () => clearTimeout(timer);
-  }, [currentTime, isInternalSeeking]);
-
-  const updateCurrentSubtitle = (playedSeconds) => {
-    if (!captions.length) return;
-
-    // Update global time only when not internally seeking to avoid loops
-    if (!isInternalSeeking) {
-      if (updateTime) {
-        updateTime(playedSeconds);
-      } else if (Math.abs(playedSeconds - lastSeekTime.current) > 0.05) {
-        setCurrentTime(playedSeconds);
-        lastSeekTime.current = playedSeconds;
-      }
-    }
-    
-    const current = captions.find(
-      (sub) => {
-        const startTime = sub.startSeconds || formatTimeToSeconds(sub.startTime || sub.timeStart);
-        const endTime = sub.endSeconds || formatTimeToSeconds(sub.endTime || sub.timeEnd);
-        
-        return playedSeconds >= startTime && playedSeconds <= endTime;
-      }
-    );
-    
-    onProgress?.(playedSeconds);
-    setCurrentSubtitle(current ? (current.text || current.value) : "");
-  };
+  const transformedCaptions = captions.map(cap => ({
+    startTime: cap.startSeconds ?? formatTimeToSeconds(cap.startTime ?? cap.timeStart),
+    endTime: cap.endSeconds ?? formatTimeToSeconds(cap.endTime ?? cap.timeEnd),
+    text: cap.text ?? cap.value ?? "",
+    words: cap.words || undefined,
+  }));
 
   const calculateDimensions = () => {
     const resolutions = {
@@ -179,51 +90,58 @@ const VideoWithSubtitles = ({
   };
 
   const { width, height } = calculateDimensions();
-  //const videoWidth = 1280; // Width of the video in the ffmpeg command
-  const videoHeight = 280; // Height of the video in the ffmpeg command
 
+  // Calculate Y position percentage
+  const yPositionPercent = (position / height) * 100;
+
+  // Update Y position when position changes
   useEffect(() => {
-    // Convert pixel position to percentage (0-100)
-    // position is in pixels from top, height is total video height
-    const percentageFromTop = (position / height) * 100;
-    setYPosition(percentageFromTop);
-  }, [position, height]);
+    setYPosition(yPositionPercent);
+  }, [position, height, setYPosition, yPositionPercent]);
+
+  // Calculate duration for Remotion (assuming 30 fps)
+  const remotionFps = 30;
+  const duration = transformedCaptions.length > 0
+    ? Math.max(...transformedCaptions.map(cap => cap.endTime || 0))
+    : 10; // default 10 seconds if no captions
+  const durationInFrames = Math.round(duration * remotionFps);
+
+  // Update duration when it changes
+  useEffect(() => {
+    if (duration > 0) {
+      setDuration(duration);
+    }
+  }, [duration, setDuration]);
+
   return (
     <div
+      className="border-4 border-green-500"
       style={{
         position: "relative",
       }}
     >
-      <ReactPlayer
-        ref={videoRef}
-        className="overflow-hidden"
-        url={videoUrl}
-        controls={false}
-        playing={isPlaying}
+      {/* Remotion Player - uses stylePresets.ts */}
+      <RemotionPreview
+        videoSrc={videoUrl}
+        subtitles={transformedCaptions}
+        presetName={presetName}
+        fontSize={fontsize}
+        yPosition={yPositionPercent}
+        primaryColor={selectedfontcolor}
+        watermarkType={usertype === "premium" ? "paid" : "free"}
+        durationInFrames={durationInFrames}
+        fps={remotionFps}
+        width={width}
+        height={height}
+        isPlaying={isPlaying}
+        setIsPlaying={setIsPlaying}
         volume={volume}
-        onProgress={handleProgress}
-        width={`${width}px`}
-        height={`${height}px`}
-        progressInterval={10}
-        onDuration={(duration) => setDuration(duration)}
-        playsInline={true}
-        onEnded={() => setIsPlaying(false)}
-        config={{
-          file: {
-            attributes: {
-              style: {
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-              },
-            },
-            forceVideo: true,
-          },
-        }}
+        currentTime={currentTime}
+        setCurrentTime={setCurrentTime}
       />
-      {/* watermark  usertype != premium*/}
 
-      {usertype != "premium" && (
+      {/* Remove watermark popup trigger - now handled by Remotion */}
+      {usertype !== "premium" && (
         <div
           style={{
             position: "absolute",
@@ -231,16 +149,19 @@ const VideoWithSubtitles = ({
             right: "25px",
             zIndex: 2,
             cursor: "pointer",
+            pointerEvents: "auto",
           }}
           onClick={() => setIsPopupOpen(true)}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
           <div className="border-transparent border-2 hover:border-[#96FF02]">
-            <img
-              src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Watermark.png"
-              alt="Logo"
-              style={{ width: "70px", height: "27px" }}
+            <div
+              style={{
+                width: "70px",
+                height: "27px",
+                background: "transparent"
+              }}
             />
           </div>
           {isHovered && (
@@ -248,38 +169,6 @@ const VideoWithSubtitles = ({
           )}
         </div>
       )}
-
-      {/* Subtitle Overlay */}
-      {/* {console.log("Rendering SubtitleText with props:", {
-        style,
-        styletempno,
-        position,
-        fontsize,
-        selectedfontcolor,
-        isDraggingSubtitle,
-        currentSubtitle,
-        videoHeight: height,
-        videoWidth: width,
-        setYPosition,
-        isPlaying,
-      })} */}
-
-      <SubtitleText
-        style={style}
-        styletempno={styletempno}
-        position={position}
-        setPosition={setPosition}
-        fontsize={fontsize}
-        setFontsize={setFontsize}
-        selectedfontcolor={selectedfontcolor}
-        isDraggingSubtitle={isDraggingSubtitle}
-        currentSubtitle={currentSubtitle}
-        videoHeight={height}
-        videoWidth={width}
-        setYPosition={setYPosition}
-        isPlaying={isPlaying}
-      />
-
       {/* Popup */}
       {isPopupOpen && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
