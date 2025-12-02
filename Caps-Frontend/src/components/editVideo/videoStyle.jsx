@@ -52,12 +52,12 @@ const VideoStyleComponent = ({
     theme === "dark"
       ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Dragd.png"
       : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Drag.png",
-    theme === "dark"
-      ? across 
-      : across,
-    theme === "dark"
-      ? beast
-      : beast
+    // theme === "dark"
+    //   ? across 
+    //   : across,
+    // theme === "dark"
+    //   ? beast
+    //   : beast
   ];
 
   

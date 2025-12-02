@@ -203,7 +203,7 @@ const Editor = ({
   // console.log("captionstyle color", captionStyles[10]['style']['color'])
   const [selectedStyle, setSelectedStyle] = useState(captionStyles[9]["style"]);
   const [styletempno, setStyletempno] = useState(10);
-  
+
   // Debug: Log whenever selectedStyle changes
   useEffect(() => {
     console.log("==== Selected Style Updated ====");
@@ -485,10 +485,10 @@ const Editor = ({
         // - 9:16 portrait: 1080x1920
         // - 1:1 square: 1080x1080
         // - 16:9 landscape: 1920x1080
-        
+
         // Use actual preview width based on device
         const previewWidth = isMobile ? 222 : 257;
-        
+
         // Backend Remotion render dimensions (fixed)
         let backendRenderWidth;
         if (videoResolution === "16:9") {
@@ -498,7 +498,7 @@ const Editor = ({
         } else {
           backendRenderWidth = 1080; // Portrait 9:16: 1080x1920
         }
-        
+
         // Apply a dampening factor (0.5) to make text appropriately sized
         // This scaling ensures preview matches final render proportionally
         const fontSizeScaleFactor = (backendRenderWidth / previewWidth) * 0.6;
@@ -517,7 +517,7 @@ const Editor = ({
         }
         // convert the y-position to intergers only . 
         const integerYPosition = Math.round(yPosition);
-        
+
         const styleOverrides = {
           // Core Layout & Colors
           position: integerYPosition + '%', // Exact percentage for fine-tuned placement
@@ -567,7 +567,7 @@ const Editor = ({
             "watermarkConfig",
             JSON.stringify({ type: userType }) // <-- THIS is valid JSON
           );
-        }                                         
+        }
 
         formData.append("style", JSON.stringify(styleOverrides));
 
@@ -594,10 +594,10 @@ const Editor = ({
         toast.success("Video is being processed! You'll be notified when it's ready.", {
           duration: 5000,
         });
-        
+
         // Set the rendering project ID in context for auto-download
         setRenderingProjectId(projectId);
-        
+
         // Navigate to workspace immediately
         router.push("/workspace/projects");
       } catch (error) {
@@ -912,20 +912,31 @@ const Editor = ({
   const [isLoading, setIsLoading] = useState(true);
   const [Aiemoji, setAiemoji] = useState(false);
   const AIEmojiHadler = async () => {
-    setAiemoji(true);
-    const captionsToSend = captions;
-    const response = await axios.post(
-      `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}/aiemoji-sync`,
-      {
-        transcriptions: captionsToSend,
-      }
-    );
+    try {
+      setAiemoji(true);
 
-    let updatedtransciptions = response.data.transcriptions;
+      const captionsToSend = captions;
 
-    setCaptions(updatedtransciptions);
+      const token = await auth.currentUser?.getIdToken?.();
 
-    setAiemoji(false);
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/aiemoji-sync`, // ✅ fixed URL
+        { transcriptions: captionsToSend },
+        {
+          headers: token
+            ? { Authorization: `Bearer ${token}` } // ✅ send Bearer token if present
+            : {},
+        }
+      );
+
+      const updatedtranscriptions = response.data?.transcriptions || [];
+      setCaptions(updatedtranscriptions);
+    } catch (err) {
+      console.error("AI Emoji sync failed:", err);
+      toast.error("Failed to apply AI Emojis. Please try again.");
+    } finally {
+      setAiemoji(false);
+    }
   };
   return (
     <div className="relative border-4">
