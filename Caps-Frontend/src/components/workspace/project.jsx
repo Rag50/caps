@@ -108,9 +108,9 @@ const Project = ({ }) => {
         const videoData = {
           inputFile: project.rawVideoUrl,
           inputFileExport: project.rawVideoUrl,
-          transcription: [], // You might need to fetch this separately or from another field
-          raw: [],
-          srt: "",
+          transcriptions: project.transcription || project.subtitles || [],
+          raw: project.transcription || project.subtitles || [],
+          srt: project.srtUrl || project.srt || "",
           lang: "en", // Default or from project data if available
           key: "",
           isOneword: "true",
@@ -133,7 +133,6 @@ const Project = ({ }) => {
       }
     } catch (error) {
       console.error("Error fetching video:", error);
-      // Optionally show an error message to the user
     }
   }, [router, setGlobalVideoData, user]);
 
@@ -180,6 +179,7 @@ const Project = ({ }) => {
 
   const deleteVideo = useCallback(
     async (videoId) => {
+      // console.log("deleteVideo called with videoId: ", videoId);
       try {
         const token = await getAuthToken();
 
@@ -188,7 +188,7 @@ const Project = ({ }) => {
         }
 
         // Delete project via API
-        const response = await fetch(`${API_BASE_URL}/projects/${videoId}`, {
+        const response = await fetch(`${API_BASE_URL}/api/project/${videoId}`, {
           method: 'DELETE',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -198,7 +198,7 @@ const Project = ({ }) => {
 
         if (!response.ok) {
           throw new Error(`Failed to delete project: ${response.status}`);
-        }
+        } 
 
         // Update local state
         setVideos((prevVideos) =>

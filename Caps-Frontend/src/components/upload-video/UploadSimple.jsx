@@ -13,6 +13,10 @@ import { useRouter } from "next/navigation";
 import BottomSheet from "../common/bottomsheet"; // you were importing this too
 import { extractThumbnailFromFile } from "../../utils/videoThumbnail";
 
+const YT_SHORTS_REGEX = /(youtube\.com\/shorts\/[a-zA-Z0-9_-]+|youtu\.be\/[a-zA-Z0-9_-]+)/i;
+const YT_API_BASE = process.env.NEXT_PUBLIC_YT_SHORTS_API_BASE || "https://capsaiop.shop";
+const YT_DOWNLOAD_QUALITY = "1080";
+
 const UploadSimple = () => {
   const [file, setFile] = useState(null);
   const [transcription, setTranscription] = useState(null);
@@ -33,6 +37,14 @@ const UploadSimple = () => {
   const [projectId, setProjectId] = useState(null);
   const [textPosition, setTextPosition] = useState("Clean layout");
   const [videoSize, setVideoSize] = useState(0);
+  const [uploadSource, setUploadSource] = useState("file");
+  const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [youtubeInfo, setYoutubeInfo] = useState(null);
+  const [youtubeSessionId, setYoutubeSessionId] = useState(null);
+  const [isFetchingYoutubeInfo, setIsFetchingYoutubeInfo] = useState(false);
+  const [youtubeError, setYoutubeError] = useState("");
+  const [lastFetchedYoutubeUrl, setLastFetchedYoutubeUrl] = useState("");
+  const [isDownloadingYoutubeVideo, setIsDownloadingYoutubeVideo] = useState(false);
 
   const { user, setVideoData } = useAppContext();
   const { userData } = useUserData(user?.uid);
@@ -45,6 +57,8 @@ const UploadSimple = () => {
     const sizeMb = uploadedFile.size / (1000 * 1000);
     setVideoSize(sizeMb);
 
+    setUploadSource("file");
+    resetYoutubeState();
     setFile(uploadedFile);
     const videoObject = URL.createObjectURL(uploadedFile);
     setVideoPreview(videoObject);
@@ -66,15 +80,176 @@ const UploadSimple = () => {
     setTextPosition(value);
   };
 
+  const handleYoutubeUrlChange = (value) => {
+    setYoutubeUrl(value);
+    if (!value.trim()) {
+      if (uploadSource === "youtube") {
+        setShowVideo(false);
+        setShowConfirmationDialog(false);
+        setVideoPreview(null);
+      }
+      resetYoutubeState();
+    }
+  };
+
+  const resetYoutubeState = () => {
+    setYoutubeInfo(null);
+    setYoutubeSessionId(null);
+    setYoutubeError("");
+    setIsFetchingYoutubeInfo(false);
+    setLastFetchedYoutubeUrl("");
+  };
+
+  const fetchYoutubeInfo = async (url) => {
+    if (!url || lastFetchedYoutubeUrl === url) return;
+    setIsFetchingYoutubeInfo(true);
+    setYoutubeError("");
+    try {
+      const response = await fetch(`${YT_API_BASE}/api/info`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData?.detail || "Failed to fetch video info");
+      }
+
+      const infoData = await response.json();
+      if (!infoData?.session_id) {
+        throw new Error("Video info response missing session id");
+      }
+
+      setYoutubeInfo({
+        title: infoData.title,
+        duration: infoData.duration,
+        thumbnail: infoData.thumbnail,
+      });
+      setYoutubeSessionId(infoData.session_id);
+      setLastFetchedYoutubeUrl(url);
+      setUploadSource("youtube");
+      setFile(null);
+      sessionStorage.removeItem("video");
+      setVideoPreview(infoData.thumbnail || null);
+      setShowVideo(true);
+      setShowConfirmationDialog(true);
+    } catch (error) {
+      console.error("YouTube info fetch failed", error);
+      setYoutubeError(error?.message || "Unable to fetch video info");
+      setYoutubeInfo(null);
+      setYoutubeSessionId(null);
+      setShowVideo(false);
+    } finally {
+      setIsFetchingYoutubeInfo(false);
+    }
+  };
+
+  // Manual function to handle Proceed button click
+  const handleProceedYoutube = () => {
+    const trimmed = youtubeUrl.trim();
+    if (!trimmed) {
+      setYoutubeError("Please enter a YouTube Shorts URL.");
+      return;
+    }
+
+    if (trimmed.length < 10) {
+      setYoutubeError("Please enter a valid YouTube Shorts URL.");
+      return;
+    }
+
+    if (!YT_SHORTS_REGEX.test(trimmed)) {
+      setYoutubeError("Please enter a valid YouTube Shorts URL.");
+      return;
+    }
+
+    setYoutubeError("");
+    fetchYoutubeInfo(trimmed);
+  };
+
+  // Manual function to handle Clear button click
+  const handleClearYoutube = () => {
+    setYoutubeUrl("");
+    resetYoutubeState();
+    setShowVideo(false);
+    setShowConfirmationDialog(false);
+    setVideoPreview(null);
+  };
+
+  const createSafeFileName = (name) => {
+    const fallback = "youtube-video";
+    if (!name) return fallback;
+    return name
+      .replace(/[<>:"/\\|?*\x00-\x1F]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 80) || fallback;
+  };
+
+  const downloadVideoFromYoutube = async () => {
+    if (!youtubeSessionId) {
+      throw new Error("Missing YouTube session. Please paste the link again.");
+    }
+
+    setIsDownloadingYoutubeVideo(true);
+    try {
+      const downloadResponse = await fetch(
+        `${YT_API_BASE}/api/download/${youtubeSessionId}?quality=${YT_DOWNLOAD_QUALITY}`,
+        {
+          method: "GET",
+          headers: {
+            Accept: "video/mp4,video/*",
+          },
+        }
+      );
+
+      if (!downloadResponse.ok) {
+        const errorText = await downloadResponse.text().catch(() => "");
+        throw new Error(
+          `Failed to download YouTube video (${downloadResponse.status} ${errorText})`
+        );
+      }
+
+      const blob = await downloadResponse.blob();
+      if (!blob || blob.size < 1000) {
+        throw new Error("Downloaded video is empty or corrupted.");
+      }
+
+      const safeName = `${createSafeFileName(youtubeInfo?.title)}.mp4`;
+      const downloadedFile = new File([blob], safeName, { type: blob.type || "video/mp4" });
+      const objectUrl = URL.createObjectURL(downloadedFile);
+      setFile(downloadedFile);
+      setVideoPreview(objectUrl);
+      sessionStorage.setItem("video", objectUrl);
+      setVideoSize(downloadedFile.size / (1000 * 1000));
+      return { downloadedFile, previewUrl: objectUrl };
+    } finally {
+      setIsDownloadingYoutubeVideo(false);
+    }
+  };
+
   const confirmUpload = async () => {
-    if (!file) return;
+    if (!file && uploadSource !== "youtube") return;
     setShowConfirmationDialog(false);
     setShowProgressDialog(true);
 
     try {
+      let workingFile = file;
+      let workingPreview = videoPreview;
+
+      if (uploadSource === "youtube" && !workingFile) {
+        const { downloadedFile, previewUrl } = await downloadVideoFromYoutube();
+        workingFile = downloadedFile;
+        workingPreview = previewUrl;
+      }
+
+      if (!workingFile) {
+        throw new Error("No video file available for upload.");
+      }
+
       // 1) Build form data for INIT (no 'video' here)
       const initFormData = new FormData();
-      initFormData.append("originalFilename", file.name);
+      initFormData.append("originalFilename", workingFile.name);
 
       const selectedLangObj = language.find(
         (langItem) => langItem.id === selectedLanguage
@@ -93,7 +268,7 @@ const UploadSimple = () => {
 
       // thumbnail
       try {
-        const thumbnailData = await extractThumbnailFromFile(file, 1);
+        const thumbnailData = await extractThumbnailFromFile(workingFile, 1);
         initFormData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
       } catch (thumbnailError) {
         console.error("[Upload] Failed to extract thumbnail:", thumbnailError);
@@ -134,7 +309,7 @@ const UploadSimple = () => {
       setProjectId(newProjectId);
 
       // 4) Upload the video file directly to the signed URL
-      await axios.put(uploadUrl, file, {
+      await axios.put(uploadUrl, workingFile, {
         headers: {
           "Content-Type": "video/*",
         },
@@ -169,8 +344,8 @@ const UploadSimple = () => {
       const videoDataToSet = {
         inputFile:
           textPosition === "Shuffled text"
-            ? payload?.inputFile ?? payload?.input_file ?? videoPreview
-            : videoPreview,
+            ? payload?.inputFile ?? payload?.input_file ?? workingPreview
+            : workingPreview,
         inputFileExport: payload?.inputFile ?? payload?.input_file ?? null,
         textPosition: textPosition,
         transcription: payload?.transcription ?? null,
@@ -208,6 +383,9 @@ const UploadSimple = () => {
     setLang("");
     setProjectId(null);
     setKeys3(null);
+    setYoutubeUrl("");
+    resetYoutubeState();
+    setUploadSource("file");
     sessionStorage.removeItem("video");
   };
 
@@ -278,6 +456,14 @@ const UploadSimple = () => {
         textPosition={textPosition}
         showUploadError={showUploadError}
         videoSize={videoSize}
+        youtubeUrl={youtubeUrl}
+        onYoutubeUrlChange={handleYoutubeUrlChange}
+        onProceedYoutube={handleProceedYoutube}
+        onClearYoutube={handleClearYoutube}
+        isFetchingYoutubeInfo={isFetchingYoutubeInfo}
+        youtubeError={youtubeError}
+        uploadSource={uploadSource}
+        youtubeInfo={youtubeInfo}
       />
     </div>
   );
