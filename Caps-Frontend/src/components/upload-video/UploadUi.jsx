@@ -280,7 +280,7 @@ const UplooadUi = ({
               </Link>
             </div>
 
-            {uploadSource === "youtube" && youtubeInfo && (
+            {/* {uploadSource === "youtube" && youtubeInfo && (
               <div className="w-full p-3 rounded-[10px] bg-[#F0F0F0] dark:bg-[#1C1D1F]">
                 <p className="font-semibold text-sm mb-1 dark:text-white line-clamp-2">
                   {youtubeInfo.title}
@@ -291,7 +291,7 @@ const UplooadUi = ({
                   </p>
                 )}
               </div>
-            )}
+            )} */}
 
             <h1 className="font-bold dark:text-[#6C6C6D]">Choose Language</h1>
 
