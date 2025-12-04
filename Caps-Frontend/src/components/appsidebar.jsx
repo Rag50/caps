@@ -19,7 +19,7 @@ const HIDE_NAVBAR_ROUTES = [
   "/onboarding/projects",
   "/onboarding/pricing",
 ];
-const MAX_VIDEO_MINS = 10;
+const MAX_VIDEO_MINS = 3;
 
 const AppSideBar = () => {
   const { theme } = useTheme();
