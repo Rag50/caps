@@ -8,7 +8,7 @@ import { getStylePreset } from "../../remotion/stylePresets";
 const RemotionPreview = ({
   videoSrc,
   subtitles,
-  presetName = 'slime',
+  presetName = 'ice',
   fontSize,
   yPosition,
   primaryColor,
