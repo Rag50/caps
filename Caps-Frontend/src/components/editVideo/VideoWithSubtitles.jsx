@@ -4,7 +4,8 @@ import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import { Close } from "@mui/icons-material";
 import Image from "next/image";
-import RemotionPreview from "./RemotionPreview";
+const watermark = "/newWatermark.png";
+import SubtitleText from "./common/subtitletext";
 
 const VideoWithSubtitles = ({
   usertype,
@@ -156,12 +157,11 @@ const VideoWithSubtitles = ({
           onMouseLeave={() => setIsHovered(false)}
         >
           <div className="border-transparent border-2 hover:border-[#96FF02]">
-            <div
-              style={{
-                width: "70px",
-                height: "27px",
-                background: "transparent"
-              }}
+            <img
+              // src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Watermark.png"
+              src={watermark}
+              alt="Logo"
+              style={{ width: "70px", height: "27px" }}
             />
           </div>
           {isHovered && (

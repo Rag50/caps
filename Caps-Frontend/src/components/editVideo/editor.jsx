@@ -202,6 +202,14 @@ const Editor = ({
   const [selectedfontcolor, setselectedfontcolor] = useState('#FFE23B'); // Default from slime preset
   const [styletempno, setStyletempno] = useState(10);
 
+  // Debug: Log whenever selectedStyle changes
+  useEffect(() => {
+    // console.log("==== Selected Style Updated ====");
+    // console.log("Current Selected Style:", selectedStyle);
+    // console.log("Style Temp Number:", styletempno);
+    // console.log("Selected Font Color:", selectedfontcolor);
+    // console.log("================================");
+  }, [selectedStyle, styletempno, selectedfontcolor]);
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -211,12 +219,25 @@ const Editor = ({
   const pixelsPerSecond = 60;
 
   const handleFontClick = (index) => {
-    // Get preset name from captionStyles mapping
-    const presetName = captionStyles[index]?.presetName || availablePresets[index] || 'slime';
-    const preset = getStylePreset(presetName);
-    
-    setSelectedPresetIndex(index);
-    setSelectedPresetName(presetName);
+    const style = captionStyles.find(
+      (style) => style.tempNo === index + 1
+    )?.style;
+    // console.log("==== Font Selection Debug ====");
+    // console.log("Selected Index:", index);
+    // console.log("Selected Template Number (1-based):", index + 1);
+    // console.log("Selected Font Details:", captionStyles[index]);
+    // console.log("Selected Style Object:", style);
+    // console.log("Font Family:", style?.fontFamily);
+    // console.log("Font Weight:", style?.fontWeight);
+    // console.log("Font Size:", style?.fontSize);
+    // console.log("Font Color:", captionStyles[index]?.["style"]?.["color"]);
+    // console.log("Text Shadow:", style?.textShadow);
+    // console.log("Background Color:", style?.backgroundColor);
+    // console.log("Letter Spacing:", style?.letterSpacing);
+    // console.log("Line Height:", style?.lineHeight);
+    // console.log("Text Transform:", style?.textTransform);
+    // console.log("==============================");
+    // store a 1-based temp number so it matches the templateSlice.tempNo values
     setStyletempno(index + 1);
     
     // Set default color from preset if available
@@ -449,10 +470,10 @@ const Editor = ({
         // - 9:16 portrait: 1080x1920
         // - 1:1 square: 1080x1080
         // - 16:9 landscape: 1920x1080
-        
+
         // Use actual preview width based on device
         const previewWidth = isMobile ? 222 : 257;
-        
+
         // Backend Remotion render dimensions (fixed)
         let backendRenderWidth;
         if (videoResolution === "16:9") {
@@ -462,7 +483,7 @@ const Editor = ({
         } else {
           backendRenderWidth = 1080; // Portrait 9:16: 1080x1920
         }
-        
+
         // Apply a dampening factor (0.5) to make text appropriately sized
         // This scaling ensures preview matches final render proportionally
         const fontSizeScaleFactor = (backendRenderWidth / previewWidth) * 0.6;
@@ -481,10 +502,6 @@ const Editor = ({
         }
         // convert the y-position to intergers only . 
         const integerYPosition = Math.round(yPosition);
-        
-        // Get current preset to extract style properties
-        const currentPreset = getStylePreset(selectedPresetName);
-        
         const styleOverrides = {
           // Core Layout & Colors
           position: integerYPosition + '%', // Exact percentage for fine-tuned placement
@@ -534,7 +551,7 @@ const Editor = ({
             "watermarkConfig",
             JSON.stringify({ type: userType }) // <-- THIS is valid JSON
           );
-        }                                         
+        }
 
         formData.append("style", JSON.stringify(styleOverrides));
 
@@ -561,10 +578,10 @@ const Editor = ({
         toast.success("Video is being processed! You'll be notified when it's ready.", {
           duration: 5000,
         });
-        
+
         // Set the rendering project ID in context for auto-download
         setRenderingProjectId(projectId);
-        
+
         // Navigate to workspace immediately
         router.push("/workspace/projects");
       } catch (error) {
@@ -879,32 +896,32 @@ const Editor = ({
   const [isLoading, setIsLoading] = useState(true);
   const [Aiemoji, setAiemoji] = useState(false);
   const AIEmojiHadler = async () => {
-  try {
-    setAiemoji(true);
+    try {
+      setAiemoji(true);
 
-    const captionsToSend = captions;
+      const captionsToSend = captions;
 
-    const token = await auth.currentUser?.getIdToken?.();
+      const token = await auth.currentUser?.getIdToken?.();
 
-    const response = await axios.post(
-      `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/aiemoji-sync`, // ✅ fixed URL
-      { transcriptions: captionsToSend },
-      {
-        headers: token
-          ? { Authorization: `Bearer ${token}` } // ✅ send Bearer token if present
-          : {},
-      }
-    );
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/aiemoji-sync`, // ✅ fixed URL
+        { transcriptions: captionsToSend },
+        {
+          headers: token
+            ? { Authorization: `Bearer ${token}` } // ✅ send Bearer token if present
+            : {},
+        }
+      );
 
-    const updatedtranscriptions = response.data?.transcriptions || [];
-    setCaptions(updatedtranscriptions);
-  } catch (err) {
-    console.error("AI Emoji sync failed:", err);
-    toast.error("Failed to apply AI Emojis. Please try again.");
-  } finally {
-    setAiemoji(false);
-  }
-};
+      const updatedtranscriptions = response.data?.transcriptions || [];
+      setCaptions(updatedtranscriptions);
+    } catch (err) {
+      console.error("AI Emoji sync failed:", err);
+      toast.error("Failed to apply AI Emojis. Please try again.");
+    } finally {
+      setAiemoji(false);
+    }
+  };
   return (
     <div className="relative border-4">
       <div

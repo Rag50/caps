@@ -55,7 +55,7 @@ export default function ImageList() {
         <div className="relative w-full overflow-hidden bg-white rounded-2xl">
           <video
             // src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/landingpagevideomrbeast.mp4"
-            src="/herovideo.mp4"
+            src="/landingmrbeast.mp4"
             className="w-full h-auto max-h-[90vh] md:h-[500px] object-contain rounded-2xl"
             autoPlay
             muted
