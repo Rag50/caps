@@ -17,15 +17,15 @@ function FramePreviews({
   projectId,
 }) {
 
-  console.log("FramePreviews props:", {
-    videoSrc,
-    duration,
-    currentTime,
-    pixelsPerSecond,
-    setCurrentTime,
-    raw,
-    centerFrameIndex,
-  });
+  // console.log("FramePreviews props:", {
+  //   videoSrc,
+  //   duration,
+  //   currentTime,
+  //   pixelsPerSecond,
+  //   setCurrentTime,
+  //   raw,
+  //   centerFrameIndex,
+  // });
   const containerRef = useRef(null);
   const { setFrames, frames } = useFrames();
   const frameHeight = 40;

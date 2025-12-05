@@ -16,17 +16,17 @@ const Timeline = ({
   projectId,
 }) => {
 
-  console.log("Timeline props:", {
-    captions,
-    setCurrentTime,
-    currentTime,
-    duration,
-    pixelsPerSecond,
-    inputVideo,
-    isPlaying,
-    raw,
-    transcriptions
-  });
+  // console.log("Timeline props:", {
+  //   captions,
+  //   setCurrentTime,
+  //   currentTime,
+  //   duration,
+  //   pixelsPerSecond,
+  //   inputVideo,
+  //   isPlaying,
+  //   raw,
+  //   transcriptions
+  // });
 
   const timelineRef = useRef(null);
   const containerRef = useRef(null);
