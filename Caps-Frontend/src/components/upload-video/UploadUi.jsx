@@ -37,14 +37,15 @@ const UplooadUi = ({
   showUploadError,
   setTextPosition,
   videoSize,
-  youtubeUrl,
-  onYoutubeUrlChange,
-  onProceedYoutube,
-  onClearYoutube,
-  isFetchingYoutubeInfo,
-  youtubeError,
+  externalUrl,
+  onExternalUrlChange,
+  onProceedExternal,
+  onClearExternal,
+  isFetchingExternalInfo,
+  externalError,
   uploadSource,
   youtubeInfo,
+  instagramInfo,
 }) => {
   const { theme } = useTheme();
   const [count, setCount] = useState(1);
@@ -230,17 +231,18 @@ const UplooadUi = ({
 
 
       <div className="py-5 sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px] md:mt-16 pb-[420px] md:py-15">
-
-
-
         {showVideo ? (
           <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0 ">
             <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729]  w-full rounded-[10px]">
               {uploadSource === "youtube" ? (
                 <div className="w-full">
                   <img
-                    src={videoPreview || youtubeInfo?.thumbnail || "https://via.placeholder.com/320x180?text=Thumbnail"}
-                    alt="YouTube thumbnail"
+                    src={
+                      videoPreview ||
+                      youtubeInfo?.thumbnail ||
+                      "https://via.placeholder.com/320x180?text=Thumbnail"
+                    }
+                    alt="External video thumbnail"
                     className="object-cover w-full h-[220px] rounded-[10px]"
                   />
                 </div>
@@ -290,6 +292,18 @@ const UplooadUi = ({
                     Duration: {Math.round(youtubeInfo.duration)}s • Source: YouTube
                   </p>
                 )}
+              </div>
+            )} */}
+
+            {/* {uploadSource === "instagram" && instagramInfo && (
+              <div className="w-full p-3 rounded-[10px] bg-[#F0F0F0] dark:bg-[#1C1D1F]">
+                <p className="font-semibold text-sm mb-1 dark:text-white line-clamp-2">
+                  {instagramInfo.caption || "Instagram Reel"}
+                </p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  Source: Instagram
+                  {instagramInfo.duration && ` • Duration: ${Math.round(instagramInfo.duration)}s`}
+                </p>
               </div>
             )} */}
 
@@ -397,8 +411,8 @@ const UplooadUi = ({
                   key={index}
                   onClick={() => handleOptionSubtitleLength(item)}
                   className={`rounded-[10px] justify-evenly py-2 items-start w-full text-center ${item === styleoption
-                      ? "bg-white text-blue-700 dark:text-white font-bold dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                      : "font-medium "
+                    ? "bg-white text-blue-700 dark:text-white font-bold dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                    : "font-medium "
                     }`}
                 >
                   {item}
@@ -427,48 +441,40 @@ const UplooadUi = ({
           </div>
         ) : (
           <>
-            <div className="px-3 space-y-3 text-center">
+            <div className="px-3 space-y-2 text-center">
               <h1
-                className="text-3xl font-semibold"
+                className="text-4xl font-black text-black dark:text-white"
                 style={{ fontFamily: "Anton, sans-serif" }}
               >
                 Upload your video
               </h1>
-              <p className=" dark:text-[#6C6C6D] text-[15px]">
-                {usertype === "premium"
-                  ? " Ensure that video you upload shall match the selected language & has no bg noise"
-                  : "Upload size limit 3min or less, ensure that video you upload shall match the selected language "}
+              <p className="text-[15px] text-gray-700 dark:text-gray-200">
+                Upload size limit 3min or less, ensure that video you upload shall
+                match the selected language
               </p>
             </div>
 
-
-            <div className="w-full px-3 mt-6">
-              {/* White Rounded Container */}
-              <div className="bg-white dark:bg-[#1C1D1F] rounded-2xl border border-gray-200 dark:border-[#2F2F33] p-4 space-y-4">
-                {/* URL Input Field */}
-                <div className="flex items-center gap-2 p-3 border rounded-2xl bg-gray-50 dark:bg-[#262729] border-gray-200 dark:border-[#2F2F33]">
-                  {/* YouTube Shorts Icon */}
-                  <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0">
-                    <svg
-                      className="w-4 h-4 text-white"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                    </svg>
+            <div className="mt-6 w-full px-3 pb-[220px] md:pb-0 flex flex-col items-center gap-6">
+              {/* URL Input Card */}
+              <div className="w-full max-w-[640px]">
+                <div className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-white dark:bg-[#1C1D1F] border border-gray-200 dark:border-[#2F2F33] shadow-sm">
+                <div className="w-14 h-14 flex items-center justify-center rounded-full">
+                  <Image
+                    src="/ytinsta.svg"
+                    alt="YT Shorts or Insta"
+                    width={48}
+                    height={48}
+                    className="w-14 h-14"
+                  />
                   </div>
                   <input
                     type="text"
-                    value={youtubeUrl}
-                    onChange={(e) => onYoutubeUrlChange(e.target.value)}
+                    value={externalUrl || ""}
+                    onChange={(e) => onExternalUrlChange(e.target.value)}
                     placeholder="Paste YT Shorts or Insta URL here"
-                    className={`flex-1 bg-transparent focus:outline-none text-sm md:text-base ${
-                      youtubeUrl 
-                        ? 'text-blue-600 dark:text-blue-400' 
-                        : 'text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400'
-                    }`}
+                    className="flex-1 bg-transparent focus:outline-none text-sm md:text-base text-gray-800 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500"
                   />
-                  {isFetchingYoutubeInfo && (
+                  {isFetchingExternalInfo && (
                     <Image
                       src={theme === "dark" ? loaderDark : loader}
                       alt="loading"
@@ -478,42 +484,37 @@ const UplooadUi = ({
                     />
                   )}
                 </div>
-                {youtubeError && (
-                  <p className="text-sm font-semibold text-red-500 text-left">
-                    {youtubeError}
+                {externalError && (
+                  <p className="mt-2 text-sm font-semibold text-red-500 text-left">
+                    {externalError}
                   </p>
                 )}
 
-                {/* Proceed and Clear Buttons - Only show when URL is entered */}
-                {youtubeUrl.trim() && (
-                  <>
-                    {/* Proceed Button */}
+                {/* Proceed / Clear only when URL present */}
+                {(externalUrl || "").trim() && (
+                  <div className="mt-3 flex flex-col gap-2">
                     <button
-                      onClick={onProceedYoutube}
-                      disabled={isFetchingYoutubeInfo}
-                      className="w-full py-3 px-5 rounded-2xl bg-black dark:bg-white text-white dark:text-black font-semibold hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      onClick={onProceedExternal}
+                      disabled={isFetchingExternalInfo}
+                      className="w-full py-3 rounded-2xl bg-black text-white font-semibold hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       Proceed
                     </button>
-
-                    {/* Clear Button */}
                     <button
-                      onClick={onClearYoutube}
-                      className="w-full py-3 px-5 rounded-2xl bg-white dark:bg-[#262729] border border-gray-300 dark:border-[#2F2F33] text-black dark:text-white font-semibold hover:bg-gray-50 dark:hover:bg-[#2F2F33] transition-colors"
+                      onClick={onClearExternal}
+                      className="w-full py-3 rounded-2xl bg-white border border-gray-200 text-black font-semibold hover:bg-gray-50 dark:bg-[#262729] dark:border-[#2F2F33] dark:text-white dark:hover:bg-[#2F2F33] transition-colors"
                     >
                       Clear
                     </button>
-                  </>
+                  </div>
                 )}
               </div>
 
               {/* Or Separator */}
-              <p className="text-center text-black dark:text-white my-4 font-medium">
-                Or
-              </p>
+              <p className="text-center text-black dark:text-white my-1 font-medium">Or</p>
 
-              {/* Drag and Drop Zone */}
-              <div className="w-full pb-[270px] md:pb-0">
+              {/* Drag & Drop Box */}
+              <div className="w-full max-w-[700px]">
                 {/* Hidden input for file upload */}
                 <input
                   type="file"
@@ -523,11 +524,12 @@ const UplooadUi = ({
                   id="video-upload"
                 />
 
-                {/* Entire div is clickable and supports drag-drop */}
                 <label
                   htmlFor="video-upload"
-                  className={`flex flex-col justify-center items-center rounded-2xl w-full border-2 ${isDragOver ? 'bg-blue-50 border-blue-400 dark:bg-blue-900/20' : 'border-dashed border-gray-300 dark:border-gray-600'
-                    } px-3 sm:px-6 py-12 bg-white dark:bg-[#1C1D1F] cursor-pointer`}
+                  className={`flex flex-col justify-center items-center rounded-[18px] h-[360px] w-full border-2 ${isDragOver
+                    ? "bg-blue-50 border-blue-400 dark:bg-blue-900/30 dark:border-blue-500"
+                    : "border-dashed border-gray-300 dark:border-gray-600"
+                    } px-6 py-10 bg-white dark:bg-[#1C1D1F] cursor-pointer shadow-sm`}
                   onDragOver={(e) => {
                     e.preventDefault();
                     setIsDragOver(true);
@@ -540,66 +542,33 @@ const UplooadUi = ({
                   }}
                 >
                   <div className="flex flex-col items-center w-full text-center pointer-events-none">
-                    {/* Large Upload Icon */}
-                    <div className="flex justify-center items-center w-20 h-20 mb-4">
-                      {/* Document with play symbol and upward arrow icon */}
-                      <div className="relative w-16 h-16">
-                        {/* Document/Video Icon Base */}
-                        <svg
-                          className="w-16 h-16 text-black dark:text-white absolute"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                          />
+                    {/* Icon with arrow */}
+                    <div className="relative flex justify-center items-center w-14 h-14 mb-4">
+                      <div className="w-18 h-18 rounded-xl  flex items-center justify-center text-black dark:text-white">
+                        <svg width="43" height="42" viewBox="0 0 43 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M29.9183 20.0802V7.62252L22.2958 0H3.32426C2.44261 0 1.59707 0.350233 0.973652 0.973652C0.350233 1.59707 0 2.44261 0 3.32425L0 33.2425C0 34.1242 0.350233 34.9697 0.973652 35.5931C1.59707 36.2166 2.44261 36.5668 3.32426 36.5668H21.0808C20.2946 34.9234 19.9067 33.1178 19.9485 31.2965C19.9903 29.4752 20.4606 27.6894 21.3213 26.0838C22.182 24.4781 23.4089 23.0979 24.9025 22.0548C26.3961 21.0117 28.1145 20.3353 29.9183 20.0802ZM19.9455 1.66213L28.2562 9.97276H19.9455V1.66213ZM8.31064 28.2562V14.9591L21.6077 21.6077L8.31064 28.2562Z" fill="black" />
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M32.7716 42.0002C38.2794 42.0002 42.7444 37.5352 42.7444 32.0275C42.7444 26.5197 38.2794 22.0547 32.7716 22.0547C27.2638 22.0547 22.7988 26.5197 22.7988 32.0275C22.7988 37.5352 27.2638 42.0002 32.7716 42.0002ZM34.4337 32.0276H37.758L32.7716 27.0412L27.7852 32.0276H31.1095V37.014H34.4337V32.0276Z" fill="#0A7BFF" />
                         </svg>
-                        {/* Play Symbol Overlay (centered on document) */}
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <svg
-                            className="w-10 h-10 text-black dark:text-white"
-                            fill="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path d="M8 5v14l11-7z" />
-                          </svg>
-                        </div>
-                        {/* Upward Arrow Overlay (blue, top-right) */}
-                        <div className="absolute -top-1 -right-1">
-                          <svg
-                            className="w-7 h-7 text-blue-600 dark:text-blue-400"
-                            fill="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
-                          </svg>
-                        </div>
+
                       </div>
+
                     </div>
 
-                    {/* Main Text */}
-                    <p className="mt-2 text-base font-semibold text-black dark:text-white">
+                    <p className="text-lg font-semibold text-black dark:text-white">
                       Drag and drop video or{" "}
-                      <span className="text-blue-600 dark:text-blue-400 font-semibold">browse</span>
+                      <span className="text-blue-600 font-semibold">browse</span>
                     </p>
-
-                    {/* Format Info */}
-                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-300 px-4">
                       Accepted formats: MP4 and MOV, with a 9:16, 16:9 & 1:1 aspect ratio supported only.
                     </p>
 
-                    {/* Select Files Button */}
                     <button
                       type="button"
-                      className="mt-6 px-6 py-2 rounded-lg bg-gray-100 dark:bg-[#2F2F33] border border-gray-300 dark:border-gray-600 text-black dark:text-white text-sm font-medium hover:bg-gray-200 dark:hover:bg-[#3F3F43] transition-colors pointer-events-auto"
+                      className="mt-5 px-5 py-2 rounded-lg bg-white border border-gray-300 text-black text-sm font-medium shadow-sm dark:bg-[#2A2A2D] dark:border-gray-500 dark:text-white dark:hover:bg-[#333]"
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        document.getElementById('video-upload')?.click();
+                        document.getElementById("video-upload")?.click();
                       }}
                     >
                       Select files
@@ -608,11 +577,6 @@ const UplooadUi = ({
                 </label>
               </div>
             </div>
-
-
-
-
-
           </>
         )}
 

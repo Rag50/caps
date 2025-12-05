@@ -5,6 +5,7 @@ import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import { Close } from "@mui/icons-material";
 import Image from "next/image";
+const watermark = "/newWatermark.png";
 import SubtitleText from "./common/subtitletext";
 
 import { ResizableBox } from '../../components/ui/resizable-box';
@@ -238,7 +239,8 @@ const VideoWithSubtitles = ({
         >
           <div className="border-transparent border-2 hover:border-[#96FF02]">
             <img
-              src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Watermark.png"
+              // src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Watermark.png"
+              src={watermark}
               alt="Logo"
               style={{ width: "70px", height: "27px" }}
             />

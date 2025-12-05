@@ -6,8 +6,8 @@ const ThemeContext = createContext(undefined);
 
 export const ThemeProvider = ({ children }) => {
   const getInitialTheme = () => {
-    if (typeof window === 'undefined') return 'auto';
-    return localStorage.getItem('theme') || 'auto';
+    if (typeof window === 'undefined') return 'light';
+    return localStorage.getItem('theme') || 'light'; // default to light instead of auto
   };
 
   const [theme, setTheme] = useState(getInitialTheme);
