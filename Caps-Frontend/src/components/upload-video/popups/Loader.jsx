@@ -47,14 +47,14 @@ const Loader = ({ isCounting, count }) => {
 
         {/* Single centered card with Lottie animation and 3 textual states inside the circle */}
         <div className="absolute inset-0 flex items-center justify-center z-[1000] px-4">
-          <div className="w-[340px] h-[340px] rounded-3xl bg-white text-center shadow-lg flex items-center justify-center">
-            <div className="relative flex items-center justify-center w-full h-full">
+          <div className="w-[340px] h-[340px] rounded-3xl bg-white text-center shadow-lg flex items-center justify-center overflow-visible p-8">
+            <div className="relative flex items-center justify-center w-full h-full overflow-visible">
               {/* Lottie circular loader */}
               <LottieAnimation
-                wh={240}
+                wh={260}
                 vb={160}
                 cx={80}
-                r={80}
+                r={72}
                 sw={3.5}
                 sd={10}
               />
