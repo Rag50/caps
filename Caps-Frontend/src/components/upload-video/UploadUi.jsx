@@ -44,13 +44,15 @@ const UplooadUi = ({
   isFetchingExternalInfo,
   externalError,
   uploadSource,
+  videoduration,
   youtubeInfo,
   instagramInfo,
+  getPremium,
+  setgetPremium,
 }) => {
   const { theme } = useTheme();
   const [count, setCount] = useState(1);
   const [isCounting, setIsCounting] = useState(true);
-  const [getPremium, setgetPremium] = useState(false);
   const [usertype, setUsertype] = useState("free");
   const { loggedIn } = useAppContext();
   const [styleoption, setstyleoption] = useState(optionSubtitle[0]);
@@ -95,6 +97,7 @@ const UplooadUi = ({
       const file = files[0];
       if (file.type.startsWith('video/')) {
         const event = { target: { files: [file] } };
+        // console.log("event is : ", event);
         checkLimit(event);
       }
     }
@@ -128,6 +131,11 @@ const UplooadUi = ({
 
 
   const checkLimit = (event) => {
+    // console.log("checkLimit Function is called");
+    // console.log("event is : ", event);
+    // console.log("videoSize is : ", videoSize);
+    // console.log("video duration is : ", videoduration);
+
     const file = event.target.files[0];
     if (!file) return;
 
@@ -137,25 +145,36 @@ const UplooadUi = ({
 
     // --- Check if the user is a Free User ---
     // This condition triggers only for logged-in users who are not premium
-    if (loggedIn && userData?.usertype !== "premium") {
+    // console.log("userdata is : ", userData);
+    // console.log("time for the main logic game begins here ...");
+    if (loggedIn && userData?.usertype === "free") {
       // 1. Check File Size first (it's fast)
-      if (videoSize > FREE_USER_MAX_SIZE_BYTES) {
+      // console.log("Checking file size for free user:", file.size);
+      if (file.size > FREE_USER_MAX_SIZE_BYTES) {
+        // console.log("File size exceeds free user limit:", file.size);
         setShowFreeSizePopup(true); // Show the size limit popup
         event.target.value = ""; // Clear the file input
         return; // Stop processing
       }
 
-      // 2. Check Video Duration if size is okay
+      // 2. Check Video Duration (needs to load metadata first)
       const videoElement = document.createElement("video");
       videoElement.src = URL.createObjectURL(file);
+      videoElement.preload = "metadata";
+      const allowedDuration = userData.videomins * 60;
 
       videoElement.onloadedmetadata = () => {
         URL.revokeObjectURL(videoElement.src); // Free up memory
         if (videoElement.duration > FREE_USER_MAX_DURATION_SEC) {
+          // console.log("Video duration exceeds free user limit:", videoElement.duration);
           setShowFreeDurationPopup(true); // Show the duration limit popup
           event.target.value = ""; // Clear the file input
+        } else if (allowedDuration < videoElement.duration) {
+          // console.log("========= video duration exceeds free minutes left =========");
+          setgetPremium(true); // User has run out of their free minutes
         } else {
           // Both size and duration are OK for a free user
+          // console.log("Both size and duration are OK for a free user");
           handleFileChange(event);
         }
       };
@@ -230,7 +249,7 @@ const UplooadUi = ({
       {showFreeSizePopup && (<SizeLimit />)}
 
 
-      <div className="py-5 sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px] md:mt-16 pb-[420px] md:py-15">
+      <div className="py-3  sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]  pb-[420px] md:py-15">
         {showVideo ? (
           <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0 ">
             <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729]  w-full rounded-[10px]">
@@ -458,14 +477,14 @@ const UplooadUi = ({
               {/* URL Input Card */}
               <div className="w-full max-w-[640px]">
                 <div className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-white dark:bg-[#1C1D1F] border border-gray-200 dark:border-[#2F2F33] shadow-sm">
-                <div className="w-14 h-14 flex items-center justify-center rounded-full">
-                  <Image
-                    src="/ytinsta.svg"
-                    alt="YT Shorts or Insta"
-                    width={48}
-                    height={48}
-                    className="w-14 h-14"
-                  />
+                  <div className="w-14 h-14 flex items-center justify-center rounded-full">
+                    <Image
+                      src="/ytinsta.svg"
+                      alt="YT Shorts or Insta"
+                      width={48}
+                      height={48}
+                      className="w-14 h-14"
+                    />
                   </div>
                   <input
                     type="text"
@@ -475,13 +494,16 @@ const UplooadUi = ({
                     className="flex-1 bg-transparent focus:outline-none text-sm md:text-base text-gray-800 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500"
                   />
                   {isFetchingExternalInfo && (
-                    <Image
-                      src={theme === "dark" ? loaderDark : loader}
-                      alt="loading"
-                      width={20}
-                      height={20}
-                      className="w-5 h-5"
-                    />
+                    <div className="w-6 h-6">
+                      <LottieAnimation
+                        wh={24}
+                        vb={160}
+                        cx={80}
+                        r={65}
+                        sw={5}
+                        sd={12}
+                      />
+                    </div>
                   )}
                 </div>
                 {externalError && (
@@ -496,9 +518,21 @@ const UplooadUi = ({
                     <button
                       onClick={onProceedExternal}
                       disabled={isFetchingExternalInfo}
-                      className="w-full py-3 rounded-2xl bg-black text-white font-semibold hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full py-3 rounded-2xl bg-black text-white font-semibold hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
-                      Proceed
+                      {isFetchingExternalInfo && (
+                        <div className="w-5 h-5">
+                          <LottieAnimation
+                            wh={20}
+                            vb={160}
+                            cx={80}
+                            r={65}
+                            sw={5}
+                            sd={12}
+                          />
+                        </div>
+                      )}
+                      {isFetchingExternalInfo ? "Loading..." : "Proceed"}
                     </button>
                     <button
                       onClick={onClearExternal}
@@ -512,6 +546,34 @@ const UplooadUi = ({
 
               {/* Or Separator */}
               <p className="text-center text-black dark:text-white my-1 font-medium">Or</p>
+
+              {/* 🧪 TEST BUTTONS - Remove these after testing
+              <div className="w-full max-w-[700px] flex gap-2 p-3 bg-yellow-100 dark:bg-yellow-900/20 rounded-lg border border-yellow-400">
+                <button
+                  onClick={() => setgetPremium(true)}
+                  className="flex-1 px-3 py-2 text-xs bg-blue-500 text-white rounded hover:bg-blue-600"
+                >
+                  Test GetPremium Popup
+                </button>
+                <button
+                  onClick={() => setIsLimitExceeded(true)}
+                  className="flex-1 px-3 py-2 text-xs bg-orange-500 text-white rounded hover:bg-orange-600"
+                >
+                  Test LimitExceeded
+                </button>
+                <button
+                  onClick={() => setShowFreeDurationPopup(true)}
+                  className="flex-1 px-3 py-2 text-xs bg-red-500 text-white rounded hover:bg-red-600"
+                >
+                  Test Time Limit
+                </button>
+                <button
+                  onClick={() => setShowFreeSizePopup(true)}
+                  className="flex-1 px-3 py-2 text-xs bg-purple-500 text-white rounded hover:bg-purple-600"
+                >
+                  Test Size Limit
+                </button>
+              </div> */}
 
               {/* Drag & Drop Box */}
               <div className="w-full max-w-[700px]">

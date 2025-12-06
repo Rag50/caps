@@ -16,6 +16,7 @@ import { extractThumbnailFromFile } from "../../utils/videoThumbnail";
 const YT_SHORTS_REGEX = /(youtube\.com\/shorts\/[a-zA-Z0-9_-]+|youtu\.be\/[a-zA-Z0-9_-]+)/i;
 const INSTAGRAM_REGEX = /instagram\.com\/(?:reel|reels|p|share)/i;
 const YT_API_BASE = process.env.NEXT_PUBLIC_YT_SHORTS_API_BASE || "https://capsaiop.shop";
+// const YT_API_BASE = "https://yt-downloader-627061442405.asia-south2.run.app";
 const INSTAGRAM_API_BASE = process.env.NEXT_PUBLIC_INSTAGRAM_DOWNLOADER_API || "https://reeldowloader-cloned.vercel.app";
 const YT_DOWNLOAD_QUALITY = "1080";
 
@@ -39,6 +40,7 @@ const UploadSimple = () => {
   const [projectId, setProjectId] = useState(null);
   const [textPosition, setTextPosition] = useState("Clean layout");
   const [videoSize, setVideoSize] = useState(0);
+  const [videoduration , setVideoduration] = useState(0);
   const [uploadSource, setUploadSource] = useState("file");
   const [externalUrl, setExternalUrl] = useState("");
   const [externalError, setExternalError] = useState("");
@@ -48,18 +50,38 @@ const UploadSimple = () => {
   const [youtubeInfo, setYoutubeInfo] = useState(null);
   const [youtubeSessionId, setYoutubeSessionId] = useState(null);
   const [instagramInfo, setInstagramInfo] = useState(null);
+  const [getPremium, setgetPremium] = useState(false);
 
   const { user, setVideoData } = useAppContext();
   const { userData } = useUserData(user?.uid);
   const { theme } = useTheme();
   const router = useRouter();
 
+
+  // console.log("User Data in UploadSimple:", userData);
+
+
+
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
     if (!uploadedFile) return;
     const sizeMb = uploadedFile.size / (1000 * 1000);
+    //get the duration of the video file
+    const videoElement = document.createElement("video");
+    videoElement.preload = "metadata";
+
+    videoElement.onloadedmetadata = () => {
+      window.URL.revokeObjectURL(videoElement.src);
+      const duration = videoElement.duration;
+      // console.log("Uploaded video duration (seconds):", duration);
+      setVideoduration(duration);
+    };
+
+    videoElement.src = URL.createObjectURL(uploadedFile);
+    // console.log("Uploaded file size (MB):", sizeMb);
     setVideoSize(sizeMb);
 
+    
     setUploadSource("file");
     resetExternalSource();
     setFile(uploadedFile);
@@ -150,11 +172,19 @@ const UploadSimple = () => {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(errorData?.detail || "Failed to fetch video info");
       }
-
       const infoData = await response.json();
+      // console.log("YouTube info response:", infoData);
       if (!infoData?.session_id) {
         throw new Error("Video info response missing session id");
       }
+
+      // if the duration is > usertype.videomins * 60 , then show limit exceeded popup 
+      if( infoData.duration > (userData?.videomins || 0) * 60 ){
+        // console.log("========= video duration exceeds free minutes left =========");
+        setgetPremium(true);
+        return;
+      }
+
 
       setYoutubeInfo({
         title: infoData.title,
@@ -197,6 +227,13 @@ const UploadSimple = () => {
       const result = await response.json();
       if (result.status !== "success" || !result.data?.videoUrl) {
         throw new Error("Unable to fetch reel info. The link may be private.");
+      }
+
+      // if the duration is > usertype.videomins * 60 , then show limit exceeded popup
+      if( result.data.duration > (userData?.videomins || 0) * 60 ){
+        // console.log("========= video duration exceeds free minutes left =========");
+        setgetPremium(true);
+        return;
       }
 
       const info = {
@@ -500,6 +537,7 @@ const UploadSimple = () => {
     setKeys3(null);
     setExternalUrl("");
     resetExternalSource();
+    setVideoduration(0);
     setUploadSource("file");
     sessionStorage.removeItem("video");
   };
@@ -578,8 +616,11 @@ const UploadSimple = () => {
         isFetchingExternalInfo={isFetchingExternalInfo}
         externalError={externalError}
         uploadSource={uploadSource}
+        videoduration={videoduration}
         youtubeInfo={youtubeInfo}
         instagramInfo={instagramInfo}
+        getPremium={getPremium}
+        setgetPremium={setgetPremium}
       />
     </div>
   );
