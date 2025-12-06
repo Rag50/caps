@@ -28,6 +28,7 @@ import { SketchPicker } from "react-color";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
+import AIEmojiLoader from "./AIEmojiLoader";
 import { FrameProvider, useFrames } from "./FrameContext";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
@@ -1271,24 +1272,7 @@ const Editor = ({
             />
             {Aiemoji ? (
               <div className="flex items-center justify-center h-full">
-                <div className="px-4 py-6 flex flex-col w-[200px] text-center justify-center items-center bg-white border-[#F0F0F0] border-[1px] shadow-xl rounded-[10px]">
-                  <div>
-                    {" "}
-                    <Lottie
-                      options={{
-                        loop: true,
-                        autoplay: true,
-                        animationData: animationData,
-                        rendererSettings: {
-                          preserveAspectRatio: "xMidYMid slice",
-                        },
-                      }}
-                      height={33}
-                      width={33}
-                    />
-                  </div>
-                  <div>Smart Processing in Progress...</div>{" "}
-                </div>{" "}
+                <AIEmojiLoader />
               </div>
             ) : (
               <>
@@ -1323,24 +1307,7 @@ const Editor = ({
               />
               {Aiemoji ? (
                 <div className="flex items-center justify-center h-full">
-                  <div className="px-4 py-6 flex flex-col w-[200px] text-center justify-center items-center bg-white border-[#F0F0F0] border-[1px] shadow-xl rounded-[10px]">
-                    <div>
-                      {" "}
-                      <Lottie
-                        options={{
-                          loop: true,
-                          autoplay: true,
-                          animationData: animationData,
-                          rendererSettings: {
-                            preserveAspectRatio: "xMidYMid slice",
-                          },
-                        }}
-                        height={33}
-                        width={33}
-                      />
-                    </div>
-                    <div>Smart Processing in Progress...</div>{" "}
-                  </div>{" "}
+                  <AIEmojiLoader />
                 </div>
               ) : (
                 <>

@@ -228,7 +228,7 @@ const VideoWithSubtitles = ({
         <div
           style={{
             position: "absolute",
-            top: "50px",
+            top: "25px",
             right: "25px",
             zIndex: 2,
             cursor: "pointer",
