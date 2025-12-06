@@ -17,7 +17,7 @@ const ReaderPage = dynamic(
 
 // 1. Use React.cache to prevent fetching the same data multiple times per request
 const getFeatureBySlug = cache(async (slug) => {
-  const query = `*[_type == "Fetures" && slug.current == $slug][0]{_id, Language, title, ctaImage}`;
+  const query = `*[_type == "Fetures" && slug.current == $slug][0]{_id, Language, title, ctaImage, stepImages}`;
   return await client.fetch(query, { slug });
 });
 
@@ -39,14 +39,14 @@ export async function generateMetadata({ params }) {
   const pageDescription = `Effortlessly generate accurate ${feature.Language} subtitles for any video using CapsAI's free AI-powered tool. Fast, easy, and no registration required.`;
 
   return {
-    title: title,
+    title: pageTitle,
     description: pageDescription,
     alternates: {
       canonical: `https://capsai.co/auto-subtitle-generator/${slug}`,
     },
     openGraph: {
       type: "website",
-      title: title,
+      title: pageTitle,
       description: pageDescription,
       url: `https://capsai.co/auto-subtitle-generator/${slug}`,
       siteName: "capsai.co",
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: title,
+      title: pageTitle,
       description: pageDescription,
       images: [imageUrl],
     },

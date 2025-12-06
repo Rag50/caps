@@ -33,6 +33,7 @@ const getAllFeatures = cache(async () => {
 
 export default async function LanguageFeature() {
   const blogs = await getAllFeatures();
+  console.log("Fetched language features:", blogs);
   
   return (
     <main className="flex flex-col gap-10">

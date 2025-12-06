@@ -49,10 +49,12 @@ const ReaderPage = ({ blog }) => {
               How it works
             </div>
           </div>
-          <HowitworksSection
-            bgimageget={urlFor(blog.stepImages).url()}
-            isHome={false}
-          />
+          {blog.stepImages && (
+            <HowitworksSection
+              bgimageget={urlFor(blog.stepImages).url()}
+              isHome={false}
+            />
+          )}
         </div>
      
 
