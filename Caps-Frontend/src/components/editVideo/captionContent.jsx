@@ -2,6 +2,7 @@ import React from "react";
 import VideoStyleComponent from "./videoStyle";
 import VideoCaptionComponents from "./VideoCaptionComponents";
 import Image from "next/image";
+import { useCurrentPlayerFrame } from "../../hooks/useCurrentPlayerFrame";
 
 const CaptionContent = ({
   videoOptionSession,
@@ -12,9 +13,15 @@ const CaptionContent = ({
   setCurrentCaption,
   currentCaption,
   handleEdit,
-  currentTime,
+  currentTime: initialTime,
   updateCaptionSound,
+  selectedStyle,
+  playerRef,
 }) => {
+  const frame = useCurrentPlayerFrame(playerRef);
+  const fps = 30;
+  const currentTime = frame / fps;
+
   // console.log("CaptionContent props:", {
   //   videoOptionSession,
   //   handleClickd,
@@ -34,6 +41,7 @@ const CaptionContent = ({
           handleFontClick={handleFontClick}
           handleClickd={handleClickd}
           handleColorChange={handleColorChange}
+          selectedStyle={selectedStyle}
         />
       ) : (
         <div className="overflow-y-auto p-3">

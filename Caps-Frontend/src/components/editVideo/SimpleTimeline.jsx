@@ -1,0 +1,131 @@
+import React, { useRef, useState, useEffect } from 'react';
+import { useCurrentPlayerFrame } from '../../hooks/useCurrentPlayerFrame';
+import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
+
+const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted }) => {
+    const frame = useCurrentPlayerFrame(playerRef);
+    const progressBarRef = useRef(null);
+    const [isDragging, setIsDragging] = useState(false);
+    const [isPlaying, setIsPlaying] = useState(false);
+
+    // Sync play state with player
+    useEffect(() => {
+        const player = playerRef.current;
+        if (!player) return;
+
+        const onPlay = () => setIsPlaying(true);
+        const onPause = () => setIsPlaying(false);
+
+        player.addEventListener('play', onPlay);
+        player.addEventListener('pause', onPause);
+
+        return () => {
+            player.removeEventListener('play', onPlay);
+            player.removeEventListener('pause', onPause);
+        };
+    }, [playerRef]);
+
+    const togglePlay = () => {
+        if (!playerRef.current) return;
+        if (isPlaying) {
+            playerRef.current.pause();
+        } else {
+            playerRef.current.play();
+        }
+    };
+
+    const handleSeek = (e) => {
+        if (!progressBarRef.current || !playerRef.current) return;
+        const rect = progressBarRef.current.getBoundingClientRect();
+        const x = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
+        const percent = x / rect.width;
+        const targetFrame = Math.round(percent * durationInFrames);
+        playerRef.current.seekTo(targetFrame);
+    };
+
+    const handleMouseDown = (e) => {
+        setIsDragging(true);
+        handleSeek(e);
+    };
+
+    const handleMouseMove = (e) => {
+        if (isDragging) {
+            handleSeek(e);
+        }
+    };
+
+    const handleMouseUp = () => {
+        setIsDragging(false);
+    };
+
+    useEffect(() => {
+        if (isDragging) {
+            window.addEventListener('mousemove', handleMouseMove);
+            window.addEventListener('mouseup', handleMouseUp);
+        } else {
+            window.removeEventListener('mousemove', handleMouseMove);
+            window.removeEventListener('mouseup', handleMouseUp);
+        }
+        return () => {
+            window.removeEventListener('mousemove', handleMouseMove);
+            window.removeEventListener('mouseup', handleMouseUp);
+        };
+    }, [isDragging]);
+
+    const progress = durationInFrames > 0 ? (frame / durationInFrames) * 100 : 0;
+
+    const formatTime = (f) => {
+        const seconds = f / fps;
+        const m = Math.floor(seconds / 60);
+        const s = Math.floor(seconds % 60);
+        return `${m}:${s.toString().padStart(2, '0')}`;
+    };
+
+    return (
+        <div className="w-full p-4 flex flex-col gap-2 bg-white dark:bg-black rounded-lg shadow-sm border border-gray-100 dark:border-gray-800">
+             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, color: '#6B7280' }}>
+                <button 
+                    onClick={togglePlay}
+                    className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                >
+                    {isPlaying ? <Pause size={16} /> : <Play size={16} />}
+                </button>
+                <div className="flex items-center gap-4">
+                    <div className="flex gap-2">
+                        <span>{formatTime(frame)}</span>
+                        <span>/</span>
+                        <span>{formatTime(durationInFrames)}</span>
+                    </div>
+                    <button 
+                        onClick={() => setIsMuted(!isMuted)}
+                        className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                    >
+                        {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                    </button>
+                </div>
+            </div>
+            <div
+                ref={progressBarRef}
+                onMouseDown={handleMouseDown}
+                className="relative h-6 cursor-pointer flex items-center group"
+            >
+                {/* Track */}
+                <div className="absolute w-full h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
+                
+                {/* Progress */}
+                <div 
+                    className="absolute h-1 bg-blue-500 rounded-full" 
+                    style={{ width: `${progress}%` }} 
+                />
+                
+                {/* Thumb */}
+                <div 
+                    className="absolute w-4 h-4 bg-white border-2 border-blue-500 rounded-full shadow-sm transform -translate-x-1/2 transition-transform group-hover:scale-110"
+                    style={{ left: `${progress}%` }}
+                />
+            </div>
+        </div>
+    );
+};
+
+export default SimpleTimeline;

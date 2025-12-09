@@ -3,6 +3,7 @@ import Image from "next/image";
 import useAppStore from "@/store";
 import across from '../../../public/buzzy.png';
 import beast from '../../../public/Beast.png';
+import { AlignCenter, Type } from 'lucide-react';
 
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import { useTheme } from "../../context/ThemeContext";
@@ -11,6 +12,7 @@ const VideoStyleComponent = ({
   handleFontClick,
   handleClickd,
   handleColorChange,
+  selectedStyle,
 }) => {
   const { theme } = useTheme();
 //
@@ -94,6 +96,9 @@ const VideoStyleComponent = ({
           ))}
         </div>
       </div>
+
+      {/* Font Size and Position Controls removed from here */}
+
       <div className="flex flex-col gap-2">
         <div>Select color</div>
         <div
