@@ -45,17 +45,17 @@ const auth = getAuth(app);
 
 const menuItems = [
   {
-    icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/folderIcon.png",
+    icon: "https://cdn.capsai.co/folderIcon.png",
     label: "My Videos",
     href: "/projects",
   },
   {
-    icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fuelMinIcon.png",
+    icon: "https://cdn.capsai.co/fuelMinIcon.png",
     label: "Fuel Mins",
     href: "/pricing",
   },
   {
-    icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/helpIcon.png",
+    icon: "https://cdn.capsai.co/helpIcon.png",
     label: "Help",
     href: "/feedback",
   },

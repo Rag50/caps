@@ -179,7 +179,7 @@ const Thumbnail = () => {
               <div className="flex flex-col gap-4 mb-2 md:flex-row">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black dark:border-gray-700">
-                    <img src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/thumbnail.png" alt="Thumbnail" className="inline-block w-10 h-10 shrink-0" />
+                    <img src="https://cdn.capsai.co/thumbnail.png" alt="Thumbnail" className="inline-block w-10 h-10 shrink-0" />
                     <input
                       type="text"
                       placeholder="Drop YouTube Video or Shorts URL"
@@ -217,7 +217,7 @@ const Thumbnail = () => {
               <div className="flex flex-col gap-6 mb-6 md:flex-row">
                 <div className="relative flex-1 min-w-0">
                   <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-[#1A1A1A] dark:border-gray-700">
-                    <img src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/thumbnail.png" alt="Reels" className="inline-block w-8 h-8 align-middle" />
+                    <img src="https://cdn.capsai.co/thumbnail.png" alt="Reels" className="inline-block w-8 h-8 align-middle" />
                     <span className="overflow-hidden text-lg text-gray-500 truncate dark:text-gray-300 whitespace-nowrap">{url}</span>
                   </div>
                 </div>

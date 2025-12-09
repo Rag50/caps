@@ -64,7 +64,7 @@ export const metadata = {
     siteName: "CapsAI",
     images: [
       {
-        url: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/YTshorts.png",
+        url: "https://cdn.capsai.co/icons/YTshorts.png",
         width: 1200,
         height: 630,
         alt: "A logo representing a YouTube Shorts downloader tool",
@@ -78,7 +78,7 @@ export const metadata = {
     description:
       "Easily download any YouTube Shorts video in high definition (HD, 4K) for free. Our fast, secure, and watermark-free online tool makes saving Shorts simple.",
     images: [
-      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/YTshorts.png",
+      "https://cdn.capsai.co/icons/YTshorts.png",
     ],
   },
 };

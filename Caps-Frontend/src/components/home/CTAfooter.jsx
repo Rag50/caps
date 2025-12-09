@@ -4,7 +4,7 @@ import Link from "next/link";
 const CTAfooter = ({}) => {
   return (
     <div
-  className="relative mx-6 bg-center bg-no-repeat bg-cover rounded-[24px] bg-[url('https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/bgmobile11.webp')] md:bg-[url('https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/bg1.webp')]"
+  className="relative mx-6 bg-center bg-no-repeat bg-cover rounded-[24px] bg-[url('https://cdn.capsai.co/bgmobile11.webp')] md:bg-[url('https://cdn.capsai.co/bg1.webp')]"
     >
       <div className="flex flex-col items-center justify-center mx-auto py-[10px] md:px-0 md:py-0">
         <div

@@ -67,7 +67,7 @@ export default function Home() {
 
           {/* Mobile Background LCP Image */}
           <Image
-            src="/assets/landing/bgmobile1.webp"
+            src="https://cdn.capsai.co/bgmobile1.webp"
             alt="Capsai background"
             fill
             priority
@@ -78,7 +78,7 @@ export default function Home() {
 
           {/* Desktop Background LCP Image */}
           <Image
-            src="/assets/landing/bg1.webp"
+            src="https://cdn.capsai.co/bg1.webp"
             alt="Capsai background desktop"
             fill
             priority

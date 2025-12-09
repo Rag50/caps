@@ -28,8 +28,8 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
       description: "Add playful emojis",
       iconSrc:
         theme === "dark"
-          ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/emoji.png"
-          : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Frame 1707480803.png",
+          ? "https://cdn.capsai.co/emoji.png"
+          : "https://cdn.capsai.co/images/Frame 1707480803.png",
       // this one is ACTIVE
       comingSoon: false,
     },
@@ -39,8 +39,8 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
       description: "Sync with sound effects",
       iconSrc:
         theme === "dark"
-          ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/music.png"
-          : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Frame 1707480803 (1).png",
+          ? "https://cdn.capsai.co/music.png"
+          : "https://cdn.capsai.co/images/Frame 1707480803 (1).png",
       // this one stays "coming soon"
       comingSoon: true,
     },
@@ -164,8 +164,8 @@ const TopOptionsBar = ({
       <Image
         src={
           theme === "dark"
-            ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pen.png"
-            : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/frame.png"
+            ? "https://cdn.capsai.co/pen.png"
+            : "https://cdn.capsai.co/images/frame.png"
         }
         className="w-[36px] h-[36px] md:w-[44px] md:h-[44px] cursor-pointer"
         width={44}

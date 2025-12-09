@@ -219,7 +219,7 @@ const MagicClipUpload = ({ }) => {
               <div className="flex items-center gap-4 md:w-3/4 ">
                 <Image
                   src={
-                    "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/ytIcon.png"
+                    "https://cdn.capsai.co/icons/ytIcon.png"
                   }
                   alt="youtube-icon"
                   width={28}

@@ -10,7 +10,7 @@ const SizeLimit = () => {
         <div className="flex justify-center mb-3">
           <Image
             src={
-              "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/limit.png"
+              "https://cdn.capsai.co/images/limit.png"
             }
             width={120}
             height={120}

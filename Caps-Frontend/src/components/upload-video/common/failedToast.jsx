@@ -15,7 +15,7 @@ const FailedToast = () => {
       }}
     >
       <img
-        src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/error.png"
+        src="https://cdn.capsai.co/error.png"
         width={15}
         height={15}
       />

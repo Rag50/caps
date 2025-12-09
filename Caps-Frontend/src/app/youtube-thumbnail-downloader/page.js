@@ -44,7 +44,7 @@ export const metadata = {
     siteName: "CapsAI",
     images: [
       {
-        url: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/thumbnail.png",
+        url: "https://cdn.capsai.co/icons/thumbnail.png",
         width: 1200,
         height: 630,
         alt: "A logo for a free YouTube Thumbnail Downloader tool",
@@ -60,7 +60,7 @@ export const metadata = {
     description:
       "Instantly download YouTube thumbnails in HD quality for free. Fast, secure, and easy to use.",
     images: [
-      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/thumbnail.png",
+      "https://cdn.capsai.co/icons/thumbnail.png",
     ],
   },
   
@@ -139,12 +139,12 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/thumbnail.png"/>
-      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pop1.png"/>
-      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pop2.png"/>
-      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/g1.png"/>
-      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/g2.png"/>
-      <link rel="preconnect" href="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/g3.png"/>
+      <link rel="preconnect" href="https://cdn.capsai.co/icons/thumbnail.png"/>
+      <link rel="preconnect" href="https://cdn.capsai.co/pop1.png"/>
+      <link rel="preconnect" href="https://cdn.capsai.co/pop2.png"/>
+      <link rel="preconnect" href="https://cdn.capsai.co/g1.png"/>
+      <link rel="preconnect" href="https://cdn.capsai.co/g2.png"/>
+      <link rel="preconnect" href="https://cdn.capsai.co/g3.png"/>
       <link rel="preconnect" href="https://caps-85254.firebaseapp.com"/>
       <Thumbnail />
     </>

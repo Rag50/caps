@@ -15,7 +15,7 @@ export default function PaymentStatus({ statusText }) {
             {/* Icon Image */}
             <div className="flex justify-center">
               <img
-                src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/p1.png"
+                src="https://cdn.capsai.co/p1.png"
                 className="w-80 h-fit z-60"
               />
             </div>

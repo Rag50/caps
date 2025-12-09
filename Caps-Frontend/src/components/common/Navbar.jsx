@@ -376,7 +376,7 @@ export default function Navbar() {
                     width={18}
                     height={18}
                     src={
-                      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/exporticon.png"
+                      "https://cdn.capsai.co/icons/exporticon.png"
                     }
                     alt="Image"
                     className="w-[18px] h-[18px] mt-1"

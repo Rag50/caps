@@ -24,17 +24,17 @@ const MobileNavbar = ({
   const [isOpen, setIsOpen] = useState(false);
   const menuItems = [
     {
-      icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/folderIcon.png",
+      icon: "https://cdn.capsai.co/folderIcon.png",
       label: "My Videos",
       href: "/workspace/projects",
     },
     {
-      icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fuelMinIcon.png",
+      icon: "https://cdn.capsai.co/fuelMinIcon.png",
       label: "Fuel Mins",
       href: "/pricing",
     },
     {
-      icon: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/helpIcon.png",
+      icon: "https://cdn.capsai.co/helpIcon.png",
       label: "Help",
       href: "/feedback",
     },
@@ -100,7 +100,7 @@ const MobileNavbar = ({
               className="flex items-center w-full text-left p-4 rounded-[8px] gap-4 text-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
             >
               <Image
-                src={theme === 'dark' ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/toold.png" : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/tool.jpeg"}
+                src={theme === 'dark' ? "https://cdn.capsai.co/toold.png" : "https://cdn.capsai.co/tool.jpeg"}
                 alt="Free Tools"
                 width={24}
                 height={24}

@@ -239,7 +239,7 @@ const VideoWithSubtitles = ({
         >
           <div className="border-transparent border-2 hover:border-[#96FF02]">
             <img
-              // src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Watermark.png"
+              // src="https://cdn.capsai.co/images/Watermark.png"
               src={watermark}
               alt="Logo"
               style={{ width: "70px", height: "27px" }}
@@ -291,7 +291,7 @@ const VideoWithSubtitles = ({
                 <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
                 <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
                 <Image
-                  src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pay.png"
+                  src="https://cdn.capsai.co/pay.png"
                   alt="AI"
                   width={500}
                   height={900}

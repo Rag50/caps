@@ -8,13 +8,13 @@ const POP = () => {
               <Link href="/">
                 {/* Large screen image */}
                 <img
-                  src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pop3.png"
+                  src="https://cdn.capsai.co/pop3.png"
                   alt="Text to subtitle"
                   className="hidden w-full cursor-pointer sm:block"
                 />
                 {/* Small screen image */}
                 <img
-                  src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/pop2.png"
+                  src="https://cdn.capsai.co/pop2.png"
                   alt="Text to subtitle"
                   className="block w-full cursor-pointer sm:hidden"
                 />

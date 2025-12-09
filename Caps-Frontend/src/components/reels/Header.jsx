@@ -21,7 +21,7 @@ const Header = () => {
                 Instagram
                 </span>
                 <img
-                src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/i4.png"
+                src="https://cdn.capsai.co/i4.png"
                 alt="Reels"
                 className="h-14 w-14"
                 />

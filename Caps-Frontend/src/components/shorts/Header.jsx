@@ -7,7 +7,7 @@ const Header = () => {
            <span className="inline-flex items-center gap-2 text-red-500" style={{ fontFamily: 'Anton, sans-serif' }}>
             YouTube
             <img
-              src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/YTshorts.png"
+              src="https://cdn.capsai.co/icons/YTshorts.png"
               alt="YT shorts"
               className="inline-block align-middle h-14 w-14"
             />

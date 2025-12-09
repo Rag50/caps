@@ -7,17 +7,17 @@ const HTDS = () => {
         {
             id: 1,
             text: "Copy the link of the Instagram Reel you want to save.",
-            image: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/i1.png", // Replace with actual path
+            image: "https://cdn.capsai.co/i1.png", // Replace with actual path
         },
         {
             id: 2,
             text: "Paste the link above",
-            image: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/i2.png",
+            image: "https://cdn.capsai.co/i2.png",
         },
         {
             id: 3,
             text: "Click ‘Get Reel' and save it in HD.",
-            image: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/i3.png",
+            image: "https://cdn.capsai.co/i3.png",
         },
     ];
 

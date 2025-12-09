@@ -20,17 +20,17 @@ const ChevronRight = () => (
 );
 
 const lightModeTestimonials = [
-  "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/testimonial1.png",
-  "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/testimonial2.png",
-  "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/testimonial3.png",
-  "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/testimonial4.png",
+  "https://cdn.capsai.co/testimonial1.png",
+  "https://cdn.capsai.co/testimonial2.png",
+  "https://cdn.capsai.co/testimonial3.png",
+  "https://cdn.capsai.co/testimonial4.png",
 ];
 
 const darkModeTestimonials = [
-  "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/testimonial1d.png",
-  "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/testimonial2d.png",
-  "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/testimonial3d.png",
-  "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/testimonial4d.png",
+  "https://cdn.capsai.co/testimonial1d.png",
+  "https://cdn.capsai.co/testimonial2d.png",
+  "https://cdn.capsai.co/testimonial3d.png",
+  "https://cdn.capsai.co/testimonial4d.png",
 ];
 
 export default function TestimonialCarousel() {
@@ -85,7 +85,7 @@ export default function TestimonialCarousel() {
       {/* Heart Emoji - positioned relative to the main container */}
       <div className="absolute top-[8%] right-[5%] md:top-[15%] md:right-[15%] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none">
         <img
-          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/heart.png"
+          src="https://cdn.capsai.co/heart.png"
           alt="Heart Emoji"
           className="object-contain w-full h-full"
         />
@@ -94,7 +94,7 @@ export default function TestimonialCarousel() {
       {/* Thumb Emoji - positioned relative to the main container */}
       <div className="absolute bottom-[10%] left-[15%] md:bottom-[15%] md:left-[15%] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none">
         <img
-          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/thumb.png"
+          src="https://cdn.capsai.co/thumb.png"
           alt="Thumbs Up Emoji"
           className="object-contain w-full h-full"
         />

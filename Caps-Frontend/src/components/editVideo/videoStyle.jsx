@@ -17,41 +17,41 @@ const VideoStyleComponent = ({
   
   const fonts = [
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Bamd.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Bam.png",
+      ? "https://cdn.capsai.co/fontStyleImages/Bamd.png"
+      : "https://cdn.capsai.co/fontStyleImages/Bam.png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Zapd.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Zap.png",
+      ? "https://cdn.capsai.co/fontStyleImages/Zapd.png"
+      : "https://cdn.capsai.co/fontStyleImages/Zap.png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Buzzd.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Buzz.png",
+      ? "https://cdn.capsai.co/fontStyleImages/Buzzd.png"
+      : "https://cdn.capsai.co/fontStyleImages/Buzz.png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/PopAnimated.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/PopAnimate.png",
+      ? "https://cdn.capsai.co/fontStyleImages/PopAnimated.png"
+      : "https://cdn.capsai.co/fontStyleImages/PopAnimate.png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Iced.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Ice.png",
+      ? "https://cdn.capsai.co/fontStyleImages/Iced.png"
+      : "https://cdn.capsai.co/fontStyleImages/Ice.png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Waved.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/wave (1).png",
+      ? "https://cdn.capsai.co/fontStyleImages/Waved.png"
+      : "https://cdn.capsai.co/fontStyleImages/wave (1).png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Shined.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/shine.png",
+      ? "https://cdn.capsai.co/fontStyleImages/Shined.png"
+      : "https://cdn.capsai.co/fontStyleImages/shine.png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Glowd.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Glow.png",
+      ? "https://cdn.capsai.co/fontStyleImages/Glowd.png"
+      : "https://cdn.capsai.co/fontStyleImages/Glow.png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Slimed.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Slime.png",
+      ? "https://cdn.capsai.co/fontStyleImages/Slimed.png"
+      : "https://cdn.capsai.co/fontStyleImages/Slime.png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Buzzyd.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Buzzy.png",
+      ? "https://cdn.capsai.co/fontStyleImages/Buzzyd.png"
+      : "https://cdn.capsai.co/fontStyleImages/Buzzy.png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Clashd.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Clash.png",
+      ? "https://cdn.capsai.co/fontStyleImages/Clashd.png"
+      : "https://cdn.capsai.co/fontStyleImages/Clash.png",
     theme === "dark"
-      ? "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Dragd.png"
-      : "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/fontStyleImages/Drag.png",
+      ? "https://cdn.capsai.co/fontStyleImages/Dragd.png"
+      : "https://cdn.capsai.co/fontStyleImages/Drag.png",
     // theme === "dark"
     //   ? across 
     //   : across,
@@ -102,7 +102,7 @@ const VideoStyleComponent = ({
         >
           <Image
             src={
-              "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/rgbBG.png"
+              "https://cdn.capsai.co/images/rgbBG.png"
             }
             width={200}
             height={80}

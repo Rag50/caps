@@ -8,7 +8,7 @@ const PromotionalBannerBlog = () => {
         
         {/* Image for small screens (shown below `sm`) */}
         <Image
-          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/blogLarge1.png"
+          src="https://cdn.capsai.co/blogLarge1.png"
           alt="Add Viral Subtitles - Mobile"
           width={355}
           height={429}
@@ -17,7 +17,7 @@ const PromotionalBannerBlog = () => {
 
         {/* Image for medium and larger screens (sm and up) */}
         <Image
-          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/blogSmall1.png"
+          src="https://cdn.capsai.co/blogSmall1.png"
           alt="Add Viral Subtitles - Desktop"
           width={355}
           height={793}

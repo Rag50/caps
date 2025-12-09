@@ -15,7 +15,7 @@ const Header = () => {
             Youtube
           </span>
           <img
-            src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/thumbnail.png"
+            src="https://cdn.capsai.co/thumbnail.png"
             alt="Thumbnail"
             className="inline-block align-middle"
             style={{ height: '1em', width: '1em' }}

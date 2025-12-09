@@ -16,7 +16,7 @@ export default function Card() {
             {/* Image centered horizontally, no top margin */}
             <div className="flex justify-center mt-0 mb-4">
               <Image
-                src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/frame1.webp"
+                src="https://cdn.capsai.co/frame1.webp"
                 alt="Card 1"
                 width={386}
                 height={433}
@@ -28,7 +28,7 @@ export default function Card() {
             <div className="flex items-center mb-2 ml-5 space-x-2 md:mt-9">
               <h1 className="text-[38px] md:text-[56px] font-bold text-[#400040]" style={{ fontFamily: "Anton, sans-serif" }}>AI Emoji Sync</h1>
               {/* <img
-                src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/enjoy.png"
+                src="https://cdn.capsai.co/enjoy.png"
                 alt="Celebrate emoji"
                 className="h-[38px] w-[42px] md:h-[56px] md:w-[70px]"
               /> */}
@@ -70,7 +70,7 @@ export default function Card() {
         <div className="flex justify-center w-full lg:w-[48%] lg:mt-24 md:ml-0 ml-16">
           <Image
             loading="lazy"
-            src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/girl.png"
+            src="https://cdn.capsai.co/girl.png"
             alt="Girl"
             width={467}
             height={482}
@@ -81,7 +81,7 @@ export default function Card() {
         {/* eye image */}
         <Image
             loading="lazy"
-            src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/eye.png"
+            src="https://cdn.capsai.co/eye.png"
             alt="Eye"
             width={234}
             height={84}

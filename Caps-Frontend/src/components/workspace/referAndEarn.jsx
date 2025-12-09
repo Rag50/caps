@@ -5,7 +5,7 @@ const ReferAnsEarn = ({}) => {
     <div className="md:mx-12 md:mt-12 mt-0 mx-0 md:p-14 p-2 bg-[#ffffff] rounded-[18px] flex flex-col md:space-y-14 space-y-3 ">
       <div className="flex md:flex-row flex-col justify-center items-center md:gap-20 gap-5">
         <Image
-          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Top AI Mobile Apps Popular Among Indian Users in 2025 🇮🇳🚀.png"
+          src="https://cdn.capsai.co/images/Top AI Mobile Apps Popular Among Indian Users in 2025 🇮🇳🚀.png"
           alt="Image placeholder"
           width={384}
           height={254}
@@ -37,19 +37,19 @@ const ReferAnsEarn = ({}) => {
             title="Follow us on Instagram"
             width={200}
             subtitle="Head over to @capsai.co insta handle and hit that follow button."
-            image="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/referEarn/image1234.png"
+            image="https://cdn.capsai.co/images/referEarn/image1234.png"
           />
           <Card
             title="Record a Short Review (30–60 sec)"
             width={200}
             subtitle="Tell us what you liked about CapsAI or how it helped your content. Can be faceless video also"
-            image="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/referEarn/Group%201686554916%20(1).png"
+            image="https://cdn.capsai.co/images/referEarn/Group%201686554916%20(1).png"
           />
           <Card
             title="Post & Tag Us"
             width={150}
             subtitle="Post your review video on your  and tag @capsai.co Once we see the tag, your free minutes will be added!"
-            image="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/referEarn/Group%201686554913%20(1).png"
+            image="https://cdn.capsai.co/images/referEarn/Group%201686554913%20(1).png"
           />
         </div>
       </div>
@@ -58,7 +58,7 @@ const ReferAnsEarn = ({}) => {
         <div className="flex justify-center items-center space-x-2">
           <Image
             src={
-              "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/referEarn.png"
+              "https://cdn.capsai.co/images/referEarn.png"
             }
             alt="caps ai refer & earn"
             width={40}

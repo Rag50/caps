@@ -265,7 +265,7 @@ const handleActualDownload = async () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-[#F5F5F5] dark:bg-black">
                         <img
-                          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/YTshorts.png"
+                          src="https://cdn.capsai.co/icons/YTshorts.png"
                           alt="YT shorts"
                           className="inline-block w-6 h-6 shrink-0"
                         />
@@ -408,7 +408,7 @@ const handleActualDownload = async () => {
                     {/* URL summary row */}
                     <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black">
                       <img
-                        src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/YTshorts.png"
+                        src="https://cdn.capsai.co/icons/YTshorts.png"
                         alt="YT shorts"
                         className="inline-block w-6 h-6 align-middle"
                       />
@@ -467,7 +467,7 @@ const handleActualDownload = async () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black">
                         <img
-                          src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/icons/YTshorts.png"
+                          src="https://cdn.capsai.co/icons/YTshorts.png"
                           alt="YT shorts"
                           className="inline-block w-6 h-6 align-middle"
                         />

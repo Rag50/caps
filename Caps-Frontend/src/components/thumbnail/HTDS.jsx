@@ -7,17 +7,17 @@ const HTDS = () => {
         {
             id: 1,
             text: "Copy the URL of any YouTube Shorts video.",
-            image: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/g1.png",
+            image: "https://cdn.capsai.co/g1.png",
         },
         {
             id: 2,
             text: "Paste it in the input field above.",
-            image: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/g2.png",
+            image: "https://cdn.capsai.co/g2.png",
         },
         {
             id: 3,
             text: "Click Get Video and get the MP4 file instantly.",
-            image: "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/g3.png",
+            image: "https://cdn.capsai.co/g3.png",
         },
     ];
 

@@ -8,7 +8,7 @@ const reviews = [
       "“Capsai's subtitle generation is incredible! It accurately captures my videos' dialogues and nuances, saving me so much time. My audience loves the clarity it provides!”",
     rating: 5,
     image:
-      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/1.png",
+      "https://cdn.capsai.co/1.png",
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const reviews = [
       "“I’ve tried several subtitle tools, but capsai.co stands out with its ease of use and accuracy. The auto-sync feature is a lifesaver, making my content more accessible!",
     rating: 4,
     image:
-      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/2.png",
+      "https://cdn.capsai.co/2.png",
   },
   {
     id: 3,
@@ -26,7 +26,7 @@ const reviews = [
       "“The subtitle generation feature on capsai.co has completely transformed my video editing process. It’s quick, precise, and makes my videos so much more engaging!”",
     rating: 4,
     image:
-      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/3.png",
+      "https://cdn.capsai.co/3.png",
   },
   {
     id: 4,
@@ -35,7 +35,7 @@ const reviews = [
       "“Capsai's subtitle tool works well, but I wish it offered more customization options for fonts and styles. Overall, it's a solid choice for generating subtitles!”",
     rating: 5,
     image:
-      "https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/4.png",
+      "https://cdn.capsai.co/4.png",
   },
 ];
 

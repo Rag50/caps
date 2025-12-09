@@ -640,7 +640,7 @@ const Project = ({ }) => {
                 </div>
                 <div className="flex flex-col items-end justify-end h-full">
                   <Image
-                    src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/Cluster 2.png"
+                    src="https://cdn.capsai.co/images/Cluster 2.png"
                     alt="generate-subtitle"
                     width={110}
                     height={110}
@@ -662,7 +662,7 @@ const Project = ({ }) => {
                 </div>
                 <div className="flex flex-col items-end justify-end h-full">
                   <Image
-                    src="https://assetssitecaps.s3.ap-south-1.amazonaws.com/capsai-assets/images/cluster2.png"
+                    src="https://cdn.capsai.co/images/cluster2.png"
                     alt="generate-subtitle"
                     width={110}
                     height={110}
