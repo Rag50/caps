@@ -18,60 +18,73 @@ const VideoStyleComponent = ({
 //
   
   const fonts = [
-    theme === "dark"
-      ? "https://cdn.capsai.co/fontStyleImages/Bamd.png"
-      : "https://cdn.capsai.co/fontStyleImages/Bam.png",
-    theme === "dark"
-      ? "https://cdn.capsai.co/fontStyleImages/Zapd.png"
-      : "https://cdn.capsai.co/fontStyleImages/Zap.png",
+    // theme === "dark"
+    //   ? "https://cdn.capsai.co/fontStyleImages/Bamd.png"
+    //   : "https://cdn.capsai.co/fontStyleImages/Bam.png",
+    // theme === "dark"
+    //   ? "https://cdn.capsai.co/fontStyleImages/Zapd.png"
+    //   : "https://cdn.capsai.co/fontStyleImages/Zap.png",
     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Buzzd.png"
       : "https://cdn.capsai.co/fontStyleImages/Buzz.png",
-    theme === "dark"
-      ? "https://cdn.capsai.co/fontStyleImages/PopAnimated.png"
-      : "https://cdn.capsai.co/fontStyleImages/PopAnimate.png",
+    // theme === "dark"
+    //   ? "https://cdn.capsai.co/fontStyleImages/PopAnimated.png"
+    //   : "https://cdn.capsai.co/fontStyleImages/PopAnimate.png",
     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Iced.png"
       : "https://cdn.capsai.co/fontStyleImages/Ice.png",
-    theme === "dark"
-      ? "https://cdn.capsai.co/fontStyleImages/Waved.png"
-      : "https://cdn.capsai.co/fontStyleImages/wave (1).png",
+    // theme === "dark"
+    //   ? "https://cdn.capsai.co/fontStyleImages/Waved.png"
+    //   : "https://cdn.capsai.co/fontStyleImages/wave (1).png",
     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Shined.png"
       : "https://cdn.capsai.co/fontStyleImages/shine.png",
     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Glowd.png"
       : "https://cdn.capsai.co/fontStyleImages/Glow.png",
-    theme === "dark"
-      ? "https://cdn.capsai.co/fontStyleImages/Slimed.png"
-      : "https://cdn.capsai.co/fontStyleImages/Slime.png",
+    // theme === "dark"
+    //   ? "https://cdn.capsai.co/fontStyleImages/Slimed.png"
+    //   : "https://cdn.capsai.co/fontStyleImages/Slime.png",
     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Buzzyd.png"
       : "https://cdn.capsai.co/fontStyleImages/Buzzy.png",
-    theme === "dark"
-      ? "https://cdn.capsai.co/fontStyleImages/Clashd.png"
-      : "https://cdn.capsai.co/fontStyleImages/Clash.png",
+    // theme === "dark"
+    //   ? "https://cdn.capsai.co/fontStyleImages/Clashd.png"
+    //   : "https://cdn.capsai.co/fontStyleImages/Clash.png",
     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Dragd.png"
       : "https://cdn.capsai.co/fontStyleImages/Drag.png",
     theme === "dark"
-      ? "https://cdn.capsai.co/fontStyleImages/Across.png"
+      ? "https://cdn.capsai.co/fontStyleImages/Acrossd.png"
       : "https://cdn.capsai.co/fontStyleImages/Across.png",
     theme === "dark"
-      ? "https://cdn.capsai.co/fontStyleImages/Blast.png"
+      ? "https://cdn.capsai.co/fontStyleImages/Blastd.png"
       : "https://cdn.capsai.co/fontStyleImages/Blast.png",
     theme === "dark"
-      ? "https://cdn.capsai.co/fontStyleImages/Frost.png"
+      ? "https://cdn.capsai.co/fontStyleImages/Frostd.png"
       : "https://cdn.capsai.co/fontStyleImages/Frost.png",
     theme === "dark"
-      ? "https://cdn.capsai.co/fontStyleImages/Good.png"
+      ? "https://cdn.capsai.co/fontStyleImages/Goodd.png"
       : "https://cdn.capsai.co/fontStyleImages/Good.png",
     // theme === "dark"
-    //   ? across 
-    //   : across,
+    //   ? "https://cdn.capsai.co/fontStyleImages/Thisd.png"
+    //   : "https://cdn.capsai.co/fontStyleImages/This.png",
     // theme === "dark"
-    //   ? beast
-    //   : beast
+    //   ? "https://cdn.capsai.co/fontStyleImages/Trendd.png"
+    //   : "https://cdn.capsai.co/fontStyleImages/Trend.png",
+    theme === "dark"
+      ? "https://cdn.capsai.co/fontStyleImages/Cyberd.png"
+      : "https://cdn.capsai.co/fontStyleImages/Cyber.png",
+    // theme === "dark"
+    //   ? "https://cdn.capsai.co/fontStyleImages/Aestheticd.png"
+    //   : "https://cdn.capsai.co/fontStyleImages/Aesthetic.png",
+    theme === "dark"
+      ? "https://cdn.capsai.co/fontStyleImages/Beastd.png"
+      : "https://cdn.capsai.co/fontStyleImages/Beast.png",
+      
+      
+
+
   ];
 
   
@@ -82,6 +95,7 @@ const VideoStyleComponent = ({
   const [selectedColor, setSelectedColor] = useState("");
 
   const handleFontSelect = (index) => {
+    console.log("Font selected:", index);
     setSelectedFont(index);
     handleFontClick(index); // Optional: Call the parent function with the selected index
   };
@@ -90,7 +104,12 @@ const VideoStyleComponent = ({
     <div className="flex flex-col gap-4 ">
       <div className="flex flex-col gap-2">
         <div className="text-black dark:text-white">Select caption style</div>
-
+        <div 
+          className="flex  w-full text-center items-center justify-center"
+          onClick={() => handleFontSelect(12)}
+        >
+          {theme === "dark" ? <img src="https://cdn.capsai.co/fontStyleImages/Dhurandhard.png" className="w-full" alt="" /> : <img className="w-fit" src="https://cdn.capsai.co/fontStyleImages/Dhurandhar.png" alt="" />}
+        </div>
         <div className="flex flex-wrap  justify-between grid-cols-2 gap-3 md:grid-cols-3">
           {fonts.map((font, index) => (
             <div key={index}>
@@ -114,7 +133,7 @@ const VideoStyleComponent = ({
       <div className="flex flex-col gap-2">
         <div>Select color</div>
         <div
-          className="flex w-full bg-white rounded-md h-14 "
+          className="flex w-full bg-white rounded-md h-14 justify-center items-center"
           onClick={handleClickd}
         >
           <Image
@@ -128,7 +147,7 @@ const VideoStyleComponent = ({
           />
         </div>
       </div>
-      <div className="flex justify-between grid-cols-3 ">
+      <div className="flex justify-between mt-2 grid-cols-3 ">
         {captionColors.slice(0, 4).map(({ color }) => (
           <div
             key={color}
@@ -142,7 +161,7 @@ const VideoStyleComponent = ({
             }}
           />
         ))}
-      </div>
+      </div> 
     </div>
   );
 };

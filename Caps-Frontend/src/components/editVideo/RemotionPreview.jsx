@@ -25,7 +25,7 @@ const RemotionPreview = React.forwardRef(({
     isMuted
 }, ref) => {
     // Load video metadata to get duration
-    console.log("RemotionPreview style", style);
+    // console.log("RemotionPreview style", style);
     useEffect(() => {
         if (!videoSrc) return;
         const video = document.createElement('video');

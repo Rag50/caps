@@ -190,7 +190,7 @@ const Editor = ({
 
   // Using style presets from remotion/stylePresets.tsx
   const stylePresetNames = [
-    'bam', 'zap', 'buzz', 'pop', 'ice', 'wave', 'shine', 'glow', 'slime', 'buzzy', 'clash', 'drag', 'across' , 'blast' , 'frost' , 'good'
+    'buzz','ice','shine', 'glow', 'buzzy', 'drag', 'across' , 'blast' , 'frost' , 'good' , 'cyber' ,'beast' , 'dhurandar'
   ];
 
   const captionColors = useAppStore((state) => state.captionColors);
@@ -229,11 +229,11 @@ const Editor = ({
 
   // Debug: Log whenever selectedStyle changes
   useEffect(() => {
-    console.log("==== Selected Style Updated ====");
-    console.log("Current Selected Style:", selectedStyle);
-    console.log("Style Temp Number:", styletempno);
-    console.log("Selected Font Color:", selectedfontcolor);
-    console.log("================================");
+    // console.log("==== Selected Style Updated ====");
+    // console.log("Current Selected Style:", selectedStyle);
+    // console.log("Style Temp Number:", styletempno);
+    // console.log("Selected Font Color:", selectedfontcolor);
+    // console.log("================================");
   }, [selectedStyle, styletempno, selectedfontcolor]);
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
@@ -244,7 +244,11 @@ const Editor = ({
   const pixelsPerSecond = 60;
 
   const handleFontClick = (index) => {
+    // console.log("Font selected:", index);
     const presetName = stylePresetNames[index];
+    // console.log("==========handle font click called=================");
+    // console.log("Index: in handleFontClick", index);
+    // console.log("Selected preset name:", presetName);
     if (!presetName) return;
 
     const style = STYLE_PRESETS[presetName];
@@ -528,6 +532,16 @@ const Editor = ({
           11: "clash",
           12: "drag",
           13: "across",
+          14: "blast",
+          15: "frost",
+          16: "good",
+          17: "this",
+          18: "trend",
+          19: "cyber",
+          20: "aesthetic",
+          21: "beast",
+          22: "dhurandar"
+  
         };
 
         // styletempno is stored as a 1-based tempNo (set in handleFontClick)

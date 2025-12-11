@@ -117,13 +117,13 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted 
                 
                 {/* Progress */}
                 <div 
-                    className="absolute h-1 bg-blue-500 rounded-full" 
+                    className="absolute h-1 bg-black dark:bg-white rounded-full" 
                     style={{ width: `${progress}%` }} 
                 />
                 
                 {/* Thumb */}
                 <div 
-                    className="absolute w-4 h-4 bg-white border-2 border-blue-500 rounded-full shadow-sm transform -translate-x-1/2 transition-transform group-hover:scale-110"
+                    className="absolute w-4 h-4 bg-white border-4 border-black dark:border-gray-500 dark:border-4 rounded-full shadow-sm transform -translate-x-1/2 transition-transform group-hover:scale-110"
                     style={{ left: `${progress}%` }}
                 />
             </div>

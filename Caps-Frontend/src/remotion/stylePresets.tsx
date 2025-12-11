@@ -770,7 +770,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
     
     primaryColor: '#FF37B7',
     secondaryColor: '#FF37B7',
-    fontFamily: 'Back Wild, cursive',
+    fontFamily: 'Shrikhand, cursive',
     
     // 2. Disable default renderer stroke
     strokeWidth: 0,
@@ -779,7 +779,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
     // 3. CSS Styling with Responsive Units
     css: {
       color: '#FF37B7',
-      fontFamily: 'Back Wild',
+      fontFamily: 'Shrikhand, cursive',
       fontWeight: '400',
       
       // Converted 23.52px / 24px ≈ 0.98

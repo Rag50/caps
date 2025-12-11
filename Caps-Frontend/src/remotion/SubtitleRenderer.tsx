@@ -377,7 +377,7 @@ export const SubtitleRenderer: React.FC<Props> = ({
           }}
         >
           <img
-            src={staticFile("watermark.png")} // put watermark.png in `public/` or `public/remotion/`
+            src={staticFile("/newWatermark.png")} // put watermark.png in `public/` or `public/remotion/`
             alt="Watermark"
             style={{ width: 300, height: "auto", opacity: 0.7 }}
           />
