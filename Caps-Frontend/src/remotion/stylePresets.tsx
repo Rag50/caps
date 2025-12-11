@@ -643,43 +643,43 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   'across' : {
-    "position": "60%",
-    "primaryColor": "#53F8FF",
-    "secondaryColor": "#A8FFFF",
-    "fontSize": 80,
-    "fontFamily": "Jost, Impact, Arial Black, sans-serif",
-    "backgroundColor": "transparent",
-    "strokeColor": "#00445F",
-    "strokeWidth": 0,
-    "gradient": {
-      "colors": [
+    position: "60%",
+    primaryColor: "#53F8FF",
+    secondaryColor: "#A8FFFF",
+    fontSize: 80,
+    fontFamily: "Jost, Impact, Arial Black, sans-serif",
+    backgroundColor: "transparent",
+    strokeColor: "#00445F",
+    strokeWidth: 0,
+    gradient: {
+      colors : [
         "#AFFFFF",
         "#4BE4FF",
         "#19BFE7"
       ],
       "angle": 90
     },
-    "outline": {
-      "color": "#00445F",
-      "width": 10,
-      "style": "layered"
+    outline: {
+      color: "#00445F",
+      width: 10,
+      style: "layered"
     },
-    "dropShadow": {
-      "offsetX": 0,
-      "offsetY": 20,
-      "blur": 35,
-      "color": "rgba(0,0,0,0.75)"
+    dropShadow: {
+      offsetX: 0,
+      offsetY: 20,
+      blur: 35,
+      color: "rgba(0,0,0,0.75)"
     },
-    "glow": [
+    glow: [
       {
-        "color": "rgba(0,255,255,0.7)",
-        "blur": 15,
-        "spread": 3
+        color: "rgba(0,255,255,0.7)",
+        blur: 15,
+        spread: 3
       },
       {
-        "color": "rgba(0,200,240,0.4)",
-        "blur": 28,
-        "spread": 10
+        color: "rgba(0,200,240,0.4)",
+        blur: 28,
+        spread  : 10
       }
     ]
   },

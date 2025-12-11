@@ -54,6 +54,18 @@ const VideoStyleComponent = ({
     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Dragd.png"
       : "https://cdn.capsai.co/fontStyleImages/Drag.png",
+    theme === "dark"
+      ? "https://cdn.capsai.co/fontStyleImages/Across.png"
+      : "https://cdn.capsai.co/fontStyleImages/Across.png",
+    theme === "dark"
+      ? "https://cdn.capsai.co/fontStyleImages/Blast.png"
+      : "https://cdn.capsai.co/fontStyleImages/Blast.png",
+    theme === "dark"
+      ? "https://cdn.capsai.co/fontStyleImages/Frost.png"
+      : "https://cdn.capsai.co/fontStyleImages/Frost.png",
+    theme === "dark"
+      ? "https://cdn.capsai.co/fontStyleImages/Good.png"
+      : "https://cdn.capsai.co/fontStyleImages/Good.png",
     // theme === "dark"
     //   ? across 
     //   : across,

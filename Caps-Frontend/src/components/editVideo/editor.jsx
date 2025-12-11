@@ -24,6 +24,7 @@ import { useAppContext } from '@/context/AppContext';
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import { SketchPicker } from "react-color";
+import { STYLE_PRESETS } from "../../remotion/stylePresets";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
@@ -187,32 +188,52 @@ const Editor = ({
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[0]);
   const [styleoption, setstyleoption] = useState(addoptionsStyle[0]);
 
-  const captionStyles = useAppStore((state) => state?.captionStyles);
+  // Using style presets from remotion/stylePresets.tsx
+  const stylePresetNames = [
+    'bam', 'zap', 'buzz', 'pop', 'ice', 'wave', 'shine', 'glow', 'slime', 'buzzy', 'clash', 'drag', 'across' , 'blast' , 'frost' , 'good'
+  ];
 
-  // console.log("captionStyles from store:", captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [played, setPlayed] = useState(0); // Store the played progress
   const [selectedFont, setSelectedFont] = useState(null);
 
   // const [color, setColor] = useState("#FFFFFFFF");
-  const [selectedfontcolor, setselectedfontcolor] = useState(
-    captionStyles[9]["style"]["color"]
-  );
-  // console.log("captionstyle color", captionStyles[10]['style']['color'])
+  const [selectedfontcolor, setselectedfontcolor] = useState("#FFFFFF");
+  
+  // Direct style object - no longer dependent on templateSlice
   const [selectedStyle, setSelectedStyle] = useState({
-    ...captionStyles[9]["style"],
-    primaryColor: captionStyles[9]["style"]["color"],
-    fontSize: 100
+    // Core placement
+    position: "20%",
+    
+    // Colors
+    primaryColor: "#FFFFFF",
+    secondaryColor: "#FFFFFF",
+    backgroundColor: "transparent",
+    
+    // Typography
+    fontSize: 100,
+    fontFamily: "Montserrat",
+    fontStyle: "normal",
+    fontWeight: "900",
+    lineHeight: "normal",
+    letterSpacing: "0px",
+    textTransform: "none",
+    
+    // Shadows & FX
+    textShadow: "2px 2px 40px rgba(0, 0, 0, 0.60)",
+    strokeColor: "#000000",
+    strokeWidth: 0,
   });
+  
   const [styletempno, setStyletempno] = useState(10);
 
   // Debug: Log whenever selectedStyle changes
   useEffect(() => {
-    // console.log("==== Selected Style Updated ====");
-    // console.log("Current Selected Style:", selectedStyle);
-    // console.log("Style Temp Number:", styletempno);
-    // console.log("Selected Font Color:", selectedfontcolor);
-    // console.log("================================");
+    console.log("==== Selected Style Updated ====");
+    console.log("Current Selected Style:", selectedStyle);
+    console.log("Style Temp Number:", styletempno);
+    console.log("Selected Font Color:", selectedfontcolor);
+    console.log("================================");
   }, [selectedStyle, styletempno, selectedfontcolor]);
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
@@ -223,38 +244,21 @@ const Editor = ({
   const pixelsPerSecond = 60;
 
   const handleFontClick = (index) => {
-    const style = captionStyles.find(
-      (style) => style.tempNo === index + 1
-    )?.style;
+    const presetName = stylePresetNames[index];
+    if (!presetName) return;
 
+    const style = STYLE_PRESETS[presetName];
     if (!style) return;
 
-    // Map color to primaryColor for Remotion and handle CSS props
-    const effectiveColor = style.primaryColor || style.color || "#FFFFFF";
+    // Map color to primaryColor for Remotion
+    const effectiveColor = style.primaryColor || "#FFFFFF";
 
-    // Properties supported directly by SubtitleRenderer
-    const remotionProps = [
-      "position", "primaryColor", "secondaryColor", "backgroundColor",
-      "fontSize", "fontFamily", "fontStyle", "fontWeight", "lineHeight",
-      "letterSpacing", "textTransform", "textDecoration", "textShadow",
-      "strokeColor", "strokeWidth", "gradient", "glow", "outline", "dropShadow", "css"
-    ];
-
-    // Move other properties to css object
-    const cssProps = {};
-    Object.keys(style).forEach(key => {
-      if (!remotionProps.includes(key) && key !== "color") {
-        cssProps[key] = style[key];
-      }
-    });
-
-    // store a 1-based temp number so it matches the templateSlice.tempNo values
+    // Store index for UI tracking
     setStyletempno(index + 1);
     setSelectedStyle({
       ...style,
       primaryColor: effectiveColor,
-      fontSize: selectedStyle?.fontSize || 100,
-      css: { ...(style.css || {}), ...cssProps }
+      fontSize: selectedStyle?.fontSize || style.fontSize || 100,
     });
     setselectedfontcolor(effectiveColor);
   };
