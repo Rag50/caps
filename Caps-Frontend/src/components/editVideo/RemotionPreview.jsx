@@ -47,7 +47,9 @@ const RemotionPreview = React.forwardRef(({
     }, [subtitles]);
 
     return (
-        <div style={{
+        <div 
+        className="border-4 border-green-500"
+        style={{
             width: '100%',
             height: '100%',
             display: 'flex',
@@ -55,7 +57,9 @@ const RemotionPreview = React.forwardRef(({
             alignItems: 'center',
             justifyContent: 'center',
         }}>
-            <div style={{
+            <div
+            className="border-4 border-red-500"
+            style={{
                 width: 'auto',
                 height: '100%',
                 aspectRatio: '9/16',
@@ -64,6 +68,7 @@ const RemotionPreview = React.forwardRef(({
                 overflow: 'hidden'
             }}>
                 <Player
+                    className="border-4 border-blue-500"
                     ref={ref}
                     component={SubtitleRenderer}
                     inputProps={{

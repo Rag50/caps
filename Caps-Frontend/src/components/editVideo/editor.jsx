@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import React, { useContext, useEffect, useState, useRef } from "react";
+import ReactDOM from "react-dom";
 import videoIcon from "../../assets/video/video-icon.png";
 import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
@@ -1441,7 +1442,7 @@ const Editor = ({
           <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
 
             <div className="flex min-h-[600px] items-center justify-center gap-6">
-              <div className="flex-1 flex flex-col items-center justify-center h-[600px] gap-4">
+              <div className="flex-1 flex flex-col items-center justify-start h-[600px] md:gap-4">
                 <div className="items-center  justify-center hidden md:flex">
                   <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
                     {["9:16", "1:1", "16:9"].map((resolution) => (
@@ -1478,17 +1479,28 @@ const Editor = ({
                     ))}
                   </div>
                 </div>
-                <RemotionPreview
-                  className="border-4 border-green-500"
-                  ref={playerRef}
-                  subtitles={captions}
-                  style={selectedStyle}
-                  durationInFrames={Math.max(1, Math.round(duration * 30))}
-                  fps={30}
-                  videoSrc={inputVideo}
-                  setDuration={setDuration}
-                  isMuted={isMuted}
-                />
+                <div className="h-[75%] border-yellow-800 border-4 w-full flex items-center justify-center">
+                  <RemotionPreview
+                    className="border-4 border-red-500"
+                    ref={playerRef}
+                    subtitles={captions}
+                    style={selectedStyle}
+                    durationInFrames={Math.max(1, Math.round(duration * 30))}
+                    fps={30}
+                    videoSrc={inputVideo}
+                    setDuration={setDuration}
+                    isMuted={isMuted}
+                  />
+                </div>
+                <div className="h-[15%] w-full md:flex items-center justify-center hidden">
+                  <SimpleTimeline
+                    playerRef={playerRef}
+                    durationInFrames={Math.max(1, Math.round(duration * 30))}
+                    fps={30}
+                    isMuted={isMuted}
+                    setIsMuted={setIsMuted}
+                  />
+                </div>
               </div>
 
               {/* <div className="flex flex-col justify-center gap-4">
@@ -1510,90 +1522,93 @@ const Editor = ({
             </div>
 
             {/* controls */}
-            <div className="relative h-full bg-[#ffffff] dark:bg-black md:pt-5 pt-0 px-2">
-              <div className="flex items-center justify-between gap-5 p-2 md:justify-around">
-                {/* Resolution Dropdown */}
-                <div className="relative inline-block">
-                  <button
-                    className="md:hidden border rounded-[4px] p-2 flex items-center cursor-pointer"
-                    onClick={toggleDropdown}
-                  >
-                    {/* Selected Resolution Box */}
-                    <div
-                      className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
-                        ? "border-blue-500"
-                        : "border-[#B0B0B0]"
-                        }`}
-                      style={{
-                        width:
-                          videoResolution === "1:1" ||
-                            videoResolution === "9:16"
-                            ? "14px"
-                            : "20px",
-                        height:
-                          videoResolution === "1:1"
-                            ? "14px"
-                            : videoResolution === "9:16"
-                              ? "20px"
-                              : "14px",
-                        marginRight: "8px",
-                      }}
-                    />
-                    {/* Dropdown Arrow */}
-                    <svg
-                      className={`w-4 h-4 ml-2 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
-                        }`}
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
+            <div className="relative h-full bg-[#ffffff] dark:bg-black md:pt-5 pt-0 md:px-2 px-0">
+              <div className="relative flex items-center justify-between gap-5 md:p-2 p-0 md:justify-around">
+                {/* Resolution Dropdown - Portal on mobile to overlay video */}
+                {isMobile && typeof window !== 'undefined' && ReactDOM.createPortal(
+                  <div className="fixed left-2 top-[420px] z-50">
+                    <button
+                      className="border rounded-[4px] p-2 flex items-center cursor-pointer bg-white dark:bg-black shadow-lg"
+                      onClick={toggleDropdown}
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M19 9l-7 7-7-7"
+                      {/* Selected Resolution Box */}
+                      <div
+                        className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
+                          ? "border-blue-500"
+                          : "border-[#B0B0B0]"
+                          }`}
+                        style={{
+                          width:
+                            videoResolution === "1:1" ||
+                              videoResolution === "9:16"
+                              ? "14px"
+                              : "20px",
+                          height:
+                            videoResolution === "1:1"
+                              ? "14px"
+                              : videoResolution === "9:16"
+                                ? "20px"
+                                : "14px",
+                          marginRight: "8px",
+                        }}
                       />
-                    </svg>
-                  </button>
-                  {isDropdownOpen && (
-                    <div className="absolute left-0 z-10 items-center w-full mb-2 bg-white border rounded-lg shadow-lg bottom-full">
-                      {resolutions.map((resolution) => (
-                        <div
-                          key={resolution}
-                          className={`p-2 ${videoResolution === resolution
-                            ? "bg-[#F0F0F0] dark:bg-black"
-                            : "bg-white dark:bg-black"
-                            } cursor-pointer`}
-                          onClick={() => selectResolution(resolution)}
-                        >
+                      {/* Dropdown Arrow */}
+                      <svg
+                        className={`w-4 h-4 ml-2 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
+                          }`}
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </button>
+                    {isDropdownOpen && (
+                      <div className="absolute left-0 z-10 items-center w-full mb-2 bg-white border rounded-lg shadow-lg bottom-full dark:bg-black">
+                        {resolutions.map((resolution) => (
                           <div
-                            className={`rounded border-2 ${videoResolution === resolution
-                              ? "border-blue-500"
-                              : "border-[#B0B0B0] hover:border-gray-300"
-                              }`}
-                            style={{
-                              width:
-                                resolution === "1:1" || resolution === "9:16"
-                                  ? "14px"
-                                  : "20px",
-                              height:
-                                resolution === "1:1"
-                                  ? "14px"
-                                  : resolution === "9:16"
-                                    ? "20px"
-                                    : "14px",
-                            }}
-                            aria-label={`${resolution} aspect ratio`}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                            key={resolution}
+                            className={`p-2 ${videoResolution === resolution
+                              ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                              : "bg-white dark:bg-black"
+                              } cursor-pointer`}
+                            onClick={() => selectResolution(resolution)}
+                          >
+                            <div
+                              className={`rounded border-2 ${videoResolution === resolution
+                                ? "border-blue-500"
+                                : "border-[#B0B0B0] hover:border-gray-300"
+                                }`}
+                              style={{
+                                width:
+                                  resolution === "1:1" || resolution === "9:16"
+                                    ? "14px"
+                                    : "20px",
+                                height:
+                                  resolution === "1:1"
+                                    ? "14px"
+                                    : resolution === "9:16"
+                                      ? "20px"
+                                      : "14px",
+                              }}
+                              aria-label={`${resolution} aspect ratio`}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>,
+                  document.body
+                )}
 
-                {/* SimpleTimeline - Playback Controls */}
-                <div className="w-full">
+                {/* SimpleTimeline - Playback Controls - Mobile: 100% width */}
+                <div className="w-full md:hidden">
                   <SimpleTimeline
                     playerRef={playerRef}
                     durationInFrames={Math.max(1, Math.round(duration * 30))}
