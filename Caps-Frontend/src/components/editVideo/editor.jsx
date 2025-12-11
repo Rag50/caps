@@ -7,8 +7,9 @@ import Image from "next/image";
 import LoginFooter from "../auth/LoginFooter";
 import { Close, RawOnSharp } from "@mui/icons-material";
 import foldericon from "../../assets/icon/folderImage.png";
+import SimpleTimeline from "./SimpleTimeline";
 import iIcon from "../../assets/icon/iIcon.png";
-import { FaClosedCaptioning } from "react-icons/fa";
+import { FaClosedCaptioning, FaPlay, FaPause } from "react-icons/fa";
 import { useTheme } from "../../context/ThemeContext";
 import RemotionPreview from "./RemotionPreview";
 import BottomSheet from "./common/BottomSheet";
@@ -52,7 +53,8 @@ import ThumbSlide from './ThumbSlide'
 import srtParser2 from "srt-parser-2";
 import VideoStyleComponent from "./videoStyle";
 import StyleSliders from "./StyleSliders";
-import SimpleTimeline from "./SimpleTimeline";
+import Timeline from "./timeline";
+import { FrameProvider } from "./FrameContext";
 
 // Helper to convert SRT time (HH:MM:SS,ms) to seconds (float)
 const parseSrtTimeToSeconds = (time) => {
@@ -229,12 +231,12 @@ const Editor = ({
 
     // Map color to primaryColor for Remotion and handle CSS props
     const effectiveColor = style.primaryColor || style.color || "#FFFFFF";
-    
+
     // Properties supported directly by SubtitleRenderer
     const remotionProps = [
-      "position", "primaryColor", "secondaryColor", "backgroundColor", 
-      "fontSize", "fontFamily", "fontStyle", "fontWeight", "lineHeight", 
-      "letterSpacing", "textTransform", "textDecoration", "textShadow", 
+      "position", "primaryColor", "secondaryColor", "backgroundColor",
+      "fontSize", "fontFamily", "fontStyle", "fontWeight", "lineHeight",
+      "letterSpacing", "textTransform", "textDecoration", "textShadow",
       "strokeColor", "strokeWidth", "gradient", "glow", "outline", "dropShadow", "css"
     ];
 
@@ -317,10 +319,26 @@ const Editor = ({
   const isClicked = useRef(false); // Track whether the button was clicked
   const playerRef = useRef(null);
   const [isMuted, setIsMuted] = useState(false);
+  const lastSeekTime = useRef(0);
 
-  const FontSizesliderValue = (Fontsize / 42) * 100;
+  const FontSizesliberValue = (Fontsize / 42) * 100;
   const auth = getAuth(app);
   const db = getFirestore(app);
+
+  // Sync currentTime changes to Remotion player
+  useEffect(() => {
+    if (!playerRef.current || !duration) return;
+    
+    const timeDiff = Math.abs(currentTime - lastSeekTime.current);
+    // Only seek if the time difference is significant (> 0.1s)
+    // This prevents micro-seeks and feedback loops
+    if (timeDiff > 0.1) {
+      const fps = 30;
+      const targetFrame = Math.round(currentTime * fps);
+      playerRef.current.seekTo(targetFrame);
+      lastSeekTime.current = currentTime;
+    }
+  }, [currentTime, duration]);
 
   useEffect(() => {
 
@@ -1395,10 +1413,10 @@ const Editor = ({
           {/* videoPreivw */}
 
           <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
-            
+
             <div className="flex min-h-[600px] items-center justify-center gap-6">
               <div className="flex-1 flex flex-col items-center justify-center h-[600px] gap-4">
-                <div className="items-center justify-center hidden md:flex">
+                <div className="items-center  justify-center hidden md:flex">
                   <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
                     {["9:16", "1:1", "16:9"].map((resolution) => (
                       <div
@@ -1435,6 +1453,7 @@ const Editor = ({
                   </div>
                 </div>
                 <RemotionPreview
+                  className="border-4 border-green-500"
                   ref={playerRef}
                   subtitles={captions}
                   style={selectedStyle}
@@ -1445,26 +1464,27 @@ const Editor = ({
                   isMuted={isMuted}
                 />
               </div>
-              
+
               <div className="flex flex-col justify-center gap-4">
                 <StyleSliders
                   handleClickd={handleClickd}
                   selectedStyle={selectedStyle}
                 />
                 <div className="w-[350px]">
-                  <SimpleTimeline 
-                    playerRef={playerRef} 
-                    durationInFrames={Math.max(1, Math.round(duration * 30))} 
-                    fps={30} 
+                  <SimpleTimeline
+                    playerRef={playerRef}
+                    durationInFrames={Math.max(1, Math.round(duration * 30))}
+                    fps={30}
                     isMuted={isMuted}
                     setIsMuted={setIsMuted}
                   />
                 </div>
               </div>
+              {/* Removed old timeline - now using Timeline component below video */}
             </div>
 
             {/* controls */}
-            <div className="relative h-full  bg-[#ffffff] dark:bg-black md:pt-5 pt-0 px-2">
+            <div className="relative h-full bg-[#ffffff] dark:bg-black md:pt-5 pt-0 px-2">
               <div className="flex items-center justify-between gap-5 p-2 md:justify-around">
                 {/* Resolution Dropdown */}
                 <div className="relative inline-block">
@@ -1548,14 +1568,96 @@ const Editor = ({
 
                 {/* Playback Controls */}
                 <div className="flex items-center justify-around gap-2 ml-0 md:ml-10">
-                  {/* Removed redundant controls as they are now in TimelineComponent */}
+                  <div className="font-semibold">{currentTime.toFixed(1)}</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!playerRef.current) return;
+                      if (isPlaying) {
+                        playerRef.current.pause();
+                        setIsPlaying(false);
+                      } else {
+                        playerRef.current.play();
+                        setIsPlaying(true);
+                      }
+                    }}
+                    className="p-2 rounded-full cursor-pointer bg-white/10 hover:bg-white/20 focus:outline-none dark:bg-black"
+                  >
+                    {isPlaying ? (
+                      <FaPause className="w-4 h-4" />
+                    ) : (
+                      <FaPlay className="w-4 h-4" />
+                    )}
+                  </button>
+                  <div className="text-[#898B92]">{duration.toFixed(1)}</div>
                 </div>
 
-                {/* Volume Control removed */}
+                {/* Volume Control */}
+                <div className="relative">
+                  <div
+                    className="border p-[6px] md:ml-0 ml-0 rounded-[4px] border-[#F0F0F0] bg-white cursor-pointer dark:bg-[#27272A] dark:border-none"
+                    onClick={toggleSlider}
+                  >
+                    <Image
+                      src={theme === "dark"
+                        ? "https://cdn.capsai.co/icons/volumeIcon-dark.png"
+                        : "https://cdn.capsai.co/icons/volumeIcon.svg"}
+                      className="w-[17px] h-[17px]"
+                      height={16}
+                      width={24}
+                      alt="volume icon"
+                    />
+                  </div>
+
+                  {/* Slider */}
+                  {isSliderVisible && (
+                    <div className="absolute bottom-8 -right-1 md:right-0 w-30 h-[125px] border rounded bg-white py-2 shadow-xl dark:bg-black">
+                      <Slider
+                        value={volume}
+                        onChange={handleVolumeChange}
+                        orientation="vertical"
+                        min={0}
+                        max={1}
+                        step={0.01}
+                        aria-labelledby="volume-slider"
+                        sx={{
+                          "& .MuiSlider-track": {
+                            background: theme === "dark" ? "white" : "000000",
+                            height: 8,
+                            border: "none",
+                          },
+                          "& .MuiSlider-thumb": {
+                            backgroundColor: theme === "dark" ? "white" : "000000",
+                            borderRadius: "50%",
+                            width: 8,
+                            height: 8,
+                            border: "1px solid #000000",
+                          },
+                          "& .MuiSlider-rail": {
+                            backgroundColor: theme === "dark" ? "white" : "#4A494D",
+                          },
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
               </div>
               <div className="mt-[30px] pb-[200px] md:pb-[0px] w-full">
                 <div className="w-full bg-white dark:bg-[#1D1C20] rounded-lg overflow-hidden">
-                  {/* Timeline removed as per request */}
+                  <FrameProvider>
+                    <Timeline
+                      captions={captions}
+                      currentTime={currentTime}
+                      duration={duration}
+                      pixelsPerSecond={60}
+                      setCurrentTime={setCurrentTime}
+                      inputVideo={inputVideo}
+                      isPlaying={isPlaying}
+                      raw={captions}
+                      transcriptions={transcriptions ?? captions}
+                      projectId={projectId}
+                    />
+                  </FrameProvider>
                 </div>
                 {!isMobile && <ThumbSlide />}
               </div>
