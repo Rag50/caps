@@ -1338,6 +1338,10 @@ const Editor = ({
                   updateCaptionSound={updateCaptionSound}
                   selectedStyle={selectedStyle}
                   playerRef={playerRef}
+                  yPosition={yPosition}
+                  setYPosition={setYPosition}
+                  fontSize={Fontsize}
+                  setFontSize={setFontsize}
                 />
               </>
             )}
@@ -1375,6 +1379,10 @@ const Editor = ({
                     updateCaptionSound={updateCaptionSound}
                     selectedStyle={selectedStyle}
                     playerRef={playerRef}
+                    yPosition={yPosition}
+                    setYPosition={setYPosition}
+                    fontSize={Fontsize}
+                    setFontSize={setFontsize}
                   />
                 </>
               )}
@@ -1465,7 +1473,7 @@ const Editor = ({
                 />
               </div>
 
-              <div className="flex flex-col justify-center gap-4">
+              {/* <div className="flex flex-col justify-center gap-4">
                 <StyleSliders
                   handleClickd={handleClickd}
                   selectedStyle={selectedStyle}
@@ -1479,7 +1487,7 @@ const Editor = ({
                     setIsMuted={setIsMuted}
                   />
                 </div>
-              </div>
+              </div> */}
               {/* Removed old timeline - now using Timeline component below video */}
             </div>
 
@@ -1566,8 +1574,19 @@ const Editor = ({
                   )}
                 </div>
 
-                {/* Playback Controls */}
-                <div className="flex items-center justify-around gap-2 ml-0 md:ml-10">
+                {/* SimpleTimeline - Playback Controls */}
+                <div className="w-full">
+                  <SimpleTimeline
+                    playerRef={playerRef}
+                    durationInFrames={Math.max(1, Math.round(duration * 30))}
+                    fps={30}
+                    isMuted={isMuted}
+                    setIsMuted={setIsMuted}
+                  />
+                </div>
+
+                {/* OLD Playback Controls - COMMENTED OUT */}
+                {/* <div className="flex items-center justify-around gap-2 ml-0 md:ml-10">
                   <div className="font-semibold">{currentTime.toFixed(1)}</div>
                   <button
                     type="button"
@@ -1590,10 +1609,10 @@ const Editor = ({
                     )}
                   </button>
                   <div className="text-[#898B92]">{duration.toFixed(1)}</div>
-                </div>
+                </div> */}
 
-                {/* Volume Control */}
-                <div className="relative">
+                {/* OLD Volume Control - COMMENTED OUT */}
+                {/* <div className="relative">
                   <div
                     className="border p-[6px] md:ml-0 ml-0 rounded-[4px] border-[#F0F0F0] bg-white cursor-pointer dark:bg-[#27272A] dark:border-none"
                     onClick={toggleSlider}
@@ -1609,7 +1628,6 @@ const Editor = ({
                     />
                   </div>
 
-                  {/* Slider */}
                   {isSliderVisible && (
                     <div className="absolute bottom-8 -right-1 md:right-0 w-30 h-[125px] border rounded bg-white py-2 shadow-xl dark:bg-black">
                       <Slider
@@ -1640,11 +1658,19 @@ const Editor = ({
                       />
                     </div>
                   )}
-                </div>
+                </div> */}
               </div>
               <div className="mt-[30px] pb-[200px] md:pb-[0px] w-full">
                 <div className="w-full bg-white dark:bg-[#1D1C20] rounded-lg overflow-hidden">
-                  <FrameProvider>
+                  {/* Timeline moved up to player controls area */}
+                  {/* <SimpleTimeline
+                    playerRef={playerRef}
+                    durationInFrames={Math.max(1, Math.round(duration * 30))}
+                    fps={30}
+                    isMuted={isMuted}
+                    setIsMuted={setIsMuted}
+                  /> */}
+                  {/* <FrameProvider>
                     <Timeline
                       captions={captions}
                       currentTime={currentTime}
@@ -1657,7 +1683,7 @@ const Editor = ({
                       transcriptions={transcriptions ?? captions}
                       projectId={projectId}
                     />
-                  </FrameProvider>
+                  </FrameProvider> */}
                 </div>
                 {!isMobile && <ThumbSlide />}
               </div>

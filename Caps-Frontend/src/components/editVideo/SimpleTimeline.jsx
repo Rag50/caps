@@ -83,26 +83,29 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted 
 
     return (
         <div className="w-full p-4 flex flex-col gap-2 bg-white dark:bg-black rounded-lg shadow-sm border border-gray-100 dark:border-gray-800">
-             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, color: '#6B7280' }}>
-                <button 
-                    onClick={togglePlay}
-                    className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
-                >
-                    {isPlaying ? <Pause size={16} /> : <Play size={16} />}
-                </button>
+             <div className="flex justify-between items-center">
+                {/* Empty space on left for balance */}
+                <div className="w-10"></div>
+                
+                {/* Time Display with Play/Pause in center */}
                 <div className="flex items-center gap-4">
-                    <div className="flex gap-2">
-                        <span>{formatTime(frame)}</span>
-                        <span>/</span>
-                        <span>{formatTime(durationInFrames)}</span>
-                    </div>
+                    <span className="text-lg font-bold text-gray-900 dark:text-white">{formatTime(frame)}</span>
                     <button 
-                        onClick={() => setIsMuted(!isMuted)}
-                        className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                        onClick={togglePlay}
+                        className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
                     >
-                        {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                        {isPlaying ? <Pause size={20} /> : <Play size={20} />}
                     </button>
+                    <span className="text-lg font-bold text-gray-600 dark:text-gray-400">{formatTime(durationInFrames)}</span>
                 </div>
+                
+                {/* Volume Control on right end */}
+                <button 
+                    onClick={() => setIsMuted(!isMuted)}
+                    className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                >
+                    {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+                </button>
             </div>
             <div
                 ref={progressBarRef}
