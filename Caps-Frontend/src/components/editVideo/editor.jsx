@@ -1441,8 +1441,8 @@ const Editor = ({
 
           <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
 
-            <div className="flex min-h-[600px] items-center justify-center gap-6">
-              <div className="flex-1 flex flex-col items-center justify-start h-[600px] md:gap-4">
+            <div className="flex md:min-h-[600px] min-h-[450px] items-center justify-center gap-6">
+              <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-[450px] md:gap-4">
                 <div className="items-center  justify-center hidden md:flex">
                   <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
                     {["9:16", "1:1", "16:9"].map((resolution) => (
@@ -1479,9 +1479,9 @@ const Editor = ({
                     ))}
                   </div>
                 </div>
-                <div className="h-[75%] border-yellow-800 border-4 w-full flex items-center justify-center">
+                <div className="h-[75%] w-full flex items-center justify-center">
                   <RemotionPreview
-                    className="border-4 border-red-500"
+                    // className="border-4 border-red-500"
                     ref={playerRef}
                     subtitles={captions}
                     style={selectedStyle}
