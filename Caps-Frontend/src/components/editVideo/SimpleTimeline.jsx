@@ -2,11 +2,22 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useCurrentPlayerFrame } from '../../hooks/useCurrentPlayerFrame';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 
-const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted }) => {
+const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted, videoResolution, setVideoResolution, isDropdownOpen, setIsDropdownOpen }) => {
     const frame = useCurrentPlayerFrame(playerRef);
     const progressBarRef = useRef(null);
     const [isDragging, setIsDragging] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
+
+    const resolutions = ["9:16", "1:1", "16:9"];
+
+    const toggleDropdown = () => {
+        setIsDropdownOpen(!isDropdownOpen);
+    };
+
+    const selectResolution = (resolution) => {
+        setVideoResolution(resolution);
+        setIsDropdownOpen(false);
+    };
 
     // Sync play state with player
     useEffect(() => {
@@ -84,8 +95,85 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted 
     return (
         <div className="w-full p-4 flex flex-col gap-2 bg-white dark:bg-black rounded-lg shadow-sm border border-gray-100 dark:border-gray-800">
              <div className="flex justify-between items-center">
-                {/* Empty space on left for balance */}
-                <div className="w-10"></div>
+                {/* Resolution Dropdown on left */}
+                <div className="relative">
+                    <button
+                      className="border rounded-[4px] p-2 flex items-center cursor-pointer bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900"
+                      onClick={toggleDropdown}
+                    >
+                      {/* Selected Resolution Box */}
+                      <div
+                        className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
+                          ? "border-blue-500"
+                          : "border-[#B0B0B0]"
+                          }`}
+                        style={{
+                          width:
+                            videoResolution === "1:1" ||
+                              videoResolution === "9:16"
+                              ? "14px"
+                              : "20px",
+                          height:
+                            videoResolution === "1:1"
+                              ? "14px"
+                              : videoResolution === "9:16"
+                                ? "20px"
+                                : "14px",
+                          marginRight: "8px",
+                        }}
+                      />
+                      {/* Dropdown Arrow */}
+                      <svg
+                        className={`w-4 h-4 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
+                          }`}
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </button>
+                    {isDropdownOpen && (
+                      <div className="absolute left-0 z-10 items-center w-full mb-2 bg-white border rounded-lg shadow-lg bottom-full dark:bg-black">
+                        {resolutions.map((resolution) => (
+                          <div
+                            key={resolution}
+                            className={`p-2 ${videoResolution === resolution
+                              ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                              : "bg-white dark:bg-black"
+                              } cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800`}
+                            onClick={() => selectResolution(resolution)}
+                          >
+                            <div
+                              className={`rounded border-2 ${videoResolution === resolution
+                                ? "border-blue-500"
+                                : "border-[#B0B0B0] hover:border-gray-300"
+                                }`}
+                              style={{
+                                width:
+                                  resolution === "1:1" || resolution === "9:16"
+                                    ? "14px"
+                                    : "20px",
+                                height:
+                                  resolution === "1:1"
+                                    ? "14px"
+                                    : resolution === "9:16"
+                                      ? "20px"
+                                      : "14px",
+                              }}
+                              aria-label={`${resolution} aspect ratio`}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                </div>
                 
                 {/* Time Display with Play/Pause in center */}
                 <div className="flex items-center gap-4">

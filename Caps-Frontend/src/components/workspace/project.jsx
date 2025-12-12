@@ -101,16 +101,46 @@ const Project = ({ }) => {
         }
       );
 
+      // console.log("Transcribe response:", transcribeResponse);
+      
       if (transcribeResponse.data && transcribeResponse.data.success) {
-        // Route to edit-video page
-        router.push("/edit-video");
+        const payload = transcribeResponse.data.data ?? transcribeResponse.data;
+
+        // Validate project data exists
+        if (!payload) {
+          console.error("No project data in response:", transcribeResponse.data);
+          return;
+        }
+
+        // Create the video data object matching UploadSimple.jsx format
+        const videoDataToSet = {
+          inputFile: payload?.inputFile ?? payload?.input_file ?? null,
+          inputFileExport: payload?.inputFile ?? payload?.input_file ?? null,
+          textPosition: "Bottom center",
+          transcription: payload?.transcription ?? null,
+          raw: payload?.rawData ?? payload?.raw ?? null,
+          srt: payload?.srt ?? null,
+          projectId: payload?.projectId ?? videoId,
+          lang: payload?.lang ?? null,
+          key: payload?.key ?? payload?.key3 ?? null,
+          isOneword: "true",
+        };
+
+        // Update both local state and global context
+        setVideoData(videoDataToSet);
+        setGlobalVideoData(videoDataToSet);
+
+        // Navigate to edit page
+        setTimeout(() => {
+          router.push("/edit-video");
+        }, 100);
       } else {
         console.error("Transcription failed:", transcribeResponse.data);
       }
     } catch (error) {
       console.error("Error processing video:", error);
     }
-  }, [router, user]);
+  }, [router, setGlobalVideoData, user]);
 
   const updateVideoName = async (videoId, newName) => {
     try {

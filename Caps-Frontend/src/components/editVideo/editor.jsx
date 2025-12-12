@@ -199,34 +199,27 @@ const Editor = ({
   const [selectedFont, setSelectedFont] = useState(null);
 
   // const [color, setColor] = useState("#FFFFFFFF");
-  const [selectedfontcolor, setselectedfontcolor] = useState("#FFFFFF");
+  const [selectedfontcolor, setselectedfontcolor] = useState("#00FFFF");
   
-  // Direct style object - no longer dependent on templateSlice
+  // Direct style object - default to 'ice' preset
   const [selectedStyle, setSelectedStyle] = useState({
-    // Core placement
-    position: "20%",
-    
-    // Colors
-    primaryColor: "#FFFFFF",
-    secondaryColor: "#FFFFFF",
+    position: "80%",
+    primaryColor: "#00FFFF",
+    secondaryColor: "#00FFFF",
     backgroundColor: "transparent",
-    
-    // Typography
+    fontFamily: "Anton",
     fontSize: 100,
-    fontFamily: "Montserrat",
+    fontWeight: 400,
     fontStyle: "normal",
-    fontWeight: "900",
     lineHeight: "normal",
-    letterSpacing: "0px",
+    letterSpacing: "0.72px",
     textTransform: "none",
-    
-    // Shadows & FX
-    textShadow: "2px 2px 40px rgba(0, 0, 0, 0.60)",
+    textShadow: "2px 2px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60), 0px 4px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.40), 2px 2px 40px rgba(0,0,0,0.60), -2px -2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60)",
     strokeColor: "#000000",
     strokeWidth: 0,
   });
   
-  const [styletempno, setStyletempno] = useState(10);
+  const [styletempno, setStyletempno] = useState(2);
 
   // Debug: Log whenever selectedStyle changes
   useEffect(() => {
@@ -314,7 +307,7 @@ const Editor = ({
 
   const [position, setPosition] = useState(300);
   const [yPosition, setYPosition] = useState(50);
-  const [Fontsize, setFontsize] = useState(isMobile ? 24 : 18);
+  const [Fontsize, setFontsize] = useState(isMobile ? 40 : 40);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
@@ -1499,6 +1492,10 @@ const Editor = ({
                     fps={30}
                     isMuted={isMuted}
                     setIsMuted={setIsMuted}
+                    videoResolution={videoResolution}
+                    setVideoResolution={setVideoResolution}
+                    isDropdownOpen={isDropdownOpen}
+                    setIsDropdownOpen={setIsDropdownOpen}
                   />
                 </div>
               </div>
@@ -1524,89 +1521,6 @@ const Editor = ({
             {/* controls */}
             <div className="relative h-full bg-[#ffffff] dark:bg-black md:pt-5 pt-0 md:px-2 px-0">
               <div className="relative flex items-center justify-between gap-5 md:p-2 p-0 md:justify-around">
-                {/* Resolution Dropdown - Portal on mobile to overlay video */}
-                {isMobile && typeof window !== 'undefined' && ReactDOM.createPortal(
-                  <div className="fixed left-2 top-[420px] z-50">
-                    <button
-                      className="border rounded-[4px] p-2 flex items-center cursor-pointer bg-white dark:bg-black shadow-lg"
-                      onClick={toggleDropdown}
-                    >
-                      {/* Selected Resolution Box */}
-                      <div
-                        className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0]"
-                          }`}
-                        style={{
-                          width:
-                            videoResolution === "1:1" ||
-                              videoResolution === "9:16"
-                              ? "14px"
-                              : "20px",
-                          height:
-                            videoResolution === "1:1"
-                              ? "14px"
-                              : videoResolution === "9:16"
-                                ? "20px"
-                                : "14px",
-                          marginRight: "8px",
-                        }}
-                      />
-                      {/* Dropdown Arrow */}
-                      <svg
-                        className={`w-4 h-4 ml-2 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
-                          }`}
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
-                    </button>
-                    {isDropdownOpen && (
-                      <div className="absolute left-0 z-10 items-center w-full mb-2 bg-white border rounded-lg shadow-lg bottom-full dark:bg-black">
-                        {resolutions.map((resolution) => (
-                          <div
-                            key={resolution}
-                            className={`p-2 ${videoResolution === resolution
-                              ? "bg-[#F0F0F0] dark:bg-[#272629]"
-                              : "bg-white dark:bg-black"
-                              } cursor-pointer`}
-                            onClick={() => selectResolution(resolution)}
-                          >
-                            <div
-                              className={`rounded border-2 ${videoResolution === resolution
-                                ? "border-blue-500"
-                                : "border-[#B0B0B0] hover:border-gray-300"
-                                }`}
-                              style={{
-                                width:
-                                  resolution === "1:1" || resolution === "9:16"
-                                    ? "14px"
-                                    : "20px",
-                                height:
-                                  resolution === "1:1"
-                                    ? "14px"
-                                    : resolution === "9:16"
-                                      ? "20px"
-                                      : "14px",
-                              }}
-                              aria-label={`${resolution} aspect ratio`}
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>,
-                  document.body
-                )}
-
                 {/* SimpleTimeline - Playback Controls - Mobile: 100% width */}
                 <div className="w-full md:hidden">
                   <SimpleTimeline
@@ -1615,6 +1529,10 @@ const Editor = ({
                     fps={30}
                     isMuted={isMuted}
                     setIsMuted={setIsMuted}
+                    videoResolution={videoResolution}
+                    setVideoResolution={setVideoResolution}
+                    isDropdownOpen={isDropdownOpen}
+                    setIsDropdownOpen={setIsDropdownOpen}
                   />
                 </div>
 

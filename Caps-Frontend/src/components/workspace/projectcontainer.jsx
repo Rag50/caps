@@ -250,7 +250,7 @@ const ProjectContainer = ({
           </div>
         )}
         <div className="flex absolute inset-0 justify-center items-center opacity-0 group-hover:opacity-100">
-          <button
+          {/* <button
             className="p-4 bg-white rounded-full"
             onClick={(e) => {
               e.stopPropagation();
@@ -266,7 +266,7 @@ const ProjectContainer = ({
               width={24}
               height={24}
             />
-          </button>
+          </button> */}
         </div>
       </div>
 
