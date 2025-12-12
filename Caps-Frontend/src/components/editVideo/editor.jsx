@@ -512,30 +512,21 @@ const Editor = ({
         formData.append("subtitles", JSON.stringify(captionsToSend));
 
         // Map numeric style index (styletempno) to backend preset names
+        // stylePresetNames array: ['buzz','ice','shine', 'glow', 'buzzy', 'drag', 'across', 'blast', 'frost', 'good', 'cyber', 'beast', 'dhurandar']
         const presetNameMap = {
-          1: "bam",
-          2: "zap",
-          3: "buzz",
-          4: "pop",
-          5: "ice",
-          6: "wave",
-          7: "shine",
-          8: "glow",
-          9: "slime",
-          10: "buzzy",
-          11: "clash",
-          12: "drag",
-          13: "across",
-          14: "blast",
-          15: "frost",
-          16: "good",
-          17: "this",
-          18: "trend",
-          19: "cyber",
-          20: "aesthetic",
-          21: "beast",
-          22: "dhurandar"
-  
+          1: "buzz",      // index 0
+          2: "ice",       // index 1
+          3: "shine",     // index 2
+          4: "glow",      // index 3
+          5: "buzzy",     // index 4
+          6: "drag",      // index 5
+          7: "across",    // index 6
+          8: "blast",     // index 7
+          9: "frost",     // index 8
+          10: "good",     // index 9
+          11: "cyber",    // index 10
+          12: "beast",    // index 11
+          13: "dhurandar" // index 12
         };
 
         // styletempno is stored as a 1-based tempNo (set in handleFontClick)
