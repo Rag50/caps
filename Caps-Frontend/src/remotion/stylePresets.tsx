@@ -62,7 +62,6 @@ export interface SubtitleStyle {
   innerShadow?: {
     color: string;
     blur: number;
-    // color: string;
   };
 
   // Advanced (for gradient text hacks)
@@ -106,6 +105,7 @@ export type StylePreset =
   | 'good'
   | 'beast'
   | 'cyber'
+  | 'dhurandar'
   ;
 
 export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
@@ -643,43 +643,43 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   'across' : {
-    "position": "80%",
-    "primaryColor": "#53F8FF",
-    "secondaryColor": "#A8FFFF",
-    "fontSize": 110,
-    "fontFamily": "Jost, Impact, Arial Black, sans-serif",
-    "backgroundColor": "transparent",
-    "strokeColor": "#00445F",
-    "strokeWidth": 0,
-    "gradient": {
-      "colors": [
+    position: "60%",
+    primaryColor: "#53F8FF",
+    secondaryColor: "#A8FFFF",
+    fontSize: 80,
+    fontFamily: "Jost, Impact, Arial Black, sans-serif",
+    backgroundColor: "transparent",
+    strokeColor: "#00445F",
+    strokeWidth: 0,
+    gradient: {
+      colors : [
         "#AFFFFF",
         "#4BE4FF",
         "#19BFE7"
       ],
       "angle": 90
     },
-    "outline": {
-      "color": "#00445F",
-      "width": 10,
-      "style": "layered"
+    outline: {
+      color: "#00445F",
+      width: 10,
+      style: "layered"
     },
-    "dropShadow": {
-      "offsetX": 0,
-      "offsetY": 20,
-      "blur": 35,
-      "color": "rgba(0,0,0,0.75)"
+    dropShadow: {
+      offsetX: 0,
+      offsetY: 20,
+      blur: 35,
+      color: "rgba(0,0,0,0.75)"
     },
-    "glow": [
+    glow: [
       {
-        "color": "rgba(0,255,255,0.7)",
-        "blur": 15,
-        "spread": 3
+        color: "rgba(0,255,255,0.7)",
+        blur: 15,
+        spread: 3
       },
       {
-        "color": "rgba(0,200,240,0.4)",
-        "blur": 28,
-        "spread": 10
+        color: "rgba(0,200,240,0.4)",
+        blur: 28,
+        spread  : 10
       }
     ]
   },
@@ -721,15 +721,56 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
     },
   },
 
+  'dhurandar': {
+  position: '60%',
+
+  // Turn off default stroke colors
+  primaryColor: 'transparent',
+  secondaryColor: 'transparent',
+  strokeWidth: 0,
+  strokeColor: 'transparent',
+
+  // Typography
+  fontSize: 110, // keep same as your design
+  fontFamily: 'Cinzel, serif', // Dhurandar first, Cinzel fallback
+
+  css: {
+    fontFamily: 'Cinzel, serif',
+    fontStyle: 'normal',
+    fontWeight: 700,
+    lineHeight: 'normal',
+    textTransform: 'uppercase',
+    letterSpacing: '0.06em',
+
+    // Bronze vertical gradient like the image
+    background:
+  'linear-gradient(180deg, #2C1A10 0%, #7A5A45 35%, #D9B08C 55%, #7A5A45 70%, #2C1A10 100%)',
+    backgroundClip: 'text',
+    WebkitBackgroundClip: 'text',
+    color: 'transparent',
+    WebkitTextFillColor: 'transparent',
+
+    // Soft top highlight + bottom shadow from your CSS
+    textShadow:
+      '0 -6.943px 13.886px rgba(232, 213, 189, 0.30), 0 13.886px 20.829px rgba(0, 0, 0, 0.20)',
+
+    // Extra hazy glow like your screenshot
+    filter:
+      'drop-shadow(0 0 30px rgba(0, 0, 0, 0.75)) drop-shadow(0 12px 35px rgba(0, 0, 0, 0.9))',
+
+    // Little padding so glow doesn’t get clipped
+    padding: '0.2em 0.3em',
+  },
+},
   'cyber': {
-    position: '40%',
+    position: '60%',
     
     // 1. Base Size (Change this and everything scales)
-    fontSize: 100,
+    fontSize: 140,
     
     primaryColor: '#FF37B7',
     secondaryColor: '#FF37B7',
-    fontFamily: 'Back Wild, cursive',
+    fontFamily: 'Shrikhand, cursive',
     
     // 2. Disable default renderer stroke
     strokeWidth: 0,
@@ -738,7 +779,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
     // 3. CSS Styling with Responsive Units
     css: {
       color: '#FF37B7',
-      fontFamily: 'Back Wild',
+      fontFamily: 'Shrikhand, cursive',
       fontWeight: '400',
       
       // Converted 23.52px / 24px ≈ 0.98

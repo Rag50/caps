@@ -9,7 +9,7 @@ const planData = [
     delay: 60,
     features: [
       {
-        feature: "10 Minutes Uploads",
+        feature: "3 Minutes Uploads",
         typeImage: available,
         type: "Available",
       },

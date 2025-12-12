@@ -1,18 +1,18 @@
 "use client";
 import Link from "next/link";
 import React, { useContext, useEffect, useState, useRef } from "react";
+import ReactDOM from "react-dom";
 import videoIcon from "../../assets/video/video-icon.png";
 import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
 import LoginFooter from "../auth/LoginFooter";
 import { Close, RawOnSharp } from "@mui/icons-material";
 import foldericon from "../../assets/icon/folderImage.png";
+import SimpleTimeline from "./SimpleTimeline";
 import iIcon from "../../assets/icon/iIcon.png";
-import { FaClosedCaptioning } from "react-icons/fa";
+import { FaClosedCaptioning, FaPlay, FaPause } from "react-icons/fa";
 import { useTheme } from "../../context/ThemeContext";
-import VideoWithSubtitles from "./VideoWithSubtitles";
-import { FaPlay } from "react-icons/fa";
-import { FaPause } from "react-icons/fa";
+import RemotionPreview from "./RemotionPreview";
 import BottomSheet from "./common/BottomSheet";
 import CaptionContent from "./captionContent";
 import TopOptionsBar from "./topptionBar";
@@ -25,11 +25,11 @@ import { useAppContext } from '@/context/AppContext';
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import { SketchPicker } from "react-color";
+import { STYLE_PRESETS } from "../../remotion/stylePresets";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
 import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import AIEmojiLoader from "./AIEmojiLoader";
-import { FrameProvider, useFrames } from "./FrameContext";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
@@ -52,8 +52,11 @@ import { secondsToPixels } from "../../utils/time";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
 import ThumbSlide from './ThumbSlide'
-import TimelineComponent from "./timeline";
 import srtParser2 from "srt-parser-2";
+import VideoStyleComponent from "./videoStyle";
+import StyleSliders from "./StyleSliders";
+import Timeline from "./timeline";
+import { FrameProvider } from "./FrameContext";
 
 // Helper to convert SRT time (HH:MM:SS,ms) to seconds (float)
 const parseSrtTimeToSeconds = (time) => {
@@ -156,10 +159,6 @@ const Editor = ({
   const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
   // console.log("Base URL is : ", baseUrl);
 
-  // Access frames from FrameContext (with safety check)
-  const framesContext = useFrames();
-  const frames = framesContext?.frames || [];
-
   const [captions, setCaptions] = useState(raw || []);
   const [currentCaption, setCurrentCaption] = useState(0);
   const containerRef = useRef(null);
@@ -190,20 +189,37 @@ const Editor = ({
   const [videoOptionSession, setVideoOptionSession] = useState(addOptions[0]);
   const [styleoption, setstyleoption] = useState(addoptionsStyle[0]);
 
-  const captionStyles = useAppStore((state) => state?.captionStyles);
+  // Using style presets from remotion/stylePresets.tsx
+  const stylePresetNames = [
+    'buzz','ice','shine', 'glow', 'buzzy', 'drag', 'across' , 'blast' , 'frost' , 'good' , 'cyber' ,'beast' , 'dhurandar'
+  ];
 
-  // console.log("captionStyles from store:", captionStyles);
   const captionColors = useAppStore((state) => state.captionColors);
   const [played, setPlayed] = useState(0); // Store the played progress
   const [selectedFont, setSelectedFont] = useState(null);
 
   // const [color, setColor] = useState("#FFFFFFFF");
-  const [selectedfontcolor, setselectedfontcolor] = useState(
-    captionStyles[9]["style"]["color"]
-  );
-  // console.log("captionstyle color", captionStyles[10]['style']['color'])
-  const [selectedStyle, setSelectedStyle] = useState(captionStyles[9]["style"]);
-  const [styletempno, setStyletempno] = useState(10);
+  const [selectedfontcolor, setselectedfontcolor] = useState("#00FFFF");
+  
+  // Direct style object - default to 'ice' preset
+  const [selectedStyle, setSelectedStyle] = useState({
+    position: "80%",
+    primaryColor: "#00FFFF",
+    secondaryColor: "#00FFFF",
+    backgroundColor: "transparent",
+    fontFamily: "Anton",
+    fontSize: 100,
+    fontWeight: 400,
+    fontStyle: "normal",
+    lineHeight: "normal",
+    letterSpacing: "0.72px",
+    textTransform: "none",
+    textShadow: "2px 2px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60), 0px 4px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.40), 2px 2px 40px rgba(0,0,0,0.60), -2px -2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60)",
+    strokeColor: "#000000",
+    strokeWidth: 0,
+  });
+  
+  const [styletempno, setStyletempno] = useState(2);
 
   // Debug: Log whenever selectedStyle changes
   useEffect(() => {
@@ -222,32 +238,39 @@ const Editor = ({
   const pixelsPerSecond = 60;
 
   const handleFontClick = (index) => {
-    const style = captionStyles.find(
-      (style) => style.tempNo === index + 1
-    )?.style;
-    // console.log("==== Font Selection Debug ====");
-    // console.log("Selected Index:", index);
-    // console.log("Selected Template Number (1-based):", index + 1);
-    // console.log("Selected Font Details:", captionStyles[index]);
-    // console.log("Selected Style Object:", style);
-    // console.log("Font Family:", style?.fontFamily);
-    // console.log("Font Weight:", style?.fontWeight);
-    // console.log("Font Size:", style?.fontSize);
-    // console.log("Font Color:", captionStyles[index]?.["style"]?.["color"]);
-    // console.log("Text Shadow:", style?.textShadow);
-    // console.log("Background Color:", style?.backgroundColor);
-    // console.log("Letter Spacing:", style?.letterSpacing);
-    // console.log("Line Height:", style?.lineHeight);
-    // console.log("Text Transform:", style?.textTransform);
-    // console.log("==============================");
-    // store a 1-based temp number so it matches the templateSlice.tempNo values
+    // console.log("Font selected:", index);
+    const presetName = stylePresetNames[index];
+    // console.log("==========handle font click called=================");
+    // console.log("Index: in handleFontClick", index);
+    // console.log("Selected preset name:", presetName);
+    if (!presetName) return;
+
+    const style = STYLE_PRESETS[presetName];
+    if (!style) return;
+
+    // Map color to primaryColor for Remotion
+    const effectiveColor = style.primaryColor || "#FFFFFF";
+
+    // Store index for UI tracking
     setStyletempno(index + 1);
-    setSelectedStyle(style);
-    setselectedfontcolor(captionStyles[index]["style"]["color"]);
+    setSelectedStyle({
+      ...style,
+      primaryColor: effectiveColor,
+      fontSize: selectedStyle?.fontSize || style.fontSize || 100,
+    });
+    setselectedfontcolor(effectiveColor);
   };
 
   const handleColorChange = (color) => {
     setselectedfontcolor(color);
+    // Also update the selectedStyle object so Remotion preview updates immediately
+    if (selectedStyle) {
+      setSelectedStyle({
+        ...selectedStyle,
+        primaryColor: color, // Update primaryColor as expected by SubtitleRenderer
+        color: color // Update color as well just in case
+      });
+    }
   };
 
   const reloadPage = () => {
@@ -263,8 +286,18 @@ const Editor = ({
     handleColorChange(color.hex);
   };
 
-  const handleClickd = () => {
-    setDisplayColorPicker(!displayColorPicker);
+  const handleClickd = (value, type) => {
+    if (type === "position") {
+      const newStyle = { ...selectedStyle, position: `${value}%` };
+      setSelectedStyle(newStyle);
+      setPosition(value);
+    } else if (type === "fontsize") {
+      const newStyle = { ...selectedStyle, fontSize: Number(value) };
+      setSelectedStyle(newStyle);
+      setFontsize(value);
+    } else {
+      setDisplayColorPicker(!displayColorPicker);
+    }
   };
 
   const handleOptionClick = (item) => {
@@ -274,7 +307,7 @@ const Editor = ({
 
   const [position, setPosition] = useState(300);
   const [yPosition, setYPosition] = useState(50);
-  const [Fontsize, setFontsize] = useState(isMobile ? 24 : 18);
+  const [Fontsize, setFontsize] = useState(isMobile ? 40 : 40);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showDone, setShowDone] = useState(false);
   const [showfreepopup, setshowfreepopup] = useState(false);
@@ -286,10 +319,28 @@ const Editor = ({
   const [lastPlayedTimestamp, setLastPlayedTimestamp] = useState(null);
   const buttonRef = useRef(null); // Ref to the button
   const isClicked = useRef(false); // Track whether the button was clicked
+  const playerRef = useRef(null);
+  const [isMuted, setIsMuted] = useState(false);
+  const lastSeekTime = useRef(0);
 
-  const FontSizesliderValue = (Fontsize / 42) * 100;
+  const FontSizesliberValue = (Fontsize / 42) * 100;
   const auth = getAuth(app);
   const db = getFirestore(app);
+
+  // Sync currentTime changes to Remotion player
+  useEffect(() => {
+    if (!playerRef.current || !duration) return;
+    
+    const timeDiff = Math.abs(currentTime - lastSeekTime.current);
+    // Only seek if the time difference is significant (> 0.1s)
+    // This prevents micro-seeks and feedback loops
+    if (timeDiff > 0.1) {
+      const fps = 30;
+      const targetFrame = Math.round(currentTime * fps);
+      playerRef.current.seekTo(targetFrame);
+      lastSeekTime.current = currentTime;
+    }
+  }, [currentTime, duration]);
 
   useEffect(() => {
 
@@ -475,6 +526,16 @@ const Editor = ({
           11: "clash",
           12: "drag",
           13: "across",
+          14: "blast",
+          15: "frost",
+          16: "good",
+          17: "this",
+          18: "trend",
+          19: "cyber",
+          20: "aesthetic",
+          21: "beast",
+          22: "dhurandar"
+  
         };
 
         // styletempno is stored as a 1-based tempNo (set in handleFontClick)
@@ -1287,6 +1348,12 @@ const Editor = ({
                   handleEdit={handleEdit}
                   currentTime={currentTime}
                   updateCaptionSound={updateCaptionSound}
+                  selectedStyle={selectedStyle}
+                  playerRef={playerRef}
+                  yPosition={yPosition}
+                  setYPosition={setYPosition}
+                  fontSize={Fontsize}
+                  setFontSize={setFontsize}
                 />
               </>
             )}
@@ -1322,6 +1389,12 @@ const Editor = ({
                     handleEdit={handleEdit}
                     currentTime={currentTime}
                     updateCaptionSound={updateCaptionSound}
+                    selectedStyle={selectedStyle}
+                    playerRef={playerRef}
+                    yPosition={yPosition}
+                    setYPosition={setYPosition}
+                    fontSize={Fontsize}
+                    setFontSize={setFontsize}
                   />
                 </>
               )}
@@ -1360,167 +1433,123 @@ const Editor = ({
           {/* videoPreivw */}
 
           <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
-            <div className="items-center justify-center hidden md:flex">
-              <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
-                {["9:16", "1:1", "16:9"].map((resolution) => (
-                  <div
-                    key={resolution}
-                    className={`p-2 rounded ${videoResolution === resolution
-                      ? "bg-[#F0F0F0] dark:bg-[#272629]"
-                      : "bg-white dark:bg-black"
-                      }`}
-                    onClick={() => selectResolution(resolution)}
-                  >
-                    <div
-                      className={`rounded border-2 ${videoResolution === resolution
-                        ? "border-blue-500 dark:border-white"
-                        : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
-                        }`}
-                      style={{
-                        width:
-                          resolution === "1:1"
-                            ? "14px"
-                            : resolution === "9:16"
-                              ? "14px"
-                              : "20px",
-                        height:
-                          resolution === "1:1"
-                            ? "14px"
-                            : resolution === "9:16"
-                              ? "20px"
-                              : "14px",
-                      }}
-                      aria-label={`${resolution} aspect ratio`}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
 
-            <div className="flex min-h-[420px]  items-center justify-center">
-              <VideoWithSubtitles
-                usertype={userData?.usertype}
-                videoUrl={inputVideo}
-                srtUrl={srt}
-                captions={captions}
-                setCaptions={setCaptions}
-                style={selectedStyle}
-                styletempno={styletempno}
-                selectedfontcolor={selectedfontcolor}
-                position={position}
-                fontsize={Fontsize}
-                setFontsize={setFontsize}
-                onProgress={(currentTime) => {
-                  setCurrentCaption(currentTime);
-                }}
-                videoResolution={videoResolution}
-                setDuration={setDuration}
-                setIsPlaying={setIsPlaying}
-                isPlaying={isPlaying}
-                setPosition={setPosition}
-                volume={volume}
-                setVolume={setVolume}
-                onLoadedMetadata={() => setIsLoading(false)}
-                onError={() => setIsLoading(false)}
-                setCurrentTime={setCurrentTime}
-                currentTime={currentTime}
-                seek={seek}
-                setYPosition={setYPosition}
-                updateTime={updateTime}
-                isInternalUpdate={isInternalUpdate}
-              />
+            <div className="flex md:min-h-[600px] min-h-[450px] items-center justify-center gap-6">
+              <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-[450px] md:gap-4">
+                <div className="items-center  justify-center hidden md:flex">
+                  <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
+                    {["9:16", "1:1", "16:9"].map((resolution) => (
+                      <div
+                        key={resolution}
+                        className={`p-2 rounded ${videoResolution === resolution
+                          ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                          : "bg-white dark:bg-black"
+                          }`}
+                        onClick={() => selectResolution(resolution)}
+                      >
+                        <div
+                          className={`rounded border-2 ${videoResolution === resolution
+                            ? "border-blue-500 dark:border-white"
+                            : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
+                            }`}
+                          style={{
+                            width:
+                              resolution === "1:1"
+                                ? "14px"
+                                : resolution === "9:16"
+                                  ? "14px"
+                                  : "20px",
+                            height:
+                              resolution === "1:1"
+                                ? "14px"
+                                : resolution === "9:16"
+                                  ? "20px"
+                                  : "14px",
+                          }}
+                          aria-label={`${resolution} aspect ratio`}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="h-[75%] w-full flex items-center justify-center">
+                  <RemotionPreview
+                    // className="border-4 border-red-500"
+                    ref={playerRef}
+                    subtitles={captions}
+                    style={selectedStyle}
+                    durationInFrames={Math.max(1, Math.round(duration * 30))}
+                    fps={30}
+                    videoSrc={inputVideo}
+                    setDuration={setDuration}
+                    isMuted={isMuted}
+                  />
+                </div>
+                <div className="h-[15%] w-full md:flex items-center justify-center hidden">
+                  <SimpleTimeline
+                    playerRef={playerRef}
+                    durationInFrames={Math.max(1, Math.round(duration * 30))}
+                    fps={30}
+                    isMuted={isMuted}
+                    setIsMuted={setIsMuted}
+                    videoResolution={videoResolution}
+                    setVideoResolution={setVideoResolution}
+                    isDropdownOpen={isDropdownOpen}
+                    setIsDropdownOpen={setIsDropdownOpen}
+                  />
+                </div>
+              </div>
+
+              {/* <div className="flex flex-col justify-center gap-4">
+                <StyleSliders
+                  handleClickd={handleClickd}
+                  selectedStyle={selectedStyle}
+                />
+                <div className="w-[350px]">
+                  <SimpleTimeline
+                    playerRef={playerRef}
+                    durationInFrames={Math.max(1, Math.round(duration * 30))}
+                    fps={30}
+                    isMuted={isMuted}
+                    setIsMuted={setIsMuted}
+                  />
+                </div>
+              </div> */}
+              {/* Removed old timeline - now using Timeline component below video */}
             </div>
 
             {/* controls */}
-            <div className="relative h-full  bg-[#ffffff] dark:bg-black md:pt-5 pt-0 px-2">
-              <div className="flex items-center justify-between gap-5 p-2 md:justify-around">
-                {/* Resolution Dropdown */}
-                <div className="relative inline-block">
-                  <button
-                    className="md:hidden border rounded-[4px] p-2 flex items-center cursor-pointer"
-                    onClick={toggleDropdown}
-                  >
-                    {/* Selected Resolution Box */}
-                    <div
-                      className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
-                        ? "border-blue-500"
-                        : "border-[#B0B0B0]"
-                        }`}
-                      style={{
-                        width:
-                          videoResolution === "1:1" ||
-                            videoResolution === "9:16"
-                            ? "14px"
-                            : "20px",
-                        height:
-                          videoResolution === "1:1"
-                            ? "14px"
-                            : videoResolution === "9:16"
-                              ? "20px"
-                              : "14px",
-                        marginRight: "8px",
-                      }}
-                    />
-                    {/* Dropdown Arrow */}
-                    <svg
-                      className={`w-4 h-4 ml-2 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
-                        }`}
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </button>
-                  {isDropdownOpen && (
-                    <div className="absolute left-0 z-10 items-center w-full mb-2 bg-white border rounded-lg shadow-lg bottom-full">
-                      {resolutions.map((resolution) => (
-                        <div
-                          key={resolution}
-                          className={`p-2 ${videoResolution === resolution
-                            ? "bg-[#F0F0F0] dark:bg-black"
-                            : "bg-white dark:bg-black"
-                            } cursor-pointer`}
-                          onClick={() => selectResolution(resolution)}
-                        >
-                          <div
-                            className={`rounded border-2 ${videoResolution === resolution
-                              ? "border-blue-500"
-                              : "border-[#B0B0B0] hover:border-gray-300"
-                              }`}
-                            style={{
-                              width:
-                                resolution === "1:1" || resolution === "9:16"
-                                  ? "14px"
-                                  : "20px",
-                              height:
-                                resolution === "1:1"
-                                  ? "14px"
-                                  : resolution === "9:16"
-                                    ? "20px"
-                                    : "14px",
-                            }}
-                            aria-label={`${resolution} aspect ratio`}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  )}
+            <div className="relative h-full bg-[#ffffff] dark:bg-black md:pt-5 pt-0 md:px-2 px-0">
+              <div className="relative flex items-center justify-between gap-5 md:p-2 p-0 md:justify-around">
+                {/* SimpleTimeline - Playback Controls - Mobile: 100% width */}
+                <div className="w-full md:hidden">
+                  <SimpleTimeline
+                    playerRef={playerRef}
+                    durationInFrames={Math.max(1, Math.round(duration * 30))}
+                    fps={30}
+                    isMuted={isMuted}
+                    setIsMuted={setIsMuted}
+                    videoResolution={videoResolution}
+                    setVideoResolution={setVideoResolution}
+                    isDropdownOpen={isDropdownOpen}
+                    setIsDropdownOpen={setIsDropdownOpen}
+                  />
                 </div>
 
-                {/* Playback Controls */}
-                <div className="flex items-center justify-around gap-2 ml-0 md:ml-10">
+                {/* OLD Playback Controls - COMMENTED OUT */}
+                {/* <div className="flex items-center justify-around gap-2 ml-0 md:ml-10">
                   <div className="font-semibold">{currentTime.toFixed(1)}</div>
                   <button
                     type="button"
                     onClick={() => {
-                      setIsPlaying(!isPlaying);
+                      if (!playerRef.current) return;
+                      if (isPlaying) {
+                        playerRef.current.pause();
+                        setIsPlaying(false);
+                      } else {
+                        playerRef.current.play();
+                        setIsPlaying(true);
+                      }
                     }}
                     className="p-2 rounded-full cursor-pointer bg-white/10 hover:bg-white/20 focus:outline-none dark:bg-black"
                   >
@@ -1531,12 +1560,12 @@ const Editor = ({
                     )}
                   </button>
                   <div className="text-[#898B92]">{duration.toFixed(1)}</div>
-                </div>
+                </div> */}
 
-                {/* Volume Control */}
-                <div className="relative">
+                {/* OLD Volume Control - COMMENTED OUT */}
+                {/* <div className="relative">
                   <div
-                    className="border p-[6px] md:ml-0 ml-0 rounded-[4px]  border-[#F0F0F0] bg-white  cursor-pointer dark:bg-[#27272A] dark:border-none"
+                    className="border p-[6px] md:ml-0 ml-0 rounded-[4px] border-[#F0F0F0] bg-white cursor-pointer dark:bg-[#27272A] dark:border-none"
                     onClick={toggleSlider}
                   >
                     <Image
@@ -1550,9 +1579,8 @@ const Editor = ({
                     />
                   </div>
 
-                  {/* Slider */}
                   {isSliderVisible && (
-                    <div className="absolute bottom-8 -right-1 md:right-0  w-30 h-[125px] border rounded  bg-white py-2 shadow-xl dark:bg-black">
+                    <div className="absolute bottom-8 -right-1 md:right-0 w-30 h-[125px] border rounded bg-white py-2 shadow-xl dark:bg-black">
                       <Slider
                         value={volume}
                         onChange={handleVolumeChange}
@@ -1581,12 +1609,20 @@ const Editor = ({
                       />
                     </div>
                   )}
-                </div>
+                </div> */}
               </div>
               <div className="mt-[30px] pb-[200px] md:pb-[0px] w-full">
                 <div className="w-full bg-white dark:bg-[#1D1C20] rounded-lg overflow-hidden">
-                  <FrameProvider>
-                    <TimelineComponent
+                  {/* Timeline moved up to player controls area */}
+                  {/* <SimpleTimeline
+                    playerRef={playerRef}
+                    durationInFrames={Math.max(1, Math.round(duration * 30))}
+                    fps={30}
+                    isMuted={isMuted}
+                    setIsMuted={setIsMuted}
+                  /> */}
+                  {/* <FrameProvider>
+                    <Timeline
                       captions={captions}
                       currentTime={currentTime}
                       duration={duration}
@@ -1598,7 +1634,7 @@ const Editor = ({
                       transcriptions={transcriptions ?? captions}
                       projectId={projectId}
                     />
-                  </FrameProvider>
+                  </FrameProvider> */}
                 </div>
                 {!isMobile && <ThumbSlide />}
               </div>

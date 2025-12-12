@@ -20,6 +20,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 import { usePathname } from "next/navigation";
 import ComingSoonPopup from "./commingsoonPopup";
+import axios from "axios";
 
 const HIDE_NAVBAR_ROUTES = [
   "/onboarding",
@@ -86,53 +87,58 @@ const Project = ({ }) => {
         return;
       }
 
-      // Fetch specific project details from API
-      const response = await fetch(`${API_BASE_URL}/api/projects/${videoId}`, {
-        method: 'GET',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'accept': 'application/json'
+      // Call the transcribe API with projectId
+      const transcribeFormData = new FormData();
+      transcribeFormData.append('projectId', videoId);
+
+      const transcribeResponse = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-transcribe`,
+        transcribeFormData,
+        {
+          headers: {
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
         }
-      });
+      );
 
-      if (!response.ok) {
-        throw new Error(`Failed to fetch project: ${response.status}`);
-      }
+      // console.log("Transcribe response:", transcribeResponse);
+      
+      if (transcribeResponse.data && transcribeResponse.data.success) {
+        const payload = transcribeResponse.data.data ?? transcribeResponse.data;
 
-      const data = await response.json();
+        // Validate project data exists
+        if (!payload) {
+          console.error("No project data in response:", transcribeResponse.data);
+          return;
+        }
 
-      if (data.success && data.project) {
-        const project = data.project;
-
-        // Create the video data object matching the expected format
-        const videoData = {
-          inputFile: project.rawVideoUrl,
-          inputFileExport: project.rawVideoUrl,
-          transcriptions: project.transcription || project.subtitles || [],
-          raw: project.transcription || project.subtitles || [],
-          srt: project.srtUrl || project.srt || "",
-          lang: "en", // Default or from project data if available
-          key: "",
+        // Create the video data object matching UploadSimple.jsx format
+        const videoDataToSet = {
+          inputFile: payload?.inputFile ?? payload?.input_file ?? null,
+          inputFileExport: payload?.inputFile ?? payload?.input_file ?? null,
+          textPosition: "Bottom center",
+          transcription: payload?.transcription ?? null,
+          raw: payload?.rawData ?? payload?.raw ?? null,
+          srt: payload?.srt ?? null,
+          projectId: payload?.projectId ?? videoId,
+          lang: payload?.lang ?? null,
+          key: payload?.key ?? payload?.key3 ?? null,
           isOneword: "true",
-          videoId: project.id,
-          textPosition: "Bottom center"
         };
 
         // Update both local state and global context
-        setVideoData(videoData);
-        setGlobalVideoData(videoData);
+        setVideoData(videoDataToSet);
+        setGlobalVideoData(videoDataToSet);
 
         // Navigate to edit page
         setTimeout(() => {
           router.push("/edit-video");
         }, 100);
       } else {
-        console.log("Project not found!");
-        setVideoData(null);
-        setGlobalVideoData(null);
+        console.error("Transcription failed:", transcribeResponse.data);
       }
     } catch (error) {
-      console.error("Error fetching video:", error);
+      console.error("Error processing video:", error);
     }
   }, [router, setGlobalVideoData, user]);
 

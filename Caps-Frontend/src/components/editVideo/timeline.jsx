@@ -15,26 +15,16 @@ const Timeline = ({
   transcriptions,
   projectId,
 }) => {
-
-  // console.log("Timeline props:", {
-  //   captions,
-  //   setCurrentTime,
-  //   currentTime,
-  //   duration,
-  //   pixelsPerSecond,
-  //   inputVideo,
-  //   isPlaying,
-  //   raw,
-  //   transcriptions
-  // });
-
   const timelineRef = useRef(null);
   const containerRef = useRef(null);
-  const isUserScrolling = useRef(false);
   const scrollTimeout = useRef(null);
   const { frames } = useFrames();
   const [containerWidth, setContainerWidth] = useState(0);
   const [centerFrameIndex, setCenterFrameIndex] = useState(null);
+  
+  // Scrubbing state - prevents feedback loop
+  const [isScrubbing, setIsScrubbing] = useState(false);
+  const [localTime, setLocalTime] = useState(currentTime);
 
   // Measure container width
   useEffect(() => {
@@ -46,43 +36,49 @@ const Timeline = ({
     return () => observer.disconnect();
   }, []);
 
+  // Sync local time with incoming currentTime ONLY when not scrubbing
+  useEffect(() => {
+    if (!isScrubbing) {
+      setLocalTime(currentTime);
+    }
+  }, [currentTime, isScrubbing]);
+
   const totalFramesWidth = frames?.length
     ? frames.reduce((sum, f) => sum + f.width, 0)
     : duration * pixelsPerSecond;
 
+  // Auto-scroll timeline to follow playback (only when NOT scrubbing)
   useLayoutEffect(() => {
     if (
       !timelineRef.current ||
       !frames?.length ||
       !containerWidth ||
-      isUserScrolling.current
+      isScrubbing
     )
       return;
 
     const activeIndex = frames.findIndex(
-      (f) => currentTime >= f.startTime && currentTime < f.endTime
+      (f) => localTime >= f.startTime && localTime < f.endTime
     );
-    const index = currentTime >= duration ? frames.length - 1 : activeIndex;
+    const index = localTime >= duration ? frames.length - 1 : activeIndex;
     if (index === -1) return;
 
     const left = frames.slice(0, index).reduce((sum, f) => sum + f.width, 0);
     const centerOfFrame = left + frames[index].width / 2;
-    // With symmetric buffers, the content X under marker equals scrollLeft
     const scrollLeft = centerOfFrame;
     setCenterFrameIndex(index);
     timelineRef.current.scrollTo({ left: scrollLeft, behavior: "auto" });
-  }, [currentTime, frames, duration, containerWidth, raw?.length]);
+  }, [localTime, frames, duration, containerWidth, isScrubbing, raw?.length]);
 
+  // Handle user scrubbing via scroll
   const handleScroll = () => {
-    if (!timelineRef.current || !frames?.length)
-      return;
+    if (!timelineRef.current || !frames?.length) return;
 
-    isUserScrolling.current = true;
+    // Enter scrubbing mode
+    setIsScrubbing(true);
     clearTimeout(scrollTimeout.current);
 
     const scrollLeft = timelineRef.current.scrollLeft;
-    // With symmetric left/right buffers of containerWidth/2, the content X under the
-    // center marker equals scrollLeft (buffer cancels with marker offset)
     const centerX = scrollLeft;
 
     let acc = 0;
@@ -94,19 +90,21 @@ const Timeline = ({
         const progress = (centerX - start) / frame.width;
         const time = frame.startTime + progress * (frame.endTime - frame.startTime);
 
-        // Only update if the time difference is significant to avoid micro-updates
-        if (Math.abs(time - currentTime) > 0.1) {
-          setCurrentTime(time);
-          setCenterFrameIndex(i);
-        }
+        // Update local time immediately for smooth scrubbing
+        setLocalTime(time);
+        setCenterFrameIndex(i);
+        
+        // Notify parent to seek the video
+        setCurrentTime(time);
         break;
       }
       acc += frames[i].width;
     }
 
+    // Exit scrubbing mode after user stops scrolling
     scrollTimeout.current = setTimeout(() => {
-      isUserScrolling.current = false;
-    }, 200); // Reduced timeout for more responsive updates
+      setIsScrubbing(false);
+    }, 150);
   };
 
   return (
@@ -116,7 +114,6 @@ const Timeline = ({
     >
       <div
         ref={timelineRef}
-        // ✨ HIDE SCROLLBAR
         className="flex overflow-x-scroll h-full no-scrollbar"
         onScroll={handleScroll}
       >
@@ -127,19 +124,29 @@ const Timeline = ({
         <div style={{ width: `${totalFramesWidth}px`, position: "relative", zIndex: 0 }}>
           <CaptionTrack
             captions={captions}
-            currentTime={currentTime}
+            currentTime={localTime}
             duration={duration}
             pixelsPerSecond={pixelsPerSecond}
-            onCaptionClick={setCurrentTime}
+            onCaptionClick={(time) => {
+              setIsScrubbing(true);
+              setLocalTime(time);
+              setCurrentTime(time);
+              setTimeout(() => setIsScrubbing(false), 150);
+            }}
             raw={raw}
             transcriptions={transcriptions}
           />
           <FramePreviews
             videoSrc={inputVideo}
             duration={duration}
-            currentTime={currentTime}
+            currentTime={localTime}
             pixelsPerSecond={pixelsPerSecond}
-            setCurrentTime={setCurrentTime}
+            setCurrentTime={(time) => {
+              setIsScrubbing(true);
+              setLocalTime(time);
+              setCurrentTime(time);
+              setTimeout(() => setIsScrubbing(false), 150);
+            }}
             raw={raw}
             centerFrameIndex={centerFrameIndex}
             projectId={projectId}
