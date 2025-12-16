@@ -578,7 +578,7 @@ const Editor = ({
           backgroundColor: selectedStyle?.backgroundColor,
 
           // Typography
-          fontSize: scaledFontSize, // Scaled font size for backend rendering
+          fontSize: Fontsize, // Scaled font size for backend rendering
           fontFamily: selectedStyle?.fontFamily,
           fontWeight: selectedStyle?.fontWeight,
           fontStyle: selectedStyle?.fontStyle,
