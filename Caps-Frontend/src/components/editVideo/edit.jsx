@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Editor from "./editor";
 
 // Test mode flag - set to true to use test data without uploading
-const USE_TEST_DATA = false;
+const USE_TEST_DATA = true;
 
 const TEST_VIDEO_DATA = {
   inputFile: "/remotion-assets/test.mp4", // Your test video in public folder
