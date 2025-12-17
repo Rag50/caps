@@ -25,6 +25,8 @@ export default function RootLayout({ children }) {
         href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;700&family=Luckiest+Guy&family=Rubik+Glitch&family=Zilla+Slab+Highlight&family=Montserrat:wght@400;500;600;700&display=swap"
         rel="stylesheet"
         />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
 
         {/* Scripts can be placed in the <head> if needed */}

@@ -132,15 +132,20 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net"/>
-      <link rel="preconnect" href="https://caps-85254.firebaseapp.com"/>
+      {/* Preconnect to critical resources for LCP optimization */}
+      <link rel="preconnect" href="https://cdn.capsai.co" crossOrigin="anonymous" />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link rel="dns-prefetch" href="https://capsaiop.shop" />
+      <link rel="dns-prefetch" href="https://capsaistore.blob.core.windows.net" />
+      <link rel="dns-prefetch" href="https://caps-85254.firebaseapp.com" />
+      <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
       
-      {/* Load the main AdSense script once in your layout or at the top of the page */}
+      {/* Load the main AdSense script after page interactive to avoid blocking LCP */}
       <Script
-        async
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039378945132607"
         crossOrigin="anonymous"
-        strategy="afterInteractive" // Good strategy for ad scripts
+        strategy="lazyOnload"
       />
 
       {/* First Ad - Only on Mobile */}

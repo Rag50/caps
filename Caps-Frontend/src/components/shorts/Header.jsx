@@ -1,15 +1,21 @@
 import React from 'react'
+import Image from 'next/image'
 
 const Header = () => {
   return (
-    <div className="px-4 py-10 text-center ">
+    <div className="px-4 py-10 text-center" style={{ minHeight: '280px' }}>
         <h1 className="mb-4 text-4xl md:text-6xl" style={{ fontFamily: 'Anton, sans-serif' }}>
            <span className="inline-flex items-center gap-2 text-red-500" style={{ fontFamily: 'Anton, sans-serif' }}>
             YouTube
-            <img
+            <Image
               src="https://cdn.capsai.co/icons/YTshorts.png"
-              alt="YT shorts"
+              alt="YouTube Shorts downloader icon"
+              width={56}
+              height={56}
+              priority
+              fetchPriority="high"
               className="inline-block align-middle h-14 w-14"
+              sizes="56px"
             />
           </span>
           <span className="text-black dark:text-white" style={{ fontFamily: 'Anton, sans-serif' }}> Shorts</span>

@@ -1,4 +1,5 @@
 import React from 'react'
+import Image from 'next/image'
 import { useTheme } from '../../context/ThemeContext';
 
 const HTDS = () => {
@@ -41,15 +42,18 @@ const HTDS = () => {
               {steps.map((step) => (
                 <div
                   key={step.id}
-                  className="flex-1 p-10 rounded-3xl bg-opacity-60 backdrop-blur-xl" style={{
+                  className="flex-1 p-10 rounded-3xl bg-opacity-60" style={{
                   background: theme==='dark' ? '#262729' :  'linear-gradient(123.98deg, #FFF5FF 4.25%, #E8F4FF 49.4%, #FFE7E9 100.03%)',
                 }}
                 >
                   <h2 className="mb-4 text-4xl font-black text-black dark:text-white">{step.id}</h2>
                   <h3 className="mb-6 text-xl font-black text-black dark:text-white">{step.text}</h3>
-                  <img
+                  <Image
                     src={step.image}
-                    alt={`Step ${step.id}`}
+                    alt={`Step ${step.id}: ${step.text}`}
+                    width={400}
+                    height={300}
+                    loading="lazy"
                     className="w-full rounded-xl"
                   />
                 </div>
