@@ -22,7 +22,8 @@ const RemotionPreview = React.forwardRef(({
     fps,
     videoSrc,
     setDuration,
-    isMuted
+    isMuted,
+    watermarkType
 }, ref) => {
     // Load video metadata to get duration
     // console.log("RemotionPreview style", style);
@@ -75,7 +76,7 @@ const RemotionPreview = React.forwardRef(({
                         videoSrc: videoSrc || staticFile("test.mp4"),
                         subtitles: normalizedSubtitles,
                         style: style,
-                        watermarkType: 'free'
+                        watermarkType: watermarkType || 'free'
                     }}
                     durationInFrames={durationInFrames}
                     compositionWidth={1080}

@@ -1474,6 +1474,7 @@ const Editor = ({
                     videoSrc={inputVideo}
                     setDuration={setDuration}
                     isMuted={isMuted}
+                    watermarkType={ispremium ? 'premium' : 'free'}
                   />
                 </div>
                 <div className="h-[15%] w-full md:flex items-center justify-center hidden">

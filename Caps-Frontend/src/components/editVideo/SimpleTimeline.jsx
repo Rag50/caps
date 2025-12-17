@@ -95,8 +95,8 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
     return (
         <div className="w-full p-4 flex flex-col gap-2 bg-white dark:bg-black rounded-lg shadow-sm border border-gray-100 dark:border-gray-800">
              <div className="flex justify-between items-center">
-                {/* Resolution Dropdown on left */}
-                <div className="relative">
+                {/* Resolution Dropdown on left - Hidden but maintaining layout */}
+                <div className="relative invisible">
                     <button
                       className="border rounded-[4px] p-2 flex items-center cursor-pointer bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900"
                       onClick={toggleDropdown}
