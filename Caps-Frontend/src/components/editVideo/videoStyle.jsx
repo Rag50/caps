@@ -95,7 +95,7 @@ const VideoStyleComponent = ({
   const [selectedColor, setSelectedColor] = useState("");
 
   const handleFontSelect = (index) => {
-    console.log("Font selected:", index);
+    // console.log("Font selected:", index);
     setSelectedFont(index);
     handleFontClick(index); // Optional: Call the parent function with the selected index
   };
@@ -111,13 +111,13 @@ const VideoStyleComponent = ({
           {theme === "dark" ? (
             <img 
               src="https://cdn.capsai.co/fontStyleImages/Dhurandhard.png" 
-              className={`w-full h-[60px] md:h-[80px] object-cover rounded-[10px] ${selectedFont === 12 ? "border-[4px] border-black" : ""}`}
+              className={`w-full h-[80px] md:h-[80px] object-cover rounded-[10px] ${selectedFont === 12 ? "border-[4px] border-black" : ""}`}
               alt="Dhurandhar style" 
             />
           ) : (
             <img 
               src="https://cdn.capsai.co/fontStyleImages/Dhurandhar.png" 
-              className={`w-full h-[60px] md:h-[80px] object-cover rounded-[10px] ${selectedFont === 12 ? "border-[4px] border-black" : ""}`}
+              className={`w-full h-[80px] md:h-[80px] object-cover rounded-[10px] ${selectedFont === 12 ? "border-[4px] border-black" : ""}`}
               alt="Dhurandhar style" 
             />
           )}
@@ -128,10 +128,10 @@ const VideoStyleComponent = ({
               <Image
                 src={font}
                 alt={`font${index}`}
-                width={161}
-                height={74}
+                width={80}
+                height={40}
                 className={`${
-                  selectedFont === index ? "border-[4px] border-black" : ""
+                  selectedFont === index ? "border-[4px] h-[60px] border-black" : ""
                 } w-full h-auto rounded-[10px] cursor-pointer`}
                 onClick={() => handleFontSelect(index)}
               />
