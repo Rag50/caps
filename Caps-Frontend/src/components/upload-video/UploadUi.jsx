@@ -251,7 +251,7 @@ const UplooadUi = ({
 
       <div className="py-3  sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]  pb-[420px] md:py-15">
         {showVideo ? (
-          <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0 ">
+          <div className="flex flex-col gap-3 items-start w-full max-w-[350px] md:max-w-[400px] px-3 md:px-0">
             <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729]  w-full rounded-[10px]">
               {uploadSource === "youtube" ? (
                 <div className="w-full">
@@ -326,7 +326,7 @@ const UplooadUi = ({
               </div>
             )} */}
 
-            <h1 className="font-bold dark:text-[#6C6C6D]">Choose Language</h1>
+            <h1 className="font-bold mt-4 dark:text-[#6C6C6D]">Choose Language</h1>
 
             <div
               className="relative flex justify-between items-center bg-[#F0F0F0] dark:bg-[#262729] border-[#F7F7F7] p-2 rounded-[10px] w-full cursor-pointer"
@@ -415,7 +415,7 @@ const UplooadUi = ({
             )}
 
 
-            <div className="flex justify-between items-center mb-1 w-full">
+            <div className="flex justify-between items-center mt-4 mb-1 w-full">
               <h1 className="font-bold dark:text-[#6C6C6D]">Subtitle length</h1>
               <button
                 onClick={() => setShowDemoPopup(true)}
@@ -444,6 +444,7 @@ const UplooadUi = ({
                 w-full 
                 py-3 
                 px-5
+                mt-2
                 rounded-3xl 
                 transition-colors 
                 duration-300
@@ -462,14 +463,16 @@ const UplooadUi = ({
           <>
             <div className="px-3 space-y-2 text-center">
               <h1
-                className="text-4xl font-black text-black dark:text-white"
+                className="text-2xl md:text-4xl font-black text-black dark:text-white"
                 style={{ fontFamily: "Anton, sans-serif" }}
               >
-                Upload your video
+                Upload Video or Paste Link  
               </h1>
               <p className="text-[15px] text-gray-700 dark:text-gray-200">
-                Upload size limit 3min or less, ensure that video you upload shall
-                match the selected language
+                {userData?.usertype === "free" 
+                  ? "Upload size limit 3min or less, ensure that video you upload shall match the selected language"
+                  : "Ensure that video you upload shall match the selected language & has no bg noise"
+                }
               </p>
             </div>
 
@@ -588,10 +591,10 @@ const UplooadUi = ({
 
                 <label
                   htmlFor="video-upload"
-                  className={`flex flex-col justify-center items-center rounded-[18px] h-[360px] w-full border-2 ${isDragOver
+                  className={`flex flex-col justify-center items-center rounded-[18px] h-[280px] md:h-[360px] w-full border-2 ${isDragOver
                     ? "bg-blue-50 border-blue-400 dark:bg-blue-900/30 dark:border-blue-500"
                     : "border-dashed border-gray-300 dark:border-gray-600"
-                    } px-6 py-10 bg-white dark:bg-[#1C1D1F] cursor-pointer shadow-sm`}
+                    } px-4 md:px-6 py-6 md:py-10 bg-white dark:bg-[#1C1D1F] cursor-pointer shadow-sm`}
                   onDragOver={(e) => {
                     e.preventDefault();
                     setIsDragOver(true);
@@ -605,9 +608,9 @@ const UplooadUi = ({
                 >
                   <div className="flex flex-col items-center w-full text-center pointer-events-none">
                     {/* Icon with arrow */}
-                    <div className="relative flex justify-center items-center w-14 h-14 mb-4">
+                    <div className="relative flex justify-center items-center w-10 h-10 md:w-14 md:h-14 mb-3 md:mb-4">
                       <div className="w-18 h-18 rounded-xl  flex items-center justify-center text-black dark:text-white">
-                        <svg width="43" height="42" viewBox="0 0 43 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg className="w-8 h-8 md:w-[43px] md:h-[42px]" viewBox="0 0 43 42" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M29.9183 20.0802V7.62252L22.2958 0H3.32426C2.44261 0 1.59707 0.350233 0.973652 0.973652C0.350233 1.59707 0 2.44261 0 3.32425L0 33.2425C0 34.1242 0.350233 34.9697 0.973652 35.5931C1.59707 36.2166 2.44261 36.5668 3.32426 36.5668H21.0808C20.2946 34.9234 19.9067 33.1178 19.9485 31.2965C19.9903 29.4752 20.4606 27.6894 21.3213 26.0838C22.182 24.4781 23.4089 23.0979 24.9025 22.0548C26.3961 21.0117 28.1145 20.3353 29.9183 20.0802ZM19.9455 1.66213L28.2562 9.97276H19.9455V1.66213ZM8.31064 28.2562V14.9591L21.6077 21.6077L8.31064 28.2562Z" fill="black" />
                           <path fillRule="evenodd" clipRule="evenodd" d="M32.7716 42.0002C38.2794 42.0002 42.7444 37.5352 42.7444 32.0275C42.7444 26.5197 38.2794 22.0547 32.7716 22.0547C27.2638 22.0547 22.7988 26.5197 22.7988 32.0275C22.7988 37.5352 27.2638 42.0002 32.7716 42.0002ZM34.4337 32.0276H37.758L32.7716 27.0412L27.7852 32.0276H31.1095V37.014H34.4337V32.0276Z" fill="#0A7BFF" />
                         </svg>
@@ -616,17 +619,17 @@ const UplooadUi = ({
 
                     </div>
 
-                    <p className="text-lg font-semibold text-black dark:text-white">
+                    <p className="text-base md:text-lg font-semibold text-black dark:text-white">
                       Drag and drop video or{" "}
                       <span className="text-blue-600 font-semibold">browse</span>
                     </p>
-                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-300 px-4">
+                    <p className="mt-2 text-xs md:text-sm text-gray-600 dark:text-gray-300 px-4">
                       Accepted formats: MP4 and MOV, with a 9:16, 16:9 & 1:1 aspect ratio supported only.
                     </p>
 
                     <button
                       type="button"
-                      className="mt-5 px-5 py-2 rounded-lg bg-white border border-gray-300 text-black text-sm font-medium shadow-sm dark:bg-[#2A2A2D] dark:border-gray-500 dark:text-white dark:hover:bg-[#333]"
+                      className="mt-4 md:mt-5 px-4 md:px-5 py-2 rounded-lg bg-white border border-gray-300 text-black text-xs md:text-sm font-medium shadow-sm dark:bg-[#2A2A2D] dark:border-gray-500 dark:text-white dark:hover:bg-[#333]"
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();

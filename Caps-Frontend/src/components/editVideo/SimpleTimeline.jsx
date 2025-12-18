@@ -93,8 +93,8 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
     };
 
     return (
-        <div className="w-full p-4 flex flex-col gap-2 bg-white dark:bg-black rounded-lg shadow-sm border border-gray-100 dark:border-gray-800">
-             <div className="flex justify-between items-center">
+        <div className="w-full h-auto bg-white dark:bg-black px-4 py-3 ">
+             <div className="flex justify-between items-center mb-2">
                 {/* Resolution Dropdown on left - Hidden but maintaining layout */}
                 <div className="relative invisible">
                     <button

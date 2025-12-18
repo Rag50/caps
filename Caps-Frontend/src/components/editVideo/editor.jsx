@@ -191,7 +191,7 @@ const Editor = ({
 
   // Using style presets from remotion/stylePresets.tsx
   const stylePresetNames = [
-    'buzz','ice','shine', 'glow', 'buzzy', 'drag', 'across' , 'blast' , 'frost' , 'good' , 'cyber' ,'beast' , 'dhurandar'
+    'buzz', 'ice', 'shine', 'glow', 'buzzy', 'drag', 'across', 'blast', 'frost', 'good', 'cyber', 'beast', 'dhurandar'
   ];
 
   const captionColors = useAppStore((state) => state.captionColors);
@@ -200,7 +200,7 @@ const Editor = ({
 
   // const [color, setColor] = useState("#FFFFFFFF");
   const [selectedfontcolor, setselectedfontcolor] = useState("#00FFFF");
-  
+
   // Direct style object - default to 'ice' preset
   const [selectedStyle, setSelectedStyle] = useState({
     position: "80%",
@@ -218,7 +218,7 @@ const Editor = ({
     strokeColor: "#000000",
     strokeWidth: 0,
   });
-  
+
   const [styletempno, setStyletempno] = useState(2);
 
   // Debug: Log whenever selectedStyle changes
@@ -330,7 +330,7 @@ const Editor = ({
   // Sync currentTime changes to Remotion player
   useEffect(() => {
     if (!playerRef.current || !duration) return;
-    
+
     const timeDiff = Math.abs(currentTime - lastSeekTime.current);
     // Only seek if the time difference is significant (> 0.1s)
     // This prevents micro-seeks and feedback loops
@@ -1463,32 +1463,33 @@ const Editor = ({
                     ))}
                   </div>
                 </div>
-                <div className="h-[75%] w-full flex items-center justify-center">
-                  <RemotionPreview
-                    // className="border-4 border-red-500"
-                    ref={playerRef}
-                    subtitles={captions}
-                    style={selectedStyle}
-                    durationInFrames={Math.max(1, Math.round(duration * 30))}
-                    fps={30}
-                    videoSrc={inputVideo}
-                    setDuration={setDuration}
-                    isMuted={isMuted}
-                    watermarkType={ispremium ? 'premium' : 'free'}
-                  />
-                </div>
-                <div className="h-[15%] w-full md:flex items-center justify-center hidden">
-                  <SimpleTimeline
-                    playerRef={playerRef}
-                    durationInFrames={Math.max(1, Math.round(duration * 30))}
-                    fps={30}
-                    isMuted={isMuted}
-                    setIsMuted={setIsMuted}
-                    videoResolution={videoResolution}
-                    setVideoResolution={setVideoResolution}
-                    isDropdownOpen={isDropdownOpen}
-                    setIsDropdownOpen={setIsDropdownOpen}
-                  />
+                <div className="flex flex-col  items-center justify-start gap-4 w-full min-h-[450px] md:min-h-[550px]">
+                  <div className="w-full flex mb-4 md:mb-8 items-center  justify-center flex-1 max-w-[280px] md:max-w-full mx-auto">
+                    <RemotionPreview
+                      ref={playerRef}
+                      subtitles={captions}
+                      style={selectedStyle}
+                      durationInFrames={Math.max(1, Math.round(duration * 30))}
+                      fps={30}
+                      videoSrc={inputVideo}
+                      setDuration={setDuration}
+                      isMuted={isMuted}
+                      watermarkType={ispremium ? 'premium' : 'free'}
+                    />
+                  </div>
+                  <div className="w-full  md:flex hidden">
+                    <SimpleTimeline
+                      playerRef={playerRef}
+                      durationInFrames={Math.max(1, Math.round(duration * 30))}
+                      fps={30}
+                      isMuted={isMuted}
+                      setIsMuted={setIsMuted}
+                      videoResolution={videoResolution}
+                      setVideoResolution={setVideoResolution}
+                      isDropdownOpen={isDropdownOpen}
+                      setIsDropdownOpen={setIsDropdownOpen}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -1514,7 +1515,7 @@ const Editor = ({
             <div className="relative h-full bg-[#ffffff] dark:bg-black md:pt-5 pt-0 md:px-2 px-0">
               <div className="relative flex items-center justify-between gap-5 md:p-2 p-0 md:justify-around">
                 {/* SimpleTimeline - Playback Controls - Mobile: 100% width */}
-                <div className="w-full md:hidden">
+                <div className="w-full  md:hidden">
                   <SimpleTimeline
                     playerRef={playerRef}
                     durationInFrames={Math.max(1, Math.round(duration * 30))}

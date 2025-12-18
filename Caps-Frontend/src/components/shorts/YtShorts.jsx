@@ -4,6 +4,8 @@ import { useRef, useState, useEffect } from "react"
 import { Download } from "lucide-react"
 import { HashLoader } from "react-spinners"
 import "@fontsource/playfair-display/600-italic.css"
+import dynamic from "next/dynamic"
+import Image from "next/image"
 import Footer from "../home/Footer"
 import FAQ from "./FAQ"
 import HTDS from "./HTDS"
@@ -264,9 +266,11 @@ const handleActualDownload = async () => {
                   <div className="flex flex-col gap-4 mb-2 md:flex-row">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center w-full gap-3 p-4 border rounded-2xl bg-[#F5F5F5] dark:bg-black">
-                        <img
+                        <Image
                           src="https://cdn.capsai.co/icons/YTshorts.png"
-                          alt="YT shorts"
+                          alt="YT shorts icon"
+                          width={24}
+                          height={24}
                           className="inline-block w-6 h-6 shrink-0"
                         />
                         <input
@@ -407,9 +411,11 @@ const handleActualDownload = async () => {
                   <div className="flex flex-col gap-4">
                     {/* URL summary row */}
                     <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black">
-                      <img
+                      <Image
                         src="https://cdn.capsai.co/icons/YTshorts.png"
-                        alt="YT shorts"
+                        alt="YT shorts icon"
+                        width={24}
+                        height={24}
                         className="inline-block w-6 h-6 align-middle"
                       />
                       <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
@@ -417,9 +423,11 @@ const handleActualDownload = async () => {
 
                     {/* Thumbnail and Info */}
                     <div className="flex flex-col sm:flex-row gap-4 p-4 border rounded-2xl bg-white dark:bg-[#27272A]">
-                      <img
+                      <Image
                         src={videoInfo?.thumbnail || "https://via.placeholder.com/120x120?text=No+Thumbnail"}
-                        alt="Thumbnail"
+                        alt="Video thumbnail"
+                        width={128}
+                        height={128}
                         className="w-full sm:w-32 h-32 object-cover rounded-xl"
                       />
                       <div className="flex-1">
@@ -466,9 +474,11 @@ const handleActualDownload = async () => {
                   <div className="flex flex-col w-full gap-4 mb-6 md:flex-row">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black">
-                        <img
+                        <Image
                           src="https://cdn.capsai.co/icons/YTshorts.png"
-                          alt="YT shorts"
+                          alt="YT shorts icon"
+                          width={24}
+                          height={24}
                           className="inline-block w-6 h-6 align-middle"
                         />
                         <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
