@@ -105,34 +105,34 @@ const VideoStyleComponent = ({
       <div className="flex flex-col gap-2">
         <div className="text-black dark:text-white">Select caption style</div>
         <div 
-          className="flex w-full text-center items-center justify-center cursor-pointer"
+          className="cursor-pointer mb-2"
           onClick={() => handleFontSelect(12)}
         >
           {theme === "dark" ? (
             <img 
               src="https://cdn.capsai.co/fontStyleImages/Dhurandhard.png" 
-              className={`w-full rounded-[10px] ${selectedFont === 12 ? "border-[4px] border-black" : ""}`}
+              className={`w-full h-[60px] md:h-[80px] object-cover rounded-[10px] ${selectedFont === 12 ? "border-[4px] border-black" : ""}`}
               alt="Dhurandhar style" 
             />
           ) : (
             <img 
               src="https://cdn.capsai.co/fontStyleImages/Dhurandhar.png" 
-              className={`w-full rounded-[10px] ${selectedFont === 12 ? "border-[4px] border-black" : ""}`}
+              className={`w-full h-[60px] md:h-[80px] object-cover rounded-[10px] ${selectedFont === 12 ? "border-[4px] border-black" : ""}`}
               alt="Dhurandhar style" 
             />
           )}
         </div>
-        <div className="flex flex-wrap  justify-between grid-cols-2 gap-3 md:grid-cols-3">
+        <div className="grid grid-cols-3 gap-3 md:gap-4">
           {fonts.map((font, index) => (
             <div key={index}>
               <Image
                 src={font}
                 alt={`font${index}`}
-                width={100}
-                height={100}
+                width={161}
+                height={74}
                 className={`${
                   selectedFont === index ? "border-[4px] border-black" : ""
-                } md:w-[161px] w-[100px] md:h-[74px] h-[50px] rounded-[10px]`}
+                } w-full h-auto rounded-[10px] cursor-pointer`}
                 onClick={() => handleFontSelect(index)}
               />
             </div>
@@ -144,35 +144,36 @@ const VideoStyleComponent = ({
 
       <div className="flex flex-col gap-2">
         <div>Select color</div>
-        <div
-          className="flex w-full bg-white rounded-md h-14 justify-center items-center"
-          onClick={handleClickd}
-        >
-          <Image
-            src={
-              "https://cdn.capsai.co/images/rgbBG.png"
-            }
-            width={200}
-            height={80}
-            alt="rgbImage"
-            className="w-full "
-          />
-        </div>
-      </div>
-      <div className="flex justify-between mt-2 grid-cols-3 ">
-        {captionColors.slice(0, 4).map(({ color }) => (
+        <div className="flex gap-3 items-center">
+          
+          {captionColors.slice(0, 4).map(({ color }) => (
+            <div
+              key={color}
+              className={`w-[80px] md:w-[130px] h-[36px] md:h-[50px] rounded-md cursor-pointer ${
+                selectedColor === color ? "border-[3px] border-black" : ""
+              }`}
+              style={{ backgroundColor: color }}
+              onClick={() => {
+                handleColorChange(color);
+                setSelectedColor(color);
+              }}
+            />
+          ))}
           <div
-            key={color}
-            className={`w-[80px] md:w-[130px] h-[36px] md:h-[50px] rounded-md  ${
-              selectedColor === color ? "border-[3px] border-black" : ""
-            }`}
-            style={{ backgroundColor: color }}
-            onClick={() => {
-              handleColorChange(color);
-              setSelectedColor(color);
-            }}
-          />
-        ))}
+            className="flex bg-white rounded-md h-[36px] md:h-[50px] w-[80px] md:w-[130px] justify-center items-center cursor-pointer"
+            onClick={handleClickd}
+          >
+            <Image
+              src={
+                "https://cdn.capsai.co/images/rgbBG.png"
+              }
+              width={200}
+              height={80}
+              alt="rgbImage"
+              className="w-full h-full object-cover rounded-md"
+            />
+          </div>
+        </div>
       </div> 
     </div>
   );
