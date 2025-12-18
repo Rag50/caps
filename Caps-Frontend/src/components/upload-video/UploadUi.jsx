@@ -250,7 +250,7 @@ const UplooadUi = ({
 
 
       <div className="py-3  sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]  pb-[420px] md:py-15">
-        {!showVideo ? (
+        {showVideo ? (
           <div className="flex flex-col gap-3 items-start w-full max-w-[350px] md:max-w-[400px] px-3 md:px-0">
             <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729]  w-full rounded-[10px]">
               {uploadSource === "youtube" ? (
