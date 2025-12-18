@@ -105,10 +105,22 @@ const VideoStyleComponent = ({
       <div className="flex flex-col gap-2">
         <div className="text-black dark:text-white">Select caption style</div>
         <div 
-          className="flex  w-full text-center items-center justify-center"
+          className="flex w-full text-center items-center justify-center cursor-pointer"
           onClick={() => handleFontSelect(12)}
         >
-          {theme === "dark" ? <img src="https://cdn.capsai.co/fontStyleImages/Dhurandhard.png" className="w-full" alt="" /> : <img className="w-fit" src="https://cdn.capsai.co/fontStyleImages/Dhurandhar.png" alt="" />}
+          {theme === "dark" ? (
+            <img 
+              src="https://cdn.capsai.co/fontStyleImages/Dhurandhard.png" 
+              className={`w-full rounded-[10px] ${selectedFont === 12 ? "border-[4px] border-black" : ""}`}
+              alt="Dhurandhar style" 
+            />
+          ) : (
+            <img 
+              src="https://cdn.capsai.co/fontStyleImages/Dhurandhar.png" 
+              className={`w-full rounded-[10px] ${selectedFont === 12 ? "border-[4px] border-black" : ""}`}
+              alt="Dhurandhar style" 
+            />
+          )}
         </div>
         <div className="flex flex-wrap  justify-between grid-cols-2 gap-3 md:grid-cols-3">
           {fonts.map((font, index) => (
