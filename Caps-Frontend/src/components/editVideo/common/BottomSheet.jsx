@@ -9,12 +9,16 @@ const BottomSheet = ({ isOpen, onClose, children }) => {
         <>
           {/* Backdrop Scrim with fade animation */}
           <motion.div
-            className="fixed inset-0 z-40 bg-black"
+            className="fixed inset-0 z-[45] bg-black"
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.5 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
             onClick={onClose}
+            onTouchEnd={(e) => {
+              e.preventDefault();
+              onClose();
+            }}
           />
 
           {/* Bottom Sheet with spring animation */}

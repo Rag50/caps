@@ -23,7 +23,8 @@ const RemotionPreview = React.forwardRef(({
     videoSrc,
     setDuration,
     isMuted,
-    watermarkType
+    watermarkType,
+    isBottomSheetOpen
 }, ref) => {
     // Load video metadata to get duration
     // console.log("RemotionPreview style", style);
@@ -57,6 +58,7 @@ const RemotionPreview = React.forwardRef(({
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
+            pointerEvents: isBottomSheetOpen ? 'none' : 'auto',
         }}>
             <div
             // className="border-4 border-red-500"
@@ -87,7 +89,7 @@ const RemotionPreview = React.forwardRef(({
                         height: '100%',
                     }}
                     controls={false}
-                    clickToPlay={true}
+                    clickToPlay={!isBottomSheetOpen}
                     muted={isMuted}
                 />
             </div>
