@@ -21,6 +21,7 @@ const db = getFirestore(app);
 import { usePathname } from "next/navigation";
 import ComingSoonPopup from "./commingsoonPopup";
 import axios from "axios";
+import { convertGcsToSignedUrl } from "@/utils/gcsUrlConverter";
 
 const HIDE_NAVBAR_ROUTES = [
   "/onboarding",
@@ -79,7 +80,7 @@ const Project = ({ }) => {
   };
 
   const hadleEditvideo = useCallback(async (videoId) => {
-    console.log("🎬 handleEditVideo called with videoId:", videoId);
+    // console.log("🎬 handleEditVideo called with videoId:", videoId);
     
     try {
       const token = await getAuthToken();
@@ -89,7 +90,7 @@ const Project = ({ }) => {
         return;
       }
 
-      console.log("📡 Calling process-video-transcribe API...");
+      // console.log("📡 Calling process-video-transcribe API...");
 
       // Call the transcribe API with projectId
       const transcribeFormData = new FormData();
@@ -105,12 +106,12 @@ const Project = ({ }) => {
         }
       );
 
-      console.log("✅ API Response received:", transcribeResponse.data);
+      // console.log("✅ API Response received:", transcribeResponse.data);
       
       if (transcribeResponse.data && transcribeResponse.data.success) {
         const payload = transcribeResponse.data.data ?? transcribeResponse.data;
 
-        console.log("📦 Payload extracted:", payload);
+        // console.log("📦 Payload extracted:", payload);
 
         // Validate project data exists
         if (!payload) {
@@ -120,13 +121,39 @@ const Project = ({ }) => {
 
         // Get the video URL for preview - this is critical!
         // The inputFile should be the signed URL or public URL for the video player
-        const videoPreviewUrl = payload?.rawVideoUrl ?? payload?.inputFile ?? payload?.input_file ?? null;
-        const videoExportPath = payload?.inputFile ?? payload?.input_file ?? null;
+        const videoPreviewUrlRaw = payload?.rawVideoUrl ?? payload?.inputFile ?? payload?.input_file ?? null;
+        const videoExportPathRaw = payload?.inputFile ?? payload?.input_file ?? null;
 
-        console.log("🎥 Video URLs:", {
-          previewUrl: videoPreviewUrl,
-          exportPath: videoExportPath
-        });
+        // console.log("🎥 Video URLs (raw):", {
+        //   previewUrl: videoPreviewUrlRaw,
+        //   exportPath: videoExportPathRaw
+        // });
+
+        // Convert GCS URLs to signed URLs if needed
+        let videoPreviewUrl = videoPreviewUrlRaw;
+        let videoExportPath = videoExportPathRaw;
+
+        try {
+          if (videoPreviewUrlRaw && videoPreviewUrlRaw.startsWith('gs://')) {
+            // console.log("🔄 Converting preview URL to signed URL...");
+            videoPreviewUrl = await convertGcsToSignedUrl(videoPreviewUrlRaw);
+            // console.log("✅ Preview URL converted:", videoPreviewUrl);
+          }
+
+          if (videoExportPathRaw && videoExportPathRaw.startsWith('gs://')) {
+            // console.log("🔄 Converting export URL to signed URL...");
+            videoExportPath = await convertGcsToSignedUrl(videoExportPathRaw);
+            // console.log("✅ Export URL converted:", videoExportPath);
+          }
+        } catch (urlError) {
+          console.error("❌ Error converting GCS URLs:", urlError);
+          // Continue with raw URLs if conversion fails
+        }
+
+        // console.log("🎥 Video URLs (signed):", {
+        //   previewUrl: videoPreviewUrl,
+        //   exportPath: videoExportPath
+        // });
 
         // Create the video data object matching UploadSimple.jsx format
         const videoDataToSet = {
@@ -142,13 +169,13 @@ const Project = ({ }) => {
           isOneword: "true",
         };
 
-        console.log("💾 Setting videoData:", videoDataToSet);
+        // console.log("💾 Setting videoData:", videoDataToSet);
 
         // Update both local state and global context
         setVideoData(videoDataToSet);
         setGlobalVideoData(videoDataToSet);
 
-        console.log("✅ VideoData set, navigating to /edit-video...");
+        // console.log("✅ VideoData set, navigating to /edit-video...");
 
         // Navigate to edit page with a slight delay to ensure state updates
         setTimeout(() => {
