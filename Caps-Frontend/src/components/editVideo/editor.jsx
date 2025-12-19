@@ -505,7 +505,8 @@ const Editor = ({
         const token = await auth.currentUser?.getIdToken?.();
         const formData = new FormData();
         // in the gcs path only pass the file name not the completevideourl
-        const filename = videourl.split("/").pop();
+        const urlWithoutParams = videourl.split("?")[0]; // Remove query parameters
+        const filename = urlWithoutParams.split("/").pop();
 
         formData.append("gcsPath", filename);
 
