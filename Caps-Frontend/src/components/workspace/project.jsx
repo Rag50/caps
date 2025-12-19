@@ -21,6 +21,7 @@ const db = getFirestore(app);
 import { usePathname } from "next/navigation";
 import ComingSoonPopup from "./commingsoonPopup";
 import axios from "axios";
+import { convertGcsToSignedUrl } from "@/utils/gcsUrlConverter";
 
 const HIDE_NAVBAR_ROUTES = [
   "/onboarding",
@@ -79,13 +80,17 @@ const Project = ({ }) => {
   };
 
   const hadleEditvideo = useCallback(async (videoId) => {
+    // console.log("🎬 handleEditVideo called with videoId:", videoId);
+    
     try {
       const token = await getAuthToken();
 
       if (!token) {
-        console.error("No authentication token available");
+        console.error("❌ No authentication token available");
         return;
       }
+
+      // console.log("📡 Calling process-video-transcribe API...");
 
       // Call the transcribe API with projectId
       const transcribeFormData = new FormData();
@@ -101,21 +106,59 @@ const Project = ({ }) => {
         }
       );
 
-      // console.log("Transcribe response:", transcribeResponse);
+      // console.log("✅ API Response received:", transcribeResponse.data);
       
       if (transcribeResponse.data && transcribeResponse.data.success) {
         const payload = transcribeResponse.data.data ?? transcribeResponse.data;
 
+        // console.log("📦 Payload extracted:", payload);
+
         // Validate project data exists
         if (!payload) {
-          console.error("No project data in response:", transcribeResponse.data);
+          console.error("❌ No project data in response:", transcribeResponse.data);
           return;
         }
 
+        // Get the video URL for preview - this is critical!
+        // The inputFile should be the signed URL or public URL for the video player
+        const videoPreviewUrlRaw = payload?.rawVideoUrl ?? payload?.inputFile ?? payload?.input_file ?? null;
+        const videoExportPathRaw = payload?.inputFile ?? payload?.input_file ?? null;
+
+        // console.log("🎥 Video URLs (raw):", {
+        //   previewUrl: videoPreviewUrlRaw,
+        //   exportPath: videoExportPathRaw
+        // });
+
+        // Convert GCS URLs to signed URLs if needed
+        let videoPreviewUrl = videoPreviewUrlRaw;
+        let videoExportPath = videoExportPathRaw;
+
+        try {
+          if (videoPreviewUrlRaw && videoPreviewUrlRaw.startsWith('gs://')) {
+            // console.log("🔄 Converting preview URL to signed URL...");
+            videoPreviewUrl = await convertGcsToSignedUrl(videoPreviewUrlRaw);
+            // console.log("✅ Preview URL converted:", videoPreviewUrl);
+          }
+
+          if (videoExportPathRaw && videoExportPathRaw.startsWith('gs://')) {
+            // console.log("🔄 Converting export URL to signed URL...");
+            videoExportPath = await convertGcsToSignedUrl(videoExportPathRaw);
+            // console.log("✅ Export URL converted:", videoExportPath);
+          }
+        } catch (urlError) {
+          console.error("❌ Error converting GCS URLs:", urlError);
+          // Continue with raw URLs if conversion fails
+        }
+
+        // console.log("🎥 Video URLs (signed):", {
+        //   previewUrl: videoPreviewUrl,
+        //   exportPath: videoExportPath
+        // });
+
         // Create the video data object matching UploadSimple.jsx format
         const videoDataToSet = {
-          inputFile: payload?.inputFile ?? payload?.input_file ?? null,
-          inputFileExport: payload?.inputFile ?? payload?.input_file ?? null,
+          inputFile: videoPreviewUrl, // This is what the player needs!
+          inputFileExport: videoExportPath,
           textPosition: "Bottom center",
           transcription: payload?.transcription ?? null,
           raw: payload?.rawData ?? payload?.raw ?? null,
@@ -126,19 +169,24 @@ const Project = ({ }) => {
           isOneword: "true",
         };
 
+        // console.log("💾 Setting videoData:", videoDataToSet);
+
         // Update both local state and global context
         setVideoData(videoDataToSet);
         setGlobalVideoData(videoDataToSet);
 
-        // Navigate to edit page
+        // console.log("✅ VideoData set, navigating to /edit-video...");
+
+        // Navigate to edit page with a slight delay to ensure state updates
         setTimeout(() => {
           router.push("/edit-video");
         }, 100);
       } else {
-        console.error("Transcription failed:", transcribeResponse.data);
+        console.error("❌ Transcription failed:", transcribeResponse.data);
       }
     } catch (error) {
-      console.error("Error processing video:", error);
+      console.error("❌ Error processing video:", error);
+      console.error("Error details:", error.response?.data || error.message);
     }
   }, [router, setGlobalVideoData, user]);
 
