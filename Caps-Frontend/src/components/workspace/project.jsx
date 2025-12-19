@@ -16,6 +16,7 @@ import animationData from "../../assets/exportanimation.json";
 import GeneratePopup from "./generatePopup";
 import Skeleton from "@mui/material/Skeleton";
 import ProjectContainer from "./projectcontainer";
+import Loader from "../upload-video/popups/Loader";
 const auth = getAuth(app);
 const db = getFirestore(app);
 import { usePathname } from "next/navigation";
@@ -35,6 +36,8 @@ const Project = ({ }) => {
   const { theme } = useTheme();
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [showGeneratePopup, setShowGeneratePopup] = useState(false);
+  const [isLoadingEditVideo, setIsLoadingEditVideo] = useState(false);
+  const [loadingProgress, setLoadingProgress] = useState(0);
   const [projectStatus, setProjectStatus] = useState(null);
   const [videos, setVideos] = useState([]);
   const [videoData, setVideoData] = useState(null);
@@ -83,10 +86,24 @@ const Project = ({ }) => {
     // console.log("🎬 handleEditVideo called with videoId:", videoId);
     
     try {
+      // Show loader and start progress
+      setIsLoadingEditVideo(true);
+      setLoadingProgress(0);
+      
+      // Simulate progress increase
+      const progressInterval = setInterval(() => {
+        setLoadingProgress(prev => {
+          if (prev >= 90) return 90;
+          return prev + Math.random() * 10;
+        });
+      }, 300);
+      
       const token = await getAuthToken();
 
       if (!token) {
         console.error("❌ No authentication token available");
+        clearInterval(progressInterval);
+        setIsLoadingEditVideo(false);
         return;
       }
 
@@ -177,16 +194,22 @@ const Project = ({ }) => {
 
         // console.log("✅ VideoData set, navigating to /edit-video...");
 
+        // Complete progress
+        setLoadingProgress(100);
+        
         // Navigate to edit page with a slight delay to ensure state updates
         setTimeout(() => {
+          setIsLoadingEditVideo(false);
           router.push("/edit-video");
-        }, 100);
+        }, 500);
       } else {
         console.error("❌ Transcription failed:", transcribeResponse.data);
+        setIsLoadingEditVideo(false);
       }
     } catch (error) {
       console.error("❌ Error processing video:", error);
       console.error("Error details:", error.response?.data || error.message);
+      setIsLoadingEditVideo(false);
     }
   }, [router, setGlobalVideoData, user]);
 
@@ -655,6 +678,9 @@ const Project = ({ }) => {
 
   return (
     <>
+      {isLoadingEditVideo && (
+        <Loader isCounting={true} count={loadingProgress} />
+      )}
       {showcommingsoonPopup && (
         <div ref={popupRef}>
           <ComingSoonPopup
