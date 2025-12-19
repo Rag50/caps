@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Editor from "./editor";
 
 // Test mode flag - set to true to use test data without uploading
-const USE_TEST_DATA = true;
+const USE_TEST_DATA = false;
 
 const TEST_VIDEO_DATA = {
   inputFile: "/remotion-assets/test.mp4", // Your test video in public folder
@@ -61,9 +61,12 @@ export default function Edit() {
   const { videoData } = useAppContext();
   const router = useRouter();
 
+  console.log("🎬 Edit.jsx - Received videoData from context:", videoData);
+
   // If no videoData and not in test mode, redirect to /workspace/projects
   useEffect(() => {
     if (!videoData && !USE_TEST_DATA) {
+      console.log("⚠️ No videoData found, redirecting to /workspace/projects");
       router.push("/workspace/projects");
     }
   }, [videoData, router]);
@@ -71,8 +74,20 @@ export default function Edit() {
   // Use test data if enabled, otherwise use actual videoData
   const dataToUse = USE_TEST_DATA ? TEST_VIDEO_DATA : videoData;
 
+  console.log("📦 Data being passed to Editor:", {
+    inputVideo: dataToUse?.inputFile,
+    videourl: dataToUse?.inputFileExport,
+    textPosition: dataToUse?.textPosition,
+    hasSrt: !!dataToUse?.srt,
+    hasRaw: !!dataToUse?.raw,
+    projectId: dataToUse?.projectId
+  });
+
   // If no data available, return nothing
-  if (!dataToUse) return null;
+  if (!dataToUse) {
+    console.log("❌ No data available for Editor");
+    return null;
+  }
 
   // Render the editor with data
   return (
