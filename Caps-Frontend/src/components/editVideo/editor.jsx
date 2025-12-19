@@ -2,6 +2,7 @@
 import Link from "next/link";
 import React, { useContext, useEffect, useState, useRef } from "react";
 import ReactDOM from "react-dom";
+import { motion } from "framer-motion";
 import videoIcon from "../../assets/video/video-icon.png";
 import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
@@ -1423,9 +1424,51 @@ const Editor = ({
 
           {/* videoPreivw */}
 
-          <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3">
+          <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-3 md:overflow-visible overflow-visible">
 
-            <div className="flex md:min-h-[600px] min-h-[450px] items-center justify-center gap-6">
+            {/* Instagram-style scrim overlay - only visible on mobile when sheet is open */}
+            {isBottomSheetOpen && (
+              <motion.div
+                className="fixed inset-0 z-30 bg-black md:hidden pointer-events-none"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.3 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              />
+            )}
+
+            <motion.div 
+              className="flex md:min-h-[600px] items-center justify-center gap-6 md:hidden relative z-40"
+              animate={{
+                scale: isBottomSheetOpen ? 0.88 : 1,
+                y: isBottomSheetOpen ? -30 : 0,
+              }}
+              transition={{
+                type: "spring",
+                damping: 28,
+                stiffness: 280,
+                mass: 0.9,
+              }}
+              style={{
+                transformOrigin: "center center",
+                minHeight: '500px',
+                paddingBottom: isBottomSheetOpen ? '50px' : '0px',
+              }}
+            >
+              <motion.div
+                className="w-full h-full flex flex-col"
+                animate={{
+                  borderRadius: isBottomSheetOpen ? "20px" : "0px",
+                  filter: isBottomSheetOpen ? "brightness(0.85)" : "brightness(1)",
+                }}
+                transition={{
+                  duration: 0.3,
+                  ease: "easeOut",
+                }}
+                style={{
+                  overflow: isBottomSheetOpen ? "hidden" : "visible",
+                }}
+              >
               <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-[450px] md:gap-4">
                 <div className="items-center  justify-center hidden md:flex">
                   <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
@@ -1492,6 +1535,78 @@ const Editor = ({
                   </div>
                 </div>
               </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Desktop view without animations */}
+            <div className="hidden md:flex md:min-h-[600px] min-h-[450px] items-center justify-center gap-6">
+              <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-[450px] md:gap-4">
+                <div className="items-center  justify-center hidden md:flex">
+                  <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
+                    {["9:16", "1:1", "16:9"].map((resolution) => (
+                      <div
+                        key={resolution}
+                        className={`p-2 rounded ${videoResolution === resolution
+                          ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                          : "bg-white dark:bg-black"
+                          }`}
+                        onClick={() => selectResolution(resolution)}
+                      >
+                        <div
+                          className={`rounded border-2 ${videoResolution === resolution
+                            ? "border-blue-500 dark:border-white"
+                            : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
+                            }`}
+                          style={{
+                            width:
+                              resolution === "1:1"
+                                ? "14px"
+                                : resolution === "9:16"
+                                  ? "14px"
+                                  : "20px",
+                            height:
+                              resolution === "1:1"
+                                ? "14px"
+                                : resolution === "9:16"
+                                  ? "20px"
+                                  : "14px",
+                          }}
+                          aria-label={`${resolution} aspect ratio`}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex flex-col  items-center justify-start gap-4 w-full min-h-[450px] md:min-h-[550px]">
+                  <div className="w-full flex mb-4 md:mb-8 items-center  justify-center flex-1 max-w-[280px] md:max-w-full mx-auto">
+                    <RemotionPreview
+                      ref={playerRef}
+                      subtitles={captions}
+                      style={selectedStyle}
+                      durationInFrames={Math.max(1, Math.round(duration * 30))}
+                      fps={30}
+                      videoSrc={inputVideo}
+                      setDuration={setDuration}
+                      isMuted={isMuted}
+                      watermarkType={ispremium ? 'premium' : 'free'}
+                    />
+                  </div>
+                  <div className="w-full  md:flex hidden">
+                    <SimpleTimeline
+                      playerRef={playerRef}
+                      durationInFrames={Math.max(1, Math.round(duration * 30))}
+                      fps={30}
+                      isMuted={isMuted}
+                      setIsMuted={setIsMuted}
+                      videoResolution={videoResolution}
+                      setVideoResolution={setVideoResolution}
+                      isDropdownOpen={isDropdownOpen}
+                      setIsDropdownOpen={setIsDropdownOpen}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
 
               {/* <div className="flex flex-col justify-center gap-4">
                 <StyleSliders
@@ -1509,7 +1624,6 @@ const Editor = ({
                 </div>
               </div> */}
               {/* Removed old timeline - now using Timeline component below video */}
-            </div>
 
             {/* controls */}
             <div className="relative h-full bg-[#ffffff] dark:bg-black md:pt-5 pt-0 md:px-2 px-0">
