@@ -191,7 +191,7 @@ const Editor = ({
 
   // Using style presets from remotion/stylePresets.tsx
   const stylePresetNames = [
-    'buzz', 'ice', 'shine', 'glow', 'buzzy', 'drag', 'across', 'blast', 'frost', 'good', 'cyber', 'beast', 'dhurandar'
+    'buzz', 'ice', 'shine','beast', 'glow','blast', 'frost', 'dhurandar' ,'good', 'drag', 'across',   'cyber'
   ];
 
   const captionColors = useAppStore((state) => state.captionColors);
@@ -519,16 +519,16 @@ const Editor = ({
           1: "buzz",      // index 0
           2: "ice",       // index 1
           3: "shine",     // index 2
-          4: "glow",      // index 3
-          5: "buzzy",     // index 4
-          6: "drag",      // index 5
-          7: "across",    // index 6
-          8: "blast",     // index 7
-          9: "frost",     // index 8
-          10: "good",     // index 9
-          11: "cyber",    // index 10
-          12: "beast",    // index 11
-          13: "dhurandar" // index 12
+          4: "beast",      // index 3
+          5: "glow",     // index 4
+          6: "blast",      // index 5
+          7: "frost",    // index 6
+          8: "dhurandar",     // index 7
+          9: "good",     // index 8
+          10: "drag",     // index 9
+          11: "across",    // index 10
+          12: "cyber",    // index 11
+          // 13: "dhurandar" // index 12
         };
 
         // styletempno is stored as a 1-based tempNo (set in handleFontClick)
@@ -654,7 +654,7 @@ const Editor = ({
         setRenderingProjectId(projectId);
 
         // Navigate to workspace immediately
-        router.push("/workspace/projects");
+        // router.push("/workspace/projects");
       } catch (error) {
         console.error("Error customizing subtitles: ", error);
         setShowWelcome(false);
