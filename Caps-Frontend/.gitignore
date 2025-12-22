@@ -20,3 +20,4 @@ transcription.jsx
 transcriptionData.jsx
 src/components/editVideo/transcription.jsx
 src/components/editVideo/transcriptionData.jsx
+src/components/editVideo/edit.jsx

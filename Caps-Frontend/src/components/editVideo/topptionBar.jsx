@@ -33,17 +33,17 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
       // this one is ACTIVE
       comingSoon: false,
     },
-    {
-      key: "sfx",
-      title: "Add Sound Effects",
-      description: "Sync with sound effects",
-      iconSrc:
-        theme === "dark"
-          ? "https://cdn.capsai.co/music.png"
-          : "https://cdn.capsai.co/images/Frame 1707480803 (1).png",
-      // this one stays "coming soon"
-      comingSoon: true,
-    },
+    // {
+    //   key: "sfx",
+    //   title: "Add Sound Effects",
+    //   description: "Sync with sound effects",
+    //   iconSrc:
+    //     theme === "dark"
+    //       ? "https://cdn.capsai.co/music.png"
+    //       : "https://cdn.capsai.co/images/Frame 1707480803 (1).png",
+    //   // this one stays "coming soon"
+    //   comingSoon: true,
+    // },
   ];
 
   return ReactDOM.createPortal(
@@ -60,7 +60,7 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
             ? "Coming soon"
             : Aiemoji && isEmoji
             ? "Applied"
-            : "Add Emoji";
+            : "Apply";
 
           return (
             <div
@@ -87,7 +87,7 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
 
               <button
                 disabled={disabled}
-                className={`p-1 text-[13px] border rounded-md text-center items-center justify-center w-[100px] h-[30px]
+                className={`p-1 text-[13px] border border-black text-blue-500 rounded-md font-semibold text-center items-center justify-center w-[80px] h-[30px]
                   ${
                     item.comingSoon
                       ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
@@ -164,8 +164,8 @@ const TopOptionsBar = ({
       <Image
         src={
           theme === "dark"
-            ? "https://cdn.capsai.co/pen.png"
-            : "https://cdn.capsai.co/images/frame.png"
+            ? "https://cdn.capsai.co/emoji.png"
+            : "https://cdn.capsai.co/images/Frame 1707480803.png"
         }
         className="w-[36px] h-[36px] md:w-[44px] md:h-[44px] cursor-pointer"
         width={44}
