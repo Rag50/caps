@@ -1425,10 +1425,10 @@ const Editor = ({
 
           {/* videoPreivw */}
 
-          <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[0px] md:gap-3 gap-0">
+          <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[70px] md:gap-3 gap-0">
 
-            <div className="flex md:min-h-[600px] min-h-[450px] items-center justify-center gap-6">
-              <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-[450px] md:gap-4">
+            <div className="flex md:min-h-[600px] h-[calc(100vh-200px)] md:h-auto items-center justify-center gap-6">
+              <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-full md:gap-4">
                 <div className="items-center justify-center hidden md:flex">
                   <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
                     {["9:16", "1:1", "16:9"].map((resolution) => (
@@ -1465,8 +1465,8 @@ const Editor = ({
                     ))}
                   </div>
                 </div>
-                <div className="flex flex-col items-center justify-start gap-2 w-full min-h-[400px] md:min-h-[550px]">
-                  <div className="w-full flex mb-4 md:mb-2 items-center justify-center flex-1 max-w-[280px] md:max-w-full mx-auto">
+                <div className="flex flex-col items-center w-full h-full md:h-auto md:min-h-[550px]">
+                  <div className="w-full flex items-center justify-center flex-1 md:flex-1 max-w-[280px] md:max-w-full mx-auto mb-2 md:mb-4">
                     <RemotionPreview
                       // className="border-4 border-red-500"
                       ref={playerRef}
@@ -1493,6 +1493,19 @@ const Editor = ({
                       setIsDropdownOpen={setIsDropdownOpen}
                     />
                   </div>
+                  <div className="w-full h-[80px] md:hidden flex items-center justify-center bg-white dark:bg-black px-2 pb-2 mt-4">
+                    <SimpleTimeline
+                      playerRef={playerRef}
+                      durationInFrames={Math.max(1, Math.round(duration * 30))}
+                      fps={30}
+                      isMuted={isMuted}
+                      setIsMuted={setIsMuted}
+                      videoResolution={videoResolution}
+                      setVideoResolution={setVideoResolution}
+                      isDropdownOpen={isDropdownOpen}
+                      setIsDropdownOpen={setIsDropdownOpen}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -1500,22 +1513,8 @@ const Editor = ({
 
 
             {/* controls */}
-            <div className="relative h-full bg-[#ffffff] dark:bg-black md:pt-5 pt-0 md:px-2 px-0 -mt-8 md:mt-0">
+            <div className="relative h-full bg-[#ffffff] dark:bg-black md:pt-5 pt-0 md:px-2 px-0 hidden md:block">
               <div className="relative flex items-center justify-between gap-5 md:p -mt-6-2 p-0 md:justify-around">
-                {/* SimpleTimeline - Playback Controls - Mobile: 100% width */}
-                <div className="w-full md:hidden">
-                  <SimpleTimeline
-                    playerRef={playerRef}
-                    durationInFrames={Math.max(1, Math.round(duration * 30))}
-                    fps={30}
-                    isMuted={isMuted}
-                    setIsMuted={setIsMuted}
-                    videoResolution={videoResolution}
-                    setVideoResolution={setVideoResolution}
-                    isDropdownOpen={isDropdownOpen}
-                    setIsDropdownOpen={setIsDropdownOpen}
-                  />
-                </div>
 
                 {/* OLD Playback Controls - COMMENTED OUT */}
                 {/* <div className="flex items-center justify-around gap-2 ml-0 md:ml-10">
@@ -1592,7 +1591,7 @@ const Editor = ({
                   )}
                 </div> */}
               </div>
-              <div className="mt-[30px] pb-[200px] md:pb-[0px] w-full">
+              {/* <div className="mt-[30px] pb-[200px] md:pb-[0px] w-full">
                 <div className="w-full bg-white dark:bg-[#1D1C20] rounded-lg overflow-hidden">
                   {/* Timeline moved up to player controls area */}
                   {/* <SimpleTimeline
@@ -1617,13 +1616,13 @@ const Editor = ({
                     />
                   </FrameProvider> */}
                 </div>
-                {!isMobile && <ThumbSlide />}
-              </div>
+                {/* {!isMobile && <ThumbSlide />} 
+              </div> */}
             </div>
           </div>
         </div>
       </div>
-    </div>
+    // </div>
   );
 };
 
