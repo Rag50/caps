@@ -1315,7 +1315,7 @@ const Editor = ({
             </div>
           ) : null}
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col md:w-[700px] w-full h-[calc(100vh-80px)] border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-t-xl ">
+          <div className="hidden md:flex flex-col md:w-[600px] w-full h-[calc(100vh-80px)] border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-t-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
