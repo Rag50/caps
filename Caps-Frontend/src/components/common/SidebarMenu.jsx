@@ -94,13 +94,14 @@ const SidebarMenu = ({
             </div>
             <Link
               href="/"
-              className="flex items-center gap-1 cursor-pointer"
+              className="flex items-center gap-1 cursor-pointer flex-shrink-0"
               onClick={handleLogout}
             >
-              <p className="font-medium text-stone-700 dark:text-white">Logout</p>
+              <p className="font-medium text-stone-700 dark:text-white whitespace-nowrap">Logout</p>
               <Image
                 src={logoutArrow}
                 alt="Logout"
+                className="flex-shrink-0"
                 style={{ filter: isDarkTheme ? 'invert(1)' : '' }}
               />
             </Link>

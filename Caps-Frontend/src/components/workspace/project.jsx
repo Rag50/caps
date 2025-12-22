@@ -84,12 +84,12 @@ const Project = ({ }) => {
 
   const hadleEditvideo = useCallback(async (videoId) => {
     // console.log("🎬 handleEditVideo called with videoId:", videoId);
-    
+
     try {
       // Show loader and start progress
       setIsLoadingEditVideo(true);
       setLoadingProgress(0);
-      
+
       // Simulate progress increase
       const progressInterval = setInterval(() => {
         setLoadingProgress(prev => {
@@ -97,7 +97,7 @@ const Project = ({ }) => {
           return prev + Math.random() * 10;
         });
       }, 300);
-      
+
       const token = await getAuthToken();
 
       if (!token) {
@@ -124,7 +124,7 @@ const Project = ({ }) => {
       );
 
       // console.log("✅ API Response received:", transcribeResponse.data);
-      
+
       if (transcribeResponse.data && transcribeResponse.data.success) {
         const payload = transcribeResponse.data.data ?? transcribeResponse.data;
 
@@ -196,7 +196,7 @@ const Project = ({ }) => {
 
         // Complete progress
         setLoadingProgress(100);
-        
+
         // Navigate to edit page with a slight delay to ensure state updates
         setTimeout(() => {
           setIsLoadingEditVideo(false);
@@ -275,7 +275,7 @@ const Project = ({ }) => {
 
         if (!response.ok) {
           throw new Error(`Failed to delete project: ${response.status}`);
-        } 
+        }
 
         // Update local state
         setVideos((prevVideos) =>
@@ -678,83 +678,85 @@ const Project = ({ }) => {
 
   return (
     <>
-      {isLoadingEditVideo && (
-        <Loader isCounting={true} count={loadingProgress} />
-      )}
-      {showcommingsoonPopup && (
-        <div ref={popupRef}>
-          <ComingSoonPopup
-            showcommingsoonPopup={showcommingsoonPopup}
-            setShowcommingsoonPopup={setShowcommingsoonPopup}
-          />
-        </div>
-      )}
-      {showGeneratePopup && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="fixed inset-0 bg-black bg-opacity-50"></div>
-          <div ref={generatePopupRef} className="relative z-50">
-            <GeneratePopup onClose={() => setShowGeneratePopup(false)} />
+      <div className="w-full h-full relative">
+        {isLoadingEditVideo && (
+          <Loader isCounting={true} count={loadingProgress} />
+        )}
+        {showcommingsoonPopup && (
+          <div ref={popupRef}>
+            <ComingSoonPopup
+              showcommingsoonPopup={showcommingsoonPopup}
+              setShowcommingsoonPopup={setShowcommingsoonPopup}
+            />
           </div>
-        </div>
-      )}
-      <div className=" flex flex-col md:items-start items-center md:justify-start w-full h-full bg-[#F7F7F7] dark:bg-black md:p-0 ">
-        <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
-          {/* {renderDragDropArea()} */}
-          {/* {renderSearchBar()} */}
-          {/* {rendermagicLink()} */}
-          <div className="p-4 mt-[10px]  w-full space-y-4">
-            <h1 className="font-bold text-[20px]">Lets...</h1>
-            <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
+        )}
+        {showGeneratePopup && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center">
+            <div className="fixed inset-0 bg-black bg-opacity-50"></div>
+            <div ref={generatePopupRef} className="relative z-50">
+              <GeneratePopup onClose={() => setShowGeneratePopup(false)} />
+            </div>
+          </div>
+        )}
+        <div className=" flex flex-col md:items-start items-center md:justify-start w-full h-full bg-[#F7F7F7] dark:bg-black md:p-0 ">
+          <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-5 mt-[16px] md:mt-0 md:px-11">
+            {/* {renderDragDropArea()} */}
+            {/* {renderSearchBar()} */}
+            {/* {rendermagicLink()} */}
+            <div className="p-4 mt-[10px]  w-full space-y-4">
+              <h1 className="font-bold text-[20px]">Lets...</h1>
+              <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
 
-              <Link
-                className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                href={loggedIn ? "/upload-video" : "/login"}
-              >
-                <div className="flex flex-col px-5 md:px-10">
-                  <div className="md:text-[20px] text-[16px] font-bold">
-                    Generate Subtitles
+                <Link
+                  className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                  href={loggedIn ? "/upload-video" : "/login"}
+                >
+                  <div className="flex flex-col px-5 md:px-10">
+                    <div className="md:text-[20px] text-[16px] font-bold">
+                      Generate Subtitles
+                    </div>
+                    <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
+                      Add subtitle in few seconds of time
+                    </div>
                   </div>
-                  <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
-                    Add subtitle in few seconds of time
+                  <div className="flex flex-col items-end justify-end h-full">
+                    <Image
+                      src="https://cdn.capsai.co/images/Cluster 2.png"
+                      alt="generate-subtitle"
+                      width={110}
+                      height={110}
+                      className="md:w-[110px] md:h-[110px]  w-[90px] h-[90px] object-cover rounded-tl-[16px] rounded-br-[9px]"
+                    />
                   </div>
-                </div>
-                <div className="flex flex-col items-end justify-end h-full">
-                  <Image
-                    src="https://cdn.capsai.co/images/Cluster 2.png"
-                    alt="generate-subtitle"
-                    width={110}
-                    height={110}
-                    className="md:w-[110px] md:h-[110px]  w-[90px] h-[90px] object-cover rounded-tl-[16px] rounded-br-[9px]"
-                  />
-                </div>
-              </Link>
-              <div
-                className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                onClick={() => setShowcommingsoonPopup(true)}
-              >
-                <div className="flex flex-col px-5 md:px-10">
-                  <div className="md:text-[20px] text-[16px] font-bold">
-                    Smart Clips
+                </Link>
+                <div
+                  className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+                  onClick={() => setShowcommingsoonPopup(true)}
+                >
+                  <div className="flex flex-col px-5 md:px-10">
+                    <div className="md:text-[20px] text-[16px] font-bold">
+                      Smart Clips
+                    </div>
+                    <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
+                      Extract highlights from a longer video
+                    </div>
                   </div>
-                  <div className="md:text-[16px] text-[14px] text-[#6B6B6B]">
-                    Extract highlights from a longer video
+                  <div className="flex flex-col items-end justify-end h-full">
+                    <Image
+                      src="https://cdn.capsai.co/images/cluster2.png"
+                      alt="generate-subtitle"
+                      width={110}
+                      height={110}
+                      className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
+                    />
                   </div>
-                </div>
-                <div className="flex flex-col items-end justify-end h-full">
-                  <Image
-                    src="https://cdn.capsai.co/images/cluster2.png"
-                    alt="generate-subtitle"
-                    width={110}
-                    height={110}
-                    className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
-                  />
                 </div>
               </div>
+              {!hideBar && renderVideoGrid()}
             </div>
-            {!hideBar && renderVideoGrid()}
           </div>
-        </div>
 
+        </div>
       </div>
     </>
   );
