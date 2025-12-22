@@ -1,12 +1,121 @@
 import React, { useRef, useState, useEffect } from 'react';
+import Image from 'next/image';
 import { useCurrentPlayerFrame } from '../../hooks/useCurrentPlayerFrame';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { useTheme } from '../../context/ThemeContext';
+import ReactDOM from 'react-dom';
+import { isMobile } from 'react-device-detect';
 
-const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted, videoResolution, setVideoResolution, isDropdownOpen, setIsDropdownOpen }) => {
+const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
+  const { theme } = useTheme();
+
+  const popupStyle = {
+    position: "fixed",
+    bottom: isMobile ? "220px" : "auto",
+    top: isMobile ? "auto" : `${position.top}px`,
+    left: "50%",
+    transform: "translateX(-50%)",
+    zIndex: 9999,
+    backgroundColor: theme === "dark" ? "#272629" : "#ffffff",
+    boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
+    padding: "12px",
+    borderRadius: "10px",
+    width: "auto",
+    minWidth: "280px",
+  };
+
+  const options = [
+    {
+      key: "emoji",
+      title: "Add Auto Emojis",
+      description: "Add playful emojis",
+      iconSrc:
+        theme === "dark"
+          ? "https://cdn.capsai.co/emoji.png"
+          : "https://cdn.capsai.co/images/Frame 1707480803.png",
+      comingSoon: false,
+    },
+  ];
+
+  return ReactDOM.createPortal(
+    <div style={popupStyle}>
+      <div className="flex flex-col gap-3 dark:bg-[#272629]">
+        <div className="text-sm font-bold">
+          How can AI make your subtitles better?
+        </div>
+
+        {options.map((item) => {
+          const isEmoji = item.key === "emoji";
+          const disabled = item.comingSoon || (isEmoji && Aiemoji);
+          const ctaLabel = item.comingSoon
+            ? "Coming soon"
+            : Aiemoji && isEmoji
+            ? "Applied"
+            : "Apply";
+
+          return (
+            <div
+              key={item.key}
+              className="flex items-center justify-between gap-2"
+            >
+              <div className="flex items-center gap-2">
+                <Image
+                  src={item.iconSrc}
+                  className="w-[36px] h-[36px]"
+                  width={36}
+                  height={30}
+                  alt="Union Icon"
+                />
+                <div className="flex flex-col">
+                  <div className="font-bold text-[13px] text-[#000000] dark:text-white">
+                    {item.title}
+                  </div>
+                  <div className="font-normal text-[#B0B0B0] text-[12px] overflow-hidden dark:text-[#6C6C6D]">
+                    {item.description}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                disabled={disabled}
+                className={`p-1 text-[13px] border border-black text-blue-500 rounded-md font-semibold text-center items-center justify-center w-[80px] h-[30px]
+                  ${
+                    item.comingSoon
+                      ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
+                      : "bg-[#ffffff] text-black border-[#F0F0F0] dark:bg-black dark:text-white dark:border-none hover:bg-[#F5F5F5]"
+                  }
+                  ${Aiemoji && isEmoji ? "opacity-70 cursor-default" : ""}
+                `}
+                onClick={
+                  item.comingSoon
+                    ? undefined
+                    : () => {
+                        if (!Aiemoji && AIEmojiHadler) {
+                          AIEmojiHadler();
+                          onClose && onClose();
+                        }
+                      }
+                }
+              >
+                {ctaLabel}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </div>,
+    document.body
+  );
+};
+
+const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted, videoResolution, setVideoResolution, isDropdownOpen, setIsDropdownOpen, AIEmojiHadler, Aiemoji }) => {
     const frame = useCurrentPlayerFrame(playerRef);
     const progressBarRef = useRef(null);
     const [isDragging, setIsDragging] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
+    const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
+    const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
+    const { theme } = useTheme();
 
     const resolutions = ["9:16", "1:1", "16:9"];
 
@@ -90,6 +199,15 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
         const m = Math.floor(seconds / 60);
         const s = Math.floor(seconds % 60);
         return `${m}:${s.toString().padStart(2, '0')}`;
+    };
+
+    const toggleEmojiPicker = (event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        setPickerPosition({
+            top: rect.top - 150, // Position above the icon using viewport coordinates
+            left: rect.left, // Align with the icon
+        });
+        setShowAIeditorPicker((prev) => !prev);
     };
 
     return (
@@ -187,13 +305,19 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
                     <span className="text-lg font-bold text-gray-600 dark:text-gray-400">{formatTime(durationInFrames)}</span>
                 </div>
                 
-                {/* Volume Control on right end */}
-                <button 
-                    onClick={() => setIsMuted(!isMuted)}
-                    className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
-                >
-                    {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-                </button>
+                {/* AI Editor Icon on right end */}
+                 <Image
+                        src={
+                          theme === "dark"
+                             ? "https://cdn.capsai.co/emoji.png"
+                             : "https://cdn.capsai.co/images/Frame 1707480803.png"
+                        }
+                        className="w-[36px] h-[36px] md:w-[44px] md:h-[44px] cursor-pointer"
+                        width={44}
+                        height={44}
+                        alt="ai editor"
+                        onClick={toggleEmojiPicker}
+                  />
             </div>
             <div
                 ref={progressBarRef}
@@ -215,6 +339,15 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
                     style={{ left: `${progress}%` }}
                 />
             </div>
+
+            {showAIeditorPicker && (
+                <AIeditorPopUp
+                    position={pickerPosition}
+                    onClose={() => setShowAIeditorPicker(false)}
+                    AIEmojiHadler={AIEmojiHadler}
+                    Aiemoji={Aiemoji}
+                />
+            )}
         </div>
     );
 };

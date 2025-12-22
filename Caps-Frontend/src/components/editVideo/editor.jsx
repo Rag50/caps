@@ -1491,6 +1491,8 @@ const Editor = ({
                       setVideoResolution={setVideoResolution}
                       isDropdownOpen={isDropdownOpen}
                       setIsDropdownOpen={setIsDropdownOpen}
+                      AIEmojiHadler={AIEmojiHadler}
+                      Aiemoji={Aiemoji}
                     />
                   </div>
                   <div className="w-full h-[80px] md:hidden flex items-center justify-center bg-white dark:bg-black px-2 pb-2 mt-4">
@@ -1504,6 +1506,8 @@ const Editor = ({
                       setVideoResolution={setVideoResolution}
                       isDropdownOpen={isDropdownOpen}
                       setIsDropdownOpen={setIsDropdownOpen}
+                      AIEmojiHadler={AIEmojiHadler}
+                      Aiemoji={Aiemoji}
                     />
                   </div>
                 </div>
@@ -1528,7 +1532,7 @@ const Editor = ({
                         setIsPlaying(false);
                       } else {
                         playerRef.current.play();
-                        setIsPlaying(true);
+                        setIsPlaying(true); 
                       }
                     }}
                     className="p-2 rounded-full cursor-pointer bg-white/10 hover:bg-white/20 focus:outline-none dark:bg-black"
