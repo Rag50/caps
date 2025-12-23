@@ -160,6 +160,9 @@ const Editor = ({
   // console.log("Base URL is : ", baseUrl);
 
   const [captions, setCaptions] = useState(raw || []);
+  const [rawCaptions, setRawCaptions] = useState(null); // Store original captions without emojis
+  const [hasEmojis, setHasEmojis] = useState(false); // Track if emojis are currently applied
+  const [captionVersion, setCaptionVersion] = useState(0); // Force re-render on caption toggle
   const [currentCaption, setCurrentCaption] = useState(0);
   const containerRef = useRef(null);
   const router = useRouter();
@@ -970,6 +973,10 @@ const Editor = ({
     try {
       setAiemoji(true);
 
+      // Always save current captions before applying emojis
+      // This ensures we can properly toggle even after multiple applications
+      setRawCaptions(JSON.parse(JSON.stringify(captions))); // Deep copy
+
       const captionsToSend = captions;
 
       const token = await auth.currentUser?.getIdToken?.();
@@ -986,11 +993,40 @@ const Editor = ({
 
       const updatedtranscriptions = response.data?.transcriptions || [];
       setCaptions(updatedtranscriptions);
+      setHasEmojis(true); // Mark that emojis are now applied
+      toast.success("AI Emojis added successfully!");
     } catch (err) {
       console.error("AI Emoji sync failed:", err);
       toast.error("Failed to apply AI Emojis. Please try again.");
     } finally {
       setAiemoji(false);
+    }
+  };
+
+  // Toggle between raw captions and emoji captions
+  const toggleEmojis = () => {
+    if (hasEmojis && rawCaptions) {
+      // Switch to raw captions (remove emojis)
+      const temp = JSON.parse(JSON.stringify(captions)); // Save current emoji version
+      const rawCopy = JSON.parse(JSON.stringify(rawCaptions)); // Deep copy to force re-render
+      setCaptions(rawCopy);
+      setRawCaptions(temp); // Store emoji version in rawCaptions
+      setHasEmojis(false);
+      setCurrentCaption(0); // Reset current caption to trigger update
+      setCaptionVersion(prev => prev + 1); // Force re-render
+      toast.success("Emojis removed");
+    } else if (!hasEmojis && rawCaptions) {
+      // Switch back to emoji captions
+      const temp = JSON.parse(JSON.stringify(captions)); // Save current raw version
+      const emojiCopy = JSON.parse(JSON.stringify(rawCaptions)); // Deep copy to force re-render
+      setCaptions(emojiCopy);
+      setRawCaptions(temp); // Store raw version back
+      setHasEmojis(true);
+      setCurrentCaption(0); // Reset current caption to trigger update
+      setCaptionVersion(prev => prev + 1); // Force re-render
+      toast.success("Emojis restored");
+    } else {
+      toast.error("No emoji version available. Please add emojis first.");
     }
   };
   return (
@@ -1151,7 +1187,7 @@ const Editor = ({
 
       {/* editor */}
 
-      <div className=" bg-[#F7F7F7] flex flex-col dark:bg-[#27272A] max-h-screen max-w-[1470px] mx-auto">
+      <div className=" bg-[#F7F7F7] flex flex-col dark:bg-[#27272A] min-h-screen max-w-[1470px] mx-auto">
         {/* navbar */}
 
         <div className="items-center justify-between hidden p-3 bg-white border-b dark:bg-black md:flex">
@@ -1315,7 +1351,7 @@ const Editor = ({
             </div>
           ) : null}
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col md:w-[600px] w-full h-[calc(100vh-80px)] border-r border-border px-8 pt-8 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-t-xl ">
+          <div className="hidden md:flex flex-col md:w-[600px] w-full h-[calc(100vh-80px)] border-r border-border px-4 pt-4 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-t-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -1323,6 +1359,8 @@ const Editor = ({
               isBottomSheetOpen={isBottomSheetOpen}
               AIEmojiHadler={AIEmojiHadler}
               Aiemoji={Aiemoji}
+              toggleEmojis={toggleEmojis}
+              hasEmojis={hasEmojis}
             />
             {Aiemoji ? (
               <div className="flex items-center justify-center h-full">
@@ -1331,6 +1369,7 @@ const Editor = ({
             ) : (
               <>
                 <CaptionContent
+                  key={`caption-content-desktop-${captionVersion}`}
                   videoOptionSession={videoOptionSession}
                   handleFontClick={handleFontClick}
                   handleClickd={handleClickd}
@@ -1347,6 +1386,7 @@ const Editor = ({
                   setYPosition={setYPosition}
                   fontSize={Fontsize}
                   setFontSize={setFontsize}
+                  captionVersion={captionVersion}
                 />
               </>
             )}
@@ -1364,6 +1404,8 @@ const Editor = ({
                 handleOptionClick={handleOptionClick}
                 isBottomSheetOpen={isBottomSheetOpen}
                 AIEmojiHadler={AIEmojiHadler}
+                toggleEmojis={toggleEmojis}
+                hasEmojis={hasEmojis}
               />
               {Aiemoji ? (
                 <div className="flex items-center justify-center h-full">
@@ -1372,6 +1414,7 @@ const Editor = ({
               ) : (
                 <>
                   <CaptionContent
+                    key={`caption-content-mobile-${captionVersion}`}
                     videoOptionSession={videoOptionSession}
                     handleFontClick={handleFontClick}
                     handleClickd={handleClickd}
@@ -1388,6 +1431,7 @@ const Editor = ({
                     setYPosition={setYPosition}
                     fontSize={Fontsize}
                     setFontSize={setFontsize}
+                    captionVersion={captionVersion}
                   />
                 </>
               )}
@@ -1396,11 +1440,11 @@ const Editor = ({
 
           {/* bottom app bar */}
           <div
-            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 ${isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
+            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 bg-white dark:bg-black ${isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
               }`}
           >
             <div className="py-2 bg-white h-17 dark:bg-black">
-              <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9] dark:bg-black"></div>
+              <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9] dark:bg-[#1D1C20] dark:border-[#1D1C20]"></div>
               <div className="flex items-center justify-between px-6 py-2 rounded-full">
                 {addOptions.map((option, index) => (
                   <React.Fragment key={index}>
@@ -1415,7 +1459,7 @@ const Editor = ({
                       {option}
                     </div>
                     {index === 0 && (
-                      <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9] "></div>
+                      <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9] dark:border-[#1D1C20] dark:bg-[#1D1C20]"></div>
                     )}
                   </React.Fragment>
                 ))}
@@ -1425,7 +1469,7 @@ const Editor = ({
 
           {/* videoPreivw */}
 
-          <div className="md:w-[800px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[70px] md:gap-3 gap-0">
+          <div className="md:w-[900px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[70px] md:gap-3 gap-0">
 
             <div className="flex md:min-h-[600px] h-[calc(100vh-200px)] md:h-auto items-center justify-center gap-6">
               <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-full md:gap-4">
@@ -1465,9 +1509,10 @@ const Editor = ({
                     ))}
                   </div>
                 </div>
-                <div className="flex flex-col items-center w-full h-full md:h-auto md:min-h-[550px]">
-                  <div className="w-full flex items-center justify-center flex-1 md:flex-1 max-w-[280px] md:max-w-full mx-auto mb-2 md:mb-4">
+                <div className="flex flex-col items-center w-full h-full md:h-auto md:min-h-[550px] md:gap-0">
+                  <div className="w-full flex items-center justify-center flex-1 md:flex-1 max-w-[280px] md:max-w-full mx-auto mb-2 md:mb-0">
                     <RemotionPreview
+                      key={`remotion-${captionVersion}`}
                       // className="border-4 border-red-500"
                       ref={playerRef}
                       subtitles={captions}
@@ -1493,9 +1538,11 @@ const Editor = ({
                       setIsDropdownOpen={setIsDropdownOpen}
                       AIEmojiHadler={AIEmojiHadler}
                       Aiemoji={Aiemoji}
+                      toggleEmojis={toggleEmojis}
+                      hasEmojis={hasEmojis}
                     />
                   </div>
-                  <div className="w-full h-[80px] md:hidden flex items-center justify-center bg-white dark:bg-black px-2 pb-2 mt-4">
+                  <div className="w-full h-[80px] md:hidden flex items-center justify-center">
                     <SimpleTimeline
                       playerRef={playerRef}
                       durationInFrames={Math.max(1, Math.round(duration * 30))}
@@ -1508,6 +1555,8 @@ const Editor = ({
                       setIsDropdownOpen={setIsDropdownOpen}
                       AIEmojiHadler={AIEmojiHadler}
                       Aiemoji={Aiemoji}
+                      toggleEmojis={toggleEmojis}
+                      hasEmojis={hasEmojis}
                     />
                   </div>
                 </div>
@@ -1516,117 +1565,11 @@ const Editor = ({
 
 
 
-            {/* controls */}
-            <div className="relative h-full bg-[#ffffff] dark:bg-black md:pt-5 pt-0 md:px-2 px-0 hidden md:block">
-              <div className="relative flex items-center justify-between gap-5 md:p -mt-6-2 p-0 md:justify-around">
-
-                {/* OLD Playback Controls - COMMENTED OUT */}
-                {/* <div className="flex items-center justify-around gap-2 ml-0 md:ml-10">
-                  <div className="font-semibold">{currentTime.toFixed(1)}</div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!playerRef.current) return;
-                      if (isPlaying) {
-                        playerRef.current.pause();
-                        setIsPlaying(false);
-                      } else {
-                        playerRef.current.play();
-                        setIsPlaying(true); 
-                      }
-                    }}
-                    className="p-2 rounded-full cursor-pointer bg-white/10 hover:bg-white/20 focus:outline-none dark:bg-black"
-                  >
-                    {isPlaying ? (
-                      <FaPause className="w-4 h-4" />
-                    ) : (
-                      <FaPlay className="w-4 h-4" />
-                    )}
-                  </button>
-                  <div className="text-[#898B92]">{duration.toFixed(1)}</div>
-                </div> */}
-
-                {/* OLD Volume Control - COMMENTED OUT */}
-                {/* <div className="relative">
-                  <div
-                    className="border p-[6px] md:ml-0 ml-0 rounded-[4px] border-[#F0F0F0] bg-white cursor-pointer dark:bg-[#27272A] dark:border-none"
-                    onClick={toggleSlider}
-                  >
-                    <Image
-                      src={theme === "dark"
-                        ? "https://cdn.capsai.co/icons/volumeIcon-dark.png"
-                        : "https://cdn.capsai.co/icons/volumeIcon.svg"}
-                      className="w-[17px] h-[17px]"
-                      height={16}
-                      width={24}
-                      alt="volume icon"
-                    />
-                  </div>
-
-                  {isSliderVisible && (
-                    <div className="absolute bottom-8 -right-1 md:right-0 w-30 h-[125px] border rounded bg-white py-2 shadow-xl dark:bg-black">
-                      <Slider
-                        value={volume}
-                        onChange={handleVolumeChange}
-                        orientation="vertical"
-                        min={0}
-                        max={1}
-                        step={0.01}
-                        aria-labelledby="volume-slider"
-                        sx={{
-                          "& .MuiSlider-track": {
-                            background: theme === "dark" ? "white" : "000000",
-                            height: 8,
-                            border: "none",
-                          },
-                          "& .MuiSlider-thumb": {
-                            backgroundColor: theme === "dark" ? "white" : "000000",
-                            borderRadius: "50%",
-                            width: 8,
-                            height: 8,
-                            border: "1px solid #000000",
-                          },
-                          "& .MuiSlider-rail": {
-                            backgroundColor: theme === "dark" ? "white" : "#4A494D",
-                          },
-                        }}
-                      />
-                    </div>
-                  )}
-                </div> */}
-              </div>
-              {/* <div className="mt-[30px] pb-[200px] md:pb-[0px] w-full">
-                <div className="w-full bg-white dark:bg-[#1D1C20] rounded-lg overflow-hidden">
-                  {/* Timeline moved up to player controls area */}
-                  {/* <SimpleTimeline
-                    playerRef={playerRef}
-                    durationInFrames={Math.max(1, Math.round(duration * 30))}
-                    fps={30}
-                    isMuted={isMuted}
-                    setIsMuted={setIsMuted}
-                  /> */}
-                  {/* <FrameProvider>
-                    <Timeline
-                      captions={captions}
-                      currentTime={currentTime}
-                      duration={duration}
-                      pixelsPerSecond={60}
-                      setCurrentTime={setCurrentTime}
-                      inputVideo={inputVideo}
-                      isPlaying={isPlaying}
-                      raw={captions}
-                      transcriptions={transcriptions ?? captions}
-                      projectId={projectId}
-                    />
-                  </FrameProvider> */}
-                </div>
-                {/* {!isMobile && <ThumbSlide />} 
-              </div> */}
-            </div>
+            
           </div>
         </div>
       </div>
-    // </div>
+    </div>
   );
 };
 

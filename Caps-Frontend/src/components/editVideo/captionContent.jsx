@@ -22,6 +22,7 @@ const CaptionContent = ({
   setYPosition,
   fontSize,
   setFontSize,
+  captionVersion = 0,
 }) => {
   const frame = useCurrentPlayerFrame(playerRef);
   const fps = 30;
@@ -40,7 +41,7 @@ const CaptionContent = ({
   //   handleFontClick,
   // });
   return (
-    <div className="max-h-full  mt-5 overflow-y-auto rounded-t-xl scrollbar-hidden">
+    <div className="max-h-full mt-2 overflow-y-auto rounded-t-xl scrollbar-hidden">
       {/* SidebarControls moved to video preview area for mobile */}
       <SidebarControls
         yPosition={yPosition}
@@ -57,23 +58,28 @@ const CaptionContent = ({
           selectedStyle={selectedStyle}
         />
       ) : (
-        <div className="overflow-y-auto p-3">
+        <div className="overflow-y-auto px-2 py-2">
           {captions && captions.length > 0 ? (
-            captions.map((caption, index) => (
-              <VideoCaptionComponents
-                key={index}
-                indexValue={index}
-                setCurrentCaption={setCurrentCaption}
-                current={currentCaption}
-                item={caption}
-                updateCaptionValue={(newValue) => {
-                  handleEdit(index, newValue, "text");
-                }}
-                updateCaptionSound={updateCaptionSound}
-                currentTime={currentTime}
-                captions={captions}
-              />
-            ))
+            captions.map((caption, index) => {
+              // Include captionVersion in key to force remount on emoji toggle
+              const captionText = (caption.text || caption.value || '').toString();
+              const keyString = `${captionVersion}-${index}-${captionText.substring(0, 50)}`;
+              return (
+                <VideoCaptionComponents
+                  key={keyString}
+                  indexValue={index}
+                  setCurrentCaption={setCurrentCaption}
+                  current={currentCaption}
+                  item={caption}
+                  updateCaptionValue={(newValue) => {
+                    handleEdit(index, newValue, "text");
+                  }}
+                  updateCaptionSound={updateCaptionSound}
+                  currentTime={currentTime}
+                  captions={captions}
+                />
+              );
+            })
           ) : (
             <div className="text-sm text-gray-500">No captions available</div>
           )}

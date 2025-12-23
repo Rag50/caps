@@ -6,7 +6,7 @@ import { useTheme } from '../../context/ThemeContext';
 import ReactDOM from 'react-dom';
 import { isMobile } from 'react-device-detect';
 
-const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
+const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji, toggleEmojis, hasEmojis }) => {
   const { theme } = useTheme();
 
   const popupStyle = {
@@ -27,8 +27,8 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
   const options = [
     {
       key: "emoji",
-      title: "Add Auto Emojis",
-      description: "Add playful emojis",
+      title: hasEmojis ? "Remove Auto Emojis" : "Add Auto Emojis",
+      description: hasEmojis ? "Remove emojis from text" : "Add playful emojis",
       iconSrc:
         theme === "dark"
           ? "https://cdn.capsai.co/emoji.png"
@@ -50,7 +50,9 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
           const ctaLabel = item.comingSoon
             ? "Coming soon"
             : Aiemoji && isEmoji
-            ? "Applied"
+            ? "Loading..."
+            : hasEmojis
+            ? "Remove"
             : "Apply";
 
           return (
@@ -82,6 +84,8 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
                   ${
                     item.comingSoon
                       ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
+                      : hasEmojis
+                      ? "text-red-500 border-[#FF6B6B]  dark:bg-[#FF6B6B] dark:border-none"
                       : "bg-[#ffffff] text-black border-[#F0F0F0] dark:bg-black dark:text-white dark:border-none hover:bg-[#F5F5F5]"
                   }
                   ${Aiemoji && isEmoji ? "opacity-70 cursor-default" : ""}
@@ -90,8 +94,12 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
                   item.comingSoon
                     ? undefined
                     : () => {
-                        if (!Aiemoji && AIEmojiHadler) {
-                          AIEmojiHadler();
+                        if (!Aiemoji) {
+                          if (hasEmojis && toggleEmojis) {
+                            toggleEmojis();
+                          } else if (AIEmojiHadler) {
+                            AIEmojiHadler();
+                          }
                           onClose && onClose();
                         }
                       }
@@ -108,7 +116,7 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
   );
 };
 
-const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted, videoResolution, setVideoResolution, isDropdownOpen, setIsDropdownOpen, AIEmojiHadler, Aiemoji }) => {
+const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted, videoResolution, setVideoResolution, isDropdownOpen, setIsDropdownOpen, AIEmojiHadler, Aiemoji, toggleEmojis, hasEmojis }) => {
     const frame = useCurrentPlayerFrame(playerRef);
     const progressBarRef = useRef(null);
     const [isDragging, setIsDragging] = useState(false);
@@ -211,7 +219,7 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
     };
 
     return (
-        <div className="w-full h-auto bg-white dark:bg-black px-4 py-3 ">
+        <div className="w-full h-auto bg-white dark:bg-black px-4 py-2">
              <div className="flex justify-between items-center mb-2">
                 {/* Resolution Dropdown on left - Hidden but maintaining layout */}
                 <div className="relative invisible">
@@ -305,16 +313,24 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
                     <span className="text-lg font-bold text-gray-600 dark:text-gray-400">{formatTime(durationInFrames)}</span>
                 </div>
                 
-                {/* AI Editor Icon on right end */}
+                {/* Volume icon on right end for desktop, AI Editor for mobile */}
+                <button 
+                    onClick={() => setIsMuted(!isMuted)}
+                    className="hidden md:block p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                >
+                    {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+                </button>
+                
+                {/* AI Editor Icon on right end - mobile only */}
                  <Image
                         src={
                           theme === "dark"
                              ? "https://cdn.capsai.co/emoji.png"
                              : "https://cdn.capsai.co/images/Frame 1707480803.png"
                         }
-                        className="w-[36px] h-[36px] md:w-[44px] md:h-[44px] cursor-pointer"
-                        width={44}
-                        height={44}
+                        className="w-[36px] h-[36px] md:hidden cursor-pointer"
+                        width={36}
+                        height={36}
                         alt="ai editor"
                         onClick={toggleEmojiPicker}
                   />
@@ -346,6 +362,8 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
                     onClose={() => setShowAIeditorPicker(false)}
                     AIEmojiHadler={AIEmojiHadler}
                     Aiemoji={Aiemoji}
+                    toggleEmojis={toggleEmojis}
+                    hasEmojis={hasEmojis}
                 />
             )}
         </div>
