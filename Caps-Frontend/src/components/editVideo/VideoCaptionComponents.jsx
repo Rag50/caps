@@ -156,6 +156,13 @@ const VideoCaptionComponents = ({
   const [selectedSound, setSelectedSound] = useState(null);
   const [isHovered, setIsHovered] = useState(false);
 
+  // Sync editedValue with item prop when it changes (for emoji toggle)
+  // Force update by using the entire item object as dependency
+  useEffect(() => {
+    const newValue = item.text || item.value || "";
+    setEditedValue(newValue);
+  }, [item, item.text, item.value]);
+
   // Function to convert time format (provided earlier)
   function convertTimeFormat(time) {
     if (!time || typeof time !== 'string') return 0; // Handle undefined/invalid time values

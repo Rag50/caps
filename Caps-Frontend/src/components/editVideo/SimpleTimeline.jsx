@@ -219,7 +219,7 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
     };
 
     return (
-        <div className="w-full h-auto bg-white dark:bg-black px-4 py-3 ">
+        <div className="w-full h-auto bg-white dark:bg-black px-4 py-2">
              <div className="flex justify-between items-center mb-2">
                 {/* Resolution Dropdown on left - Hidden but maintaining layout */}
                 <div className="relative invisible">
@@ -313,16 +313,24 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
                     <span className="text-lg font-bold text-gray-600 dark:text-gray-400">{formatTime(durationInFrames)}</span>
                 </div>
                 
-                {/* AI Editor Icon on right end */}
+                {/* Volume icon on right end for desktop, AI Editor for mobile */}
+                <button 
+                    onClick={() => setIsMuted(!isMuted)}
+                    className="hidden md:block p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                >
+                    {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+                </button>
+                
+                {/* AI Editor Icon on right end - mobile only */}
                  <Image
                         src={
                           theme === "dark"
                              ? "https://cdn.capsai.co/emoji.png"
                              : "https://cdn.capsai.co/images/Frame 1707480803.png"
                         }
-                        className="w-[36px] h-[36px] md:w-[44px] md:h-[44px] cursor-pointer"
-                        width={44}
-                        height={44}
+                        className="w-[36px] h-[36px] md:hidden cursor-pointer"
+                        width={36}
+                        height={36}
                         alt="ai editor"
                         onClick={toggleEmojiPicker}
                   />
