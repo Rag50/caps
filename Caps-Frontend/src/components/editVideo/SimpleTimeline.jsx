@@ -6,7 +6,7 @@ import { useTheme } from '../../context/ThemeContext';
 import ReactDOM from 'react-dom';
 import { isMobile } from 'react-device-detect';
 
-const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
+const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji, toggleEmojis, hasEmojis }) => {
   const { theme } = useTheme();
 
   const popupStyle = {
@@ -27,8 +27,8 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
   const options = [
     {
       key: "emoji",
-      title: "Add Auto Emojis",
-      description: "Add playful emojis",
+      title: hasEmojis ? "Remove Auto Emojis" : "Add Auto Emojis",
+      description: hasEmojis ? "Remove emojis from text" : "Add playful emojis",
       iconSrc:
         theme === "dark"
           ? "https://cdn.capsai.co/emoji.png"
@@ -50,7 +50,9 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
           const ctaLabel = item.comingSoon
             ? "Coming soon"
             : Aiemoji && isEmoji
-            ? "Applied"
+            ? "Loading..."
+            : hasEmojis
+            ? "Remove"
             : "Apply";
 
           return (
@@ -82,6 +84,8 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
                   ${
                     item.comingSoon
                       ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
+                      : hasEmojis
+                      ? "text-red-500 border-[#FF6B6B]  dark:bg-[#FF6B6B] dark:border-none"
                       : "bg-[#ffffff] text-black border-[#F0F0F0] dark:bg-black dark:text-white dark:border-none hover:bg-[#F5F5F5]"
                   }
                   ${Aiemoji && isEmoji ? "opacity-70 cursor-default" : ""}
@@ -90,8 +94,12 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
                   item.comingSoon
                     ? undefined
                     : () => {
-                        if (!Aiemoji && AIEmojiHadler) {
-                          AIEmojiHadler();
+                        if (!Aiemoji) {
+                          if (hasEmojis && toggleEmojis) {
+                            toggleEmojis();
+                          } else if (AIEmojiHadler) {
+                            AIEmojiHadler();
+                          }
                           onClose && onClose();
                         }
                       }
@@ -108,7 +116,7 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
   );
 };
 
-const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted, videoResolution, setVideoResolution, isDropdownOpen, setIsDropdownOpen, AIEmojiHadler, Aiemoji }) => {
+const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted, videoResolution, setVideoResolution, isDropdownOpen, setIsDropdownOpen, AIEmojiHadler, Aiemoji, toggleEmojis, hasEmojis }) => {
     const frame = useCurrentPlayerFrame(playerRef);
     const progressBarRef = useRef(null);
     const [isDragging, setIsDragging] = useState(false);
@@ -346,6 +354,8 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
                     onClose={() => setShowAIeditorPicker(false)}
                     AIEmojiHadler={AIEmojiHadler}
                     Aiemoji={Aiemoji}
+                    toggleEmojis={toggleEmojis}
+                    hasEmojis={hasEmojis}
                 />
             )}
         </div>

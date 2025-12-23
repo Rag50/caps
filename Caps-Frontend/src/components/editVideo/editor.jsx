@@ -160,6 +160,8 @@ const Editor = ({
   // console.log("Base URL is : ", baseUrl);
 
   const [captions, setCaptions] = useState(raw || []);
+  const [rawCaptions, setRawCaptions] = useState(null); // Store original captions without emojis
+  const [hasEmojis, setHasEmojis] = useState(false); // Track if emojis are currently applied
   const [currentCaption, setCurrentCaption] = useState(0);
   const containerRef = useRef(null);
   const router = useRouter();
@@ -970,6 +972,11 @@ const Editor = ({
     try {
       setAiemoji(true);
 
+      // Save raw captions before applying emojis (only if not already saved)
+      if (!rawCaptions) {
+        setRawCaptions(JSON.parse(JSON.stringify(captions))); // Deep copy
+      }
+
       const captionsToSend = captions;
 
       const token = await auth.currentUser?.getIdToken?.();
@@ -986,11 +993,34 @@ const Editor = ({
 
       const updatedtranscriptions = response.data?.transcriptions || [];
       setCaptions(updatedtranscriptions);
+      setHasEmojis(true); // Mark that emojis are now applied
+      toast.success("AI Emojis added successfully!");
     } catch (err) {
       console.error("AI Emoji sync failed:", err);
       toast.error("Failed to apply AI Emojis. Please try again.");
     } finally {
       setAiemoji(false);
+    }
+  };
+
+  // Toggle between raw captions and emoji captions
+  const toggleEmojis = () => {
+    if (hasEmojis && rawCaptions) {
+      // Switch to raw captions (remove emojis)
+      const temp = JSON.parse(JSON.stringify(captions)); // Save current emoji version
+      setCaptions(rawCaptions);
+      setRawCaptions(temp); // Store emoji version in rawCaptions
+      setHasEmojis(false);
+      toast.success("Emojis removed");
+    } else if (!hasEmojis && rawCaptions) {
+      // Switch back to emoji captions
+      const temp = JSON.parse(JSON.stringify(captions)); // Save current raw version
+      setCaptions(rawCaptions);
+      setRawCaptions(temp); // Store raw version back
+      setHasEmojis(true);
+      toast.success("Emojis restored");
+    } else {
+      toast.error("No emoji version available. Please add emojis first.");
     }
   };
   return (
@@ -1323,6 +1353,8 @@ const Editor = ({
               isBottomSheetOpen={isBottomSheetOpen}
               AIEmojiHadler={AIEmojiHadler}
               Aiemoji={Aiemoji}
+              toggleEmojis={toggleEmojis}
+              hasEmojis={hasEmojis}
             />
             {Aiemoji ? (
               <div className="flex items-center justify-center h-full">
@@ -1364,6 +1396,8 @@ const Editor = ({
                 handleOptionClick={handleOptionClick}
                 isBottomSheetOpen={isBottomSheetOpen}
                 AIEmojiHadler={AIEmojiHadler}
+                toggleEmojis={toggleEmojis}
+                hasEmojis={hasEmojis}
               />
               {Aiemoji ? (
                 <div className="flex items-center justify-center h-full">
@@ -1493,6 +1527,8 @@ const Editor = ({
                       setIsDropdownOpen={setIsDropdownOpen}
                       AIEmojiHadler={AIEmojiHadler}
                       Aiemoji={Aiemoji}
+                      toggleEmojis={toggleEmojis}
+                      hasEmojis={hasEmojis}
                     />
                   </div>
                   <div className="w-full h-[80px] md:hidden flex items-center justify-center bg-white dark:bg-black px-2 pb-2 mt-4">
@@ -1508,6 +1544,8 @@ const Editor = ({
                       setIsDropdownOpen={setIsDropdownOpen}
                       AIEmojiHadler={AIEmojiHadler}
                       Aiemoji={Aiemoji}
+                      toggleEmojis={toggleEmojis}
+                      hasEmojis={hasEmojis}
                     />
                   </div>
                 </div>

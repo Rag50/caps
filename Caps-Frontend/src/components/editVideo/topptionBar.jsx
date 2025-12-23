@@ -4,7 +4,7 @@ import { useTheme } from "../../context/ThemeContext";
 import ReactDOM from "react-dom";
 import { isMobile } from "react-device-detect";
 
-const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
+const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji, toggleEmojis, hasEmojis }) => {
   const { theme } = useTheme();
 
   const popupStyle = {
@@ -24,8 +24,8 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
   const options = [
     {
       key: "emoji",
-      title: "Add Auto Emojis",
-      description: "Add playful emojis",
+      title: hasEmojis ? "Remove Auto Emojis" : "Add Auto Emojis",
+      description: hasEmojis ? "Remove emojis from text" : "Add playful emojis",
       iconSrc:
         theme === "dark"
           ? "https://cdn.capsai.co/emoji.png"
@@ -56,11 +56,19 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
         {options.map((item) => {
           const isEmoji = item.key === "emoji";
           const disabled = item.comingSoon || (isEmoji && Aiemoji);
+          
+          // Debug logging
+          // console.log('TopOptionsBar AIeditorPopUp - hasEmojis:', hasEmojis, 'Aiemoji:', Aiemoji, 'isEmoji:', isEmoji);
+          
           const ctaLabel = item.comingSoon
             ? "Coming soon"
             : Aiemoji && isEmoji
-            ? "Applied"
+            ? "Loading..."
+            : hasEmojis
+            ? "Remove"
             : "Apply";
+          
+          // console.log('TopOptionsBar AIeditorPopUp - ctaLabel:', ctaLabel);
 
           return (
             <div
@@ -91,6 +99,8 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
                   ${
                     item.comingSoon
                       ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
+                      : hasEmojis
+                      ? "text-red-500 border-[#FF6B6B]  dark:bg-[#FF6B6B] dark:border-none"
                       : "bg-[#ffffff] text-black border-[#F0F0F0] dark:bg-black dark:text-white dark:border-none hover:bg-[#F5F5F5]"
                   }
                   ${Aiemoji && isEmoji ? "opacity-70 cursor-default" : ""}
@@ -99,8 +109,12 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji }) => {
                   item.comingSoon
                     ? undefined
                     : () => {
-                        if (!Aiemoji && AIEmojiHadler) {
-                          AIEmojiHadler();
+                        if (!Aiemoji) {
+                          if (hasEmojis && toggleEmojis) {
+                            toggleEmojis();
+                          } else if (AIEmojiHadler) {
+                            AIEmojiHadler();
+                          }
                           onClose && onClose();
                         }
                       }
@@ -124,6 +138,8 @@ const TopOptionsBar = ({
   isBottomSheetOpen,
   AIEmojiHadler,
   Aiemoji,
+  toggleEmojis,
+  hasEmojis,
 }) => {
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
   const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
@@ -180,6 +196,8 @@ const TopOptionsBar = ({
           onClose={() => setShowAIeditorPicker(false)}
           Aiemoji={Aiemoji}
           AIEmojiHadler={AIEmojiHadler}
+          toggleEmojis={toggleEmojis}
+          hasEmojis={hasEmojis}
         />
       )}
     </div>
