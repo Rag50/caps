@@ -8,7 +8,7 @@ export type SubtitleStyle = {
   fontFamily: string;
   fontSize: number;
   fontWeight?: number | string;
-  letterSpacing?: string;
+  letterSpacing?: string | null;
   textTransform?: "uppercase" | "capitalize" | "none";
 
   primaryColor?: string;
@@ -16,51 +16,68 @@ export type SubtitleStyle = {
   gradient?: {
     colors: string[];
     angle?: number;
-  };
+  } | null;
 
   outline?: {
     color: string;
     width: number;
-  };
+  } | null;
 
   glow?: {
     color: string;
     blur: number;
-  }[];
+  }[] | null;
 
   background?: {
     color: string;
     paddingX: number;
     paddingY: number;
     radius: number;
-  };
+  } | null;
 
   backgroundShadow?: {
     color: string;
     offsetX: number;
     offsetY: number;
-  };
+  } | null;
 
   animation?: {
-  type: "none" | "pop" | "fade" | "slide";
-  duration: number;
-  fromScale?: number; // used only for pop
-  toScale?: number;   // used only for pop
- };
+    type: "none" | "pop" | "fade" | "slide";
+    duration: number;
+    fromScale?: number; // used only for pop
+    toScale?: number; // used only for pop
+  } | null;
 
   dropShadow?: {
-  color: string;
-  offsetX: number;
-  offsetY: number;
-  blur: number;
- };
+    color: string;
+    offsetX: number;
+    offsetY: number;
+    blur: number;
+  } | null;
 
- boxShadow: {
-  color: "#FFFFFF",
-  offsetX: 20,
-  offsetY: 20
-}
+  boxShadow?: {
+    color: string;
+    offsetX: number;
+    offsetY: number;
+  } | null;
+};
 
+const DEFAULT_SUBTITLE_STYLE: SubtitleStyle = {
+  position: "65%",
+  fontFamily: "Inter",
+  fontSize: 80,
+  fontWeight: 700,
+  letterSpacing: null,
+  textTransform: "none",
+  primaryColor: undefined,
+  gradient: null,
+  outline: null,
+  glow: null,
+  background: null,
+  backgroundShadow: null,
+  animation: null,
+  dropShadow: null,
+  boxShadow: null,
 };
 
 /* ================================================================== */
@@ -97,18 +114,19 @@ export type StylePreset =
 export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   /* -------------------------------------------------- */
   base: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "65%",
     fontFamily: "Inter",
     fontSize: 80,
     fontWeight: 700,
     primaryColor: "#ffffff",
     textTransform: "uppercase",
-    
   },
 
 
   /* -------------------------------------------------- */
   "gradient-rainbow": {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "60%",
     fontFamily: "Inter",
     fontSize: 80,
@@ -119,13 +137,14 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
     },
     outline: { color: "#000", width: 5 },
     animation: {
-    type: "pop", // "pop" | "fade" | "slide"
-    duration: 10,
-  }
+      type: "pop", // "pop" | "fade" | "slide"
+      duration: 10,
+    },
   },
 
   /* -------------------------------------------------- */
   bam: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "bottom",
     fontFamily: "Rubik One",
     fontSize: 64,
@@ -134,6 +153,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   zap: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "bottom",
     fontFamily: "Montserrat",
     fontSize: 100,
@@ -143,6 +163,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   buzz: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "60%",
     fontFamily: "Rubik Glitch",
     fontSize: 80,
@@ -151,6 +172,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   pop: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "bottom",
     fontFamily: "Montserrat",
     fontSize: 64,
@@ -159,6 +181,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   ice: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "60%",
     fontFamily: "Anton",
     fontSize: 80,
@@ -167,6 +190,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   wave: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "bottom",
     fontFamily: "Playfair Display",
     fontSize: 64,
@@ -174,6 +198,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   shine: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "60%",
     fontFamily: "Playfair Display",
     fontSize: 80,
@@ -182,6 +207,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   glow: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "60%",
     fontFamily: "Luckiest Guy",
     fontSize: 80,
@@ -194,6 +220,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   slime: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "bottom",
     fontFamily: "Zilla Slab Highlight",
     fontSize: 72,
@@ -201,6 +228,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   buzzy: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "bottom",
     fontFamily: "Bangers",
     fontSize: 100,
@@ -208,6 +236,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   clash: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "bottom",
     fontFamily: "Shojumaru",
     fontSize: 100,
@@ -215,6 +244,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   drag: {
+    ...DEFAULT_SUBTITLE_STYLE,
     position: "60%",
     fontFamily: "Anton",
     fontSize: 80,
@@ -230,6 +260,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
 
   /* -------------------------------------------------- */
   blast: {
+  ...DEFAULT_SUBTITLE_STYLE,
   fontFamily: "Black Han Sans",
   fontWeight: 400,
   fontSize: 80,
@@ -269,6 +300,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
 },
 
   frost: {
+  ...DEFAULT_SUBTITLE_STYLE,
   position: "60%",
   fontFamily: "Black Han Sans",
   fontSize: 80,
@@ -293,6 +325,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
 },
 
   good: {
+  ...DEFAULT_SUBTITLE_STYLE,
   position: "60%",
   fontFamily: "Inter",
   fontSize: 80,
@@ -319,6 +352,7 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
 },
   
 beast: {
+  ...DEFAULT_SUBTITLE_STYLE,
   fontFamily: "Bangers",
   fontWeight: 400,
   fontSize: 140,
@@ -347,6 +381,7 @@ beast: {
 },
 
   cyber: {
+  ...DEFAULT_SUBTITLE_STYLE,
   position: "60%",
   fontFamily: "Shrikhand",
   fontSize: 80,
@@ -381,6 +416,7 @@ beast: {
 },
 
   dhurandar: {
+  ...DEFAULT_SUBTITLE_STYLE,
   position: "center",
   fontFamily: "Cinzel",
   fontSize: 80,            // You can adjust for your scale
@@ -403,9 +439,10 @@ beast: {
 },
 
   across: {
+  ...DEFAULT_SUBTITLE_STYLE,
   position: "60%",
   fontFamily: "Futura LT Pro",
-  fontSdhurize: 80,
+  fontSize: 80,
   fontWeight: 800,
   textTransform: "uppercase",
 

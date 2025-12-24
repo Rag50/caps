@@ -26,7 +26,7 @@ export const EMOJI_TO_ANIMATED: Record<string, string> = {
   "😱": "screaming", "🤨": "raised-eyebrow", "🧐": "monocle", "😒": "unamused", "🙄": "rolling-eyes",
   "😮‍💨": "exhale", "😤": "triumph", "😠": "angry", "😡": "rage", "🤬": "cursing", "😞": "sad",
   "😓": "sweat", "😟": "worried", "😕": "concerned", "😢": "cry", "☹️": "big-frown",
-  "🙁": "frown", "🫤": "diagonal-mouth", "😣": "slightly-frowning", "😰": "anxious-with-sweat",
+  "🙁": "frown", "🫤": "diagonal-mouth", "😰": "anxious-with-sweat",
   "😨": "scared", "😧": "anguished", "😦": "gasp", "😮": "mouth-open", "😯": "surprised",
   "😲": "astonished", "😳": "flushed", "🤯": "mind-blown", "😖": "scrunched-mouth",
   "😣": "scrunched-eyes", "😩": "weary", "😫": "distraught", "😵": "x-eyes", "😵‍💫": "dizzy-face",
