@@ -328,9 +328,9 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
                              ? "https://cdn.capsai.co/emoji.png"
                              : "https://cdn.capsai.co/images/Frame 1707480803.png"
                         }
-                        className="w-[36px] h-[36px] md:hidden cursor-pointer"
-                        width={36}
-                        height={36}
+                        className="w-[28px] h-[28px] md:hidden cursor-pointer"
+                        width={28}
+                        height={28}
                         alt="ai editor"
                         onClick={toggleEmojiPicker}
                   />

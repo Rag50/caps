@@ -230,16 +230,39 @@ const VideoCaptionComponents = ({
   }, [isActive]);
 
   // Edit and Save handlers
-  const handleEditClick = () => setEditMode(true);
+  const handleEditClick = () => {
+    setEditMode(true);
+    // Focus the input after a short delay to ensure it's rendered
+    setTimeout(() => {
+      if (inputRef.current) {
+        inputRef.current.focus();
+      }
+    }, 0);
+  };
+  
   const handleSaveClick = () => {
     updateCaptionValue(editedValue);
     setEditMode(false);
   };
 
-  const saveEdit = (e) => {
+  const handleInputChange = (e) => {
     const newValue = e.target.value;
     setEditedValue(newValue);
-    updateCaptionValue(newValue);
+  };
+
+  const handleBlur = () => {
+    updateCaptionValue(editedValue);
+    setEditMode(false);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      updateCaptionValue(editedValue);
+      setEditMode(false);
+    } else if (e.key === 'Escape') {
+      setEditedValue(item.text || item.value); // Reset to original
+      setEditMode(false);
+    }
   };
 
   // Function to handle emoji click
@@ -333,16 +356,19 @@ const VideoCaptionComponents = ({
       <div className="w-full">
         {editMode ? (
           <input
+            ref={inputRef}
             type="text"
             value={editedValue}
-            onChange={saveEdit}
-            className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1"
+            onChange={handleInputChange}
+            onBlur={handleBlur}
+            onKeyDown={handleKeyDown}
+            className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1 bg-transparent border-b-2 border-blue-500 outline-none"
             maxLength={25}
           />
         ) : (
           <span
-            className="text-stone-800 dark:text-[#F7F7F7] font-semibold"
-            onClick={editMode ? handleSaveClick : handleEditClick}
+            className="text-stone-800 dark:text-[#F7F7F7] font-semibold cursor-text"
+            onClick={handleEditClick}
           >
             {editedValue}
           </span>
