@@ -52,7 +52,7 @@ const UploadSimple = () => {
   const [instagramInfo, setInstagramInfo] = useState(null);
   const [getPremium, setgetPremium] = useState(false);
 
-  const { user, setVideoData, setNavigationSource } = useAppContext();
+  const { user, setVideoData } = useAppContext();
   const { userData } = useUserData(user?.uid);
   const { theme } = useTheme();
   const router = useRouter();
@@ -510,9 +510,6 @@ const UploadSimple = () => {
       };
 
       setVideoData(videoDataToSet);
-
-      // Mark navigation source as upload flow (keeps existing loader behavior)
-      setNavigationSource('upload');
 
       setTimeout(() => {
         setShowProgressDialog(false);

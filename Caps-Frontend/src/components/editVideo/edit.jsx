@@ -58,40 +58,18 @@ TEST YOUR CAPTIONS HERE`,
 };
 
 export default function Edit() {
-  const { 
-    videoData, 
-    navigationSource, 
-    setNavigationSource,
-    isLoadingFromWorkspace,
-    setIsLoadingFromWorkspace 
-  } = useAppContext();
+  const { videoData } = useAppContext();
   const router = useRouter();
 
   // console.log("🎬 Edit.jsx - Received videoData from context:", videoData);
-  // console.log("🎬 Navigation source:", navigationSource);
-  // console.log("🎬 Is loading from workspace:", isLoadingFromWorkspace);
 
   // If no videoData and not in test mode, redirect to /workspace/projects
-  // BUT: Don't redirect if we're loading from workspace (data is being fetched)
   useEffect(() => {
-    if (!videoData && !USE_TEST_DATA && !isLoadingFromWorkspace) {
+    if (!videoData && !USE_TEST_DATA) {
       // console.log("⚠️ No videoData found, redirecting to /workspace/projects");
       router.push("/workspace/projects");
     }
-  }, [videoData, router, isLoadingFromWorkspace]);
-
-  // Safety timeout: If loading from workspace takes too long (30 seconds), redirect back
-  useEffect(() => {
-    if (isLoadingFromWorkspace && !videoData) {
-      const timeoutId = setTimeout(() => {
-        console.error("⚠️ Loading timeout - redirecting to workspace");
-        setIsLoadingFromWorkspace(false);
-        router.push("/workspace/projects");
-      }, 30000); // 30 second timeout
-
-      return () => clearTimeout(timeoutId);
-    }
-  }, [isLoadingFromWorkspace, videoData, router, setIsLoadingFromWorkspace]);
+  }, [videoData, router]);
 
   // Use test data if enabled, otherwise use actual videoData
   const dataToUse = USE_TEST_DATA ? TEST_VIDEO_DATA : videoData;
@@ -111,9 +89,6 @@ export default function Edit() {
     return null;
   }
 
-  // Determine if we should show skeleton UI based on navigation source
-  const showSkeletonUI = navigationSource === 'workspace' && isLoadingFromWorkspace;
-
   // Render the editor with data
   return (
     <div>
@@ -126,8 +101,6 @@ export default function Edit() {
         raw={dataToUse.raw}
         keyS3={dataToUse.key}
         isOneword={dataToUse.isOneword}
-        showSkeletonUI={showSkeletonUI}
-        navigationSource={navigationSource}
       />
     </div>
   );

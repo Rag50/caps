@@ -21,13 +21,6 @@ export const AppProvider = ({ children }) => {
   
   // --- Rendering Project State ---
   const [renderingProjectId, setRenderingProjectId] = useState(null);
-  
-  // --- Navigation Source State ---
-  // Track where the user navigated from: 'upload' or 'workspace'
-  const [navigationSource, setNavigationSource] = useState(null);
-  
-  // --- Loading State for Workspace Flow ---
-  const [isLoadingFromWorkspace, setIsLoadingFromWorkspace] = useState(false);
 
   // Debug function to log video data changes
   const setVideoDataWithLogging = (data) => {
@@ -69,10 +62,6 @@ export const AppProvider = ({ children }) => {
     setVideoData: setVideoDataWithLogging,
     renderingProjectId,
     setRenderingProjectId,
-    navigationSource,
-    setNavigationSource,
-    isLoadingFromWorkspace,
-    setIsLoadingFromWorkspace,
   };
 
   // Render children only after auth check is complete
