@@ -1510,7 +1510,7 @@ const Editor = ({
                   </div>
                 </div>
                 <div className="flex flex-col items-center w-full h-full md:h-auto md:min-h-[550px] md:gap-0">
-                  <div className="w-full flex items-center justify-center flex-1 md:flex-1 max-w-[280px] md:max-w-full mx-auto mb-2 md:mb-0">
+                  <div className="w-full flex items-center justify-center flex-1 md:flex-1 max-w-[280px] md:max-w-full mx-auto mb-4 ">
                     <RemotionPreview
                       key={`remotion-${captionVersion}`}
                       // className="border-4 border-red-500"

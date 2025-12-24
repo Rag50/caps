@@ -120,9 +120,11 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
     const frame = useCurrentPlayerFrame(playerRef);
     const progressBarRef = useRef(null);
     const [isDragging, setIsDragging] = useState(false);
+    const [isTouching, setIsTouching] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
     const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
     const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
+    const debounceTimerRef = useRef(null);
     const { theme } = useTheme();
 
     const resolutions = ["9:16", "1:1", "16:9"];
@@ -171,6 +173,24 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
         playerRef.current.seekTo(targetFrame);
     };
 
+    const handleSeekTouch = (clientX) => {
+        if (!progressBarRef.current || !playerRef.current) return;
+        const rect = progressBarRef.current.getBoundingClientRect();
+        const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+        const percent = x / rect.width;
+        const targetFrame = Math.round(percent * durationInFrames);
+        playerRef.current.seekTo(targetFrame);
+    };
+
+    const debouncedSeek = (clientX) => {
+        if (debounceTimerRef.current) {
+            cancelAnimationFrame(debounceTimerRef.current);
+        }
+        debounceTimerRef.current = requestAnimationFrame(() => {
+            handleSeekTouch(clientX);
+        });
+    };
+
     const handleMouseDown = (e) => {
         setIsDragging(true);
         handleSeek(e);
@@ -186,6 +206,28 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
         setIsDragging(false);
     };
 
+    // Touch event handlers for mobile
+    const handleTouchStart = (e) => {
+        setIsTouching(true);
+        const touch = e.touches[0];
+        handleSeekTouch(touch.clientX);
+    };
+
+    const handleTouchMove = (e) => {
+        if (isTouching) {
+            e.preventDefault(); // Prevent scroll while dragging
+            const touch = e.touches[0];
+            debouncedSeek(touch.clientX);
+        }
+    };
+
+    const handleTouchEnd = () => {
+        setIsTouching(false);
+        if (debounceTimerRef.current) {
+            cancelAnimationFrame(debounceTimerRef.current);
+        }
+    };
+
     useEffect(() => {
         if (isDragging) {
             window.addEventListener('mousemove', handleMouseMove);
@@ -199,6 +241,23 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
             window.removeEventListener('mouseup', handleMouseUp);
         };
     }, [isDragging]);
+
+    useEffect(() => {
+        if (isTouching) {
+            window.addEventListener('touchmove', handleTouchMove, { passive: false });
+            window.addEventListener('touchend', handleTouchEnd);
+        } else {
+            window.removeEventListener('touchmove', handleTouchMove);
+            window.removeEventListener('touchend', handleTouchEnd);
+        }
+        return () => {
+            window.removeEventListener('touchmove', handleTouchMove);
+            window.removeEventListener('touchend', handleTouchEnd);
+            if (debounceTimerRef.current) {
+                cancelAnimationFrame(debounceTimerRef.current);
+            }
+        };
+    }, [isTouching]);
 
     const progress = durationInFrames > 0 ? (frame / durationInFrames) * 100 : 0;
 
@@ -338,7 +397,8 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
             <div
                 ref={progressBarRef}
                 onMouseDown={handleMouseDown}
-                className="relative h-6 cursor-pointer flex items-center group"
+                onTouchStart={handleTouchStart}
+                className="relative h-6 cursor-pointer flex items-center group touch-none"
             >
                 {/* Track */}
                 <div className="absolute w-full h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
@@ -351,7 +411,7 @@ const SimpleTimeline = ({ playerRef, durationInFrames, fps, isMuted, setIsMuted,
                 
                 {/* Thumb */}
                 <div 
-                    className="absolute w-4 h-4 bg-white border-4 border-black dark:border-gray-500 dark:border-4 rounded-full shadow-sm transform -translate-x-1/2 transition-transform group-hover:scale-110"
+                    className="absolute w-4 h-4 bg-white border-4 border-black dark:border-gray-500 dark:border-4 rounded-full shadow-sm transform -translate-x-1/2 transition-all duration-75 ease-out group-hover:scale-110"
                     style={{ left: `${progress}%` }}
                 />
             </div>
