@@ -122,7 +122,7 @@ const RemotionPreview = React.forwardRef((props, ref) => {
           ref={ref}
           component={SubtitleRenderer}
           inputProps={{
-            videoSrc: videoSrc || staticFile("test.mp4"),
+            videoSrc: videoSrc || staticFile("remotion-assets/test.mp4"),
             subtitles: normalizedSubtitles,
             style: resolvedStyle,
             watermarkType: watermarkType || "free",

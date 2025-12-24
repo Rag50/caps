@@ -48,6 +48,7 @@ export const stylePresetSchema = z.enum([
   "cyber",
   "dhurandar",
   "base",
+  "across"
 ]);
 
 export const subtitleVideoSchema = z.object({
@@ -89,9 +90,9 @@ export const RemotionRoot: React.FC = () => {
       height={1920}
       schema={subtitleVideoSchema}
       defaultProps={{
-        videoSrc: staticFile("test.mp4"),
+        videoSrc: staticFile("remotion-assets/test.mp4"),
         subtitles,
-        stylePreset: "base",
+        stylePreset: "gradient-rainbow",
         watermarkType: "paid",
       }}
     />

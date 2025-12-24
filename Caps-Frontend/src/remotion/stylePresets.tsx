@@ -46,7 +46,21 @@ export type SubtitleStyle = {
   duration: number;
   fromScale?: number; // used only for pop
   toScale?: number;   // used only for pop
-};
+ };
+
+  dropShadow?: {
+  color: string;
+  offsetX: number;
+  offsetY: number;
+  blur: number;
+ };
+
+ boxShadow: {
+  color: "#FFFFFF",
+  offsetX: 20,
+  offsetY: 20
+}
+
 };
 
 /* ================================================================== */
@@ -55,14 +69,6 @@ export type SubtitleStyle = {
 
 export type StylePreset =
   | "base"
-  | "viral-yellow"
-  | "gaming-green"
-  | "corporate-blue"
-  | "hot-pink"
-  | "fire-orange"
-  | "neon-purple"
-  | "minimal-white"
-  | "bold-black"
   | "gradient-rainbow"
   | "bam"
   | "zap"
@@ -77,15 +83,12 @@ export type StylePreset =
   | "clash"
   | "drag"
   | "blast"
-  | "blast-gradient"
-  | "blast-gradient-ultra"
-  | "blast-gradient-neon"
-  | "blast-gradient-heavy"
   | "frost"
   | "good"
   | "beast"
   | "cyber"
-  | "dhurandar";
+  | "dhurandar"
+  | "across";
 
 /* ================================================================== */
 /* PRESETS                                                            */
@@ -100,6 +103,21 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
     fontWeight: 700,
     primaryColor: "#ffffff",
     textTransform: "uppercase",
+    
+  },
+
+
+  /* -------------------------------------------------- */
+  "gradient-rainbow": {
+    position: "60%",
+    fontFamily: "Inter",
+    fontSize: 80,
+    fontWeight: 900,
+    gradient: {
+      colors: ["#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff"],
+      angle: 90,
+    },
+    outline: { color: "#000", width: 5 },
     animation: {
     type: "pop", // "pop" | "fade" | "slide"
     duration: 10,
@@ -107,110 +125,9 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   /* -------------------------------------------------- */
-  "viral-yellow": {
-    position: "center",
-    fontFamily: "Montserrat",
-    fontSize: 72,
-    fontWeight: 900,
-    primaryColor: "#FFFF00",
-    outline: { color: "#000", width: 4 },
-  },
-
-  "gaming-green": {
-    position: "center",
-    fontFamily: "Oswald",
-    fontSize: 80,
-    fontWeight: 700,
-    primaryColor: "#00FF00",
-    outline: { color: "#000", width: 5 },
-  },
-
-  "corporate-blue": {
-    position: "bottom",
-    fontFamily: "Heebo",
-    fontSize: 64,
-    fontWeight: 700,
-    primaryColor: "#00BFFF",
-    background: {
-      color: "rgba(0,0,0,0.6)",
-      paddingX: 0.6,
-      paddingY: 0.4,
-      radius: 0.4,
-    },
-  },
-
-  "hot-pink": {
-    position: "center",
-    fontFamily: "Montserrat",
-    fontSize: 76,
-    fontWeight: 900,
-    primaryColor: "#FF1493",
-    outline: { color: "#000", width: 4 },
-  },
-
-  "fire-orange": {
-    position: "center",
-    fontFamily: "Oswald",
-    fontSize: 78,
-    fontWeight: 700,
-    primaryColor: "#FF4500",
-    outline: { color: "#000", width: 5 },
-  },
-
-  "neon-purple": {
-    position: "center",
-    fontFamily: "Montserrat",
-    fontSize: 74,
-    fontWeight: 900,
-    primaryColor: "#9D00FF",
-    outline: { color: "#000", width: 4 },
-  },
-
-  "minimal-white": {
-    position: "bottom",
-    fontFamily: "Heebo",
-    fontSize: 60,
-    fontWeight: 700,
-    primaryColor: "#ffffff",
-    background: {
-      color: "rgba(0,0,0,0.8)",
-      paddingX: 0.6,
-      paddingY: 0.4,
-      radius: 0.3,
-    },
-  },
-
-  "bold-black": {
-    position: "center",
-    fontFamily: "Oswald",
-    fontSize: 70,
-    fontWeight: 700,
-    primaryColor: "#000000",
-    background: {
-      color: "rgba(255,255,255,0.9)",
-      paddingX: 0.6,
-      paddingY: 0.4,
-      radius: 0.3,
-    },
-  },
-
-  /* -------------------------------------------------- */
-  "gradient-rainbow": {
-    position: "center",
-    fontFamily: "Montserrat",
-    fontSize: 82,
-    fontWeight: 900,
-    gradient: {
-      colors: ["#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff"],
-      angle: 90,
-    },
-    outline: { color: "#000", width: 5 },
-  },
-
-  /* -------------------------------------------------- */
   bam: {
     position: "bottom",
-    fontFamily: "Rubik Mono One",
+    fontFamily: "Rubik One",
     fontSize: 64,
     primaryColor: "#ffffff",
     glow: [{ color: "#000", blur: 20 }],
@@ -226,11 +143,11 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   buzz: {
-    position: "bottom",
+    position: "60%",
     fontFamily: "Rubik Glitch",
-    fontSize: 72,
+    fontSize: 80,
     primaryColor: "#FF00FF",
-    letterSpacing: "0.08em",
+    letterSpacing: "0.8",
   },
 
   pop: {
@@ -242,11 +159,11 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   ice: {
-    position: "80%",
+    position: "60%",
     fontFamily: "Anton",
-    fontSize: 100,
+    fontSize: 80,
     primaryColor: "#00FFFF",
-    glow: [{ color: "#00ffff", blur: 30 }],
+    glow: [{ color: "#000000ff", blur: 20}],
   },
 
   wave: {
@@ -257,19 +174,23 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   shine: {
-    position: "40%",
-    fontFamily: "Schibsted Grotesk",
-    fontSize: 100,
+    position: "60%",
+    fontFamily: "Playfair Display",
+    fontSize: 80,
     primaryColor: "#ffffff",
-    glow: [{ color: "#ffffff", blur: 25 }],
+    glow: [{ color: "#ffffff", blur: 20 }],
   },
 
   glow: {
-    position: "bottom",
+    position: "60%",
     fontFamily: "Luckiest Guy",
-    fontSize: 72,
+    fontSize: 80,
     primaryColor: "#ffffff",
-    glow: [{ color: "#ffffff", blur: 40 }],
+    outline: {
+    color: "rgba(0, 0, 0, 1)",
+    width: 20,
+  },
+    glow: [{ color: "#55c755ff", blur: 20}],
   },
 
   slime: {
@@ -294,126 +215,221 @@ export const STYLE_PRESETS: Record<StylePreset, SubtitleStyle> = {
   },
 
   drag: {
-    position: "bottom",
+    position: "60%",
     fontFamily: "Anton",
-    fontSize: 100,
+    fontSize: 80,
     primaryColor: "#A1FF00",
     textTransform: "capitalize",
+
+    backgroundShadow: {
+    color: "rgba(0, 0, 0, 1)",
+    offsetX: -8,   // SVG needs larger offsets than CSS to match look
+    offsetY: 10,  // tweak until matched perfectly on video
+  },
   },
 
   /* -------------------------------------------------- */
   blast: {
-    position: "50%",
-    fontFamily: "Black Han Sans",
-    fontSize: 100,
-    gradient: {
-      colors: ["#FF4500", "#FFD700", "#FF4500"],
-      angle: 90,
-    },
-    glow: [{ color: "#FF4500", blur: 40 }],
+  fontFamily: "Black Han Sans",
+  fontWeight: 400,
+  fontSize: 80,
+  textTransform: "uppercase",
+  letterSpacing: "0px",
+  primaryColor: "#FF4500",
+
+  gradient: {
+    angle: 90,
+    colors: [
+      "rgba(255, 69, 0, 1)",   // orange-red
+      "rgba(255, 215, 0, 1)", // bright yellow
+      "rgba(255, 69, 0, 1)"   // orange-red
+    ],
   },
 
-  "blast-gradient": {
-    position: "center",
-    fontFamily: "Black Han Sans",
-    fontSize: 80,
-    gradient: {
-      colors: ["#FF4500", "#FFD700", "#FF4500"],
-      angle: 97,
+  glow: [
+    {
+      color: "rgba(255, 99, 71, 1)", // tomato color
+      blur: 10,
     },
+  ],
+
+  outline: {
+    color: "rgba(0,0,0,0)", // no visible stroke
+    width: 0,
   },
 
-  "blast-gradient-ultra": {
-    position: "center",
-    fontFamily: "Black Han Sans",
-    fontSize: 85,
-    gradient: {
-      colors: ["#FF3300", "#FFD700", "#FF3300"],
-      angle: 90,
-    },
-    outline: { color: "#000", width: 8 },
+  dropShadow: {
+    offsetX: 0,
+    offsetY: 4,
+    blur: 15,
+    color: "rgba(255, 99, 71, 1)",
   },
 
-  "blast-gradient-neon": {
-    position: "center",
-    fontFamily: "Black Han Sans",
-    fontSize: 82,
-    gradient: {
-      colors: ["#FF0080", "#FFD700", "#FF0080"],
-      angle: 45,
-    },
-    glow: [{ color: "#FF0080", blur: 30 }],
-  },
-
-  "blast-gradient-heavy": {
-    position: "center",
-    fontFamily: "Black Han Sans",
-    fontSize: 88,
-    gradient: {
-      colors: ["#FF4500", "#FFD700", "#FF4500"],
-      angle: 135,
-    },
-    outline: { color: "#111", width: 10 },
-    glow: [{ color: "#FF4500", blur: 50 }],
-  },
+  background: null, // no box
+},
 
   frost: {
-    position: "80%",
-    fontFamily: "Black Han Sans",
-    fontSize: 85,
-    fontWeight: 400, // REQUIRED
-    gradient: {
-      colors: ["#00ffff", "#e0ffff", "#add8e6"],
-      angle: 97,
-    },
+  position: "60%",
+  fontFamily: "Black Han Sans",
+  fontSize: 80,
+  fontWeight: 400,
+  textTransform: "uppercase",
+
+  gradient: {
+    colors: [
+      "rgba(0, 255, 255, 1)",
+      "rgba(224, 255, 255, 1)",
+      "rgba(173, 216, 230, 1)"
+    ],
+    angle: 90
   },
+
+  glow: [
+    {
+      color: "rgba(135, 206, 235, 1)",
+      blur: 12
+    }
+  ]
+},
 
   good: {
-    position: "60%",
-    fontFamily: "Inter",
-    fontSize: 100,
-    fontWeight: 900,
-    background: {
-      color: "#FC5BC1",
-      paddingX: 0.6,
-      paddingY: 0.4,
-      radius: 0.25,
-    },
-    backgroundShadow: {
-      color: "#fff",
-      offsetX: -0.2,
-      offsetY: 0.2,
-    },
+  position: "60%",
+  fontFamily: "Inter",
+  fontSize: 80,
+  fontWeight: 900,
+  textTransform: "uppercase",
+
+  // TEXT COLOR
+  primaryColor: "#FFFB00",
+
+  // MAIN PINK BOX
+  background: {
+    color: "#FC5BC1",    // pink rectangle
+    paddingX: 0.8,       // slightly thicker for rounded look
+    paddingY: 0.45,
+    radius: 0.35         // bigger rounding for soft shape
   },
 
-  beast: {
-    position: "40%",
-    fontFamily: "Bangers",
-    fontSize: 150,
-    primaryColor: "#09F827",
-    outline: { color: "#000", width: 3 },
-    animation: {
-    type: "fade", // "pop" | "fade" | "slide"
-    duration: 10,
+  // WHITE OFFSET BOX BEHIND IT
+  boxShadow: {
+    color: "#FFFFFF",
+    offsetX: -25,   // ← bigger offset for correct chunky drop behind
+    offsetY: 35
   }
+},
+  
+beast: {
+  fontFamily: "Bangers",
+  fontWeight: 400,
+  fontSize: 140,
+  textTransform: "uppercase",
+  letterSpacing: "0.6px",
+
+  primaryColor: "rgba(9, 248, 39, 1)", // neon green
+
+  gradient: null,
+
+  outline: {
+    color: "rgba(0, 0, 0, 1)",  // pure black
+    width: 10,                  // matches text-shadow 1px 1px 0px
   },
+
+  glow: null,
+
+  dropShadow: {
+    offsetX: 9,
+    offsetY: 1,
+    blur: 0,                   // text-shadow has NO blur
+    color: "rgba(0, 0, 0, 1)",
+  },
+
+  background: null,
+},
 
   cyber: {
-    position: "60%",
-    fontFamily: "Rubik Wet Paint",
-    fontSize: 140,
-    primaryColor: "#FF37B7",
+  position: "60%",
+  fontFamily: "Shrikhand",
+  fontSize: 80,
+  fontWeight: 400,
+
+  letterSpacing: "1.44px",
+
+  // Pink → Light Pink → Pink
+  gradient: {
+    colors: [
+      "rgba(255, 55, 183, 1)",
+      "rgba(255, 187, 230, 1)",
+      "rgba(255, 55, 183, 1)",
+    ],
+    angle: 90,
   },
 
-  dhurandar: {
-    position: "45%",
-    fontFamily: "Cinzel",
-    fontSize: 110,
-    gradient: {
-      colors: ["#2C1A10", "#D9B08C", "#2C1A10"],
-      angle: 180,
-    },
-    glow: [{ color: "rgba(0,0,0,0.8)", blur: 40 }],
-    letterSpacing: "0.06em",
+  // Dark magenta outline (from Border Color)
+  outline: {
+    color: "rgba(123, 22, 87, 1)",
+    width: 14,
   },
+
+  // White solid shadow (your text-shadow: 2px 2px white)
+  backgroundShadow: {
+    color: "rgba(255, 255, 255, 1)",
+    offsetX: 8,   // SVG needs larger offsets than CSS to match look
+    offsetY: 12,  // tweak until matched perfectly on video
+  },
+
+  glow: [], // disable blur-glow, not needed for this style
+},
+
+  dhurandar: {
+  position: "center",
+  fontFamily: "Cinzel",
+  fontSize: 80,            // You can adjust for your scale
+  fontWeight: 700,
+  gradient: {
+    colors: [
+      "rgba(90, 62, 46, 1)", 
+      "rgba(200, 194, 184, 1)",
+      "rgba(231, 169, 118, 1)",
+      "rgba(138, 74, 42, 1)"
+    ],
+    angle: 90
+  },
+  dropShadow: {
+    color: "rgba(0,0,0,0.20)",
+    offsetX: 0,
+    offsetY: 2,
+    blur: 3
+  }
+},
+
+  across: {
+  position: "60%",
+  fontFamily: "Futura LT Pro",
+  fontSdhurize: 80,
+  fontWeight: 800,
+  textTransform: "uppercase",
+
+  // Cyan → Light cyan → Cyan gradient
+  gradient: {
+    colors: [
+      "rgba(0, 254, 255, 1)",      // bright cyan
+      "rgba(123, 254, 255, 1)",    // soft middle cyan
+      "rgba(0, 254, 255, 1)",      // bright cyan again
+    ],
+    angle: 90,
+  },
+
+  // the dark blue stroke
+  outline: {
+    color: "rgba(0, 60, 82, 1)",   // deep teal/blue
+    width: 16,
+  },
+
+  dropShadow: {
+    color: "rgba(0,60,82,1)",
+    offsetX: 1,   // ← exact
+    offsetY: 4,   // ← exact
+    blur: 4,      // ← exact
+  },
+},
 };

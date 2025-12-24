@@ -1,9 +1,9 @@
-"use client";
-
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   AbsoluteFill,
   OffthreadVideo,
+  Video,
+  getRemotionEnvironment,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
@@ -159,79 +159,118 @@ const resolveWordAnimation = (
 export const SubtitleRenderer: React.FC<{
   videoSrc: string;
   subtitles: Subtitle[];
-  style: SubtitleStyle;
+  stylePreset?: keyof typeof STYLE_PRESETS;
+  style?: SubtitleStyle;
   watermarkType: "free" | "paid";
-}> = ({ videoSrc, subtitles, style, watermarkType }) => {
-  // console.log("SubtitleRenderer render", style);
+}> = ({ videoSrc, subtitles, stylePreset, style: styleOverride, watermarkType }) => {
+  const [fontsReady, setFontsReady] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    loadFonts()
+      .catch(() => {
+        // Ignore font load failures and still render.
+      })
+      .finally(() => {
+        if (mounted) setFontsReady(true);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
 
-  React.useEffect(() => {
-    loadFonts();
-  }, []);
+  const style = styleOverride ?? (stylePreset ? STYLE_PRESETS[stylePreset] : STYLE_PRESETS.base);
+
+  const remotionEnv = getRemotionEnvironment();
+  const isRendering = remotionEnv.isRendering;
+
+  const shouldUseOffthreadVideo =
+    isRendering &&
+    videoSrc.startsWith("/") &&
+    !videoSrc.startsWith("/api") &&
+    !videoSrc.startsWith("blob:") &&
+    !videoSrc.startsWith("data:");
 
   const timeline = useMemo(
     () => buildTimeline(subtitles, fps),
     [subtitles, fps],
   );
 
-  const active = timeline.find(
-    (t) => frame >= t.startFrame && frame <= t.endFrame,
-  );
-
-  const position = style.position;
+  const active = useMemo(() => {
+    return timeline.find(
+      (t) => frame >= t.startFrame && frame <= t.endFrame,
+    );
+  }, [timeline, frame]);
 
   const yPos =
-    typeof position === "string" && position.endsWith("%")
-      ? (parseFloat(position) / 100) * height
+      style.position?.endsWith("%")
+      ? (parseFloat(style.position) / 100) * height
       : height * 0.6;
 
   const calculateEmojiSrc = ({ emoji }: { emoji: string }) => {
     return staticFile(`emoji/${emoji}-1x.webm`);
   };
 
-  if (!active) {
-    return (
-      <AbsoluteFill>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel:wght@400;700&family=Heebo:wght@400;700&family=Inter:wght@400;700&family=Jost:wght@400;700&family=Luckiest+Guy&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;700&family=Playfair+Display:wght@400;700&family=Rubik+Glitch&family=Rubik+Mono+One&family=Rubik+Wet+Paint&family=Schibsted+Grotesk:wght@400;700&family=Shojumaru&family=Zilla+Slab+Highlight&display=swap"
-          rel="stylesheet"
-        />
-        <OffthreadVideo
-          src={videoSrc}
-          style={{ width, height, objectFit: "cover" }}
-        />
-      </AbsoluteFill>
-    );
-  }
-
   /* ================= CANVAS SPACING ================= */
 
-  const cleanedWords = active.words.map((w) =>
-    transformText(stripEmojis(w.text), style),
-  );
+  const cleanedWords = useMemo(() => {
+    if (!active) return [] as string[];
+    return active.words.map((w) =>
+      transformText(stripEmojis(w.text), style),
+    );
+  }, [active, style, fontsReady]);
 
-  const wordWidths = cleanedWords.map((t) =>
-    measureTextWidth(t, style),
-  );
+  const wordWidths = useMemo(() => {
+    return cleanedWords.map((t) => measureTextWidth(t, style));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    cleanedWords.join("\u0000"),
+    style.fontFamily,
+    style.fontSize,
+    style.fontWeight,
+    style.letterSpacing,
+    fontsReady,
+  ]);
+
+  const svgFontFamily = `"${style.fontFamily}", Inter, sans-serif`;
+  const svgLetterSpacing = style.letterSpacing
+    ? /[a-z%]/i.test(style.letterSpacing)
+      ? style.letterSpacing
+      : `${style.letterSpacing}px`
+    : "normal";
 
   const gap = style.fontSize * 0.35;
 
   const totalWidth =
-    wordWidths.reduce((a, b) => a + b, 0) +
-    gap * (wordWidths.length - 1);
+    wordWidths.length === 0
+      ? 0
+      : wordWidths.reduce((a, b) => a + b, 0) +
+        gap * (wordWidths.length - 1);
 
   return (
     <AbsoluteFill>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel:wght@400;700&family=Heebo:wght@400;700&family=Inter:wght@400;700&family=Jost:wght@400;700&family=Luckiest+Guy&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;700&family=Playfair+Display:wght@400;700&family=Rubik+Glitch&family=Rubik+Mono+One&family=Rubik+Wet+Paint&family=Schibsted+Grotesk:wght@400;700&family=Shojumaru&family=Zilla+Slab+Highlight&display=swap"
-        rel="stylesheet"
-      />
       {/* VIDEO */}
-      <OffthreadVideo
-        src={videoSrc}
-        style={{ width, height, objectFit: "cover" }}
-      />
+      {shouldUseOffthreadVideo ? (
+        <OffthreadVideo
+          key={videoSrc}
+          src={videoSrc}
+          style={{ width, height, objectFit: "cover" }}
+        />
+      ) : (
+        <Video
+          key={videoSrc}
+          src={videoSrc}
+          style={{ width, height, objectFit: "cover" }}
+          crossOrigin="anonymous"
+        />
+      )}
+
+      {!active ? null : (
+        <>
 
       {/* WATERMARK */}
       {watermarkType === "free" && (
@@ -247,41 +286,58 @@ export const SubtitleRenderer: React.FC<{
         />
       )}
 
-      {/* ================= SVG TEXT ================= */}
-      <svg
-        width={width}
-        height={height}
-        style={{ position: "absolute", pointerEvents: "none" }}
-      >
-        <defs>
-          {style.gradient && (
-            <linearGradient
-              id="subtitle-gradient"
-              gradientTransform={`rotate(${style.gradient.angle ?? 90})`}
-            >
-              {style.gradient.colors.map((c, i) => (
-                <stop
-                  key={i}
-                  offset={`${(i / (style.gradient.colors.length - 1)) * 100}%`}
-                  stopColor={c}
-                />
+          {/* ================= SVG TEXT ================= */}
+          <svg
+            width={width}
+            height={height}
+            style={{
+              position: "absolute",
+              pointerEvents: "none",
+              ...( {
+                "--sr-font-family": svgFontFamily,
+                "--sr-font-size": `${style.fontSize}px`,
+                "--sr-font-weight": `${style.fontWeight ?? 400}`,
+                "--sr-letter-spacing": svgLetterSpacing,
+              } as React.CSSProperties ),
+            }}
+          >
+            <style>{`
+              text, tspan {
+                font-family: var(--sr-font-family) !important;
+                font-size: var(--sr-font-size) !important;
+                font-weight: var(--sr-font-weight) !important;
+                letter-spacing: var(--sr-letter-spacing) !important;
+              }
+            `}</style>
+            <defs>
+              {style.gradient && (
+                <linearGradient
+                  id="subtitle-gradient"
+                  gradientTransform={`rotate(${style.gradient.angle ?? 90})`}
+                >
+                  {style.gradient.colors.map((c, i) => (
+                    <stop
+                      key={i}
+                      offset={`${(i / (style.gradient.colors.length - 1)) * 100}%`}
+                      stopColor={c}
+                    />
+                  ))}
+                </linearGradient>
+              )}
+
+              {style.glow?.map((g, i) => (
+                <filter key={i} id={`glow-${i}`}>
+                  <feGaussianBlur stdDeviation={g.blur} />
+                  <feMerge>
+                    <feMergeNode />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
               ))}
-            </linearGradient>
-          )}
+            </defs>
 
-          {style.glow?.map((g, i) => (
-            <filter key={i} id={`glow-${i}`}>
-              <feGaussianBlur stdDeviation={g.blur} />
-              <feMerge>
-                <feMergeNode />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          ))}
-        </defs>
-
-        <g transform={`translate(${width / 2}, ${yPos})`} textAnchor="middle">
-          {active.words.map((w, i) => {
+            <g transform={`translate(${width / 2}, ${yPos})`} textAnchor="middle">
+              {active.words.map((w, i) => {
             if (frame < w.startFrame) return null;
 
             const localFrame = Math.max(0, frame - w.startFrame);
@@ -297,43 +353,100 @@ export const SubtitleRenderer: React.FC<{
               i * gap +
               wordWidths[i] / 2;
 
-            return (
-              <g
-                key={i}
-                transform={`translate(${x}, ${-anim.y}) scale(${anim.scale})`}
-                opacity={anim.opacity}
-              >
+                return (
+                  <g
+                    key={i}
+                    transform={`translate(${x}, ${-anim.y}) scale(${anim.scale})`}
+                    opacity={anim.opacity}
+                  >
+
+                {/* BACKGROUND SHADOW RECTANGLE (white) */}
+                {style.boxShadow && style.background && (
+                  <rect
+                    x={
+                      -wordWidths[i] / 2 -
+                      style.background.paddingX * style.fontSize +
+                      style.boxShadow.offsetX
+                    }
+                    y={
+                      -style.fontSize * 0.75
+                    }
+                    width={
+                      wordWidths[i] +
+                      style.background.paddingX * style.fontSize * 2
+                    }
+                    height={
+                      style.fontSize +
+                      style.background.paddingY * style.fontSize * 2
+                    }
+                    fill={style.boxShadow.color}
+                    rx={style.background.radius * style.fontSize}
+                    ry={style.background.radius * style.fontSize}
+                  />
+                )}
+
+                {/* BACKGROUND BOX (pink) */}
+                {style.background && (
+                  <rect
+                    x={-wordWidths[i] / 2 - style.background.paddingX * style.fontSize}
+                    y={-style.fontSize * 0.6 - style.background.paddingY * style.fontSize}
+                    width={
+                      wordWidths[i] +
+                      style.background.paddingX * style.fontSize * 2
+                    }
+                    height={style.fontSize + style.background.paddingY * style.fontSize * 2}
+                    fill={style.background.color}
+                    rx={style.background.radius * style.fontSize}
+                    ry={style.background.radius * style.fontSize}
+                  />
+                )}
+
                 {/* GLOW */}
                 {style.glow?.map((g, gi) => (
                   <text
                     key={gi}
-                    fontFamily={style.fontFamily}
-                    fontSize={style.fontSize}
-                    fontWeight={style.fontWeight}
                     dominantBaseline="middle"
                     fill={g.color}
                     filter={`url(#glow-${gi})`}
-                    letterSpacing={style.letterSpacing}
                   >
-
                     {cleanedWords[i]}
                   </text>
                 ))}
+                {/* BACK TEXT (solid white behind main text) */}
+                {style.backgroundShadow && (
+                  <text
+                    dominantBaseline="middle"
+                    fill={style.backgroundShadow.color}
+                    x={style.backgroundShadow.offsetX ?? 0}
+                    y={style.backgroundShadow.offsetY ?? 0}
+                  >
+                    {cleanedWords[i]}
+                  </text>
+                )}
+
+                {/* BLURRED DROP SHADOW */}
+                {style.dropShadow && (
+                  <text
+                    dominantBaseline="middle"
+                    fill={style.dropShadow.color}
+                    x={style.dropShadow.offsetX}
+                    y={style.dropShadow.offsetY}
+                    style={{
+                      filter: `blur(${style.dropShadow.blur}px)`
+                    }}
+                  >
+                    {cleanedWords[i]}
+                  </text>
+                )}
 
                 {/* OUTLINE */}
                 {style.outline && (
                   <text
                     dominantBaseline="middle"
+                    fill="none"
+                    stroke={style.outline.color}
+                    strokeWidth={style.outline.width}
                     paintOrder="stroke"
-                    style={{
-                      fontFamily: `"${style.fontFamily}"`,
-                      fontSize: style.fontSize,
-                      fontWeight: style.fontWeight ?? 400,
-                      fill: "none",
-                      stroke: style.outline.color,
-                      strokeWidth: style.outline.width,
-                      letterSpacing: style.letterSpacing,
-                    }}
                   >
                     {cleanedWords[i]}
                   </text>
@@ -342,26 +455,22 @@ export const SubtitleRenderer: React.FC<{
                 {/* MAIN TEXT */}
                 <text
                   dominantBaseline="middle"
-                  style={{
-                    fontFamily: `"${style.fontFamily}"`,
-                    fontSize: style.fontSize,
-                    fontWeight: style.fontWeight ?? 400,
-                    fill: style.gradient
+                  fill={
+                    style.gradient
                       ? "url(#subtitle-gradient)"
-                      : style.primaryColor ?? "#fff",
-                    letterSpacing: style.letterSpacing,
-                  }}
+                      : style.primaryColor ?? "#fff"
+                  }
                 >
                   {cleanedWords[i]}
                 </text>
-              </g>
-            );
-          })}
-        </g>
-      </svg>
+                  </g>
+                );
+              })}
+            </g>
+          </svg>
 
-      {/* ================= EMOJIS ================= */}
-      <AbsoluteFill pointerEvents="none">
+          {/* ================= EMOJIS ================= */}
+          <AbsoluteFill style={{ pointerEvents: "none" }}>
   {(() => {
     // Collect emojis from the full subtitle line
     const lineText = active.words.map(w => w.text).join(" ");
@@ -369,8 +478,10 @@ export const SubtitleRenderer: React.FC<{
 
     if (!emojis.length) return null;
 
-    const emojiName = EMOJI_TO_ANIMATED[emojis[0]];
+    type EmojiNameProp = React.ComponentProps<typeof AnimatedEmoji>["emoji"];
+    const emojiName = EMOJI_TO_ANIMATED[emojis[0]] as EmojiNameProp | undefined;
     if (!emojiName) return null;
+    const emojiScale = style.fontSize / 500;
 
     return (
       <div
@@ -378,21 +489,20 @@ export const SubtitleRenderer: React.FC<{
           position: "absolute",
           left: width / 2,
           top: yPos - style.fontSize * 1.8, // 👈 ABOVE TEXT
-          transform: "translate(-50%, -50%) scale(0.18)",
+          transform: `translate(-50%, -50%) scale(${emojiScale})`,
           transformOrigin: "center",
         }}
       >
         <AnimatedEmoji
           emoji={emojiName}
-          muted
-          loop
-          playsInline
           calculateSrc={calculateEmojiSrc}
         />
       </div>
     );
   })()}
 </AbsoluteFill>
+        </>
+      )}
     </AbsoluteFill>
   );
 };
