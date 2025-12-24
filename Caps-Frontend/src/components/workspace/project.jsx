@@ -43,7 +43,13 @@ const Project = ({ }) => {
   const [videoData, setVideoData] = useState(null);
   const [userData, setUserData] = useState(null);
   const user = auth.currentUser;
-  const { loggedIn, setVideoData: setGlobalVideoData, renderingProjectId } = useAppContext();
+  const { 
+    loggedIn, 
+    setVideoData: setGlobalVideoData, 
+    renderingProjectId,
+    setNavigationSource,
+    setIsLoadingFromWorkspace
+  } = useAppContext();
   const pathname = usePathname();
   const router = useRouter();
   const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);
@@ -83,20 +89,27 @@ const Project = ({ }) => {
   };
 
   const hadleEditvideo = useCallback(async (videoId) => {
-    // console.log("🎬 handleEditVideo called with videoId:", videoId);
+    console.log("🎬 handleEditVideo called with videoId:", videoId);
 
     try {
-      // Show loader and start progress
-      setIsLoadingEditVideo(true);
-      setLoadingProgress(0);
+      // Mark navigation source as workspace and enable skeleton UI
+      setNavigationSource('workspace');
+      setIsLoadingFromWorkspace(true);
 
-      // Simulate progress increase
-      const progressInterval = setInterval(() => {
-        setLoadingProgress(prev => {
-          if (prev >= 90) return 90;
-          return prev + Math.random() * 10;
-        });
-      }, 300);
+      // Navigate immediately to edit-video page (NO blocking loader)
+      router.push("/edit-video");
+
+      // Show loader progress in workspace (optional, can be removed if not needed)
+      // setIsLoadingEditVideo(true);
+      // setLoadingProgress(0);
+
+      // // Simulate progress increase
+      // const progressInterval = setInterval(() => {
+      //   setLoadingProgress(prev => {
+      //     if (prev >= 90) return 90;
+      //     return prev + Math.random() * 10;
+      //   });
+      // }, 300);
 
       const token = await getAuthToken();
 
@@ -104,6 +117,7 @@ const Project = ({ }) => {
         console.error("❌ No authentication token available");
         clearInterval(progressInterval);
         setIsLoadingEditVideo(false);
+        setIsLoadingFromWorkspace(false);
         return;
       }
 
@@ -133,6 +147,7 @@ const Project = ({ }) => {
         // Validate project data exists
         if (!payload) {
           console.error("❌ No project data in response:", transcribeResponse.data);
+          setIsLoadingFromWorkspace(false);
           return;
         }
 
@@ -192,26 +207,30 @@ const Project = ({ }) => {
         setVideoData(videoDataToSet);
         setGlobalVideoData(videoDataToSet);
 
-        // console.log("✅ VideoData set, navigating to /edit-video...");
+        // console.log("✅ VideoData set successfully");
 
         // Complete progress
+        clearInterval(progressInterval);
         setLoadingProgress(100);
 
-        // Navigate to edit page with a slight delay to ensure state updates
+        // Clear the workspace loader
         setTimeout(() => {
           setIsLoadingEditVideo(false);
-          router.push("/edit-video");
         }, 500);
+
+        // Note: isLoadingFromWorkspace will be cleared by the editor when captions load
       } else {
         console.error("❌ Transcription failed:", transcribeResponse.data);
         setIsLoadingEditVideo(false);
+        setIsLoadingFromWorkspace(false);
       }
     } catch (error) {
       console.error("❌ Error processing video:", error);
       console.error("Error details:", error.response?.data || error.message);
       setIsLoadingEditVideo(false);
+      setIsLoadingFromWorkspace(false);
     }
-  }, [router, setGlobalVideoData, user]);
+  }, [router, setGlobalVideoData, user, setNavigationSource, setIsLoadingFromWorkspace]);
 
   const updateVideoName = async (videoId, newName) => {
     try {

@@ -58,6 +58,11 @@ import StyleSliders from "./StyleSliders";
 import Timeline from "./timeline";
 import { FrameProvider } from "./FrameContext";
 
+// Skeleton imports
+import CaptionsSkeleton from "./skeletons/CaptionsSkeleton";
+import PreviewSkeleton from "./skeletons/PreviewSkeleton";
+import TimelineSkeleton from "./skeletons/TimelineSkeleton";
+
 // Helper to convert SRT time (HH:MM:SS,ms) to seconds (float)
 const parseSrtTimeToSeconds = (time) => {
   if (!time || typeof time !== "string") return 0;
@@ -143,6 +148,8 @@ const Editor = ({
   isOneword,
   videourl,
   textPosition,
+  showSkeletonUI = false,
+  navigationSource = null,
 }) => {
   // Debug: Log all props to see what we're receiving
   // console.log("Editor props:", {
@@ -180,7 +187,12 @@ const Editor = ({
     isInternalUpdate,
   } = useVideoState();
 
-  let { user, videoData } = useAppContext();
+  let { 
+    user, 
+    videoData, 
+    setIsLoadingFromWorkspace, 
+    isLoadingFromWorkspace 
+  } = useAppContext();
   // Safe accessor for projectId stored in global videoData (set by UploadSimple)
   // console.log("videoData in editor:", videoData);
   const projectId = videoData?.projectId ?? videoData?.projectID ?? null;
@@ -232,6 +244,15 @@ const Editor = ({
     // console.log("Selected Font Color:", selectedfontcolor);
     // console.log("================================");
   }, [selectedStyle, styletempno, selectedfontcolor]);
+  
+  // Clear loading state when data is ready (for workspace flow)
+  useEffect(() => {
+    if (showSkeletonUI && captions && captions.length > 0 && inputVideo) {
+      // Data is loaded, clear the skeleton UI
+      setIsLoadingFromWorkspace(false);
+    }
+  }, [captions, inputVideo, showSkeletonUI, setIsLoadingFromWorkspace]);
+  
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -1366,6 +1387,8 @@ const Editor = ({
               <div className="flex items-center justify-center h-full">
                 <AIEmojiLoader />
               </div>
+            ) : showSkeletonUI ? (
+              <CaptionsSkeleton />
             ) : (
               <>
                 <CaptionContent
@@ -1411,6 +1434,8 @@ const Editor = ({
                 <div className="flex items-center justify-center h-full">
                   <AIEmojiLoader />
                 </div>
+              ) : showSkeletonUI ? (
+                <CaptionsSkeleton />
               ) : (
                 <>
                   <CaptionContent
@@ -1511,53 +1536,65 @@ const Editor = ({
                 </div>
                 <div className="flex flex-col items-center w-full h-full md:h-auto md:min-h-[550px] md:gap-0">
                   <div className="w-full flex items-center justify-center flex-1 md:flex-1 max-w-[280px] md:max-w-full mx-auto mb-4 ">
-                    <RemotionPreview
-                      key={`remotion-${captionVersion}`}
-                      // className="border-4 border-red-500"
-                      ref={playerRef}
-                      subtitles={captions}
-                      style={selectedStyle}
-                      durationInFrames={Math.max(1, Math.round(duration * 30))}
-                      fps={30}
-                      videoSrc={inputVideo}
-                      setDuration={setDuration}
-                      isMuted={isMuted}
-                      watermarkType={ispremium ? 'premium' : 'free'}
-                    />
+                    {showSkeletonUI ? (
+                      <PreviewSkeleton />
+                    ) : (
+                      <RemotionPreview
+                        key={`remotion-${captionVersion}`}
+                        // className="border-4 border-red-500"
+                        ref={playerRef}
+                        subtitles={captions}
+                        style={selectedStyle}
+                        durationInFrames={Math.max(1, Math.round(duration * 30))}
+                        fps={30}
+                        videoSrc={inputVideo}
+                        setDuration={setDuration}
+                        isMuted={isMuted}
+                        watermarkType={ispremium ? 'premium' : 'free'}
+                      />
+                    )}
                   </div>
                   <div className="w-full md:flex hidden">
-                    <SimpleTimeline
-                      playerRef={playerRef}
-                      durationInFrames={Math.max(1, Math.round(duration * 30))}
-                      fps={30}
-                      isMuted={isMuted}
-                      setIsMuted={setIsMuted}
-                      videoResolution={videoResolution}
-                      setVideoResolution={setVideoResolution}
-                      isDropdownOpen={isDropdownOpen}
-                      setIsDropdownOpen={setIsDropdownOpen}
-                      AIEmojiHadler={AIEmojiHadler}
-                      Aiemoji={Aiemoji}
-                      toggleEmojis={toggleEmojis}
-                      hasEmojis={hasEmojis}
-                    />
+                    {showSkeletonUI ? (
+                      <TimelineSkeleton />
+                    ) : (
+                      <SimpleTimeline
+                        playerRef={playerRef}
+                        durationInFrames={Math.max(1, Math.round(duration * 30))}
+                        fps={30}
+                        isMuted={isMuted}
+                        setIsMuted={setIsMuted}
+                        videoResolution={videoResolution}
+                        setVideoResolution={setVideoResolution}
+                        isDropdownOpen={isDropdownOpen}
+                        setIsDropdownOpen={setIsDropdownOpen}
+                        AIEmojiHadler={AIEmojiHadler}
+                        Aiemoji={Aiemoji}
+                        toggleEmojis={toggleEmojis}
+                        hasEmojis={hasEmojis}
+                      />
+                    )}
                   </div>
                   <div className="w-full h-[80px] md:hidden flex items-center justify-center">
-                    <SimpleTimeline
-                      playerRef={playerRef}
-                      durationInFrames={Math.max(1, Math.round(duration * 30))}
-                      fps={30}
-                      isMuted={isMuted}
-                      setIsMuted={setIsMuted}
-                      videoResolution={videoResolution}
-                      setVideoResolution={setVideoResolution}
-                      isDropdownOpen={isDropdownOpen}
-                      setIsDropdownOpen={setIsDropdownOpen}
-                      AIEmojiHadler={AIEmojiHadler}
-                      Aiemoji={Aiemoji}
-                      toggleEmojis={toggleEmojis}
-                      hasEmojis={hasEmojis}
-                    />
+                    {showSkeletonUI ? (
+                      <TimelineSkeleton />
+                    ) : (
+                      <SimpleTimeline
+                        playerRef={playerRef}
+                        durationInFrames={Math.max(1, Math.round(duration * 30))}
+                        fps={30}
+                        isMuted={isMuted}
+                        setIsMuted={setIsMuted}
+                        videoResolution={videoResolution}
+                        setVideoResolution={setVideoResolution}
+                        isDropdownOpen={isDropdownOpen}
+                        setIsDropdownOpen={setIsDropdownOpen}
+                        AIEmojiHadler={AIEmojiHadler}
+                        Aiemoji={Aiemoji}
+                        toggleEmojis={toggleEmojis}
+                        hasEmojis={hasEmojis}
+                      />
+                    )}
                   </div>
                 </div>
               </div>
