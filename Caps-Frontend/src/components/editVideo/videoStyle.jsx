@@ -51,7 +51,7 @@ const VideoStyleComponent = ({
       : "https://cdn.capsai.co/fontStyleImages/Frost.png",
     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Dakait.png"
-      : "https://cdn.capsai.co/fontStyleImages/Dakait.png",
+      : "https://cdn.capsai.co/fontStyleImages/Dakaitd.png",
     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Goodd.png"
       : "https://cdn.capsai.co/fontStyleImages/Good.png",
