@@ -8,7 +8,7 @@ const button = ({ buttonname }) => {
   const { theme } = useTheme();
   return (
     <>
-      <Link className="" href="/upload-video">
+      <Link className="" href="/">
         <div
           className="flex h-[51px] justify-center items-center py-4 px-8 rounded-full"
           style={
