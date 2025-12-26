@@ -90,10 +90,10 @@ export const RemotionRoot: React.FC = () => {
       height={1920}
       schema={subtitleVideoSchema}
       defaultProps={{
-        videoSrc: staticFile("remotion-assets/test.mp4"),
-        subtitles,
-        stylePreset: "gradient-rainbow",
-        watermarkType: "paid",
+        videoSrc: "/remotion-assets/test.mp4",
+          subtitles,
+          style: "gradient-rainbow",
+          watermarkType: 'free', // Change to 'paid' for paid users
       }}
     />
   );

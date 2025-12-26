@@ -275,12 +275,12 @@ export const SubtitleRenderer: React.FC<{
       {/* WATERMARK */}
       {watermarkType === "free" && (
         <img
-          src={staticFile("watermark.png")}
+          src={"./newWatermark.png"}
           style={{
             position: "absolute",
-            top: 40,
-            right: 40,
-            width: 160,
+            top: 100,
+            right: 60,
+            width: isRendering ? 180 : 300,
             opacity: 0.6,
           }}
         />
