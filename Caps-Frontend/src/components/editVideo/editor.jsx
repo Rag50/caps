@@ -207,19 +207,12 @@ const Editor = ({
   // Direct style object - default to 'ice' preset
   const [selectedStyle, setSelectedStyle] = useState({
     position: "80%",
-    primaryColor: "#00FFFF",
-    secondaryColor: "#00FFFF",
-    backgroundColor: "transparent",
-    fontFamily: "Anton",
-    fontSize: 100,
-    fontWeight: 400,
-    fontStyle: "normal",
-    lineHeight: "normal",
-    letterSpacing: "0.72px",
-    textTransform: "none",
-    textShadow: "2px 2px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60), 0px 4px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.40), 2px 2px 40px rgba(0,0,0,0.60), -2px -2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60)",
-    strokeColor: "#000000",
-    strokeWidth: 0,
+    fontFamily: "Black Han Sans",
+    fontSize: 85,
+    gradient: {
+      colors: ["#00ffff", "#e0ffff", "#add8e6"],
+      angle: 97,
+    },
   });
 
   const [styletempno, setStyletempno] = useState(2);

@@ -22,7 +22,7 @@ export default function RootLayout({ children }) {
         />
 
         <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;700&family=Luckiest+Guy&family=Rubik+Glitch&family=Zilla+Slab+Highlight&family=Montserrat:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Black+Han+Sans&family=Cinzel:wght@400;700&family=Heebo:wght@400;700&family=Inter:wght@400;700&family=Jost:wght@400;700&family=Luckiest+Guy&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;700&family=Playfair+Display:wght@400;700&family=Rubik+Glitch&family=Rubik+Mono+One&family=Rubik+Wet+Paint&family=Schibsted+Grotesk:wght@400;700&family=Shojumaru&family=Zilla+Slab+Highlight&display=swap"
         rel="stylesheet"
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
