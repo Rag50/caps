@@ -4,7 +4,8 @@ import React, { useRef, useEffect } from "react";
 import { Player } from "@remotion/player";
 import { SubtitleRenderer } from "../../remotion/SubtitleRenderer";
 import { staticFile } from "remotion";
-import SimpleTimeline from "./SimpleTimeline";
+// import { loadFonts } from "../../remotion/fonts";
+import { useResolvedStyles } from "../../hooks/useResolvedStyles";
 
 // Helper to parse SRT time string to seconds
 const parseTime = (time) => {
@@ -38,14 +39,30 @@ const RemotionPreview = React.forwardRef(({
         };
     }, [videoSrc, setDuration]);
 
-    // Ensure subtitles have numeric start/end times
-    const normalizedSubtitles = React.useMemo(() => {
-        return (subtitles || []).map(s => ({
-            ...s,
-            startTime: typeof s.startSeconds === 'number' ? s.startSeconds : parseTime(s.startTime),
-            endTime: typeof s.endSeconds === 'number' ? s.endSeconds : parseTime(s.endTime)
-        }));
-    }, [subtitles]);
+  /* ================= NORMALIZE SUBTITLES ================= */
+
+  const normalizedSubtitles = React.useMemo(() => {
+    return (subtitles || []).map((s) => ({
+      ...s,
+      startTime:
+        typeof s.startSeconds === "number"
+          ? s.startSeconds
+          : parseTime(s.startTime),
+      endTime:
+        typeof s.endSeconds === "number"
+          ? s.endSeconds
+          : parseTime(s.endTime),
+    }));
+  }, [subtitles]);
+
+  /* ================= STYLE RESOLUTION ================= */
+
+  const resolvedStyle = useResolvedStyles(style);
+
+  // console.log("RemotionPreview → resolvedStyle", resolvedStyle);
+
+
+  /* ================= RENDER ================= */
 
     return (
         <div 
