@@ -4,8 +4,8 @@ import React, { useEffect } from "react";
 import { Player } from "@remotion/player";
 import { SubtitleRenderer } from "../../remotion/SubtitleRenderer";
 import { staticFile } from "remotion";
-import { STYLE_PRESETS } from "../../remotion/stylePresets";
 import { loadFonts } from "../../remotion/fonts";
+import { useResolvedStyles } from "../../hooks/useResolvedStyles";
 
 /* ================= TIME PARSER ================= */
 
@@ -71,30 +71,12 @@ const RemotionPreview = React.forwardRef((props, ref) => {
     }));
   }, [subtitles]);
 
-  /* ================= STYLE RESOLUTION (CRITICAL FIX) ================= */
+  /* ================= STYLE RESOLUTION ================= */
 
-  const resolvedStyle = React.useMemo(() => {
-    const base =
-      typeof style === "string"
-        ? STYLE_PRESETS[style] || STYLE_PRESETS.base
-        : STYLE_PRESETS.base;
+  const resolvedStyle = useResolvedStyles(style);
 
-    if (style && typeof style === "object") {
-      return {
-        ...base,
-        ...style,
-        outline: style.outline ?? base.outline,
-        fontWeight: style.fontWeight ?? base.fontWeight ?? 400,
-      };
-    }
+  // console.log("RemotionPreview → resolvedStyle", resolvedStyle);
 
-    return {
-      ...base,
-      fontWeight: base.fontWeight ?? 400,
-    };
-  }, [style]);
-
-//   console.log("RemotionPreview → resolvedStyle", resolvedStyle);
 
   /* ================= RENDER ================= */
 
