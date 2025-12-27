@@ -8,8 +8,6 @@ import Editor from "./editor";
 // Test mode flag - set to true to use test data without uploading
 const USE_TEST_DATA = false;
 
-// Sample test data for development/testing purposes
-
 const TEST_VIDEO_DATA = {
   inputFile: "/remotion-assets/test.mp4", // Your test video in public folder
   inputFileExport: "gs://subtitlegen-input/test_video.mp4",

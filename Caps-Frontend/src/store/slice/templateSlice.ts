@@ -1,5 +1,3 @@
-import { STYLE_PRESETS } from '../../remotion/stylePresets';
-
 const templateSlice = (set: any, get: any) => ({
   captionColors: [
     { color: "#FFFF00" },
