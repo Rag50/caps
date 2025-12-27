@@ -10,23 +10,33 @@ import { STYLE_PRESETS } from "../remotion/stylePresets";
  */
 export const useResolvedStyles = (style) => {
   const resolvedStyle = useMemo(() => {
+    // Default base style
+    const defaultBase = {
+      position: "80%",
+      primaryColor: "#FFFFFF",
+      fontSize: 130,
+      fontFamily: "Montserrat",
+      fontWeight: 400,
+    };
+
+    // Get base style from preset or use default
     const base =
       typeof style === "string"
-        ? STYLE_PRESETS[style] || STYLE_PRESETS.base
-        : STYLE_PRESETS.base;
+        ? STYLE_PRESETS[style] || defaultBase
+        : defaultBase;
 
     if (style && typeof style === "object") {
       return {
         ...base,
         ...style,
-        outline: style.outline ?? base.outline,
-        fontWeight: style.fontWeight ?? base.fontWeight ?? 400,
+        outline: style.outline ?? base?.outline,
+        fontWeight: style.fontWeight ?? base?.fontWeight ?? 400,
       };
     }
 
     return {
       ...base,
-      fontWeight: base.fontWeight ?? 400,
+      fontWeight: base?.fontWeight ?? 400,
     };
   }, [style]);
 

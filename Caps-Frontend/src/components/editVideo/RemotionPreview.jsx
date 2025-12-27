@@ -4,7 +4,7 @@ import React, { useRef, useEffect } from "react";
 import { Player } from "@remotion/player";
 import { SubtitleRenderer } from "../../remotion/SubtitleRenderer";
 import { staticFile } from "remotion";
-import { loadFonts } from "../../remotion/fonts";
+// import { loadFonts } from "../../remotion/fonts";
 import { useResolvedStyles } from "../../hooks/useResolvedStyles";
 
 // Helper to parse SRT time string to seconds

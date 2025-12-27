@@ -663,7 +663,7 @@ const Editor = ({
         setRenderingProjectId(projectId);
 
         // Navigate to workspace immediately
-        // router.push("/workspace/projects");
+        router.push("/workspace/projects");
       } catch (error) {
         console.error("Error customizing subtitles: ", error);
         setShowWelcome(false);
