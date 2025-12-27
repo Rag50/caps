@@ -57,6 +57,7 @@ import VideoStyleComponent from "./videoStyle";
 import StyleSliders from "./StyleSliders";
 import Timeline from "./timeline";
 import { FrameProvider } from "./FrameContext";
+import { useResolvedStyles } from "../../hooks/useResolvedStyles";
 
 // Helper to convert SRT time (HH:MM:SS,ms) to seconds (float)
 const parseSrtTimeToSeconds = (time) => {
@@ -223,6 +224,9 @@ const Editor = ({
   });
 
   const [styletempno, setStyletempno] = useState(2);
+
+  // Use the hook to get resolved styles for RemotionPreview and backend
+  const resolvedStyles = useResolvedStyles(selectedStyle);
 
   // Debug: Log whenever selectedStyle changes
   useEffect(() => {
@@ -627,7 +631,9 @@ const Editor = ({
           );
         }
 
-        formData.append("style", JSON.stringify(styleOverrides));
+        // Use resolved styles from the hook (same styles used in RemotionPreview)
+        // console.log("Resolved styles being sent to backend:", resolvedStyles);
+        formData.append("style", JSON.stringify(resolvedStyles));
 
         // Start the API call without awaiting - fire and forget
         axios.post(
@@ -657,7 +663,7 @@ const Editor = ({
         setRenderingProjectId(projectId);
 
         // Navigate to workspace immediately
-        router.push("/workspace/projects");
+        // router.push("/workspace/projects");
       } catch (error) {
         console.error("Error customizing subtitles: ", error);
         setShowWelcome(false);
