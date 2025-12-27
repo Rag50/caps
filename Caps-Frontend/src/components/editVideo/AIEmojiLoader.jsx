@@ -12,7 +12,7 @@ const EMOJI_STATES = [
     subtitle: "Placing emojis in your captions...",
   },
   {
-    title: "Generating captions...",
+    title: "Analyzing captions...",
     subtitle: "Finalizing your enhanced subtitles...",
   },
 ];
