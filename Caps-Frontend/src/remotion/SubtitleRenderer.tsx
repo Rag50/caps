@@ -211,8 +211,10 @@ export const SubtitleRenderer: React.FC<{
       ? (parseFloat(style.position) / 100) * height
       : height * 0.6;
 
+  //Use 0.5x in frontend for speed
+
   const calculateEmojiSrc = ({ emoji }: { emoji: string }) => {
-    return staticFile(`emoji/${emoji}-1x.webm`);
+    return staticFile(`emoji/${emoji}-0.5x.webm`);
   };
 
   /* ================= CANVAS SPACING ================= */
