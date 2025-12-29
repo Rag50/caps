@@ -471,7 +471,7 @@ export const SubtitleRenderer: React.FC<{
             </g>
           </svg>
 
-          {/* ================= EMOJIS ================= */}
+          {/* ================= EMOJIS =================
           <AbsoluteFill style={{ pointerEvents: "none" }}>
   {(() => {
     // Collect emojis from the full subtitle line
@@ -502,7 +502,36 @@ export const SubtitleRenderer: React.FC<{
       </div>
     );
   })()}
-</AbsoluteFill>
+</AbsoluteFill> */}
+
+      {/* ================= EMOJIS (STATIC) ================= */}
+      <AbsoluteFill style={{ pointerEvents: "none" }}>
+        {(() => {
+          const lineText = active.words.map(w => w.text).join(" ");
+          const emojis = extractEmojis(lineText);
+
+          if (!emojis.length) return null;
+
+          const emojiChar = emojis[0]; // 👈 actual Unicode emoji
+
+          return (
+            <div
+              style={{
+                position: "absolute",
+                left: width / 2,
+                top: yPos - style.fontSize * 1.8,
+                transform: `translate(-50%, -50%)`,
+                fontSize: style.fontSize * 1.4,
+                lineHeight: 1,
+                textAlign: "center",
+                userSelect: "none",
+              }}
+            >
+              {emojiChar}
+            </div>
+          );
+        })()}
+      </AbsoluteFill>
         </>
       )}
     </AbsoluteFill>
