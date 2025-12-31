@@ -46,12 +46,12 @@ export const metadata = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Can I export subtitles?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, export SRT, VTT, or TXT subtitles for YouTube, Reels, etc." }},
-      { "@type": "Question", "name": "Is there watermark-free export?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, all paid tiers include watermark-free downloads." }},
-      { "@type": "Question", "name": "Which languages are supported?", "acceptedAnswer": { "@type": "Answer", "text": "We support over 30 languages including English, Spanish, French, Hindi, Arabic, and more." }},
-      { "@type": "Question", "name": "Can I edit the subtitles after they are generated?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can review and manually edit any generated subtitles before exporting." }},
-      { "@type": "Question", "name": "Do you support different video formats?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, popular formats like MP4, MOV, and AVI are supported for subtitle generation." }},
-      { "@type": "Question", "name": "Is there a free trial?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can try our service for free with limited exports before upgrading." }}
+      { "@type": "Question", "name": "Can I export subtitles?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, export SRT, VTT, or TXT subtitles for YouTube, Reels, etc." } },
+      { "@type": "Question", "name": "Is there watermark-free export?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, all paid tiers include watermark-free downloads." } },
+      { "@type": "Question", "name": "Which languages are supported?", "acceptedAnswer": { "@type": "Answer", "text": "We support over 30 languages including English, Spanish, French, Hindi, Arabic, and more." } },
+      { "@type": "Question", "name": "Can I edit the subtitles after they are generated?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can review and manually edit any generated subtitles before exporting." } },
+      { "@type": "Question", "name": "Do you support different video formats?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, popular formats like MP4, MOV, and AVI are supported for subtitle generation." } },
+      { "@type": "Question", "name": "Is there a free trial?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can try our service for free with limited exports before upgrading." } }
     ]
   },
 };
@@ -60,7 +60,7 @@ export const metadata = {
 export default function Home() {
   return (
     <>
-       <div className="dark:bg-black">
+      <div className="dark:bg-black">
 
         {/* 🔥 FIXED LCP HERO WRAPPER */}
         <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 rounded-2xl h-[393px] md:h-[781px] ">
@@ -105,11 +105,10 @@ export default function Home() {
             <Card />
           </div>
 
-          <h2 
-            className="text-center text-[44px] md:text-6xl px-2 md:px-0 mt-6 md:mt-[120px] leading-[1.2] md:leading-[1] tracking-[-0.02em] md:tracking-[0]"
-            style={{ fontFamily: "Anton, sans-serif" }}
+          <h2
+            className="text-center text-[44px] md:text-6xl px-2 md:px-0 mt-6 md:mt-[120px] leading-[1.2] md:leading-[1] tracking-[-0.02em] md:tracking-[0] font-anton"
           >
-            Trusted by <br className="block md:hidden"/> 10,000 + Creators Across Globe
+            Trusted by <br className="block md:hidden" /> 10,000 + Creators Across Globe
           </h2>
 
           <TestimonialCarousel />

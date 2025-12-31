@@ -1,6 +1,6 @@
 import YtShorts from "@/components/shorts/YtShorts";
 import { Metadata } from "next";
-import GoogleAd from './GoogleAd';
+// import GoogleAd from './GoogleAd';
 import Script from 'next/script';
 
 // SEO-optimized metadata
@@ -326,19 +326,18 @@ const Page = () => {
       />
       {/* Preconnect to critical resources for LCP optimization */}
       <link rel="preconnect" href="https://cdn.capsai.co" crossOrigin="anonymous" />
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
       <link rel="dns-prefetch" href="https://capsaiop.shop" />
       <link rel="dns-prefetch" href="https://capsaistore.blob.core.windows.net" />
-      <link rel="dns-prefetch" href="https://caps-85254.firebaseapp.com" />
+
       <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-      
+
       {/* Load the main AdSense script after page interactive to avoid blocking LCP */}
-      <Script
+      {/* <Script
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039378945132607"
         crossOrigin="anonymous"
         strategy="lazyOnload"
-      />
+      /> */}
 
       {/* First Ad - Only on Mobile */}
       {/* <GoogleAd 
