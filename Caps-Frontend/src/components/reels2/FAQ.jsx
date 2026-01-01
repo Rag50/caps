@@ -73,6 +73,175 @@ const faqData = [
     answer:
       "Our tool stands out by being free, ad-free, and feature-rich. Unlike many competitors, we don’t show ads or require logins, and our downloads never have watermarks. We also add extra value with our subtitle service, allowing instant captioning of videos. In short, you get high-quality HD videos without hassle – perfect for social media managers, creators, or anyone who wants a smooth, professional download experience.",
   },
+  {
+    id: "item-13",
+    question: "Can I use this tool to download Reels?",
+    answer:
+      "Yes, the downloader supports Instagram Reels as well as regular videos.",
+  },
+  {
+    id: "item-14",
+    question: "Do I need to log in to Instagram?",
+    answer:
+      "No. You only need the public link of the post. No account or password is required.",
+  },
+  {
+    id: "item-15",
+    question: "Can I download videos from private Instagram accounts?",
+    answer:
+      "No. Videos from private accounts cannot be downloaded through public tools.",
+  },
+  {
+    id: "item-16",
+    question: "Can I download Instagram Stories or Highlights?",
+    answer:
+      "You can download public Story Highlights. Live videos after streaming generally cannot be downloaded.",
+  },
+  {
+    id: "item-17",
+    question: "Does the downloader store my videos or data?",
+    answer:
+      "No. We do not collect user data or store download history.",
+  },
+  {
+    id: "item-18",
+    question: "Can I download on iPhone or Android?",
+    answer:
+      "Yes. Use any browser such as Safari or Chrome, paste the link, and download directly to your device.",
+  },
+  {
+    id: "item-19",
+    question: "Why is the video not downloading?",
+    answer:
+      "Check if the post is public, the link is correct, the video still exists, or try another browser or device.",
+  },
+  {
+    id: "item-20",
+    question: "How do I copy an Instagram video link?",
+    answer:
+      "Tap the three dots on the post and choose Copy Link on mobile or copy the URL from the address bar on desktop.",
+  },
+  {
+    id: "item-21",
+    question: "Can I download IGTV videos?",
+    answer:
+      "Yes, IGTV videos are supported just like normal video posts and Reels.",
+  },
+  {
+    id: "item-22",
+    question: "Does this work on PC and Mac?",
+    answer:
+      "Yes, it works in any web browser on Windows, macOS, and Linux without software installation.",
+  },
+  {
+    id: "item-23",
+    question: "Will the audio be included with the video?",
+    answer:
+      "Yes. Videos are downloaded with original sound included.",
+  },
+  {
+    id: "item-24",
+    question: "Can I download multiple videos at once?",
+    answer:
+      "Currently downloads are processed one link at a time.",
+  },
+  {
+    id: "item-25",
+    question: "Can I reupload a downloaded video?",
+    answer:
+      "Only with the creator’s permission. Otherwise, it may violate copyright laws and Instagram policies.",
+  },
+  {
+    id: "item-26",
+    question: "Does it work if I use VPN?",
+    answer:
+      "Yes. It works normally with VPN as long as your connection is stable.",
+  },
+  {
+    id: "item-27",
+    question: "Do downloaded videos expire?",
+    answer:
+      "No, once downloaded the file stays on your device until you delete it.",
+  },
+  {
+    id: "item-28",
+    question: "Can I download Instagram carousel posts?",
+    answer:
+      "Yes, you can download videos or photos from carousel posts using their link.",
+  },
+  {
+    id: "item-29",
+    question: "What should I do if the video plays instead of downloading?",
+    answer:
+      "Right-click or long-press the video and choose Save video as to force download.",
+  },
+  {
+    id: "item-30",
+    question: "Is any software installation required?",
+    answer:
+      "No installation or extension is required. Everything works online in your browser.",
+  },
+  {
+    id: "item-31",
+    question: "In what format are Instagram videos downloaded?",
+    answer:
+      "All videos are downloaded in MP4 format, compatible with all devices.",
+  },
+  {
+    id: "item-32",
+    question: "Can businesses use this tool?",
+    answer:
+      "Yes, marketers and social media managers use it for research and archiving. Always respect creator rights.",
+  },
+  {
+    id: "item-33",
+    question: "Can I download full-HD Reels?",
+    answer:
+      "Yes, Reels are saved in the highest quality available, typically 720p or 1080p.",
+  },
+  {
+    id: "item-34",
+    question: "Can I download only audio from Instagram videos?",
+    answer:
+      "The tool currently focuses on MP4 video downloads. Audio-only extraction is not supported.",
+  },
+  {
+    id: "item-35",
+    question: "Is my privacy protected?",
+    answer:
+      "Yes. You remain anonymous and no personal information is required.",
+  },
+  {
+    id: "item-36",
+    question: "What content can be downloaded?",
+    answer:
+      "Any public Instagram video post, Reel, IGTV, or carousel containing video.",
+  },
+  {
+    id: "item-37",
+    question: "Can I save Instagram profile pictures?",
+    answer:
+      "Some tools support profile photo download. Our main tool focuses on video downloads.",
+  },
+  {
+    id: "item-38",
+    question: "Does it support older Instagram app versions or Instagram Lite?",
+    answer:
+      "Yes. As long as you can copy the post link, the downloader will work.",
+  },
+  {
+    id: "item-39",
+    question: "Will downloaded videos keep captions or comments?",
+    answer:
+      "No. Only the video file is downloaded. Captions and comments are not included.",
+  },
+  {
+    id: "item-40",
+    question: "Does it work for Reels with music?",
+    answer:
+      "Yes. Reels with music download with audio included in the MP4 file.",
+  }
+
 ];
 
 const FAQ = () => {
