@@ -16,7 +16,11 @@ export default function Footer() {
         </div>
 
         <h1
-          className="px-10 text-2xl text-center md:text-3xl md:px-0 font-playfair italic"
+          className="px-10 text-2xl text-center md:text-3xl md:px-0"
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: "italic",
+          }}
         >
           Save around hundreds of hours with CapsAI
         </h1>
@@ -50,12 +54,9 @@ export default function Footer() {
 
         <div className="items-center justify-center md:hidden">
           <h3 className="text-center md:hidden ">Powered by</h3>
-          <Image
+          <img
             src="https://cdn.capsai.co/images/Poweredbyimages.png"
-            width={2339}
-            height={299}
-            className="w-[300px] h-auto m-auto mt-2"
-            alt="Powered by capsai"
+            className="w-[300px] h-full m-auto mt-2"
           />
         </div>
         <div className="flex flex-col mb-6 item-center justify-center text-center gap-[24px]">
@@ -94,11 +95,9 @@ export default function Footer() {
               </h1>
               <div className="mt-5 ">
                 <h3 className="mb-2">Powered by</h3>
-                <Image
+                <img
                   src="https://cdn.capsai.co/images/Poweredbyimages.png"
-                  width={2339}
-                  height={299}
-                  className="w-1/2 h-auto"
+                  className="w-1/2 h-2/3"
                   alt="Powered by capsai"
                 />
               </div>
@@ -196,7 +195,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
+      </div> 
     </>
   );
 }

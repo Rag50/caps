@@ -1,5 +1,5 @@
 import localFont from 'next/font/local'
-import { Schibsted_Grotesk, Bangers as BangersGoogle, Shojumaru, Anton, Jost, Playfair_Display, Luckiest_Guy, Rubik_Glitch, Zilla_Slab_Highlight, Montserrat } from 'next/font/google'
+import { Schibsted_Grotesk, Bangers as BangersGoogle, Shojumaru, Anton, Jost } from 'next/font/google'
 
 // Configure the Schibsted Grotesk font from Google Fonts
 export const schibstedGrotesk = Schibsted_Grotesk({
@@ -68,87 +68,4 @@ export const futura = localFont({
   src: '../fonts/FuturaLTProBold.otf',
   display: 'swap',
   variable: '--font-futura',
-})
-
-// Configure Playfair Display
-export const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  display: 'swap',
-  variable: '--font-playfair-display',
-})
-
-// Configure Luckiest Guy
-export const luckiestGuy = Luckiest_Guy({
-  subsets: ['latin'],
-  weight: ['400'],
-  display: 'swap',
-  variable: '--font-luckiest-guy',
-})
-
-// Configure Rubik Glitch
-export const rubikGlitch = Rubik_Glitch({
-  subsets: ['latin'],
-  weight: ['400'],
-  display: 'swap',
-  variable: '--font-rubik-glitch',
-})
-
-// Configure Zilla Slab Highlight
-export const zillaSlabHighlight = Zilla_Slab_Highlight({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  display: 'swap',
-  variable: '--font-zilla-slab-highlight',
-})
-
-// Configure Montserrat
-export const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-montserrat',
-})
-
-// Configure Gilroy (local)
-export const gilroy = localFont({
-  src: [
-    {
-      path: '../fonts/gilroy/Gilroy-Light.ttf',
-      weight: '300',
-      style: 'normal',
-    },
-    {
-      path: '../fonts/gilroy/Gilroy-Regular.ttf',
-      weight: '400',
-      style: 'normal',
-    },
-    {
-      path: '../fonts/gilroy/Gilroy-Medium.ttf',
-      weight: '500',
-      style: 'normal',
-    },
-    {
-      path: '../fonts/gilroy/Gilroy-SemiBold.ttf',
-      weight: '600',
-      style: 'normal',
-    },
-    {
-      path: '../fonts/gilroy/Gilroy-Bold.ttf',
-      weight: '700',
-      style: 'normal',
-    },
-    {
-      path: '../fonts/gilroy/Gilroy-ExtraBold.ttf',
-      weight: '800',
-      style: 'normal',
-    },
-    {
-      path: '../fonts/gilroy/Gilroy-Black.ttf',
-      weight: '900',
-      style: 'normal',
-    },
-  ],
-  display: 'swap',
-  variable: '--font-gilroy',
 })

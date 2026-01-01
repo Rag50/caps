@@ -6,14 +6,13 @@ const serverConfigs = {
 
 const baseConfig = {
   distDir: process.env.BUILD_DIR || ".next",
-  // output: "standalone", // Disabled to avoid Windows symlink permission errors
+  output: "standalone",
   serverRuntimeConfig: {
     apiUrl: serverConfigs.apiUrl,
   },
   compiler: {},
   experimental: {
     proxyTimeout: 100000 * 120,
-    optimizeCss: true,
   },
 
   async rewrites() {
@@ -33,8 +32,8 @@ const baseConfig = {
     ];
   },
   images: {
-    // unoptimized: true, // Disabled to allow Next.js Image Optimization
-    domains: ['lh3.googleusercontent.com', 'storage.googleapis.com', 'cdn.capsai.co', 'cdn.sanity.io', 'capsaistore.blob.core.windows.net', 'assetssitecaps.s3.ap-south-1.amazonaws.com', 'api.dicebear.com', 'via.placeholder.com'],
+    unoptimized: true,
+    domains: ['lh3.googleusercontent.com','storage.googleapis.com', 'cdn.capsai.co', 'cdn.sanity.io','capsaistore.blob.core.windows.net','assetssitecaps.s3.ap-south-1.amazonaws.com', 'api.dicebear.com', 'via.placeholder.com'],
     formats: ['image/avif', 'image/webp'],
   },
   webpack(config, { isServer }) {

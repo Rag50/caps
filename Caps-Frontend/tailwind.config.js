@@ -15,16 +15,6 @@ module.exports = {
 				"gradient-linear": "linear-gradient(to right, var(--tw-gradient-stops))",
 				'custom-light-gradient': "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
 			}),
-			fontFamily: {
-				anton: ['var(--font-anton)', 'sans-serif'],
-				playfair: ['var(--font-playfair-display)', 'serif'],
-				luckiest: ['var(--font-luckiest-guy)', 'cursive'],
-				rubikGlitch: ['var(--font-rubik-glitch)', 'cursive'],
-				zilla: ['var(--font-zilla-slab-highlight)', 'serif'],
-				montserrat: ['var(--font-montserrat)', 'sans-serif'],
-				bangers: ['var(--font-bangers)', 'cursive'],
-				blackHanSans: ['var(--font-black-han-sans)', 'sans-serif'],
-			},
 			colors: {
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',

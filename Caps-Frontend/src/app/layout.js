@@ -3,7 +3,7 @@ import Script from 'next/script';
 import "./globals.css";
 
 // Import your fonts and the new Providers component
-import { bangers, blackHanSans, voyage, futura, schibstedGrotesk, bangersGoogle, shojumaru, playfairDisplay, luckiestGuy, rubikGlitch, zillaSlabHighlight, montserrat, anton, gilroy } from '../lib/fonts';
+import { bangers, blackHanSans, voyage, futura, schibstedGrotesk, bangersGoogle, shojumaru } from '../lib/fonts';
 import { Providers } from './providers';
 import { ThemeProvider } from '../context/ThemeContext'; // Your main theme provider
 
@@ -15,10 +15,18 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <head>
 
+        <Script
+          strategy="lazyOnload"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039378945132607"
+          crossOrigin="anonymous"
+        />
 
-
-
-
+        <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;700&family=Luckiest+Guy&family=Rubik+Glitch&family=Zilla+Slab+Highlight&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
 
         {/* Scripts can be placed in the <head> if needed */}
@@ -37,15 +45,15 @@ export default function RootLayout({ children }) {
         />
 
       </head>
-
+      
       <body
-        className={`${gilroy.variable} ${inter.className} min-h-screen ${bangers.variable} ${blackHanSans.variable} ${voyage.variable} ${futura.variable} ${schibstedGrotesk.variable} ${bangersGoogle.variable} ${shojumaru.variable} ${playfairDisplay.variable} ${luckiestGuy.variable} ${rubikGlitch.variable} ${zillaSlabHighlight.variable} ${montserrat.variable} ${anton.variable}`}
+        className={`${inter.className} min-h-screen ${bangers.variable} ${blackHanSans.variable} ${voyage.variable} ${futura.variable} ${schibstedGrotesk.variable} ${bangersGoogle.variable} ${shojumaru.variable}`}
       >
         <ThemeProvider>
-          {/* Wrap the application with your new client-side provider component */}
-          <Providers>
-            {children}
-          </Providers>
+            {/* Wrap the application with your new client-side provider component */}
+            <Providers>
+              {children}
+            </Providers>
         </ThemeProvider>
       </body>
     </html>

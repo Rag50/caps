@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useTheme } from "../../context/ThemeContext";
 
 import React, { useState, useRef } from "react";
@@ -64,46 +63,39 @@ export default function TestimonialCarousel() {
       <div className="relative w-[88%] mx-auto">
         {/* Carousel viewport with overflow hidden */}
         <div className="relative overflow-hidden">
-          {/* Inner container that is now scrollable */}
-          <div
-            ref={scrollContainerRef}
-            className="flex items-center space-x-8 overflow-x-auto scroll-smooth scrollbar-hide"
-          >
-            {/* Mapping through the images to create slides */}
-            {imageTestimonials.map((src, index) => (
-              <div key={index} className="flex-shrink-0">
-                <Image
-                  src={src}
-                  alt={`Testimonial card ${index + 1}`}
-                  width={575}
-                  height={740}
-                  className="object-contain w-auto h-auto max-w-[80vw] md:max-w-sm rounded-lg"
-                  sizes="(max-width: 768px) 80vw, 30vw"
-                />
-              </div>
-            ))}
-          </div>
+            {/* Inner container that is now scrollable */}
+            <div
+                ref={scrollContainerRef}
+                className="flex items-center space-x-8 overflow-x-auto scroll-smooth scrollbar-hide"
+            >
+                {/* Mapping through the images to create slides */}
+                {imageTestimonials.map((src, index) => (
+                    <div key={index} className="flex-shrink-0">
+                         <img
+                            src={src}
+                            alt={`Testimonial card ${index + 1}`}
+                            className="object-contain w-auto h-auto max-w-[80vw] md:max-w-sm rounded-lg"
+                        />
+                    </div>
+                ))}
+            </div>
         </div>
       </div>
 
       {/* Heart Emoji - positioned relative to the main container */}
       <div className="absolute top-[8%] right-[5%] md:top-[15%] md:right-[15%] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none">
-        <Image
+        <img
           src="https://cdn.capsai.co/heart.png"
           alt="Heart Emoji"
-          width={130}
-          height={130}
           className="object-contain w-full h-full"
         />
       </div>
 
       {/* Thumb Emoji - positioned relative to the main container */}
       <div className="absolute bottom-[10%] left-[15%] md:bottom-[15%] md:left-[15%] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none">
-        <Image
+        <img
           src="https://cdn.capsai.co/thumb.png"
           alt="Thumbs Up Emoji"
-          width={130}
-          height={130}
           className="object-contain w-full h-full"
         />
       </div>

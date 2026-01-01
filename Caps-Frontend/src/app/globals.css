@@ -2,10 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-
+@font-face {
+  font-family: "Gilroy";
+  src: local("Gilroy"),
+    url(../fonts//gilroy/Gilroy-Regular.ttf) format("truetype");
+}
 
 @layer base {
-
   /* body {
     @apply dark:bg-[url('/assets/dark-mode/common-bg.png')] bg-white dark:text-white text-black;
   } */
@@ -36,7 +39,6 @@
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
   }
-
   .dark {
     --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
@@ -69,7 +71,7 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: var(--font-gilroy), sans-serif;
+  font-family: "Gilroy";
 }
 
 html,
@@ -78,7 +80,6 @@ body {
   margin: 0;
   padding: 0;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .animate-slider {
     animation: none;
@@ -89,60 +90,45 @@ body {
   0% {
     background-image: url("../assets/bg-animation/frame1.svg");
   }
-
   7.69% {
     background-image: url("../assets/bg-animation/frame2.svg");
   }
-
   15.38% {
     background-image: url("../assets/bg-animation/frame3.svg");
   }
-
   23.08% {
     background-image: url("../assets/bg-animation/frame4.svg");
   }
-
   30.77% {
     background-image: url("../assets/bg-animation/frame5.svg");
   }
-
   38.46% {
     background-image: url("../assets/bg-animation/frame6.svg");
   }
-
   46.15% {
     background-image: url("../assets/bg-animation/frame7.svg");
   }
-
   53.85% {
     background-image: url("../assets/bg-animation/frame8.svg");
   }
-
   61.54% {
     background-image: url("../assets/bg-animation/frame9.svg");
   }
-
   69.23% {
     background-image: url("../assets/bg-animation/frame10.svg");
   }
-
   76.92% {
     background-image: url("../assets/bg-animation/frame11.svg");
   }
-
   84.62% {
     background-image: url("../assets/bg-animation/frame12.svg");
   }
-
   92.31% {
     background-image: url("../assets/bg-animation/frame13.svg");
   }
-
   100% {
     background-image: url("../assets/bg-animation/frame1.svg");
-  }
-
-  /* Loop back to first frame */
+  } /* Loop back to first frame */
 }
 
 .animation-container {
@@ -161,26 +147,20 @@ body {
 }
 
 .scrollbar-hidden {
-  -ms-overflow-style: none;
-  /* Internet Explorer 10+ */
-  scrollbar-width: none;
-  /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+  scrollbar-width: none; /* Firefox */
 }
-
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
 .scrollbar-hidden::-webkit-scrollbar {
-  display: none;
-  /* Safari and Chrome */
+  display: none; /* Safari and Chrome */
 }
 
 @layer base {
   * {
     @apply border-border;
   }
-
   body {
     @apply bg-background text-foreground;
   }
