@@ -1,5 +1,4 @@
 import YtShorts from "@/components/shorts/YtShorts";
-import { Metadata } from "next";
 import GoogleAd from './GoogleAd';
 import Script from 'next/script';
 

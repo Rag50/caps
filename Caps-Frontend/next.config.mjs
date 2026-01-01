@@ -4,9 +4,13 @@ const serverConfigs = {
   apiUrl: `http://localhost:3001`,
 };
 
+const isWindows = process.platform === "win32";
+const enableStandalone =
+  process.env.NEXT_STANDALONE === "true" || !isWindows;
+
 const baseConfig = {
   distDir: process.env.BUILD_DIR || ".next",
-  output: "standalone",
+  output: enableStandalone ? "standalone" : undefined,
   serverRuntimeConfig: {
     apiUrl: serverConfigs.apiUrl,
   },

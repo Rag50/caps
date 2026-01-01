@@ -257,18 +257,20 @@ export const SubtitleRenderer: React.FC<{
     <AbsoluteFill>
       {/* VIDEO */}
       {shouldUseOffthreadVideo ? (
-        <OffthreadVideo
-          key={videoSrc}
-          src={videoSrc}
-          style={{ width, height, objectFit: "cover" }}
-        />
+        <React.Fragment key={videoSrc}>
+          <OffthreadVideo
+            src={videoSrc}
+            style={{ width, height, objectFit: "cover" }}
+          />
+        </React.Fragment>
       ) : (
-        <Video
-          key={videoSrc}
-          src={videoSrc}
-          style={{ width, height, objectFit: "cover" }}
-          crossOrigin="anonymous"
-        />
+        <React.Fragment key={videoSrc}>
+          <Video
+            src={videoSrc}
+            style={{ width, height, objectFit: "cover" }}
+            crossOrigin="anonymous"
+          />
+        </React.Fragment>
       )}
 
       {!active ? null : (
