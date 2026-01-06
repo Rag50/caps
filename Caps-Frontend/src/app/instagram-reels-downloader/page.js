@@ -15,6 +15,44 @@ export const metadata = {
     "free instagram downloader",
     "online instagram reels saver",
     "ig reels downloader",
+    "Instagram Reels downloader",
+    "Download Instagram Reels",
+    "Instagram Reels saver",
+    "Instagram reel download website",
+    "Reels video downloader",
+    "Instagram reel MP4 downloader",
+    "Instagram reel save online",
+    "Instagram reel downloader Chrome",
+    "Instagram reel downloader free",
+    "Instagram reel downloader 1080p",
+    "Download reels in HD",
+    "Instagram reel download extension",
+    "reels download",
+    "download reels",
+    "instagram reel downloader",
+    "instagram reels download",
+    "reel downloader instagram",
+    "reel downloader",
+    "insta download reel",
+    "insta downloader reel",
+    "ig downloader reel",
+    "reels download instagram",
+    "instagram download reels",
+    "download reel",
+    "insta reel downloader",
+    "reels instagram download",
+    "download reels instagram",
+    "reels instagram downloader",
+    "reeldownload",
+    "insta reel download",
+    "reel downloader ig",
+    "download reel instagram",
+    "reel insta download",
+    "insta reels save",
+    "insta downloader reels",
+    "reel download instagram",
+    "reel download",
+    "ig download reel"
   ],
   authors: [{ name: "CapsAI" }],
   metadataBase: new URL("https://capsai.co"),
@@ -33,7 +71,7 @@ export const metadata = {
     siteName: "CapsAI",
     images: [
       {
-        url: "https://cdn.capsai.co/i4.png", 
+        url: "https://cdn.capsai.co/i4.png",
         width: 1200,
         height: 630,
         alt: "A logo for the Instagram reels Downloader tool",
@@ -212,8 +250,8 @@ const Page = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net"/>
-      <link rel="preconnect" href="https://caps-85254.firebaseapp.com"/>
+      <link rel="preconnect" href="https://capsaistore.blob.core.windows.net" />
+      <link rel="preconnect" href="https://caps-85254.firebaseapp.com" />
       <Reels />
     </>
   );
