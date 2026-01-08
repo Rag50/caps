@@ -60,7 +60,10 @@ import logo from "../../assets/logo.svg";
 import ThumbSlide from "./ThumbSlide";
 import srtParser2 from "srt-parser-2";
 import VideoStyleComponent from "./videoStyle";
+import { getFonts } from "./videoStyle";
+import MobileStyleSelector from "./MobileStyleSelector";
 import StyleSliders from "./StyleSliders";
+import VideoCaptionComponents from "./VideoCaptionComponents";
 import Timeline from "./timeline";
 import { FrameProvider } from "./FrameContext";
 import { useResolvedStyles } from "../../hooks/useResolvedStyles";
@@ -291,7 +294,7 @@ const Editor = ({
       }
     }
   };
-  
+
   // UseEffect for disable scroll on mobile devices
   useEffect(() => {
     if (isMobile) {
@@ -327,6 +330,7 @@ const Editor = ({
 
     // Store index for UI tracking
     setStyletempno(index + 1);
+    setSelectedFont(index);
     setSelectedStyle({
       ...style,
       primaryColor: effectiveColor,
@@ -439,8 +443,7 @@ const Editor = ({
             console.log("Auth token acquired; attaching Authorization header");
           }
           const response = await axios.get(
-            `${
-              process.env.NEXT_PUBLIC_API_BASE_URL
+            `${process.env.NEXT_PUBLIC_API_BASE_URL
             }/api/download-srt?srt_url=${encodeURIComponent(srt)}`,
             {
               headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -542,15 +545,15 @@ const Editor = ({
           const id = caption.id ?? idx + 1;
           const start = Number(
             caption.start ??
-              caption.startSeconds ??
-              caption.startTime ??
-              caption.timeStart
+            caption.startSeconds ??
+            caption.startTime ??
+            caption.timeStart
           );
           const end = Number(
             caption.end ??
-              caption.endSeconds ??
-              caption.endTime ??
-              caption.timeEnd
+            caption.endSeconds ??
+            caption.endTime ??
+            caption.timeEnd
           );
 
           // If start/end are not numeric (e.g., are SRT strings), parse them
@@ -905,10 +908,10 @@ const Editor = ({
     }
   };
 
-  const handelePopupForFreeuser = ({}) => {
+  const handelePopupForFreeuser = ({ }) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({}) => {
+  const handlwnavigationtoPricing = ({ }) => {
     setshowfreepopup(true);
   };
 
@@ -1121,6 +1124,13 @@ const Editor = ({
     }
   };
 
+  const formatTime = (frames) => {
+    const seconds = frames / 30;
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${s.toString().padStart(2, "0")}`;
+  };
+
   return (
     <div className="relative border-4">
       <div
@@ -1331,9 +1341,8 @@ const Editor = ({
               />
               Export
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform ${
-                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
-                }`}
+                className={`w-4 h-4 ml-2 transform transition-transform ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                  }`}
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -1463,7 +1472,7 @@ const Editor = ({
             </div>
           ) : null}
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col md:w-[600px] w-full h-[calc(100vh-80px)] border-r border-border px-4 pt-4 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-t-xl ">
+          <div className="hidden md:flex flex-col md:w-[600px] w-full h-[calc(100vh-80px)] border-r border-border px-4 pt-4 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -1568,180 +1577,115 @@ const Editor = ({
                 Aiemoji={Aiemoji}
                 toggleEmojis={toggleEmojis}
                 hasEmojis={hasEmojis}
+                isStyleMode={activeMobileTab === "style"}
+                onCloseStyle={() => setActiveMobileTab(null)}
+                onColorChange={handleColorChange}
               />
             </div>
 
             {/* Panels Overlay */}
-            {activeMobileTab && activeMobileTab !== "emoji" && (
-              <div
-                className="absolute bottom-full left-0 w-full bg-white dark:bg-[#1D1C20] border-t border-gray-200 dark:border-gray-800 rounded-t-xl overflow-hidden shadow-2xl"
-                style={{
-                  maxHeight: "60vh",
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <div className="flex justify-between items-center p-3 border-b dark:border-gray-700">
-                  <h3 className="font-bold capitalize">{activeMobileTab}</h3>
-                  <button onClick={() => setActiveMobileTab(null)}>
-                    <IoClose size={24} />
-                  </button>
-                </div>
+            {activeMobileTab && activeMobileTab !== "style" && activeMobileTab !== "emoji" && (
+              <div className="bg-[#1D1C20] border-t border-[#FFFFFF33] max-h-[40vh] overflow-y-auto">
+                {activeMobileTab === "captions" && (
+                  <div className="flex flex-col gap-2 p-4">
+                    {captions.map((caption, idx) => (
+                      <VideoCaptionComponents
+                        key={idx}
+                        indexValue={idx}
+                        setCurrentCaption={setCurrentCaption}
+                        current={currentCaption}
+                        item={caption}
+                        updateCaptionValue={(val) => handleEdit(idx, val, "text")}
+                        updateCaptionSound={updateCaptionSound}
+                        currentTime={currentTime}
+                        captions={captions}
+                      />
+                    ))}
+                  </div>
+                )}
 
-                <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
-                  {activeMobileTab === "captions" && (
-                    /* Reuse Caption Layout logic but adapted for this container */
-                    <CaptionContent
-                      key={`caption-content-mobile-panel-${captionVersion}`}
-                      videoOptionSession="Captions" // Force Captions mode
-                      handleFontClick={handleFontClick}
-                      handleClickd={handleClickd}
-                      handleColorChange={handleColorChange}
-                      captions={captions}
-                      setCurrentCaption={setCurrentCaption}
-                      currentCaption={currentCaption}
-                      handleEdit={handleEdit}
-                      currentTime={currentTime}
-                      updateCaptionSound={updateCaptionSound}
-                      selectedStyle={selectedStyle}
-                      playerRef={playerRef}
-                      yPosition={yPosition}
-                      setYPosition={setYPosition}
-                      fontSize={Fontsize}
-                      setFontSize={setFontsize}
-                      captionVersion={captionVersion}
-                    />
-                  )}
-
-                  {activeMobileTab === "style" && (
-                    /* Reuse CaptionContent but force "Style" or "Shade" mode? 
-                       CaptionContent handles "Captions" vs "Style" via videoOptionSession prop.
-                       Let's toggle it.
-                    */
-                    <CaptionContent
-                      key={`style-content-mobile-panel-${captionVersion}`}
-                      videoOptionSession="Style" // Force Style mode
-                      handleFontClick={handleFontClick}
-                      handleClickd={handleClickd}
-                      handleColorChange={handleColorChange}
-                      captions={captions}
-                      setCurrentCaption={setCurrentCaption}
-                      currentCaption={currentCaption}
-                      handleEdit={handleEdit}
-                      currentTime={currentTime}
-                      updateCaptionSound={updateCaptionSound}
-                      selectedStyle={selectedStyle}
-                      playerRef={playerRef}
-                      yPosition={yPosition}
-                      setYPosition={setYPosition}
-                      fontSize={Fontsize}
-                      setFontSize={setFontsize}
-                      captionVersion={captionVersion}
-                    />
-                  )}
-
-                  {activeMobileTab === "layout" && (
-                    <div className="flex flex-col gap-4">
-                      <p className="text-sm text-gray-400">
-                        Select Video Aspect Ratio
-                      </p>
-                      <div className="flex gap-4 justify-center">
-                        {["9:16", "1:1", "16:9"].map((resolution) => (
-                          <div
-                            key={resolution}
-                            className={`flex flex-col items-center gap-2 cursor-pointer p-4 rounded-lg border ${
-                              videoResolution === resolution
-                                ? "border-blue-500 bg-blue-500/10"
-                                : "border-gray-600"
-                            }`}
-                            onClick={() => selectResolution(resolution)}
-                          >
-                            <div
-                              className={`border-2 ${
-                                videoResolution === resolution
-                                  ? "border-blue-500"
-                                  : "border-gray-400"
-                              }`}
-                              style={{
-                                width:
-                                  resolution === "1:1"
-                                    ? "30px"
-                                    : resolution === "9:16"
-                                    ? "20px"
-                                    : "40px",
-                                height:
-                                  resolution === "1:1"
-                                    ? "30px"
-                                    : resolution === "9:16"
-                                    ? "40px"
-                                    : "20px",
-                              }}
-                            />
-                            <span
-                              className={`text-sm ${
-                                videoResolution === resolution
-                                  ? "text-blue-500 font-bold"
-                                  : "text-gray-400"
-                              }`}
-                            >
-                              {resolution}
-                            </span>
-                          </div>
-                        ))}
+                {activeMobileTab === "layout" && (
+                  <div className="flex flex-col gap-6 p-6">
+                    <div className="flex flex-col gap-2">
+                      <label className="text-sm font-medium text-gray-300">Vertical Position</label>
+                      <Slider
+                        value={yPosition}
+                        min={0}
+                        max={100}
+                        onChange={(e, val) => {
+                          setYPosition(val);
+                          // Update selectedStyle position too if needed
+                          handleClickd(val, "position");
+                        }}
+                        sx={{ color: '#3B82F6' }}
+                      />
+                      <div className="flex justify-between text-xs text-gray-500">
+                        <span>Top</span>
+                        <span>Bottom</span>
                       </div>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             )}
 
-            {/* Tab Buttons */}
+            {/* Tab Buttons or Style Selector */}
             <div className="flex items-center px-px py-4 bg-black border-t border-[#FFFFFF4D]/30">
-              {[
-                {
-                  id: "captions",
-                  label: "Captions",
-                  icon: <FaClosedCaptioning size={20} />,
-                },
-                { id: "style", label: "Style", icon: <Palette size={20} /> },
-                {
-                  id: "layout",
-                  label: "Layout",
-                  icon: <FaLayerGroup size={20} />,
-                },
-                {
-                  id: "emoji",
-                  label: "",
-                  icon: (
-                    <Image
-                      src={
-                        theme === "dark"
-                          ? "https://cdn.capsai.co/emoji.png"
-                          : "https://cdn.capsai.co/images/Frame 1707480803.png"
-                      }
-                      width={24}
-                      height={24}
-                      alt="Emoji"
-                      className={Aiemoji ? "opacity-50" : ""}
-                    />
-                  ),
-                },
-              ].map((tab) => (
-                <div
-                  key={tab.id}
-                  onClick={() => handleMobileTabClick(tab.id)}
-                  className={`flex flex-1 justify-center gap-2 items-center cursor-pointer
+              {activeMobileTab === "style" ? (
+                // Style Selector (Horizontal Scroll)
+                <MobileStyleSelector
+                  fonts={getFonts(theme)}
+                  selectedStyle={selectedFont}
+                  onSelect={handleFontClick}
+                />
+              ) : (
+                // Standard Navigation Tabs
+                [
+                  {
+                    id: "captions",
+                    label: "Captions",
+                    icon: <FaClosedCaptioning size={20} />,
+                  },
+                  { id: "style", label: "Style", icon: <Palette size={20} /> },
+                  {
+                    id: "layout",
+                    label: "Layout",
+                    icon: <FaLayerGroup size={20} />,
+                  },
+                  {
+                    id: "emoji",
+                    label: "",
+                    icon: (
+                      <Image
+                        src={
+                          theme === "dark"
+                            ? "https://cdn.capsai.co/emoji.png"
+                            : "https://cdn.capsai.co/images/Frame 1707480803.png"
+                        }
+                        width={24}
+                        height={24}
+                        alt="Emoji"
+                        className={Aiemoji ? "opacity-50" : ""}
+                      />
+                    ),
+                  },
+                ].map((tab) => (
+                  <div
+                    key={tab.id}
+                    onClick={() => handleMobileTabClick(tab.id)}
+                    className={`flex flex-1 justify-center gap-2 items-center cursor-pointer
     px-3
     border-l border-[#FFFFFF4D]/30
     first:border-l-0
     ${activeMobileTab === tab.id ? "text-blue-500" : "text-gray-200"}`}
-                >
-                  {tab.icon}
-                  {tab.label && (
-                    <span className="text-sm font-medium">{tab.label}</span>
-                  )}
-                </div>
-              ))}
+                  >
+                    {tab.icon}
+                    {tab.label && (
+                      <span className="text-sm font-medium">{tab.label}</span>
+                    )}
+                  </div>
+                ))
+              )}
             </div>
           </div>
 
@@ -1755,32 +1699,30 @@ const Editor = ({
                     {["9:16", "1:1", "16:9"].map((resolution) => (
                       <div
                         key={resolution}
-                        className={`p-2 rounded ${
-                          videoResolution === resolution
-                            ? "bg-[#F0F0F0] dark:bg-[#272629]"
-                            : "bg-white dark:bg-black"
-                        }`}
+                        className={`p-2 rounded ${videoResolution === resolution
+                          ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                          : "bg-white dark:bg-black"
+                          }`}
                         onClick={() => selectResolution(resolution)}
                       >
                         <div
-                          className={`rounded border-2 ${
-                            videoResolution === resolution
-                              ? "border-blue-500 dark:border-white"
-                              : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
-                          }`}
+                          className={`rounded border-2 ${videoResolution === resolution
+                            ? "border-blue-500 dark:border-white"
+                            : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
+                            }`}
                           style={{
                             width:
                               resolution === "1:1"
                                 ? "14px"
                                 : resolution === "9:16"
-                                ? "14px"
-                                : "20px",
+                                  ? "14px"
+                                  : "20px",
                             height:
                               resolution === "1:1"
                                 ? "14px"
                                 : resolution === "9:16"
-                                ? "20px"
-                                : "14px",
+                                  ? "20px"
+                                  : "14px",
                           }}
                           aria-label={`${resolution} aspect ratio`}
                         />
@@ -1829,7 +1771,7 @@ const Editor = ({
           </div>
         </div>
       </div>
-    </div>
+    </div >
   );
 };
 

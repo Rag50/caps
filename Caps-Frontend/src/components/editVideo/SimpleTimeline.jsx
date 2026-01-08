@@ -5,6 +5,7 @@ import { Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import ReactDOM from "react-dom";
 import { isMobile } from "react-device-detect";
+import useAppStore from "@/store";
 
 const AIeditorPopUp = ({
   position,
@@ -137,8 +138,11 @@ const SimpleTimeline = ({
   Aiemoji,
   toggleEmojis,
   hasEmojis,
+  isStyleMode,
+  onCloseStyle,
+  onColorChange,
 }) => {
-  const frame = useCurrentPlayerFrame(playerRef);
+  const [frame, setFrame] = useState(0);
   const progressBarRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isTouching, setIsTouching] = useState(false);
@@ -147,6 +151,7 @@ const SimpleTimeline = ({
   const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
   const debounceTimerRef = useRef(null);
   const { theme } = useTheme();
+  const [progress, setProgress] = useState(0);
 
   const resolutions = ["9:16", "1:1", "16:9"];
 
@@ -159,67 +164,37 @@ const SimpleTimeline = ({
     setIsDropdownOpen(false);
   };
 
-  // Sync play state with player
-  useEffect(() => {
-    const player = playerRef.current;
-    if (!player) return;
-
-    const onPlay = () => setIsPlaying(true);
-    const onPause = () => setIsPlaying(false);
-
-    player.addEventListener("play", onPlay);
-    player.addEventListener("pause", onPause);
-
-    return () => {
-      player.removeEventListener("play", onPlay);
-      player.removeEventListener("pause", onPause);
-    };
-  }, [playerRef]);
-
   const togglePlay = () => {
-    if (!playerRef.current) return;
-    if (isPlaying) {
-      playerRef.current.pause();
-    } else {
-      playerRef.current.play();
+    if (playerRef.current) {
+      if (isPlaying) {
+        playerRef.current.pause();
+      } else {
+        playerRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
     }
   };
 
-  const handleSeek = (e) => {
-    if (!progressBarRef.current || !playerRef.current) return;
-    const rect = progressBarRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
-    const percent = x / rect.width;
-    const targetFrame = Math.round(percent * durationInFrames);
-    playerRef.current.seekTo(targetFrame);
-  };
-
-  const handleSeekTouch = (clientX) => {
-    if (!progressBarRef.current || !playerRef.current) return;
-    const rect = progressBarRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    const percent = x / rect.width;
-    const targetFrame = Math.round(percent * durationInFrames);
-    playerRef.current.seekTo(targetFrame);
-  };
-
-  const debouncedSeek = (clientX) => {
-    if (debounceTimerRef.current) {
-      cancelAnimationFrame(debounceTimerRef.current);
+  const updateProgress = (clientX) => {
+    if (progressBarRef.current && playerRef.current) {
+      const rect = progressBarRef.current.getBoundingClientRect();
+      const offsetX = clientX - rect.left;
+      const newProgress = Math.min(Math.max(offsetX / rect.width, 0), 1);
+      const newFrame = Math.round(newProgress * durationInFrames);
+      playerRef.current.seekTo(newFrame);
+      setProgress(newProgress * 100);
+      setFrame(newFrame);
     }
-    debounceTimerRef.current = requestAnimationFrame(() => {
-      handleSeekTouch(clientX);
-    });
   };
 
   const handleMouseDown = (e) => {
     setIsDragging(true);
-    handleSeek(e);
+    updateProgress(e.clientX);
   };
 
   const handleMouseMove = (e) => {
     if (isDragging) {
-      handleSeek(e);
+      updateProgress(e.clientX);
     }
   };
 
@@ -227,60 +202,56 @@ const SimpleTimeline = ({
     setIsDragging(false);
   };
 
-  // Touch event handlers for mobile
   const handleTouchStart = (e) => {
     setIsTouching(true);
-    const touch = e.touches[0];
-    handleSeekTouch(touch.clientX);
+    updateProgress(e.touches[0].clientX);
   };
 
   const handleTouchMove = (e) => {
     if (isTouching) {
-      e.preventDefault(); // Prevent scroll while dragging
-      const touch = e.touches[0];
-      debouncedSeek(touch.clientX);
+      updateProgress(e.touches[0].clientX);
     }
   };
 
   const handleTouchEnd = () => {
     setIsTouching(false);
-    if (debounceTimerRef.current) {
-      cancelAnimationFrame(debounceTimerRef.current);
-    }
   };
 
   useEffect(() => {
-    if (isDragging) {
-      window.addEventListener("mousemove", handleMouseMove);
-      window.addEventListener("mouseup", handleMouseUp);
-    } else {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
+    const player = playerRef.current;
+    if (player) {
+      const handleTimeUpdate = () => {
+        const currentFrame = player.getCurrentFrame();
+        setFrame(currentFrame);
+        setProgress((currentFrame / durationInFrames) * 100);
+      };
+
+      // Poll for frame updates if the player API doesn't support event listeners
+      const interval = setInterval(handleTimeUpdate, 1000 / fps);
+      return () => clearInterval(interval);
     }
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-    };
-  }, [isDragging]);
+  }, [playerRef, durationInFrames, fps]);
 
   useEffect(() => {
-    if (isTouching) {
-      window.addEventListener("touchmove", handleTouchMove, { passive: false });
-      window.addEventListener("touchend", handleTouchEnd);
+    if (isDragging || isTouching) {
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
+      document.addEventListener("touchmove", handleTouchMove);
+      document.addEventListener("touchend", handleTouchEnd);
     } else {
-      window.removeEventListener("touchmove", handleTouchMove);
-      window.removeEventListener("touchend", handleTouchEnd);
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+      document.removeEventListener("touchmove", handleTouchMove);
+      document.removeEventListener("touchend", handleTouchEnd);
     }
-    return () => {
-      window.removeEventListener("touchmove", handleTouchMove);
-      window.removeEventListener("touchend", handleTouchEnd);
-      if (debounceTimerRef.current) {
-        cancelAnimationFrame(debounceTimerRef.current);
-      }
-    };
-  }, [isTouching]);
 
-  const progress = durationInFrames > 0 ? (frame / durationInFrames) * 100 : 0;
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+      document.removeEventListener("touchmove", handleTouchMove);
+      document.removeEventListener("touchend", handleTouchEnd);
+    };
+  }, [isDragging, isTouching]);
 
   const formatTime = (f) => {
     const seconds = f / fps;
@@ -289,133 +260,196 @@ const SimpleTimeline = ({
     return `${m}:${s.toString().padStart(2, "0")}`;
   };
 
-  const toggleEmojiPicker = (event) => {
+  const handleAIeditorClick = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
-    setPickerPosition({
-      top: rect.top - 150, // Position above the icon using viewport coordinates
-      left: rect.left, // Align with the icon
-    });
+    const isMobile = window.innerWidth <= 768; // Adjust breakpoint as needed
+
+    if (isMobile) {
+      setPickerPosition({
+        top: "auto",
+        left: "50%", // Center horizontally
+        // bottom: '80px' // Handled in popup style
+      });
+    } else {
+      setPickerPosition({
+        top: rect.top - 10,
+        left: rect.left + rect.width / 2,
+      });
+    }
     setShowAIeditorPicker((prev) => !prev);
   };
 
+  const captionColors = useAppStore((state) => state.captionColors);
+  const [selectedColor, setSelectedColor] = useState("");
+
   return (
     <>
-      {/* Time Display with Play/Pause in center */}
-      <div className="flex justify-center items-center gap-4 my-1 md:hidden visible">
-        <span className="text-lg font-bold text-gray-900 dark:text-white">
-          {formatTime(frame)}
-        </span>
-        <button onClick={togglePlay} className="">
-          {isPlaying ? <Pause size={24} /> : <Play size={24} />}
-        </button>
-        <span className="text-lg font-bold text-gray-600 dark:text-gray-400">
-          {formatTime(durationInFrames)}
-        </span>
-      </div>
-      <div className="w-full h-auto bg-white dark:bg-black px-4 py-2 translate-y-0.5">
-        <div className="flex md:justify-between justify-center items-center mb-2">
-          {/* Resolution Dropdown on left - Hidden on mobile, invisible on desktop but maintaining layout */}
-          <div className="relative invisible hidden md:block">
-            <button
-              className="border rounded-[4px] p-2 flex items-center cursor-pointer bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900"
-              onClick={toggleDropdown}
-            >
-              {/* Selected Resolution Box */}
-              <div
-                className={`rounded border-2 ${
-                  videoResolution === "1:1" || videoResolution === "9:16"
-                    ? "border-blue-500"
-                    : "border-[#B0B0B0]"
-                }`}
-                style={{
-                  width:
-                    videoResolution === "1:1" || videoResolution === "9:16"
-                      ? "14px"
-                      : "20px",
-                  height:
-                    videoResolution === "1:1"
-                      ? "14px"
-                      : videoResolution === "9:16"
-                      ? "20px"
-                      : "14px",
-                  marginRight: "8px",
-                }}
-              />
-              {/* Dropdown Arrow */}
-              <svg
-                className={`w-4 h-4 transform transition-transform ${
-                  isDropdownOpen ? "rotate-180" : "rotate-0"
-                }`}
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 9l-7 7-7-7"
+      <div className="items-center gap-4 justify-center py-2 relative flex">
+        {/* LEFT SIDE: Colors (Style Mode) OR Resolution (Standard) */}
+        <div className="absolute left-0 flex items-center h-full pl-4">
+          {isStyleMode ? (
+            <div className="flex gap-2 items-center mt-4">
+              {captionColors.slice(0, 3).map(({ color }) => (
+                <div
+                  key={color}
+                  className="w-5 h-5 rounded-full cursor-pointer border border-white/20"
+                  style={{ backgroundColor: color }}
+                  onClick={() => {
+                    onColorChange && onColorChange(color);
+                  }}
                 />
-              </svg>
-            </button>
-            {isDropdownOpen && (
-              <div className="absolute left-0 z-10 items-center w-full mb-2 bg-white border rounded-lg shadow-lg bottom-full dark:bg-black">
-                {resolutions.map((resolution) => (
-                  <div
-                    key={resolution}
-                    className={`p-2 ${
-                      videoResolution === resolution
-                        ? "bg-[#F0F0F0] dark:bg-[#272629]"
-                        : "bg-white dark:bg-black"
-                    } cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800`}
-                    onClick={() => selectResolution(resolution)}
-                  >
+              ))}
+            </div>
+          ) : (
+            /* Resolution Dropdown - Hidden on mobile, valid on desktop */
+            <div className="relative invisible hidden md:block">
+              <button
+                className="border rounded-[4px] p-2 flex items-center cursor-pointer bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900"
+                onClick={toggleDropdown}
+              >
+                {/* Resolution content... */}
+                <div
+                  className={`rounded border-2 ${
+                    videoResolution === "1:1" || videoResolution === "9:16"
+                      ? "border-blue-500"
+                      : "border-[#B0B0B0]"
+                  }`}
+                  style={{
+                    width:
+                      videoResolution === "1:1" || videoResolution === "9:16"
+                        ? "14px"
+                        : "20px",
+                    height:
+                      videoResolution === "1:1"
+                        ? "14px"
+                        : videoResolution === "9:16"
+                        ? "20px"
+                        : "14px",
+                    marginRight: "8px",
+                  }}
+                />
+                <svg
+                  className={`w-4 h-4 transform transition-transform ${
+                    isDropdownOpen ? "rotate-180" : "rotate-0"
+                  }`}
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              {isDropdownOpen && (
+                <div className="absolute left-0 z-10 items-center w-full mb-2 bg-white border rounded-lg shadow-lg bottom-full dark:bg-black">
+                  {resolutions.map((resolution) => (
                     <div
-                      className={`rounded border-2 ${
+                      key={resolution}
+                      className={`p-2 ${
                         videoResolution === resolution
-                          ? "border-blue-500"
-                          : "border-[#B0B0B0] hover:border-gray-300"
-                      }`}
-                      style={{
-                        width:
-                          resolution === "1:1" || resolution === "9:16"
-                            ? "14px"
-                            : "20px",
-                        height:
-                          resolution === "1:1"
-                            ? "14px"
-                            : resolution === "9:16"
-                            ? "20px"
-                            : "14px",
-                      }}
-                      aria-label={`${resolution} aspect ratio`}
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-          {/* Time Display with Play/Pause in center */}
-          <div className="justify-center items-center gap-4 sm:space-x-2 bg-transparent my-1 sm:my-0 hidden sm:block">
+                          ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                          : "bg-white dark:bg-black"
+                      } cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800`}
+                      onClick={() => selectResolution(resolution)}
+                    >
+                      <div
+                        className={`rounded border-2 ${
+                          videoResolution === resolution
+                            ? "border-blue-500"
+                            : "border-[#B0B0B0] hover:border-gray-300"
+                        }`}
+                        style={{
+                          width:
+                            resolution === "1:1" || resolution === "9:16"
+                              ? "14px"
+                              : "20px",
+                          height:
+                            resolution === "1:1"
+                              ? "14px"
+                              : resolution === "9:16"
+                              ? "20px"
+                              : "14px",
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Time Display with Play/Pause visible on mobile hidden on desktop */}
+        <div className="items-center gap-4 md:hidden">
+          <span className="text-[16px] font-bold text-gray-900 dark:text-white">
+            {formatTime(frame)}
+          </span>
+          <button
+            onClick={togglePlay}
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors translate-y-1.5"
+          >
+            {isPlaying ? <Pause size={26} /> : <Play size={26} />}
+          </button>
+          <span className="text-[16px] font-bold text-gray-600 dark:text-gray-400">
+            {formatTime(durationInFrames)}
+          </span>
+        </div>
+
+        {/* Volume icon on right end for desktop, AI Editor for mobile */}
+        <div className="absolute right-0 flex items-center h-full pr-4">
+          {isStyleMode ? (
+            <button
+              onClick={onCloseStyle}
+              className="flex items-center gap-1 px-3 py-1.5 bg-[#1D1C20] border border-[#FFFFFF33] rounded-lg text-white text-sm mt-4"
+            >
+              ← Back
+            </button>
+          ) : (
+            <button
+              onClick={() => setIsMuted(!isMuted)}
+              className="hidden md:block p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+            >
+              {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="w-full h-auto bg-white dark:bg-black px-4 py-2">
+        {/* Timer visible on desktop hidden on mobile */}
+        <div className="items-center gap-4 hidden md:flex w-full">
+          {" "}
+          <div className="flex-1" />
+          <div className="flex items-center gap-4">
             <span className="text-lg font-bold text-gray-900 dark:text-white">
               {formatTime(frame)}
             </span>
-            <button onClick={togglePlay} className="sm:translate-y-1 sm:bg-gray-400 sm:p-1 sm:rounded-full">
-              {isPlaying ? <Pause size={24} /> : <Play size={24} />}
+            <button
+              onClick={togglePlay}
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+            >
+              {isPlaying ? <Pause size={20} /> : <Play size={20} />}
             </button>
             <span className="text-lg font-bold text-gray-600 dark:text-gray-400">
               {formatTime(durationInFrames)}
             </span>
           </div>
-          {/* Volume icon on right end for desktop, AI Editor for mobile */}
-          <button
-            onClick={() => setIsMuted(!isMuted)}
-            className="hidden md:block p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
-          >
-            {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-          </button>
+          <div className="flex-1 flex justify-end">
+            {" "}
+            <button
+              onClick={() => setIsMuted(!isMuted)}
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+            >
+              {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+            </button>
+          </div>
         </div>
+
         <div
           ref={progressBarRef}
           onMouseDown={handleMouseDown}
