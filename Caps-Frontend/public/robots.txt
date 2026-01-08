@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://capsai.co/sitemap.xml
-Sitemap: https://capsai.co/server-sitemap.xml
+Sitemap: https://capsai.co/sitemap-0.xml
