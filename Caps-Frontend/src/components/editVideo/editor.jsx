@@ -10,7 +10,13 @@ import { Close, RawOnSharp } from "@mui/icons-material";
 import foldericon from "../../assets/icon/folderImage.png";
 import SimpleTimeline from "./SimpleTimeline";
 import iIcon from "../../assets/icon/iIcon.png";
-import { FaClosedCaptioning, FaPlay, FaPause } from "react-icons/fa";
+import {
+  FaClosedCaptioning,
+  FaPlay,
+  FaPause,
+  FaLayerGroup,
+  FaSmile,
+} from "react-icons/fa";
 import { useTheme } from "../../context/ThemeContext";
 import RemotionPreview from "./RemotionPreview";
 import BottomSheet from "./common/BottomSheet";
@@ -21,7 +27,7 @@ import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import useUserData from "@/hooks/useUserData";
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from "@/context/AppContext";
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import { SketchPicker } from "react-color";
@@ -51,7 +57,7 @@ import { secondsToPixels } from "../../utils/time";
 
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
-import ThumbSlide from './ThumbSlide'
+import ThumbSlide from "./ThumbSlide";
 import srtParser2 from "srt-parser-2";
 import VideoStyleComponent from "./videoStyle";
 import StyleSliders from "./StyleSliders";
@@ -78,25 +84,24 @@ const parseSrtTimeToSeconds = (time) => {
   }
 };
 
-
 const downloadVideo = async (signedUrl) => {
   try {
     // Use axios instead of fetch to handle the download
     const response = await axios({
       url: signedUrl,
-      method: 'GET',
-      responseType: 'blob',
-      withCredentials: false // Disable sending credentials to avoid CORS preflight
+      method: "GET",
+      responseType: "blob",
+      withCredentials: false, // Disable sending credentials to avoid CORS preflight
     });
 
     // Create blob from response
-    const blob = new Blob([response.data], { type: 'video/mp4' });
+    const blob = new Blob([response.data], { type: "video/mp4" });
 
     // Create download link
     const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = url;
-    link.setAttribute('download', `capsAI-video-${Date.now()}.mp4`);
+    link.setAttribute("download", `capsAI-video-${Date.now()}.mp4`);
 
     // Append to document, click, and cleanup
     document.body.appendChild(link);
@@ -104,10 +109,10 @@ const downloadVideo = async (signedUrl) => {
     link.parentNode.removeChild(link);
     window.URL.revokeObjectURL(url);
 
-    toast.success('Video download started!');
+    toast.success("Video download started!");
   } catch (error) {
-    console.error('Error downloading video:', error);
-    toast.error('Failed to download video. Please try again.');
+    console.error("Error downloading video:", error);
+    toast.error("Failed to download video. Please try again.");
   }
 };
 
@@ -116,11 +121,19 @@ const normalizeCaptionsArray = (arr) => {
   if (!Array.isArray(arr)) return [];
   return arr.map((item, idx) => {
     // srt-parser-2 typically returns { id, startTime, endTime, text }
-    const startTime = item.startTime ?? item.start ?? item.timeStart ?? item.start_time ?? "";
-    const endTime = item.endTime ?? item.end ?? item.timeEnd ?? item.end_time ?? "";
-    const text = (item.text ?? item.value ?? item.caption ?? item.content ?? "").toString().trim();
-    const startSeconds = typeof item.start === 'number' ? item.start : parseSrtTimeToSeconds(startTime);
-    const endSeconds = typeof item.end === 'number' ? item.end : parseSrtTimeToSeconds(endTime);
+    const startTime =
+      item.startTime ?? item.start ?? item.timeStart ?? item.start_time ?? "";
+    const endTime =
+      item.endTime ?? item.end ?? item.timeEnd ?? item.end_time ?? "";
+    const text = (item.text ?? item.value ?? item.caption ?? item.content ?? "")
+      .toString()
+      .trim();
+    const startSeconds =
+      typeof item.start === "number"
+        ? item.start
+        : parseSrtTimeToSeconds(startTime);
+    const endSeconds =
+      typeof item.end === "number" ? item.end : parseSrtTimeToSeconds(endTime);
     return {
       // keep original properties for debugging if needed
       ...item,
@@ -150,7 +163,7 @@ const Editor = ({
   //   transcriptions,
   //   inputVideo,
   //   srt,
-  //   raw,  // captions come over here . 
+  //   raw,  // captions come over here .
   //   keyS3,
   //   isOneword,
   //   videourl,
@@ -195,7 +208,18 @@ const Editor = ({
 
   // Using style presets from remotion/stylePresets.tsx
   const stylePresetNames = [
-    'buzz', 'ice', 'shine','beast', 'glow','blast', 'frost', 'dhurandar' ,'good', 'drag', 'across',   'cyber'
+    "buzz",
+    "ice",
+    "shine",
+    "beast",
+    "glow",
+    "blast",
+    "frost",
+    "dhurandar",
+    "good",
+    "drag",
+    "across",
+    "cyber",
   ];
 
   const captionColors = useAppStore((state) => state.captionColors);
@@ -218,7 +242,8 @@ const Editor = ({
     lineHeight: "normal",
     letterSpacing: "0.72px",
     textTransform: "none",
-    textShadow: "2px 2px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60), 0px 4px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.40), 2px 2px 40px rgba(0,0,0,0.60), -2px -2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60)",
+    textShadow:
+      "2px 2px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60), 0px 4px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.40), 2px 2px 40px rgba(0,0,0,0.60), -2px -2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60)",
     strokeColor: "#000000",
     strokeWidth: 0,
   });
@@ -243,6 +268,48 @@ const Editor = ({
   const isTablet = useIsTablet();
   const { theme } = useTheme();
   const pixelsPerSecond = 60;
+
+  // Mobile state
+  const [activeMobileTab, setActiveMobileTab] = useState(null); // 'captions', 'style', 'layout', 'emoji'
+
+  const handleMobileTabClick = (tab) => {
+    if (tab === "emoji") {
+      // Toggle emoji immediately or open options?
+      // TopOptionsBar used toggleEmojis / AIEmojiHadler
+      // We will just toggle for now as per "emoji must in the bottom" implying a simple action/state
+      if (hasEmojis) {
+        toggleEmojis();
+      } else {
+        AIEmojiHadler();
+      }
+      setActiveMobileTab(null); // No panel for emoji, just action
+    } else {
+      if (activeMobileTab === tab) {
+        setActiveMobileTab(null); // Close if clicking same
+      } else {
+        setActiveMobileTab(tab);
+      }
+    }
+  };
+  
+  // UseEffect for disable scroll on mobile devices
+  useEffect(() => {
+    if (isMobile) {
+      // Disable page scroll on mobile
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      // Restore scroll on desktop
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    }
+
+    return () => {
+      // Cleanup when component unmounts
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    };
+  }, [isMobile]);
 
   const handleFontClick = (index) => {
     // console.log("Font selected:", index);
@@ -275,7 +342,7 @@ const Editor = ({
       setSelectedStyle({
         ...selectedStyle,
         primaryColor: color, // Update primaryColor as expected by SubtitleRenderer
-        color: color // Update color as well just in case
+        color: color, // Update color as well just in case
       });
     }
   };
@@ -350,7 +417,6 @@ const Editor = ({
   }, [currentTime, duration]);
 
   useEffect(() => {
-
     // console.log("Fetch Subtitles called .");
 
     const fetchSubtitles = async () => {
@@ -360,20 +426,22 @@ const Editor = ({
       }
 
       try {
-
         let data;
-
 
         // Use our Next.js API proxy to avoid CORS issues
         try {
           const token = await auth.currentUser?.getIdToken?.();
           if (!token) {
-            console.log("Auth token not available; proceeding without Authorization header");
+            console.log(
+              "Auth token not available; proceeding without Authorization header"
+            );
           } else {
             console.log("Auth token acquired; attaching Authorization header");
           }
           const response = await axios.get(
-            `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-srt?srt_url=${encodeURIComponent(srt)}`,
+            `${
+              process.env.NEXT_PUBLIC_API_BASE_URL
+            }/api/download-srt?srt_url=${encodeURIComponent(srt)}`,
             {
               headers: token ? { Authorization: `Bearer ${token}` } : {},
             }
@@ -384,7 +452,6 @@ const Editor = ({
           console.error("API proxy fetch failed:", proxyError);
           throw new Error("Failed to fetch SRT file due to CORS restrictions");
         }
-
 
         const parser = new srtParser2();
         const parsedSubtitles = parser.fromSrt(data);
@@ -406,8 +473,6 @@ const Editor = ({
 
     fetchSubtitles();
   }, []);
-
-
 
   // New function to handle direct export with save
   const handleDirectExport = async () => {
@@ -476,17 +541,29 @@ const Editor = ({
         const captionsToSend = captions.map((caption, idx) => {
           const id = caption.id ?? idx + 1;
           const start = Number(
-            caption.start ?? caption.startSeconds ?? caption.startTime ?? caption.timeStart
+            caption.start ??
+              caption.startSeconds ??
+              caption.startTime ??
+              caption.timeStart
           );
           const end = Number(
-            caption.end ?? caption.endSeconds ?? caption.endTime ?? caption.timeEnd
+            caption.end ??
+              caption.endSeconds ??
+              caption.endTime ??
+              caption.timeEnd
           );
 
           // If start/end are not numeric (e.g., are SRT strings), parse them
-          const parsedStart = isFinite(start) ? start : parseSrtTimeToSeconds(caption.startTime ?? caption.timeStart);
-          const parsedEnd = isFinite(end) ? end : parseSrtTimeToSeconds(caption.endTime ?? caption.timeEnd);
+          const parsedStart = isFinite(start)
+            ? start
+            : parseSrtTimeToSeconds(caption.startTime ?? caption.timeStart);
+          const parsedEnd = isFinite(end)
+            ? end
+            : parseSrtTimeToSeconds(caption.endTime ?? caption.timeEnd);
 
-          const text = (caption.text ?? caption.value ?? caption.content ?? "").toString().trim();
+          const text = (caption.text ?? caption.value ?? caption.content ?? "")
+            .toString()
+            .trim();
 
           // Normalize words array if present. Backend expects objects with word/start/end/probability
           let words = [];
@@ -495,7 +572,10 @@ const Editor = ({
               word: (w.word ?? w.text ?? "").toString(),
               start: Number(w.start ?? w.startSeconds ?? 0),
               end: Number(w.end ?? w.endSeconds ?? 0),
-              probability: typeof w.probability === 'number' ? w.probability : (w.confidence ?? 1),
+              probability:
+                typeof w.probability === "number"
+                  ? w.probability
+                  : w.confidence ?? 1,
             }));
           }
 
@@ -511,9 +591,8 @@ const Editor = ({
         const token = await auth.currentUser?.getIdToken?.();
         const formData = new FormData();
         // in the gcs path only pass the file name not the completevideourl
-        const urlWithoutParams = videourl.split("?")[0]; 
+        const urlWithoutParams = videourl.split("?")[0];
         const filename = urlWithoutParams.split("/").pop();
-
 
         formData.append("gcsPath", filename);
 
@@ -523,24 +602,26 @@ const Editor = ({
         // Map numeric style index (styletempno) to backend preset names
         // stylePresetNames array: ['buzz','ice','shine', 'glow', 'buzzy', 'drag', 'across', 'blast', 'frost', 'good', 'cyber', 'beast', 'dhurandar']
         const presetNameMap = {
-          1: "buzz",      // index 0
-          2: "ice",       // index 1
-          3: "shine",     // index 2
-          4: "beast",      // index 3
-          5: "glow",     // index 4
-          6: "blast",      // index 5
-          7: "frost",    // index 6
-          8: "dhurandar",     // index 7
-          9: "good",     // index 8
-          10: "drag",     // index 9
-          11: "across",    // index 10
-          12: "cyber",    // index 11
+          1: "buzz", // index 0
+          2: "ice", // index 1
+          3: "shine", // index 2
+          4: "beast", // index 3
+          5: "glow", // index 4
+          6: "blast", // index 5
+          7: "frost", // index 6
+          8: "dhurandar", // index 7
+          9: "good", // index 8
+          10: "drag", // index 9
+          11: "across", // index 10
+          12: "cyber", // index 11
           // 13: "dhurandar" // index 12
         };
 
         // styletempno is stored as a 1-based tempNo (set in handleFontClick)
-        const selectedTempNo = typeof styletempno === "number" ? styletempno : null;
-        const presetName = (selectedTempNo && presetNameMap[selectedTempNo]) || "minimal-white";
+        const selectedTempNo =
+          typeof styletempno === "number" ? styletempno : null;
+        const presetName =
+          (selectedTempNo && presetNameMap[selectedTempNo]) || "minimal-white";
 
         // Calculate fontSize scaling factor based on preview vs backend render dimensions
         // Backend (Remotion) renders at fixed dimensions:
@@ -571,18 +652,18 @@ const Editor = ({
         // Top: 0-25%, Center: 25-75%, Bottom: 75-100%
         let verticalPosition;
         if (yPosition <= 25) {
-          verticalPosition = 'top';
+          verticalPosition = "top";
         } else if (yPosition >= 75) {
-          verticalPosition = 'bottom';
+          verticalPosition = "bottom";
         } else {
-          verticalPosition = 'center';
+          verticalPosition = "center";
         }
-        // convert the y-position to intergers only . 
+        // convert the y-position to intergers only .
         const integerYPosition = Math.round(yPosition);
 
         const styleOverrides = {
           // Core Layout & Colors
-          position: integerYPosition + '%', // Exact percentage for fine-tuned placement
+          position: integerYPosition + "%", // Exact percentage for fine-tuned placement
           primaryColor: selectedfontcolor,
           backgroundColor: selectedStyle?.backgroundColor,
 
@@ -599,20 +680,20 @@ const Editor = ({
           textShadow: selectedStyle?.textShadow,
         };
 
-        // console.log("Style payload:"  , { 
+        // console.log("Style payload:"  , {
         //   stylePreset: presetName,
-        //   yPosition, 
+        //   yPosition,
         //   position: styleOverrides.position,
         //   frontendFontSize: Fontsize,
         //   scaledFontSize: scaledFontSize,
         //   scaleFactor: fontSizeScaleFactor,
         //   videoResolution,
         //   backendRenderWidth,
-        //   styleOverrides 
+        //   styleOverrides
         // });
 
         // Remove undefined values to keep payload clean
-        Object.keys(styleOverrides).forEach(key => {
+        Object.keys(styleOverrides).forEach((key) => {
           if (styleOverrides[key] === undefined) {
             delete styleOverrides[key];
           }
@@ -620,8 +701,8 @@ const Editor = ({
 
         formData.append("stylePreset", presetName);
         formData.append("projectId", projectId);
-        // usertype free or paid . 
-        // get usertype form the firebase and then pass free or paid here . 
+        // usertype free or paid .
+        // get usertype form the firebase and then pass free or paid here .
         const userType = userdata?.usertype;
 
         if (userType === "premium") {
@@ -636,28 +717,34 @@ const Editor = ({
         formData.append("style", JSON.stringify(resolvedStyles));
 
         // Start the API call without awaiting - fire and forget
-        axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
-          formData,
-          {
-            headers: {
-              Authorization: token ? `Bearer ${token}` : "",
-              "Content-Type": "multipart/form-data",
-            },
-          }
-        ).then((response) => {
-          console.log("Video processing started successfully");
-          // You can add additional success handling here if needed
-        }).catch((error) => {
-          console.error("Error starting video processing:", error);
-          toast.error("Failed to start video processing");
-        });
+        axios
+          .post(
+            `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
+            formData,
+            {
+              headers: {
+                Authorization: token ? `Bearer ${token}` : "",
+                "Content-Type": "multipart/form-data",
+              },
+            }
+          )
+          .then((response) => {
+            console.log("Video processing started successfully");
+            // You can add additional success handling here if needed
+          })
+          .catch((error) => {
+            console.error("Error starting video processing:", error);
+            toast.error("Failed to start video processing");
+          });
 
         // Dismiss loading toast and navigate immediately
         toast.dismiss(loadingToastId);
-        toast.success("Video is being processed! You'll be notified when it's ready.", {
-          duration: 5000,
-        });
+        toast.success(
+          "Video is being processed! You'll be notified when it's ready.",
+          {
+            duration: 5000,
+          }
+        );
 
         // Set the rendering project ID in context for auto-download
         setRenderingProjectId(projectId);
@@ -731,8 +818,6 @@ const Editor = ({
     }
   }, [currentTime, captionSounds, lastPlayedTimestamp]);
 
-
-
   // const hadleUploadNewClick = async (event) => toast("Here is your toast.");
 
   useEffect(() => {
@@ -768,14 +853,17 @@ const Editor = ({
       // console.log("Formatted GCS URL:", gcsUrl);
       const token = await auth.currentUser?.getIdToken?.();
 
-      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
-        params: {
-          video_url: gcsUrl,
-          filename: `caps-video-${Date.now()}.mp4`
-        },
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-        responseType: 'blob'
-      });
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`,
+        {
+          params: {
+            video_url: gcsUrl,
+            filename: `caps-video-${Date.now()}.mp4`,
+          },
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+          responseType: "blob",
+        }
+      );
 
       const blob = new Blob([response.data], { type: "video/mp4" });
       const downloadUrl = window.URL.createObjectURL(blob);
@@ -795,10 +883,11 @@ const Editor = ({
       }, 1000);
 
       // console.log("Video download successful");
-
     } catch (error) {
       console.error("Download failed:", error);
-      alert("Download failed. Please try again or contact support if the issue persists.");
+      alert(
+        "Download failed. Please try again or contact support if the issue persists."
+      );
     }
   };
 
@@ -816,10 +905,10 @@ const Editor = ({
     }
   };
 
-  const handelePopupForFreeuser = ({ }) => {
+  const handelePopupForFreeuser = ({}) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({ }) => {
+  const handlwnavigationtoPricing = ({}) => {
     setshowfreepopup(true);
   };
 
@@ -837,9 +926,6 @@ const Editor = ({
     };
   }, []);
 
-
-
-
   const handleEdit = (index, newValue, type) => {
     // console.log("index, newValue",index, newValue)
     const updatedCaptions = captions.map((caption, i) => {
@@ -849,7 +935,7 @@ const Editor = ({
           return {
             ...caption,
             text: newValue,
-            value: newValue
+            value: newValue,
           };
         }
         // Add logic for handling timeStart and timeEnd if needed
@@ -972,7 +1058,6 @@ const Editor = ({
     setCurrentTime(newtime);
   };
 
-
   const [isLoading, setIsLoading] = useState(true);
   const [Aiemoji, setAiemoji] = useState(false);
   const AIEmojiHadler = async () => {
@@ -1019,7 +1104,7 @@ const Editor = ({
       setRawCaptions(temp); // Store emoji version in rawCaptions
       setHasEmojis(false);
       setCurrentCaption(0); // Reset current caption to trigger update
-      setCaptionVersion(prev => prev + 1); // Force re-render
+      setCaptionVersion((prev) => prev + 1); // Force re-render
       toast.success("Emojis removed");
     } else if (!hasEmojis && rawCaptions) {
       // Switch back to emoji captions
@@ -1029,12 +1114,13 @@ const Editor = ({
       setRawCaptions(temp); // Store raw version back
       setHasEmojis(true);
       setCurrentCaption(0); // Reset current caption to trigger update
-      setCaptionVersion(prev => prev + 1); // Force re-render
+      setCaptionVersion((prev) => prev + 1); // Force re-render
       toast.success("Emojis restored");
     } else {
       toast.error("No emoji version available. Please add emojis first.");
     }
   };
+
   return (
     <div className="relative border-4">
       <div
@@ -1076,8 +1162,18 @@ const Editor = ({
           <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
             <div className="flex justify-between gap-8">
               <div className="hidden text-black dark:text-white md:block">
-                <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
-                <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
+                <h1
+                  className="text-2xl font-black"
+                  style={{ fontFamily: "Gilroy, sans-serif" }}
+                >
+                  Say goodbye to watermarks - <br /> upgrade now.
+                </h1>
+                <p
+                  className="mt-8 font-thin text-md"
+                  style={{ fontFamily: "Gilroy, sans-serif" }}
+                >
+                  Export high-quality videos without any branding.
+                </p>
                 <Image
                   src="https://cdn.capsai.co/pay.png"
                   alt="AI"
@@ -1235,8 +1331,9 @@ const Editor = ({
               />
               Export
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform  ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
-                  }`}
+                className={`w-4 h-4 ml-2 transform transition-transform ${
+                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                }`}
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -1267,14 +1364,23 @@ const Editor = ({
                   </div>
                 </div>
               )}
-
               {isPopupOpen && (
                 <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
                   <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
                     <div className="flex justify-between gap-8">
                       <div className="hidden text-black dark:text-white sm:block">
-                        <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
-                        <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
+                        <h1
+                          className="text-2xl font-black"
+                          style={{ fontFamily: "Gilroy, sans-serif" }}
+                        >
+                          Say goodbye to watermarks - <br /> upgrade now.
+                        </h1>
+                        <p
+                          className="mt-8 font-thin text-md"
+                          style={{ fontFamily: "Gilroy, sans-serif" }}
+                        >
+                          Export high-quality videos without any branding.
+                        </p>
                         <Image
                           src="https://cdn.capsai.co/pay.png"
                           alt="AI"
@@ -1444,70 +1550,237 @@ const Editor = ({
             </div>
           </BottomSheet>
 
-          {/* bottom app bar */}
-          <div
-            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 bg-white dark:bg-black ${isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
-              }`}
-          >
-            <div className="py-2 bg-white h-17 dark:bg-black">
-              <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9] dark:bg-[#1D1C20] dark:border-[#1D1C20]"></div>
-              <div className="flex items-center justify-between px-6 py-2 rounded-full">
-                {addOptions.map((option, index) => (
-                  <React.Fragment key={index}>
-                    <div
-                      onClick={() => {
-                        setBottomSheetOpen(true);
-                        handleOptionClick(option);
-                      }}
-                      className="w-32 h-10 flex justify-center items-center gap-2 rounded-full font-semibold text-[#00000099] dark:text-white"
-                    >
-                      {index === 0 ? <FaClosedCaptioning /> : <Palette />}
-                      {option}
+          {/* Mobile Bottom Bar (New) */}
+          <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden text-white">
+            {/* Simple Timeline (Fixed above tabs) */}
+            <div className="w-full ">
+              <SimpleTimeline
+                playerRef={playerRef}
+                durationInFrames={Math.max(1, Math.round(duration * 30))}
+                fps={30}
+                isMuted={isMuted}
+                setIsMuted={setIsMuted}
+                videoResolution={videoResolution}
+                setVideoResolution={setVideoResolution}
+                isDropdownOpen={isDropdownOpen}
+                setIsDropdownOpen={setIsDropdownOpen}
+                AIEmojiHadler={AIEmojiHadler}
+                Aiemoji={Aiemoji}
+                toggleEmojis={toggleEmojis}
+                hasEmojis={hasEmojis}
+              />
+            </div>
+
+            {/* Panels Overlay */}
+            {activeMobileTab && activeMobileTab !== "emoji" && (
+              <div
+                className="absolute bottom-full left-0 w-full bg-white dark:bg-[#1D1C20] border-t border-gray-200 dark:border-gray-800 rounded-t-xl overflow-hidden shadow-2xl"
+                style={{
+                  maxHeight: "60vh",
+                  display: "flex",
+                  flexDirection: "column",
+                }}
+              >
+                <div className="flex justify-between items-center p-3 border-b dark:border-gray-700">
+                  <h3 className="font-bold capitalize">{activeMobileTab}</h3>
+                  <button onClick={() => setActiveMobileTab(null)}>
+                    <IoClose size={24} />
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+                  {activeMobileTab === "captions" && (
+                    /* Reuse Caption Layout logic but adapted for this container */
+                    <CaptionContent
+                      key={`caption-content-mobile-panel-${captionVersion}`}
+                      videoOptionSession="Captions" // Force Captions mode
+                      handleFontClick={handleFontClick}
+                      handleClickd={handleClickd}
+                      handleColorChange={handleColorChange}
+                      captions={captions}
+                      setCurrentCaption={setCurrentCaption}
+                      currentCaption={currentCaption}
+                      handleEdit={handleEdit}
+                      currentTime={currentTime}
+                      updateCaptionSound={updateCaptionSound}
+                      selectedStyle={selectedStyle}
+                      playerRef={playerRef}
+                      yPosition={yPosition}
+                      setYPosition={setYPosition}
+                      fontSize={Fontsize}
+                      setFontSize={setFontsize}
+                      captionVersion={captionVersion}
+                    />
+                  )}
+
+                  {activeMobileTab === "style" && (
+                    /* Reuse CaptionContent but force "Style" or "Shade" mode? 
+                       CaptionContent handles "Captions" vs "Style" via videoOptionSession prop.
+                       Let's toggle it.
+                    */
+                    <CaptionContent
+                      key={`style-content-mobile-panel-${captionVersion}`}
+                      videoOptionSession="Style" // Force Style mode
+                      handleFontClick={handleFontClick}
+                      handleClickd={handleClickd}
+                      handleColorChange={handleColorChange}
+                      captions={captions}
+                      setCurrentCaption={setCurrentCaption}
+                      currentCaption={currentCaption}
+                      handleEdit={handleEdit}
+                      currentTime={currentTime}
+                      updateCaptionSound={updateCaptionSound}
+                      selectedStyle={selectedStyle}
+                      playerRef={playerRef}
+                      yPosition={yPosition}
+                      setYPosition={setYPosition}
+                      fontSize={Fontsize}
+                      setFontSize={setFontsize}
+                      captionVersion={captionVersion}
+                    />
+                  )}
+
+                  {activeMobileTab === "layout" && (
+                    <div className="flex flex-col gap-4">
+                      <p className="text-sm text-gray-400">
+                        Select Video Aspect Ratio
+                      </p>
+                      <div className="flex gap-4 justify-center">
+                        {["9:16", "1:1", "16:9"].map((resolution) => (
+                          <div
+                            key={resolution}
+                            className={`flex flex-col items-center gap-2 cursor-pointer p-4 rounded-lg border ${
+                              videoResolution === resolution
+                                ? "border-blue-500 bg-blue-500/10"
+                                : "border-gray-600"
+                            }`}
+                            onClick={() => selectResolution(resolution)}
+                          >
+                            <div
+                              className={`border-2 ${
+                                videoResolution === resolution
+                                  ? "border-blue-500"
+                                  : "border-gray-400"
+                              }`}
+                              style={{
+                                width:
+                                  resolution === "1:1"
+                                    ? "30px"
+                                    : resolution === "9:16"
+                                    ? "20px"
+                                    : "40px",
+                                height:
+                                  resolution === "1:1"
+                                    ? "30px"
+                                    : resolution === "9:16"
+                                    ? "40px"
+                                    : "20px",
+                              }}
+                            />
+                            <span
+                              className={`text-sm ${
+                                videoResolution === resolution
+                                  ? "text-blue-500 font-bold"
+                                  : "text-gray-400"
+                              }`}
+                            >
+                              {resolution}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    {index === 0 && (
-                      <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9] dark:border-[#1D1C20] dark:bg-[#1D1C20]"></div>
-                    )}
-                  </React.Fragment>
-                ))}
+                  )}
+                </div>
               </div>
+            )}
+
+            {/* Tab Buttons */}
+            <div className="flex items-center px-px py-4 bg-black border-t border-[#FFFFFF4D]/30">
+              {[
+                {
+                  id: "captions",
+                  label: "Captions",
+                  icon: <FaClosedCaptioning size={20} />,
+                },
+                { id: "style", label: "Style", icon: <Palette size={20} /> },
+                {
+                  id: "layout",
+                  label: "Layout",
+                  icon: <FaLayerGroup size={20} />,
+                },
+                {
+                  id: "emoji",
+                  label: "",
+                  icon: (
+                    <Image
+                      src={
+                        theme === "dark"
+                          ? "https://cdn.capsai.co/emoji.png"
+                          : "https://cdn.capsai.co/images/Frame 1707480803.png"
+                      }
+                      width={24}
+                      height={24}
+                      alt="Emoji"
+                      className={Aiemoji ? "opacity-50" : ""}
+                    />
+                  ),
+                },
+              ].map((tab) => (
+                <div
+                  key={tab.id}
+                  onClick={() => handleMobileTabClick(tab.id)}
+                  className={`flex flex-1 justify-center gap-2 items-center cursor-pointer
+    px-3
+    border-l border-[#FFFFFF4D]/30
+    first:border-l-0
+    ${activeMobileTab === tab.id ? "text-blue-500" : "text-gray-200"}`}
+                >
+                  {tab.icon}
+                  {tab.label && (
+                    <span className="text-sm font-medium">{tab.label}</span>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
 
           {/* videoPreivw */}
 
-          <div className="md:w-[900px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[70px] md:gap-3 gap-0">
-
-            <div className="flex md:min-h-[600px] h-[calc(100vh-200px)] md:h-auto items-center justify-center gap-6">
+          <div className="md:w-[900px] w-full flex flex-col md:mb-[10px] mb-0 -mt-[3.8rem] md:gap-3 gap-0 h-screen overflow-hidden md:h-auto md:overflow-visible">
+            <div className="flex md:min-h-[700px] h-full md:h-auto items-center justify-center overflow-hidden">
               <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-full md:gap-4">
                 <div className="items-center justify-center hidden md:flex">
                   <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
                     {["9:16", "1:1", "16:9"].map((resolution) => (
                       <div
                         key={resolution}
-                        className={`p-2 rounded ${videoResolution === resolution
-                          ? "bg-[#F0F0F0] dark:bg-[#272629]"
-                          : "bg-white dark:bg-black"
-                          }`}
+                        className={`p-2 rounded ${
+                          videoResolution === resolution
+                            ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                            : "bg-white dark:bg-black"
+                        }`}
                         onClick={() => selectResolution(resolution)}
                       >
                         <div
-                          className={`rounded border-2 ${videoResolution === resolution
-                            ? "border-blue-500 dark:border-white"
-                            : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
-                            }`}
+                          className={`rounded border-2 ${
+                            videoResolution === resolution
+                              ? "border-blue-500 dark:border-white"
+                              : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
+                          }`}
                           style={{
                             width:
                               resolution === "1:1"
                                 ? "14px"
                                 : resolution === "9:16"
-                                  ? "14px"
-                                  : "20px",
+                                ? "14px"
+                                : "20px",
                             height:
                               resolution === "1:1"
                                 ? "14px"
                                 : resolution === "9:16"
-                                  ? "20px"
-                                  : "14px",
+                                ? "20px"
+                                : "14px",
                           }}
                           aria-label={`${resolution} aspect ratio`}
                         />
@@ -1528,7 +1801,7 @@ const Editor = ({
                       videoSrc={inputVideo}
                       setDuration={setDuration}
                       isMuted={isMuted}
-                      watermarkType={ispremium ? 'premium' : 'free'}
+                      watermarkType={ispremium ? "premium" : "free"}
                     />
                   </div>
                   <div className="w-full md:flex hidden">
@@ -1548,30 +1821,11 @@ const Editor = ({
                       hasEmojis={hasEmojis}
                     />
                   </div>
-                  <div className="w-full h-[80px] md:hidden flex items-center justify-center">
-                    <SimpleTimeline
-                      playerRef={playerRef}
-                      durationInFrames={Math.max(1, Math.round(duration * 30))}
-                      fps={30}
-                      isMuted={isMuted}
-                      setIsMuted={setIsMuted}
-                      videoResolution={videoResolution}
-                      setVideoResolution={setVideoResolution}
-                      isDropdownOpen={isDropdownOpen}
-                      setIsDropdownOpen={setIsDropdownOpen}
-                      AIEmojiHadler={AIEmojiHadler}
-                      Aiemoji={Aiemoji}
-                      toggleEmojis={toggleEmojis}
-                      hasEmojis={hasEmojis}
-                    />
-                  </div>
+                  {/* Mobile SimpleTimeline moved to fixed bottom bar */}
+                  <div className="w-full h-[80px] md:hidden hidden"></div>
                 </div>
               </div>
             </div>
-
-
-
-            
           </div>
         </div>
       </div>
@@ -1583,4 +1837,3 @@ export default Editor;
 
 const addOptions = ["Captions", "Style"];
 const addoptionsStyle = ["Position", "Font Size"];
-
