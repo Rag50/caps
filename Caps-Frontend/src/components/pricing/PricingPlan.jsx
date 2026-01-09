@@ -70,10 +70,10 @@ const CustomSingleValue = (props) => (
 const PricingPlan = ({ plandata, onClose }) => {
   const { theme } = useTheme();
   const inrPrices = [29, 49, 99, 199];
-  const usdPrices = [1.99, 3.99, 5.99, 9.99];
-  const [selectedCountry, setSelectedCountry] = useState(options[0].value);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [selectedPrice, setSelectedPrice] = useState(29);
+  // const usdPrices = [1.99, 3.99, 5.99, 9.99]; // USD Removed
+  const [selectedCountry, setSelectedCountry] = useState("INR");
+  const [selectedIndex, setSelectedIndex] = useState(2); // Default to Rs 99 (index 2)
+  const [selectedPrice, setSelectedPrice] = useState(99);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [paymentFailure, setPaymentFailure] = useState(false);
   const [currentPaymentId, setCurrentPaymentId] = useState();
@@ -84,26 +84,23 @@ const PricingPlan = ({ plandata, onClose }) => {
 
   const { userData } = useUserData(user?.uid);
 
-  useEffect(() => {
-    async function fetchCountry() {
-      const currency = await getUserCountry();
-      if (currency === "INR") {
-        setSelectedCountry("INR");
-      } else {
-        setSelectedCountry("USD");
-      }
-      setSelectedIndex(0); // default to first plan (29)
-    }
-    fetchCountry();
-  }, []);
+  // Removed useEffect for fetching country to force INR
+  // useEffect(() => {
+  //   async function fetchCountry() {
+  //     const currency = await getUserCountry();
+  //     if (currency === "INR") {
+  //       setSelectedCountry("INR");
+  //     } else {
+  //       setSelectedCountry("USD");
+  //     }
+  //     setSelectedIndex(0); // default to first plan (29)
+  //   }
+  //   fetchCountry();
+  // }, []);
 
   useEffect(() => {
-    if (selectedCountry === "USD") {
-      setSelectedPrice(usdPrices[selectedIndex]);
-    } else {
-      setSelectedPrice(inrPrices[selectedIndex]);
-    }
-  }, [selectedCountry, selectedIndex]);
+    setSelectedPrice(inrPrices[selectedIndex]);
+  }, [selectedIndex]);
 
   const handleChange = (option) => {
     setSelectedCountry(option.value);
@@ -112,7 +109,7 @@ const PricingPlan = ({ plandata, onClose }) => {
   /////////////
   // Comment this block because its causing auto logs on console
   /////////////
-  
+
   // let cashfree;
   // let initializeSDK = async function () {
   //   cashfree = await load({
@@ -299,12 +296,7 @@ const PricingPlan = ({ plandata, onClose }) => {
       window.location.href = "/login";
       return;
     }
-
-    if (selectedCountry === "USD") {
-      await handleDodoPayment();
-    } else if (selectedCountry === "INR") {
-      await handleCashfreePayment();
-    }
+    await handleCashfreePayment();
   };
 
   const calculateExpiryDate = (days) => {
@@ -313,14 +305,9 @@ const PricingPlan = ({ plandata, onClose }) => {
     return currentDate.toUTCString();
   };
 
-  const currentPlan =
-    selectedCountry === "USD"
-      ? plandata.find(
-          (planload) => planload.usdprize === usdPrices[selectedIndex]
-        ) || { features: [] }
-      : plandata.find(
-          (planload) => planload.price === inrPrices[selectedIndex]
-        ) || { features: [] };
+  const currentPlan = plandata.find(
+    (planload) => planload.price === inrPrices[selectedIndex]
+  ) || { features: [] };
 
   useEffect(() => {
     const verifyPaymentStatus = async () => {
@@ -380,7 +367,7 @@ const PricingPlan = ({ plandata, onClose }) => {
     verifyPaymentStatus();
   }, []);
 
-  const priceOptions = selectedCountry === "INR" ? inrPrices : usdPrices;
+  const priceOptions = inrPrices;
 
   return (
     <div className="w-full h-[90vh] sm:h-[80vh] sm:mt-2 bg-white rounded-[20px] shadow-xl mt-64 p-3 sm:px-6 z-50">
@@ -400,7 +387,7 @@ const PricingPlan = ({ plandata, onClose }) => {
         </div>
       </div>
       {/* Plan Cards */}
-      <div className="flex gap-4 mb-6 overflow-x-auto pb-1 pl-3 pr-3 no-scrollbar">
+      <div className="flex gap-3 mb-4 -mt-2 overflow-x-auto pb-1 pt-3 pr-3 no-scrollbar">
         {priceOptions.map((price, idx) => {
           const isActive = selectedIndex === idx;
           return (
@@ -412,18 +399,18 @@ const PricingPlan = ({ plandata, onClose }) => {
           bg-white flex flex-col items-start justify-center px-3`}
             >
               {/* Try once badge */}
-              {idx === 0 && (
-                <div className="absolute top-1 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
+              {idx === 0 && isActive && (
+                <div className="absolute -top-2 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
                   Try once
                 </div>
               )}
-              {idx === 1 && (
-                <div className="absolute top-1 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
+              {idx === 1 && isActive && (
+                <div className="absolute -top-2 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
                   Most used
                 </div>
               )}
-              {idx === 2 && (
-                <div className="absolute top-1 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
+              {idx === 2 && isActive && (
+                <div className="absolute -top-2 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
                   Best value
                 </div>
               )}
@@ -440,16 +427,16 @@ const PricingPlan = ({ plandata, onClose }) => {
               {/* Price */}
               <div className="leading-tight mt-3">
                 <div className="flex items-baseline">
-                  <span className="text-xs text-gray-500 font-medium mr-2">
+                  <span className="text-[14px] text-gray-500 font-medium mr-2">
                     {selectedCountry === "INR" ? "Rs" : "$"}
                   </span>
                   <span className="text-2xl font-extrabold text-black">
                     {price}
                   </span>
-                  <span className="text-xs font-medium text-[#B0B0B0]">/</span>
+                  <span className="text-sm font-medium text-black">/</span>
                 </div>
 
-                <div className="text-[11px] text-gray-500 font-medium text-center">
+                <div className="text-[13px] text-gray-500 font-medium text-center">
                   one time
                 </div>
               </div>
@@ -459,28 +446,28 @@ const PricingPlan = ({ plandata, onClose }) => {
       </div>
 
       {/* Highlighted Feature */}
-      <div className=" bg-gradient-to-l to-[#FFF6E7] from-[#FFEBFF] rounded-lg p-3 mb-4 flex items-center gap-2">
-        <div className="w-5 h-5 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
+      <div className=" bg-gradient-to-l to-[#FFF6E7] from-[#FFEBFF] rounded-lg p-1.5 mb-4 flex items-center gap-2">
+        <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
           <span>
             <Check size={15} />
           </span>
         </div>
-        <span className="font-bold text-black text-lg">
+        <span className="font-semibold text-black text-[16px]">
           {currentPlan?.features?.[0]?.mins || "20"} min Uploads
         </span>
       </div>
 
       {/* Feature List */}
-      <div className="flex flex-col gap-3 mb-6 pl-1">
+      <div className="flex flex-col gap-2.5 mb-6 pl-1.5">
         {currentPlan?.features?.slice(1)?.map(
           (
             feature,
             idx // Skip the first one as it is highlighted above
           ) => (
             <div key={idx} className="flex items-center gap-3">
-              <div className="w-5 h-5 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
+              <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
                 <span>
-                  <Check size={15} />
+                  <Check size={13} />
                 </span>
               </div>
               <span className="text-gray-600 text-sm font-medium">
@@ -490,33 +477,12 @@ const PricingPlan = ({ plandata, onClose }) => {
           )
         )}
       </div>
-      <div className="mb-4 -mt-2">
-        <Select
-          options={options}
-          value={options.find((o) => o.value === selectedCountry)}
-          components={{
-            Option: CustomOption,
-            SingleValue: CustomSingleValue,
-            IndicatorSeparator: () => null,
-          }}
-          isSearchable={false}
-          onChange={handleChange}
-          styles={{
-            control: (base) => ({
-              ...base,
-              border: "1px solid #E5E7EB",
-              boxShadow: "none",
-              "&:hover": { border: "1px solid #D1D5DB" },
-            }),
-          }}
-          menuPlacement="top"
-        />
-      </div>
 
       {/* Unlock Button */}
+      <div className="absolute border border-[#F0F0F0] w-full left-0 right-0 -translate-y-2 sm:hidden"></div>
       <button
         onClick={handleClick}
-        className="w-full bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold py-3 rounded-lg text-lg transition-colors"
+        className="w-full bg-[#22C55E] hover:bg-[#16A34A] text-white font-medium py-2 mt-3 rounded-lg text-lg transition-colors"
       >
         Unlock Premium
       </button>

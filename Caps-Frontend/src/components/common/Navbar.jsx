@@ -27,6 +27,7 @@ const auth = getAuth(app);
 
 export default function Navbar() {
   const pathname = usePathname();
+  const isEditVideoPage = pathname.includes("edit-video");
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
 
@@ -119,7 +120,11 @@ export default function Navbar() {
   const id = open ? "simple-popup" : undefined;
 
   return (
-    <div className={`w-full bg-white dark:bg-black flex sm:hidden`}>
+    <div
+      className={`w-full bg-white dark:bg-black ${
+        isEditVideoPage ? "sm:hidden" : "flex"
+      }`}
+    >
       <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
           <Link href="/" className="hidden md:flex">

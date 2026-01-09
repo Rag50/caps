@@ -3,20 +3,10 @@ import Link from "next/link";
 import React, { useContext, useEffect, useState, useRef } from "react";
 import ReactDOM from "react-dom";
 import videoIcon from "../../assets/video/video-icon.png";
-import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
-import LoginFooter from "../auth/LoginFooter";
-import { Close, RawOnSharp } from "@mui/icons-material";
 import foldericon from "../../assets/icon/folderImage.png";
 import SimpleTimeline from "./SimpleTimeline";
 import iIcon from "../../assets/icon/iIcon.png";
-import {
-  FaClosedCaptioning,
-  FaPlay,
-  FaPause,
-  FaLayerGroup,
-  FaSmile,
-} from "react-icons/fa";
 import { useTheme } from "../../context/ThemeContext";
 import RemotionPreview from "./RemotionPreview";
 import BottomSheet from "./common/BottomSheet";
@@ -33,12 +23,9 @@ import useAppStore from "@/store";
 import { SketchPicker } from "react-color";
 import { STYLE_PRESETS } from "../../remotion/stylePresets";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
-import Lottie from "lottie-react";
-import animationData from "../../assets/exportanimation.json";
 import AIEmojiLoader from "./AIEmojiLoader";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
-import SuccessToast from "./common/donetoast";
 import { IoClose } from "react-icons/io5";
 import { Download, Palette } from "lucide-react";
 import { app } from "../../utils/firebaseConfig";
@@ -50,16 +37,11 @@ import {
 } from "firebase/auth";
 import { getFirestore, doc, setDoc, updateDoc } from "firebase/firestore";
 import { useVideoState } from "../../hooks/useVideoState";
-import { uploadProjectThumbnail } from "../../utils/projectThumbnail";
-
-import Slider from "@mui/material/Slider";
 import { secondsToPixels } from "../../utils/time";
 
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
-import ThumbSlide from "./ThumbSlide";
 import srtParser2 from "srt-parser-2";
-import VideoStyleComponent from "./videoStyle";
 import { getFonts } from "./videoStyle";
 import MobileStyleSelector from "./MobileStyleSelector";
 import StyleSliders from "./StyleSliders";
@@ -149,6 +131,132 @@ const normalizeCaptionsArray = (arr) => {
       endSeconds: isNaN(endSeconds) ? 0 : endSeconds,
     };
   });
+};
+
+// Function to generate confirm pop up for emoji
+
+const AIeditorPopUp = ({
+  position,
+  onClose,
+  AIEmojiHadler,
+  Aiemoji,
+  toggleEmojis,
+  hasEmojis,
+}) => {
+  const { theme } = useTheme();
+  // Using imported hook from editor.jsx imports is safe
+  const isMobile = useIsMobile();
+
+  const popupStyle = {
+    position: "fixed",
+    bottom: isMobile ? "220px" : "auto",
+    top: isMobile ? "auto" : `${position.top}px`,
+    left: "50%",
+    transform: "translateX(-50%)",
+    zIndex: 9999,
+    backgroundColor: theme === "dark" ? "#272629" : "#ffffff",
+    boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
+    padding: "12px",
+    borderRadius: "10px",
+    width: "auto",
+    minWidth: "280px",
+  };
+
+  const options = [
+    {
+      key: "emoji",
+      title: hasEmojis ? "Remove Auto Emojis" : "Add Auto Emojis",
+      description: hasEmojis ? "Remove emojis from text" : "Add playful emojis",
+      iconSrc:
+        theme === "dark"
+          ? "https://cdn.capsai.co/emoji.png"
+          : "https://cdn.capsai.co/images/Frame 1707480803.png",
+      comingSoon: false,
+    },
+  ];
+
+  return ReactDOM.createPortal(
+    <div style={popupStyle}>
+      <div className="flex flex-col gap-3 dark:bg-[#272629]">
+        <div className="flex items-center justify-between">
+          <div className="text-sm font-bold text-black dark:text-white">
+            How can AI make your subtitles better?
+          </div>
+          <button onClick={onClose} className="text-black dark:text-white">
+            <IoClose size={20} />
+          </button>
+        </div>
+
+        {options.map((item) => {
+          const isEmoji = item.key === "emoji";
+          const disabled = item.comingSoon || (isEmoji && Aiemoji);
+          const ctaLabel = item.comingSoon
+            ? "Coming soon"
+            : Aiemoji && isEmoji
+            ? "Loading..."
+            : hasEmojis
+            ? "Remove"
+            : "Apply";
+
+          return (
+            <div
+              key={item.key}
+              className="flex items-center justify-between gap-2"
+            >
+              <div className="flex items-center gap-2">
+                <Image
+                  src={item.iconSrc}
+                  className="w-[36px] h-[36px]"
+                  width={36}
+                  height={30}
+                  alt="Union Icon"
+                />
+                <div className="flex flex-col">
+                  <div className="font-bold text-[13px] text-[#000000] dark:text-white">
+                    {item.title}
+                  </div>
+                  <div className="font-normal text-[#B0B0B0] text-[12px] overflow-hidden dark:text-[#6C6C6D]">
+                    {item.description}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                disabled={disabled}
+                className={`p-1 text-[13px] border border-black text-blue-500 rounded-md font-semibold text-center items-center justify-center w-[80px] h-[30px]
+                  ${
+                    item.comingSoon
+                      ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
+                      : hasEmojis
+                      ? "text-red-500 border-[#FF6B6B]  dark:bg-[#FF6B6B] dark:border-none"
+                      : "bg-[#ffffff] text-black border-[#F0F0F0] dark:bg-black dark:text-white dark:border-none hover:bg-[#F5F5F5]"
+                  }
+                  ${Aiemoji && isEmoji ? "opacity-70 cursor-default" : ""}
+                `}
+                onClick={
+                  item.comingSoon
+                    ? undefined
+                    : () => {
+                        if (!Aiemoji) {
+                          if (hasEmojis && toggleEmojis) {
+                            toggleEmojis();
+                          } else if (AIEmojiHadler) {
+                            AIEmojiHadler();
+                          }
+                          onClose && onClose();
+                        }
+                      }
+                }
+              >
+                {ctaLabel}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </div>,
+    document.body
+  );
 };
 
 const Editor = ({
@@ -267,6 +375,10 @@ const Editor = ({
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  // Add state for AI Editor Picker
+  const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
+  const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
+
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
@@ -277,14 +389,12 @@ const Editor = ({
 
   const handleMobileTabClick = (tab) => {
     if (tab === "emoji") {
-      // Toggle emoji immediately or open options?
-      // TopOptionsBar used toggleEmojis / AIEmojiHadler
-      // We will just toggle for now as per "emoji must in the bottom" implying a simple action/state
-      if (hasEmojis) {
-        toggleEmojis();
-      } else {
-        AIEmojiHadler();
-      }
+      // Show popup
+      setPickerPosition({
+        top: "auto",
+        left: "50%",
+      });
+      setShowAIeditorPicker(true);
       setActiveMobileTab(null); // No panel for emoji, just action
     } else {
       if (activeMobileTab === tab) {
@@ -895,20 +1005,6 @@ const Editor = ({
     }
   };
 
-  const sendCreditsRefuleemail = async (userName, email) => {
-    try {
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/creds-refuel`,
-        {
-          email,
-          userName,
-        }
-      );
-    } catch (error) {
-      console.error("There was an error sending the email!", error);
-    }
-  };
-
   const handelePopupForFreeuser = ({}) => {
     setshowfreepopup(false);
   };
@@ -949,30 +1045,7 @@ const Editor = ({
     // console.log("updatedCaptions", updatedCaptions);
     setCaptions(updatedCaptions);
   };
-  const handleGoogleSignIn = async () => {
-    const provider = new GoogleAuthProvider();
-    try {
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-      const additionalUserInfo = getAdditionalUserInfo(result);
 
-      if (additionalUserInfo.isNewUser) {
-        const userDoc = await setDoc(doc(db, "users", user.uid), {
-          name: user.displayName,
-          email: user.email,
-          username: user.email.split("@")[0],
-          image: user.photoURL,
-          usertype: "free",
-          videomins: 3,
-        });
-        sendWelcomeEmail(user.displayName, user.email);
-      }
-      // After successful login, proceed with export
-      await handleExportWithSave();
-    } catch (error) {
-      console.error("Error signing up with Google: ", error);
-    }
-  };
   useEffect(() => {
     if (userData) {
       if (userData.usertype === "premium") {
@@ -1155,16 +1228,22 @@ const Editor = ({
         </div>
       </div>
       {isexportDropdownOpen && (
-        <div className="md:hidden flex absolute right-0 top-0 mb-2 w-[208px] bg-white dark:bg-black border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
-          <div className="flex flex-col gap-[20px] text-center">
+        <div className="md:hidden absolute right-0 top-0 max-w-56 w-full bg-white rounded-2xl shadow-xl z-50 p-3.5 mr-4 -mt-1">
+          <div className="flex flex-col items-center text-center">
+            {/* With Watermark */}
             <div
-              className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] dark:text-white dark:border-none rounded-[6px] cursor-pointer dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+              className="w-full border-2 border-[#007BFF] text-[#007BFF] py-3 rounded-xl font-[600] cursor-pointer
+      dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
               onClick={handleDirectExport}
             >
-              With watermark
+              With Watermark
             </div>
+
+            {/* Divider */}
+            <div className="h-[1px] w-[90%] my-2 bg-[#E5E5E5]" />
+
             <div
-              className="bg-[#2CC46D] px-[31px] py-[10px] text-white dark:text-black rounded-[6px] cursor-pointer"
+              className="w-full bg-[#2CC46D] text-white py-3 rounded-xl font-[600] cursor-pointer"
               onClick={() => setIsPopupOpen(true)}
             >
               Remove Watermark
@@ -1407,6 +1486,16 @@ const Editor = ({
                 </div>
               )}
             </div>
+            {showAIeditorPicker && (
+              <AIeditorPopUp
+                position={pickerPosition}
+                onClose={() => setShowAIeditorPicker(false)}
+                AIEmojiHadler={AIEmojiHadler}
+                Aiemoji={Aiemoji}
+                toggleEmojis={toggleEmojis}
+                hasEmojis={hasEmojis}
+              />
+            )}
             <Link
               href="/workspace/projects"
               className="p-[10px] rounded-[10px] text-white dark:text-black dark:bg-black bg-white border border-[#F0F0F0] dark:border-[#27272A] font-semibold"
@@ -1558,53 +1647,65 @@ const Editor = ({
           {/* Mobile Bottom Bar (New) */}
           <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden text-white">
             {/* Simple Timeline (Fixed above tabs) */}
-            <div className="w-full ">
-              <SimpleTimeline
-                playerRef={playerRef}
-                durationInFrames={Math.max(1, Math.round(duration * 30))}
-                fps={30}
-                isMuted={isMuted}
-                setIsMuted={setIsMuted}
-                videoResolution={videoResolution}
-                setVideoResolution={setVideoResolution}
-                isDropdownOpen={isDropdownOpen}
-                setIsDropdownOpen={setIsDropdownOpen}
-                AIEmojiHadler={AIEmojiHadler}
-                Aiemoji={Aiemoji}
-                toggleEmojis={toggleEmojis}
-                hasEmojis={hasEmojis}
-                isStyleMode={activeMobileTab === "style"}
-                onCloseStyle={() => setActiveMobileTab(null)}
-                // Layout props
-                isLayoutMode={activeMobileTab === "layout"}
-                onCloseLayout={() => setActiveMobileTab(null)}
-                layoutYPosition={yPosition}
-                setLayoutYPosition={(val) => {
-                  setYPosition(val);
-                  handleClickd(val, "position");
-                }}
-                layoutFontSize={Fontsize}
-                setLayoutFontSize={(val) => {
-                  setFontsize(val);
-                  handleClickd(val, "fontsize");
-                }}
-                onResetLayout={() => {
-                  setYPosition(50);
-                  handleClickd(50, "position");
-                  const defaultSize = isMobile ? 40 : 40; // Default from state
-                  setFontsize(defaultSize);
-                  handleClickd(defaultSize, "fontsize");
-                }}
-                onColorChange={handleColorChange}
-              />
-            </div>
+            {activeMobileTab !== "captions" && (
+              <div className="w-full ">
+                <SimpleTimeline
+                  playerRef={playerRef}
+                  durationInFrames={Math.max(1, Math.round(duration * 30))}
+                  fps={30}
+                  isMuted={isMuted}
+                  setIsMuted={setIsMuted}
+                  videoResolution={videoResolution}
+                  setVideoResolution={setVideoResolution}
+                  isDropdownOpen={isDropdownOpen}
+                  setIsDropdownOpen={setIsDropdownOpen}
+                  AIEmojiHadler={AIEmojiHadler}
+                  Aiemoji={Aiemoji}
+                  toggleEmojis={toggleEmojis}
+                  hasEmojis={hasEmojis}
+                  isStyleMode={activeMobileTab === "style"}
+                  onCloseStyle={() => setActiveMobileTab(null)}
+                  // Layout props
+                  isLayoutMode={activeMobileTab === "layout"}
+                  onCloseLayout={() => setActiveMobileTab(null)}
+                  layoutYPosition={yPosition}
+                  setLayoutYPosition={(val) => {
+                    setYPosition(val);
+                    handleClickd(val, "position");
+                  }}
+                  layoutFontSize={Fontsize}
+                  setLayoutFontSize={(val) => {
+                    setFontsize(val);
+                    handleClickd(val, "fontsize");
+                  }}
+                  onResetLayout={() => {
+                    setYPosition(50);
+                    handleClickd(50, "position");
+                    const defaultSize = isMobile ? 40 : 40; // Default from state
+                    setFontsize(defaultSize);
+                    handleClickd(defaultSize, "fontsize");
+                  }}
+                  onColorChange={handleColorChange}
+                />
+              </div>
+            )}
 
             {/* Panels Overlay */}
             {activeMobileTab &&
               activeMobileTab !== "style" &&
               activeMobileTab !== "emoji" &&
               activeMobileTab !== "layout" && (
-                <div className="bg-[#1D1C20] border-t border-[#FFFFFF33] max-h-[40vh] overflow-y-auto">
+                <div className="bg-black border-t border-[#FFFFFF33] max-h-[50vh] overflow-y-auto relative rounded-t-2xl">
+                  {/* Mini Bar to close popup */}
+                  {activeMobileTab === "captions" && (
+                    <div className="sticky top-0 left-0 right-0 z-10 flex justify-center py-3 bg-black">
+                      <div
+                        className="w-12 h-1.5 bg-gray-400 rounded-full cursor-pointer"
+                        onClick={() => setActiveMobileTab(null)}
+                      ></div>
+                    </div>
+                  )}
+
                   {activeMobileTab === "captions" && (
                     <div className="flex flex-col gap-2 p-4">
                       {captions.map((caption, idx) => (
@@ -1627,7 +1728,7 @@ const Editor = ({
                 </div>
               )}
 
-            {activeMobileTab !== "layout" && (
+            {activeMobileTab !== "layout" && activeMobileTab !== "captions" && (
               <div className="flex items-center px-px py-4 bg-black border-t border-[#FFFFFF4D]/30">
                 {activeMobileTab === "style" ? (
                   // Style Selector (Horizontal Scroll)
@@ -1642,51 +1743,75 @@ const Editor = ({
                     {
                       id: "captions",
                       label: "Captions",
-                      icon: <FaClosedCaptioning size={20} />,
+                      icon: (
+                        <Image
+                          src="/edit-video-icons/Vector-Icon.png"
+                          width={17}
+                          height={17}
+                          alt="Captions"
+                        />
+                      ),
                     },
                     {
                       id: "style",
                       label: "Style",
-                      icon: <Palette size={20} />,
+                      icon: (
+                        <Image
+                          src="/edit-video-icons/Paint-Icon.png"
+                          width={17}
+                          height={17}
+                          alt="Style"
+                        />
+                      ),
                     },
                     {
                       id: "layout",
                       label: "Layout",
-                      icon: <FaLayerGroup size={20} />,
+                      icon: (
+                        <Image
+                          src="/edit-video-icons/Text-Box-Icon.png"
+                          width={17}
+                          height={17}
+                          alt="Layout"
+                        />
+                      ),
                     },
+
                     {
                       id: "emoji",
                       label: "",
                       icon: (
                         <Image
-                          src={
-                            theme === "dark"
-                              ? "https://cdn.capsai.co/emoji.png"
-                              : "https://cdn.capsai.co/images/Frame 1707480803.png"
-                          }
-                          width={24}
-                          height={24}
+                          src="/edit-video-icons/Emoji-Icon.png"
+                          width={19}
+                          height={19}
                           alt="Emoji"
-                          className={Aiemoji ? "opacity-50" : ""}
                         />
                       ),
                     },
-                  ].map((tab) => (
-                    <div
-                      key={tab.id}
-                      onClick={() => handleMobileTabClick(tab.id)}
-                      className={`flex flex-1 justify-center gap-2 items-center cursor-pointer
-      px-3
-      border-l border-[#FFFFFF4D]/30
-      first:border-l-0
-      ${activeMobileTab === tab.id ? "text-blue-500" : "text-gray-200"}`}
-                    >
-                      {tab.icon}
-                      {tab.label && (
-                        <span className="text-sm font-medium">{tab.label}</span>
-                      )}
-                    </div>
-                  ))
+                  ].map((tab) => {
+                    const isEmoji = tab.id === "emoji";
+
+                    return (
+                      <div
+                        key={tab.id}
+                        onClick={() => handleMobileTabClick(tab.id)}
+                        className={`flex justify-center items-center cursor-pointer
+        border-l border-[#FFFFFF4D]/30
+        first:border-l-0
+        ${isEmoji ? "px-6" : "flex-1 px-6 gap-2"}
+        ${activeMobileTab === tab.id ? "text-blue-500" : "text-gray-200"}
+      `}
+                      >
+                        {tab.icon}
+                        {tab.label && (
+                          <span className="text-sm font-medium">
+                            {tab.label}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })
                 )}
               </div>
             )}

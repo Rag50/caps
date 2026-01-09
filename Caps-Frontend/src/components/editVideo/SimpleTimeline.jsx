@@ -1,7 +1,14 @@
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { useCurrentPlayerFrame } from "../../hooks/useCurrentPlayerFrame";
-import { Play, Pause, Volume2, VolumeX, RotateCcw, ArrowLeft } from "lucide-react";
+import {
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
+  RotateCcw,
+  ArrowLeft,
+} from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import ReactDOM from "react-dom";
 import { isMobile } from "react-device-detect";
@@ -306,7 +313,7 @@ const SimpleTimeline = ({
               className="flex items-center gap-1 px-3 py-2 bg-black border border-[#27272A] rounded-lg text-white text-[15px] mt-4"
             >
               <span>
-                <RotateCcw size={13}/>
+                <RotateCcw size={13} />
               </span>
               Reset
             </button>
@@ -430,8 +437,10 @@ const SimpleTimeline = ({
               onClick={isStyleMode ? onCloseStyle : onCloseLayout}
               className="flex items-center gap-1 px-3 py-2 bg-black border border-[#27272A] rounded-lg text-white text-[15px] mt-4"
             >
-              <span className="mt-0.5"><ArrowLeft size={14}/></span>
-               Back
+              <span className="mt-0.5">
+                <ArrowLeft size={14} />
+              </span>
+              Back
             </button>
           ) : (
             <button

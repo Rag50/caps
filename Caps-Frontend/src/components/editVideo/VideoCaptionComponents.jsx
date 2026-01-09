@@ -319,15 +319,15 @@ const VideoCaptionComponents = ({
       onClick={() => setCurrentCaption(indexValue)}
       className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] border-[#F7F7F7] cursor-pointer border transition-all duration-200 ${
         isActive
-          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#27272A] shadow-lg ring-2 ring-blue-400 dark:ring-blue-600"
+          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#262729] shadow-lg ring-2 ring-blue-400 dark:ring-blue-600"
           : isHovered || current === indexValue
-          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#27272A]"
+          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#262729]"
           : "bg-white dark:bg-[black] dark:border-[#27272A] "
       } md:mb-3 mb-[10px]`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`md:px-3 md:py-1 py-1 px-[5px]  font-medium  rounded-[4px] ${
+          className={`md:px-3 md:py-1 py-1 px-3  font-medium  rounded-[4px] ${
             isActive || isHovered || current === indexValue
               ? "bg-[#ffffff] text-black dark:bg-black dark:text-[#B0B0B0]"
               : "bg-[#B0B0B01A] text-[#B0B0B0]"
@@ -339,9 +339,9 @@ const VideoCaptionComponents = ({
 
         <div className="flex items-center gap-1">
           <span
-            className={` duration-300 rounded  text-stone-800 cursor-pointer  ${
+            className={`rounded cursor-pointer  ${
               isActive || isHovered || current === indexValue
-                ? "bg-[#ffffff] text-black dark:bg-black"
+                ? "bg-[#ffffff] text-black dark:bg-white"
                 : "bg-[#B0B0B01A]"
             }`}
             onClick={toggleEmojiPicker}
