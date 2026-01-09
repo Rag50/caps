@@ -13,48 +13,48 @@ export const getFonts = (theme) => [
   // theme === "dark"
   //   ? "https://cdn.capsai.co/fontStyleImages/Zapd.png"
   //   : "https://cdn.capsai.co/fontStyleImages/Zap.png",
+   theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Shined.png"
+    : "https://cdn.capsai.co/fontStyleImages/shine.png",
+      theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Dragd.png"
+    : "https://cdn.capsai.co/fontStyleImages/Drag.png",
+      theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Beastd.png"
+    : "https://cdn.capsai.co/fontStyleImages/Beast.png",
+     theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Frostd.png"
+    : "https://cdn.capsai.co/fontStyleImages/Frost.png",
+      theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Cyberd.png"
+    : "https://cdn.capsai.co/fontStyleImages/Cyber.png",
+      theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Blastd.png"
+    : "https://cdn.capsai.co/fontStyleImages/Blast.png",
+      theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Acrossd.png"
+    : "https://cdn.capsai.co/fontStyleImages/Across.png",
+      theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Goodd.png"
+    : "https://cdn.capsai.co/fontStyleImages/Good.png",
   theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Glowd.png"
+    : "https://cdn.capsai.co/fontStyleImages/Glow.png",
+      theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Iced.png"
+    : "https://cdn.capsai.co/fontStyleImages/Ice.png",
+      theme === "dark"
+    ? "https://cdn.capsai.co/fontStyleImages/Dakaitd.png"
+    : "https://cdn.capsai.co/fontStyleImages/Dakait.png",
+     theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Buzzd.png"
     : "https://cdn.capsai.co/fontStyleImages/Buzz.png",
   // theme === "dark"
   //   ? "https://cdn.capsai.co/fontStyleImages/PopAnimated.png"
   //   : "https://cdn.capsai.co/fontStyleImages/PopAnimate.png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Iced.png"
-    : "https://cdn.capsai.co/fontStyleImages/Ice.png",
   // theme === "dark"
   //   ? "https://cdn.capsai.co/fontStyleImages/Waved.png"
   //   : "https://cdn.capsai.co/fontStyleImages/wave (1).png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Shined.png"
-    : "https://cdn.capsai.co/fontStyleImages/shine.png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Beastd.png"
-    : "https://cdn.capsai.co/fontStyleImages/Beast.png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Glowd.png"
-    : "https://cdn.capsai.co/fontStyleImages/Glow.png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Blastd.png"
-    : "https://cdn.capsai.co/fontStyleImages/Blast.png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Frostd.png"
-    : "https://cdn.capsai.co/fontStyleImages/Frost.png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Dakaitd.png"
-    : "https://cdn.capsai.co/fontStyleImages/Dakait.png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Goodd.png"
-    : "https://cdn.capsai.co/fontStyleImages/Good.png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Dragd.png"
-    : "https://cdn.capsai.co/fontStyleImages/Drag.png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Acrossd.png"
-    : "https://cdn.capsai.co/fontStyleImages/Across.png",
-  theme === "dark"
-    ? "https://cdn.capsai.co/fontStyleImages/Cyberd.png"
-    : "https://cdn.capsai.co/fontStyleImages/Cyber.png",
   // theme === "dark"
   //   ? "https://cdn.capsai.co/fontStyleImages/Slimed.png"
   //   : "https://cdn.capsai.co/fontStyleImages/Slime.png",

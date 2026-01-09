@@ -1,9 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from 'react';
+import { useState } from "react";
 import Button from "./Button";
-import { useRouter } from 'next/navigation';
+import { useRouter } from "next/navigation";
 import { RxCross1 } from "./Icons";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
@@ -45,12 +45,11 @@ const MobileNavbar = ({
     router.push(path);
   };
 
-  
   return (
     <div
       className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
-                flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-white dark:bg-[#29292B] dark:border-[#29292B]  duration-300 p-5 pl-7 sm:pl-15`}
+                flex flex-col gap-3 h-[100vh] border-r-2 border w-[65%] z-50 bg-white dark:bg-[#29292B] dark:border-[#29292B]  duration-300 p-2  sm:pl-15`}
     >
       <div className="flex items-center justify-between text-black">
         <Link href="/" className="">
@@ -72,7 +71,9 @@ const MobileNavbar = ({
         </button>
       </div>
 
-      <div className={`flex flex-col ${!loggedIn ? 'mt-[50px] gap-7' : ''}`}>
+      <div
+        className={`flex flex-col ${!loggedIn ? "mt-[50px] gap-7" : "mt-2"}`}
+      >
         <ul>
           {menuItems.map((item, index) => (
             <li key={index}>
@@ -100,7 +101,11 @@ const MobileNavbar = ({
               className="flex items-center w-full text-left p-4 rounded-[8px] gap-4 text-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
             >
               <Image
-                src={theme === 'dark' ? "https://cdn.capsai.co/toold.png" : "https://cdn.capsai.co/tool.jpeg"}
+                src={
+                  theme === "dark"
+                    ? "https://cdn.capsai.co/toold.png"
+                    : "https://cdn.capsai.co/tool.jpeg"
+                }
                 alt="Free Tools"
                 width={24}
                 height={24}
@@ -112,19 +117,23 @@ const MobileNavbar = ({
               <div className="absolute left-0 top-10 z-10 mt-2 w-64 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
                 <div className="py-1">
                   <button
-                    onClick={() => handleNavigate('/youtube-short-downloader')}
+                    onClick={() => handleNavigate("/youtube-short-downloader")}
                     className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
                     YouTube Shorts Downloader
                   </button>
                   <button
-                    onClick={() => handleNavigate('/youtube-thumbnail-downloader')}
+                    onClick={() =>
+                      handleNavigate("/youtube-thumbnail-downloader")
+                    }
                     className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
                     YouTube Thumbnail Downloader
                   </button>
                   <button
-                    onClick={() => handleNavigate('/instagram-reels-downloader')}
+                    onClick={() =>
+                      handleNavigate("/instagram-reels-downloader")
+                    }
                     className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
                     Instagam Reels Downloader
@@ -136,18 +145,17 @@ const MobileNavbar = ({
         </ul>
       </div>
 
-
       {loggedIn ? (
         <div
-          className="w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
+          className="w-52 h-40 p-4 rounded-lg flex flex-col gap-0"
           style={{
             background:
               theme === "dark"
-              ? "black" // 🌑 dark mode bg
-              : "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
+                ? "black" // 🌑 dark mode bg
+                : "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
           }}
         >
-          <div className="flex flex-col items-start justify-center h-full gap-4">
+          <div className="flex flex-col items-start justify-center h-full gap-2">
             {userData && (
               <div
                 className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
@@ -191,7 +199,7 @@ const MobileNavbar = ({
             </div>
 
             {userData?.usertype === "free" ? (
-              <div className="bg-[#FFFFFF] p-3 flex gap-2 item-center justify-center w-full rounded-lg dark:bg-black">
+              <div className="bg-[#FFFFFF] flex gap-2 item-center justify-center w-full rounded-lg dark:bg-black">
                 <Image
                   src={iIcon}
                   className="w-[20px] h-[20px] mt-2"
@@ -202,7 +210,7 @@ const MobileNavbar = ({
                 </span>
               </div>
             ) : (
-              <div className="bg-[#FFFFFF] dark:bg-gray-900 p-3 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
+              <div className="bg-[#FFFFFF] dark:bg-gray-900 p-3 mt-4 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
                 <Image
                   src={timeIcon}
                   className="w-[20px] h-[20px] mt-1"
@@ -238,7 +246,8 @@ const MobileNavbar = ({
           <Image src={arrow} alt="logout" />
         </Link>
       )}
-      <ThemeToggle/>
+      {/* Comment out the theme because its not working on mobile navbar */}
+      {/* <ThemeToggle/> */}
     </div>
   );
 };

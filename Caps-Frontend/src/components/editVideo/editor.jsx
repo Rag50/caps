@@ -40,7 +40,7 @@ import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
 import SuccessToast from "./common/donetoast";
 import { IoClose } from "react-icons/io5";
-import { Palette } from "lucide-react";
+import { Download, Palette } from "lucide-react";
 import { app } from "../../utils/firebaseConfig";
 import {
   getAdditionalUserInfo,
@@ -443,7 +443,8 @@ const Editor = ({
             console.log("Auth token acquired; attaching Authorization header");
           }
           const response = await axios.get(
-            `${process.env.NEXT_PUBLIC_API_BASE_URL
+            `${
+              process.env.NEXT_PUBLIC_API_BASE_URL
             }/api/download-srt?srt_url=${encodeURIComponent(srt)}`,
             {
               headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -545,15 +546,15 @@ const Editor = ({
           const id = caption.id ?? idx + 1;
           const start = Number(
             caption.start ??
-            caption.startSeconds ??
-            caption.startTime ??
-            caption.timeStart
+              caption.startSeconds ??
+              caption.startTime ??
+              caption.timeStart
           );
           const end = Number(
             caption.end ??
-            caption.endSeconds ??
-            caption.endTime ??
-            caption.timeEnd
+              caption.endSeconds ??
+              caption.endTime ??
+              caption.timeEnd
           );
 
           // If start/end are not numeric (e.g., are SRT strings), parse them
@@ -908,10 +909,10 @@ const Editor = ({
     }
   };
 
-  const handelePopupForFreeuser = ({ }) => {
+  const handelePopupForFreeuser = ({}) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({ }) => {
+  const handlwnavigationtoPricing = ({}) => {
     setshowfreepopup(true);
   };
 
@@ -1134,7 +1135,7 @@ const Editor = ({
   return (
     <div className="relative border-4">
       <div
-        className="absolute z-50 overflow-hidden text-transparent break-words border-6 border-lime-500 bg-transparent right-5 -top-10 md:hidden"
+        className="absolute overflow-hidden bg-white right-4 -top-11 md:hidden z-50 rounded-lg py-1.5 px-3"
         style={{ pointerEvents: "auto", userSelect: "none" }}
         //onClick={() => handelExportType(true)}
         onClick={(e) => {
@@ -1146,7 +1147,12 @@ const Editor = ({
           }
         }}
       >
-        Export
+        <div className="flex items-start justify-center font-bold text-black gap-2">
+          <span className="mt-1">
+            <Download size={16} />
+          </span>
+          <span>Export</span>
+        </div>
       </div>
       {isexportDropdownOpen && (
         <div className="md:hidden flex absolute right-0 top-0 mb-2 w-[208px] bg-white dark:bg-black border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
@@ -1168,8 +1174,8 @@ const Editor = ({
       )}
 
       {isPopupOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
-          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
+        <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-black/50 ">
+          <div className="relative w-[100vw] overflow-visible sm:w-[65%] sm:p-8">
             <div className="flex justify-between gap-8">
               <div className="hidden text-black dark:text-white md:block">
                 <h1
@@ -1192,15 +1198,8 @@ const Editor = ({
                   className="mt-12"
                 />
               </div>
-              <Plan plandata={planData} />
+              <Plan plandata={planData} onClose={() => setIsPopupOpen(false)} />
             </div>
-          </div>
-          <div
-            className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
-            onClick={() => setIsPopupOpen(false)}
-          >
-            Close
-            <Close className="pt-1" />
           </div>
         </div>
       )}
@@ -1341,8 +1340,9 @@ const Editor = ({
               />
               Export
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
-                  }`}
+                className={`w-4 h-4 ml-2 transform transition-transform ${
+                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                }`}
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -1374,9 +1374,9 @@ const Editor = ({
                 </div>
               )}
               {isPopupOpen && (
-                <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
-                  <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
-                    <div className="flex justify-between gap-8">
+                <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-black/50 ">
+                  <div className="relative w-[100vw] overflow-visible rounded-2xl sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
+                    <div className="flex justify-between gap-8 w-full">
                       <div className="hidden text-black dark:text-white sm:block">
                         <h1
                           className="text-2xl font-black"
@@ -1398,15 +1398,11 @@ const Editor = ({
                           className="mt-12"
                         />
                       </div>
-                      <Plan plandata={planData} />
+                      <Plan
+                        plandata={planData}
+                        onClose={() => setIsPopupOpen(false)}
+                      />
                     </div>
-                  </div>
-                  <div
-                    className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
-                    onClick={() => setIsPopupOpen(false)}
-                  >
-                    Close
-                    <Close className="pt-1" />
                   </div>
                 </div>
               )}
@@ -1579,114 +1575,121 @@ const Editor = ({
                 hasEmojis={hasEmojis}
                 isStyleMode={activeMobileTab === "style"}
                 onCloseStyle={() => setActiveMobileTab(null)}
+                // Layout props
+                isLayoutMode={activeMobileTab === "layout"}
+                onCloseLayout={() => setActiveMobileTab(null)}
+                layoutYPosition={yPosition}
+                setLayoutYPosition={(val) => {
+                  setYPosition(val);
+                  handleClickd(val, "position");
+                }}
+                layoutFontSize={Fontsize}
+                setLayoutFontSize={(val) => {
+                  setFontsize(val);
+                  handleClickd(val, "fontsize");
+                }}
+                onResetLayout={() => {
+                  setYPosition(50);
+                  handleClickd(50, "position");
+                  const defaultSize = isMobile ? 40 : 40; // Default from state
+                  setFontsize(defaultSize);
+                  handleClickd(defaultSize, "fontsize");
+                }}
                 onColorChange={handleColorChange}
               />
             </div>
 
             {/* Panels Overlay */}
-            {activeMobileTab && activeMobileTab !== "style" && activeMobileTab !== "emoji" && (
-              <div className="bg-[#1D1C20] border-t border-[#FFFFFF33] max-h-[40vh] overflow-y-auto">
-                {activeMobileTab === "captions" && (
-                  <div className="flex flex-col gap-2 p-4">
-                    {captions.map((caption, idx) => (
-                      <VideoCaptionComponents
-                        key={idx}
-                        indexValue={idx}
-                        setCurrentCaption={setCurrentCaption}
-                        current={currentCaption}
-                        item={caption}
-                        updateCaptionValue={(val) => handleEdit(idx, val, "text")}
-                        updateCaptionSound={updateCaptionSound}
-                        currentTime={currentTime}
-                        captions={captions}
-                      />
-                    ))}
-                  </div>
-                )}
-
-                {activeMobileTab === "layout" && (
-                  <div className="flex flex-col gap-6 p-6">
-                    <div className="flex flex-col gap-2">
-                      <label className="text-sm font-medium text-gray-300">Vertical Position</label>
-                      <Slider
-                        value={yPosition}
-                        min={0}
-                        max={100}
-                        onChange={(e, val) => {
-                          setYPosition(val);
-                          // Update selectedStyle position too if needed
-                          handleClickd(val, "position");
-                        }}
-                        sx={{ color: '#3B82F6' }}
-                      />
-                      <div className="flex justify-between text-xs text-gray-500">
-                        <span>Top</span>
-                        <span>Bottom</span>
-                      </div>
+            {activeMobileTab &&
+              activeMobileTab !== "style" &&
+              activeMobileTab !== "emoji" &&
+              activeMobileTab !== "layout" && (
+                <div className="bg-[#1D1C20] border-t border-[#FFFFFF33] max-h-[40vh] overflow-y-auto">
+                  {activeMobileTab === "captions" && (
+                    <div className="flex flex-col gap-2 p-4">
+                      {captions.map((caption, idx) => (
+                        <VideoCaptionComponents
+                          key={idx}
+                          indexValue={idx}
+                          setCurrentCaption={setCurrentCaption}
+                          current={currentCaption}
+                          item={caption}
+                          updateCaptionValue={(val) =>
+                            handleEdit(idx, val, "text")
+                          }
+                          updateCaptionSound={updateCaptionSound}
+                          currentTime={currentTime}
+                          captions={captions}
+                        />
+                      ))}
                     </div>
-                  </div>
+                  )}
+                </div>
+              )}
+
+            {activeMobileTab !== "layout" && (
+              <div className="flex items-center px-px py-4 bg-black border-t border-[#FFFFFF4D]/30">
+                {activeMobileTab === "style" ? (
+                  // Style Selector (Horizontal Scroll)
+                  <MobileStyleSelector
+                    fonts={getFonts(theme)}
+                    selectedStyle={selectedFont}
+                    onSelect={handleFontClick}
+                  />
+                ) : (
+                  // Standard Navigation Tabs
+                  [
+                    {
+                      id: "captions",
+                      label: "Captions",
+                      icon: <FaClosedCaptioning size={20} />,
+                    },
+                    {
+                      id: "style",
+                      label: "Style",
+                      icon: <Palette size={20} />,
+                    },
+                    {
+                      id: "layout",
+                      label: "Layout",
+                      icon: <FaLayerGroup size={20} />,
+                    },
+                    {
+                      id: "emoji",
+                      label: "",
+                      icon: (
+                        <Image
+                          src={
+                            theme === "dark"
+                              ? "https://cdn.capsai.co/emoji.png"
+                              : "https://cdn.capsai.co/images/Frame 1707480803.png"
+                          }
+                          width={24}
+                          height={24}
+                          alt="Emoji"
+                          className={Aiemoji ? "opacity-50" : ""}
+                        />
+                      ),
+                    },
+                  ].map((tab) => (
+                    <div
+                      key={tab.id}
+                      onClick={() => handleMobileTabClick(tab.id)}
+                      className={`flex flex-1 justify-center gap-2 items-center cursor-pointer
+      px-3
+      border-l border-[#FFFFFF4D]/30
+      first:border-l-0
+      ${activeMobileTab === tab.id ? "text-blue-500" : "text-gray-200"}`}
+                    >
+                      {tab.icon}
+                      {tab.label && (
+                        <span className="text-sm font-medium">{tab.label}</span>
+                      )}
+                    </div>
+                  ))
                 )}
               </div>
             )}
-
-            {/* Tab Buttons or Style Selector */}
-            <div className="flex items-center px-px py-4 bg-black border-t border-[#FFFFFF4D]/30">
-              {activeMobileTab === "style" ? (
-                // Style Selector (Horizontal Scroll)
-                <MobileStyleSelector
-                  fonts={getFonts(theme)}
-                  selectedStyle={selectedFont}
-                  onSelect={handleFontClick}
-                />
-              ) : (
-                // Standard Navigation Tabs
-                [
-                  {
-                    id: "captions",
-                    label: "Captions",
-                    icon: <FaClosedCaptioning size={20} />,
-                  },
-                  { id: "style", label: "Style", icon: <Palette size={20} /> },
-                  {
-                    id: "layout",
-                    label: "Layout",
-                    icon: <FaLayerGroup size={20} />,
-                  },
-                  {
-                    id: "emoji",
-                    label: "",
-                    icon: (
-                      <Image
-                        src={
-                          theme === "dark"
-                            ? "https://cdn.capsai.co/emoji.png"
-                            : "https://cdn.capsai.co/images/Frame 1707480803.png"
-                        }
-                        width={24}
-                        height={24}
-                        alt="Emoji"
-                        className={Aiemoji ? "opacity-50" : ""}
-                      />
-                    ),
-                  },
-                ].map((tab) => (
-                  <div
-                    key={tab.id}
-                    onClick={() => handleMobileTabClick(tab.id)}
-                    className={`flex flex-1 justify-center gap-2 items-center cursor-pointer
-    px-3
-    border-l border-[#FFFFFF4D]/30
-    first:border-l-0
-    ${activeMobileTab === tab.id ? "text-blue-500" : "text-gray-200"}`}
-                  >
-                    {tab.icon}
-                    {tab.label && (
-                      <span className="text-sm font-medium">{tab.label}</span>
-                    )}
-                  </div>
-                ))
-              )}
-            </div>
           </div>
 
           {/* videoPreivw */}
@@ -1695,34 +1698,36 @@ const Editor = ({
             <div className="flex md:min-h-[700px] h-full md:h-auto items-center justify-center overflow-hidden">
               <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-full md:gap-4">
                 <div className="items-center justify-center hidden md:flex">
-                  <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
+                  <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer mt-6">
                     {["9:16", "1:1", "16:9"].map((resolution) => (
                       <div
                         key={resolution}
-                        className={`p-2 rounded ${videoResolution === resolution
-                          ? "bg-[#F0F0F0] dark:bg-[#272629]"
-                          : "bg-white dark:bg-black"
-                          }`}
+                        className={`p-2 rounded ${
+                          videoResolution === resolution
+                            ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                            : "bg-white dark:bg-black"
+                        }`}
                         onClick={() => selectResolution(resolution)}
                       >
                         <div
-                          className={`rounded border-2 ${videoResolution === resolution
-                            ? "border-blue-500 dark:border-white"
-                            : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
-                            }`}
+                          className={`rounded border-2 ${
+                            videoResolution === resolution
+                              ? "border-blue-500 dark:border-white"
+                              : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
+                          }`}
                           style={{
                             width:
                               resolution === "1:1"
                                 ? "14px"
                                 : resolution === "9:16"
-                                  ? "14px"
-                                  : "20px",
+                                ? "14px"
+                                : "20px",
                             height:
                               resolution === "1:1"
                                 ? "14px"
                                 : resolution === "9:16"
-                                  ? "20px"
-                                  : "14px",
+                                ? "20px"
+                                : "14px",
                           }}
                           aria-label={`${resolution} aspect ratio`}
                         />
@@ -1771,7 +1776,7 @@ const Editor = ({
           </div>
         </div>
       </div>
-    </div >
+    </div>
   );
 };
 

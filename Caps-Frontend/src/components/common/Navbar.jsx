@@ -119,7 +119,7 @@ export default function Navbar() {
   const id = open ? "simple-popup" : undefined;
 
   return (
-    <div className={`w-full bg-white dark:bg-black`}>
+    <div className={`w-full bg-white dark:bg-black flex sm:hidden`}>
       <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
           <Link href="/" className="hidden md:flex">
@@ -365,22 +365,6 @@ export default function Navbar() {
               >
                 <IoMenu />
               </button>
-
-              <div className="flex gap-3">
-                <div
-                  className="flex gap-2 mt-2 py-1.5 px-3 rounded-[6px] text-black bg-white font-medium"
-                  //onClick={handleexport}
-                >
-                  <Image
-                    width={18}
-                    height={18}
-                    src={"https://cdn.capsai.co/icons/exporticon.png"}
-                    alt="Image"
-                    className="w-[18px] h-[18px] mt-1"
-                  />{" "}
-                  Export
-                </div>
-              </div>
             </>
           ) : (
             <>

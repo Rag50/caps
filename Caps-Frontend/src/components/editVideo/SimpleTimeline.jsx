@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { useCurrentPlayerFrame } from "../../hooks/useCurrentPlayerFrame";
-import { Play, Pause, Volume2, VolumeX } from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, RotateCcw, ArrowLeft } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import ReactDOM from "react-dom";
 import { isMobile } from "react-device-detect";
@@ -124,6 +124,8 @@ const AIeditorPopUp = ({
   );
 };
 
+import Slider from "@mui/material/Slider";
+
 const SimpleTimeline = ({
   playerRef,
   durationInFrames,
@@ -141,6 +143,14 @@ const SimpleTimeline = ({
   isStyleMode,
   onCloseStyle,
   onColorChange,
+  // Layout props
+  isLayoutMode,
+  onCloseLayout,
+  layoutYPosition,
+  setLayoutYPosition,
+  layoutFontSize,
+  setLayoutFontSize,
+  onResetLayout,
 }) => {
   const [frame, setFrame] = useState(0);
   const progressBarRef = useRef(null);
@@ -152,6 +162,9 @@ const SimpleTimeline = ({
   const debounceTimerRef = useRef(null);
   const { theme } = useTheme();
   const [progress, setProgress] = useState(0);
+
+  // Layout internal state
+  const [layoutTab, setLayoutTab] = useState("position"); // "position" | "size"
 
   const resolutions = ["9:16", "1:1", "16:9"];
 
@@ -284,10 +297,20 @@ const SimpleTimeline = ({
 
   return (
     <>
-      <div className="items-center gap-4 justify-center py-2 relative flex">
-        {/* LEFT SIDE: Colors (Style Mode) OR Resolution (Standard) */}
+      <div className="items-center gap-4 justify-center py-4 relative flex">
+        {/* LEFT SIDE: Colors (Style Mode) OR Resolution (Standard) OR Reset (Layout Mode) */}
         <div className="absolute left-0 flex items-center h-full pl-4">
-          {isStyleMode ? (
+          {isLayoutMode ? (
+            <button
+              onClick={onResetLayout}
+              className="flex items-center gap-1 px-3 py-2 bg-black border border-[#27272A] rounded-lg text-white text-[15px] mt-4"
+            >
+              <span>
+                <RotateCcw size={13}/>
+              </span>
+              Reset
+            </button>
+          ) : isStyleMode ? (
             <div className="flex gap-2 items-center mt-4">
               {captionColors.slice(0, 3).map(({ color }) => (
                 <div
@@ -402,12 +425,13 @@ const SimpleTimeline = ({
 
         {/* Volume icon on right end for desktop, AI Editor for mobile */}
         <div className="absolute right-0 flex items-center h-full pr-4">
-          {isStyleMode ? (
+          {isStyleMode || isLayoutMode ? (
             <button
-              onClick={onCloseStyle}
-              className="flex items-center gap-1 px-3 py-1.5 bg-[#1D1C20] border border-[#FFFFFF33] rounded-lg text-white text-sm mt-4"
+              onClick={isStyleMode ? onCloseStyle : onCloseLayout}
+              className="flex items-center gap-1 px-3 py-2 bg-black border border-[#27272A] rounded-lg text-white text-[15px] mt-4"
             >
-              ← Back
+              <span className="mt-0.5"><ArrowLeft size={14}/></span>
+               Back
             </button>
           ) : (
             <button
@@ -450,27 +474,89 @@ const SimpleTimeline = ({
           </div>
         </div>
 
-        <div
-          ref={progressBarRef}
-          onMouseDown={handleMouseDown}
-          onTouchStart={handleTouchStart}
-          className="relative h-6 cursor-pointer flex items-center group touch-none"
-        >
-          {/* Track */}
-          <div className="absolute w-full h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
+        {isLayoutMode ? (
+          <div className="flex items-center gap-1 h-[3.5rem]">
+            {/* Toggle Switch */}
+            <div className="flex bg-[#1D1C20] rounded-xl px-2 py-1.5">
+              <button
+                className={`px-3 py-1 text-[14px] font-medium rounded-lg transition-colors ${
+                  layoutTab === "position"
+                    ? "bg-black border border-[#616263] text-white"
+                    : "text-[#B0B0B0]"
+                }`}
+                onClick={() => setLayoutTab("position")}
+              >
+                Position
+              </button>
+              <button
+                className={`px-5 py-1 text-[14px] font-medium rounded-lg transition-colors ${
+                  layoutTab === "size"
+                    ? "bg-black border border-[#616263] text-white"
+                    : "text-[#B0B0B0]"
+                }`}
+                onClick={() => setLayoutTab("size")}
+              >
+                Size
+              </button>
+            </div>
 
-          {/* Progress */}
-          <div
-            className="absolute h-1 bg-black dark:bg-white rounded-full"
-            style={{ width: `${progress}%` }}
-          />
+            {/* Slider */}
+            <div className="flex-1 px-2 flex items-center">
+              <Slider
+                value={
+                  layoutTab === "position" ? layoutYPosition : layoutFontSize
+                }
+                min={layoutTab === "position" ? 0 : 20}
+                max={layoutTab === "position" ? 100 : 200}
+                onChange={(e, val) => {
+                  if (layoutTab === "position") {
+                    setLayoutYPosition && setLayoutYPosition(val);
+                  } else {
+                    setLayoutFontSize && setLayoutFontSize(val);
+                  }
+                }}
+                sx={{
+                  color: "white",
+                  height: 5,
+                  "& .MuiSlider-thumb": {
+                    width: 18,
+                    height: 18,
+                    color: "white",
+                    border: "2px solid black",
+                  },
+                  "& .MuiSlider-rail": {
+                    opacity: 0.3,
+                    backgroundColor: "grey.500",
+                  },
+                }}
+              />
+            </div>
+          </div>
+        ) : (
+          !isStyleMode && (
+            <div
+              ref={progressBarRef}
+              onMouseDown={handleMouseDown}
+              onTouchStart={handleTouchStart}
+              className="relative h-6 cursor-pointer flex items-center group touch-none"
+            >
+              {/* Track */}
+              <div className="absolute w-full h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
 
-          {/* Thumb */}
-          <div
-            className="absolute w-4 h-4 bg-white border-4 border-black dark:border-gray-500 dark:border-4 rounded-full shadow-sm transform -translate-x-1/2 transition-all duration-75 ease-out group-hover:scale-110"
-            style={{ left: `${progress}%` }}
-          />
-        </div>
+              {/* Progress */}
+              <div
+                className="absolute h-1 bg-black dark:bg-white rounded-full"
+                style={{ width: `${progress}%` }}
+              />
+
+              {/* Thumb */}
+              <div
+                className="absolute w-4 h-4 bg-white border-4 border-black dark:border-gray-500 dark:border-4 rounded-full shadow-sm transform -translate-x-1/2 transition-all duration-75 ease-out group-hover:scale-110"
+                style={{ left: `${progress}%` }}
+              />
+            </div>
+          )
+        )}
 
         {showAIeditorPicker && (
           <AIeditorPopUp

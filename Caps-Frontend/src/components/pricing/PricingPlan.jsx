@@ -4,12 +4,12 @@ import CustomizedSlider from "../common/sliderComp";
 import { load } from "@cashfreepayments/cashfree-js";
 import axios from "axios";
 import Image from "next/image";
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from "@/context/AppContext";
 import useUserData from "@/hooks/useUserData";
 import { app } from "../../utils/firebaseConfig";
 import tick from "../../assets/tick.png";
 import { getUserCountry } from "../../utils/getUserCountry";
-import { DodoPayments } from 'dodopayments-checkout';
+import { DodoPayments } from "dodopayments-checkout";
 import {
   addDoc,
   collection,
@@ -23,6 +23,7 @@ import { useRouter } from "next/navigation";
 import Select from "react-select";
 import { components } from "react-select";
 import { Suspense } from "react";
+import { Check, X } from "lucide-react";
 
 const options = [
   {
@@ -52,7 +53,7 @@ const CustomOption = ({ data, innerRef, innerProps }) => (
   </div>
 );
 
-// Custom selected value renderer 
+// Custom selected value renderer
 const CustomSingleValue = (props) => (
   <components.SingleValue {...props}>
     <div className="flex items-center">
@@ -66,13 +67,13 @@ const CustomSingleValue = (props) => (
   </components.SingleValue>
 );
 
-const PricingPlan = ({ plandata }) => {
+const PricingPlan = ({ plandata, onClose }) => {
   const { theme } = useTheme();
-  const inrPrices = [29, 49, 99, 149, 199, 299, 499, 999, 1299];
-  const usdPrices = [1.99, 3.99, 5.99, 7.99, 9.99, 11.99, 14.99, 17.99, 20.00];
+  const inrPrices = [29, 49, 99, 199];
+  const usdPrices = [1.99, 3.99, 5.99, 9.99];
   const [selectedCountry, setSelectedCountry] = useState(options[0].value);
-  const [selectedIndex, setSelectedIndex] = useState(1); // default to 49 INR or 3.99 USD
-  const [selectedPrice, setSelectedPrice] = useState(49);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedPrice, setSelectedPrice] = useState(29);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [paymentFailure, setPaymentFailure] = useState(false);
   const [currentPaymentId, setCurrentPaymentId] = useState();
@@ -83,12 +84,6 @@ const PricingPlan = ({ plandata }) => {
 
   const { userData } = useUserData(user?.uid);
 
-  const [customer, setcustomer] = useState({
-    email: userData?.email,
-    name: userData?.name,
-    id: user?.id,
-  });
-
   useEffect(() => {
     async function fetchCountry() {
       const currency = await getUserCountry();
@@ -97,12 +92,11 @@ const PricingPlan = ({ plandata }) => {
       } else {
         setSelectedCountry("USD");
       }
-      setSelectedIndex(1); // default to second plan
+      setSelectedIndex(0); // default to first plan (29)
     }
     fetchCountry();
   }, []);
 
-  // Update selectedPrice whenever currency or index changes
   useEffect(() => {
     if (selectedCountry === "USD") {
       setSelectedPrice(usdPrices[selectedIndex]);
@@ -113,36 +107,21 @@ const PricingPlan = ({ plandata }) => {
 
   const handleChange = (option) => {
     setSelectedCountry(option.value);
-    setSelectedIndex(1); // reset to default index when currency changes
+    setSelectedIndex(0);
   };
+  /////////////
+  // Comment this block because its causing auto logs on console
+  /////////////
+  
+  // let cashfree;
+  // let initializeSDK = async function () {
+  //   cashfree = await load({
+  //     mode: "production",
+  //   });
+  // };
 
-  let cashfree;
-  let initializeSDK = async function () {
-    cashfree = await load({
-      mode: "production",
-    });
-  };
-
-  initializeSDK();
+  // initializeSDK();
   const db = getFirestore(app);
-  const marks = selectedCountry === "USD"
-    ? usdPrices.map((price, idx) => ({ value: idx, label: `$${price}` }))
-    : inrPrices.map((price, idx) => ({ value: idx, label: `₹${price}` }));
-
-  const onslideChange = (newIndex) => {
-    if (newIndex >= 0 && newIndex < marks.length) {
-      setSelectedIndex(newIndex);
-    } else {
-      console.error("Invalid index");
-    }
-  };
-
-  const phoneNumber = "8468933178"; // Replace with the desired WhatsApp number
-
-  const handleWhatsAppClick = () => {
-    const whatsappUrl = `https://wa.me/${phoneNumber}`;
-    window.open(whatsappUrl, "_blank");
-  };
 
   const redirect = () => {
     window.location.reload();
@@ -151,9 +130,12 @@ const PricingPlan = ({ plandata }) => {
 
   const verifyPayment = async (orderId) => {
     try {
-      let res = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/verify`, {
-        orderId: orderId,
-      });
+      let res = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/verify`,
+        {
+          orderId: orderId,
+        }
+      );
 
       if (res && res.data) {
         return res;
@@ -165,17 +147,17 @@ const PricingPlan = ({ plandata }) => {
 
   const getSessionId = async () => {
     try {
-      console.log(selectedPrice);
-
-      let res = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/payment`, {
-        params: {
-          order_amount: selectedPrice,
-          customer_name: userData?.name,
-          customer_email: userData.email,
-          customer_id: user?.uid,
-        },
-        
-      });
+      let res = await axios.get(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/payment`,
+        {
+          params: {
+            order_amount: selectedPrice,
+            customer_name: userData?.name,
+            customer_email: userData.email,
+            customer_id: user?.uid,
+          },
+        }
+      );
 
       if (res.data && res.data.payment_session_id) {
         return [res.data.payment_session_id, res.data.order_id];
@@ -212,56 +194,72 @@ const PricingPlan = ({ plandata }) => {
           country: "US",
           state: "State",
           street: "Street",
-          zipcode: "000000"
+          zipcode: "000000",
         },
         amount: parseFloat(usdAmount),
         description: `${usdAmount} USD One-time Payment`,
         is_subscription: false,
         currency: "USD",
-        return_url: `https://capsai.co/dodo/payment`
+        return_url: `https://capsai.co/dodo/payment`,
       };
 
-      const response = await axios.post("https://capsaicoop.shop/api/dodo-payment", requestData);
+      const response = await axios.post(
+        "https://capsaicoop.shop/api/dodo-payment",
+        requestData
+      );
 
       if (response.data?.payment_url) {
         setCurrentPaymentId(response.data.payment_id);
-        const transactionsRef = collection(doc(db, "users", user?.uid), "transactions");
-        const expiry = calculateExpiryDate(currentPlan.validity);
+        const transactionsRef = collection(
+          doc(db, "users", user?.uid),
+          "transactions"
+        );
+
+        // Find current plan object based on selected price logic (mirrored from currentPlan calculation)
+        const currentPlanObj = plandata.find(
+          (planload) => planload.usdprize === usdPrices[selectedIndex]
+        ) || { features: [] };
+        // Approximate expiry calculation (or fetch strictly if needed)
+        const expiry = calculateExpiryDate(currentPlanObj.validity || 30);
 
         await addDoc(transactionsRef, {
           amountpaid: usdAmount,
           currency: "USD",
-          plan: currentPlan,
+          plan: currentPlanObj,
           orderId: response.data.payment_id,
           packvalidtill: expiry,
           paymentProvider: "dodo",
           paymentStatus: "pending",
           paymentId: response.data.payment_id,
-          createdAt: new Date().toISOString()
+          createdAt: new Date().toISOString(),
         });
 
-        // Initialize Dodo Payments Checkout
         DodoPayments.Initialize({
-          mode: 'live', // Changed to live mode for production
+          mode: "live",
           onEvent: (event) => {
-            console.log('Checkout event:', event);
+            console.log("Checkout event:", event);
           },
-          theme: 'light',
-          linkType: 'dynamic',
-          displayType: 'overlay'
+          theme: "light",
+          linkType: "dynamic",
+          displayType: "overlay",
         });
 
-        // Open the checkout overlay
         DodoPayments.Checkout.open({
           paymentLink: response.data.payment_url,
-          redirectUrl: `${window.location.origin}/pricing`
+          redirectUrl: `${window.location.origin}/pricing`,
         });
       } else {
         throw new Error("Invalid payment response");
       }
     } catch (error) {
       console.error("Dodo payment error:", error);
-      alert(`Dodo payment failed: ${error.response?.data?.message || error.response?.data?.error || "Payment processing failed"}`);
+      alert(
+        `Dodo payment failed: ${
+          error.response?.data?.message ||
+          error.response?.data?.error ||
+          "Payment processing failed"
+        }`
+      );
       setPaymentFailure(true);
     }
   };
@@ -278,10 +276,7 @@ const PricingPlan = ({ plandata }) => {
         if (res.paymentDetails) {
           const result = await verifyPayment(orderId);
           if (result != null) {
-            const transactionsRef = collection(
-              db,
-              "transactions"
-            );
+            const transactionsRef = collection(db, "transactions");
             await addDoc(transactionsRef, {
               userId: user?.uid,
               amount: selectedPrice,
@@ -305,9 +300,9 @@ const PricingPlan = ({ plandata }) => {
       return;
     }
 
-    if (selectedCountry === 'USD') {
+    if (selectedCountry === "USD") {
       await handleDodoPayment();
-    } else if (selectedCountry === 'INR') {
+    } else if (selectedCountry === "INR") {
       await handleCashfreePayment();
     }
   };
@@ -319,57 +314,51 @@ const PricingPlan = ({ plandata }) => {
   };
 
   const currentPlan =
-    selectedCountry === "USD" 
-      ? plandata.find((planload) => planload.usdprize === usdPrices[selectedIndex]) || { features: [] }
-      : plandata.find((planload) => planload.price === inrPrices[selectedIndex]) || { features: [] };
-
-  // Get the current price based on selected currency
-  const getCurrentPrice = () => {
-    if (selectedCountry === "USD") {
-      return usdPrices[selectedIndex];
-    }
-    return inrPrices[selectedIndex];
-  };
-
-  // Get min and max prices for the slider based on currency
-  const getMinMaxPrices = () => {
-    if (selectedCountry === "USD") {
-      return {
-        min: `$ ${usdPrices[0]}`,
-        max: `$ ${usdPrices[usdPrices.length - 1]}`
-      };
-    }
-    return {
-      min: "Rs 29",
-      max: "Rs 1,299"
-    };
-  };
+    selectedCountry === "USD"
+      ? plandata.find(
+          (planload) => planload.usdprize === usdPrices[selectedIndex]
+        ) || { features: [] }
+      : plandata.find(
+          (planload) => planload.price === inrPrices[selectedIndex]
+        ) || { features: [] };
 
   useEffect(() => {
     const verifyPaymentStatus = async () => {
       const queryParams = new URLSearchParams(window.location.search);
-      const paymentId = queryParams.get('payment_id') || currentPaymentId;
-      const status = queryParams.get('status');
+      const paymentId = queryParams.get("payment_id") || currentPaymentId;
+      const status = queryParams.get("status");
 
-      if (status === 'success' && paymentId) {
+      if (status === "success" && paymentId) {
         try {
-          const verification = await axios.post("http://localhost:3000/api/verify-dodo-payment", { paymentId });
+          const verification = await axios.post(
+            "http://localhost:3000/api/verify-dodo-payment",
+            { paymentId }
+          );
 
           if (verification.data.status === "success") {
-            const transactionsRef = collection(doc(db, "users", user?.uid), "transactions");
+            const transactionsRef = collection(
+              doc(db, "users", user?.uid),
+              "transactions"
+            );
             const querySnapshot = await getDocs(
               query(transactionsRef, where("paymentId", "==", paymentId))
             );
 
             if (!querySnapshot.empty) {
-              const docRef = doc(db, "users", user?.uid, "transactions", querySnapshot.docs[0].id);
+              const docRef = doc(
+                db,
+                "users",
+                user?.uid,
+                "transactions",
+                querySnapshot.docs[0].id
+              );
               await updateDoc(docRef, { paymentStatus: "success" });
             }
 
             const userRef = doc(db, "users", user?.uid);
             await updateDoc(userRef, {
               usertype: "premium",
-              videomins: currentPlan.features[0].mins
+              videomins: currentPlan.features[0].mins,
             });
 
             setPaymentSuccess(true);
@@ -380,7 +369,7 @@ const PricingPlan = ({ plandata }) => {
           console.error("Verification error", err);
           setPaymentFailure(true);
         }
-      } else if (status === 'cancelled') {
+      } else if (status === "cancelled") {
         setPaymentFailure(true);
       }
 
@@ -391,218 +380,170 @@ const PricingPlan = ({ plandata }) => {
     verifyPaymentStatus();
   }, []);
 
-  const minMaxPrices = getMinMaxPrices();
+  const priceOptions = selectedCountry === "INR" ? inrPrices : usdPrices;
 
   return (
-    <div className="relative w-fit">
-      {paymentSuccess && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-                <div className="relative p-6 text-center bg-[#22C55E] shadow-lg rounded-xl w-96 border-8 m-4 border-white/40">
-                  {/* Icon Image */}
-                  <div className="flex justify-center">
-                    <img src="https://cdn.capsai.co/p1.png" className="w-80 h-fit z-60" />
-                  </div>
-                  {/* Title */}
-                  <h1 className="mt-1 text-2xl font-semibold text-white" style={{ fontFamily: 'Anton, sans-serif' }}>
-                    Minutes Successfully Added!
-                  </h1>
-      
-                  {/* Description */}
-                  <p className="mt-2 text-white text-md">
-                    You're all set! Dive into a seamless Capsai
-                  </p>
-                  <p className="text-white text-md">
-                    experience and watch your content shine
-                  </p>
-                  <p className="text-white text-md">
-                    brighter than ever. Happy subtitling!
-                  </p>
-      
-                  {/* Button */}
-                  <button
-                    onClick={redirect}
-                    className="w-full px-6 py-3 mt-6 text-white bg-black rounded-full hover:bg-gray-800 focus:outline-none"
-                  >
-                    Let's Go!
-                  </button>
-                </div>
+    <div className="w-full h-[90vh] sm:h-[80vh] sm:mt-2 bg-white rounded-[20px] shadow-xl mt-64 p-3 sm:px-6 z-50">
+      {/* Close Button */}
+      <div className="flex items-center justify-between">
+        {/* Header */}
+        <h2 className="text-[1.2rem] font-bold text-center text-black">
+          Export videos without watermark
+        </h2>
+        <div
+          className="cursor-pointer border border-[#F4F4F4] mb-10"
+          onClick={onClose}
+        >
+          <span className="text-black">
+            <X size={28} />
+          </span>
         </div>
-      )}
-      {paymentFailure && (
-        <div className="fixed top-0 left-0 z-50 flex items-center justify-center w-full h-full bg-black bg-opacity-50">
-          <div className="p-6 text-center bg-white rounded-lg shadow-lg dark:bg-black dark:border dark:border-gray-600">
-            <h2 className="text-2xl font-bold text-red-600">Payment Failed!</h2>
-            <p>There was an error processing your payment. Please try again.</p>
-            <button
-              className="px-4 py-2 mt-4 text-white bg-red-600 rounded"
-              onClick={() => setPaymentFailure(false)}
+      </div>
+      {/* Plan Cards */}
+      <div className="flex gap-4 mb-6 overflow-x-auto pb-1 pl-3 pr-3 no-scrollbar">
+        {priceOptions.map((price, idx) => {
+          const isActive = selectedIndex === idx;
+          return (
+            <div
+              key={idx}
+              onClick={() => setSelectedIndex(idx)}
+              className={`relative flex-shrink-0 w-[96px] h-[85px] rounded-2xl cursor-pointer transition-all
+          ${isActive ? "border-[3px] border-black" : "border border-[#B0B0B0]"}
+          bg-white flex flex-col items-start justify-center px-3`}
             >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
-      <div
-        className={`border-2 md:mt-0 mt-6 border-[#F0F0F0] dark:border-gray-700
-            rounded-[14px] px-[3px] py-[2px] flex relative `}
-      >
-        <div className="rounded-[13px] py-6 px-7 bg-white dark:bg-[#1A191D] flex flex-col gap-5">
-          <div className="flex flex-col gap-[17px]">
-            <div className="flex flex-col gap-3">
-              <div className="flex flex-col gap-5">
-                <div className="flex items-center justify-between">
-                  <div className="text-xl font-extrabold dark:text-[#C1C1D5] ">
-                    {currentPlan.plan}
-                  </div>
-                  <Select options={options}
-                    value={options.find((o) => o.value === selectedCountry)}
-                    components=
-                    {{
-                      Option: CustomOption,
-                      SingleValue: CustomSingleValue,
-                      IndicatorSeparator: () => null,
-                    }}
-                    isSearchable={false}
-                    onChange={handleChange}
-                  />
+              {/* Try once badge */}
+              {idx === 0 && (
+                <div className="absolute top-1 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
+                  Try once
                 </div>
-                <div className="flex flex-col text-[#6B6B6B] ">
-                  <span className="font-semibold text-[16px]">
-                    {selectedCountry === "INR" ? "Rs" : "$"} {" "}
-                    <span className="text-3xl font-extrabold text-black dark:text-white">
-                      {getCurrentPrice()}
-                    </span>
-                      <span className="text-sm font-extralight">/ One Time</span>
-                  </span>
+              )}
+              {idx === 1 && (
+                <div className="absolute top-1 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
+                  Most used
                 </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-[11px] -mt-[13px]">
-              <CustomizedSlider
-                marks={marks}
-                onChange={onslideChange}
-                SliderIndex={theme === "dark" ? true : false}
+              )}
+              {idx === 2 && (
+                <div className="absolute top-1 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
+                  Best value
+                </div>
+              )}
+              {/* Radio Ring */}
+              <div
+                className={`absolute top-1 right-2 w-4 h-4 rounded-full
+            ${
+              isActive
+                ? "border-[3px] border-black bg-white"
+                : "border border-[#B0B0B0] bg-white"
+            }`}
               />
-              <div className=" flex gap-5 -mt-[13px]  justify-between text-sm font-medium text-neutral-400 dark:text-[#919191]">
-                <div>min {minMaxPrices.min}</div>
-                <div className="text-center">
-                  max {minMaxPrices.max}
+
+              {/* Price */}
+              <div className="leading-tight mt-3">
+                <div className="flex items-baseline">
+                  <span className="text-xs text-gray-500 font-medium mr-2">
+                    {selectedCountry === "INR" ? "Rs" : "$"}
+                  </span>
+                  <span className="text-2xl font-extrabold text-black">
+                    {price}
+                  </span>
+                  <span className="text-xs font-medium text-[#B0B0B0]">/</span>
+                </div>
+
+                <div className="text-[11px] text-gray-500 font-medium text-center">
+                  one time
                 </div>
               </div>
             </div>
-          </div>
+          );
+        })}
+      </div>
 
-          <div className="w-full">
+      {/* Highlighted Feature */}
+      <div className=" bg-gradient-to-l to-[#FFF6E7] from-[#FFEBFF] rounded-lg p-3 mb-4 flex items-center gap-2">
+        <div className="w-5 h-5 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
+          <span>
+            <Check size={15} />
+          </span>
+        </div>
+        <span className="font-bold text-black text-lg">
+          {currentPlan?.features?.[0]?.mins || "20"} min Uploads
+        </span>
+      </div>
+
+      {/* Feature List */}
+      <div className="flex flex-col gap-3 mb-6 pl-1">
+        {currentPlan?.features?.slice(1)?.map(
+          (
+            feature,
+            idx // Skip the first one as it is highlighted above
+          ) => (
+            <div key={idx} className="flex items-center gap-3">
+              <div className="w-5 h-5 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
+                <span>
+                  <Check size={15} />
+                </span>
+              </div>
+              <span className="text-gray-600 text-sm font-medium">
+                {feature.feature || feature}
+              </span>
+            </div>
+          )
+        )}
+      </div>
+      <div className="mb-4 -mt-2">
+        <Select
+          options={options}
+          value={options.find((o) => o.value === selectedCountry)}
+          components={{
+            Option: CustomOption,
+            SingleValue: CustomSingleValue,
+            IndicatorSeparator: () => null,
+          }}
+          isSearchable={false}
+          onChange={handleChange}
+          styles={{
+            control: (base) => ({
+              ...base,
+              border: "1px solid #E5E7EB",
+              boxShadow: "none",
+              "&:hover": { border: "1px solid #D1D5DB" },
+            }),
+          }}
+          menuPlacement="top"
+        />
+      </div>
+
+      {/* Unlock Button */}
+      <button
+        onClick={handleClick}
+        className="w-full bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold py-3 rounded-lg text-lg transition-colors"
+      >
+        Unlock Premium
+      </button>
+
+      {/* Payment Success/Failure Modals (Inline or Portal) */}
+      {paymentSuccess && (
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-white rounded-[20px]">
+          <div className="text-center p-6">
+            <h2 className="text-2xl font-bold text-green-600 mb-2">Success!</h2>
+            <p className="text-gray-600 mb-4">Minutes added successfully.</p>
             <button
-              onClick={handleClick}
-              className={`w-full h-[40px] p-[10px]  text-white bg-[#2CC46D]
-             font-semibold  rounded-[10px] py-1`}
-              style={{
-                fontFamily: "Gilroy",
-                fontSize: "16px",
-                fontWeight: 600,
-              }}
+              onClick={redirect}
+              className="bg-black text-white px-6 py-2 rounded-full"
             >
-              Get Credits
+              Continue
             </button>
           </div>
-
-          <div className="w-full py-2">
-            <Image
-              src={
-                theme === "dark"
-                  ? require("./plan-highlights-dark.svg")
-                  : require("./plan-highlights.svg")
-              }
-            />
-          </div>
-
-          <div className="">
-            {currentPlan.features.map(({ feature, typeImage, type }, index) => {
-              return (
-                <div
-                  key={index}
-                  className="flex items-center gap-[10px] px-2 rounded-md"
-                  style={{
-                    background:
-                      index === 0 && theme === "dark"
-                        ? "#27272A"
-                        : index === 0
-                          ? "linear-gradient(90deg, #FFF6E7 0%, #FFEBFF 100%)"
-                          : "",
-                  }}
-                >
-                  <div>
-                    {index !== 1 && (
-                      <Image
-                        src={typeImage}
-                        width={14}
-                        height={14}
-                        alt={type}
-                      />
-                    )}
-                  </div>
-                  <div>
-                    <span
-                      className={`text-base ${type === "Information"
-                        ? "text-[#6B6B6B]"
-                        : "text-[#6B6B6B]"
-                        } ${index === 0 ? "text-black dark:text-white" : ""}`}
-                    >
-                      {index === 0 ? (
-                        <>
-                          <span className="text-lg font-semibold">
-                            {feature.split(" ")[0]}
-                          </span>{" "}
-                          {feature.split(" ").slice(1).join(" ")}
-                        </>
-                      ) : index === 1 ? (
-                        <>
-                          <div className="dark:text-[#C1C1D5] text-[#6B6B6B]">
-                            {/* {feature.split(/(\d+)/).map((part, idx) =>
-                              /\d+/.test(part) ? (
-                                <span
-                                  key={idx}
-                                  className="text-lg font-semibold"
-                                >
-                                  {part}
-                                </span>
-                              ) : (
-                                part
-                              )
-                            )} */}
-                          </div>
-                        </>
-                      ) : (
-                        <div className="dark:text-[#C1C1D5] text-[#6B6B6B]">
-                          {feature}
-                        </div>
-                      )}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
         </div>
-      </div>
-
-      <div className="absolute left-0 right-0 items-center justify-center hidden w-full -top-3 md:flex">
-        <div className=" rounded-full w-fit text-center px-6 py-1 bg-[#FFEBE8] font-bold text-sm ">
-          <div className="bg-gradient-to-r from-[#D100D5] via-[#FF9820] to-[#FF371E]  bg-clip-text text-transparent">
-            {currentPlan.Creator}
-          </div>
-        </div>
-      </div>
+      )}
     </div>
   );
 };
 
-export default function Page({ plandata }) {
+export default function Page(props) {
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <PricingPlan plandata={plandata} />
+      <PricingPlan {...props} />
     </Suspense>
   );
 }
