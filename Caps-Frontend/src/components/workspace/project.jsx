@@ -81,137 +81,89 @@ const Project = ({ }) => {
     }
     return null;
   };
+  
+  function gsToStorageUrl(gsUrl) {
+  if (!gsUrl.startsWith("gs://")) return gsUrl;
 
-  const hadleEditvideo = useCallback(async (videoId) => {
-    // console.log("🎬 handleEditVideo called with videoId:", videoId);
+  return gsUrl.replace(
+    "gs://",
+    "https://storage.googleapis.com/"
+  );
+}
 
-    try {
-      // Show loader and start progress
-      setIsLoadingEditVideo(true);
-      setLoadingProgress(0);
 
-      // Simulate progress increase
-      const progressInterval = setInterval(() => {
-        setLoadingProgress(prev => {
-          if (prev >= 90) return 90;
-          return prev + Math.random() * 10;
-        });
-      }, 300);
+  const handleEditvideo = useCallback(async (videoId) => {
+  try {
+    setIsLoadingEditVideo(true);
+    setLoadingProgress(0);
 
-      const token = await getAuthToken();
+    const progressInterval = setInterval(() => {
+      setLoadingProgress((prev) => (prev >= 90 ? 90 : prev + Math.random() * 10));
+    }, 300);
 
-      if (!token) {
-        console.error("❌ No authentication token available");
-        clearInterval(progressInterval);
-        setIsLoadingEditVideo(false);
-        return;
-      }
-
-      // console.log("📡 Calling process-video-transcribe API...");
-
-      // Call the transcribe API with projectId
-      const transcribeFormData = new FormData();
-      transcribeFormData.append('projectId', videoId);
-
-      const transcribeResponse = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-transcribe`,
-        transcribeFormData,
-        {
-          headers: {
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-        }
-      );
-
-      // console.log("✅ API Response received:", transcribeResponse.data);
-
-      if (transcribeResponse.data && transcribeResponse.data.success) {
-        const payload = transcribeResponse.data.data ?? transcribeResponse.data;
-
-        // console.log("📦 Payload extracted:", payload);
-
-        // Validate project data exists
-        if (!payload) {
-          console.error("❌ No project data in response:", transcribeResponse.data);
-          return;
-        }
-
-        // Get the video URL for preview - this is critical!
-        // The inputFile should be the signed URL or public URL for the video player
-        const videoPreviewUrlRaw = payload?.rawVideoUrl ?? payload?.inputFile ?? payload?.input_file ?? null;
-        const videoExportPathRaw = payload?.inputFile ?? payload?.input_file ?? null;
-
-        // console.log("🎥 Video URLs (raw):", {
-        //   previewUrl: videoPreviewUrlRaw,
-        //   exportPath: videoExportPathRaw
-        // });
-
-        // Convert GCS URLs to signed URLs if needed
-        let videoPreviewUrl = videoPreviewUrlRaw;
-        let videoExportPath = videoExportPathRaw;
-
-        try {
-          if (videoPreviewUrlRaw && videoPreviewUrlRaw.startsWith('gs://')) {
-            // console.log("🔄 Converting preview URL to signed URL...");
-            videoPreviewUrl = await convertGcsToSignedUrl(videoPreviewUrlRaw);
-            // console.log("✅ Preview URL converted:", videoPreviewUrl);
-          }
-
-          if (videoExportPathRaw && videoExportPathRaw.startsWith('gs://')) {
-            // console.log("🔄 Converting export URL to signed URL...");
-            videoExportPath = await convertGcsToSignedUrl(videoExportPathRaw);
-            // console.log("✅ Export URL converted:", videoExportPath);
-          }
-        } catch (urlError) {
-          console.error("❌ Error converting GCS URLs:", urlError);
-          // Continue with raw URLs if conversion fails
-        }
-
-        // console.log("🎥 Video URLs (signed):", {
-        //   previewUrl: videoPreviewUrl,
-        //   exportPath: videoExportPath
-        // });
-
-        // Create the video data object matching UploadSimple.jsx format
-        const videoDataToSet = {
-          inputFile: videoPreviewUrl, // This is what the player needs!
-          inputFileExport: videoExportPath,
-          textPosition: "Bottom center",
-          transcription: payload?.transcription ?? null,
-          raw: payload?.rawData ?? payload?.raw ?? null,
-          srt: payload?.srt ?? null,
-          projectId: payload?.projectId ?? videoId,
-          lang: payload?.lang ?? null,
-          key: payload?.key ?? payload?.key3 ?? null,
-          isOneword: "true",
-        };
-
-        // console.log("💾 Setting videoData:", videoDataToSet);
-
-        // Update both local state and global context
-        setVideoData(videoDataToSet);
-        setGlobalVideoData(videoDataToSet);
-
-        // console.log("✅ VideoData set, navigating to /edit-video...");
-
-        // Complete progress
-        setLoadingProgress(100);
-
-        // Navigate to edit page with a slight delay to ensure state updates
-        setTimeout(() => {
-          setIsLoadingEditVideo(false);
-          router.push("/edit-video");
-        }, 500);
-      } else {
-        console.error("❌ Transcription failed:", transcribeResponse.data);
-        setIsLoadingEditVideo(false);
-      }
-    } catch (error) {
-      console.error("❌ Error processing video:", error);
-      console.error("Error details:", error.response?.data || error.message);
+    const token = await getAuthToken();
+    if (!token) {
+      clearInterval(progressInterval);
       setIsLoadingEditVideo(false);
+      return;
     }
-  }, [router, setGlobalVideoData, user]);
+
+    /* 1️⃣ READ PROJECT FROM FIRESTORE */
+    const projectRef = doc(db, "projects", videoId);
+    const snap = await getDoc(projectRef);
+
+    if (!snap.exists()) {
+      throw new Error("Project not found");
+    }
+
+    const project = snap.data();
+
+    const {
+      rawVideoUrl,
+      srtUrl,
+      language,
+      wordCount,
+      key,
+    } = project;
+
+    if (!rawVideoUrl || !srtUrl) {
+      throw new Error("Missing video or srt");
+    }
+
+    /* 2️⃣ BUILD download-video URLs (ONE URL PER CALL) */
+    const videoDownloadUrl = await convertGcsToSignedUrl(rawVideoUrl);
+
+    clearInterval(progressInterval);
+    setLoadingProgress(100);
+
+    /* 4️⃣ BUILD videoDataToSet — EXACT SAME SHAPE */
+    const videoDataToSet = {
+      inputFile: videoDownloadUrl,          // ✅ SAME ROLE
+      inputFileExport: videoDownloadUrl,    // ✅ SAME ROLE
+      textPosition: "Bottom center",
+      transcription: null,                  // ⛔ already done
+      raw: null,
+      srt: srtUrl,                         // ✅ REAL SRT
+      projectId: videoId,
+      lang: language ?? "en",
+      key: key ?? null,
+      isOneword: wordCount === 1 ? "true" : "false",
+    };
+
+    setVideoData(videoDataToSet);
+    setGlobalVideoData(videoDataToSet);
+
+    setTimeout(() => {
+      setIsLoadingEditVideo(false);
+      router.push("/edit-video");
+    }, 500);
+
+  } catch (error) {
+    console.error("❌ handleEditVideo failed:", error);
+    setIsLoadingEditVideo(false);
+  }
+}, [router, setGlobalVideoData, user]);
+
 
   const updateVideoName = async (videoId, newName) => {
     try {
@@ -628,7 +580,7 @@ const Project = ({ }) => {
         thumbnailUrl={video.thumbnailUrl || '/thumbnail.webp'}
         createdAt={formatDate(video.createdAt)}
         projectid={video.id}
-        hadleEditvideo={hadleEditvideo}
+        hadleEditvideo={handleEditvideo}
         deleteVideo={() => deleteVideo(video.id)}
         videoindex={index}
         status={video.status}
