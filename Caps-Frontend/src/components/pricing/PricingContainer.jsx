@@ -59,7 +59,7 @@ const PricingContainer = () => {
           )}
           <div className="flex gap-2">
             <Plan plandata={planData} />
-            <div className="hidden mt-10 md:block">
+            <div className="hidden mt-12 md:block">
               <Image
                 src={
                   theme === "dark"

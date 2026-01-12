@@ -149,17 +149,16 @@ const AIeditorPopUp = ({
 
   const popupStyle = {
     position: "fixed",
-    bottom: isMobile ? "220px" : "auto",
+    bottom: isMobile ? "55px" : "auto",
     top: isMobile ? "auto" : `${position.top}px`,
-    left: "50%",
-    transform: "translateX(-50%)",
+    right: "4%",
     zIndex: 9999,
     backgroundColor: theme === "dark" ? "#272629" : "#ffffff",
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
     padding: "12px",
     borderRadius: "10px",
     width: "auto",
-    minWidth: "280px",
+    minWidth: "320px",
   };
 
   const options = [
@@ -178,15 +177,6 @@ const AIeditorPopUp = ({
   return ReactDOM.createPortal(
     <div style={popupStyle}>
       <div className="flex flex-col gap-3 dark:bg-[#272629]">
-        <div className="flex items-center justify-between">
-          <div className="text-sm font-bold text-black dark:text-white">
-            How can AI make your subtitles better?
-          </div>
-          <button onClick={onClose} className="text-black dark:text-white">
-            <IoClose size={20} />
-          </button>
-        </div>
-
         {options.map((item) => {
           const isEmoji = item.key === "emoji";
           const disabled = item.comingSoon || (isEmoji && Aiemoji);
@@ -212,10 +202,10 @@ const AIeditorPopUp = ({
                   alt="Union Icon"
                 />
                 <div className="flex flex-col">
-                  <div className="font-bold text-[13px] text-[#000000] dark:text-white">
+                  <div className="font-bold text-[15px] text-[#000000] dark:text-white">
                     {item.title}
                   </div>
-                  <div className="font-normal text-[#B0B0B0] text-[12px] overflow-hidden dark:text-[#6C6C6D]">
+                  <div className="font-normal text-[#B0B0B0] text-[14px] overflow-hidden dark:text-[#6C6C6D]">
                     {item.description}
                   </div>
                 </div>
@@ -223,13 +213,13 @@ const AIeditorPopUp = ({
 
               <button
                 disabled={disabled}
-                className={`p-1 text-[13px] border border-black text-blue-500 rounded-md font-semibold text-center items-center justify-center w-[80px] h-[30px]
+                className={`p-1 text-[16px] border border-black text-blue-500 rounded-md font-semibold text-center items-center justify-center w-[80px] h-[40px]
                   ${
                     item.comingSoon
                       ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
                       : hasEmojis
-                      ? "text-red-500 border-[#FF6B6B]  dark:bg-[#FF6B6B] dark:border-none"
-                      : "bg-[#ffffff] text-black border-[#F0F0F0] dark:bg-black dark:text-white dark:border-none hover:bg-[#F5F5F5]"
+                      ? "text-red-500 border-[#FB4027] bg-white"
+                      : "bg-[#ffffff] text-black border-[#F0F0F0] dark:border-none hover:bg-[#F5F5F5]"
                   }
                   ${Aiemoji && isEmoji ? "opacity-70 cursor-default" : ""}
                 `}
@@ -319,18 +309,18 @@ const Editor = ({
 
   // Using style presets from remotion/stylePresets.tsx
   const stylePresetNames = [
-    "buzz",
-    "ice",
     "shine",
-    "beast",
-    "glow",
-    "blast",
-    "frost",
-    "dhurandar",
-    "good",
     "drag",
-    "across",
+    "beast",
+    "frost",
     "cyber",
+    "blast",
+    "across",
+    "good",
+    "glow",
+    "ice",
+    "dhurandar",
+    "buzz",
   ];
 
   const captionColors = useAppStore((state) => state.captionColors);
@@ -394,7 +384,7 @@ const Editor = ({
         top: "auto",
         left: "50%",
       });
-      setShowAIeditorPicker(true);
+      setShowAIeditorPicker(!showAIeditorPicker); // Toggle logic
       setActiveMobileTab(null); // No panel for emoji, just action
     } else {
       if (activeMobileTab === tab) {
@@ -1137,9 +1127,12 @@ const Editor = ({
 
   const [isLoading, setIsLoading] = useState(true);
   const [Aiemoji, setAiemoji] = useState(false);
+  const [emojiStatus, setEmojiStatus] = useState("idle"); // 'idle', 'generating', 'success', 'error'
+
   const AIEmojiHadler = async () => {
     try {
       setAiemoji(true);
+      setEmojiStatus("generating");
 
       // Always save current captions before applying emojis
       // This ensures we can properly toggle even after multiple applications
@@ -1162,10 +1155,16 @@ const Editor = ({
       const updatedtranscriptions = response.data?.transcriptions || [];
       setCaptions(updatedtranscriptions);
       setHasEmojis(true); // Mark that emojis are now applied
-      toast.success("AI Emojis added successfully!");
+      // toast.success("AI Emojis added successfully!");
+      setEmojiStatus("success");
+      setTimeout(() => {
+        setEmojiStatus("idle");
+      }, 3000);
     } catch (err) {
       console.error("AI Emoji sync failed:", err);
       toast.error("Failed to apply AI Emojis. Please try again.");
+      setEmojiStatus("error");
+      setTimeout(() => setEmojiStatus("idle"), 3000);
     } finally {
       setAiemoji(false);
     }
@@ -1899,6 +1898,31 @@ const Editor = ({
               </div>
             </div>
           </div>
+
+          {/* Custom Emoji Status Popup (Pill) */}
+          {emojiStatus !== "idle" && emojiStatus !== "error" && (
+            <div
+              className="absolute z-[100] left-1/2 transform -translate-x-1/2"
+              style={{
+                bottom: "220px",
+              }}
+            >
+              <div
+                className="bg-[#1D1C20] p-[2px] rounded-xl flex items-center justify-center shadow-lg"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #FF5C00 0%, #FF005C 50%, #7000FF 100%)", // Gradient border effect
+                  padding: "1px",
+                }}
+              >
+                <div className="bg-[#1D1C20] px-6 py-3 rounded-[10px] text-white font-medium text-xm flex items-center gap-2">
+                  {emojiStatus === "generating"
+                    ? "Generating emojis"
+                    : "AI Emojis applied!"}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

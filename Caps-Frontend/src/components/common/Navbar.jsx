@@ -28,6 +28,7 @@ const auth = getAuth(app);
 export default function Navbar() {
   const pathname = usePathname();
   const isEditVideoPage = pathname.includes("edit-video");
+  const projects = pathname.includes("/projects");
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
 
@@ -122,7 +123,7 @@ export default function Navbar() {
   return (
     <div
       className={`w-full bg-white dark:bg-black ${
-        isEditVideoPage ? "sm:hidden" : "flex"
+        isEditVideoPage | projects ? "sm:hidden" : "block"
       }`}
     >
       <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
@@ -338,7 +339,11 @@ export default function Navbar() {
           </div>
         </>
         <div
-          className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden bg-gradient-to-b from-black to-transparent w-full px-5 py-[11px]`}
+          className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden  w-full px-5 py-[11px] ${
+            isHomePage
+              ? "bg-white dark:bg-black"
+              : "bg-gradient-to-b from-black to-transparent"
+          }`}
         >
           {open && (
             <div

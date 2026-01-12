@@ -1,14 +1,10 @@
 "use client";
 import React, { useContext, useState, useEffect } from "react";
-import CustomizedSlider from "../common/sliderComp";
-import { load } from "@cashfreepayments/cashfree-js";
 import axios from "axios";
 import Image from "next/image";
 import { useAppContext } from "@/context/AppContext";
 import useUserData from "@/hooks/useUserData";
 import { app } from "../../utils/firebaseConfig";
-import tick from "../../assets/tick.png";
-import { getUserCountry } from "../../utils/getUserCountry";
 import { DodoPayments } from "dodopayments-checkout";
 import {
   addDoc,
@@ -19,58 +15,13 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import { useTheme } from "../../context/ThemeContext";
-import { useRouter } from "next/navigation";
-import Select from "react-select";
-import { components } from "react-select";
+import { useRouter, usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { Check, X } from "lucide-react";
 
-const options = [
-  {
-    value: "INR",
-    label: "INR",
-    image: "https://flagcdn.com/in.svg",
-  },
-  {
-    value: "USD",
-    label: "USD",
-    image: "https://flagcdn.com/us.svg",
-  },
-];
-
-const CustomOption = ({ data, innerRef, innerProps }) => (
-  <div
-    ref={innerRef}
-    {...innerProps}
-    className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100 dark:text-black"
-  >
-    <img
-      src={data.image}
-      alt={data.label}
-      className="w-6 h-4 mr-2 rounded-sm"
-    />
-    <span className="text-sm">{data.label}</span>
-  </div>
-);
-
-// Custom selected value renderer
-const CustomSingleValue = (props) => (
-  <components.SingleValue {...props}>
-    <div className="flex items-center">
-      <img
-        src={props.data.image}
-        alt={props.data.label}
-        className="w-6 h-4 mr-2 rounded-sm"
-      />
-      <span className="text-sm">{props.data.label}</span>
-    </div>
-  </components.SingleValue>
-);
-
 const PricingPlan = ({ plandata, onClose }) => {
   const { theme } = useTheme();
-  const inrPrices = [29, 49, 99, 199];
-  // const usdPrices = [1.99, 3.99, 5.99, 9.99]; // USD Removed
+  const inrPrices = [29, 49, 99, 199, 299, 499, 999];
   const [selectedCountry, setSelectedCountry] = useState("INR");
   const [selectedIndex, setSelectedIndex] = useState(2); // Default to Rs 99 (index 2)
   const [selectedPrice, setSelectedPrice] = useState(99);
@@ -83,20 +34,6 @@ const PricingPlan = ({ plandata, onClose }) => {
   const { loggedIn, user } = useAppContext();
 
   const { userData } = useUserData(user?.uid);
-
-  // Removed useEffect for fetching country to force INR
-  // useEffect(() => {
-  //   async function fetchCountry() {
-  //     const currency = await getUserCountry();
-  //     if (currency === "INR") {
-  //       setSelectedCountry("INR");
-  //     } else {
-  //       setSelectedCountry("USD");
-  //     }
-  //     setSelectedIndex(0); // default to first plan (29)
-  //   }
-  //   fetchCountry();
-  // }, []);
 
   useEffect(() => {
     setSelectedPrice(inrPrices[selectedIndex]);
@@ -369,123 +306,273 @@ const PricingPlan = ({ plandata, onClose }) => {
 
   const priceOptions = inrPrices;
 
+  const pathname = usePathname();
+  const isEditVideo = pathname?.includes("edit-video");
+
   return (
-    <div className="w-full h-[90vh] sm:h-[80vh] sm:mt-2 bg-white rounded-[20px] shadow-xl mt-64 p-3 sm:px-6 z-50">
+    <div
+      className={`${
+        isEditVideo
+          ? `w-full max-h-[80vh] bg-white rounded-t-[20px] border-2 border-[#F0F0F0] p-3 sm:px-6
+          z-[500] fixed bottom-0 left-0 right-0 sm:static sm:w-[420px] sm:rounded-[20px] sm:max-h-none`
+          : "w-[420px] p-3 sm:px-6 border-2 border-[#F0F0F0] rounded-[20px]"
+      }`}
+    >
       {/* Close Button */}
       <div className="flex items-center justify-between">
-        {/* Header */}
-        <h2 className="text-[1.2rem] font-bold text-center text-black">
-          Export videos without watermark
+        {/* Header - Conditional */}
+        <h2 className="text-[1.2rem] font-bold text-center text-black mt-4">
+          {isEditVideo ? "Export videos without watermark" : "Pay As You Go"}
         </h2>
-        <div
-          className="cursor-pointer border border-[#F4F4F4] mb-10"
-          onClick={onClose}
-        >
-          <span className="text-black">
-            <X size={28} />
-          </span>
-        </div>
+        {isEditVideo && (
+          <div
+            className="cursor-pointer border border-[#F4F4F4] mb-12 sm:mb-10"
+            onClick={onClose}
+          >
+            <span className="text-black">
+              <X size={28} />
+            </span>
+          </div>
+        )}
       </div>
-      {/* Plan Cards */}
-      <div className="flex gap-3 mb-4 -mt-2 overflow-x-auto pb-1 pt-3 pr-3 no-scrollbar">
-        {priceOptions.map((price, idx) => {
-          const isActive = selectedIndex === idx;
-          return (
-            <div
-              key={idx}
-              onClick={() => setSelectedIndex(idx)}
-              className={`relative flex-shrink-0 w-[96px] h-[85px] rounded-2xl cursor-pointer transition-all
+
+      {isEditVideo ? (
+        // EXISTING CARD UI
+        <>
+          <div className="flex gap-3 mb-4 overflow-x-auto pb-1 pt-2 pr-3 no-scrollbar">
+            {priceOptions.map((price, idx) => {
+              const isActive = selectedIndex === idx;
+              return (
+                <div
+                  key={idx}
+                  onClick={() => setSelectedIndex(idx)}
+                  className={`relative flex-shrink-0 w-[96px] h-[85px] rounded-2xl cursor-pointer transition-all
           ${isActive ? "border-[3px] border-black" : "border border-[#B0B0B0]"}
           bg-white flex flex-col items-start justify-center px-3`}
-            >
-              {/* Try once badge */}
-              {idx === 0 && isActive && (
-                <div className="absolute -top-2 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
-                  Try once
-                </div>
-              )}
-              {idx === 1 && isActive && (
-                <div className="absolute -top-2 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
-                  Most used
-                </div>
-              )}
-              {idx === 2 && isActive && (
-                <div className="absolute -top-2 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
-                  Best value
-                </div>
-              )}
-              {/* Radio Ring */}
-              <div
-                className={`absolute top-1 right-2 w-4 h-4 rounded-full
+                >
+                  {/* Try once badge */}
+                  {idx === 0 && isActive && (
+                    <div className="absolute -top-2 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
+                      Try once
+                    </div>
+                  )}
+                  {idx === 1 && isActive && (
+                    <div className="absolute -top-2 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
+                      Most used
+                    </div>
+                  )}
+                  {idx === 2 && isActive && (
+                    <div className="absolute -top-2 left-1 bg-black text-white text-[10px] px-2 py-px rounded-full">
+                      Best value
+                    </div>
+                  )}
+                  {/* Radio Ring */}
+                  <div
+                    className={`absolute top-1 right-2 w-4 h-4 rounded-full
             ${
               isActive
                 ? "border-[3px] border-black bg-white"
                 : "border border-[#B0B0B0] bg-white"
             }`}
-              />
+                  />
 
-              {/* Price */}
-              <div className="leading-tight mt-3">
-                <div className="flex items-baseline">
-                  <span className="text-[14px] text-gray-500 font-medium mr-2">
-                    {selectedCountry === "INR" ? "Rs" : "$"}
-                  </span>
-                  <span className="text-2xl font-extrabold text-black">
-                    {price}
-                  </span>
-                  <span className="text-sm font-medium text-black">/</span>
-                </div>
+                  {/* Price */}
+                  <div className="leading-tight mt-2">
+                    <div className="flex items-baseline">
+                      <span className="text-[14px] text-gray-500 font-medium mr-2">
+                        {selectedCountry === "INR" ? "Rs" : "$"}
+                      </span>
+                      <span className="text-2xl font-extrabold text-black">
+                        {price}
+                      </span>
+                      <span className="text-sm font-medium text-black">/</span>
+                    </div>
 
-                <div className="text-[13px] text-gray-500 font-medium text-center">
-                  one time
+                    <div className="text-[13px] text-gray-500 font-medium text-center">
+                      one time
+                    </div>
+                  </div>
                 </div>
-              </div>
+              );
+            })}
+          </div>
+          <div class="flex items-center w-full my-2">
+            <div class="flex-grow h-[1px] bg-gradient-to-l from-gray-300 to-transparent"></div>
+
+            {/* Plan Highlights Divider */}
+            <div className="flex items-center justify-center gap-2">
+              <div className="h-[1px] bg-gray-200 flex-1"></div>
+              <span className="text-black font-bold flex items-center gap-2 bg-white px-2">
+                <span className="text-yellow-400">✨</span> Plan Highlights
+              </span>
+              <div className="h-[1px] bg-gray-200 flex-1"></div>
             </div>
-          );
-        })}
-      </div>
 
-      {/* Highlighted Feature */}
-      <div className=" bg-gradient-to-l to-[#FFF6E7] from-[#FFEBFF] rounded-lg p-1.5 mb-4 flex items-center gap-2">
-        <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
-          <span>
-            <Check size={15} />
-          </span>
-        </div>
-        <span className="font-semibold text-black text-[16px]">
-          {currentPlan?.features?.[0]?.mins || "20"} min Uploads
-        </span>
-      </div>
-
-      {/* Feature List */}
-      <div className="flex flex-col gap-2.5 mb-6 pl-1.5">
-        {currentPlan?.features?.slice(1)?.map(
-          (
-            feature,
-            idx // Skip the first one as it is highlighted above
-          ) => (
-            <div key={idx} className="flex items-center gap-3">
-              <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
-                <span>
-                  <Check size={13} />
-                </span>
-              </div>
-              <span className="text-gray-600 text-sm font-medium">
-                {feature.feature || feature}
+            <div class="flex-grow h-[1px] bg-gradient-to-r from-gray-300 to-transparent"></div>
+          </div>
+          {/* Highlighted Feature */}
+          <div className=" bg-gradient-to-l to-[#FFF6E7] from-[#FFEBFF] rounded-lg p-1.5 mb-4 flex items-center gap-2">
+            <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
+              <span>
+                <Check
+                  size={15}
+                  className={`${
+                    theme === "dark" ? "text-white" : "text-black"
+                  }`}
+                />
               </span>
             </div>
-          )
-        )}
-      </div>
+            <span className="font-semibold text-black text-[16px]">
+              {currentPlan?.features?.[0]?.mins || "20"} min Uploads
+            </span>
+          </div>
 
-      {/* Unlock Button */}
-      <div className="absolute border border-[#F0F0F0] w-full left-0 right-0 -translate-y-2 sm:hidden"></div>
-      <button
-        onClick={handleClick}
-        className="w-full bg-[#22C55E] hover:bg-[#16A34A] text-white font-medium py-2 mt-3 rounded-lg text-lg transition-colors"
-      >
-        Unlock Premium
-      </button>
+          {/* Feature List */}
+          <div className="flex flex-col gap-2 mb-6 pl-1.5">
+            {currentPlan?.features?.slice(1)?.map(
+              (
+                feature,
+                idx // Skip the first one as it is highlighted above
+              ) => (
+                <div key={idx} className="flex items-center gap-3">
+                  <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
+                    <span>
+                      <Check
+                        size={13}
+                        className={`${
+                          theme === "dark" ? "text-white" : "text-black"
+                        }`}
+                      />
+                    </span>
+                  </div>
+                  <span className="text-gray-600 text-sm font-medium">
+                    {feature.feature || feature}
+                  </span>
+                </div>
+              )
+            )}
+          </div>
+
+          {/* Unlock Button */}
+          <div className="absolute border border-[#F0F0F0] w-full left-0 right-0 -translate-y-2 sm:hidden"></div>
+          <button
+            onClick={handleClick}
+            className="w-full bg-[#22C55E] hover:bg-[#16A34A] text-white font-medium py-2 mt-2 rounded-lg text-lg transition-colors"
+          >
+            Unlock Premium
+          </button>
+        </>
+      ) : (
+        // SLIDER UI for /pricing
+        <div className="flex flex-col gap-4 max-w-2xl w-full">
+          {/* Price Display */}
+          <div className="flex items-center gap-1 translate-y-3">
+            <span className="text-xl font-medium text-gray-500">
+              {selectedCountry === "INR" ? "Rs" : "$"}
+            </span>
+            <span className="text-4xl font-extrabold text-black">
+              {priceOptions[selectedIndex]}
+            </span>
+            <span className="text-gray-400 text-sm">/ Month</span>
+          </div>
+
+          {/* Slider */}
+          <div className="w-full py-4 border-b-2">
+            <input
+              type="range"
+              min="0"
+              max={priceOptions.length - 1}
+              step="1"
+              value={selectedIndex}
+              onChange={(e) => setSelectedIndex(Number(e.target.value))}
+              className="w-full h-4 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-black"
+              style={{
+                background: `linear-gradient(to right, black ${
+                  (selectedIndex / (priceOptions.length - 1)) * 100
+                }%, #E5E7EB ${
+                  (selectedIndex / (priceOptions.length - 1)) * 100
+                }%)`,
+              }}
+            />
+            <div className="flex justify-between text-[13px] text-gray-400 mt-1">
+              <span>min Rs {priceOptions[0]}</span>
+              <span>max Rs {priceOptions[priceOptions.length - 1]}</span>
+            </div>
+          </div>
+          {/* Action Button */}
+          <button
+            onClick={handleClick}
+            className="w-full bg-[#2CC46D] hover:bg-[#16A34A] text-white font-bold py-2 rounded-lg text-lg transition-colors shadow-sm"
+          >
+            Get credits
+          </button>
+
+          {/* Plan Highlights Divider */}
+          <div className="flex items-center justify-center gap-2 my-1">
+            <div className="h-[1px] bg-gray-200 flex-1"></div>
+            <span className="text-black font-bold italic flex items-center gap-2 bg-white px-2">
+              <span className="text-yellow-400">✨</span> Plan Highlights
+            </span>
+            <div className="h-[1px] bg-gray-200 flex-1"></div>
+          </div>
+
+          {/* Main Feature Highlight */}
+          <div className="bg-gradient-to-l from-[#FFEBFF] to-[#FFF6E7] rounded-lg p-2 flex items-center gap-3 border border-[#FFF0F4]">
+            <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
+              <Check size={12} className="stroke-[3]" />
+            </div>
+            <span className="font-bold text-black text-[16px]">
+              {currentPlan?.features?.[0]?.mins || "20"} min Uploads
+            </span>
+          </div>
+
+          {/* Other Features */}
+          <div className="flex flex-col gap-1 pl-2 mb-2">
+            <div className="flex items-center gap-3">
+              <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
+                <Check size={12} className="stroke-[3]" />
+              </div>
+              <span className="text-gray-600 font-medium">No watermark</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
+                <Check size={12} className="stroke-[3]" />
+              </div>
+              <span className="text-gray-600 font-medium">AI emoji sync</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
+                <Check size={12} className="stroke-[3]" />
+              </div>
+              <span className="text-gray-600 font-medium">
+                Access to premium fonts
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
+                <Check size={12} className="stroke-[3]" />
+              </div>
+              <span className="text-gray-600 font-medium">
+                Subtitle Animation
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
+                <Check size={12} className="stroke-[3]" />
+              </div>
+              <span className="text-gray-600 font-medium">Track Usage</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
+                <Check size={12} className="stroke-[3]" />
+              </div>
+              <span className="text-gray-600 font-medium">
+                1080p/1440 Import & Export
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Payment Success/Failure Modals (Inline or Portal) */}
       {paymentSuccess && (

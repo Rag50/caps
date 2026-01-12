@@ -437,7 +437,7 @@ const SimpleTimeline = ({
               onClick={isStyleMode ? onCloseStyle : onCloseLayout}
               className="flex items-center gap-1 px-3 py-2 bg-black border border-[#27272A] rounded-lg text-white text-[15px] mt-4"
             >
-              <span className="mt-0.5">
+              <span>
                 <ArrowLeft size={14} />
               </span>
               Back

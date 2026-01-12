@@ -67,7 +67,7 @@ const MobileNavbar = ({
       </div>
 
       <div
-        className={`flex flex-col ${!loggedIn ? "mt-[50px] gap-7" : "mt-2"}`}
+        className={`flex flex-col ${!loggedIn ? "mt-[50px] gap-7" : "mt-9"}`}
       >
         <ul>
           {menuItems.map((item, index) => (
@@ -125,7 +125,7 @@ const MobileNavbar = ({
 
       {loggedIn ? (
         <div
-          className="w-52 h-44 p-6 mx-auto mt-24 rounded-lg flex flex-col gap-0"
+          className="w-52 h-44 p-6 mx-auto mt-auto mb-1 rounded-lg flex flex-col gap-0"
           style={{
             background:
               "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
@@ -149,9 +149,7 @@ const MobileNavbar = ({
                 <span className="font-semibold mr-2 text-[#3B3B3B]">
                   {userData?.videomins ?? 5}
                 </span>
-                <span className="text-[#3B3B3B]">
-                  mins remaining
-                </span>
+                <span className="text-[#3B3B3B]">mins remaining</span>
               </div>
 
               <div className="w-full bg-[#a5a8a5] rounded-full h-2 mt-2">
@@ -215,7 +213,7 @@ const MobileNavbar = ({
       {loggedIn && (
         <Link
           href="/"
-          className="flex items-center justify-center gap-3 px-0 mx-auto py-2 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[75%]"
+          className="flex items-center justify-center gap-3 px-0 mx-auto py-1.5 mb-2 -mt-1.5 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[85%]"
           onClick={handleLogout}
         >
           <h2 className="font-bold">Logout</h2>
