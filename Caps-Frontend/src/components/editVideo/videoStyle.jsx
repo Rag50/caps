@@ -13,40 +13,40 @@ export const getFonts = (theme) => [
   // theme === "dark"
   //   ? "https://cdn.capsai.co/fontStyleImages/Zapd.png"
   //   : "https://cdn.capsai.co/fontStyleImages/Zap.png",
-   theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Shined.png"
     : "https://cdn.capsai.co/fontStyleImages/shine.png",
-      theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Dragd.png"
     : "https://cdn.capsai.co/fontStyleImages/Drag.png",
-      theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Beastd.png"
     : "https://cdn.capsai.co/fontStyleImages/Beast.png",
-     theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Frostd.png"
     : "https://cdn.capsai.co/fontStyleImages/Frost.png",
-      theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Cyberd.png"
     : "https://cdn.capsai.co/fontStyleImages/Cyber.png",
-      theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Blastd.png"
     : "https://cdn.capsai.co/fontStyleImages/Blast.png",
-      theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Acrossd.png"
     : "https://cdn.capsai.co/fontStyleImages/Across.png",
-      theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Goodd.png"
     : "https://cdn.capsai.co/fontStyleImages/Good.png",
   theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Glowd.png"
     : "https://cdn.capsai.co/fontStyleImages/Glow.png",
-      theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Iced.png"
     : "https://cdn.capsai.co/fontStyleImages/Ice.png",
-      theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Dakaitd.png"
     : "https://cdn.capsai.co/fontStyleImages/Dakait.png",
-     theme === "dark"
+  theme === "dark"
     ? "https://cdn.capsai.co/fontStyleImages/Buzzd.png"
     : "https://cdn.capsai.co/fontStyleImages/Buzz.png",
   // theme === "dark"
@@ -132,11 +132,10 @@ const VideoStyleComponent = ({
                 alt={`font${index}`}
                 width={60}
                 height={30}
-                className={`${
-                  selectedFont === index
+                className={`${selectedFont === index
                     ? "border-[4px] h-[60px] border-black"
                     : ""
-                } w-full h-auto rounded-[10px] cursor-pointer`}
+                  } w-full h-auto rounded-[10px] cursor-pointer`}
                 onClick={() => handleFontSelect(index)}
               />
             </div>
@@ -152,9 +151,8 @@ const VideoStyleComponent = ({
           {captionColors.slice(0, 4).map(({ color }) => (
             <div
               key={color}
-              className={`w-[80px] md:w-[110px] h-[36px] md:h-[50px] rounded-md cursor-pointer ${
-                selectedColor === color ? "border-[3px] border-black" : ""
-              }`}
+              className={`w-[80px] md:w-[110px] h-[36px] md:h-[50px] rounded-md cursor-pointer ${selectedColor === color ? "border-[3px] border-black" : ""
+                }`}
               style={{ backgroundColor: color }}
               onClick={() => {
                 handleColorChange(color);

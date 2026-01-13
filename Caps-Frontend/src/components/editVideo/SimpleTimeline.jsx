@@ -416,16 +416,16 @@ const SimpleTimeline = ({
 
         {/* Time Display with Play/Pause visible on mobile hidden on desktop */}
         <div className="items-center gap-4 md:hidden">
-          <span className="text-[16px] font-bold text-gray-900 dark:text-white">
+          <span className="text-[16px] font-bold text-white">
             {formatTime(frame)}
           </span>
           <button
             onClick={togglePlay}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors translate-y-1.5"
+            className="p-2 rounded-full transition-colors translate-y-1.5"
           >
             {isPlaying ? <Pause size={26} /> : <Play size={26} />}
           </button>
-          <span className="text-[16px] font-bold text-gray-600 dark:text-gray-400">
+          <span className="text-[16px] font-bold text-gray-400">
             {formatTime(durationInFrames)}
           </span>
         </div>
@@ -453,13 +453,13 @@ const SimpleTimeline = ({
         </div>
       </div>
 
-      <div className="w-full h-auto bg-white dark:bg-black px-4 py-2">
+      <div className="w-full h-auto bg-black sm:bg-white dark:bg-black px-4 py-2">
         {/* Timer visible on desktop hidden on mobile */}
         <div className="items-center gap-4 hidden md:flex w-full">
           {" "}
           <div className="flex-1" />
           <div className="flex items-center gap-4">
-            <span className="text-lg font-bold text-gray-900 dark:text-white">
+            <span className="text-lg font-bold text-white sm:text-black dark:text-white">
               {formatTime(frame)}
             </span>
             <button
@@ -550,17 +550,17 @@ const SimpleTimeline = ({
               className="relative h-6 cursor-pointer flex items-center group touch-none"
             >
               {/* Track */}
-              <div className="absolute w-full h-1 bg-gray-200 dark:bg-gray-700 rounded-full" />
+              <div className="absolute w-full h-1 bg-gray-700 rounded-full" />
 
               {/* Progress */}
               <div
-                className="absolute h-1 bg-black dark:bg-white rounded-full"
+                className="absolute h-1 bg-white rounded-full"
                 style={{ width: `${progress}%` }}
               />
 
               {/* Thumb */}
               <div
-                className="absolute w-4 h-4 bg-white border-4 border-black dark:border-gray-500 dark:border-4 rounded-full shadow-sm transform -translate-x-1/2 transition-all duration-75 ease-out group-hover:scale-110"
+                className="absolute w-4 h-4 bg-white border-gray-500 border-4 rounded-full shadow-sm transform -translate-x-1/2 transition-all duration-75 ease-out group-hover:scale-110"
                 style={{ left: `${progress}%` }}
               />
             </div>

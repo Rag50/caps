@@ -315,13 +315,13 @@ const PricingPlan = ({ plandata, onClose }) => {
         isEditVideo
           ? `w-full max-h-[80vh] bg-white rounded-t-[20px] border-2 border-[#F0F0F0] p-3 sm:px-6
           z-[500] fixed bottom-0 left-0 right-0 sm:static sm:w-[420px] sm:rounded-[20px] sm:max-h-none`
-          : "w-[420px] p-3 sm:px-6 border-2 border-[#F0F0F0] rounded-[20px]"
+          : "w-[375px] sm:w-[420px] mx-auto p-3 mt-12 sm:mt-0 bg-white dark:bg-[#1C1D1F] border-2 border-[#F0F0F0] dark:border-[#262729] rounded-[20px]"
       }`}
     >
       {/* Close Button */}
       <div className="flex items-center justify-between">
         {/* Header - Conditional */}
-        <h2 className="text-[1.2rem] font-bold text-center text-black mt-4">
+        <h2 className="text-[1.2rem] font-bold text-center text-black dark:text-white mt-4 px-6">
           {isEditVideo ? "Export videos without watermark" : "Pay As You Go"}
         </h2>
         {isEditVideo && (
@@ -414,12 +414,7 @@ const PricingPlan = ({ plandata, onClose }) => {
           <div className=" bg-gradient-to-l to-[#FFF6E7] from-[#FFEBFF] rounded-lg p-1.5 mb-4 flex items-center gap-2">
             <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
               <span>
-                <Check
-                  size={15}
-                  className={`${
-                    theme === "dark" ? "text-white" : "text-black"
-                  }`}
-                />
+                <Check size={15} className={`${"text-white"}`} />
               </span>
             </div>
             <span className="font-semibold text-black text-[16px]">
@@ -437,12 +432,7 @@ const PricingPlan = ({ plandata, onClose }) => {
                 <div key={idx} className="flex items-center gap-3">
                   <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0">
                     <span>
-                      <Check
-                        size={13}
-                        className={`${
-                          theme === "dark" ? "text-white" : "text-black"
-                        }`}
-                      />
+                      <Check size={13} className={`${"text-white"}`} />
                     </span>
                   </div>
                   <span className="text-gray-600 text-sm font-medium">
@@ -464,37 +454,64 @@ const PricingPlan = ({ plandata, onClose }) => {
         </>
       ) : (
         // SLIDER UI for /pricing
-        <div className="flex flex-col gap-4 max-w-2xl w-full">
+        <div className="flex flex-col gap-4 max-w-2xl w-full p-5">
           {/* Price Display */}
           <div className="flex items-center gap-1 translate-y-3">
-            <span className="text-xl font-medium text-gray-500">
+            <span className="text-xl font-medium text-gray-500 dark:text-[#9898A8]">
               {selectedCountry === "INR" ? "Rs" : "$"}
             </span>
-            <span className="text-4xl font-extrabold text-black">
+
+            <span className="text-4xl font-extrabold text-black dark:text-white">
               {priceOptions[selectedIndex]}
             </span>
-            <span className="text-gray-400 text-sm">/ Month</span>
+
+            <span className="text-gray-400 dark:text-gray-500 text-sm">
+              / Month
+            </span>
           </div>
 
           {/* Slider */}
-          <div className="w-full py-4 border-b-2">
-            <input
-              type="range"
-              min="0"
-              max={priceOptions.length - 1}
-              step="1"
-              value={selectedIndex}
-              onChange={(e) => setSelectedIndex(Number(e.target.value))}
-              className="w-full h-4 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-black"
-              style={{
-                background: `linear-gradient(to right, black ${
-                  (selectedIndex / (priceOptions.length - 1)) * 100
-                }%, #E5E7EB ${
-                  (selectedIndex / (priceOptions.length - 1)) * 100
-                }%)`,
-              }}
-            />
-            <div className="flex justify-between text-[13px] text-gray-400 mt-1">
+          <div className="w-full py-4 border-b border-gray-200 dark:border-[#262729]">
+            <div className="relative w-full">
+              {/* Visual Track */}
+              <div className="h-4 w-full rounded-full bg-gray-200 dark:bg-[#2A2B2E] overflow-hidden">
+                <div
+                  className="h-full bg-black transition-all"
+                  style={{
+                    width: `${
+                      (selectedIndex / (priceOptions.length - 1)) * 100
+                    }%`,
+                  }}
+                />
+              </div>
+
+              {/* Custom Thumb */}
+              <div
+                className="absolute top-1/2 -translate-y-1/2 pointer-events-none"
+                style={{
+                  left: `calc(${
+                    (selectedIndex / (priceOptions.length - 1)) * 100
+                  }% - 10px)`,
+                }}
+              >
+                <div className="w-6 h-6 rounded-full border-4 border-white bg-black flex items-center justify-center shadow">
+                  <div className="w-2 h-2 bg-black rounded-full" />
+                </div>
+              </div>
+
+              {/* Invisible Native Slider */}
+              <input
+                type="range"
+                min="0"
+                max={priceOptions.length - 1}
+                step="1"
+                value={selectedIndex}
+                onChange={(e) => setSelectedIndex(Number(e.target.value))}
+                className="absolute inset-0 w-full h-6 opacity-0 cursor-pointer"
+              />
+            </div>
+
+            <div className="flex justify-between text-[13px] text-gray-400 dark:text-[#9898A8] mt-1">
               <span>min Rs {priceOptions[0]}</span>
               <span>max Rs {priceOptions[priceOptions.length - 1]}</span>
             </div>
@@ -509,19 +526,28 @@ const PricingPlan = ({ plandata, onClose }) => {
 
           {/* Plan Highlights Divider */}
           <div className="flex items-center justify-center gap-2 my-1">
-            <div className="h-[1px] bg-gray-200 flex-1"></div>
-            <span className="text-black font-bold italic flex items-center gap-2 bg-white px-2">
+            <div className="h-[1px] bg-gray-200 dark:bg-[#262729] flex-1"></div>
+
+            <span
+              className="text-black dark:text-white font-bold italic flex items-center gap-2
+    bg-white dark:bg-[#1C1D1F] px-2"
+            >
               <span className="text-yellow-400">✨</span> Plan Highlights
             </span>
-            <div className="h-[1px] bg-gray-200 flex-1"></div>
+            <div className="h-[1px] bg-gray-200 dark:bg-[#262729] flex-1"></div>
           </div>
 
           {/* Main Feature Highlight */}
-          <div className="bg-gradient-to-l from-[#FFEBFF] to-[#FFF6E7] rounded-lg p-2 flex items-center gap-3 border border-[#FFF0F4]">
+          <div
+            className="rounded-lg p-2 flex items-center gap-3 border
+  bg-gradient-to-l from-[#FFEBFF] to-[#FFF6E7]
+  dark:to-[#2A2B2E] dark:from-[#1F2022]
+  border-[#FFF0F4] dark:border-[#262729]"
+          >
             <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
               <Check size={12} className="stroke-[3]" />
             </div>
-            <span className="font-bold text-black text-[16px]">
+            <span className="font-bold text-black dark:text-[#9898A8] text-[16px]">
               {currentPlan?.features?.[0]?.mins || "20"} min Uploads
             </span>
           </div>
@@ -532,41 +558,47 @@ const PricingPlan = ({ plandata, onClose }) => {
               <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
                 <Check size={12} className="stroke-[3]" />
               </div>
-              <span className="text-gray-600 font-medium">No watermark</span>
+              <span className="text-gray-600 dark:text-[#9898A8] font-medium">
+                No watermark
+              </span>
             </div>
             <div className="flex items-center gap-3">
               <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
                 <Check size={12} className="stroke-[3]" />
               </div>
-              <span className="text-gray-600 font-medium">AI emoji sync</span>
+              <span className="text-gray-600 dark:text-[#9898A8] font-medium">
+                AI emoji sync
+              </span>
             </div>
             <div className="flex items-center gap-3">
               <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
                 <Check size={12} className="stroke-[3]" />
               </div>
-              <span className="text-gray-600 font-medium">
+              <span className="text-gray-600 dark:text-[#9898A8] font-medium">
                 Access to premium fonts
               </span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center dark:text-[#9898A8] gap-3">
               <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
                 <Check size={12} className="stroke-[3]" />
               </div>
-              <span className="text-gray-600 font-medium">
+              <span className="text-gray-600 dark:text-[#9898A8] font-medium">
                 Subtitle Animation
               </span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center dark:text-[#9898A8] gap-3">
               <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
                 <Check size={12} className="stroke-[3]" />
               </div>
-              <span className="text-gray-600 font-medium">Track Usage</span>
+              <span className="text-gray-600 dark:text-[#9898A8] font-medium">
+                Track Usage
+              </span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center dark:text-[#9898A8] gap-3">
               <div className="w-4 h-4 bg-[#22C55E] rounded-full flex items-center justify-center shrink-0 text-white">
                 <Check size={12} className="stroke-[3]" />
               </div>
-              <span className="text-gray-600 font-medium">
+              <span className="text-gray-600 dark:text-[#9898A8] font-medium">
                 1080p/1440 Import & Export
               </span>
             </div>

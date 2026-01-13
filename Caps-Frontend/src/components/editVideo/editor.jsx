@@ -153,12 +153,12 @@ const AIeditorPopUp = ({
     top: isMobile ? "auto" : `${position.top}px`,
     right: "4%",
     zIndex: 9999,
-    backgroundColor: theme === "dark" ? "#272629" : "#ffffff",
+    backgroundColor: "#272629",
     boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
     padding: "12px",
     borderRadius: "10px",
     width: "auto",
-    minWidth: "320px",
+    minWidth: "310px",
   };
 
   const options = [
@@ -166,27 +166,24 @@ const AIeditorPopUp = ({
       key: "emoji",
       title: hasEmojis ? "Remove Auto Emojis" : "Add Auto Emojis",
       description: hasEmojis ? "Remove emojis from text" : "Add playful emojis",
-      iconSrc:
-        theme === "dark"
-          ? "https://cdn.capsai.co/emoji.png"
-          : "https://cdn.capsai.co/images/Frame 1707480803.png",
+      iconSrc: "https://cdn.capsai.co/emoji.png",
       comingSoon: false,
     },
   ];
 
   return ReactDOM.createPortal(
     <div style={popupStyle}>
-      <div className="flex flex-col gap-3 dark:bg-[#272629]">
+      <div className="flex flex-col gap-3 bg-[#272629]">
         {options.map((item) => {
           const isEmoji = item.key === "emoji";
           const disabled = item.comingSoon || (isEmoji && Aiemoji);
           const ctaLabel = item.comingSoon
             ? "Coming soon"
             : Aiemoji && isEmoji
-            ? "Loading..."
-            : hasEmojis
-            ? "Remove"
-            : "Apply";
+              ? "Loading..."
+              : hasEmojis
+                ? "Remove"
+                : "Apply";
 
           return (
             <div
@@ -196,16 +193,16 @@ const AIeditorPopUp = ({
               <div className="flex items-center gap-2">
                 <Image
                   src={item.iconSrc}
-                  className="w-[36px] h-[36px]"
+                  className="w-[38px] h-[38px]"
                   width={36}
                   height={30}
                   alt="Union Icon"
                 />
                 <div className="flex flex-col">
-                  <div className="font-bold text-[15px] text-[#000000] dark:text-white">
+                  <div className="font-bold text-[15px] text-white">
                     {item.title}
                   </div>
-                  <div className="font-normal text-[#B0B0B0] text-[14px] overflow-hidden dark:text-[#6C6C6D]">
+                  <div className="font-normal text-[14px] overflow-hidden text-[#6C6C6D]">
                     {item.description}
                   </div>
                 </div>
@@ -214,10 +211,9 @@ const AIeditorPopUp = ({
               <button
                 disabled={disabled}
                 className={`p-1 text-[16px] border border-black text-blue-500 rounded-md font-semibold text-center items-center justify-center w-[80px] h-[40px]
-                  ${
-                    item.comingSoon
-                      ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
-                      : hasEmojis
+                  ${item.comingSoon
+                    ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
+                    : hasEmojis
                       ? "text-red-500 border-[#FB4027] bg-white"
                       : "bg-[#ffffff] text-black border-[#F0F0F0] dark:border-none hover:bg-[#F5F5F5]"
                   }
@@ -227,15 +223,15 @@ const AIeditorPopUp = ({
                   item.comingSoon
                     ? undefined
                     : () => {
-                        if (!Aiemoji) {
-                          if (hasEmojis && toggleEmojis) {
-                            toggleEmojis();
-                          } else if (AIEmojiHadler) {
-                            AIEmojiHadler();
-                          }
-                          onClose && onClose();
+                      if (!Aiemoji) {
+                        if (hasEmojis && toggleEmojis) {
+                          toggleEmojis();
+                        } else if (AIEmojiHadler) {
+                          AIEmojiHadler();
                         }
+                        onClose && onClose();
                       }
+                    }
                 }
               >
                 {ctaLabel}
@@ -543,8 +539,7 @@ const Editor = ({
             console.log("Auth token acquired; attaching Authorization header");
           }
           const response = await axios.get(
-            `${
-              process.env.NEXT_PUBLIC_API_BASE_URL
+            `${process.env.NEXT_PUBLIC_API_BASE_URL
             }/api/download-srt?srt_url=${encodeURIComponent(srt)}`,
             {
               headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -646,15 +641,15 @@ const Editor = ({
           const id = caption.id ?? idx + 1;
           const start = Number(
             caption.start ??
-              caption.startSeconds ??
-              caption.startTime ??
-              caption.timeStart
+            caption.startSeconds ??
+            caption.startTime ??
+            caption.timeStart
           );
           const end = Number(
             caption.end ??
-              caption.endSeconds ??
-              caption.endTime ??
-              caption.timeEnd
+            caption.endSeconds ??
+            caption.endTime ??
+            caption.timeEnd
           );
 
           // If start/end are not numeric (e.g., are SRT strings), parse them
@@ -995,10 +990,10 @@ const Editor = ({
     }
   };
 
-  const handelePopupForFreeuser = ({}) => {
+  const handelePopupForFreeuser = ({ }) => {
     setshowfreepopup(false);
   };
-  const handlwnavigationtoPricing = ({}) => {
+  const handlwnavigationtoPricing = ({ }) => {
     setshowfreepopup(true);
   };
 
@@ -1376,7 +1371,7 @@ const Editor = ({
 
       {/* editor */}
 
-      <div className=" bg-[#F7F7F7] flex flex-col dark:bg-[#27272A] min-h-screen max-w-[1470px] mx-auto">
+      <div className="flex flex-col bg-[#27272A] sm:bg-gray-100 dark:bg-[#27272A] min-h-screen max-w-[1470px] mx-auto">
         {/* navbar */}
 
         <div className="items-center justify-between hidden p-3 bg-white border-b dark:bg-black md:flex">
@@ -1418,9 +1413,8 @@ const Editor = ({
               />
               Export
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform ${
-                  isexportDropdownOpen ? "rotate-180" : "rotate-0"
-                }`}
+                className={`w-4 h-4 ml-2 transform transition-transform ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                  }`}
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -1597,6 +1591,7 @@ const Editor = ({
             )}
           </div>
 
+
           {/* Mobile Bottom Sheet */}
           <BottomSheet
             isOpen={isBottomSheetOpen}
@@ -1642,6 +1637,14 @@ const Editor = ({
               )}
             </div>
           </BottomSheet>
+
+          {/* Backdrop for mobile captions popup to close on click outside */}
+          {activeMobileTab === "captions" && (
+            <div
+              className="fixed inset-0 z-40 bg-transparent md:hidden"
+              onClick={() => setActiveMobileTab(null)}
+            />
+          )}
 
           {/* Mobile Bottom Bar (New) */}
           <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden text-white">
@@ -1732,7 +1735,7 @@ const Editor = ({
                 {activeMobileTab === "style" ? (
                   // Style Selector (Horizontal Scroll)
                   <MobileStyleSelector
-                    fonts={getFonts(theme)}
+                    fonts={getFonts("dark")}
                     selectedStyle={selectedFont}
                     onSelect={handleFontClick}
                   />
@@ -1817,41 +1820,39 @@ const Editor = ({
           </div>
 
           {/* videoPreivw */}
-
-          <div className="md:w-[900px] w-full flex flex-col md:mb-[10px] mb-0 -mt-[3.8rem] md:gap-3 gap-0 h-screen overflow-hidden md:h-auto md:overflow-visible">
-            <div className="flex md:min-h-[700px] h-full md:h-auto items-center justify-center overflow-hidden">
+          <div className="md:w-[900px] w-full flex flex-col md:mb-[10px] mb-0 -mt-[3.5rem] md:gap-3 gap-0 h-screen overflow-hidden md:h-auto md:overflow-visible">
+            {/* used h-95vh so the video output not hide under the bottom bar */}
+            <div className="flex md:min-h-[700px] h-[95vh] md:h-auto items-center justify-center overflow-hidden">
               <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-full md:gap-4">
                 <div className="items-center justify-center hidden md:flex">
-                  <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer mt-6">
+                  <div className="border rounded-[10px] p-1 gap-2 dark:border-[#262729] flex items-center justify-center cursor-pointer mt-6">
                     {["9:16", "1:1", "16:9"].map((resolution) => (
                       <div
                         key={resolution}
-                        className={`p-2 rounded ${
-                          videoResolution === resolution
-                            ? "bg-[#F0F0F0] dark:bg-[#272629]"
-                            : "bg-white dark:bg-black"
-                        }`}
+                        className={`p-2 rounded ${videoResolution === resolution
+                          ? "bg-[#F0F0F0] dark:bg-[#272629]"
+                          : "bg-white dark:bg-black"
+                          }`}
                         onClick={() => selectResolution(resolution)}
                       >
                         <div
-                          className={`rounded border-2 ${
-                            videoResolution === resolution
-                              ? "border-blue-500 dark:border-white"
-                              : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
-                          }`}
+                          className={`rounded border-2 ${videoResolution === resolution
+                            ? "border-blue-500 dark:border-white"
+                            : "border-[#B0B0B0] hover:border-gray-300 dark:bg-black"
+                            }`}
                           style={{
                             width:
                               resolution === "1:1"
                                 ? "14px"
                                 : resolution === "9:16"
-                                ? "14px"
-                                : "20px",
+                                  ? "14px"
+                                  : "20px",
                             height:
                               resolution === "1:1"
                                 ? "14px"
                                 : resolution === "9:16"
-                                ? "20px"
-                                : "14px",
+                                  ? "20px"
+                                  : "14px",
                           }}
                           aria-label={`${resolution} aspect ratio`}
                         />
@@ -1859,7 +1860,7 @@ const Editor = ({
                     ))}
                   </div>
                 </div>
-                <div className="flex flex-col items-center w-full h-full md:h-auto md:min-h-[550px] md:gap-0">
+                <div className="flex flex-col items-center w-full h-full md:h-auto md:min-h-[550px] md:gap-0 ">
                   <div className="w-full flex items-center justify-center flex-1 md:flex-1 max-w-[280px] md:max-w-full mx-auto mb-4 ">
                     <RemotionPreview
                       key={`remotion-${captionVersion}`}
@@ -1915,10 +1916,28 @@ const Editor = ({
                   padding: "1px",
                 }}
               >
-                <div className="bg-[#1D1C20] px-6 py-3 rounded-[10px] text-white font-medium text-xm flex items-center gap-2">
-                  {emojiStatus === "generating"
-                    ? "Generating emojis"
-                    : "AI Emojis applied!"}
+                <div className="bg-[#1D1C20] px-6 py-3 rounded-[10px] text-white font-medium text-sm flex items-center gap-3">
+                  {/* --- ICON/GIF SECTION --- */}
+                  {emojiStatus === "generating" ? (
+                    <img
+                      src="/edit-video-icons/edit-video-aiemoji-generating-gif.gif"
+                      alt="Generating"
+                      className="w-5 h-5 object-contain"
+                    />
+                  ) : (
+                    <img
+                      src="/edit-video-icons/edit-video-aiemoji-complete"
+                      alt="Success"
+                      className="w-5 h-5 object-contain"
+                    />
+                  )}
+
+                  {/* --- TEXT SECTION --- */}
+                  <span>
+                    {emojiStatus === "generating"
+                      ? "Generating emojis"
+                      : "AI Emojis applied!"}
+                  </span>
                 </div>
               </div>
             </div>

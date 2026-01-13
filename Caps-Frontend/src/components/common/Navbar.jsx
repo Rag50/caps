@@ -29,6 +29,17 @@ export default function Navbar() {
   const pathname = usePathname();
   const isEditVideoPage = pathname.includes("edit-video");
   const projects = pathname.includes("/projects");
+  const pricing = pathname.includes("/pricing");
+  const login = pathname.includes("/login");
+  const youtubeshortdownloader = pathname.includes("/youtube-short-downloader");
+  const youtubethumbnaildownloader = pathname.includes(
+    "/youtube-thumbnail-downloader"
+  );
+  const instagramreelsdownloader = pathname.includes(
+    "/instagram-reels-downloader"
+  );
+  const feedback = pathname.includes("/feedback");
+  const help = pathname.includes("/help");
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
 
@@ -241,8 +252,9 @@ export default function Navbar() {
                     )}
                   </div>
                 </div>
+                {/* The base pop div is commented out for now because on mobile 2 side bar render if user click on hamburger */}
                 <BasePopup id={id} open={open} anchor={anchor}>
-                  <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
+                  {/* <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
                     <div className="border-b border-b-[#F4F4F4] py-1">
                       <div>
                         <span className="mr-2 font-semibold text-stone-800 dark:text-stone-100">
@@ -312,7 +324,7 @@ export default function Navbar() {
                       <p>Logout</p>
                       <Image src={arrow} alt="logout" />
                     </Link>
-                  </div>
+                  </div> */}
                 </BasePopup>
                 {/* <ThemeToggle/> */}
               </>
@@ -340,8 +352,15 @@ export default function Navbar() {
         </>
         <div
           className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden  w-full px-5 py-[11px] ${
-            isHomePage
-              ? "bg-white dark:bg-black"
+            isHomePage |
+            pricing |
+            login |
+            youtubeshortdownloader |
+            youtubethumbnaildownloader |
+            instagramreelsdownloader |
+            feedback |
+            help
+              ? "bg-white dark:bg-black border-b border-gray-300"
               : "bg-gradient-to-b from-black to-transparent"
           }`}
         >
@@ -371,7 +390,7 @@ export default function Navbar() {
             <>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-1.5 text-2xl rounded-full bg-[#00000066]/40 z-50 mt-2"
+                className="p-1.5 text-2xl rounded-full bg-[#00000066]/40 z-50 mt-2 text-white"
               >
                 <IoMenu />
               </button>

@@ -320,19 +320,19 @@ const VideoCaptionComponents = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => setCurrentCaption(indexValue)}
-      className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] border-[#F7F7F7] cursor-pointer border transition-all duration-200 ${
+      className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] cursor-pointer border transition-all duration-200 ${
         isActive
-          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#262729] shadow-lg ring-2 ring-blue-400 dark:ring-blue-600"
+          ? "bg-[#27272A] sm:bg-[#F0F0F0] dark:bg-[#27272A] border-[#262729] shadow-lg ring-2 ring-blue-600"
           : isHovered || current === indexValue
-          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#262729]"
-          : "bg-white dark:bg-[black] dark:border-[#27272A] "
+          ? "bg-[#27272A] sm:bg-[#F0F0F0] dark:bg-[#27272A] border-[#262729] sm:border-none"
+          : "bg-[black] sm:bg-white dark:bg-black border-[#27272A] sm:border-gray-200"
       } md:mb-3 mb-[10px]`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`md:px-3 md:py-1 py-1 px-3  font-medium  rounded-[4px] ${
+          className={`md:px-3 md:py-1 py-1 px-3 font-medium rounded-[4px] ${
             isActive || isHovered || current === indexValue
-              ? "bg-[#ffffff] text-black dark:bg-black dark:text-[#B0B0B0]"
+              ? "bg-black sm:bg-white dark:bg-black dark:text-white text-[#B0B0B0] sm:text-black"
               : "bg-[#B0B0B01A] text-[#B0B0B0]"
           }`}
           style={{ fontSize: "12px" }}
@@ -344,14 +344,14 @@ const VideoCaptionComponents = ({
           <span
             className={`rounded cursor-pointer  ${
               isActive || isHovered || current === indexValue
-                ? "bg-black text-blue-600"
-                : "bg-[#B0B0B01A]"
+                ? "bg-black sm:bg-white dark:bg-black text-blue-600"
+                : "bg-[#B0B0B01A] dark:bg-[#27272A]"
             }`}
             onClick={toggleEmojiPicker}
           >
             {current === indexValue
-              ? renderImage({ dark: emojiHover })
-              : renderImage({ dark: emojiicon })}
+              ? renderImage(emojiHover)
+              : renderImage(emojiicon)}
           </span>
         </div>
       </div>
@@ -365,12 +365,12 @@ const VideoCaptionComponents = ({
             onChange={handleInputChange}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
-            className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1 bg-transparent border-b-2 border-blue-500 outline-none"
+            className="w-full text-[#F7F7F7] font-semibold py-1 bg-transparent border-b-2 border-blue-500 outline-none"
             maxLength={25}
           />
         ) : (
           <span
-            className="text-stone-800 dark:text-[#F7F7F7] font-semibold cursor-text"
+            className="text-[#F7F7F7] dark:text-white sm:text-black font-semibold cursor-text"
             onClick={handleEditClick}
           >
             {editedValue}
@@ -402,7 +402,7 @@ const renderImage = (images, issound) => {
   return (
     <Image
       className={`${issound ? "w-6 h-6" : "w-8 h-8 p-1"} `}
-      src={theme === "dark" ? images.dark : images.light}
+      src={images}
       alt="edit capsai"
       width={20}
       height={20}
