@@ -1,9 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useState } from 'react';
 import Button from "./Button";
-import { useRouter } from "next/navigation";
+import { useRouter } from 'next/navigation';
 import { RxCross1 } from "./Icons";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
@@ -45,19 +45,25 @@ const MobileNavbar = ({
     router.push(path);
   };
 
+  
   return (
     <div
       className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
-                flex flex-col gap-3 h-[100vh] w-[65%] z-[100] bg-white duration-300 p-2 sm:pl-15`}
+                flex flex-col gap-7 h-[100vh] border-r-2 border w-[80%] z-50 bg-white dark:bg-[#29292B] dark:border-[#29292B]  duration-300 p-5 pl-7 sm:pl-15`}
     >
       <div className="flex items-center justify-between text-black">
-        <Link href="/" className="px-5 mt-6">
-          <Image width={100} height={60} src={logo} alt="Image" />
+        <Link href="/" className="">
+          <Image
+            width={150}
+            height={60}
+            src={theme === "dark" ? logoDark : logo}
+            alt="Image"
+          />
         </Link>
-        <button onClick={() => setOpen(false)}>
+        <button onClick={() => setOpen(false)} className="rounded bg-tertiary">
           <RxCross1
-            className="font-bold text-xl h-[35px] w-[35px] p-[8px] bg-[#F0F0F0] border-[#E6E6E6] dark:border-1 dark:border-[#29292B] rounded-lg"
+            className="font-bold text-xl h-[35px] w-[35px] p-[8px] dark:text-white bg-[#E6E6E6] dark:bg-[#FFFFFF0F] border-[#E6E6E6] dark:border-1 dark:border-[#29292B] rounded-lg"
             style={{
               boxShadow:
                 theme === "dark" ? "-13px 8px 18px 0px #FFFFFF29 inset" : "",
@@ -66,15 +72,13 @@ const MobileNavbar = ({
         </button>
       </div>
 
-      <div
-        className={`flex flex-col ${!loggedIn ? "mt-[50px] gap-7" : "mt-9"}`}
-      >
+      <div className={`flex flex-col ${!loggedIn ? 'mt-[50px] gap-7' : ''}`}>
         <ul>
           {menuItems.map((item, index) => (
             <li key={index}>
               <Link
                 href={item.href}
-                className="flex items-center p-4 px-6 mt-6 hover:text-black hover:font-bold rounded-[8px] gap-4 text-black hover:bg-[#F5F5F5] dark:hover:bg-gray-800"
+                className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
               >
                 {item.icon && (
                   <Image
@@ -91,27 +95,36 @@ const MobileNavbar = ({
 
           {/* Free Tools Dropdown */}
           <li className="relative">
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="flex items-center w-full text-left p-4 rounded-[8px] gap-4 text-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+            >
+              <Image
+                src={theme === 'dark' ? "https://cdn.capsai.co/toold.png" : "https://cdn.capsai.co/tool.jpeg"}
+                alt="Free Tools"
+                width={24}
+                height={24}
+              />
+              <span>Free Tools</span>
+            </button>
+
             {isOpen && (
               <div className="absolute left-0 top-10 z-10 mt-2 w-64 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
                 <div className="py-1">
                   <button
-                    onClick={() => handleNavigate("/youtube-short-downloader")}
+                    onClick={() => handleNavigate('/youtube-short-downloader')}
                     className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
                     YouTube Shorts Downloader
                   </button>
                   <button
-                    onClick={() =>
-                      handleNavigate("/youtube-thumbnail-downloader")
-                    }
+                    onClick={() => handleNavigate('/youtube-thumbnail-downloader')}
                     className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
                     YouTube Thumbnail Downloader
                   </button>
                   <button
-                    onClick={() =>
-                      handleNavigate("/instagram-reels-downloader")
-                    }
+                    onClick={() => handleNavigate('/instagram-reels-downloader')}
                     className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
                     Instagam Reels Downloader
@@ -123,20 +136,23 @@ const MobileNavbar = ({
         </ul>
       </div>
 
+
       {loggedIn ? (
         <div
-          className="w-52 h-44 p-6 mx-auto mt-auto mb-1 rounded-lg flex flex-col gap-0"
+          className="w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
           style={{
             background:
-              "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
+              theme === "dark"
+              ? "black" // 🌑 dark mode bg
+              : "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
           }}
         >
-          <div className="flex flex-col items-start justify-center h-full gap-2">
+          <div className="flex flex-col items-start justify-center h-full gap-4">
             {userData && (
               <div
                 className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
                   userData.usertype === "free"
-                    ? "text-[#3FB81B] bg-white"
+                    ? "text-[#3FB81B] bg-[#E8FFE7] dark:bg-gray-700"
                     : "bg-[#FFFFFF] text-[#A043E4] dark:bg-gray-900"
                 }`}
               >
@@ -146,10 +162,12 @@ const MobileNavbar = ({
 
             <div className="w-full">
               <div>
-                <span className="font-semibold mr-2 text-[#3B3B3B]">
+                <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
                   {userData?.videomins ?? 5}
                 </span>
-                <span className="text-[#3B3B3B]">mins remaining</span>
+                <span className="text-stone-600 dark:text-[#EDEDED]">
+                  mins remaining
+                </span>
               </div>
 
               <div className="w-full bg-[#a5a8a5] rounded-full h-2 mt-2">
@@ -173,18 +191,18 @@ const MobileNavbar = ({
             </div>
 
             {userData?.usertype === "free" ? (
-              <div className="bg-[#FFFFFF] flex gap-2 py-3 mt-2 px-1 item-center justify-center w-full rounded-lg">
+              <div className="bg-[#FFFFFF] p-3 flex gap-2 item-center justify-center w-full rounded-lg dark:bg-black">
                 <Image
                   src={iIcon}
                   className="w-[20px] h-[20px] mt-2"
                   alt="Info Icon"
                 />
-                <span className="text-[#007BFF] flex gap-1 font-semibold text-xs">
+                <span className="text-[#007BFF] flex gap-1 font-semibold text-[14px]">
                   Never run out of mins switch to Premium
                 </span>
               </div>
             ) : (
-              <div className="bg-[#FFFFFF] dark:bg-gray-900 p-3 mt-4 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
+              <div className="bg-[#FFFFFF] dark:bg-gray-900 p-3 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
                 <Image
                   src={timeIcon}
                   className="w-[20px] h-[20px] mt-1"
@@ -213,15 +231,14 @@ const MobileNavbar = ({
       {loggedIn && (
         <Link
           href="/"
-          className="flex items-center justify-center gap-3 px-0 mx-auto py-1.5 mb-2 -mt-1.5 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[85%]"
+          className="flex items-center justify-center gap-3 px-0 py-2 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[75%]"
           onClick={handleLogout}
         >
           <h2 className="font-bold">Logout</h2>
           <Image src={arrow} alt="logout" />
         </Link>
       )}
-      {/* Comment out the theme because its not working on mobile navbar */}
-      {/* <ThemeToggle/> */}
+      <ThemeToggle/>
     </div>
   );
 };

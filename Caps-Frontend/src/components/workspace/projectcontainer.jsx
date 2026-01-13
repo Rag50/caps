@@ -1,14 +1,20 @@
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
-import { Download, MoreVertical, Pen, Trash2 } from "lucide-react";
+import { MoreVertical } from "lucide-react";
+import editicon from "../../assets/icon/edit1.png";
+import download from "../../assets/icon/Download.png";
+import downloaddark from "../../assets/icon/Download--Streamline-Lucide (2).png";
+import exporticon from "../../assets/icon/exporticon.png";
+import deleteicon from "../../assets/icon/deleteIcon.png";
+import Link from "next/link";
 import { getAuth } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import { useTheme } from "next-themes";
-import Processing from "./processing";
-import GeneratePopup from "./generatePopup";
-import { useAppContext } from "@/context/AppContext";
+import Processing from './processing';
+import GeneratePopup from './generatePopup';
+import { useAppContext } from '@/context/AppContext';
 
 import { createPortal } from "react-dom";
 
@@ -26,6 +32,7 @@ const ProjectContainer = ({
   videoindex,
   updateVideoName,
 }) => {
+
   // console.log("thumbnail url is : ", thumbnailUrl);
   const [isOpen, setIsOpen] = useState(false);
   const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
@@ -48,11 +55,16 @@ const ProjectContainer = ({
       const rect = dropdownRef.current.getBoundingClientRect();
       setDropdownPosition({
         top: rect.bottom + window.scrollY + 4,
-        left: rect.right - 170 + window.scrollX, // Align right edge, width is 170px
+        left: rect.right - 170 + window.scrollX // Align right edge, width is 170px
       });
     }
     setIsOpen(!isOpen);
   };
+  // console.log("download is : ", download);
+  const downloadicon = theme === "dark" ? download : downloaddark;
+  // const handleDelete = () => {
+  //   deleteVideo();
+  // };
   const handleRenameSubmit = async () => {
     if (newName.trim()) {
       const success = await updateVideoName(projectid, newName.trim());
@@ -65,36 +77,38 @@ const ProjectContainer = ({
     }
   };
 
+
   const getsignedUrl = async (gcsUrl) => {
     const token = await auth.currentUser?.getIdToken?.();
     // console.log("token is : ", token);
 
     try {
-      const downloadVideoResponse = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`,
-        {
-          params: {
-            video_url: gcsUrl, // Using the properly formatted GCS URL
-          },
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-        }
-      );
+      const downloadVideoResponse = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
+        params: {
+          video_url: gcsUrl // Using the properly formatted GCS URL
+        },
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+
+      });
       const signedUrl = downloadVideoResponse.data.signed_url;
       return signedUrl;
+
     } catch (downloaderror) {
-      console.error("Error downloading video:", downloaderror);
+      console.error('Error downloading video:', downloaderror);
       throw downloaderror;
     }
-  };
+
+
+  }
 
   const handledownloadVideo = async (outputVideoUrl) => {
     // "outputVideoUrl": "gs://subtitlegen-output/rendered-1763667079532.mp4",
     // extract the filename from the gcs url
-    const filename = outputVideoUrl.split("/").pop();
+    const filename = outputVideoUrl.split('/').pop();
     const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${filename}`;
 
     // Show downloading toast
-    const downloadingToast = toast.loading("Downloading video...");
+    const downloadingToast = toast.loading('Downloading video...');
 
     try {
       const signedUrl = await getsignedUrl(gcsUrl);
@@ -102,22 +116,19 @@ const ProjectContainer = ({
       // Use axios instead of fetch to handle the download
       const response = await axios({
         url: signedUrl,
-        method: "GET",
-        responseType: "blob",
-        withCredentials: false, // Disable sending credentials to avoid CORS preflight
+        method: 'GET',
+        responseType: 'blob',
+        withCredentials: false // Disable sending credentials to avoid CORS preflight
       });
 
       // Create blob from response
-      const blob = new Blob([response.data], { type: "video/mp4" });
+      const blob = new Blob([response.data], { type: 'video/mp4' });
 
       // Create download link
       const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
+      const link = document.createElement('a');
       link.href = url;
-      link.setAttribute(
-        "download",
-        `capsAI-video-${videoName || "untitled"}.mp4`
-      );
+      link.setAttribute('download', `capsAI-video-${videoName || 'untitled'}.mp4`);
 
       // Append to document, click, and cleanup
       document.body.appendChild(link);
@@ -125,14 +136,14 @@ const ProjectContainer = ({
       link.parentNode.removeChild(link);
       window.URL.revokeObjectURL(url);
 
-      toast.success("Video downloaded successfully!", { id: downloadingToast });
+      toast.success('Video downloaded successfully!', { id: downloadingToast });
     } catch (error) {
-      console.error("Error downloading video:", error);
-      toast.error("Failed to download video. Please try again.", {
-        id: downloadingToast,
-      });
+      console.error('Error downloading video:', error);
+      toast.error('Failed to download video. Please try again.', { id: downloadingToast });
     }
   };
+
+
 
   // 🔽 Auto-download logic when project is rendered
   useEffect(() => {
@@ -158,8 +169,7 @@ const ProjectContainer = ({
       if (
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target) &&
-        (!dropdownContentRef.current ||
-          !dropdownContentRef.current.contains(event.target))
+        (!dropdownContentRef.current || !dropdownContentRef.current.contains(event.target))
       ) {
         setIsOpen(false);
       }
@@ -174,10 +184,7 @@ const ProjectContainer = ({
     <div className="w-full   sm:w-[188px] bg-[#F7F7F7] dark:bg-black overflow-visible">
       {showGeneratePopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div
-            className="fixed inset-0 bg-black bg-opacity-50"
-            onClick={() => setShowGeneratePopup(false)}
-          ></div>
+          <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setShowGeneratePopup(false)}></div>
           <div className="relative z-50">
             <GeneratePopup onClose={() => setShowGeneratePopup(false)} />
           </div>
@@ -253,20 +260,20 @@ const ProjectContainer = ({
             {" "}
             <Image
               alt="edit icon"
-              src={"https://cdn.capsai.co/icons/editIcon.png"}
+              src={
+                "https://cdn.capsai.co/icons/editIcon.png"
+              }
               width={24}
               height={24}
             />
-          </button>
+          </button> 
         </div>
       </div>
 
       <div className={`flex mt-[8px] flex-col relative`}>
         <div className="flex flex-row justify-between items-center">
           <div className="text-gray-800 dark:text-white text-[14px]">
-            {videoName && videoName.length > 15
-              ? `${videoName.slice(0, 15)}...`
-              : videoName}
+            {videoName && videoName.length > 15 ? `${videoName.slice(0, 15)}...` : videoName}
           </div>
           <div className="inline-block relative text-left" ref={dropdownRef}>
             <button
@@ -276,57 +283,57 @@ const ProjectContainer = ({
               <MoreVertical className="w-5 h-5 text-gray-800 dark:text-white" />
             </button>
 
-            {isOpen &&
-              typeof document !== "undefined" &&
-              createPortal(
-                <div
-                  ref={dropdownContentRef}
-                  style={{
-                    position: "absolute",
-                    top: `${dropdownPosition.top}px`,
-                    left: `${dropdownPosition.left}px`,
-                    zIndex: 9999,
-                  }}
-                  className="w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5"
-                >
-                  <div className="p-[10px] flex flex-col gap-[6px]">
-                    <button
-                      onClick={() => hadleEditvideo(projectid)}
-                      className="flex items-center gap-3 p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
-                    >
-                      <span>
-                        <Pen
-                          className={`size-[18px] text-black dark:text-white`}
-                        />
-                      </span>
-                      Edit
-                    </button>
-                    <div className="border-t border-gray-200" />
-                    <button
-                      onClick={() => handledownloadVideo(outputVideoUrl)}
-                      className="flex items-center gap-3 p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
-                    >
-                      <span>
-                        <Download
-                          className={`size-[18px] text-black dark:text-white`}
-                        />
-                      </span>
-                      Download
-                    </button>
-                    <div className="border-t border-gray-200" />
-                    <button
-                      onClick={deleteVideo}
-                      className="flex items-center gap-3 p-2 w-full text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
-                    >
-                      <span>
-                        <Trash2 className={`size-[18px] ${"text-red-500"}`} />
-                      </span>
-                      Delete
-                    </button>
-                  </div>
-                </div>,
-                document.body
-              )}
+            {isOpen && typeof document !== 'undefined' && createPortal(
+              <div
+                ref={dropdownContentRef}
+                style={{
+                  position: 'absolute',
+                  top: `${dropdownPosition.top}px`,
+                  left: `${dropdownPosition.left}px`,
+                  zIndex: 9999
+                }} 
+                className="w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5"
+              >
+                <div className="p-[10px] flex flex-col gap-[6px]">
+                   <button
+                    onClick={() => hadleEditvideo(projectid)}
+                    className="flex items-center p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
+                  >
+                    <Image
+                      src={editicon}
+                      alt="edit icon"
+                      className="ml-1 mr-2 h-[18px] w-[18px] "
+                    />
+                    Edit
+                  </button> 
+                  <div className="border-t border-gray-200" />  
+                  <button
+                    onClick={() => handledownloadVideo(outputVideoUrl)}
+                    className="flex items-center p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
+                  >
+                    <Image
+                      src={downloadicon}
+                      alt="dot icon"
+                      className="ml-1 mr-2 h-[18px] w-[18px] "
+                    />
+                    Download
+                  </button>
+                  <div className="border-t border-gray-200" />
+                  <button
+                    onClick={deleteVideo}
+                    className="flex items-center p-2 w-full text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
+                  >
+                    <Image
+                      src={deleteicon}
+                      alt="dot icon"
+                      className="ml-1 mr-2 h-[18px] w-[18px]"
+                    />
+                    Delete
+                  </button>
+                </div>
+              </div>,
+              document.body
+            )}
           </div>
         </div>
         <div className="text-gray-600 dark:text-[#9898A8] text-sm text-[12px]">

@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-<url><loc>https://capsai.co/feedback</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/feedback"/></url>
-<url><loc>https://capsai.co/forgot-password</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/forgot-password"/></url>
-<url><loc>https://capsai.co/dashboard</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/dashboard"/></url>
-<url><loc>https://capsai.co/instagram-reels-downloader</loc><lastmod>2026-01-10T14:48:08.394Z</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/instagram-reels-downloader"/></url>
-<url><loc>https://capsai.co/instagram-video-downloader</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/instagram-video-downloader"/></url>
-<url><loc>https://capsai.co/privacy-policy</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/privacy-policy"/></url>
-<url><loc>https://capsai.co/avatar</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/avatar"/></url>
-<url><loc>https://capsai.co</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co"/></url>
-<url><loc>https://capsai.co/sitemap.xml</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/sitemap.xml"/></url>
-<url><loc>https://capsai.co/terms-and-conditions</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/terms-and-conditions"/></url>
-<url><loc>https://capsai.co/dodo/payment</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/dodo/payment"/></url>
-<url><loc>https://capsai.co/verification</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/verification"/></url>
-<url><loc>https://capsai.co/verify-email</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/verify-email"/></url>
-<url><loc>https://capsai.co/update-password</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/update-password"/></url>
-<url><loc>https://capsai.co/workspace/help</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace/help"/></url>
-<url><loc>https://capsai.co/pricing</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/pricing"/></url>
-<url><loc>https://capsai.co/workspace/p</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace/p"/></url>
-<url><loc>https://capsai.co/workspace/dashboard</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace/dashboard"/></url>
-<url><loc>https://capsai.co/auto-subtitle-generator</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/auto-subtitle-generator"/></url>
-<url><loc>https://capsai.co/youtube-short-downloader</loc><lastmod>2026-01-10T14:48:08.394Z</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/youtube-short-downloader"/></url>
-<url><loc>https://capsai.co/blog</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/blog"/></url>
-<url><loc>https://capsai.co/workspace</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace"/></url>
-<url><loc>https://capsai.co/youtube-thumbnail-downloader</loc><lastmod>2026-01-10T14:48:08.394Z</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/youtube-thumbnail-downloader"/></url>
-<url><loc>https://capsai.co/workspace/referEarn</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace/referEarn"/></url>
-<url><loc>https://capsai.co/workspace/pricing</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace/pricing"/></url>
-<url><loc>https://capsai.co/onboarding/pricing</loc><lastmod>2026-01-10T14:48:07.786Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/onboarding/pricing"/></url>
+<url><loc>https://capsai.co/avatar</loc><lastmod>2026-01-12T10:02:49.760Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/avatar"/></url>
+<url><loc>https://capsai.co/sitemap.xml</loc><lastmod>2026-01-12T10:02:49.761Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/sitemap.xml"/></url>
+<url><loc>https://capsai.co/dodo/payment</loc><lastmod>2026-01-12T10:02:49.761Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/dodo/payment"/></url>
+<url><loc>https://capsai.co/auto-subtitle-generator</loc><lastmod>2026-01-12T10:02:49.761Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/auto-subtitle-generator"/></url>
+<url><loc>https://capsai.co/instagram-reels-downloader</loc><lastmod>2026-01-12T10:02:50.260Z</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/instagram-reels-downloader"/></url>
+<url><loc>https://capsai.co/dashboard</loc><lastmod>2026-01-12T10:02:49.761Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/dashboard"/></url>
+<url><loc>https://capsai.co/pricing</loc><lastmod>2026-01-12T10:02:49.761Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/pricing"/></url>
+<url><loc>https://capsai.co/onboarding/pricing</loc><lastmod>2026-01-12T10:02:49.761Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/onboarding/pricing"/></url>
+<url><loc>https://capsai.co</loc><lastmod>2026-01-12T10:02:49.761Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co"/></url>
+<url><loc>https://capsai.co/privacy-policy</loc><lastmod>2026-01-12T10:02:49.761Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/privacy-policy"/></url>
+<url><loc>https://capsai.co/update-password</loc><lastmod>2026-01-12T10:02:49.761Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/update-password"/></url>
+<url><loc>https://capsai.co/verify-email</loc><lastmod>2026-01-12T10:02:49.761Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/verify-email"/></url>
+<url><loc>https://capsai.co/terms-and-conditions</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/terms-and-conditions"/></url>
+<url><loc>https://capsai.co/workspace/p</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace/p"/></url>
+<url><loc>https://capsai.co/workspace</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace"/></url>
+<url><loc>https://capsai.co/workspace/help</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace/help"/></url>
+<url><loc>https://capsai.co/workspace/referEarn</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace/referEarn"/></url>
+<url><loc>https://capsai.co/workspace/dashboard</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace/dashboard"/></url>
+<url><loc>https://capsai.co/workspace/pricing</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/workspace/pricing"/></url>
+<url><loc>https://capsai.co/verification</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/verification"/></url>
+<url><loc>https://capsai.co/forgot-password</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/forgot-password"/></url>
+<url><loc>https://capsai.co/youtube-short-downloader</loc><lastmod>2026-01-12T10:02:50.260Z</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/youtube-short-downloader"/></url>
+<url><loc>https://capsai.co/youtube-thumbnail-downloader</loc><lastmod>2026-01-12T10:02:50.260Z</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/youtube-thumbnail-downloader"/></url>
+<url><loc>https://capsai.co/feedback</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/feedback"/></url>
+<url><loc>https://capsai.co/instagram-video-downloader</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/instagram-video-downloader"/></url>
+<url><loc>https://capsai.co/blog</loc><lastmod>2026-01-12T10:02:49.762Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="https://capsai.co/blog"/></url>
 <url><loc>https://capsai.co/blog/best-ai-tools-to-create-youtube-shorts-from-long-videos</loc><lastmod>2026-01-08T11:11:10.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-generate-ai-assisted-captions-in-multiple-languages</loc><lastmod>2025-07-01T10:44:27.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/best-editing-workflow-from-raw-footage-to-published-youtube-short</loc><lastmod>2025-07-27T18:45:34.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -38,7 +38,7 @@
 <url><loc>https://capsai.co/blog/how-to-create-youtube-shorts-in-hindi-for-maximum-reach</loc><lastmod>2025-07-09T07:29:34.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-use-youtube-shorts-in-your-overall-marketing-funnel</loc><lastmod>2025-07-11T07:24:50.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/best-ai-tools-to-generate-youtube-shorts-captions-in-regional-languages</loc><lastmod>2025-07-11T07:30:25.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://capsai.co/blog/instagram-bio-keywords-2025-boost-your-profile-visibility</loc><lastmod>2025-06-19T18:10:20.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://capsai.co/blog/instagram-bio-keywords-to-boost-profile-visibility</loc><lastmod>2026-01-11T07:06:20.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/3-minute-reels-strategy-to-make-longer-reels-go-viral</loc><lastmod>2026-01-08T11:23:56.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/top-4-ai-caption-apps-for-instagram</loc><lastmod>2026-01-08T07:18:24.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/tiktok-videos-with-captions-vs-without-performance-analysis</loc><lastmod>2026-01-08T06:11:55.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -92,7 +92,7 @@
 <url><loc>https://capsai.co/blog/faceless-channel-ideas-for-indian-and-global-creators</loc><lastmod>2026-01-08T12:44:03.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/top-6-video-transition-apps</loc><lastmod>2026-01-08T07:19:56.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-customize-youtube-shorts-captions-for-branding</loc><lastmod>2025-07-21T13:40:35.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://capsai.co/blog/why-your-instagram-reels-suddenly-lost-views-2025-fix</loc><lastmod>2025-06-30T18:05:01.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://capsai.co/blog/why-your-instagram-reels-lost-views</loc><lastmod>2026-01-11T07:10:56.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/why-use-auto-subtitle-generator-for-youtube</loc><lastmod>2026-01-08T06:07:39.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/10-proven-tricks-to-skyrocket-instagram-reel-engagement</loc><lastmod>2025-06-30T18:07:17.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-build-a-business-with-reels</loc><lastmod>2025-07-27T19:06:46.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -198,7 +198,7 @@
 <url><loc>https://capsai.co/blog/step-by-step-guide-to-instagram-reels-analytics</loc><lastmod>2025-07-27T18:52:31.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-leverage-user-generated-content-for-growth</loc><lastmod>2025-07-02T05:18:15.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/ai-powered-video-dubbing-for-global-content-marketing</loc><lastmod>2026-01-08T06:24:53.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://capsai.co/blog/generate-hindi-subtitles-with-capsai</loc><lastmod>2026-01-08T11:07:31.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://capsai.co/blog/generate-hindi-subtitles</loc><lastmod>2026-01-11T06:27:39.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/top-trending-effects-and-filters-for-instagram-reels</loc><lastmod>2025-07-27T18:57:46.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/the-ultimate-command-line-tool-for-downloading-shorts</loc><lastmod>2025-07-04T18:28:32.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/format-marathi-subtitles-for-mobile-and-social-videos</loc><lastmod>2026-01-10T05:32:05.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -222,7 +222,7 @@
 <url><loc>https://capsai.co/blog/seo-tools-to-discover-short-video-keywords</loc><lastmod>2025-07-27T13:44:03.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/top-10-profitable-instagram-niches-for-creators</loc><lastmod>2025-07-02T05:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/ai-subtitle-generator-pricing-in-india</loc><lastmod>2026-01-10T05:11:55.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://capsai.co/blog/top-ai-tools-to-add-voiceovers-to-instagram-reels</loc><lastmod>2025-06-19T18:29:07.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://capsai.co/blog/ai-tools-for-adding-voiceovers-to-instagram-reels</loc><lastmod>2026-01-11T07:07:15.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/best-practices-for-subtitling-youtube-shorts-in-hindi-and-hinglish</loc><lastmod>2025-07-11T07:25:57.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/ai-vs-manual-subtitle-generator-efficiency</loc><lastmod>2026-01-08T06:08:37.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/top-5-ai-caption-generators-for-youtube-shorts</loc><lastmod>2025-07-09T07:54:34.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -366,7 +366,7 @@
 <url><loc>https://capsai.co/blog/top-mistakes-to-avoid-when-downloading-youtube-shorts-in-2025</loc><lastmod>2025-07-04T18:44:47.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/subtitle-styling-tips-making-captions-more-readable</loc><lastmod>2025-07-01T15:10:29.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/best-capcut-alternatives-video-editing-tools</loc><lastmod>2026-01-08T06:28:44.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://capsai.co/blog/capsai-tutorial-auto-generate-captions-for-reels-and-shorts</loc><lastmod>2025-06-19T18:04:34.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://capsai.co/blog/capsai-auto-captions-for-reels-and-shorts</loc><lastmod>2026-01-11T07:03:01.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/free-ai-auto-caption-generator-for-hindi-english-hinglish</loc><lastmod>2026-01-10T05:49:06.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/video-captioning-tools-why-capsai-is-perfect-for-tiktok-creators</loc><lastmod>2025-07-29T17:24:27.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/best-mobile-editing-apps-for-fast-youtube-shorts-production</loc><lastmod>2025-07-19T18:04:32.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -407,7 +407,7 @@
 <url><loc>https://capsai.co/blog/ai-generated-captions-how-to-ensure-accuracy-on-tiktok</loc><lastmod>2025-07-29T17:23:27.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/passive-income-from-faceless-videos-monetization-strategies</loc><lastmod>2026-01-08T12:42:53.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/top-trending-tiktok-caption-styles-and-how-to-create-them</loc><lastmod>2025-07-27T20:30:25.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://capsai.co/blog/captioning-for-e-commerce-videos-boost-engagement-and-sales</loc><lastmod>2025-06-19T18:31:15.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://capsai.co/blog/captions-for-ecommerce-videos-to-boost-engagement-and-sales</loc><lastmod>2026-01-11T07:07:55.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/add-accurate-kannada-subtitles-to-educational-videos</loc><lastmod>2026-01-10T05:19:53.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/pricing-comparison-free-vs-paid-ai-subtitle-generators</loc><lastmod>2025-05-28T05:44:28.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/top-5-free-ai-voiceover-tools-for-youtube-shorts</loc><lastmod>2025-07-11T07:21:42.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -428,7 +428,7 @@
 <url><loc>https://capsai.co/blog/create-subtitles-for-tamil-and-telugu-videos</loc><lastmod>2026-01-10T05:35:11.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-make-money-with-viral-videos</loc><lastmod>2026-01-08T07:17:05.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/gujarati-ai-subtitle-mistakes-and-how-to-fix-them</loc><lastmod>2026-01-08T06:50:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://capsai.co/blog/top-youtube-seo-tools-and-strategies-for-2025</loc><lastmod>2025-06-19T18:06:40.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://capsai.co/blog/top-youtube-seo-tools-and-strategies</loc><lastmod>2026-01-11T07:04:16.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-fix-common-instagram-reels-upload-errors</loc><lastmod>2025-07-27T18:53:38.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/unlocking-global-audiences-tiktok-captions-for-multilingual-content</loc><lastmod>2025-07-29T17:30:22.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/reels-vs-tiktok-which-platform-to-prioritize-in-2025</loc><lastmod>2025-06-30T18:23:36.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -456,7 +456,7 @@
 <url><loc>https://capsai.co/blog/instagram-new-edits-app-vs-capcut</loc><lastmod>2026-01-08T06:56:31.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/use-chatgpt-and-ai-to-script-viral-shorts</loc><lastmod>2026-01-08T11:15:47.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/ai-for-indian-languages-bridging-the-digital-divide</loc><lastmod>2026-01-08T06:40:39.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://capsai.co/blog/top-ai-caption-generator-tools-for-instagram-reels</loc><lastmod>2025-06-19T17:57:20.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://capsai.co/blog/top-ai-caption-generator-tools-for-instagram-reels</loc><lastmod>2026-01-11T06:46:35.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-use-closed-captions-on-instagram-reels</loc><lastmod>2025-07-27T19:01:02.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/boost-video-seo-in-india-with-ai-generated-subtitles</loc><lastmod>2026-01-08T12:52:07.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-often-to-post-instagram-reels-for-maximum-reach</loc><lastmod>2025-06-30T18:20:46.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -561,7 +561,7 @@
 <url><loc>https://capsai.co/blog/how-to-color-grade-your-shorts-for-cinematic-look</loc><lastmod>2025-07-01T10:18:02.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/top-instagram-video-creators-to-inspire-you</loc><lastmod>2026-01-08T07:14:52.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/viral-youtube-shorts-ideas</loc><lastmod>2026-01-10T10:55:39.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://capsai.co/blog/capsai-the-ai-powered-subtitle-and-caption-generator-review</loc><lastmod>2025-06-19T18:00:16.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://capsai.co/blog/capsai-subtitle-and-caption-generator-review</loc><lastmod>2026-01-11T06:47:14.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-create-reaction-youtube-shorts-no-copyright-issues</loc><lastmod>2025-07-27T14:28:11.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-save-youtube-shorts-legally-what-you-need-to-know</loc><lastmod>2025-07-04T18:20:25.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/top-10-youtube-shorts-editing-apps-and-tools</loc><lastmod>2025-07-09T06:35:23.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -571,7 +571,7 @@
 <url><loc>https://capsai.co/blog/how-to-add-captions-to-youtube-shorts-using-mobile-apps</loc><lastmod>2025-07-11T07:30:57.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/tiktok-ai-tools-roundup-subtitles-captions-and-more</loc><lastmod>2025-07-29T17:25:35.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/instagram-growth-secrets-for-indian-creators</loc><lastmod>2026-01-08T11:29:31.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://capsai.co/blog/top-5-free-apps-for-making-instagram-reels-and-shorts-2025</loc><lastmod>2025-06-19T18:11:37.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://capsai.co/blog/best-free-apps-for-making-instagram-reels-and-shorts</loc><lastmod>2026-01-11T07:05:36.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/add-multilingual-subtitles-to-corporate-videos</loc><lastmod>2026-01-10T05:33:09.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/how-to-gain-your-first-10k-subscribers-with-youtube-shorts</loc><lastmod>2025-07-11T10:31:37.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://capsai.co/blog/create-subtitles-for-regional-language-vlogs</loc><lastmod>2026-01-10T05:37:21.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>

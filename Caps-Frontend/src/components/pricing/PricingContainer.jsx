@@ -6,6 +6,7 @@ import Plan from "./PricingPlan.jsx";
 import PricingPlanTrialBussiness from "./common/pricingPlanTrial";
 import { useAppContext } from '@/context/AppContext';
 import useUserData from "@/hooks/useUserData";
+import { useContext, useEffect, useState } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 
@@ -16,7 +17,7 @@ const PricingContainer = () => {
 
   return (
     <>
-      <div className="flex flex-col items-center justify-between h-screen mt-7 md:mt-0 md:pt-20 gap-7 dark:bg-black bg-[#F7F7F7]">
+      <div className="flex flex-col items-center justify-between h-full mt-7 md:mt-0 md:pt-20 gap-7 dark:bg-black dark:h-">
         {user && (
           <div className="flex md:mt-0 mt-6 items-center border dark:border-0 rounded-lg p-2 text-[#9898A8] dark:text-[#EDEDED] dark:bg-[#1D1C20] max-w-[90vw] mb-5">
             <Image src={require("./fuel.svg")} width={40} height={40} />
@@ -45,7 +46,7 @@ const PricingContainer = () => {
             </span>
           </div>
         )} */}
-        <div className="flex flex-col-reverse md:flex-row justify-center item-center gap-5">
+        <div className="flex flex-col-reverse md:flex-row justify-center item-center gap-5 px-5 md:-mr-[180px]">
           {!user && (
             <PricingPlanTrialBussiness
               plan={planData[0].plan}
@@ -58,7 +59,7 @@ const PricingContainer = () => {
           )}
           <div className="flex gap-2">
             <Plan plandata={planData} />
-            <div className="hidden mt-12 md:block">
+            <div className="hidden mt-10 md:block">
               <Image
                 src={
                   theme === "dark"
@@ -95,7 +96,7 @@ const PricingContainer = () => {
         </div>
       )}
 
-      <div className="flex items-center justify-center h-full gap-5 mt-24 mb-5 text-sm font-light md:mb-0 md:mt-0 md:pt-24 md:pb-11 place-items-end dark:bg-black bg-[#F7F7F7]">
+      <div className="flex items-center justify-center h-full gap-5 mt-24 mb-5 text-sm font-light md:mb-0 md:mt-0 md:pt-24 md:pb-11 place-items-end dark:bg-black">
         <Link href={"/terms-and-conditions"} className="duration-300 ">
           Terms & Conditions
         </Link>
