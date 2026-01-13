@@ -6,13 +6,13 @@ const ThemeContext = createContext(undefined);
 
 export const ThemeProvider = ({ children }) => {
   const getInitialTheme = () => {
-    if (typeof window === 'undefined') return 'dark';
-    return localStorage.getItem('theme') || 'dark'; // default to dark
+    if (typeof window === 'undefined') return 'light';
+    return localStorage.getItem('theme') || 'light'; // default to light instead of auto
   };
 
   const [theme, setTheme] = useState(getInitialTheme);
   // NEW: State to hold the currently active theme (light or dark)
-  const [effectiveTheme, setEffectiveTheme] = useState('dark');
+  const [effectiveTheme, setEffectiveTheme] = useState('light');
 
   useEffect(() => {
     const applyTheme = () => {

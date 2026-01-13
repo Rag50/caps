@@ -7,7 +7,7 @@ import editicon from "../../assets/icon/edit1.png";
 import deleteicon from "../../assets/icon/deleteIcon.png";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-const MagicClips = ({ }) => {
+const MagicClips = ({}) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const [Rename, setRename] = useState(false);
@@ -47,7 +47,7 @@ const MagicClips = ({ }) => {
             </div>
             <div className="p-2 flex flex-col   md:w-32 w-24 items-start bg-white rounded-[10px] pl-5">
               <div className="text-[#808080]">Hook</div>
-              <div className="font-bold text-[20px] text-[#FF1D8A] ">8/10</div>
+              <div className="font-bold text-[20px] text-[#FF1D8A] ">7/10</div>
             </div>
             <div className="p-2 flex flex-col   md:w-32 w-24 items-start bg-white rounded-[10px] pl-5">
               <div className="text-[#808080]">Interest</div>
@@ -83,7 +83,7 @@ const MagicClips = ({ }) => {
               <div className="flex mt-[8px] flex-col">
                 <div className="flex flex-row justify-between items-center">
                   <div className="text-gray-800 dark:text-white text-[14px]">
-                    Elon Musk Sam...
+                    fsfs
                   </div>
                   <div className="relative inline-block text-left">
                     <button

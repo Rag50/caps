@@ -8,17 +8,21 @@ import Button from "./Button";
 import logo from "../../assets/logo.svg";
 import logoDark from "../../assets/logo-dark.svg";
 import { IoMenu } from "../common/Icons";
-import { useAppContext } from "@/context/AppContext";
+import { useAppContext } from '@/context/AppContext';
 import Link from "next/link";
 import arrow from "../../assets/icon/logoutArrow.png";
 import { deleteCookie } from "../../utils/cookieUtil";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import { styled } from "@mui/system";
 import useUserData from "@/hooks/useUserData";
-import { useTheme } from "../../context/ThemeContext";
-import ThemeToggle from "../../components/ui/ThemeToggle";
+import { useTheme } from '../../context/ThemeContext';
+import ThemeToggle from '../../components/ui/ThemeToggle'
 
-import { signOut, getAuth } from "firebase/auth";
+
+import {
+  signOut,
+  getAuth,
+} from "firebase/auth";
 import { signOut as nextAuthSignOut } from "next-auth/react";
 import { app } from "../../utils/firebaseConfig";
 import MobileNavbar from "./MobileNavbar";
@@ -27,23 +31,11 @@ const auth = getAuth(app);
 
 export default function Navbar() {
   const pathname = usePathname();
-  const isEditVideoPage = pathname.includes("edit-video");
-  const projects = pathname.includes("/projects");
-  const pricing = pathname.includes("/pricing");
-  const login = pathname.includes("/login");
-  const youtubeshortdownloader = pathname.includes("/youtube-short-downloader");
-  const youtubethumbnaildownloader = pathname.includes(
-    "/youtube-thumbnail-downloader"
-  );
-  const instagramreelsdownloader = pathname.includes(
-    "/instagram-reels-downloader"
-  );
-  const feedback = pathname.includes("/feedback");
-  const help = pathname.includes("/help");
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
 
   const [isOpen, setIsOpen] = useState(false);
+
 
   const { loggedIn, user } = useAppContext();
   const [open, setOpen] = useState(false);
@@ -107,13 +99,16 @@ export default function Navbar() {
     try {
       // Clear access token cookie
       deleteCookie("accessToken");
-
+      
       // Sign out from both Firebase and NextAuth simultaneously
-      await Promise.all([signOut(auth), nextAuthSignOut({ redirect: false })]);
-
+      await Promise.all([
+        signOut(auth),
+        nextAuthSignOut({ redirect: false })
+      ]);
+      
       // Clear any session storage
       sessionStorage.removeItem("redirected");
-
+      
       // Force redirect to home page
     } catch (error) {
       console.error("Logout error:", error);
@@ -128,14 +123,12 @@ export default function Navbar() {
     setOpen(!open);
     setAnchor(event.currentTarget);
   };
-
+  
   const id = open ? "simple-popup" : undefined;
 
   return (
     <div
-      className={`w-full bg-white dark:bg-black ${
-        isEditVideoPage | projects ? "sm:hidden" : "block"
-      }`}
+      className={`w-full bg-white dark:bg-black`}
     >
       <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
         <>
@@ -148,65 +141,50 @@ export default function Navbar() {
             />
           </Link>
           <div className="hidden md:flex md:gap-10 md:items-center">
-            <Link
-              href="/pricing"
-              className="dark:font-black dark:text-[#B3B3B3]"
-            >
+            <Link href="/pricing" className="dark:font-black dark:text-[#B3B3B3]">
               Pricing
-            </Link>{" "}
-            <div className="inline-block relative text-left">
-              <Link
-                href="/blog"
-                className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
-              >
-                Blogs
-              </Link>
-              <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="pl-7 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
-              >
-                Free Tools ▾
-              </button>
+            </Link>
+            {" "}
+                <div className="inline-block relative text-left">
+                  <Link href="/blog" className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]">Blogs</Link>
+                  <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="pl-7 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
+                  >
+                    Free Tools  ▾
+                  </button>
 
-              {isOpen && (
-                <div className="absolute -left-12 top-9 z-10 mt-2 w-60 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
-                  <div className="">
-                    <button
-                      onClick={() => handleSelect("/youtube-short-downloader")}
-                      className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                    >
-                      YouTube Shorts Downloader
-                    </button>
-                    <button
-                      onClick={() =>
-                        handleSelect("/youtube-thumbnail-downloader")
-                      }
-                      className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                    >
-                      YouTube Thumbnail Downloader
-                    </button>
-                    <button
-                      onClick={() =>
-                        handleSelect("/instagram-reels-downloader")
-                      }
-                      className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                    >
-                      Instagram Reels Downloader
-                    </button>
-                    {/* Add more tools here as needed */}
-                  </div>
+                  {isOpen && (
+                    <div className="absolute -left-12 top-9 z-10 mt-2 w-60 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
+                      <div className="">
+                        <button
+                          onClick={() => handleSelect('/youtube-short-downloader')}
+                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          YouTube Shorts Downloader
+                        </button>
+                        <button
+                          onClick={() => handleSelect('/youtube-thumbnail-downloader')}
+                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          YouTube Thumbnail Downloader
+                        </button>
+                        <button
+                          onClick={() => handleSelect('/instagram-reels-downloader')}
+                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          Instagram Reels Downloader
+                        </button>
+                        {/* Add more tools here as needed */}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
             {loggedIn ? (
               <>
                 <div className="flex gap-5 justify-center items-center">
                   <div
-                    className={`flex items-center gap-2 border p-2 ${
-                      isHomePage
-                        ? "text-white bg-black"
-                        : "bg-white border-stone-300"
-                    } border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
+                    className= {`flex items-center gap-2 border p-2 ${isHomePage ? "text-white bg-black" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
                     onClick={() => router.push("/workspace/projects")}
                   >
                     <div className="flex items-center">
@@ -226,9 +204,7 @@ export default function Navbar() {
                         </div>
                       )}
                       {isHomePage ? (
-                        <div className="text-[16px] text-white font-bold">
-                          Go to Workspace
-                        </div>
+                        <div className="text-[16px] text-white font-bold">Go to Workspace</div>
                       ) : (
                         userData && (
                           <div
@@ -252,9 +228,8 @@ export default function Navbar() {
                     )}
                   </div>
                 </div>
-                {/* The base pop div is commented out for now because on mobile 2 side bar render if user click on hamburger */}
                 <BasePopup id={id} open={open} anchor={anchor}>
-                  {/* <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
+                  <div className="flex flex-col items-center shadow-md rounded bg-white dark:bg-[#29292B] px-3 pb-3 w-48">
                     <div className="border-b border-b-[#F4F4F4] py-1">
                       <div>
                         <span className="mr-2 font-semibold text-stone-800 dark:text-stone-100">
@@ -324,10 +299,11 @@ export default function Navbar() {
                       <p>Logout</p>
                       <Image src={arrow} alt="logout" />
                     </Link>
-                  </div> */}
+                  </div>
                 </BasePopup>
                 {/* <ThemeToggle/> */}
               </>
+              
             ) : (
               <>
                 <div className="flex gap-5 justify-center items-center">
@@ -342,27 +318,17 @@ export default function Navbar() {
                   >
                     {" "}
                   </Button>
-
+                  
                   {/* <ThemeToggle/> */}
+
                 </div>
               </>
             )}
-            <ThemeToggle />
+            <ThemeToggle/>
           </div>
         </>
         <div
-          className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden  w-full px-5 py-[11px] ${
-            isHomePage |
-            pricing |
-            login |
-            youtubeshortdownloader |
-            youtubethumbnaildownloader |
-            instagramreelsdownloader |
-            feedback |
-            help
-              ? "bg-white dark:bg-black border-b border-gray-300"
-              : "bg-gradient-to-b from-black to-transparent"
-          }`}
+          className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden bg-white dark:bg-[#121214] border-b dark:border-[#48484C] border-[#d5d5d5] w-full px-5 py-[10px]`}
         >
           {open && (
             <div
@@ -381,7 +347,7 @@ export default function Navbar() {
               </Link>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-2 text-2xl rounded-full bg-[#FFFFFF33]/20"
+                className="p-2 text-2xl rounded-full border border-slate-400"
               >
                 <IoMenu />
               </button>
@@ -390,10 +356,34 @@ export default function Navbar() {
             <>
               <button
                 onClick={() => setOpen((prev) => !prev)}
-                className="p-1.5 text-2xl rounded-full bg-[#00000066]/40 z-50 mt-2 text-white"
+                className="p-2 text-2xl rounded-full border border-slate-400"
               >
                 <IoMenu />
               </button>
+
+              <div className="flex gap-3">
+                <Link
+                  href="/upload-video"
+                  className=" py-2 px-4 rounded-[8px] text-stone-700 dark:text-white bg-white dark:bg-[#1D1C20] border border-stone-300 font-medium"
+                >
+                  Upload new
+                </Link>
+                <div
+                  className="flex gap-2 py-2 px-4 rounded-[8px] text-white bg-[#1D1C20]  font-medium"
+                  //onClick={handleexport}
+                >
+                  <Image
+                    width={18}
+                    height={18}
+                    src={
+                      "https://cdn.capsai.co/icons/exporticon.png"
+                    }
+                    alt="Image"
+                    className="w-[18px] h-[18px] mt-1"
+                  />{" "}
+                  Export
+                </div>
+              </div>
             </>
           ) : (
             <>
