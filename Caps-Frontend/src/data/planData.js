@@ -99,7 +99,8 @@ const planData = [
   },
   {
     plan: "Pay As You Go",
-    price: 49, usdprize: 3.99,
+    price: 49,
+    usdprize: 3.99,
     delay: 120,
     validity: 30,
     features: [
@@ -133,7 +134,8 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
-      },{
+      },
+      {
         feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
@@ -167,12 +169,17 @@ const planData = [
         type: "Available",
       },
       {
-        feature: "AI auto Subtitle Generation",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Add Emojis",
+        feature: "Add Ai emojis",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "Access to premium fonts",
         typeImage: available,
         type: "Available",
       },
@@ -180,7 +187,8 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
-      },{
+      },
+      {
         feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
@@ -188,12 +196,12 @@ const planData = [
     ],
     isMonthly: true,
     isCreator: true,
-    Creator: "Focuse"
+    Creator: "Focuse",
   },
   {
     plan: "Pay As You Go",
     price: 149,
-      usdprize: 7.99,
+    usdprize: 7.99,
     delay: 120,
     validity: 45,
     features: [
@@ -227,7 +235,8 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
-      },{
+      },
+      {
         feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
@@ -240,7 +249,7 @@ const planData = [
   {
     plan: "Pay As You Go",
     price: 199,
-      usdprize: 9.99,
+    usdprize: 9.99,
     delay: 120,
     validity: 45,
     features: [
@@ -274,7 +283,8 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
-      },{
+      },
+      {
         feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
@@ -287,7 +297,7 @@ const planData = [
   {
     plan: "Pay As You Go",
     price: 299,
-      usdprize: 11.99,
+    usdprize: 11.99,
     delay: 120,
     validity: 60,
     features: [
@@ -321,7 +331,8 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
-      },{
+      },
+      {
         feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
@@ -334,7 +345,7 @@ const planData = [
   {
     plan: "Pay As You Go",
     price: 499,
-      usdprize: 14.99,
+    usdprize: 14.99,
     delay: 120,
     validity: 90,
     features: [
@@ -368,7 +379,8 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
-      },{
+      },
+      {
         feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
@@ -381,7 +393,7 @@ const planData = [
   {
     plan: "Pay As You Go",
     price: 999,
-      usdprize: 17.99,
+    usdprize: 17.99,
     delay: 120,
     validity: 120,
     features: [
@@ -415,7 +427,8 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
-      },{
+      },
+      {
         feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
@@ -428,7 +441,7 @@ const planData = [
   {
     plan: "Pay As You Go",
     price: 1299,
-      usdprize:20.00,
+    usdprize: 20.0,
 
     delay: 120,
     validity: 120,
@@ -463,7 +476,8 @@ const planData = [
         feature: "1080p / 4K Import & Export",
         typeImage: available,
         type: "Available",
-      },{
+      },
+      {
         feature: "Unlimited video import size",
         typeImage: available,
         type: "Available",
