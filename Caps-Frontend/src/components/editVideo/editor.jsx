@@ -3,14 +3,10 @@ import Link from "next/link";
 import React, { useContext, useEffect, useState, useRef } from "react";
 import ReactDOM from "react-dom";
 import videoIcon from "../../assets/video/video-icon.png";
-import googleIcon from "../../assets/auth/googleIcon.svg";
 import Image from "next/image";
-import LoginFooter from "../auth/LoginFooter";
-import { Close, RawOnSharp } from "@mui/icons-material";
 import foldericon from "../../assets/icon/folderImage.png";
 import SimpleTimeline from "./SimpleTimeline";
 import iIcon from "../../assets/icon/iIcon.png";
-import { FaClosedCaptioning, FaPlay, FaPause } from "react-icons/fa";
 import { useTheme } from "../../context/ThemeContext";
 import RemotionPreview from "./RemotionPreview";
 import BottomSheet from "./common/BottomSheet";
@@ -21,20 +17,17 @@ import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
 import planData from "../../data/planData";
 import Plan from "../pricing/PricingPlan";
 import useUserData from "@/hooks/useUserData";
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from "@/context/AppContext";
 import { useRouter } from "next/navigation";
 import useAppStore from "@/store";
 import { SketchPicker } from "react-color";
 import { STYLE_PRESETS } from "../../remotion/stylePresets";
 import freeuserPopupImg from "../../assets/Isolation_Mode.png";
-import Lottie from "lottie-react";
-import animationData from "../../assets/exportanimation.json";
 import AIEmojiLoader from "./AIEmojiLoader";
 import toast from "react-hot-toast";
 import CustomToast from "./common/toast";
-import SuccessToast from "./common/donetoast";
 import { IoClose } from "react-icons/io5";
-import { Palette } from "lucide-react";
+import { Download, Palette } from "lucide-react";
 import { app } from "../../utils/firebaseConfig";
 import {
   getAdditionalUserInfo,
@@ -44,17 +37,15 @@ import {
 } from "firebase/auth";
 import { getFirestore, doc, setDoc, updateDoc } from "firebase/firestore";
 import { useVideoState } from "../../hooks/useVideoState";
-import { uploadProjectThumbnail } from "../../utils/projectThumbnail";
-
-import Slider from "@mui/material/Slider";
 import { secondsToPixels } from "../../utils/time";
 
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
-import ThumbSlide from './ThumbSlide'
 import srtParser2 from "srt-parser-2";
-import VideoStyleComponent from "./videoStyle";
+import { getFonts } from "./videoStyle";
+import MobileStyleSelector from "./MobileStyleSelector";
 import StyleSliders from "./StyleSliders";
+import VideoCaptionComponents from "./VideoCaptionComponents";
 import Timeline from "./timeline";
 import { FrameProvider } from "./FrameContext";
 import { useResolvedStyles } from "../../hooks/useResolvedStyles";
@@ -78,25 +69,24 @@ const parseSrtTimeToSeconds = (time) => {
   }
 };
 
-
 const downloadVideo = async (signedUrl) => {
   try {
     // Use axios instead of fetch to handle the download
     const response = await axios({
       url: signedUrl,
-      method: 'GET',
-      responseType: 'blob',
-      withCredentials: false // Disable sending credentials to avoid CORS preflight
+      method: "GET",
+      responseType: "blob",
+      withCredentials: false, // Disable sending credentials to avoid CORS preflight
     });
 
     // Create blob from response
-    const blob = new Blob([response.data], { type: 'video/mp4' });
+    const blob = new Blob([response.data], { type: "video/mp4" });
 
     // Create download link
     const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = url;
-    link.setAttribute('download', `capsAI-video-${Date.now()}.mp4`);
+    link.setAttribute("download", `capsAI-video-${Date.now()}.mp4`);
 
     // Append to document, click, and cleanup
     document.body.appendChild(link);
@@ -104,10 +94,10 @@ const downloadVideo = async (signedUrl) => {
     link.parentNode.removeChild(link);
     window.URL.revokeObjectURL(url);
 
-    toast.success('Video download started!');
+    toast.success("Video download started!");
   } catch (error) {
-    console.error('Error downloading video:', error);
-    toast.error('Failed to download video. Please try again.');
+    console.error("Error downloading video:", error);
+    toast.error("Failed to download video. Please try again.");
   }
 };
 
@@ -116,11 +106,19 @@ const normalizeCaptionsArray = (arr) => {
   if (!Array.isArray(arr)) return [];
   return arr.map((item, idx) => {
     // srt-parser-2 typically returns { id, startTime, endTime, text }
-    const startTime = item.startTime ?? item.start ?? item.timeStart ?? item.start_time ?? "";
-    const endTime = item.endTime ?? item.end ?? item.timeEnd ?? item.end_time ?? "";
-    const text = (item.text ?? item.value ?? item.caption ?? item.content ?? "").toString().trim();
-    const startSeconds = typeof item.start === 'number' ? item.start : parseSrtTimeToSeconds(startTime);
-    const endSeconds = typeof item.end === 'number' ? item.end : parseSrtTimeToSeconds(endTime);
+    const startTime =
+      item.startTime ?? item.start ?? item.timeStart ?? item.start_time ?? "";
+    const endTime =
+      item.endTime ?? item.end ?? item.timeEnd ?? item.end_time ?? "";
+    const text = (item.text ?? item.value ?? item.caption ?? item.content ?? "")
+      .toString()
+      .trim();
+    const startSeconds =
+      typeof item.start === "number"
+        ? item.start
+        : parseSrtTimeToSeconds(startTime);
+    const endSeconds =
+      typeof item.end === "number" ? item.end : parseSrtTimeToSeconds(endTime);
     return {
       // keep original properties for debugging if needed
       ...item,
@@ -133,6 +131,118 @@ const normalizeCaptionsArray = (arr) => {
       endSeconds: isNaN(endSeconds) ? 0 : endSeconds,
     };
   });
+};
+
+// Function to generate confirm pop up for emoji
+
+const AIeditorPopUp = ({
+  position,
+  onClose,
+  AIEmojiHadler,
+  Aiemoji,
+  toggleEmojis,
+  hasEmojis,
+}) => {
+  const { theme } = useTheme();
+  // Using imported hook from editor.jsx imports is safe
+  const isMobile = useIsMobile();
+
+  const popupStyle = {
+    position: "fixed",
+    bottom: isMobile ? "55px" : "auto",
+    top: isMobile ? "auto" : `${position.top}px`,
+    right: "4%",
+    zIndex: 9999,
+    backgroundColor: "#272629",
+    boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
+    padding: "12px",
+    borderRadius: "10px",
+    width: "auto",
+    minWidth: "310px",
+  };
+
+  const options = [
+    {
+      key: "emoji",
+      title: hasEmojis ? "Remove Auto Emojis" : "Add Auto Emojis",
+      description: hasEmojis ? "Remove emojis from text" : "Add playful emojis",
+      iconSrc: "https://cdn.capsai.co/emoji.png",
+      comingSoon: false,
+    },
+  ];
+
+  return ReactDOM.createPortal(
+    <div style={popupStyle}>
+      <div className="flex flex-col gap-3 bg-[#272629]">
+        {options.map((item) => {
+          const isEmoji = item.key === "emoji";
+          const disabled = item.comingSoon || (isEmoji && Aiemoji);
+          const ctaLabel = item.comingSoon
+            ? "Coming soon"
+            : Aiemoji && isEmoji
+              ? "Loading..."
+              : hasEmojis
+                ? "Remove"
+                : "Apply";
+
+          return (
+            <div
+              key={item.key}
+              className="flex items-center justify-between gap-2"
+            >
+              <div className="flex items-center gap-2">
+                <Image
+                  src={item.iconSrc}
+                  className="w-[38px] h-[38px]"
+                  width={36}
+                  height={30}
+                  alt="Union Icon"
+                />
+                <div className="flex flex-col">
+                  <div className="font-bold text-[15px] text-white">
+                    {item.title}
+                  </div>
+                  <div className="font-normal text-[14px] overflow-hidden text-[#6C6C6D]">
+                    {item.description}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                disabled={disabled}
+                className={`p-1 text-[16px] border border-black text-blue-500 rounded-md font-semibold text-center items-center justify-center w-[80px] h-[40px]
+                  ${item.comingSoon
+                    ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
+                    : hasEmojis
+                      ? "text-red-500 border-[#FB4027] bg-white"
+                      : "bg-[#ffffff] text-black border-[#F0F0F0] dark:border-none hover:bg-[#F5F5F5]"
+                  }
+                  ${Aiemoji && isEmoji ? "opacity-70 cursor-default" : ""}
+                `}
+                onClick={
+                  item.comingSoon
+                    ? undefined
+                    : () => {
+                      if (!Aiemoji) {
+                        if (hasEmojis && toggleEmojis) {
+                          toggleEmojis();
+                        } else if (AIEmojiHadler) {
+                          AIEmojiHadler();
+                        }
+                        onClose && onClose();
+                      }
+                    }
+                }
+              >
+                {ctaLabel}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </div>,
+    document.body
+  );
 };
 
 const Editor = ({
@@ -150,7 +260,7 @@ const Editor = ({
   //   transcriptions,
   //   inputVideo,
   //   srt,
-  //   raw,  // captions come over here . 
+  //   raw,  // captions come over here .
   //   keyS3,
   //   isOneword,
   //   videourl,
@@ -195,7 +305,18 @@ const Editor = ({
 
   // Using style presets from remotion/stylePresets.tsx
   const stylePresetNames = [
-    'buzz', 'ice', 'shine','beast', 'glow','blast', 'frost', 'dhurandar' ,'good', 'drag', 'across',   'cyber'
+    "shine",
+    "drag",
+    "beast",
+    "frost",
+    "cyber",
+    "blast",
+    "across",
+    "good",
+    "glow",
+    "ice",
+    "dhurandar",
+    "buzz",
   ];
 
   const captionColors = useAppStore((state) => state.captionColors);
@@ -218,7 +339,8 @@ const Editor = ({
     lineHeight: "normal",
     letterSpacing: "0.72px",
     textTransform: "none",
-    textShadow: "2px 2px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60), 0px 4px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.40), 2px 2px 40px rgba(0,0,0,0.60), -2px -2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60)",
+    textShadow:
+      "2px 2px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60), 0px 4px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.40), 2px 2px 40px rgba(0,0,0,0.60), -2px -2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60)",
     strokeColor: "#000000",
     strokeWidth: 0,
   });
@@ -239,10 +361,54 @@ const Editor = ({
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
   const [isexportDropdownOpen, setisexportDropdownOpen] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  // Add state for AI Editor Picker
+  const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
+  const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
+
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
   const pixelsPerSecond = 60;
+
+  // Mobile state
+  const [activeMobileTab, setActiveMobileTab] = useState(null); // 'captions', 'style', 'layout', 'emoji'
+
+  const handleMobileTabClick = (tab) => {
+    if (tab === "emoji") {
+      // Show popup
+      setPickerPosition({
+        top: "auto",
+        left: "50%",
+      });
+      setShowAIeditorPicker(!showAIeditorPicker); // Toggle logic
+      setActiveMobileTab(null); // No panel for emoji, just action
+    } else {
+      if (activeMobileTab === tab) {
+        setActiveMobileTab(null); // Close if clicking same
+      } else {
+        setActiveMobileTab(tab);
+      }
+    }
+  };
+
+  // UseEffect for disable scroll on mobile devices
+  useEffect(() => {
+    if (isMobile) {
+      // Disable page scroll on mobile
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      // Restore scroll on desktop
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    }
+
+    return () => {
+      // Cleanup when component unmounts
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    };
+  }, [isMobile]);
 
   const handleFontClick = (index) => {
     // console.log("Font selected:", index);
@@ -260,6 +426,7 @@ const Editor = ({
 
     // Store index for UI tracking
     setStyletempno(index + 1);
+    setSelectedFont(index);
     setSelectedStyle({
       ...style,
       primaryColor: effectiveColor,
@@ -275,7 +442,7 @@ const Editor = ({
       setSelectedStyle({
         ...selectedStyle,
         primaryColor: color, // Update primaryColor as expected by SubtitleRenderer
-        color: color // Update color as well just in case
+        color: color, // Update color as well just in case
       });
     }
   };
@@ -350,7 +517,6 @@ const Editor = ({
   }, [currentTime, duration]);
 
   useEffect(() => {
-
     // console.log("Fetch Subtitles called .");
 
     const fetchSubtitles = async () => {
@@ -360,20 +526,21 @@ const Editor = ({
       }
 
       try {
-
         let data;
-
 
         // Use our Next.js API proxy to avoid CORS issues
         try {
           const token = await auth.currentUser?.getIdToken?.();
           if (!token) {
-            console.log("Auth token not available; proceeding without Authorization header");
+            console.log(
+              "Auth token not available; proceeding without Authorization header"
+            );
           } else {
             console.log("Auth token acquired; attaching Authorization header");
           }
           const response = await axios.get(
-            `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-srt?srt_url=${encodeURIComponent(srt)}`,
+            `${process.env.NEXT_PUBLIC_API_BASE_URL
+            }/api/download-srt?srt_url=${encodeURIComponent(srt)}`,
             {
               headers: token ? { Authorization: `Bearer ${token}` } : {},
             }
@@ -384,7 +551,6 @@ const Editor = ({
           console.error("API proxy fetch failed:", proxyError);
           throw new Error("Failed to fetch SRT file due to CORS restrictions");
         }
-
 
         const parser = new srtParser2();
         const parsedSubtitles = parser.fromSrt(data);
@@ -406,8 +572,6 @@ const Editor = ({
 
     fetchSubtitles();
   }, []);
-
-
 
   // New function to handle direct export with save
   const handleDirectExport = async () => {
@@ -476,17 +640,29 @@ const Editor = ({
         const captionsToSend = captions.map((caption, idx) => {
           const id = caption.id ?? idx + 1;
           const start = Number(
-            caption.start ?? caption.startSeconds ?? caption.startTime ?? caption.timeStart
+            caption.start ??
+            caption.startSeconds ??
+            caption.startTime ??
+            caption.timeStart
           );
           const end = Number(
-            caption.end ?? caption.endSeconds ?? caption.endTime ?? caption.timeEnd
+            caption.end ??
+            caption.endSeconds ??
+            caption.endTime ??
+            caption.timeEnd
           );
 
           // If start/end are not numeric (e.g., are SRT strings), parse them
-          const parsedStart = isFinite(start) ? start : parseSrtTimeToSeconds(caption.startTime ?? caption.timeStart);
-          const parsedEnd = isFinite(end) ? end : parseSrtTimeToSeconds(caption.endTime ?? caption.timeEnd);
+          const parsedStart = isFinite(start)
+            ? start
+            : parseSrtTimeToSeconds(caption.startTime ?? caption.timeStart);
+          const parsedEnd = isFinite(end)
+            ? end
+            : parseSrtTimeToSeconds(caption.endTime ?? caption.timeEnd);
 
-          const text = (caption.text ?? caption.value ?? caption.content ?? "").toString().trim();
+          const text = (caption.text ?? caption.value ?? caption.content ?? "")
+            .toString()
+            .trim();
 
           // Normalize words array if present. Backend expects objects with word/start/end/probability
           let words = [];
@@ -495,7 +671,10 @@ const Editor = ({
               word: (w.word ?? w.text ?? "").toString(),
               start: Number(w.start ?? w.startSeconds ?? 0),
               end: Number(w.end ?? w.endSeconds ?? 0),
-              probability: typeof w.probability === 'number' ? w.probability : (w.confidence ?? 1),
+              probability:
+                typeof w.probability === "number"
+                  ? w.probability
+                  : w.confidence ?? 1,
             }));
           }
 
@@ -511,9 +690,8 @@ const Editor = ({
         const token = await auth.currentUser?.getIdToken?.();
         const formData = new FormData();
         // in the gcs path only pass the file name not the completevideourl
-        const urlWithoutParams = videourl.split("?")[0]; 
+        const urlWithoutParams = videourl.split("?")[0];
         const filename = urlWithoutParams.split("/").pop();
-
 
         formData.append("gcsPath", filename);
 
@@ -523,24 +701,26 @@ const Editor = ({
         // Map numeric style index (styletempno) to backend preset names
         // stylePresetNames array: ['buzz','ice','shine', 'glow', 'buzzy', 'drag', 'across', 'blast', 'frost', 'good', 'cyber', 'beast', 'dhurandar']
         const presetNameMap = {
-          1: "buzz",      // index 0
-          2: "ice",       // index 1
-          3: "shine",     // index 2
-          4: "beast",      // index 3
-          5: "glow",     // index 4
-          6: "blast",      // index 5
-          7: "frost",    // index 6
-          8: "dhurandar",     // index 7
-          9: "good",     // index 8
-          10: "drag",     // index 9
-          11: "across",    // index 10
-          12: "cyber",    // index 11
+          1: "buzz", // index 0
+          2: "ice", // index 1
+          3: "shine", // index 2
+          4: "beast", // index 3
+          5: "glow", // index 4
+          6: "blast", // index 5
+          7: "frost", // index 6
+          8: "dhurandar", // index 7
+          9: "good", // index 8
+          10: "drag", // index 9
+          11: "across", // index 10
+          12: "cyber", // index 11
           // 13: "dhurandar" // index 12
         };
 
         // styletempno is stored as a 1-based tempNo (set in handleFontClick)
-        const selectedTempNo = typeof styletempno === "number" ? styletempno : null;
-        const presetName = (selectedTempNo && presetNameMap[selectedTempNo]) || "minimal-white";
+        const selectedTempNo =
+          typeof styletempno === "number" ? styletempno : null;
+        const presetName =
+          (selectedTempNo && presetNameMap[selectedTempNo]) || "minimal-white";
 
         // Calculate fontSize scaling factor based on preview vs backend render dimensions
         // Backend (Remotion) renders at fixed dimensions:
@@ -571,18 +751,18 @@ const Editor = ({
         // Top: 0-25%, Center: 25-75%, Bottom: 75-100%
         let verticalPosition;
         if (yPosition <= 25) {
-          verticalPosition = 'top';
+          verticalPosition = "top";
         } else if (yPosition >= 75) {
-          verticalPosition = 'bottom';
+          verticalPosition = "bottom";
         } else {
-          verticalPosition = 'center';
+          verticalPosition = "center";
         }
-        // convert the y-position to intergers only . 
+        // convert the y-position to intergers only .
         const integerYPosition = Math.round(yPosition);
 
         const styleOverrides = {
           // Core Layout & Colors
-          position: integerYPosition + '%', // Exact percentage for fine-tuned placement
+          position: integerYPosition + "%", // Exact percentage for fine-tuned placement
           primaryColor: selectedfontcolor,
           backgroundColor: selectedStyle?.backgroundColor,
 
@@ -599,20 +779,20 @@ const Editor = ({
           textShadow: selectedStyle?.textShadow,
         };
 
-        // console.log("Style payload:"  , { 
+        // console.log("Style payload:"  , {
         //   stylePreset: presetName,
-        //   yPosition, 
+        //   yPosition,
         //   position: styleOverrides.position,
         //   frontendFontSize: Fontsize,
         //   scaledFontSize: scaledFontSize,
         //   scaleFactor: fontSizeScaleFactor,
         //   videoResolution,
         //   backendRenderWidth,
-        //   styleOverrides 
+        //   styleOverrides
         // });
 
         // Remove undefined values to keep payload clean
-        Object.keys(styleOverrides).forEach(key => {
+        Object.keys(styleOverrides).forEach((key) => {
           if (styleOverrides[key] === undefined) {
             delete styleOverrides[key];
           }
@@ -620,8 +800,8 @@ const Editor = ({
 
         formData.append("stylePreset", presetName);
         formData.append("projectId", projectId);
-        // usertype free or paid . 
-        // get usertype form the firebase and then pass free or paid here . 
+        // usertype free or paid .
+        // get usertype form the firebase and then pass free or paid here .
         const userType = userdata?.usertype;
 
         if (userType === "premium") {
@@ -636,28 +816,34 @@ const Editor = ({
         formData.append("style", JSON.stringify(resolvedStyles));
 
         // Start the API call without awaiting - fire and forget
-        axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
-          formData,
-          {
-            headers: {
-              Authorization: token ? `Bearer ${token}` : "",
-              "Content-Type": "multipart/form-data",
-            },
-          }
-        ).then((response) => {
-          console.log("Video processing started successfully");
-          // You can add additional success handling here if needed
-        }).catch((error) => {
-          console.error("Error starting video processing:", error);
-          toast.error("Failed to start video processing");
-        });
+        axios
+          .post(
+            `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
+            formData,
+            {
+              headers: {
+                Authorization: token ? `Bearer ${token}` : "",
+                "Content-Type": "multipart/form-data",
+              },
+            }
+          )
+          .then((response) => {
+            console.log("Video processing started successfully");
+            // You can add additional success handling here if needed
+          })
+          .catch((error) => {
+            console.error("Error starting video processing:", error);
+            toast.error("Failed to start video processing");
+          });
 
         // Dismiss loading toast and navigate immediately
         toast.dismiss(loadingToastId);
-        toast.success("Video is being processed! You'll be notified when it's ready.", {
-          duration: 5000,
-        });
+        toast.success(
+          "Video is being processed! You'll be notified when it's ready.",
+          {
+            duration: 5000,
+          }
+        );
 
         // Set the rendering project ID in context for auto-download
         setRenderingProjectId(projectId);
@@ -731,8 +917,6 @@ const Editor = ({
     }
   }, [currentTime, captionSounds, lastPlayedTimestamp]);
 
-
-
   // const hadleUploadNewClick = async (event) => toast("Here is your toast.");
 
   useEffect(() => {
@@ -768,14 +952,17 @@ const Editor = ({
       // console.log("Formatted GCS URL:", gcsUrl);
       const token = await auth.currentUser?.getIdToken?.();
 
-      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`, {
-        params: {
-          video_url: gcsUrl,
-          filename: `caps-video-${Date.now()}.mp4`
-        },
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-        responseType: 'blob'
-      });
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`,
+        {
+          params: {
+            video_url: gcsUrl,
+            filename: `caps-video-${Date.now()}.mp4`,
+          },
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+          responseType: "blob",
+        }
+      );
 
       const blob = new Blob([response.data], { type: "video/mp4" });
       const downloadUrl = window.URL.createObjectURL(blob);
@@ -795,24 +982,11 @@ const Editor = ({
       }, 1000);
 
       // console.log("Video download successful");
-
     } catch (error) {
       console.error("Download failed:", error);
-      alert("Download failed. Please try again or contact support if the issue persists.");
-    }
-  };
-
-  const sendCreditsRefuleemail = async (userName, email) => {
-    try {
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/creds-refuel`,
-        {
-          email,
-          userName,
-        }
+      alert(
+        "Download failed. Please try again or contact support if the issue persists."
       );
-    } catch (error) {
-      console.error("There was an error sending the email!", error);
     }
   };
 
@@ -837,9 +1011,6 @@ const Editor = ({
     };
   }, []);
 
-
-
-
   const handleEdit = (index, newValue, type) => {
     // console.log("index, newValue",index, newValue)
     const updatedCaptions = captions.map((caption, i) => {
@@ -849,7 +1020,7 @@ const Editor = ({
           return {
             ...caption,
             text: newValue,
-            value: newValue
+            value: newValue,
           };
         }
         // Add logic for handling timeStart and timeEnd if needed
@@ -859,30 +1030,7 @@ const Editor = ({
     // console.log("updatedCaptions", updatedCaptions);
     setCaptions(updatedCaptions);
   };
-  const handleGoogleSignIn = async () => {
-    const provider = new GoogleAuthProvider();
-    try {
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-      const additionalUserInfo = getAdditionalUserInfo(result);
 
-      if (additionalUserInfo.isNewUser) {
-        const userDoc = await setDoc(doc(db, "users", user.uid), {
-          name: user.displayName,
-          email: user.email,
-          username: user.email.split("@")[0],
-          image: user.photoURL,
-          usertype: "free",
-          videomins: 3,
-        });
-        sendWelcomeEmail(user.displayName, user.email);
-      }
-      // After successful login, proceed with export
-      await handleExportWithSave();
-    } catch (error) {
-      console.error("Error signing up with Google: ", error);
-    }
-  };
   useEffect(() => {
     if (userData) {
       if (userData.usertype === "premium") {
@@ -972,12 +1120,14 @@ const Editor = ({
     setCurrentTime(newtime);
   };
 
-
   const [isLoading, setIsLoading] = useState(true);
   const [Aiemoji, setAiemoji] = useState(false);
+  const [emojiStatus, setEmojiStatus] = useState("idle"); // 'idle', 'generating', 'success', 'error'
+
   const AIEmojiHadler = async () => {
     try {
       setAiemoji(true);
+      setEmojiStatus("generating");
 
       // Always save current captions before applying emojis
       // This ensures we can properly toggle even after multiple applications
@@ -1000,10 +1150,16 @@ const Editor = ({
       const updatedtranscriptions = response.data?.transcriptions || [];
       setCaptions(updatedtranscriptions);
       setHasEmojis(true); // Mark that emojis are now applied
-      toast.success("AI Emojis added successfully!");
+      // toast.success("AI Emojis added successfully!");
+      setEmojiStatus("success");
+      setTimeout(() => {
+        setEmojiStatus("idle");
+      }, 3000);
     } catch (err) {
       console.error("AI Emoji sync failed:", err);
       toast.error("Failed to apply AI Emojis. Please try again.");
+      setEmojiStatus("error");
+      setTimeout(() => setEmojiStatus("idle"), 3000);
     } finally {
       setAiemoji(false);
     }
@@ -1019,7 +1175,7 @@ const Editor = ({
       setRawCaptions(temp); // Store emoji version in rawCaptions
       setHasEmojis(false);
       setCurrentCaption(0); // Reset current caption to trigger update
-      setCaptionVersion(prev => prev + 1); // Force re-render
+      setCaptionVersion((prev) => prev + 1); // Force re-render
       toast.success("Emojis removed");
     } else if (!hasEmojis && rawCaptions) {
       // Switch back to emoji captions
@@ -1029,16 +1185,24 @@ const Editor = ({
       setRawCaptions(temp); // Store raw version back
       setHasEmojis(true);
       setCurrentCaption(0); // Reset current caption to trigger update
-      setCaptionVersion(prev => prev + 1); // Force re-render
+      setCaptionVersion((prev) => prev + 1); // Force re-render
       toast.success("Emojis restored");
     } else {
       toast.error("No emoji version available. Please add emojis first.");
     }
   };
+
+  const formatTime = (frames) => {
+    const seconds = frames / 30;
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${s.toString().padStart(2, "0")}`;
+  };
+
   return (
     <div className="relative border-4">
       <div
-        className="absolute z-50 overflow-hidden text-transparent break-words border-6 border-lime-500 bg-transparent right-5 -top-10 md:hidden"
+        className="absolute overflow-hidden bg-white right-4 -top-11 md:hidden z-50 rounded-lg py-1.5 px-3"
         style={{ pointerEvents: "auto", userSelect: "none" }}
         //onClick={() => handelExportType(true)}
         onClick={(e) => {
@@ -1050,19 +1214,30 @@ const Editor = ({
           }
         }}
       >
-        Export
+        <div className="flex items-start justify-center font-bold text-black gap-2">
+          <span className="mt-1">
+            <Download size={16} />
+          </span>
+          <span>Export</span>
+        </div>
       </div>
       {isexportDropdownOpen && (
-        <div className="md:hidden flex absolute right-0 top-0 mb-2 w-[208px] bg-white dark:bg-black border text-[14px] items-center rounded-lg shadow-lg z-10 p-2">
-          <div className="flex flex-col gap-[20px] text-center">
+        <div className="md:hidden absolute right-0 top-0 max-w-56 w-full bg-white rounded-2xl shadow-xl z-50 p-3.5 mr-4 -mt-1">
+          <div className="flex flex-col items-center text-center">
+            {/* With Watermark */}
             <div
-              className="border border-[#007BFF] px-[31px] py-[10px] text-[#007BFF] dark:text-white dark:border-none rounded-[6px] cursor-pointer dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
+              className="w-full border-2 border-[#007BFF] text-[#007BFF] py-3 rounded-xl font-[600] cursor-pointer
+      dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
               onClick={handleDirectExport}
             >
-              With watermark
+              With Watermark
             </div>
+
+            {/* Divider */}
+            <div className="h-[1px] w-[90%] my-2 bg-[#E5E5E5]" />
+
             <div
-              className="bg-[#2CC46D] px-[31px] py-[10px] text-white dark:text-black rounded-[6px] cursor-pointer"
+              className="w-full bg-[#2CC46D] text-white py-3 rounded-xl font-[600] cursor-pointer"
               onClick={() => setIsPopupOpen(true)}
             >
               Remove Watermark
@@ -1072,12 +1247,22 @@ const Editor = ({
       )}
 
       {isPopupOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
-          <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
+        <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-black/50 ">
+          <div className="relative w-[100vw] overflow-visible sm:w-[65%] sm:p-8">
             <div className="flex justify-between gap-8">
               <div className="hidden text-black dark:text-white md:block">
-                <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
-                <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
+                <h1
+                  className="text-2xl font-black"
+                  style={{ fontFamily: "Gilroy, sans-serif" }}
+                >
+                  Say goodbye to watermarks - <br /> upgrade now.
+                </h1>
+                <p
+                  className="mt-8 font-thin text-md"
+                  style={{ fontFamily: "Gilroy, sans-serif" }}
+                >
+                  Export high-quality videos without any branding.
+                </p>
                 <Image
                   src="https://cdn.capsai.co/pay.png"
                   alt="AI"
@@ -1086,15 +1271,8 @@ const Editor = ({
                   className="mt-12"
                 />
               </div>
-              <Plan plandata={planData} />
+              <Plan plandata={planData} onClose={() => setIsPopupOpen(false)} />
             </div>
-          </div>
-          <div
-            className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
-            onClick={() => setIsPopupOpen(false)}
-          >
-            Close
-            <Close className="pt-1" />
           </div>
         </div>
       )}
@@ -1193,7 +1371,7 @@ const Editor = ({
 
       {/* editor */}
 
-      <div className=" bg-[#F7F7F7] flex flex-col dark:bg-[#27272A] min-h-screen max-w-[1470px] mx-auto">
+      <div className="flex flex-col bg-[#27272A] sm:bg-gray-100 dark:bg-[#27272A] min-h-screen max-w-[1470px] mx-auto">
         {/* navbar */}
 
         <div className="items-center justify-between hidden p-3 bg-white border-b dark:bg-black md:flex">
@@ -1235,7 +1413,7 @@ const Editor = ({
               />
               Export
               <svg
-                className={`w-4 h-4 ml-2 transform transition-transform  ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
+                className={`w-4 h-4 ml-2 transform transition-transform ${isexportDropdownOpen ? "rotate-180" : "rotate-0"
                   }`}
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -1267,14 +1445,23 @@ const Editor = ({
                   </div>
                 </div>
               )}
-
               {isPopupOpen && (
-                <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 bg-black/50 ">
-                  <div className="relative w-[354px] max-w-full overflow-visible rounded-2xl p-4 sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
-                    <div className="flex justify-between gap-8">
+                <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-black/50 ">
+                  <div className="relative w-[100vw] overflow-visible rounded-2xl sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
+                    <div className="flex justify-between gap-8 w-full">
                       <div className="hidden text-black dark:text-white sm:block">
-                        <h1 className="text-2xl font-black" style={{ fontFamily: 'Gilroy, sans-serif' }}>Say goodbye to watermarks - <br /> upgrade now.</h1>
-                        <p className="mt-8 font-thin text-md" style={{ fontFamily: 'Gilroy, sans-serif' }}>Export high-quality videos without any branding.</p>
+                        <h1
+                          className="text-2xl font-black"
+                          style={{ fontFamily: "Gilroy, sans-serif" }}
+                        >
+                          Say goodbye to watermarks - <br /> upgrade now.
+                        </h1>
+                        <p
+                          className="mt-8 font-thin text-md"
+                          style={{ fontFamily: "Gilroy, sans-serif" }}
+                        >
+                          Export high-quality videos without any branding.
+                        </p>
                         <Image
                           src="https://cdn.capsai.co/pay.png"
                           alt="AI"
@@ -1283,19 +1470,25 @@ const Editor = ({
                           className="mt-12"
                         />
                       </div>
-                      <Plan plandata={planData} />
+                      <Plan
+                        plandata={planData}
+                        onClose={() => setIsPopupOpen(false)}
+                      />
                     </div>
-                  </div>
-                  <div
-                    className="w-[102px] h-[45px] bg-black rounded-[6px]  text-white p-2 flex gap-1 item-center justify-center text-xl border border-[#E5E5E5]"
-                    onClick={() => setIsPopupOpen(false)}
-                  >
-                    Close
-                    <Close className="pt-1" />
                   </div>
                 </div>
               )}
             </div>
+            {showAIeditorPicker && (
+              <AIeditorPopUp
+                position={pickerPosition}
+                onClose={() => setShowAIeditorPicker(false)}
+                AIEmojiHadler={AIEmojiHadler}
+                Aiemoji={Aiemoji}
+                toggleEmojis={toggleEmojis}
+                hasEmojis={hasEmojis}
+              />
+            )}
             <Link
               href="/workspace/projects"
               className="p-[10px] rounded-[10px] text-white dark:text-black dark:bg-black bg-white border border-[#F0F0F0] dark:border-[#27272A] font-semibold"
@@ -1357,7 +1550,7 @@ const Editor = ({
             </div>
           ) : null}
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col md:w-[600px] w-full h-[calc(100vh-80px)] border-r border-border px-4 pt-4 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-t-xl ">
+          <div className="hidden md:flex flex-col md:w-[600px] w-full h-[calc(100vh-80px)] border-r border-border px-4 pt-4 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -1397,6 +1590,7 @@ const Editor = ({
               </>
             )}
           </div>
+
 
           {/* Mobile Bottom Sheet */}
           <BottomSheet
@@ -1444,43 +1638,194 @@ const Editor = ({
             </div>
           </BottomSheet>
 
-          {/* bottom app bar */}
-          <div
-            className={`fixed flex flex-col md:hidden bottom-0 left-0 right-0 z-10 transition-transform duration-300 bg-white dark:bg-black ${isBottomSheetOpen ? "translate-y-full" : "translate-y-0"
-              }`}
-          >
-            <div className="py-2 bg-white h-17 dark:bg-black">
-              <div className="h-[2px] w-full border border-[#F0F0F0] bg-[#F9F9F9] dark:bg-[#1D1C20] dark:border-[#1D1C20]"></div>
-              <div className="flex items-center justify-between px-6 py-2 rounded-full">
-                {addOptions.map((option, index) => (
-                  <React.Fragment key={index}>
-                    <div
-                      onClick={() => {
-                        setBottomSheetOpen(true);
-                        handleOptionClick(option);
-                      }}
-                      className="w-32 h-10 flex justify-center items-center gap-2 rounded-full font-semibold text-[#00000099] dark:text-white"
-                    >
-                      {index === 0 ? <FaClosedCaptioning /> : <Palette />}
-                      {option}
-                    </div>
-                    {index === 0 && (
-                      <div className="h-10 w-1 border-l border-[#F0F0F0] bg-[#F9F9F9] dark:border-[#1D1C20] dark:bg-[#1D1C20]"></div>
-                    )}
-                  </React.Fragment>
-                ))}
+          {/* Backdrop for mobile captions popup to close on click outside */}
+          {activeMobileTab === "captions" && (
+            <div
+              className="fixed inset-0 z-40 bg-transparent md:hidden"
+              onClick={() => setActiveMobileTab(null)}
+            />
+          )}
+
+          {/* Mobile Bottom Bar (New) */}
+          <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden text-white">
+            {/* Simple Timeline (Fixed above tabs) */}
+            {activeMobileTab !== "captions" && (
+              <div className="w-full ">
+                <SimpleTimeline
+                  playerRef={playerRef}
+                  durationInFrames={Math.max(1, Math.round(duration * 30))}
+                  fps={30}
+                  isMuted={isMuted}
+                  setIsMuted={setIsMuted}
+                  videoResolution={videoResolution}
+                  setVideoResolution={setVideoResolution}
+                  isDropdownOpen={isDropdownOpen}
+                  setIsDropdownOpen={setIsDropdownOpen}
+                  AIEmojiHadler={AIEmojiHadler}
+                  Aiemoji={Aiemoji}
+                  toggleEmojis={toggleEmojis}
+                  hasEmojis={hasEmojis}
+                  isStyleMode={activeMobileTab === "style"}
+                  onCloseStyle={() => setActiveMobileTab(null)}
+                  // Layout props
+                  isLayoutMode={activeMobileTab === "layout"}
+                  onCloseLayout={() => setActiveMobileTab(null)}
+                  layoutYPosition={yPosition}
+                  setLayoutYPosition={(val) => {
+                    setYPosition(val);
+                    handleClickd(val, "position");
+                  }}
+                  layoutFontSize={Fontsize}
+                  setLayoutFontSize={(val) => {
+                    setFontsize(val);
+                    handleClickd(val, "fontsize");
+                  }}
+                  onResetLayout={() => {
+                    setYPosition(50);
+                    handleClickd(50, "position");
+                    const defaultSize = isMobile ? 40 : 40; // Default from state
+                    setFontsize(defaultSize);
+                    handleClickd(defaultSize, "fontsize");
+                  }}
+                  onColorChange={handleColorChange}
+                />
               </div>
-            </div>
+            )}
+
+            {/* Panels Overlay */}
+            {activeMobileTab &&
+              activeMobileTab !== "style" &&
+              activeMobileTab !== "emoji" &&
+              activeMobileTab !== "layout" && (
+                <div className="bg-black border-t border-[#FFFFFF33] max-h-[50vh] overflow-y-auto relative rounded-t-2xl">
+                  {/* Mini Bar to close popup */}
+                  {activeMobileTab === "captions" && (
+                    <div className="sticky top-0 left-0 right-0 z-10 flex justify-center py-3 bg-black">
+                      <div
+                        className="w-12 h-1.5 bg-gray-400 rounded-full cursor-pointer"
+                        onClick={() => setActiveMobileTab(null)}
+                      ></div>
+                    </div>
+                  )}
+
+                  {activeMobileTab === "captions" && (
+                    <div className="flex flex-col gap-2 p-4">
+                      {captions.map((caption, idx) => (
+                        <VideoCaptionComponents
+                          key={idx}
+                          indexValue={idx}
+                          setCurrentCaption={setCurrentCaption}
+                          current={currentCaption}
+                          item={caption}
+                          updateCaptionValue={(val) =>
+                            handleEdit(idx, val, "text")
+                          }
+                          updateCaptionSound={updateCaptionSound}
+                          currentTime={currentTime}
+                          captions={captions}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+            {activeMobileTab !== "layout" && activeMobileTab !== "captions" && (
+              <div className="flex items-center px-px py-4 bg-black border-t border-[#FFFFFF4D]/30">
+                {activeMobileTab === "style" ? (
+                  // Style Selector (Horizontal Scroll)
+                  <MobileStyleSelector
+                    fonts={getFonts("dark")}
+                    selectedStyle={selectedFont}
+                    onSelect={handleFontClick}
+                  />
+                ) : (
+                  // Standard Navigation Tabs
+                  [
+                    {
+                      id: "captions",
+                      label: "Captions",
+                      icon: (
+                        <Image
+                          src="/edit-video-icons/Vector-Icon.png"
+                          width={17}
+                          height={17}
+                          alt="Captions"
+                        />
+                      ),
+                    },
+                    {
+                      id: "style",
+                      label: "Style",
+                      icon: (
+                        <Image
+                          src="/edit-video-icons/Paint-Icon.png"
+                          width={17}
+                          height={17}
+                          alt="Style"
+                        />
+                      ),
+                    },
+                    {
+                      id: "layout",
+                      label: "Layout",
+                      icon: (
+                        <Image
+                          src="/edit-video-icons/Text-Box-Icon.png"
+                          width={17}
+                          height={17}
+                          alt="Layout"
+                        />
+                      ),
+                    },
+
+                    {
+                      id: "emoji",
+                      label: "",
+                      icon: (
+                        <Image
+                          src="/edit-video-icons/Emoji-Icon.png"
+                          width={19}
+                          height={19}
+                          alt="Emoji"
+                        />
+                      ),
+                    },
+                  ].map((tab) => {
+                    const isEmoji = tab.id === "emoji";
+
+                    return (
+                      <div
+                        key={tab.id}
+                        onClick={() => handleMobileTabClick(tab.id)}
+                        className={`flex justify-center items-center cursor-pointer
+        border-l border-[#FFFFFF4D]/30
+        first:border-l-0
+        ${isEmoji ? "px-6" : "flex-1 px-6 gap-2"}
+        ${activeMobileTab === tab.id ? "text-blue-500" : "text-gray-200"}
+      `}
+                      >
+                        {tab.icon}
+                        {tab.label && (
+                          <span className="text-sm font-medium">
+                            {tab.label}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            )}
           </div>
 
           {/* videoPreivw */}
-
-          <div className="md:w-[900px] w-full flex flex-col mt-[10px] md:mb-[10px] mb-[70px] md:gap-3 gap-0">
-
-            <div className="flex md:min-h-[600px] h-[calc(100vh-200px)] md:h-auto items-center justify-center gap-6">
+          <div className="md:w-[900px] w-full flex flex-col md:mb-[10px] mb-0 -mt-[3.5rem] md:gap-3 gap-0 h-screen overflow-hidden md:h-auto md:overflow-visible">
+            {/* used h-95vh so the video output not hide under the bottom bar */}
+            <div className="flex md:min-h-[700px] h-[95vh] md:h-auto items-center justify-center overflow-hidden">
               <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-full md:gap-4">
                 <div className="items-center justify-center hidden md:flex">
-                  <div className="border rounded-[10px] p-1 gap-2 bg-white dark:bg-black dark:border-[#262729] flex items-center justify-center cursor-pointer">
+                  <div className="border rounded-[10px] p-1 gap-2 dark:border-[#262729] flex items-center justify-center cursor-pointer mt-6">
                     {["9:16", "1:1", "16:9"].map((resolution) => (
                       <div
                         key={resolution}
@@ -1515,7 +1860,7 @@ const Editor = ({
                     ))}
                   </div>
                 </div>
-                <div className="flex flex-col items-center w-full h-full md:h-auto md:min-h-[550px] md:gap-0">
+                <div className="flex flex-col items-center w-full h-full md:h-auto md:min-h-[550px] md:gap-0 ">
                   <div className="w-full flex items-center justify-center flex-1 md:flex-1 max-w-[280px] md:max-w-full mx-auto mb-4 ">
                     <RemotionPreview
                       key={`remotion-${captionVersion}`}
@@ -1528,7 +1873,7 @@ const Editor = ({
                       videoSrc={inputVideo}
                       setDuration={setDuration}
                       isMuted={isMuted}
-                      watermarkType={ispremium ? 'premium' : 'free'}
+                      watermarkType={ispremium ? "premium" : "free"}
                     />
                   </div>
                   <div className="w-full md:flex hidden">
@@ -1548,31 +1893,55 @@ const Editor = ({
                       hasEmojis={hasEmojis}
                     />
                   </div>
-                  <div className="w-full h-[80px] md:hidden flex items-center justify-center">
-                    <SimpleTimeline
-                      playerRef={playerRef}
-                      durationInFrames={Math.max(1, Math.round(duration * 30))}
-                      fps={30}
-                      isMuted={isMuted}
-                      setIsMuted={setIsMuted}
-                      videoResolution={videoResolution}
-                      setVideoResolution={setVideoResolution}
-                      isDropdownOpen={isDropdownOpen}
-                      setIsDropdownOpen={setIsDropdownOpen}
-                      AIEmojiHadler={AIEmojiHadler}
-                      Aiemoji={Aiemoji}
-                      toggleEmojis={toggleEmojis}
-                      hasEmojis={hasEmojis}
-                    />
-                  </div>
+                  {/* Mobile SimpleTimeline moved to fixed bottom bar */}
+                  <div className="w-full h-[80px] md:hidden hidden"></div>
                 </div>
               </div>
             </div>
-
-
-
-            
           </div>
+
+          {/* Custom Emoji Status Popup (Pill) */}
+          {emojiStatus !== "idle" && emojiStatus !== "error" && (
+            <div
+              className="absolute z-[100] left-1/2 transform -translate-x-1/2"
+              style={{
+                bottom: "220px",
+              }}
+            >
+              <div
+                className="bg-[#1D1C20] p-[2px] rounded-xl flex items-center justify-center shadow-lg"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #FF5C00 0%, #FF005C 50%, #7000FF 100%)", // Gradient border effect
+                  padding: "1px",
+                }}
+              >
+                <div className="bg-[#1D1C20] px-6 py-3 rounded-[10px] text-white font-medium text-sm flex items-center gap-3">
+                  {/* --- ICON/GIF SECTION --- */}
+                  {emojiStatus === "generating" ? (
+                    <img
+                      src="/edit-video-icons/edit-video-aiemoji-generating-gif.gif"
+                      alt="Generating"
+                      className="w-5 h-5 object-contain"
+                    />
+                  ) : (
+                    <img
+                      src="/edit-video-icons/edit-video-aiemoji-complete"
+                      alt="Success"
+                      className="w-5 h-5 object-contain"
+                    />
+                  )}
+
+                  {/* --- TEXT SECTION --- */}
+                  <span>
+                    {emojiStatus === "generating"
+                      ? "Generating emojis"
+                      : "AI Emojis applied!"}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -1583,4 +1952,3 @@ export default Editor;
 
 const addOptions = ["Captions", "Style"];
 const addoptionsStyle = ["Position", "Font Size"];
-
