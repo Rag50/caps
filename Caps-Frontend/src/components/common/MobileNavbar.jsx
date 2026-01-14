@@ -74,7 +74,7 @@ const MobileNavbar = ({
             <li key={index}>
               <Link
                 href={item.href}
-                className="flex items-center p-4 px-6 mt-6 hover:text-black hover:font-bold rounded-[8px] gap-4 text-black hover:bg-[#F5F5F5] dark:hover:bg-gray-800"
+                className="flex items-center p-4 px-8 hover:text-black hover:font-bold rounded-[8px] gap-4 text-black hover:bg-[#F5F5F5] dark:hover:bg-gray-800"
               >
                 {item.icon && (
                   <Image
@@ -89,32 +89,49 @@ const MobileNavbar = ({
             </li>
           ))}
 
-          {/* Free Tools Dropdown */}
+          {/* Free Tools Menu Item */}
           <li className="relative">
+            <button
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              className="flex w-full items-center p-4 px-8 gap-4 text-black rounded-[8px] hover:bg-[#F5F5F5] hover:font-bold dark:hover:bg-gray-800"
+            >
+              <Image
+                src="/assets/free-tool-icon.png"
+                alt="Free Tools"
+                width={24}
+                height={24}
+              />
+              <span>Free Tools</span>
+            </button>
+
+            {/* Dropdown */}
             {isOpen && (
-              <div className="absolute left-0 top-10 z-10 mt-2 w-64 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
+              <div className="mt-2 w-56 mx-auto bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
                 <div className="py-1">
                   <button
                     onClick={() => handleNavigate("/youtube-short-downloader")}
-                    className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                    className="flex w-full px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
                     YouTube Shorts Downloader
                   </button>
+
                   <button
                     onClick={() =>
                       handleNavigate("/youtube-thumbnail-downloader")
                     }
-                    className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                    className="flex w-full px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
                     YouTube Thumbnail Downloader
                   </button>
+
                   <button
                     onClick={() =>
                       handleNavigate("/instagram-reels-downloader")
                     }
-                    className="flex items-center w-full gap-2 px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                    className="flex w-full px-4 py-2 text-sm text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
-                    Instagam Reels Downloader
+                    Instagram Reels Downloader
                   </button>
                 </div>
               </div>
@@ -193,7 +210,7 @@ const MobileNavbar = ({
           </div>
         </div>
       ) : (
-        <div className="">
+        <div className="px-8 absolute bottom-[25%]">
           <Button
             name={"Get Started"}
             buttonColor={
