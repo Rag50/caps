@@ -65,10 +65,10 @@ const AIeditorPopUp = ({
           const ctaLabel = item.comingSoon
             ? "Coming soon"
             : Aiemoji && isEmoji
-            ? "Loading..."
-            : hasEmojis
-            ? "Remove"
-            : "Apply";
+              ? "Loading..."
+              : hasEmojis
+                ? "Remove"
+                : "Apply";
 
           return (
             <div
@@ -96,10 +96,9 @@ const AIeditorPopUp = ({
               <button
                 disabled={disabled}
                 className={`p-1 text-[13px] border border-black text-blue-500 rounded-md font-semibold text-center items-center justify-center w-[80px] h-[30px]
-                  ${
-                    item.comingSoon
-                      ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
-                      : hasEmojis
+                  ${item.comingSoon
+                    ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
+                    : hasEmojis
                       ? "text-red-500 border-[#FF6B6B]  dark:bg-[#FF6B6B] dark:border-none"
                       : "bg-[#ffffff] text-black border-[#F0F0F0] dark:bg-black dark:text-white dark:border-none hover:bg-[#F5F5F5]"
                   }
@@ -109,15 +108,15 @@ const AIeditorPopUp = ({
                   item.comingSoon
                     ? undefined
                     : () => {
-                        if (!Aiemoji) {
-                          if (hasEmojis && toggleEmojis) {
-                            toggleEmojis();
-                          } else if (AIEmojiHadler) {
-                            AIEmojiHadler();
-                          }
-                          onClose && onClose();
+                      if (!Aiemoji) {
+                        if (hasEmojis && toggleEmojis) {
+                          toggleEmojis();
+                        } else if (AIEmojiHadler) {
+                          AIEmojiHadler();
                         }
+                        onClose && onClose();
                       }
+                    }
                 }
               >
                 {ctaLabel}
@@ -150,6 +149,9 @@ const SimpleTimeline = ({
   isStyleMode,
   onCloseStyle,
   onColorChange,
+  // New props for color picker
+  currentStyleName,
+  onToggleColorPicker,
   // Layout props
   isLayoutMode,
   onCloseLayout,
@@ -174,6 +176,10 @@ const SimpleTimeline = ({
   const [layoutTab, setLayoutTab] = useState("position"); // "position" | "size"
 
   const resolutions = ["9:16", "1:1", "16:9"];
+
+  // Styles that allow custom color picker
+  const allowedPickerStyles = ["glow", "ice", "buzz", "simple", "drag", "beast"];
+  const showPicker = allowedPickerStyles.includes((currentStyleName || "").toLowerCase());
 
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
@@ -319,7 +325,8 @@ const SimpleTimeline = ({
             </button>
           ) : isStyleMode ? (
             <div className="flex gap-2 items-center mt-4">
-              {captionColors.slice(0, 3).map(({ color }) => (
+              {/* Show first 2 colors from store */}
+              {captionColors.slice(0, 2).map(({ color }) => (
                 <div
                   key={color}
                   className="w-5 h-5 rounded-full cursor-pointer border border-white/20"
@@ -329,6 +336,33 @@ const SimpleTimeline = ({
                   }}
                 />
               ))}
+
+              {/* Third slot: RGB Picker IF allowed, else 3rd color */}
+              {showPicker ? (
+                <div
+                  className="w-[1.29rem] h-[1.29rem] mt-0.5 rounded-full cursor-pointer overflow-hidden border border-white/20"
+                  onClick={onToggleColorPicker}
+                >
+                  <Image
+                    src={"https://cdn.capsai.co/images/rgbBG.png"}
+                    width={22}
+                    height={22}
+                    alt="Color Picker"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ) : (
+                captionColors.slice(2, 3).map(({ color }) => (
+                  <div
+                    key={color}
+                    className="w-5 h-5 rounded-full cursor-pointer border border-white/20"
+                    style={{ backgroundColor: color }}
+                    onClick={() => {
+                      onColorChange && onColorChange(color);
+                    }}
+                  />
+                ))
+              )}
             </div>
           ) : (
             /* Resolution Dropdown - Hidden on mobile, valid on desktop */
@@ -339,11 +373,10 @@ const SimpleTimeline = ({
               >
                 {/* Resolution content... */}
                 <div
-                  className={`rounded border-2 ${
-                    videoResolution === "1:1" || videoResolution === "9:16"
+                  className={`rounded border-2 ${videoResolution === "1:1" || videoResolution === "9:16"
                       ? "border-blue-500"
                       : "border-[#B0B0B0]"
-                  }`}
+                    }`}
                   style={{
                     width:
                       videoResolution === "1:1" || videoResolution === "9:16"
@@ -353,15 +386,14 @@ const SimpleTimeline = ({
                       videoResolution === "1:1"
                         ? "14px"
                         : videoResolution === "9:16"
-                        ? "20px"
-                        : "14px",
+                          ? "20px"
+                          : "14px",
                     marginRight: "8px",
                   }}
                 />
                 <svg
-                  className={`w-4 h-4 transform transition-transform ${
-                    isDropdownOpen ? "rotate-180" : "rotate-0"
-                  }`}
+                  className={`w-4 h-4 transform transition-transform ${isDropdownOpen ? "rotate-180" : "rotate-0"
+                    }`}
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
@@ -380,19 +412,17 @@ const SimpleTimeline = ({
                   {resolutions.map((resolution) => (
                     <div
                       key={resolution}
-                      className={`p-2 ${
-                        videoResolution === resolution
+                      className={`p-2 ${videoResolution === resolution
                           ? "bg-[#F0F0F0] dark:bg-[#272629]"
                           : "bg-white dark:bg-black"
-                      } cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800`}
+                        } cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800`}
                       onClick={() => selectResolution(resolution)}
                     >
                       <div
-                        className={`rounded border-2 ${
-                          videoResolution === resolution
+                        className={`rounded border-2 ${videoResolution === resolution
                             ? "border-blue-500"
                             : "border-[#B0B0B0] hover:border-gray-300"
-                        }`}
+                          }`}
                         style={{
                           width:
                             resolution === "1:1" || resolution === "9:16"
@@ -402,8 +432,8 @@ const SimpleTimeline = ({
                             resolution === "1:1"
                               ? "14px"
                               : resolution === "9:16"
-                              ? "20px"
-                              : "14px",
+                                ? "20px"
+                                : "14px",
                         }}
                       />
                     </div>
@@ -488,21 +518,19 @@ const SimpleTimeline = ({
             {/* Toggle Switch */}
             <div className="flex bg-[#1D1C20] rounded-xl px-2 py-1.5">
               <button
-                className={`px-3 py-1 text-[14px] font-medium rounded-lg transition-colors ${
-                  layoutTab === "position"
+                className={`px-3 py-1 text-[14px] font-medium rounded-lg transition-colors ${layoutTab === "position"
                     ? "bg-black border border-[#616263] text-white"
                     : "text-[#B0B0B0]"
-                }`}
+                  }`}
                 onClick={() => setLayoutTab("position")}
               >
                 Position
               </button>
               <button
-                className={`px-5 py-1 text-[14px] font-medium rounded-lg transition-colors ${
-                  layoutTab === "size"
+                className={`px-5 py-1 text-[14px] font-medium rounded-lg transition-colors ${layoutTab === "size"
                     ? "bg-black border border-[#616263] text-white"
                     : "text-[#B0B0B0]"
-                }`}
+                  }`}
                 onClick={() => setLayoutTab("size")}
               >
                 Size

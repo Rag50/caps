@@ -49,7 +49,7 @@ const MobileNavbar = ({
     <div
       className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
-                flex flex-col gap-3 h-[100vh] w-[65%] z-[100] bg-white duration-300 p-2 sm:pl-15`}
+                flex flex-col gap-3 h-[100vh] w-[68%] z-[100] bg-white duration-300 p-2 sm:pl-15`}
     >
       <div className="flex items-center justify-between text-black">
         <Link href="/" className="px-5 mt-6">
@@ -142,7 +142,7 @@ const MobileNavbar = ({
 
       {loggedIn ? (
         <div
-          className="w-52 h-44 p-6 mx-auto mt-auto mb-1 rounded-lg flex flex-col gap-0"
+          className="w-[240px] h-44 p-4 mx-auto mt-auto mb-1 rounded-lg flex flex-col gap-0"
           style={{
             background:
               "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
@@ -185,13 +185,13 @@ const MobileNavbar = ({
             </div>
 
             {userData?.usertype === "free" ? (
-              <div className="bg-[#FFFFFF] flex gap-2 py-3 mt-2 px-1 item-center justify-center w-full rounded-lg">
+              <div className="bg-[#FFFFFF] flex gap-2 py-3 mt-2 px-3 item-center justify-center w-full rounded-lg">
                 <Image
                   src={iIcon}
                   className="w-[20px] h-[20px] mt-2"
                   alt="Info Icon"
                 />
-                <span className="text-[#007BFF] flex gap-1 font-semibold text-xs">
+                <span className="text-[#007BFF] flex gap-1 font-semibold text-sm">
                   Never run out of mins switch to Premium
                 </span>
               </div>
@@ -210,7 +210,7 @@ const MobileNavbar = ({
           </div>
         </div>
       ) : (
-        <div className="px-8 absolute bottom-[25%]">
+        <div className="px-8 absolute bottom-[40%]">
           <Button
             name={"Get Started"}
             buttonColor={
@@ -225,7 +225,7 @@ const MobileNavbar = ({
       {loggedIn && (
         <Link
           href="/"
-          className="flex items-center justify-center gap-3 px-0 mx-auto py-1.5 mb-6 -mt-1.5 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[85%]"
+          className="flex items-center justify-center gap-3 px-0 mx-auto py-1.5 mb-12 -mt-1.5 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[91%]"
           onClick={handleLogout}
         >
           <h2 className="font-bold">Logout</h2>

@@ -1508,9 +1508,9 @@ const Editor = ({
             <div
               style={{
                 position: "fixed",
-                top: "50%",
-                left: "50%",
-                transform: "translate(-50%, -50%)",
+                top: "61%",
+                left: "40%",
+                transform: "translate(-50%, -50%) scale(1.3)",
                 zIndex: "90",
               }}
             >
@@ -1667,6 +1667,9 @@ const Editor = ({
                   hasEmojis={hasEmojis}
                   isStyleMode={activeMobileTab === "style"}
                   onCloseStyle={() => setActiveMobileTab(null)}
+                  // Color picker props
+                  currentStyleName={stylePresetNames[selectedFont]}
+                  onToggleColorPicker={() => handleClickd(null, "colorpicker")}
                   // Layout props
                   isLayoutMode={activeMobileTab === "layout"}
                   onCloseLayout={() => setActiveMobileTab(null)}
@@ -1891,6 +1894,11 @@ const Editor = ({
                       Aiemoji={Aiemoji}
                       toggleEmojis={toggleEmojis}
                       hasEmojis={hasEmojis}
+                      isStyleMode={activeMobileTab === "style"}
+                      onCloseStyle={() => setActiveMobileTab(null)}
+                      // Color picker props
+                      currentStyleName={stylePresetNames[selectedFont]}
+                      onToggleColorPicker={() => handleClickd(null, "colorpicker")}
                     />
                   </div>
                   {/* Mobile SimpleTimeline moved to fixed bottom bar */}

@@ -1,4 +1,3 @@
-
 import available from "../assets/pricing/available.png";
 
 const planData = [
@@ -66,12 +65,17 @@ const planData = [
         type: "Available",
       },
       {
-        feature: "AI auto Subtitle Generation",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Add Emojis",
+        feature: "Add Ai emojis",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "Access to premium fonts",
         typeImage: available,
         type: "Available",
       },
@@ -109,12 +113,17 @@ const planData = [
         type: "Available",
       },
       {
-        feature: "AI auto Subtitle Generation",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Add Emojis",
+        feature: "Add Ai emojis",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "Access to premium fonts",
         typeImage: available,
         type: "Available",
       },
@@ -194,7 +203,7 @@ const planData = [
         type: "Available",
         mins: 110,
       },
-         {
+      {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
@@ -242,7 +251,7 @@ const planData = [
         type: "Available",
         mins: 150,
       },
-          {
+      {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
@@ -290,7 +299,7 @@ const planData = [
         type: "Available",
         mins: 240,
       },
-         {
+      {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
@@ -338,7 +347,7 @@ const planData = [
         type: "Available",
         mins: 400,
       },
-          {
+      {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
@@ -386,7 +395,7 @@ const planData = [
         type: "Available",
         mins: 800,
       },
-          {
+      {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
