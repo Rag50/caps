@@ -9,7 +9,7 @@ This document outlines the step-by-step process for deploying the CapsAI fronten
 - Git repository access
 - Node.js and npm installed
 
-## Deployment Steps
+## Deployment Steps.
 
 ### 1. Connect to Server
 
