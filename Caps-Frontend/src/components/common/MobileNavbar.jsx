@@ -152,21 +152,16 @@ const MobileNavbar = ({
                 <span className="text-[#3B3B3B]">mins remaining</span>
               </div>
 
-              <div className="w-full bg-[#a5a8a5] rounded-full h-2 mt-2">
+              {/* Progress Bar */}
+              <div className="w-full bg-[#C9E3CB] rounded-full h-2 mt-2">
                 <div
                   className={`h-2 rounded-full ${
-                    userData?.usertype === "free"
-                      ? userData?.videomins <= 2
-                        ? "bg-red-500"
-                        : "bg-[#2E7D32]"
-                      : getBackgroundColor(userData?.videomins)
+                    getDynamicWidth(userData?.videomins) < 30
+                      ? "bg-red-500"
+                      : "bg-[#2E7D32]"
                   }`}
                   style={{
-                    width: `${
-                      userData?.usertype === "free"
-                        ? getBackgroundColor(userData?.videomins)
-                        : getDynamicWidth(userData?.videomins)
-                    }%`,
+                    width: `${getDynamicWidth(userData?.videomins)}%`,
                   }}
                 />
               </div>
@@ -213,7 +208,7 @@ const MobileNavbar = ({
       {loggedIn && (
         <Link
           href="/"
-          className="flex items-center justify-center gap-3 px-0 mx-auto py-1.5 mb-2 -mt-1.5 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[85%]"
+          className="flex items-center justify-center gap-3 px-0 mx-auto py-1.5 mb-6 -mt-1.5 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[85%]"
           onClick={handleLogout}
         >
           <h2 className="font-bold">Logout</h2>

@@ -1,6 +1,5 @@
+
 import available from "../assets/pricing/available.png";
-import info from "../assets/pricing/info.png";
-import notAvailable from "../assets/pricing/notAvailable.png";
 
 const planData = [
   {
@@ -62,12 +61,6 @@ const planData = [
         mins: 20,
       },
       {
-        feature: "Valid till 30 Days",
-
-        typeImage: available,
-        type: "Available",
-      },
-      {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
@@ -111,11 +104,6 @@ const planData = [
         mins: 40,
       },
       {
-        feature: "Valid till 30 Days",
-        typeImage: available,
-        type: "Available",
-      },
-      {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
@@ -157,11 +145,6 @@ const planData = [
         typeImage: available,
         type: "Available",
         mins: 70,
-      },
-      {
-        feature: "Valid till 45 Days",
-        typeImage: available,
-        type: "Available",
       },
       {
         feature: "No watermark",
@@ -211,23 +194,23 @@ const planData = [
         type: "Available",
         mins: 110,
       },
-      {
-        feature: "Valid till 45 Days",
-        typeImage: available,
-        type: "Available",
-      },
-      {
+         {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "AI auto Subtitle Generation",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Add Emojis",
+        feature: "Add Ai emojis",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "Access to premium fonts",
         typeImage: available,
         type: "Available",
       },
@@ -259,23 +242,23 @@ const planData = [
         type: "Available",
         mins: 150,
       },
-      {
-        feature: "Valid till 45 Days",
-        typeImage: available,
-        type: "Available",
-      },
-      {
+          {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "AI auto Subtitle Generation",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Add Emojis",
+        feature: "Add Ai emojis",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "Access to premium fonts",
         typeImage: available,
         type: "Available",
       },
@@ -307,23 +290,23 @@ const planData = [
         type: "Available",
         mins: 240,
       },
-      {
-        feature: "Valid till 60 Days",
-        typeImage: available,
-        type: "Available",
-      },
-      {
+         {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "AI auto Subtitle Generation",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Add Emojis",
+        feature: "Add Ai emojis",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "Access to premium fonts",
         typeImage: available,
         type: "Available",
       },
@@ -355,23 +338,23 @@ const planData = [
         type: "Available",
         mins: 400,
       },
-      {
-        feature: "Valid till 90 Days",
-        typeImage: available,
-        type: "Available",
-      },
-      {
+          {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "AI auto Subtitle Generation",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Add Emojis",
+        feature: "Add Ai emojis",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "Access to premium fonts",
         typeImage: available,
         type: "Available",
       },
@@ -403,23 +386,23 @@ const planData = [
         type: "Available",
         mins: 800,
       },
-      {
-        feature: "Valid till 120 Days",
-        typeImage: available,
-        type: "Available",
-      },
-      {
+          {
         feature: "No watermark",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "AI auto Subtitle Generation",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Add Emojis",
+        feature: "Add Ai emojis",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "Access to premium fonts",
         typeImage: available,
         type: "Available",
       },
@@ -451,11 +434,6 @@ const planData = [
         typeImage: available,
         type: "Available",
         mins: 900,
-      },
-      {
-        feature: "Valid till 120 Days",
-        typeImage: available,
-        type: "Available",
       },
       {
         feature: "No watermark",

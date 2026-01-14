@@ -38,6 +38,8 @@ export default function Navbar() {
   const instagramreelsdownloader = pathname.includes(
     "/instagram-reels-downloader"
   );
+  const uploadvideo = pathname.includes("/upload-video");
+  const smartclips = pathname.includes("/smart-clips");
   const feedback = pathname.includes("/feedback");
   const help = pathname.includes("/help");
   const router = useRouter();
@@ -359,7 +361,10 @@ export default function Navbar() {
             youtubethumbnaildownloader |
             instagramreelsdownloader |
             feedback |
-            help
+            help |
+            projects |
+            uploadvideo |
+            smartclips
               ? "bg-white dark:bg-black border-b border-gray-300"
               : "bg-gradient-to-b from-black to-transparent"
           }`}

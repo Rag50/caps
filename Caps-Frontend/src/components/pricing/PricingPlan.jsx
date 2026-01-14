@@ -321,7 +321,7 @@ const PricingPlan = ({ plandata, onClose }) => {
       {/* Close Button */}
       <div className="flex items-center justify-between">
         {/* Header - Conditional */}
-        <h2 className="text-[1.2rem] font-bold text-center text-black dark:text-white mt-4 px-6">
+        <h2 className="text-[1.2rem] font-bold text-center text-black dark:text-white mt-4 px-1">
           {isEditVideo ? "Export videos without watermark" : "Pay As You Go"}
         </h2>
         {isEditVideo && (
@@ -339,7 +339,7 @@ const PricingPlan = ({ plandata, onClose }) => {
       {isEditVideo ? (
         // EXISTING CARD UI
         <>
-          <div className="flex gap-3 mb-4 overflow-x-auto pb-1 pt-2 pr-3 no-scrollbar">
+          <div className="flex gap-3 mb-4 overflow-x-auto pb-1 pt-2 pr-3 ">
             {priceOptions.map((price, idx) => {
               const isActive = selectedIndex === idx;
               return (

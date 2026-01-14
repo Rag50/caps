@@ -1371,7 +1371,7 @@ const Editor = ({
 
       {/* editor */}
 
-      <div className="flex flex-col bg-[#27272A] sm:bg-gray-100 dark:bg-[#27272A] min-h-screen max-w-[1470px] mx-auto">
+      <div className="flex flex-col bg-black sm:bg-gray-100 dark:bg-[#27272A] w-[100vw] sm:max-w-[1470px] -ml-1 -mt-16 sm:-mt-0">
         {/* navbar */}
 
         <div className="items-center justify-between hidden p-3 bg-white border-b dark:bg-black md:flex">
@@ -1820,9 +1820,9 @@ const Editor = ({
           </div>
 
           {/* videoPreivw */}
-          <div className="md:w-[900px] w-full flex flex-col md:mb-[10px] mb-0 -mt-[3.5rem] md:gap-3 gap-0 h-screen overflow-hidden md:h-auto md:overflow-visible">
-            {/* used h-95vh so the video output not hide under the bottom bar */}
-            <div className="flex md:min-h-[700px] h-[95vh] md:h-auto items-center justify-center overflow-hidden">
+          <div className="md:w-[900px] w-[93%] mx-auto flex flex-col md:mb-[10px] mb-0 sm:-mt-[3.5rem] md:gap-3 gap-0 h-screen overflow-hidden md:h-auto md:overflow-visible">
+            {/* used h-93vh so the video output not hide under the bottom bar */}
+            <div className="flex md:min-h-[700px] h-[93vh] md:h-auto items-center justify-center overflow-hidden">
               <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-full md:gap-4">
                 <div className="items-center justify-center hidden md:flex">
                   <div className="border rounded-[10px] p-1 gap-2 dark:border-[#262729] flex items-center justify-center cursor-pointer mt-6">
@@ -1909,14 +1909,14 @@ const Editor = ({
               }}
             >
               <div
-                className="bg-[#1D1C20] p-[2px] rounded-xl flex items-center justify-center shadow-lg"
+                className="bg-[#1D1C20] p-[2px] rounded-xl flex items-center justify-between shadow-lg text-nowrap"
                 style={{
                   background:
                     "linear-gradient(90deg, #FF5C00 0%, #FF005C 50%, #7000FF 100%)", // Gradient border effect
                   padding: "1px",
                 }}
               >
-                <div className="bg-[#1D1C20] px-6 py-3 rounded-[10px] text-white font-medium text-sm flex items-center gap-3">
+                <div className="bg-[#1D1C20] px-4 py-3 rounded-[10px] text-white font-medium text-sm flex items-center gap-2">
                   {/* --- ICON/GIF SECTION --- */}
                   {emojiStatus === "generating" ? (
                     <img
@@ -1926,7 +1926,7 @@ const Editor = ({
                     />
                   ) : (
                     <img
-                      src="/edit-video-icons/edit-video-aiemoji-complete"
+                      src="/edit-video-icons/edit-video-aiemoji-complete.png"
                       alt="Success"
                       className="w-5 h-5 object-contain"
                     />
