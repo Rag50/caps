@@ -42,12 +42,11 @@ const Loader = ({ isCounting, count }) => {
 
   return (
     <>
-      <div className="overlay-container">
-        <div className="overlay" />
-
+      <div className="flex items-center justify-center">
+        <div className="fixed inset-0 bg-black/50 z-[999]" />
         {/* Single centered card with Lottie animation and 3 textual states inside the circle */}
         <div className="absolute inset-0 flex items-center justify-center z-[1000] px-4">
-          <div className="w-[340px] h-[340px] rounded-3xl bg-white text-center shadow-lg flex items-center justify-center overflow-visible p-8">
+          <div className="w-[340px] h-[340px] mx-auto rounded-3xl bg-white text-center shadow-lg flex items-center justify-center overflow-visible p-8">
             <div className="relative flex items-center justify-center w-full h-full overflow-visible">
               {/* Lottie circular loader */}
               <LottieAnimation
@@ -73,29 +72,6 @@ const Loader = ({ isCounting, count }) => {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .overlay-container {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          position: absolute;
-          width: 100vw;
-          height: 100vh;
-          top: 0;
-          left: 0;
-          z-index: 999;
-        }
-        .overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: rgba(0, 0, 0, 0.5);
-          z-index: 999;
-        }
-      `}</style>
     </>
   );
 };
