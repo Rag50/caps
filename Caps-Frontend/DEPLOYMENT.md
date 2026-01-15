@@ -11,7 +11,7 @@ This document outlines the step-by-step process for deploying the CapsAI fronten
 
 ## Deployment Steps.
 
-### 1. Connect to Server
+### 1. Connect to Server.
 
 ```bash
 # SSH into your GCP instance
