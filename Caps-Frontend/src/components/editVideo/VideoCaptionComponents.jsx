@@ -8,8 +8,10 @@ import { IoClose } from "react-icons/io5";
 import ReactDOM from "react-dom";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 // Popup component that uses ReactDOM.createPortal
-const emojiicon = "https://cdn.capsai.co/icons/emojiicon.svg";
-const emojiHover = "https://cdn.capsai.co/icons/emojiHover.svg";
+const emojiicon =
+  "https://cdn.capsai.co/icons/emojiicon.svg";
+const emojiHover =
+  "https://cdn.capsai.co/icons/emojiHover.svg";
 const EmojiPickerPopup = ({ position, onClose, onEmojiClick }) => {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
@@ -143,7 +145,7 @@ const VideoCaptionComponents = ({
   //   updateCaptionSound,
   //   currentTime,
   //   captions,
-  // });
+  // }); 
   const [editMode, setEditMode] = useState(false);
   const [editedValue, setEditedValue] = useState(item.text || item.value);
   const inputRef = useRef(null);
@@ -163,20 +165,20 @@ const VideoCaptionComponents = ({
 
   // Function to convert time format (provided earlier)
   function convertTimeFormat(time) {
-    if (!time || typeof time !== "string") return 0; // Handle undefined/invalid time values
-
+    if (!time || typeof time !== 'string') return 0; // Handle undefined/invalid time values
+    
     try {
       const timeParts = time.split(":");
       if (timeParts.length !== 3) return 0; // Invalid format
-
+      
       const [hours, minutes, seconds] = timeParts;
       if (!seconds) return 0; // No seconds part
-
+      
       const secondsParts = seconds.split(",");
       if (secondsParts.length !== 2) return 0; // Invalid seconds format
-
+      
       const [sec, ms] = secondsParts;
-
+      
       return (
         parseFloat(hours || 0) * 3600 +
         parseFloat(minutes || 0) * 60 +
@@ -192,35 +194,30 @@ const VideoCaptionComponents = ({
   // Use the correct property names from srt-parser-2, with fallbacks
   // If startSeconds/endSeconds exist as numbers, use them directly
   // Otherwise, parse from startTime/endTime strings
-  const timeStart =
-    typeof item.startSeconds === "number"
-      ? item.startSeconds
-      : convertTimeFormat(item.startTime);
-  const timeEnd =
-    typeof item.endSeconds === "number"
-      ? item.endSeconds
-      : convertTimeFormat(item.endTime);
+  const timeStart = typeof item.startSeconds === 'number' 
+    ? item.startSeconds 
+    : convertTimeFormat(item.startTime);
+  const timeEnd = typeof item.endSeconds === 'number' 
+    ? item.endSeconds 
+    : convertTimeFormat(item.endTime);
   const isActive = currentTime >= timeStart && currentTime <= timeEnd;
 
   // Scroll into view when active
   useEffect(() => {
     if (isActive && containerRef.current) {
       // Find the scrollable parent container
-      const scrollableParent = containerRef.current.closest(
-        '.overflow-y-auto, .overflow-auto, [style*="overflow-y"]'
-      );
-
+      const scrollableParent = containerRef.current.closest('.overflow-y-auto, .overflow-auto, [style*="overflow-y"]');
+      
       if (scrollableParent) {
         // Get element position relative to scrollable parent
         const elementRect = containerRef.current.getBoundingClientRect();
         const parentRect = scrollableParent.getBoundingClientRect();
-        const relativeTop =
-          elementRect.top - parentRect.top + scrollableParent.scrollTop;
-
+        const relativeTop = elementRect.top - parentRect.top + scrollableParent.scrollTop;
+        
         // Scroll to center the element
         scrollableParent.scrollTo({
-          top: relativeTop - parentRect.height / 2 + elementRect.height / 2,
-          behavior: "smooth",
+          top: relativeTop - (parentRect.height / 2) + (elementRect.height / 2),
+          behavior: 'smooth'
         });
       } else {
         // Fallback to default scrollIntoView
@@ -242,7 +239,7 @@ const VideoCaptionComponents = ({
       }
     }, 0);
   };
-
+  
   const handleSaveClick = () => {
     updateCaptionValue(editedValue);
     setEditMode(false);
@@ -259,10 +256,10 @@ const VideoCaptionComponents = ({
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
+    if (e.key === 'Enter') {
       updateCaptionValue(editedValue);
       setEditMode(false);
-    } else if (e.key === "Escape") {
+    } else if (e.key === 'Escape') {
       setEditedValue(item.text || item.value); // Reset to original
       setEditMode(false);
     }
@@ -279,14 +276,14 @@ const VideoCaptionComponents = ({
     // console.log("timeStart", timeStart);
     const selectedEmoji = sounds.find((s) => s.name === sound)?.emoji || null; // Find the emoji for the selected sound
     setSelectedSound(selectedEmoji);
-
+    
     // Ensure timeStart is a valid number before using it
-    if (typeof timeStart === "number" && !isNaN(timeStart)) {
+    if (typeof timeStart === 'number' && !isNaN(timeStart)) {
       updateCaptionSound(timeStart, sound); // Update sound for the caption
     } else {
       console.warn("Invalid timeStart value:", timeStart);
     }
-
+    
     setShowSoundPicker(false);
   };
   const toggleEmojiPicker = (event) => {
@@ -320,19 +317,19 @@ const VideoCaptionComponents = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => setCurrentCaption(indexValue)}
-      className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] cursor-pointer border transition-all duration-200 ${
+      className={`flex flex-col justify-between md:gap-2 gap-[2px] rounded-md md:p-3 p-[10px] border-[#F7F7F7] cursor-pointer border transition-all duration-200 ${
         isActive
-          ? "bg-[#27272A] sm:bg-[#F0F0F0] dark:bg-[#27272A] border-[#262729] shadow-lg ring-2 ring-blue-600"
+          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#27272A] shadow-lg ring-2 ring-blue-400 dark:ring-blue-600"
           : isHovered || current === indexValue
-          ? "bg-[#27272A] sm:bg-[#F0F0F0] dark:bg-[#27272A] border-[#262729] sm:border-none"
-          : "bg-[black] sm:bg-white dark:bg-black border-[#27272A] sm:border-gray-200"
+          ? "bg-[#F0F0F0] dark:bg-[#27272A] dark:border-[#27272A]"
+          : "bg-white dark:bg-[black] dark:border-[#27272A] "
       } md:mb-3 mb-[10px]`}
     >
       <div className="flex items-center justify-between">
         <div
-          className={`md:px-3 md:py-1 py-1 px-3 font-medium rounded-[4px] ${
+          className={`md:px-3 md:py-1 py-1 px-[5px]  font-medium  rounded-[4px] ${
             isActive || isHovered || current === indexValue
-              ? "bg-black sm:bg-white dark:bg-black dark:text-white text-[#B0B0B0] sm:text-black"
+              ? "bg-[#ffffff] text-black dark:bg-black dark:text-[#B0B0B0]"
               : "bg-[#B0B0B01A] text-[#B0B0B0]"
           }`}
           style={{ fontSize: "12px" }}
@@ -342,16 +339,16 @@ const VideoCaptionComponents = ({
 
         <div className="flex items-center gap-1">
           <span
-            className={`rounded cursor-pointer  ${
+            className={` duration-300 rounded  text-stone-800 cursor-pointer  ${
               isActive || isHovered || current === indexValue
-                ? "bg-black sm:bg-white dark:bg-black text-blue-600"
-                : "bg-[#B0B0B01A] dark:bg-[#27272A]"
+                ? "bg-[#ffffff] text-black dark:bg-black"
+                : "bg-[#B0B0B01A]"
             }`}
             onClick={toggleEmojiPicker}
           >
             {current === indexValue
-              ? renderImage(emojiHover)
-              : renderImage(emojiicon)}
+              ? renderImage({ dark: emojiicon, light: emojiHover }, false)
+              : renderImage({ dark: emojiicon, light: emojiicon }, false)}
           </span>
         </div>
       </div>
@@ -365,12 +362,12 @@ const VideoCaptionComponents = ({
             onChange={handleInputChange}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
-            className="w-full text-[#F7F7F7] font-semibold py-1 bg-transparent border-b-2 border-blue-500 outline-none"
+            className="w-full text-stone-800 dark:text-[#F7F7F7] font-semibold py-1 bg-transparent border-b-2 border-blue-500 outline-none"
             maxLength={25}
           />
         ) : (
           <span
-            className="text-[#F7F7F7] dark:text-white sm:text-black font-semibold cursor-text"
+            className="text-stone-800 dark:text-[#F7F7F7] font-semibold cursor-text"
             onClick={handleEditClick}
           >
             {editedValue}
@@ -402,7 +399,7 @@ const renderImage = (images, issound) => {
   return (
     <Image
       className={`${issound ? "w-6 h-6" : "w-8 h-8 p-1"} `}
-      src={images}
+      src={theme === "dark" ? images.dark : images.light}
       alt="edit capsai"
       width={20}
       height={20}

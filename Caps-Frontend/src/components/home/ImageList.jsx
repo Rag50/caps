@@ -1,6 +1,7 @@
-"use client";
+"use client"
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from 'next/image';
+
 
 // function LazyVideo({ src }) {
 //   const videoRef = useRef();
@@ -50,9 +51,18 @@ import Image from "next/image";
 
 export default function ImageList() {
   return (
-    <div className="flex justify-center items-center w-full md:translate-x-11">
-      <div className="w-full sm:max-w-[70%] md:max-w-[80%] lg:max-w-[90%] mt-5 md:mt-9">
+    <div className="flex justify-center w-full  overflow-hidden">
+      <div className="w-full sm:max-w-[70%] md:max-w-[80%] lg:max-w-[98%] mt-5 md:mt-20 " >
         <div className="relative w-full overflow-hidden bg-white rounded-2xl">
+          {/* <video
+            // src="https://cdn.capsai.co/landingpagevideomrbeast.mp4"
+            src="/landingmrbeast.mp4"
+            className="w-full h-auto max-h-[90vh] md:h-[500px] object-contain rounded-2xl"
+            autoPlay
+            muted
+            loop
+            playsInline
+          /> */}
           <Image
             src="https://cdn.capsai.co/landing_image.webp"
             alt="Capsai Image List"
@@ -64,5 +74,6 @@ export default function ImageList() {
         </div>
       </div>
     </div>
+
   );
 }

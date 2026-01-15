@@ -8,8 +8,6 @@ import useUserData from "@/hooks/useUserData";
 import { IoIosArrowDown } from "react-icons/io";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import arrow from "../assets/icon/logoutArrow.png";
-// ThemeToggle disabled due to inconsistent styling in dark mode
-// TODO: Fix dark mode styling and re-enable
 import ThemeToggle from "./ui/ThemeToggle";
 
 const auth = getAuth();
@@ -70,7 +68,7 @@ const AppNavBar = () => {
             : `Hello ${userData?.name || "User"} 👋🏼`}
         </h1>
         <div className="flex items-center gap-4">
-        {/* <ThemeToggle/> */}
+        <ThemeToggle/>
         {shouldHideNavbar ? (
           <Link
             href="/login"
