@@ -16,6 +16,8 @@ import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import { styled } from "@mui/system";
 import useUserData from "@/hooks/useUserData";
 import { useTheme } from "../../context/ThemeContext";
+// ThemeToggle disabled due to inconsistent styling in dark mode
+// TODO: Fix dark mode styling and re-enable
 import ThemeToggle from "../../components/ui/ThemeToggle";
 
 import { signOut, getAuth } from "firebase/auth";
@@ -349,7 +351,7 @@ export default function Navbar() {
                 </div>
               </>
             )}
-            <ThemeToggle />
+            {/* <ThemeToggle /> */}
           </div>
         </>
         <div

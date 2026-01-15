@@ -11,6 +11,8 @@ import { useTheme } from "../../context/ThemeContext";
 import iIcon from "../../assets/icon/iIcon.png";
 import timeIcon from "../../assets/Vector.png";
 import arrow from "../../assets/icon/logoutArrow.png";
+// ThemeToggle disabled due to inconsistent styling in dark mode
+// TODO: Fix dark mode styling and re-enable
 import ThemeToggle from "../ui/ThemeToggle";
 const MobileNavbar = ({
   open,
@@ -225,7 +227,7 @@ const MobileNavbar = ({
       {loggedIn && (
         <Link
           href="/"
-          className="flex items-center justify-center gap-3 px-0 mx-auto py-1.5 mb-12 -mt-1.5 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[91%]"
+          className="flex items-center justify-center gap-3 px-0 mx-auto py-1.5 mb-20 -mt-1.5 border rounded-full border-stone-300 text-stone-700 dark:text-stone-400 w-[91%]"
           onClick={handleLogout}
         >
           <h2 className="font-bold">Logout</h2>

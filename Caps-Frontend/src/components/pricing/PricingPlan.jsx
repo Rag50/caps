@@ -6,6 +6,7 @@ import { useAppContext } from "@/context/AppContext";
 import useUserData from "@/hooks/useUserData";
 import { app } from "../../utils/firebaseConfig";
 import { DodoPayments } from "dodopayments-checkout";
+import { load } from "@cashfreepayments/cashfree-js";
 import {
   addDoc,
   collection,
@@ -43,18 +44,17 @@ const PricingPlan = ({ plandata, onClose }) => {
     setSelectedCountry(option.value);
     setSelectedIndex(0);
   };
-  /////////////
-  // Comment this block because its causing auto logs on console
-  /////////////
+  // Cashfree SDK state
+  const [cashfree, setCashfree] = useState(null);
 
-  // let cashfree;
-  // let initializeSDK = async function () {
-  //   cashfree = await load({
-  //     mode: "production",
-  //   });
-  // };
-
-  // initializeSDK();
+  // Initialize Cashfree
+  useEffect(() => {
+    const init = async () => {
+      const sdk = await load({ mode: "production" });
+      setCashfree(sdk);
+    };
+    init();
+  }, []);
   const db = getFirestore(app);
 
   const redirect = () => {
@@ -188,10 +188,9 @@ const PricingPlan = ({ plandata, onClose }) => {
     } catch (error) {
       console.error("Dodo payment error:", error);
       alert(
-        `Dodo payment failed: ${
-          error.response?.data?.message ||
-          error.response?.data?.error ||
-          "Payment processing failed"
+        `Dodo payment failed: ${error.response?.data?.message ||
+        error.response?.data?.error ||
+        "Payment processing failed"
         }`
       );
       setPaymentFailure(true);
@@ -311,12 +310,12 @@ const PricingPlan = ({ plandata, onClose }) => {
 
   return (
     <div
-      className={`${
-        isEditVideo
+      onClick={(e) => e.stopPropagation()}
+      className={`${isEditVideo
           ? `w-full max-h-[80vh] bg-white rounded-t-[20px] border-2 border-[#F0F0F0] p-3 sm:px-6
           z-[500] fixed bottom-0 left-0 right-0 sm:static sm:w-[420px] sm:rounded-[20px] sm:max-h-none`
           : "w-[375px] sm:w-[420px] mx-auto p-3 mt-12 sm:mt-0 bg-white dark:bg-[#1C1D1F] border-2 border-[#F0F0F0] dark:border-[#262729] rounded-[20px]"
-      }`}
+        }`}
     >
       {/* Close Button */}
       <div className="flex items-center justify-between">
@@ -369,11 +368,10 @@ const PricingPlan = ({ plandata, onClose }) => {
                   {/* Radio Ring */}
                   <div
                     className={`absolute top-1 right-2 w-4 h-4 rounded-full
-            ${
-              isActive
-                ? "border-[3px] border-black bg-white"
-                : "border border-[#B0B0B0] bg-white"
-            }`}
+            ${isActive
+                        ? "border-[3px] border-black bg-white"
+                        : "border border-[#B0B0B0] bg-white"
+                      }`}
                   />
 
                   {/* Price */}
@@ -478,9 +476,8 @@ const PricingPlan = ({ plandata, onClose }) => {
                 <div
                   className="h-full bg-black transition-all"
                   style={{
-                    width: `${
-                      (selectedIndex / (priceOptions.length - 1)) * 100
-                    }%`,
+                    width: `${(selectedIndex / (priceOptions.length - 1)) * 100
+                      }%`,
                   }}
                 />
               </div>
@@ -489,9 +486,8 @@ const PricingPlan = ({ plandata, onClose }) => {
               <div
                 className="absolute top-1/2 -translate-y-1/2 pointer-events-none"
                 style={{
-                  left: `calc(${
-                    (selectedIndex / (priceOptions.length - 1)) * 100
-                  }% - 10px)`,
+                  left: `calc(${(selectedIndex / (priceOptions.length - 1)) * 100
+                    }% - 10px)`,
                 }}
               >
                 <div className="w-6 h-6 rounded-full border-4 border-white bg-black flex items-center justify-center shadow">
