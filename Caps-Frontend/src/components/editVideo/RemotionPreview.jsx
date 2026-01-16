@@ -39,52 +39,52 @@ const RemotionPreview = React.forwardRef(({
         };
     }, [videoSrc, setDuration]);
 
-    /* ================= NORMALIZE SUBTITLES ================= */
+  /* ================= NORMALIZE SUBTITLES ================= */
 
-    const normalizedSubtitles = React.useMemo(() => {
-        return (subtitles || []).map((s) => ({
-            ...s,
-            startTime:
-                typeof s.startSeconds === "number"
-                    ? s.startSeconds
-                    : parseTime(s.startTime),
-            endTime:
-                typeof s.endSeconds === "number"
-                    ? s.endSeconds
-                    : parseTime(s.endTime),
-        }));
-    }, [subtitles]);
+  const normalizedSubtitles = React.useMemo(() => {
+    return (subtitles || []).map((s) => ({
+      ...s,
+      startTime:
+        typeof s.startSeconds === "number"
+          ? s.startSeconds
+          : parseTime(s.startTime),
+      endTime:
+        typeof s.endSeconds === "number"
+          ? s.endSeconds
+          : parseTime(s.endTime),
+    }));
+  }, [subtitles]);
 
-    /* ================= STYLE RESOLUTION ================= */
+  /* ================= STYLE RESOLUTION ================= */
 
-    const resolvedStyle = useResolvedStyles(style);
+  const resolvedStyle = useResolvedStyles(style);
 
-    // console.log("RemotionPreview → resolvedStyle", resolvedStyle);
+  // console.log("RemotionPreview → resolvedStyle", resolvedStyle);
 
 
-    /* ================= RENDER ================= */
+  /* ================= RENDER ================= */
 
     return (
-        <div
-            // className="border-4 border-green-500"
-            style={{
-                width: '100%',
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-            }}>
+        <div 
+        // className="border-4 border-green-500"
+        style={{
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+        }}>
             <div
-                // className="border-4 border-red-500"
-                style={{
-                    width: 'auto',
-                    height: '100%',
-                    aspectRatio: '9/16',
-                    borderRadius: 8,
-                    boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
-                    overflow: 'hidden'
-                }}>
+            // className="border-4 border-red-500"
+            style={{
+                width: 'auto',
+                height: '100%',
+                aspectRatio: '9/16',
+                borderRadius: 8,
+                boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
+                overflow: 'hidden'
+            }}>
                 <Player
                     // className="border-4 border-blue-500"
                     ref={ref}
@@ -104,7 +104,7 @@ const RemotionPreview = React.forwardRef(({
                         height: '100%',
                     }}
                     controls={false}
-                    clickToPlay={false}
+                    clickToPlay={true}
                     muted={isMuted}
                 />
             </div>
@@ -113,3 +113,4 @@ const RemotionPreview = React.forwardRef(({
 });
 
 export default RemotionPreview;
+    

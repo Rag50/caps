@@ -282,9 +282,9 @@ export const SubtitleRenderer: React.FC<{
           src={staticFile("watermark.png")}
           style={{
             position: "absolute",
-            top: 40,
-            right: 40,
-            width: 160,
+            top: 250,
+            right: 80,
+            width: 300,
             opacity: 0.6,
           }}
         />
