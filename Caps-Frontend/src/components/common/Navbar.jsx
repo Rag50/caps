@@ -40,10 +40,14 @@ export default function Navbar() {
   const instagramreelsdownloader = pathname.includes(
     "/instagram-reels-downloader"
   );
+  const isWorkspaceProjects = pathname === "/workspace/projects";
+
   const uploadvideo = pathname.includes("/upload-video");
   const smartclips = pathname.includes("/smart-clips");
   const feedback = pathname.includes("/feedback");
   const help = pathname.includes("/help");
+  const blog = pathname.includes("/blog");
+
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
 
@@ -366,7 +370,8 @@ export default function Navbar() {
             help |
             projects |
             uploadvideo |
-            smartclips
+            smartclips |
+            blog
               ? "bg-white dark:bg-black border-b border-gray-300"
               : "bg-gradient-to-b from-black to-transparent"
           }`}
@@ -377,15 +382,38 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
             />
           )}
-          {routeText === "" || pathname === "/upload-video" ? (
+          {isWorkspaceProjects ? (
             <>
-              <Link href="/" className="">
+              <button
+                onClick={() => setOpen((prev) => !prev)}
+                className="p-2 text-2xl rounded-full border border-slate-400"
+              >
+                <IoMenu />
+              </button>
+
+              <p className="text-2xl" style={{ fontFamily: "Anton" }}>
+                {routeText}
+              </p>
+
+              <Link href="/feedback">
+                <Image
+                  src={require("./chat-icon.svg")}
+                  width={24}
+                  style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                  alt="feedback"
+                />
+              </Link>
+            </>
+          ) : routeText === "" || pathname === "/upload-video" ? (
+            <>
+              <Link href="/">
                 <Image
                   width={100}
                   src={theme === "dark" ? logoDark : logo}
-                  alt="Image"
+                  alt="Logo"
                 />
               </Link>
+
               <button
                 onClick={() => setOpen((prev) => !prev)}
                 className="p-2 text-2xl rounded-full bg-[#FFFFFF33]/20"
@@ -410,14 +438,17 @@ export default function Navbar() {
               >
                 <IoMenu />
               </button>
+
               <p className="text-2xl" style={{ fontFamily: "Anton" }}>
                 {routeText}
               </p>
+
               <Link href="/feedback">
                 <Image
                   src={require("./chat-icon.svg")}
                   width={24}
                   style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                  alt="feedback"
                 />
               </Link>
             </>

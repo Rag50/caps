@@ -72,9 +72,9 @@ const FeedbackComponent = () => {
 
       setSubmitted(true);
 
-      // route to projects after 3 seconds
+      // route to workspace after 3 seconds
       setTimeout(() => {
-        router.push("/projects");
+        router.push("/workspace");
       }, 3000);
     }
   };

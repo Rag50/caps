@@ -16,7 +16,7 @@ const PricingContainer = () => {
 
   return (
     <>
-      <div className="flex flex-col items-center justify-between h-screen mt-7 md:mt-0 md:pt-20 gap-7 dark:bg-black bg-[#F7F7F7]">
+      <div className="flex flex-col items-center justify-between mt-7 md:mt-0 md:pt-20 gap-7 ">
         {user && (
           <div className="flex md:mt-0 mt-6 items-center border dark:border-0 rounded-lg p-2 text-[#9898A8] dark:text-[#EDEDED] dark:bg-[#1D1C20] max-w-[90vw] mb-5">
             <Image src={require("./fuel.svg")} width={40} height={40} />
