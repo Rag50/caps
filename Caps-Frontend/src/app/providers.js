@@ -3,7 +3,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { SessionProvider } from "next-auth/react";
 import { useRouter, usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
 import { Toaster } from "react-hot-toast";
 import { AppProvider } from '@/context/AppContext';
 
@@ -35,7 +34,6 @@ const FullScreenLoader = () => (
 
 
 export function Providers({ children }) {
-  const { theme } = useTheme();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const { userData } = useUserData(user?.uid);
