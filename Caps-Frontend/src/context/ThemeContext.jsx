@@ -14,13 +14,7 @@ export const ThemeProvider = ({ children }) => {
   // All code is commented-out because the dark theme is not implemented in project
   ////////////
 
-
-  // const getInitialTheme = () => {
-  //   if (typeof window === 'undefined') return 'dark';
-  //   return localStorage.getItem('theme') || 'dark'; // default to dark
-  // };
-
-  // const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setTheme] = useState('light');
   // NEW: State to hold the currently active theme (light or dark)
   const [effectiveTheme, setEffectiveTheme] = useState('light');
 
