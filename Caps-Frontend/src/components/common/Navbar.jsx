@@ -336,15 +336,38 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
             />
           )}
-          {routeText === "" || pathname === "/upload-video" ? (
+          {isWorkspaceProjects ? (
             <>
-              <Link href="/" className="">
+              <button
+                onClick={() => setOpen((prev) => !prev)}
+                className="p-2 text-2xl rounded-full border border-slate-400"
+              >
+                <IoMenu />
+              </button>
+
+              <p className="text-2xl" style={{ fontFamily: "Anton" }}>
+                {routeText}
+              </p>
+
+              <Link href="/feedback">
+                <Image
+                  src={require("./chat-icon.svg")}
+                  width={24}
+                  style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                  alt="feedback"
+                />
+              </Link>
+            </>
+          ) : routeText === "" || pathname === "/upload-video" ? (
+            <>
+              <Link href="/">
                 <Image
                   width={100}
                   src={theme === "dark" ? logoDark : logo}
-                  alt="Image"
+                  alt="Logo"
                 />
               </Link>
+
               <button
                 onClick={() => setOpen((prev) => !prev)}
                 className="p-2 text-2xl rounded-full border border-slate-400"
@@ -393,14 +416,17 @@ export default function Navbar() {
               >
                 <IoMenu />
               </button>
+
               <p className="text-2xl" style={{ fontFamily: "Anton" }}>
                 {routeText}
               </p>
+
               <Link href="/feedback">
                 <Image
                   src={require("./chat-icon.svg")}
                   width={24}
                   style={{ filter: theme === "dark" ? "invert(1)" : "" }}
+                  alt="feedback"
                 />
               </Link>
             </>
