@@ -88,11 +88,6 @@ export default function YtShorts() {
       return;
     }
 
-    // for now the user is redirecting to another website if he use the youtube website service of caps.ai
-    
-    window.location.href = "https://vidssave.com/youtube-shorts-download";
-    return;
-
     setError("");
     setVideoData(null);
     setVideoInfo(null);
@@ -431,9 +426,12 @@ export default function YtShorts() {
                           <span className="ml-2">{fetchPercentage}%</span>
                         </span>
                       ) : (
+                        // use href to redirect user to different download service
                         <>
                           <Download />
-                          Get Video
+                          <a href="https://vidssave.com/youtube-shorts-download">
+                            Get Video
+                          </a>
                         </>
                       )}
                     </button>
