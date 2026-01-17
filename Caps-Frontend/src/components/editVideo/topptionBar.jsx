@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { useTheme } from "../../context/ThemeContext";
+import { useTheme } from "next-themes";
 import ReactDOM from "react-dom";
 import { isMobile } from "react-device-detect";
 
@@ -56,18 +56,18 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji, toggleEmojis
         {options.map((item) => {
           const isEmoji = item.key === "emoji";
           const disabled = item.comingSoon || (isEmoji && Aiemoji);
-          
+
           // Debug logging
           // console.log('TopOptionsBar AIeditorPopUp - hasEmojis:', hasEmojis, 'Aiemoji:', Aiemoji, 'isEmoji:', isEmoji);
-          
+
           const ctaLabel = item.comingSoon
             ? "Coming soon"
             : Aiemoji && isEmoji
-            ? "Loading..."
-            : hasEmojis
-            ? "Remove"
-            : "Apply";
-          
+              ? "Loading..."
+              : hasEmojis
+                ? "Remove"
+                : "Apply";
+
           // console.log('TopOptionsBar AIeditorPopUp - ctaLabel:', ctaLabel);
 
           return (
@@ -96,10 +96,9 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji, toggleEmojis
               <button
                 disabled={disabled}
                 className={`p-1 text-[13px] border border-black text-blue-500 rounded-md font-semibold text-center items-center justify-center w-[80px] h-[30px]
-                  ${
-                    item.comingSoon
-                      ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
-                      : hasEmojis
+                  ${item.comingSoon
+                    ? "bg-[#F0F0F0] text-[#B0B0B0] border-[#F0F0F0] cursor-not-allowed"
+                    : hasEmojis
                       ? "text-red-500 border-[#FF6B6B]  dark:bg-[#FF6B6B] dark:border-none"
                       : "bg-[#ffffff] text-black border-[#F0F0F0] dark:bg-black dark:text-white dark:border-none hover:bg-[#F5F5F5]"
                   }
@@ -109,15 +108,15 @@ const AIeditorPopUp = ({ position, onClose, AIEmojiHadler, Aiemoji, toggleEmojis
                   item.comingSoon
                     ? undefined
                     : () => {
-                        if (!Aiemoji) {
-                          if (hasEmojis && toggleEmojis) {
-                            toggleEmojis();
-                          } else if (AIEmojiHadler) {
-                            AIEmojiHadler();
-                          }
-                          onClose && onClose();
+                      if (!Aiemoji) {
+                        if (hasEmojis && toggleEmojis) {
+                          toggleEmojis();
+                        } else if (AIEmojiHadler) {
+                          AIEmojiHadler();
                         }
+                        onClose && onClose();
                       }
+                    }
                 }
               >
                 {ctaLabel}
@@ -166,11 +165,10 @@ const TopOptionsBar = ({
           <div
             key={index}
             onClick={() => handleOptionClick(item)}
-            className={`w-full h-10 flex justify-center items-center rounded-[6px] font-semibold ${
-              item === videoOptionSession
+            className={`w-full h-10 flex justify-center items-center rounded-[6px] font-semibold ${item === videoOptionSession
                 ? "bg-white shadow py-1.5 px-4 font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                 : "font-normal text-[#757575] py-1.5 px-4"
-            }`}
+              }`}
           >
             {item}
           </div>

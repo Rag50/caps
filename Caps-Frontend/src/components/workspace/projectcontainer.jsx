@@ -266,7 +266,7 @@ const ProjectContainer = ({
               width={24}
               height={24}
             />
-          </button> 
+          </button>
         </div>
       </div>
 
@@ -291,11 +291,11 @@ const ProjectContainer = ({
                   top: `${dropdownPosition.top}px`,
                   left: `${dropdownPosition.left}px`,
                   zIndex: 9999
-                }} 
+                }}
                 className="w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5"
               >
                 <div className="p-[10px] flex flex-col gap-[6px]">
-                   <button
+                  <button
                     onClick={() => hadleEditvideo(projectid)}
                     className="flex items-center p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
                   >
@@ -305,8 +305,8 @@ const ProjectContainer = ({
                       className="ml-1 mr-2 h-[18px] w-[18px] "
                     />
                     Edit
-                  </button> 
-                  <div className="border-t border-gray-200" />  
+                  </button>
+                  <div className="border-t border-gray-200" />
                   <button
                     onClick={() => handledownloadVideo(outputVideoUrl)}
                     className="flex items-center p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"

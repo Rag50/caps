@@ -15,7 +15,7 @@ import { deleteCookie } from "../../utils/cookieUtil";
 import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
 import { styled } from "@mui/system";
 import useUserData from "@/hooks/useUserData";
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from 'next-themes';
 import ThemeToggle from '../../components/ui/ThemeToggle'
 
 
@@ -100,16 +100,16 @@ export default function Navbar() {
     try {
       // Clear access token cookie
       deleteCookie("accessToken");
-      
+
       // Sign out from both Firebase and NextAuth simultaneously
       await Promise.all([
         signOut(auth),
         nextAuthSignOut({ redirect: false })
       ]);
-      
+
       // Clear any session storage
       sessionStorage.removeItem("redirected");
-      
+
       // Force redirect to home page
     } catch (error) {
       console.error("Logout error:", error);
@@ -124,7 +124,7 @@ export default function Navbar() {
     setOpen(!open);
     setAnchor(event.currentTarget);
   };
-  
+
   const id = open ? "simple-popup" : undefined;
 
   return (
@@ -146,46 +146,46 @@ export default function Navbar() {
               Pricing
             </Link>
             {" "}
-                <div className="inline-block relative text-left">
-                  <Link href="/blog" className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]">Blogs</Link>
-                  <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="pl-7 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
-                  >
-                    Free Tools  ▾
-                  </button>
+            <div className="inline-block relative text-left">
+              <Link href="/blog" className="px-4 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]">Blogs</Link>
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="pl-7 py-2 rounded-md dark:font-black dark:text-[#B3B3B3]"
+              >
+                Free Tools  ▾
+              </button>
 
-                  {isOpen && (
-                    <div className="absolute -left-12 top-9 z-10 mt-2 w-60 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
-                      <div className="">
-                        <button
-                          onClick={() => handleSelect('/youtube-short-downloader')}
-                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          YouTube Shorts Downloader
-                        </button>
-                        <button
-                          onClick={() => handleSelect('/youtube-thumbnail-downloader')}
-                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          YouTube Thumbnail Downloader
-                        </button>
-                        <button
-                          onClick={() => handleSelect('/instagram-reels-downloader')}
-                          className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
-                        >
-                          Instagram Reels Downloader
-                        </button>
-                        {/* Add more tools here as needed */}
-                      </div>
-                    </div>
-                  )}
+              {isOpen && (
+                <div className="absolute -left-12 top-9 z-10 mt-2 w-60 bg-white dark:bg-[#1f1f1f] rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
+                  <div className="">
+                    <button
+                      onClick={() => handleSelect('/youtube-short-downloader')}
+                      className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                    >
+                      YouTube Shorts Downloader
+                    </button>
+                    <button
+                      onClick={() => handleSelect('/youtube-thumbnail-downloader')}
+                      className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                    >
+                      YouTube Thumbnail Downloader
+                    </button>
+                    <button
+                      onClick={() => handleSelect('/instagram-reels-downloader')}
+                      className="block px-4 py-2 w-full text-sm font-black text-left text-blue-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                    >
+                      Instagram Reels Downloader
+                    </button>
+                    {/* Add more tools here as needed */}
+                  </div>
                 </div>
+              )}
+            </div>
             {loggedIn ? (
               <>
                 <div className="flex gap-5 justify-center items-center">
                   <div
-                    className= {`flex items-center gap-2 border p-2 ${isHomePage ? "text-white bg-black" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
+                    className={`flex items-center gap-2 border p-2 ${isHomePage ? "text-white bg-black" : "bg-white border-stone-300"} border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
                     onClick={() => router.push("/workspace/projects")}
                   >
                     <div className="flex items-center">
@@ -209,11 +209,10 @@ export default function Navbar() {
                       ) : (
                         userData && (
                           <div
-                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
-                              userData.usertype === "free"
+                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
                                 ? "text-[#3FB81B] bg-[#E8FFE7]"
                                 : "text-[#FFFFFF] bg-[#D100D5]"
-                            }`}
+                              }`}
                           >
                             {userData.usertype === "free" ? "Free" : "Premium"}
                           </div>
@@ -244,25 +243,23 @@ export default function Navbar() {
                       {userData?.usertype === "free" ? (
                         <div className="w-full bg-[#F4F4F4] rounded-full h-2 m-2">
                           <div
-                            className={`h-2 rounded-full ${
-                              userData
+                            className={`h-2 rounded-full ${userData
                                 ? userData.videomins <= 2
                                   ? "bg-red-500"
                                   : "bg-[#00BE13]"
                                 : "bg-[#00BE13]"
-                            }`}
+                              }`}
                             style={{
-                              width: `${
-                                userData
+                              width: `${userData
                                   ? userData.videomins === 0
                                     ? 0
                                     : userData.videomins <= 1
-                                    ? 33 * userData.videomins
-                                    : userData.videomins <= 2
-                                    ? 33 + 33 * (userData.videomins - 1)
-                                    : 66 + 34 * (userData.videomins - 2)
+                                      ? 33 * userData.videomins
+                                      : userData.videomins <= 2
+                                        ? 33 + 33 * (userData.videomins - 1)
+                                        : 66 + 34 * (userData.videomins - 2)
                                   : 0
-                              }%`,
+                                }%`,
                             }}
                           />
                         </div>
@@ -304,7 +301,7 @@ export default function Navbar() {
                 </BasePopup>
                 {/* <ThemeToggle/> */}
               </>
-              
+
             ) : (
               <>
                 <div className="flex gap-5 justify-center items-center">
@@ -319,13 +316,13 @@ export default function Navbar() {
                   >
                     {" "}
                   </Button>
-                  
+
                   {/* <ThemeToggle/> */}
 
                 </div>
               </>
             )}
-            <ThemeToggle/>
+            <ThemeToggle />
           </div>
         </>
         <div
@@ -394,7 +391,7 @@ export default function Navbar() {
                 </Link>
                 <div
                   className="flex gap-2 py-2 px-4 rounded-[8px] text-white bg-[#1D1C20]  font-medium"
-                  //onClick={handleexport}
+                //onClick={handleexport}
                 >
                   <Image
                     width={18}

@@ -11,7 +11,7 @@ import foldericon from "../../assets/icon/folderImage.png";
 import SimpleTimeline from "./SimpleTimeline";
 import iIcon from "../../assets/icon/iIcon.png";
 import { FaClosedCaptioning, FaPlay, FaPause } from "react-icons/fa";
-import { useTheme } from "../../context/ThemeContext";
+import { useTheme } from "next-themes";
 import RemotionPreview from "./RemotionPreview";
 import BottomSheet from "./common/BottomSheet";
 import CaptionContent from "./captionContent";
@@ -195,7 +195,7 @@ const Editor = ({
 
   // Using style presets from remotion/stylePresets.tsx
   const stylePresetNames = [
-    'buzz', 'ice', 'shine','beast', 'glow','blast', 'frost', 'dhurandar' ,'good', 'drag', 'across',   'cyber'
+    'buzz', 'ice', 'shine', 'beast', 'glow', 'blast', 'frost', 'dhurandar', 'good', 'drag', 'across', 'cyber'
   ];
 
   const captionColors = useAppStore((state) => state.captionColors);
@@ -511,7 +511,7 @@ const Editor = ({
         const token = await auth.currentUser?.getIdToken?.();
         const formData = new FormData();
         // in the gcs path only pass the file name not the completevideourl
-        const urlWithoutParams = videourl.split("?")[0]; 
+        const urlWithoutParams = videourl.split("?")[0];
         const filename = urlWithoutParams.split("/").pop();
 
 
@@ -1571,7 +1571,7 @@ const Editor = ({
 
 
 
-            
+
           </div>
         </div>
       </div>

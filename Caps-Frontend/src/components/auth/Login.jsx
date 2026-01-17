@@ -31,7 +31,7 @@ import {
 } from "firebase/firestore";
 import { app } from "../../utils/firebaseConfig";
 import axios from "axios";
-import { useTheme } from "../../context/ThemeContext";
+import { useTheme } from "next-themes";
 import BottomSheet from "../common/bottomsheet";
 import TopRightNotification from "../common/topnotification";
 import { getuid } from "process";
@@ -118,7 +118,7 @@ export default function Login({ type, api }) {
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/sendVerificationCode-email-auth`,
         { email }
         /// setMessage state is not defined that is not catching the error message . 
-        
+
       );
       setIsLoading(false);
       setOtpsent(true);
@@ -128,7 +128,7 @@ export default function Login({ type, api }) {
   };
 
   const handleVerify = async (otp) => {
-    
+
     const code = Number(otp);
     uid = generateRandomUserId();
 
@@ -258,11 +258,10 @@ export default function Login({ type, api }) {
                 {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
                 <button
                   onClick={handleEmailLogin}
-                  className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white dark:bg-white dark:text-black font-bold px-8 sm:px-12 py-3 duration-300 ${
-                    isLoading
+                  className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white dark:bg-white dark:text-black font-bold px-8 sm:px-12 py-3 duration-300 ${isLoading
                       ? "opacity-50 pointer-events-none"
                       : "hover:opacity-80"
-                  }`}
+                    }`}
                   disabled={isLoading}
                 >
                   {isLoading ? "Sending..." : "Send Verification Code"}
@@ -384,9 +383,8 @@ const OTPComponent = ({ onVerify, resendOTP, email }) => {
         </div>
         <button
           onClick={handleVerify}
-          className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${
-            isLoading ? "opacity-50 pointer-events-none" : "hover:opacity-80"
-          }`}
+          className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${isLoading ? "opacity-50 pointer-events-none" : "hover:opacity-80"
+            }`}
           disabled={isLoading}
         >
           {isLoading ? "Verifying..." : "Submit"}

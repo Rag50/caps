@@ -1,6 +1,6 @@
 'use client';
 
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from 'next-themes';
 import { FiSun, FiMoon } from 'react-icons/fi';
 import { useEffect, useState } from 'react';
 
@@ -52,24 +52,21 @@ export default function ThemeToggle() {
     >
       {/* The sliding circle element */}
       <div
-        className={`absolute w-6 h-6 bg-white dark:bg-[#313131] border dark:border-[#313131] rounded-full transition-transform duration-300 transform ${
-          isDarkMode ? 'translate-x-[30px]' : 'translate-x-[2px]'
-        }`}
+        className={`absolute w-6 h-6 bg-white dark:bg-[#313131] border dark:border-[#313131] rounded-full transition-transform duration-300 transform ${isDarkMode ? 'translate-x-[30px]' : 'translate-x-[2px]'
+          }`}
       ></div>
 
       {/* Container for the two icons */}
       <div className="flex relative z-10 justify-between items-center px-1 w-full h-full">
         {/* Sun Icon */}
         <FiSun
-          className={`w-5 h-5 transition-colors duration-300 ${
-            !isDarkMode ? 'text-yellow-400' : 'text-gray-400 dark:text-gray-500'
-          }`}
+          className={`w-5 h-5 transition-colors duration-300 ${!isDarkMode ? 'text-yellow-400' : 'text-gray-400 dark:text-gray-500'
+            }`}
         />
         {/* Moon Icon */}
         <FiMoon
-          className={`w-5 h-5 transition-colors duration-300 ${
-            isDarkMode ? 'text-white' : 'text-gray-400 dark:text-gray-500'
-          }`}
+          className={`w-5 h-5 transition-colors duration-300 ${isDarkMode ? 'text-white' : 'text-gray-400 dark:text-gray-500'
+            }`}
         />
       </div>
     </div>

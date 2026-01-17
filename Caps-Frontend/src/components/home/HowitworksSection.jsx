@@ -9,7 +9,7 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [bgimage, setbgimage] = useState(
     bgimageget ||
-      "https://cdn.capsai.co/Group%201686554440.png"
+    "https://cdn.capsai.co/Group%201686554440.png"
   );
 
   const checkScrollButtons = () => {
@@ -86,7 +86,7 @@ const HowitworksSection = ({ bgimageget, isHome }) => {
   );
 };
 export default HowitworksSection;
-const Card1 = ({}) => {
+const Card1 = ({ }) => {
   return (
     <div
       className=" md:w-[376px] md:h-[376px] w-[230px] h-[230px] p-5 md:rounded-[32px] rounded-[20px] flex flex-col  items-end justify-between "

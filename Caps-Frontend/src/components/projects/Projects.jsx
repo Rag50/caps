@@ -38,8 +38,8 @@ const Project = ({
     <div className="">
       <div className="">
         {thumbnailUrl ? (
-          <Image 
-            src={thumbnailUrl} 
+          <Image
+            src={thumbnailUrl}
             alt={`Video ${videoindex + 1} thumbnail`}
             width={165}
             height={136}

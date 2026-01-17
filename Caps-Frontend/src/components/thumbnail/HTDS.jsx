@@ -1,5 +1,5 @@
 import React from 'react'
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from 'next-themes';
 
 const HTDS = () => {
     const { theme } = useTheme();
@@ -57,7 +57,7 @@ const HTDS = () => {
                                 key={step.id}
                                 className="flex-1 p-6 shadow-xl rounded-3xl bg-opacity-60 backdrop-blur-xl dark:shadow-none"
                                 style={{
-                                    background: theme==='dark' ? '#262729' :  'linear-gradient(123.98deg, #FFF5FF 4.25%, #E8F4FF 49.4%, #FFE7E9 100.03%)',
+                                    background: theme === 'dark' ? '#262729' : 'linear-gradient(123.98deg, #FFF5FF 4.25%, #E8F4FF 49.4%, #FFE7E9 100.03%)',
                                 }}
                             >
                                 <h2 className="mb-4 text-3xl font-black text-black dark:text-white">
