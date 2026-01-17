@@ -1,5 +1,5 @@
 // next-sitemap.config.js
-import client from './src/sanity.js';
+const client = require('./src/sanity.js');
 
 /** Sanity blog query */
 const QUERY = `
@@ -73,4 +73,4 @@ const config = {
   },
 };
 
-export default config;
+module.exports = config;

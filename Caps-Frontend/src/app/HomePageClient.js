@@ -31,8 +31,8 @@ export default function HomePageClient() {
       const sessionId = getCookie("sessionId");
       const body = {
         iss: "https://accounts.google.com",
-        azp: process.env.NEXT_CLIENT_ID,
-        aud: process.env.NEXT_CLIENT_ID,
+        azp: process.env.NEXT_PUBLIC_CLIENT_ID,
+        aud: process.env.NEXT_PUBLIC_CLIENT_ID,
         email: session.user?.email,
         email_verified: true,
         name: session.user?.name,
