@@ -1,5 +1,5 @@
 "use client";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 
 import React, { useState, useRef } from "react";
 // Using inline SVGs for icons to remove dependency on @mui/icons-material
@@ -63,22 +63,22 @@ export default function TestimonialCarousel() {
       <div className="relative w-[88%] mx-auto">
         {/* Carousel viewport with overflow hidden */}
         <div className="relative overflow-hidden">
-          {/* Inner container that is now scrollable */}
-          <div
-            ref={scrollContainerRef}
-            className="flex items-center space-x-8 overflow-x-auto scroll-smooth scrollbar-hide"
-          >
-            {/* Mapping through the images to create slides */}
-            {imageTestimonials.map((src, index) => (
-              <div key={index} className="flex-shrink-0">
-                <img
-                  src={src}
-                  alt={`Testimonial card ${index + 1}`}
-                  className="object-contain w-auto h-auto max-w-[80vw] md:max-w-sm rounded-lg"
-                />
-              </div>
-            ))}
-          </div>
+            {/* Inner container that is now scrollable */}
+            <div
+                ref={scrollContainerRef}
+                className="flex items-center space-x-8 overflow-x-auto scroll-smooth scrollbar-hide"
+            >
+                {/* Mapping through the images to create slides */}
+                {imageTestimonials.map((src, index) => (
+                    <div key={index} className="flex-shrink-0">
+                         <img
+                            src={src}
+                            alt={`Testimonial card ${index + 1}`}
+                            className="object-contain w-auto h-auto max-w-[80vw] md:max-w-sm rounded-lg"
+                        />
+                    </div>
+                ))}
+            </div>
         </div>
       </div>
 

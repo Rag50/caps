@@ -5,7 +5,7 @@ import image1dark from "../../assets/home/image1dark.svg";
 import { useTheme } from "next-themes";
 
 export default function CardSection1() {
-  const { theme } = useTheme();
+  const {theme} = useTheme();
   return (
     <section className="flex justify-center flex-wrap lg:flex-nowrap gap-10 lg:gap-20 px-5 lg:px-0 ">
       <div className="md:w-[574px] md:h-[563px] w-[350px] h-[370px] bg-[#2E6BDA] dark:bg-[#1D1C20] rounded-3xl ">

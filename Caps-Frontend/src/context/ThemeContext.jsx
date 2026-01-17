@@ -54,15 +54,9 @@ export const ThemeProvider = ({ children }) => {
     }
   }, [theme]);
 
-  const toggleTheme = () => {
-    const newTheme = effectiveTheme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-  };
-
   const value = {
-    theme: effectiveTheme, // Alias for effectiveTheme - components expect 'theme'
+    // theme, // The user's setting: 'light', 'dark', or 'auto'
     effectiveTheme, // The resulting theme: 'light' or 'dark'
-    toggleTheme, // Toggle function for components that use it
     setTheme: (newTheme) => {
       // localStorage.setItem('theme', newTheme);
       // setTheme(newTheme);
