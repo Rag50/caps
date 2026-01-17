@@ -10,7 +10,7 @@ import SubmittedComponent from "./Submitted";
 import { useAppContext } from '@/context/AppContext';
 import useUserData from "@/hooks/useUserData";
 import axios from "axios";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 
 const Star = ({ filled, onClick, theme }) => (
   <div
@@ -35,8 +35,8 @@ const FeedbackComponent = () => {
   const [isFeedBackEmpty, setIsFeedBackEmpty] = useState(false);
   const formData = new FormData();
   const [submitted, setSubmitted] = useState(false);
-  const { user } = useAppContext();
-  const { userData } = useUserData(user?.uid);
+  const {user } = useAppContext();
+  const { userData} = useUserData(user?.uid);
   const [rating, setRating] = useState(3);
 
   const emojis = ["😠", "😐", "🙂", "😊", "😍"];

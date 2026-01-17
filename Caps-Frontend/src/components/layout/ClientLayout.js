@@ -24,7 +24,7 @@ export default function ClientLayout({ children }) {
   // State management remains here
   const [user, setUser] = useState(null);
   // Initialize loggedIn as null to represent "loading" state
-  const [loggedIn, setLoggedIn] = useState(null);
+  const [loggedIn, setLoggedIn] = useState(null); 
   const pathname = usePathname();
   const router = useRouter();
   const auth = getAuth(app);
@@ -67,16 +67,16 @@ export default function ClientLayout({ children }) {
     try {
       // Clear access token cookie
       deleteCookie("accessToken");
-
+      
       // Sign out from both Firebase and NextAuth simultaneously
       await Promise.all([
         signOut(auth),
         nextAuthSignOut({ redirect: false })
       ]);
-
+      
       // Clear any session storage
       sessionStorage.removeItem("redirected");
-
+      
       // Force redirect to home page
       window.location.href = "/";
     } catch (error) {

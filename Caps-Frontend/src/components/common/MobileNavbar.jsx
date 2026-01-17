@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { RxCross1 } from "./Icons";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import iIcon from "../../assets/icon/iIcon.png";
 import timeIcon from "../../assets/Vector.png";
 import arrow from "../../assets/icon/logoutArrow.png";
@@ -45,7 +45,7 @@ const MobileNavbar = ({
     router.push(path);
   };
 
-
+  
   return (
     <div
       className={`md:hidden fixed top-0 left-0 
@@ -143,17 +143,18 @@ const MobileNavbar = ({
           style={{
             background:
               theme === "dark"
-                ? "black" // 🌑 dark mode bg
-                : "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
+              ? "black" // 🌑 dark mode bg
+              : "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
           }}
         >
           <div className="flex flex-col items-start justify-center h-full gap-4">
             {userData && (
               <div
-                className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
+                className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
+                  userData.usertype === "free"
                     ? "text-[#3FB81B] bg-[#E8FFE7] dark:bg-gray-700"
                     : "bg-[#FFFFFF] text-[#A043E4] dark:bg-gray-900"
-                  }`}
+                }`}
               >
                 {userData.usertype === "free" ? "Free" : "Premium"}
               </div>
@@ -171,17 +172,19 @@ const MobileNavbar = ({
 
               <div className="w-full bg-[#a5a8a5] rounded-full h-2 mt-2">
                 <div
-                  className={`h-2 rounded-full ${userData?.usertype === "free"
+                  className={`h-2 rounded-full ${
+                    userData?.usertype === "free"
                       ? userData?.videomins <= 2
                         ? "bg-red-500"
                         : "bg-[#2E7D32]"
                       : getBackgroundColor(userData?.videomins)
-                    }`}
+                  }`}
                   style={{
-                    width: `${userData?.usertype === "free"
+                    width: `${
+                      userData?.usertype === "free"
                         ? getBackgroundColor(userData?.videomins)
                         : getDynamicWidth(userData?.videomins)
-                      }%`,
+                    }%`,
                   }}
                 />
               </div>
@@ -235,7 +238,7 @@ const MobileNavbar = ({
           <Image src={arrow} alt="logout" />
         </Link>
       )}
-      <ThemeToggle />
+      <ThemeToggle/>
     </div>
   );
 };

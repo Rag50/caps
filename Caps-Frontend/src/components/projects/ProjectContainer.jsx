@@ -138,7 +138,7 @@ export default function ProjectContainer() {
     setOpen(false); // Close the dropdown menu
     setAnchor(null); // Reset the anchor element
   }, []);
-
+  
   const handleLogout = useCallback(async () => {
     try {
       // Sign out from both Firebase and NextAuth simultaneously
@@ -146,10 +146,10 @@ export default function ProjectContainer() {
         signOut(auth),
         nextAuthSignOut({ redirect: false })
       ]);
-
+      
       // Clear any session storage
       sessionStorage.removeItem("redirected");
-
+      
       // Force redirect to home page
       window.location.href = "/";
     } catch (error) {
@@ -163,7 +163,7 @@ export default function ProjectContainer() {
     router.push("/edit-video");
     try {
       const user = auth.currentUser;
-
+     
       if (user && videoId) {
         console.log(
           `Fetching video data for user: ${user.uid}, video ID: ${videoId}`
@@ -186,7 +186,7 @@ export default function ProjectContainer() {
             isOneword: "true",
           });
 
-
+         
         } else {
           console.log("No such document!");
           // setError("No such document!");
@@ -370,10 +370,11 @@ export default function ProjectContainer() {
       <div className="flex flex-col items-start justify-center h-full gap-4">
         {userData && (
           <div
-            className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
+            className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
+              userData.usertype === "free"
                 ? "text-[#3FB81B] bg-[#E8FFE7]"
                 : "bg-[#FFFFFF] text-[#A043E4]"
-              }`}
+            }`}
           >
             {userData.usertype === "free" ? "Free" : "Premium"}
           </div>
@@ -397,17 +398,19 @@ export default function ProjectContainer() {
   const renderProgressBar = () => (
     <div className="w-full bg-[#C9E3CB] rounded-full h-2 mt-2">
       <div
-        className={`h-2 rounded-full ${userData?.usertype === "free"
+        className={`h-2 rounded-full ${
+          userData?.usertype === "free"
             ? userData?.videomins <= 2
               ? "bg-red-500"
               : "bg-[#2E7D32]"
             : getBackgroundColor(userData?.videomins)
-          }`}
+        }`}
         style={{
-          width: `${userData?.usertype === "free"
+          width: `${
+            userData?.usertype === "free"
               ? getBackgroundColor(userData?.videomins)
               : getDynamicWidth(userData?.videomins)
-            }%`,
+          }%`,
         }}
       />
     </div>
@@ -499,7 +502,8 @@ export default function ProjectContainer() {
 
   const renderDragDropArea = () => (
     <div
-      className={`hidden md:block bg-white rounded-3xl border-2 border-dotted border-gray-300 w-full items-center mb-8 ${isDragging ? "bg-blue-50 border-blue" : ""}`}
+      className={`hidden md:block bg-white rounded-3xl border-2 border-dotted border-gray-300 w-full items-center mb-8 ${
+        isDragging ? "bg-blue-50 border-blue" : ""}`}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
@@ -538,10 +542,10 @@ export default function ProjectContainer() {
             style={
               theme === "dark"
                 ? {
-                  border: "1px solid",
-                  borderImageSource:
-                    "linear-gradient(180deg, #343236 0%, #38343F 100%)",
-                }
+                    border: "1px solid",
+                    borderImageSource:
+                      "linear-gradient(180deg, #343236 0%, #38343F 100%)",
+                  }
                 : { border: "1px solid #D4D4D4" }
             }
           />
@@ -582,14 +586,14 @@ export default function ProjectContainer() {
             style={
               theme === "dark"
                 ? {
-                  background: "#FFFFFF08",
-                  boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                  border: "1px solid #373739",
-                }
+                    background: "#FFFFFF08",
+                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                    border: "1px solid #373739",
+                  }
                 : {
-                  background: "#1F1F1F",
-                  boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                }
+                    background: "#1F1F1F",
+                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                  }
             }
           >
             <div>
@@ -678,14 +682,14 @@ export default function ProjectContainer() {
             style={
               theme === "dark"
                 ? {
-                  background: "#FFFFFF08",
-                  boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                  border: "1px solid #373739",
-                }
+                    background: "#FFFFFF08",
+                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                    border: "1px solid #373739",
+                  }
                 : {
-                  background: "#1F1F1F",
-                  boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                }
+                    background: "#1F1F1F",
+                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+                  }
             }
           >
             <div>

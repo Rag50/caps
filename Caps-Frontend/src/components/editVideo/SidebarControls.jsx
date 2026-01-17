@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import CustomSlider from './CustomSlider';
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 
 const SidebarControls = ({
     yPosition,
@@ -24,8 +24,8 @@ const SidebarControls = ({
                     <button
                         onClick={() => handleClick("position")}
                         className={`py-1.5 px-4 rounded-full text-xs font-medium transition-all ${activeControl === 'position'
-                            ? 'bg-white text-black dark:bg-gray-900 dark:text-white shadow-sm'
-                            : 'text-gray-600 dark:text-gray-400'
+                                ? 'bg-white text-black dark:bg-gray-900 dark:text-white shadow-sm'
+                                : 'text-gray-600 dark:text-gray-400'
                             }`}
                     >
                         Position
@@ -33,14 +33,14 @@ const SidebarControls = ({
                     <button
                         onClick={() => handleClick("size")}
                         className={`py-1.5 px-4 rounded-full text-xs font-medium transition-all ${activeControl === 'size'
-                            ? 'bg-white text-black dark:bg-gray-900 dark:text-white shadow-sm'
-                            : 'text-gray-600 dark:text-gray-400'
+                                ? 'bg-white text-black dark:bg-gray-900 dark:text-white shadow-sm'
+                                : 'text-gray-600 dark:text-gray-400'
                             }`}
                     >
                         Size
                     </button>
                 </div>
-
+                
                 {/* Y Position Indicator (Only show when Position is active) */}
                 {activeControl === 'position' && (
                     <div className="ml-auto flex items-center gap-1.5 text-sm">

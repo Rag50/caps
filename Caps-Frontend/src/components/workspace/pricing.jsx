@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import planData from "../../data/planData"; // ./PricingPlan.jsx
 import PricingPlan from "../../components/pricing/PricingPlan";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 
-const Pricing = ({ }) => {
+const Pricing = ({}) => {
   const { theme } = useTheme();
   return (
     <div className="flex items-center justify-center py-16 pl-12 dark:bg-black md:pb-48">

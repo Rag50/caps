@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useTheme } from "next-themes";
+import {useTheme} from "../../context/ThemeContext";
 
 
 const ThumbSlide = () => {
@@ -29,7 +29,7 @@ const ThumbSlide = () => {
     flexDirection: "column",
     alignItems: "center",
     zIndex: 9999,
-    marginBottom: "5px",
+    marginBottom:"5px",
   };
 
   const textStyle = {

@@ -15,18 +15,18 @@ export default function HomePageClient() {
   const [showAppBar, setShowAppBar] = useState(false);
   const [appbarcolor, setAppbarcolor] = useState(false);
   const [showMaintenanceModal, setShowMaintenanceModal] = useState(false); // Show by default, user can close it
-
+  
   // This hook is kept for functional consistency, but CSS is preferred for responsiveness.
   const [isClientMobile, setIsClientMobile] = useState(false);
   useEffect(() => {
     setIsClientMobile(isMobile);
   }, []);
-
+  
   // Effect for handling access token creation
   useEffect(() => {
     const accessToken = getCookie("accessToken");
     if (!session || accessToken) return;
-
+    
     const fetchData = async () => {
       const sessionId = getCookie("sessionId");
       const body = {
@@ -83,9 +83,9 @@ export default function HomePageClient() {
   return (
     <>
       {/* Maintenance Modal */}
-      <MaintenanceModal
-        isOpen={showMaintenanceModal}
-        onClose={() => setShowMaintenanceModal(false)}
+      <MaintenanceModal 
+        isOpen={showMaintenanceModal} 
+        onClose={() => setShowMaintenanceModal(false)} 
       />
 
       {/* Mobile App Bar */}

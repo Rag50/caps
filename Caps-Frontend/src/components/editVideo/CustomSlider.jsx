@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { useTheme } from 'next-themes';
+import { useTheme } from '../../context/ThemeContext';
 
 const CustomSlider = ({
     value,

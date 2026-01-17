@@ -13,7 +13,7 @@ import {
   shojumaru,
 } from "../lib/fonts";
 import { Providers } from "./providers";
-import { ThemeProvider } from "next-themes"; // Use next-themes since components import useTheme from it
+import { ThemeProvider } from "../context/ThemeContext"; // Your main theme provider
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -47,7 +47,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${inter.className} min-h-screen ${bangers.variable} ${blackHanSans.variable} ${voyage.variable} ${futura.variable} ${schibstedGrotesk.variable} ${bangersGoogle.variable} ${shojumaru.variable}`}
       >
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+        <ThemeProvider>
           {/* Wrap the application with your new client-side provider component */}
           <Providers>{children}</Providers>
         </ThemeProvider>

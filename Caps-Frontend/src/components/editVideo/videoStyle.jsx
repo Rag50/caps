@@ -4,7 +4,7 @@ import useAppStore from "@/store";
 import { AlignCenter, Type } from 'lucide-react';
 
 import { useIsMobile, useIsTablet } from "@/hooks/useMediaQuery";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import rgbImage from "../../assets/video/rgb.png";
 const VideoStyleComponent = ({
   handleFontClick,
@@ -13,8 +13,8 @@ const VideoStyleComponent = ({
   selectedStyle,
 }) => {
   const { theme } = useTheme();
-  //
-
+//
+  
   const fonts = [
     // theme === "dark"
     //   ? "https://cdn.capsai.co/fontStyleImages/Bamd.png"
@@ -61,7 +61,7 @@ const VideoStyleComponent = ({
     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Acrossd.png"
       : "https://cdn.capsai.co/fontStyleImages/Across.png",
-    theme === "dark"
+     theme === "dark"
       ? "https://cdn.capsai.co/fontStyleImages/Cyberd.png"
       : "https://cdn.capsai.co/fontStyleImages/Cyber.png",
     // theme === "dark"
@@ -73,29 +73,29 @@ const VideoStyleComponent = ({
     // theme === "dark"
     //   ? "https://cdn.capsai.co/fontStyleImages/Clashd.png"
     //   : "https://cdn.capsai.co/fontStyleImages/Clash.png",
-
-
-
-
-
+    
+    
+    
+    
+    
     // theme === "dark"
     //   ? "https://cdn.capsai.co/fontStyleImages/Thisd.png"
     //   : "https://cdn.capsai.co/fontStyleImages/This.png",
     // theme === "dark"
     //   ? "https://cdn.capsai.co/fontStyleImages/Trendd.png"
     //   : "https://cdn.capsai.co/fontStyleImages/Trend.png",
-
+   
     // theme === "dark"
     //   ? "https://cdn.capsai.co/fontStyleImages/Aestheticd.png"
     //   : "https://cdn.capsai.co/fontStyleImages/Aesthetic.png",
-
-
-
+    
+      
+      
 
 
   ];
 
-
+  
   const captionColors = useAppStore((state) => state.captionColors);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -138,8 +138,9 @@ const VideoStyleComponent = ({
                 alt={`font${index}`}
                 width={60}
                 height={30}
-                className={`${selectedFont === index ? "border-[4px] h-[60px] border-black" : ""
-                  } w-full h-auto rounded-[10px] cursor-pointer`}
+                className={`${
+                  selectedFont === index ? "border-[4px] h-[60px] border-black" : ""
+                } w-full h-auto rounded-[10px] cursor-pointer`}
                 onClick={() => handleFontSelect(index)}
               />
             </div>
@@ -152,12 +153,13 @@ const VideoStyleComponent = ({
       <div className="flex flex-col gap-2">
         <div>Select color</div>
         <div className="flex gap-3 items-center">
-
+          
           {captionColors.slice(0, 4).map(({ color }) => (
             <div
               key={color}
-              className={`w-[80px] md:w-[110px] h-[36px] md:h-[50px] rounded-md cursor-pointer ${selectedColor === color ? "border-[3px] border-black" : ""
-                }`}
+              className={`w-[80px] md:w-[110px] h-[36px] md:h-[50px] rounded-md cursor-pointer ${
+                selectedColor === color ? "border-[3px] border-black" : ""
+              }`}
               style={{ backgroundColor: color }}
               onClick={() => {
                 handleColorChange(color);
@@ -180,7 +182,7 @@ const VideoStyleComponent = ({
             />
           </div>
         </div>
-      </div>
+      </div> 
     </div>
   );
 };

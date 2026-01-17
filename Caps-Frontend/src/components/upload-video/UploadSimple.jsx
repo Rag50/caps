@@ -8,7 +8,7 @@ import UploadFailed from "./common/uploadFailed";
 import iIcon from "../../assets/icon/iIcon.png";
 import Image from "next/image";
 import TopRightNotification from "../common/topnotification";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import { useRouter } from "next/navigation";
 import BottomSheet from "../common/bottomsheet"; // you were importing this too
 import { extractThumbnailFromFile } from "../../utils/videoThumbnail";
@@ -40,7 +40,7 @@ const UploadSimple = () => {
   const [projectId, setProjectId] = useState(null);
   const [textPosition, setTextPosition] = useState("Clean layout");
   const [videoSize, setVideoSize] = useState(0);
-  const [videoduration, setVideoduration] = useState(0);
+  const [videoduration , setVideoduration] = useState(0);
   const [uploadSource, setUploadSource] = useState("file");
   const [externalUrl, setExternalUrl] = useState("");
   const [externalError, setExternalError] = useState("");
@@ -81,7 +81,7 @@ const UploadSimple = () => {
     // console.log("Uploaded file size (MB):", sizeMb);
     setVideoSize(sizeMb);
 
-
+    
     setUploadSource("file");
     resetExternalSource();
     setFile(uploadedFile);
@@ -179,7 +179,7 @@ const UploadSimple = () => {
       }
 
       // if the duration is > usertype.videomins * 60 , then show limit exceeded popup 
-      if (infoData.duration > (userData?.videomins || 0) * 60) {
+      if( infoData.duration > (userData?.videomins || 0) * 60 ){
         // console.log("========= video duration exceeds free minutes left =========");
         setgetPremium(true);
         return;
@@ -230,7 +230,7 @@ const UploadSimple = () => {
       }
 
       // if the duration is > usertype.videomins * 60 , then show limit exceeded popup
-      if (result.data.duration > (userData?.videomins || 0) * 60) {
+      if( result.data.duration > (userData?.videomins || 0) * 60 ){
         // console.log("========= video duration exceeds free minutes left =========");
         setgetPremium(true);
         return;

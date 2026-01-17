@@ -18,7 +18,7 @@ import {
   orderBy,
   updateDoc,
 } from "firebase/firestore";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../context/ThemeContext";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
 import { components } from "react-select";
@@ -174,7 +174,7 @@ const PricingPlan = ({ plandata }) => {
           customer_email: userData.email,
           customer_id: user?.uid,
         },
-
+        
       });
 
       if (res.data && res.data.payment_session_id) {
@@ -319,7 +319,7 @@ const PricingPlan = ({ plandata }) => {
   };
 
   const currentPlan =
-    selectedCountry === "USD"
+    selectedCountry === "USD" 
       ? plandata.find((planload) => planload.usdprize === usdPrices[selectedIndex]) || { features: [] }
       : plandata.find((planload) => planload.price === inrPrices[selectedIndex]) || { features: [] };
 
@@ -397,35 +397,35 @@ const PricingPlan = ({ plandata }) => {
     <div className="relative w-fit">
       {paymentSuccess && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-          <div className="relative p-6 text-center bg-[#22C55E] shadow-lg rounded-xl w-96 border-8 m-4 border-white/40">
-            {/* Icon Image */}
-            <div className="flex justify-center">
-              <img src="https://cdn.capsai.co/p1.png" className="w-80 h-fit z-60" />
-            </div>
-            {/* Title */}
-            <h1 className="mt-1 text-2xl font-semibold text-white" style={{ fontFamily: 'Anton, sans-serif' }}>
-              Minutes Successfully Added!
-            </h1>
-
-            {/* Description */}
-            <p className="mt-2 text-white text-md">
-              You're all set! Dive into a seamless Capsai
-            </p>
-            <p className="text-white text-md">
-              experience and watch your content shine
-            </p>
-            <p className="text-white text-md">
-              brighter than ever. Happy subtitling!
-            </p>
-
-            {/* Button */}
-            <button
-              onClick={redirect}
-              className="w-full px-6 py-3 mt-6 text-white bg-black rounded-full hover:bg-gray-800 focus:outline-none"
-            >
-              Let's Go!
-            </button>
-          </div>
+                <div className="relative p-6 text-center bg-[#22C55E] shadow-lg rounded-xl w-96 border-8 m-4 border-white/40">
+                  {/* Icon Image */}
+                  <div className="flex justify-center">
+                    <img src="https://cdn.capsai.co/p1.png" className="w-80 h-fit z-60" />
+                  </div>
+                  {/* Title */}
+                  <h1 className="mt-1 text-2xl font-semibold text-white" style={{ fontFamily: 'Anton, sans-serif' }}>
+                    Minutes Successfully Added!
+                  </h1>
+      
+                  {/* Description */}
+                  <p className="mt-2 text-white text-md">
+                    You're all set! Dive into a seamless Capsai
+                  </p>
+                  <p className="text-white text-md">
+                    experience and watch your content shine
+                  </p>
+                  <p className="text-white text-md">
+                    brighter than ever. Happy subtitling!
+                  </p>
+      
+                  {/* Button */}
+                  <button
+                    onClick={redirect}
+                    className="w-full px-6 py-3 mt-6 text-white bg-black rounded-full hover:bg-gray-800 focus:outline-none"
+                  >
+                    Let's Go!
+                  </button>
+                </div>
         </div>
       )}
       {paymentFailure && (
@@ -472,7 +472,7 @@ const PricingPlan = ({ plandata }) => {
                     <span className="text-3xl font-extrabold text-black dark:text-white">
                       {getCurrentPrice()}
                     </span>
-                    <span className="text-sm font-extralight">/ One Time</span>
+                      <span className="text-sm font-extralight">/ One Time</span>
                   </span>
                 </div>
               </div>
