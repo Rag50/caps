@@ -40,8 +40,6 @@ export default function Navbar() {
   const instagramreelsdownloader = pathname.includes(
     "/instagram-reels-downloader"
   );
-  const isWorkspaceProjects = pathname === "/workspace/projects";
-
   const uploadvideo = pathname.includes("/upload-video");
   const smartclips = pathname.includes("/smart-clips");
   const feedback = pathname.includes("/feedback");
