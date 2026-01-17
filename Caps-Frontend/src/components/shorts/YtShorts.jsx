@@ -1,98 +1,91 @@
-"use client";
+"use client"
 
-import { useRef, useState, useEffect } from "react";
-import { Download } from "lucide-react";
-import { HashLoader } from "react-spinners";
-import "@fontsource/playfair-display/600-italic.css";
-import dynamic from "next/dynamic";
-import Image from "next/image";
-import Footer from "../home/Footer";
-import FAQ from "./FAQ";
-import HTDS from "./HTDS";
-import Header from "./Header";
-import POP from "./POP";
-import { redirect } from "next/navigation";
+import { useRef, useState, useEffect } from "react"
+import { Download } from "lucide-react"
+import { HashLoader } from "react-spinners"
+import "@fontsource/playfair-display/600-italic.css"
+import dynamic from "next/dynamic"
+import Image from "next/image"
+import Footer from "../home/Footer"
+import FAQ from "./FAQ"
+import HTDS from "./HTDS"
+import Header from "./Header"
+import POP from "./POP"
+
 
 export default function YtShorts() {
-  const [url, setUrl] = useState("");
-  const [error, setError] = useState("");
-  const [showPromo, setShowPromo] = useState(false);
-  const promoRef = useRef(null);
-  const [videoData, setVideoData] = useState(null);
-  const [videoInfo, setVideoInfo] = useState(null);
-  const [isFetching, setIsFetching] = useState(false);
-  const [fetchPercentage, setFetchPercentage] = useState(0);
-  const [selectedQuality, setSelectedQuality] = useState("1080");
-  const [showQualityDropdown, setShowQualityDropdown] = useState(false);
-  const [showMobileQualityDropdown, setShowMobileQualityDropdown] =
-    useState(false);
-  const [sessionId, setSessionId] = useState(null);
-  const desktopDropdownRef = useRef(null);
-  const mobileDropdownRef = useRef(null);
+  const [url, setUrl] = useState("")
+  const [error, setError] = useState("")
+  const [showPromo, setShowPromo] = useState(false)
+  const promoRef = useRef(null)
+  const [videoData, setVideoData] = useState(null)
+  const [videoInfo, setVideoInfo] = useState(null)
+  const [isFetching, setIsFetching] = useState(false)
+  const [fetchPercentage, setFetchPercentage] = useState(0)
+  const [selectedQuality, setSelectedQuality] = useState("1080")
+  const [showQualityDropdown, setShowQualityDropdown] = useState(false)
+  const [showMobileQualityDropdown, setShowMobileQualityDropdown] = useState(false)
+  const [sessionId, setSessionId] = useState(null)
+  const desktopDropdownRef = useRef(null)
+  const mobileDropdownRef = useRef(null)
 
   useEffect(() => {
     return () => {
-      if (videoData?.localUrl) URL.revokeObjectURL(videoData.localUrl);
-    };
-  }, [videoData]);
+      if (videoData?.localUrl) URL.revokeObjectURL(videoData.localUrl)
+    }
+  }, [videoData])
 
   useEffect(() => {
-    let intervalId;
+    let intervalId
     if (isFetching) {
       intervalId = setInterval(() => {
         setFetchPercentage((prev) => {
           if (prev >= 90) {
-            clearInterval(intervalId);
-            return 90;
+            clearInterval(intervalId)
+            return 90
           }
-          return prev + 1;
-        });
-      }, 150);
+          return prev + 1
+        })
+      }, 150)
     } else {
-      setFetchPercentage(0);
+      setFetchPercentage(0)
     }
     return () => {
-      if (intervalId) clearInterval(intervalId);
-    };
-  }, [isFetching]);
+      if (intervalId) clearInterval(intervalId)
+    }
+  }, [isFetching])
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (
-        desktopDropdownRef.current &&
-        !desktopDropdownRef.current.contains(event.target)
-      ) {
-        setShowQualityDropdown(false);
+      if (desktopDropdownRef.current && !desktopDropdownRef.current.contains(event.target)) {
+        setShowQualityDropdown(false)
       }
-      if (
-        mobileDropdownRef.current &&
-        !mobileDropdownRef.current.contains(event.target)
-      ) {
-        setShowMobileQualityDropdown(false);
+      if (mobileDropdownRef.current && !mobileDropdownRef.current.contains(event.target)) {
+        setShowMobileQualityDropdown(false)
       }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    }
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [])
 
   const validateYouTubeShorts = (value) => {
-    const shortsPattern = /youtube\.com\/shorts\/[a-zA-Z0-9_-]+/;
-    return shortsPattern.test(value);
-  };
+    const shortsPattern = /youtube\.com\/shorts\/[a-zA-Z0-9_-]+/
+    return shortsPattern.test(value)
+  }
 
   // Updated function to work with new backend endpoints
   const handleDownload = async () => {
-    if (!url.trim() || !validateYouTubeShorts(url)) {
-      setError("Please enter a valid YouTube Shorts URL.");
-      setIsFetching(false);
-      return;
-    }
+    setError("")
+    setVideoData(null)
+    setVideoInfo(null)
+    setIsFetching(true)
+    setSessionId(null)
 
-    setError("");
-    setVideoData(null);
-    setVideoInfo(null);
-    setIsFetching(true);
-    setSessionId(null);
+    if (!url.trim() || !validateYouTubeShorts(url)) {
+      setError("Please enter a valid YouTube Shorts URL.")
+      setIsFetching(false)
+      return
+    }
 
     try {
       // Step 1: Get video info and session ID
@@ -100,18 +93,16 @@ export default function YtShorts() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
-      });
+      })
 
       if (!infoResponse.ok) {
-        const errorData = await infoResponse.json().catch(() => ({}));
-        throw new Error(
-          errorData?.detail || `Server error: ${infoResponse.status}`
-        );
+        const errorData = await infoResponse.json().catch(() => ({}))
+        throw new Error(errorData?.detail || `Server error: ${infoResponse.status}`)
       }
 
-      const infoData = await infoResponse.json();
+      const infoData = await infoResponse.json()
       if (!infoData?.session_id) {
-        throw new Error("Failed to get video information.");
+        throw new Error("Failed to get video information.")
       }
 
       // Store video info separately
@@ -119,29 +110,30 @@ export default function YtShorts() {
         title: infoData.title,
         duration: infoData.duration,
         thumbnail: infoData.thumbnail,
-      });
+      })
 
-      setSessionId(infoData.session_id);
-      setFetchPercentage(50);
-      setIsFetching(false);
+      setSessionId(infoData.session_id)
+      setFetchPercentage(50)
+      setIsFetching(false)
+
     } catch (err) {
-      console.error("Download error:", err);
-      setError(err?.message || "Something went wrong. Please try again.");
-      setVideoData(null);
-      setVideoInfo(null);
-      setSessionId(null);
-      setIsFetching(false);
+      console.error("Download error:", err)
+      setError(err?.message || "Something went wrong. Please try again.")
+      setVideoData(null)
+      setVideoInfo(null)
+      setSessionId(null)
+      setIsFetching(false)
     }
-  };
+  }
 
-  const handleActualDownload = async () => {
+const handleActualDownload = async () => {
     if (!sessionId) {
-      setError("No session found. Please try again.");
-      return;
+      setError("No session found. Please try again.")
+      return
     }
 
-    setError("");
-    setIsFetching(true);
+    setError("")
+    setIsFetching(true)
 
     try {
       // Download the video using session ID
@@ -150,123 +142,120 @@ export default function YtShorts() {
         {
           method: "GET",
           headers: {
-            Accept: "video/mp4,video/*",
-          },
+            "Accept": "video/mp4,video/*",
+          }
         }
-      );
+      )
 
       if (!downloadResponse.ok) {
-        const errorText = await downloadResponse.text().catch(() => "");
-        throw new Error(
-          `Failed to download video: ${downloadResponse.status} ${errorText}`
-        );
+        const errorText = await downloadResponse.text().catch(() => "")
+        throw new Error(`Failed to download video: ${downloadResponse.status} ${errorText}`)
       }
 
       // Check content type
-      const contentType = downloadResponse.headers.get("content-type");
-      console.log("Content-Type:", contentType);
-
+      const contentType = downloadResponse.headers.get("content-type")
+      console.log("Content-Type:", contentType)
+      
       // Check content length
-      const contentLength = downloadResponse.headers.get("content-length");
-      console.log("Content-Length:", contentLength);
+      const contentLength = downloadResponse.headers.get("content-length")
+      console.log("Content-Length:", contentLength)
 
       if (contentLength && parseInt(contentLength) < 1000) {
-        throw new Error("Video file is too small or empty");
+        throw new Error("Video file is too small or empty")
       }
 
-      const videoBlob = await downloadResponse.blob();
-      console.log("Blob size:", videoBlob.size, "Blob type:", videoBlob.type);
+      const videoBlob = await downloadResponse.blob()
+      console.log("Blob size:", videoBlob.size, "Blob type:", videoBlob.type)
 
       if (videoBlob.size < 1000) {
-        throw new Error("Downloaded video is empty or corrupted");
+        throw new Error("Downloaded video is empty or corrupted")
       }
 
-      const localUrl = URL.createObjectURL(videoBlob);
-      setFetchPercentage(100);
+      const localUrl = URL.createObjectURL(videoBlob)
+      setFetchPercentage(100)
 
       // Directly trigger download without showing preview
-      const a = document.createElement("a");
-      a.href = localUrl;
-      a.download = `${videoInfo?.title || "video"}.mp4`;
-      a.style.display = "none";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-
+      const a = document.createElement("a")
+      a.href = localUrl
+      a.download = `${videoInfo?.title || "video"}.mp4`
+      a.style.display = "none"
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      
       // Clean up blob URL
-      URL.revokeObjectURL(localUrl);
-
+      URL.revokeObjectURL(localUrl)
+      
       // Show promo and reset state
-      setShowPromo(true);
+      setShowPromo(true)
       setTimeout(() => {
-        promoRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }, 200);
-
+        promoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+      }, 200)
+      
       // Reset to initial state
-      setVideoData(null);
-      setVideoInfo(null);
-      setSessionId(null);
-      setUrl("");
+      setVideoData(null)
+      setVideoInfo(null)
+      setSessionId(null)
+      setUrl("")
+      
     } catch (err) {
-      console.error("Download error:", err);
-      setError(err?.message || "Something went wrong. Please try again.");
-      setVideoData(null);
-      setSessionId(null);
+      console.error("Download error:", err)
+      setError(err?.message || "Something went wrong. Please try again.")
+      setVideoData(null)
+      setSessionId(null)
     } finally {
-      setIsFetching(false);
+      setIsFetching(false)
     }
-  };
+  }
 
   const revokeCurrentBlobUrl = () => {
-    if (videoData?.localUrl) URL.revokeObjectURL(videoData.localUrl);
-  };
+    if (videoData?.localUrl) URL.revokeObjectURL(videoData.localUrl)
+  }
 
   const handleClear = () => {
-    revokeCurrentBlobUrl();
-    setUrl("");
-    setError("");
-    setVideoData(null);
-    setVideoInfo(null);
-    setShowPromo(false);
-    setShowQualityDropdown(false);
-    setShowMobileQualityDropdown(false);
-    setSessionId(null);
-  };
+    revokeCurrentBlobUrl()
+    setUrl("")
+    setError("")
+    setVideoData(null)
+    setVideoInfo(null)
+    setShowPromo(false)
+    setShowQualityDropdown(false)
+    setShowMobileQualityDropdown(false)
+    setSessionId(null)
+  }
 
   const handleDownloadVideo = () => {
     if (!videoData?.localUrl) {
-      setError("No video to download.");
-      return;
+      setError("No video to download.")
+      return
     }
-    const a = document.createElement("a");
-    a.href = videoData.localUrl;
-    a.download = `${videoData.title || "video"}.mp4`;
-    a.style.display = "none";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setShowPromo(true);
+    const a = document.createElement("a")
+    a.href = videoData.localUrl
+    a.download = `${videoData.title || "video"}.mp4`
+    a.style.display = "none"
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    setShowPromo(true)
 
     setTimeout(() => {
-      promoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 200);
-  };
+      promoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    }, 200)
+  }
 
   const resetToInput = () => {
-    revokeCurrentBlobUrl();
-    setVideoData(null);
-    setError("");
-    setShowPromo(false);
-    setShowQualityDropdown(false);
-    setSessionId(null);
-  };
+    revokeCurrentBlobUrl()
+    setVideoData(null)
+    setError("")
+    setShowPromo(false)
+    setShowQualityDropdown(false)
+    setSessionId(null)
+  }
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] dark:bg-black">
       <div className="flex flex-col md:flex-row w-full max-w-[1280px] mx-auto">
+
         {/* Main Content */}
         <div className="w-full md:w-[60%] mx-auto">
           <Header />
@@ -289,31 +278,22 @@ export default function YtShorts() {
                           placeholder="Drop YouTube Shorts link"
                           value={url}
                           onChange={(e) => {
-                            const input = e.target.value;
-                            setUrl(input);
-                            if (input.trim() === "") setError("");
+                            const input = e.target.value
+                            setUrl(input)
+                            if (input.trim() === "") setError("")
                           }}
                           className="flex-1 min-w-0 text-lg border-0 textbg-transparent focus:ring-0 focus:outline-none bg-[#F5F5F5] dark:bg-black"
                         />
-                        <div
-                          className="hidden lg:block relative"
-                          ref={desktopDropdownRef}
-                        >
+                        <div className="hidden lg:block relative" ref={desktopDropdownRef}>
                           <button
-                            onClick={() =>
-                              setShowQualityDropdown(!showQualityDropdown)
-                            }
+                            onClick={() => setShowQualityDropdown(!showQualityDropdown)}
                             aria-haspopup="listbox"
                             aria-expanded={showQualityDropdown}
                             className="flex items-center justify-between px-4 py-2 text-sm font-semibold bg-white border border-gray-200 rounded-xl dark:bg-[#27272A] dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 min-w-[120px] shadow-sm"
                           >
-                            <span className="font-bold">
-                              {selectedQuality}p
-                            </span>
+                            <span className="font-bold">{selectedQuality}p</span>
                             <svg
-                              className={`w-4 h-4 ml-2 transition-transform ${
-                                showQualityDropdown ? "rotate-180" : ""
-                              }`}
+                              className={`w-4 h-4 ml-2 transition-transform ${showQualityDropdown ? "rotate-180" : ""}`}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -333,14 +313,10 @@ export default function YtShorts() {
                                 <button
                                   key={quality}
                                   onClick={() => {
-                                    setSelectedQuality(quality);
-                                    setShowQualityDropdown(false);
+                                    setSelectedQuality(quality)
+                                    setShowQualityDropdown(false)
                                   }}
-                                  className={`w-full px-4 py-2.5 text-sm text-left hover:bg-gray-100 dark:hover:bg-gray-700 font-medium ${
-                                    selectedQuality === quality
-                                      ? "bg-gray-100 dark:bg-gray-700 font-bold text-black dark:text-white"
-                                      : "text-gray-700 dark:text-gray-300"
-                                  }`}
+                                  className={`w-full px-4 py-2.5 text-sm text-left hover:bg-gray-100 dark:hover:bg-gray-700 font-medium ${selectedQuality === quality ? "bg-gray-100 dark:bg-gray-700 font-bold text-black dark:text-white" : "text-gray-700 dark:text-gray-300"}`}
                                 >
                                   {quality}p
                                 </button>
@@ -357,20 +333,14 @@ export default function YtShorts() {
                         </span>
                         <div className="relative" ref={mobileDropdownRef}>
                           <button
-                            onClick={() =>
-                              setShowMobileQualityDropdown(
-                                !showMobileQualityDropdown
-                              )
-                            }
+                            onClick={() => setShowMobileQualityDropdown(!showMobileQualityDropdown)}
                             aria-haspopup="listbox"
                             aria-expanded={showMobileQualityDropdown}
                             className="flex items-center justify-between w-full px-4 py-3 text-lg font-semibold bg-white border border-gray-200 rounded-xl dark:bg-[#27272A] dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
                           >
                             <span>mp4 ({selectedQuality}p)</span>
                             <svg
-                              className={`w-4 h-4 transition-transform ${
-                                showMobileQualityDropdown ? "rotate-180" : ""
-                              }`}
+                              className={`w-4 h-4 transition-transform ${showMobileQualityDropdown ? "rotate-180" : ""}`}
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -390,14 +360,10 @@ export default function YtShorts() {
                                 <button
                                   key={quality}
                                   onClick={() => {
-                                    setSelectedQuality(quality);
-                                    setShowMobileQualityDropdown(false);
+                                    setSelectedQuality(quality)
+                                    setShowMobileQualityDropdown(false)
                                   }}
-                                  className={`w-full px-4 py-3 text-left text-lg hover:bg-gray-100 dark:hover:bg-gray-700 first:rounded-t-2xl last:rounded-b-2xl ${
-                                    selectedQuality === quality
-                                      ? "bg-gray-100 dark:bg-gray-700 font-semibold"
-                                      : ""
-                                  }`}
+                                  className={`w-full px-4 py-3 text-left text-lg hover:bg-gray-100 dark:hover:bg-gray-700 first:rounded-t-2xl last:rounded-b-2xl ${selectedQuality === quality ? "bg-gray-100 dark:bg-gray-700 font-semibold" : ""}`}
                                 >
                                   {quality}p
                                 </button>
@@ -418,20 +384,13 @@ export default function YtShorts() {
                     >
                       {isFetching ? (
                         <span className="flex items-center">
-                          <HashLoader
-                            size={20}
-                            color="#ff0000"
-                            speedMultiplier={1.5}
-                          />
+                          <HashLoader size={20} color="#ff0000" speedMultiplier={1.5} />
                           <span className="ml-2">{fetchPercentage}%</span>
                         </span>
                       ) : (
-                        // use href to redirect user to different download service
                         <>
                           <Download />
-                          <a href="https://vidssave.com/youtube-shorts-download">
-                            Get Video
-                          </a>
+                          Get Video
                         </>
                       )}
                     </button>
@@ -459,36 +418,22 @@ export default function YtShorts() {
                         height={24}
                         className="inline-block w-6 h-6 align-middle"
                       />
-                      <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">
-                        {url}
-                      </span>
+                      <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
                     </div>
 
                     {/* Thumbnail and Info */}
                     <div className="flex flex-col sm:flex-row gap-4 p-4 border rounded-2xl bg-white dark:bg-[#27272A]">
                       <Image
-                        src={
-                          videoInfo?.thumbnail ||
-                          "https://via.placeholder.com/120x120?text=No+Thumbnail"
-                        }
+                        src={videoInfo?.thumbnail || "https://via.placeholder.com/120x120?text=No+Thumbnail"}
                         alt="Video thumbnail"
                         width={128}
                         height={128}
                         className="w-full sm:w-32 h-32 object-cover rounded-xl"
                       />
                       <div className="flex-1">
-                        <h3 className="text-lg font-semibold mb-2 line-clamp-2">
-                          {videoInfo?.title || "Loading..."}
-                        </h3>
-                        <p className="text-gray-600 dark:text-gray-400">
-                          Duration:{" "}
-                          {videoInfo?.duration
-                            ? `${videoInfo.duration}s`
-                            : "Unknown"}
-                        </p>
-                        <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">
-                          Quality: {selectedQuality}p
-                        </p>
+                        <h3 className="text-lg font-semibold mb-2 line-clamp-2">{videoInfo?.title || "Loading..."}</h3>
+                        <p className="text-gray-600 dark:text-gray-400">Duration: {videoInfo?.duration ? `${videoInfo.duration}s` : "Unknown"}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">Quality: {selectedQuality}p</p>
                       </div>
                     </div>
 
@@ -504,14 +449,8 @@ export default function YtShorts() {
                     >
                       {isFetching ? (
                         <span className="flex items-center">
-                          <HashLoader
-                            size={20}
-                            color="#ff0000"
-                            speedMultiplier={1.5}
-                          />
-                          <span className="ml-2">
-                            Downloading... {fetchPercentage}%
-                          </span>
+                          <HashLoader size={20} color="#ff0000" speedMultiplier={1.5} />
+                          <span className="ml-2">Downloading... {fetchPercentage}%</span>
                         </span>
                       ) : (
                         <>
@@ -542,9 +481,7 @@ export default function YtShorts() {
                           height={24}
                           className="inline-block w-6 h-6 align-middle"
                         />
-                        <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">
-                          {url}
-                        </span>
+                        <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
                       </div>
                     </div>
                     <button
@@ -572,19 +509,8 @@ export default function YtShorts() {
                           onClick={resetToInput}
                           className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-white hover:bg-gray-100"
                         >
-                          <svg
-                            width="12"
-                            height="12"
-                            viewBox="0 0 14 14"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M1 1L13 13M1 13L13 1"
-                              stroke="black"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                            />
+                          <svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L13 13M1 13L13 1" stroke="black" strokeWidth="2" strokeLinecap="round" />
                           </svg>
                         </button>
                       </div>
@@ -614,11 +540,12 @@ export default function YtShorts() {
             {showPromo && <POP />}
           </div>
         </div>
+
       </div>
 
       <HTDS />
       <FAQ />
       <Footer />
     </div>
-  );
+  )
 }
