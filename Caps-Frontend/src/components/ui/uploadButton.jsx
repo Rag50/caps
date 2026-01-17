@@ -14,14 +14,14 @@ const button = ({ buttonname }) => {
           style={
             theme === "dark"
               ? {
-                  background: "#FFFFFF08",
-                  boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                  border: "1px solid #373739",
-                }
+                background: "#FFFFFF08",
+                boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
+                border: "1px solid #373739",
+              }
               : {
-                  background: "#1F1F1F",
-                  boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                }
+                background: "#1F1F1F",
+                boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
+              }
           }
         >
           <div>

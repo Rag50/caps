@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useAppContext } from '@/context/AppContext';
 import { useContext } from "react";
 import toast from "react-hot-toast";
-import { useTheme } from "../../context/ThemeContext";
+import { useTheme } from "next-themes";
 import ErrorToast from "./common/failedToast";
 import Inflag from "../../assets/Ind.png";
 import Usflag from "../../assets/Usflag.png";
@@ -250,7 +250,7 @@ const UplooadUi = ({
 
 
       <div className="py-3  sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]  pb-[420px] md:py-15">
-     {showVideo ? (
+        {showVideo ? (
           <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0 ">
             <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729] w-full rounded-[10px]">
               {uploadSource === "youtube" ? (
@@ -466,10 +466,10 @@ const UplooadUi = ({
                 className="text-2xl md:text-4xl font-black text-black dark:text-white"
                 style={{ fontFamily: "Anton, sans-serif" }}
               >
-                Upload Video or Paste Link  
+                Upload Video or Paste Link
               </h1>
               <p className="text-[15px] text-gray-700 dark:text-gray-200">
-                {userData?.usertype === "free" 
+                {userData?.usertype === "free"
                   ? "Upload size limit 3min or less, ensure that video you upload shall match the selected language"
                   : "Ensure that video you upload shall match the selected language & has no bg noise"
                 }
