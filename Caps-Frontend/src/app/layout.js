@@ -29,6 +29,15 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
 
+        {/* Cloudflare Turnstile Script with resource hints */}
+        <link rel="preconnect" href="https://challenges.cloudflare.com" />
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+          async
+          defer
+          strategy="beforeInteractive"
+        />
+
         {/* Scripts can be placed in the <head> if needed */}
         <Script
           id="clarity-tracking"

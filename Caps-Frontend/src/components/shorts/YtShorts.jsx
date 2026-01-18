@@ -19,21 +19,45 @@ export default function YtShorts() {
   const [showPromo, setShowPromo] = useState(false)
   const promoRef = useRef(null)
   const [videoData, setVideoData] = useState(null)
-  const [videoInfo, setVideoInfo] = useState(null)
   const [isFetching, setIsFetching] = useState(false)
   const [fetchPercentage, setFetchPercentage] = useState(0)
   const [selectedQuality, setSelectedQuality] = useState("1080")
   const [showQualityDropdown, setShowQualityDropdown] = useState(false)
   const [showMobileQualityDropdown, setShowMobileQualityDropdown] = useState(false)
-  const [sessionId, setSessionId] = useState(null)
   const desktopDropdownRef = useRef(null)
   const mobileDropdownRef = useRef(null)
+  const [turnstileToken, setTurnstileToken] = useState(null)
+  const turnstileRef = useRef(null)
 
   useEffect(() => {
     return () => {
       if (videoData?.localUrl) URL.revokeObjectURL(videoData.localUrl)
     }
   }, [videoData])
+
+  // Initialize Turnstile on component mount
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.turnstile) {
+      window.turnstile.render("#turnstile-container", {
+        sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAB-X1xMCZq4zqXFr",
+        theme: "light",
+        callback: onTurnstileSuccess,
+        "error-callback": onTurnstileError,
+      })
+    }
+  }, [])
+
+  const onTurnstileSuccess = (token) => {
+    console.log("Turnstile verification successful:", token)
+    setTurnstileToken(token)
+    setError("")
+  }
+
+  const onTurnstileError = () => {
+    console.error("Turnstile verification failed")
+    setError("Please verify you're human")
+    setTurnstileToken(null)
+  }
 
   useEffect(() => {
     let intervalId
@@ -73,13 +97,18 @@ export default function YtShorts() {
     return shortsPattern.test(value)
   }
 
-  // Updated function to work with new backend endpoints
+  // Updated function to work with new one-step backend
   const handleDownload = async () => {
     setError("")
     setVideoData(null)
-    setVideoInfo(null)
     setIsFetching(true)
-    setSessionId(null)
+
+    // Check if Turnstile token is present
+    if (!turnstileToken) {
+      setError("Please complete the Turnstile verification.")
+      setIsFetching(false)
+      return
+    }
 
     if (!url.trim() || !validateYouTubeShorts(url)) {
       setError("Please enter a valid YouTube Shorts URL.")
@@ -88,57 +117,9 @@ export default function YtShorts() {
     }
 
     try {
-      // Step 1: Get video info and session ID
-      const infoResponse = await fetch("https://capsaiop.shop/api/info", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
-      })
-
-      if (!infoResponse.ok) {
-        const errorData = await infoResponse.json().catch(() => ({}))
-        throw new Error(errorData?.detail || `Server error: ${infoResponse.status}`)
-      }
-
-      const infoData = await infoResponse.json()
-      if (!infoData?.session_id) {
-        throw new Error("Failed to get video information.")
-      }
-
-      // Store video info separately
-      setVideoInfo({
-        title: infoData.title,
-        duration: infoData.duration,
-        thumbnail: infoData.thumbnail,
-      })
-
-      setSessionId(infoData.session_id)
-      setFetchPercentage(50)
-      setIsFetching(false)
-
-    } catch (err) {
-      console.error("Download error:", err)
-      setError(err?.message || "Something went wrong. Please try again.")
-      setVideoData(null)
-      setVideoInfo(null)
-      setSessionId(null)
-      setIsFetching(false)
-    }
-  }
-
-const handleActualDownload = async () => {
-    if (!sessionId) {
-      setError("No session found. Please try again.")
-      return
-    }
-
-    setError("")
-    setIsFetching(true)
-
-    try {
-      // Download the video using session ID
+      // Direct download with Turnstile token
       const downloadResponse = await fetch(
-        `https://capsaiop.shop/api/download/${sessionId}?quality=${selectedQuality}`,
+        `https://capsaiop.shop/download?url=${encodeURIComponent(url)}&quality=${selectedQuality}&turnstile_token=${encodeURIComponent(turnstileToken)}`,
         {
           method: "GET",
           headers: {
@@ -174,10 +155,10 @@ const handleActualDownload = async () => {
       const localUrl = URL.createObjectURL(videoBlob)
       setFetchPercentage(100)
 
-      // Directly trigger download without showing preview
+      // Directly trigger download
       const a = document.createElement("a")
       a.href = localUrl
-      a.download = `${videoInfo?.title || "video"}.mp4`
+      a.download = "youtube-shorts.mp4"
       a.style.display = "none"
       document.body.appendChild(a)
       a.click()
@@ -192,17 +173,20 @@ const handleActualDownload = async () => {
         promoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
       }, 200)
       
+      // Reset Turnstile and form
+      if (window.turnstile) {
+        window.turnstile.reset()
+      }
+      setTurnstileToken(null)
+      
       // Reset to initial state
       setVideoData(null)
-      setVideoInfo(null)
-      setSessionId(null)
       setUrl("")
       
     } catch (err) {
       console.error("Download error:", err)
       setError(err?.message || "Something went wrong. Please try again.")
       setVideoData(null)
-      setSessionId(null)
     } finally {
       setIsFetching(false)
     }
@@ -217,11 +201,14 @@ const handleActualDownload = async () => {
     setUrl("")
     setError("")
     setVideoData(null)
-    setVideoInfo(null)
     setShowPromo(false)
     setShowQualityDropdown(false)
     setShowMobileQualityDropdown(false)
-    setSessionId(null)
+    setTurnstileToken(null)
+    // Reset Turnstile widget
+    if (window.turnstile) {
+      window.turnstile.reset()
+    }
   }
 
   const handleDownloadVideo = () => {
@@ -261,7 +248,7 @@ const handleActualDownload = async () => {
           <Header />
           <div className="max-w-3xl px-4 pb-16 mx-auto dark:bg-black">
             <div className="p-5 w-full sm:w-[340px] md:w-full bg-white shadow-lg rounded-3xl dark:bg-[#27272A] mx-auto">
-              {!videoData && !sessionId ? (
+              {!videoData ? (
                 <>
                   <div className="flex flex-col gap-4 mb-2 md:flex-row">
                     <div className="flex-1 min-w-0">
@@ -404,68 +391,10 @@ const handleActualDownload = async () => {
                       <span className="text-lg">{error}</span>
                     </div>
                   )}
-                </>
-              ) : sessionId && !videoData ? (
-                <>
-                  {/* Video Info Display */}
-                  <div className="flex flex-col gap-4">
-                    {/* URL summary row */}
-                    <div className="flex items-center gap-3 p-4 border rounded-2xl bg-gray-50 dark:bg-black">
-                      <Image
-                        src="https://cdn.capsai.co/icons/YTshorts.png"
-                        alt="YT shorts icon"
-                        width={24}
-                        height={24}
-                        className="inline-block w-6 h-6 align-middle"
-                      />
-                      <span className="overflow-hidden text-lg text-gray-500 truncate whitespace-nowrap">{url}</span>
-                    </div>
 
-                    {/* Thumbnail and Info */}
-                    <div className="flex flex-col sm:flex-row gap-4 p-4 border rounded-2xl bg-white dark:bg-[#27272A]">
-                      <Image
-                        src={videoInfo?.thumbnail || "https://via.placeholder.com/120x120?text=No+Thumbnail"}
-                        alt="Video thumbnail"
-                        width={128}
-                        height={128}
-                        className="w-full sm:w-32 h-32 object-cover rounded-xl"
-                      />
-                      <div className="flex-1">
-                        <h3 className="text-lg font-semibold mb-2 line-clamp-2">{videoInfo?.title || "Loading..."}</h3>
-                        <p className="text-gray-600 dark:text-gray-400">Duration: {videoInfo?.duration ? `${videoInfo.duration}s` : "Unknown"}</p>
-                        <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">Quality: {selectedQuality}p</p>
-                      </div>
-                    </div>
-
-                    {/* Download Button */}
-                    <button
-                      onClick={handleActualDownload}
-                      disabled={isFetching}
-                      className={`flex items-center justify-center gap-2 px-4 py-3 text-lg font-semibold rounded-2xl w-full ${
-                        isFetching
-                          ? "bg-gray-200 text-gray-500 cursor-not-allowed dark:bg-gray-700 dark:text-gray-400"
-                          : "text-white bg-black hover:bg-gray-800 dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                      }`}
-                    >
-                      {isFetching ? (
-                        <span className="flex items-center">
-                          <HashLoader size={20} color="#ff0000" speedMultiplier={1.5} />
-                          <span className="ml-2">Downloading... {fetchPercentage}%</span>
-                        </span>
-                      ) : (
-                        <>
-                          <Download />
-                          Download Video
-                        </>
-                      )}
-                    </button>
-
-                    <button
-                      onClick={handleClear}
-                      className="px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg dark:bg-black dark:text-gray-300"
-                    >
-                      Cancel
-                    </button>
+                  {/* Turnstile Widget */}
+                  <div className="flex justify-center my-4" ref={turnstileRef}>
+                    <div id="turnstile-container"></div>
                   </div>
                 </>
               ) : (
