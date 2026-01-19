@@ -81,88 +81,88 @@ const Project = ({ }) => {
     }
     return null;
   };
-  
-  function gsToStorageUrl(gsUrl) {
-  if (!gsUrl.startsWith("gs://")) return gsUrl;
 
-  return gsUrl.replace(
-    "gs://",
-    "https://storage.googleapis.com/"
-  );
-}
+  function gsToStorageUrl(gsUrl) {
+    if (!gsUrl.startsWith("gs://")) return gsUrl;
+
+    return gsUrl.replace(
+      "gs://",
+      "https://storage.googleapis.com/"
+    );
+  }
 
 
   const handleEditvideo = useCallback(async (videoId) => {
-  try {
-    setIsLoadingEditVideo(true);
-    setLoadingProgress(0);
+    try {
+      setIsLoadingEditVideo(true);
+      setLoadingProgress(0);
 
-    const progressInterval = setInterval(() => {
-      setLoadingProgress((prev) => (prev >= 90 ? 90 : prev + Math.random() * 10));
-    }, 300);
+      const progressInterval = setInterval(() => {
+        setLoadingProgress((prev) => (prev >= 90 ? 90 : prev + Math.random() * 10));
+      }, 300);
 
-    const token = await getAuthToken();
-    if (!token) {
+      const token = await getAuthToken();
+      if (!token) {
+        clearInterval(progressInterval);
+        setIsLoadingEditVideo(false);
+        return;
+      }
+
+      /* 1️⃣ READ PROJECT FROM FIRESTORE */
+      const projectRef = doc(db, "projects", videoId);
+      const snap = await getDoc(projectRef);
+
+      if (!snap.exists()) {
+        throw new Error("Project not found");
+      }
+
+      const project = snap.data();
+
+      const {
+        rawVideoUrl,
+        srtUrl,
+        language,
+        wordCount,
+        key,
+      } = project;
+
+      if (!rawVideoUrl || !srtUrl) {
+        throw new Error("Missing video or srt");
+      }
+      
+ /* 2️⃣ BUILD download-video URLs (ONE URL PER CALL) */
+      const videoDownloadUrl = await convertGcsToSignedUrl(rawVideoUrl);
+
       clearInterval(progressInterval);
+      setLoadingProgress(100);
+
+      /* 4️⃣ BUILD videoDataToSet — EXACT SAME SHAPE */
+      const videoDataToSet = {
+        inputFile: videoDownloadUrl,          // ✅ SAME ROLE
+        inputFileExport: videoDownloadUrl,    // ✅ SAME ROLE
+        textPosition: "Bottom center",
+        transcription: null,                  // ⛔ already done
+        raw: null,
+        srt: srtUrl,                         // ✅ REAL SRT
+        projectId: videoId,
+        lang: language ?? "en",
+        key: key ?? null,
+        isOneword: wordCount === 1 ? "true" : "false",
+      };
+
+      setVideoData(videoDataToSet);
+      setGlobalVideoData(videoDataToSet);
+
+      setTimeout(() => {
+        setIsLoadingEditVideo(false);
+        router.push("/edit-video");
+      }, 500);
+
+    } catch (error) {
+      console.error("❌ handleEditVideo failed:", error);
       setIsLoadingEditVideo(false);
-      return;
     }
-
-    /* 1️⃣ READ PROJECT FROM FIRESTORE */
-    const projectRef = doc(db, "projects", videoId);
-    const snap = await getDoc(projectRef);
-
-    if (!snap.exists()) {
-      throw new Error("Project not found");
-    }
-
-    const project = snap.data();
-
-    const {
-      rawVideoUrl,
-      srtUrl,
-      language,
-      wordCount,
-      key,
-    } = project;
-
-    if (!rawVideoUrl || !srtUrl) {
-      throw new Error("Missing video or srt");
-    }
-
-    /* 2️⃣ BUILD download-video URLs (ONE URL PER CALL) */
-    const videoDownloadUrl = await convertGcsToSignedUrl(rawVideoUrl);
-
-    clearInterval(progressInterval);
-    setLoadingProgress(100);
-
-    /* 4️⃣ BUILD videoDataToSet — EXACT SAME SHAPE */
-    const videoDataToSet = {
-      inputFile: videoDownloadUrl,          // ✅ SAME ROLE
-      inputFileExport: videoDownloadUrl,    // ✅ SAME ROLE
-      textPosition: "Bottom center",
-      transcription: null,                  // ⛔ already done
-      raw: null,
-      srt: srtUrl,                         // ✅ REAL SRT
-      projectId: videoId,
-      lang: language ?? "en",
-      key: key ?? null,
-      isOneword: wordCount === 1 ? "true" : "false",
-    };
-
-    setVideoData(videoDataToSet);
-    setGlobalVideoData(videoDataToSet);
-
-    setTimeout(() => {
-      setIsLoadingEditVideo(false);
-      router.push("/edit-video");
-    }, 500);
-
-  } catch (error) {
-    console.error("❌ handleEditVideo failed:", error);
-    setIsLoadingEditVideo(false);
-  }
-}, [router, setGlobalVideoData, user]);
+  }, [router, setGlobalVideoData, user]);
 
 
   const updateVideoName = async (videoId, newName) => {
@@ -278,10 +278,19 @@ const Project = ({ }) => {
             id: project.id,
             videoUrl: project.rawVideoUrl,
             name: project.title || project.originalFilename || "Untitled",
-            createdAt: {
-              seconds: Math.floor(new Date(project.createdAt).getTime() / 1000),
-              nanoseconds: 0
-            },
+            createdAt: (() => {
+              const d = new Date(project.createdAt);
+              if (!project.createdAt || isNaN(d.getTime())) {
+                return {
+                  seconds: Math.floor(Date.now() / 1000),
+                  nanoseconds: 0
+                };
+              }
+              return {
+                seconds: Math.floor(d.getTime() / 1000),
+                nanoseconds: 0
+              };
+            })(),
             duration: project.duration,
             status: project.status,
             width: project.width,
@@ -681,9 +690,9 @@ const Project = ({ }) => {
                     />
                   </div>
                 </Link>
-                <div
+                <Link
                   className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                  onClick={() => setShowcommingsoonPopup(true)}
+                  href="/smart-clips"
                 >
                   <div className="flex flex-col px-5 md:px-10">
                     <div className="md:text-[20px] text-[16px] font-bold">
@@ -702,7 +711,7 @@ const Project = ({ }) => {
                       className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
                     />
                   </div>
-                </div>
+                </Link>
               </div>
               {!hideBar && renderVideoGrid()}
             </div>
@@ -710,6 +719,7 @@ const Project = ({ }) => {
 
         </div>
       </div>
+
     </>
   );
 };

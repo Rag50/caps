@@ -21,7 +21,10 @@ import AppNavBar from "../appnavbar";
 import { SidebarProvider } from "../../context/SidebarContext";
 import axios from "axios";
 import { useAppContext } from "@/context/AppContext";
+import { useRouter } from "next/navigation";
+
 const MagicClipUpload = ({}) => {
+  const router = useRouter();
   const [video, setVideo] = useState(null);
   const [showVideo, setShowVideo] = useState(false);
   const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
@@ -44,11 +47,13 @@ const MagicClipUpload = ({}) => {
   const [showUploadError, setShowUploadError] = useState(false);
   const [showMagicClips, setShowMagicClips] = useState(false);
   const [showProgressDialog, setShowProgressDialog] = useState(false);
+
   const handleUpload = async (file) => {
     if (!file) return;
     setShowVideo(true);
     setShowConfirmationDialog(true);
   };
+
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
     setFile(uploadedFile);
@@ -255,23 +260,26 @@ const MagicClipUpload = ({}) => {
         );
 
         const initPayload = initResponse?.data?.data ?? initResponse?.data;
-        const uploadUrl = initPayload?.uploadUrl;
+        const gsUrl = initPayload?.rawVideoUrl;
 
-        if (!uploadUrl) {
-          throw new Error("Backend did not return an uploadUrl.");
-        }
+        console.log("Gs URL:-", gsUrl);
 
-        console.log("Upload URL received:", uploadUrl);
-        console.log("Uploading file to bucket...");
-
-        // d. Upload to Bucket
-        await axios.put(uploadUrl, file, {
-          headers: {
-            "Content-Type": "video/*",
+        const SendingGsUrl = await axios.post(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/generate-viral-clips`,
+          {
+            videoUrl: gsUrl,
           },
-        });
+          {
+            headers: {
+              "Content-Type": "application/json",
+              ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+            },
+          }
+        );
 
-        console.log("File uploaded successfully to bucket.");
+        console.log("Successfully sent the gsUrl", SendingGsUrl.data);
+
+        console.log("Successfully send the gsUrl.", SendingGsUrl);
       } else {
       }
       const payload = {
@@ -281,10 +289,8 @@ const MagicClipUpload = ({}) => {
       console.log("Smart Clips API Payload:", payload);
 
       // 5. Success - Show MagicClips UI
-      setShowMagicClips(true);
+      router.push("/workspace/projects");
       setShowProgressDialog(false);
-
-      // router.push("/workspace/p"); // Originally redirected, now showing UI.
     } catch (err) {
       console.error("Error in upload/processing:", err);
       // setUploadError(err.message); // If you have error state
