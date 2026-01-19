@@ -45,6 +45,7 @@ export default function Navbar() {
   const feedback = pathname.includes("/feedback");
   const help = pathname.includes("/help");
   const blog = pathname.includes("/blog");
+  const smartclipsedit = pathname.includes("/smart-clips-edit-video");
 
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
@@ -104,7 +105,8 @@ export default function Navbar() {
   }, [pathname]);
 
   const isHomePage = pathname === "/";
-  const isWorkspaceProjects = pathname === "/workspace/projects" || pathname.startsWith("/workspace/");
+  const isWorkspaceProjects =
+    pathname === "/workspace/projects" || pathname.startsWith("/workspace/");
   const handleSelect = (path) => {
     setIsOpen(false);
     router.push(path);
@@ -137,7 +139,10 @@ export default function Navbar() {
   };
 
   const id = open ? "simple-popup" : undefined;
-
+  // hide the navbar on the smart-clips-edit-page
+  if (smartclipsedit) {
+    return null;
+  }
   return (
     <div
       className={`w-full bg-white dark:bg-black ${
