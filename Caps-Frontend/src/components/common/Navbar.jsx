@@ -105,8 +105,7 @@ export default function Navbar() {
   }, [pathname]);
 
   const isHomePage = pathname === "/";
-  const isWorkspaceProjects =
-    pathname === "/workspace/projects" || pathname.startsWith("/workspace/");
+  const isWorkspaceProjects = pathname === "/workspace/projects" || pathname.startsWith("/workspace/");
   const handleSelect = (path) => {
     setIsOpen(false);
     router.push(path);
