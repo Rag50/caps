@@ -22,7 +22,7 @@ const SizeLimit = () => {
           File Too Large
         </h2>
         <p className="text-sm text-gray-500 dark:text-[#D0D0DA] mb-4">
-          Your video exceeds the 50MB limit. Please compress it, or upgrade to CapsAI Premium to upload videos of any size.
+          Your video exceeds the 200MB limit. Please compress it, or try a smaller file.
         </p>
         <Link
           className="bg-black dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] text-white py-2 px-4 w-full block rounded-full text-base hover:bg-gray-800 transition duration-300"
