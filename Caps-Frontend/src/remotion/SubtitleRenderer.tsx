@@ -253,6 +253,62 @@ export const SubtitleRenderer: React.FC<{
       : wordWidths.reduce((a, b) => a + b, 0) +
         gap * (wordWidths.length - 1);
 
+  /* ================= WORD WRAPPING ================= */
+  
+  type WordLine = {
+    words: Array<{
+      index: number;
+      text: string;
+      width: number;
+      wordData: typeof active.words[0];
+    }>;
+    totalWidth: number;
+  };
+
+  const maxLineWidth = width * 0.9; // Use 90% of screen width
+  const lineHeight = style.fontSize * 1.5; // Spacing between lines
+
+  const lines = useMemo((): WordLine[] => {
+    if (!active || wordWidths.length === 0) return [];
+
+    const result: WordLine[] = [];
+    let currentLine: WordLine = { words: [], totalWidth: 0 };
+
+    active.words.forEach((wordData, i) => {
+      const wordWidth = wordWidths[i];
+      const wordText = cleanedWords[i];
+      
+      // Check if adding this word would exceed max width
+      const widthWithGap = currentLine.words.length > 0 
+        ? currentLine.totalWidth + gap + wordWidth 
+        : wordWidth;
+
+      if (widthWithGap > maxLineWidth && currentLine.words.length > 0) {
+        // Start a new line
+        result.push(currentLine);
+        currentLine = { 
+          words: [{ index: i, text: wordText, width: wordWidth, wordData }], 
+          totalWidth: wordWidth 
+        };
+      } else {
+        // Add to current line
+        currentLine.words.push({ index: i, text: wordText, width: wordWidth, wordData });
+        currentLine.totalWidth = widthWithGap;
+      }
+    });
+
+    // Push the last line
+    if (currentLine.words.length > 0) {
+      result.push(currentLine);
+    }
+
+    return result;
+  }, [active, wordWidths, cleanedWords, maxLineWidth, gap]);
+
+  // Calculate vertical offset to center multi-line text
+  const totalTextHeight = lines.length * lineHeight;
+  const baseYOffset = -(totalTextHeight - lineHeight) / 2;
+
   return (
     <AbsoluteFill>
       {/* VIDEO */}
@@ -341,26 +397,30 @@ export const SubtitleRenderer: React.FC<{
             </defs>
 
             <g transform={`translate(${width / 2}, ${yPos})`} textAnchor="middle">
-              {active.words.map((w, i) => {
-            if (frame < w.startFrame) return null;
+              {lines.flatMap((line, lineIndex) => {
+                const lineY = baseYOffset + lineIndex * lineHeight;
 
-            const localFrame = Math.max(0, frame - w.startFrame);
-            const anim = resolveWordAnimation(
-              style.animation?.type as any,
-              localFrame,
-              style.animation?.duration ?? 10,
-            );
+                return line.words.map(({ index: i, text: wordText, width: wordWidth, wordData: w }) => {
+                  if (frame < w.startFrame) return null;
 
-            const x =
-              -totalWidth / 2 +
-              wordWidths.slice(0, i).reduce((a, b) => a + b, 0) +
-              i * gap +
-              wordWidths[i] / 2;
+                  const localFrame = Math.max(0, frame - w.startFrame);
+                  const anim = resolveWordAnimation(
+                    style.animation?.type as any,
+                    localFrame,
+                    style.animation?.duration ?? 10,
+                  );
+
+                  // Calculate x position within this line
+                  const wordsBeforeInLine = line.words.slice(0, line.words.findIndex(word => word.index === i));
+                  const cumulativeWidth = wordsBeforeInLine.reduce((sum, word) => sum + word.width, 0);
+                  const gapsBeforeInLine = wordsBeforeInLine.length * gap;
+                  
+                  const x = -line.totalWidth / 2 + cumulativeWidth + gapsBeforeInLine + wordWidth / 2;
 
                 return (
                   <g
                     key={i}
-                    transform={`translate(${x}, ${-anim.y}) scale(${anim.scale})`}
+                    transform={`translate(${x}, ${lineY - anim.y}) scale(${anim.scale})`}
                     opacity={anim.opacity}
                   >
 
@@ -368,7 +428,7 @@ export const SubtitleRenderer: React.FC<{
                 {style.boxShadow && style.background && (
                   <rect
                     x={
-                      -wordWidths[i] / 2 -
+                      -wordWidth / 2 -
                       style.background.paddingX * style.fontSize +
                       style.boxShadow.offsetX
                     }
@@ -376,7 +436,7 @@ export const SubtitleRenderer: React.FC<{
                       -style.fontSize * 0.75
                     }
                     width={
-                      wordWidths[i] +
+                      wordWidth +
                       style.background.paddingX * style.fontSize * 2
                     }
                     height={
@@ -392,10 +452,10 @@ export const SubtitleRenderer: React.FC<{
                 {/* BACKGROUND BOX (pink) */}
                 {style.background && (
                   <rect
-                    x={-wordWidths[i] / 2 - style.background.paddingX * style.fontSize}
+                    x={-wordWidth / 2 - style.background.paddingX * style.fontSize}
                     y={-style.fontSize * 0.6 - style.background.paddingY * style.fontSize}
                     width={
-                      wordWidths[i] +
+                      wordWidth +
                       style.background.paddingX * style.fontSize * 2
                     }
                     height={style.fontSize + style.background.paddingY * style.fontSize * 2}
@@ -413,7 +473,7 @@ export const SubtitleRenderer: React.FC<{
                     fill={g.color}
                     filter={`url(#glow-${gi})`}
                   >
-                    {cleanedWords[i]}
+                    {wordText}
                   </text>
                 ))}
                 {/* BACK TEXT (solid white behind main text) */}
@@ -424,7 +484,7 @@ export const SubtitleRenderer: React.FC<{
                     x={style.backgroundShadow.offsetX ?? 0}
                     y={style.backgroundShadow.offsetY ?? 0}
                   >
-                    {cleanedWords[i]}
+                    {wordText}
                   </text>
                 )}
 
@@ -439,7 +499,7 @@ export const SubtitleRenderer: React.FC<{
                       filter: `blur(${style.dropShadow.blur}px)`
                     }}
                   >
-                    {cleanedWords[i]}
+                    {wordText}
                   </text>
                 )}
 
@@ -452,7 +512,7 @@ export const SubtitleRenderer: React.FC<{
                     strokeWidth={style.outline.width}
                     paintOrder="stroke"
                   >
-                    {cleanedWords[i]}
+                    {wordText}
                   </text>
                 )}
 
@@ -465,11 +525,11 @@ export const SubtitleRenderer: React.FC<{
                       : style.primaryColor ?? "#fff"
                   }
                 >
-                  {cleanedWords[i]}
+                  {wordText}
                 </text>
                   </g>
                 );
-              })}
+              })})}
             </g>
           </svg>
 
