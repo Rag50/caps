@@ -5,7 +5,7 @@ import Link from "next/link";
 export const dynamic = 'force-dynamic';
 import { useTheme } from "../../context/ThemeContext";
 import { getAuth } from "firebase/auth";
-import { getFirestore, doc, getDoc } from "firebase/firestore";
+import { getFirestore, doc, getDoc, getDocs, collection, query, where } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import { useAppContext } from '@/context/AppContext';
 import { app } from "../../utils/firebaseConfig";
@@ -23,6 +23,7 @@ import { usePathname } from "next/navigation";
 import ComingSoonPopup from "./commingsoonPopup";
 import axios from "axios";
 import { convertGcsToSignedUrl } from "@/utils/gcsUrlConverter";
+import LoginPopup from "./LoginPopup";
 
 const HIDE_NAVBAR_ROUTES = [
   "/onboarding",
@@ -36,12 +37,14 @@ const Project = ({ }) => {
   const { theme } = useTheme();
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [showGeneratePopup, setShowGeneratePopup] = useState(false);
+  const [showLoginPopup, setShowLoginPopup] = useState(false);
   const [isLoadingEditVideo, setIsLoadingEditVideo] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [projectStatus, setProjectStatus] = useState(null);
   const [videos, setVideos] = useState([]);
   const [videoData, setVideoData] = useState(null);
   const [userData, setUserData] = useState(null);
+  const [magicData, setMagicData] = useState(null);
   const user = auth.currentUser;
   const { loggedIn, setVideoData: setGlobalVideoData, renderingProjectId } = useAppContext();
   const pathname = usePathname();
@@ -80,6 +83,35 @@ const Project = ({ }) => {
       console.error("Error fetching user data:", error);
     }
     return null;
+  };
+
+  // Fetch magic-clip data from Firestore
+  const fetchMagicData = async () => {
+    if (!user?.uid) return null;
+
+    try {
+      const q = query(
+        collection(db, "magi-clips"),
+        where("uid", "==", user.uid)
+      );
+
+      const querySnap = await getDocs(q);
+
+      if (querySnap.empty) {
+        console.log("No magic-clips document found for this user");
+        return null;
+      }
+
+      const docData = querySnap.docs[0].data();
+      setMagicData(docData);
+
+      console.log("Magic-clips data:", docData);
+      return docData;
+
+    } catch (err) {
+      console.log("Error fetching magic clips:", err);
+      return null;
+    }
   };
 
   function gsToStorageUrl(gsUrl) {
@@ -129,8 +161,8 @@ const Project = ({ }) => {
       if (!rawVideoUrl || !srtUrl) {
         throw new Error("Missing video or srt");
       }
-      
- /* 2️⃣ BUILD download-video URLs (ONE URL PER CALL) */
+
+      /* 2️⃣ BUILD download-video URLs (ONE URL PER CALL) */
       const videoDownloadUrl = await convertGcsToSignedUrl(rawVideoUrl);
 
       clearInterval(progressInterval);
@@ -255,6 +287,9 @@ const Project = ({ }) => {
 
         // Fetch user data first
         const currentUserData = await fetchUserData();
+        // Fetch magic clips data
+        const magic = await fetchMagicData();
+        console.log("Fetched magic data:", magic);
 
         // Fetch projects from new API
         const response = await fetch(`${API_BASE_URL}/api/projects?limit=50`, {
@@ -651,6 +686,7 @@ const Project = ({ }) => {
             />
           </div>
         )}
+        {showLoginPopup && <LoginPopup onClose={() => setShowLoginPopup(false)} />}
         {showGeneratePopup && (
           <div className="fixed inset-0 z-50 flex items-center justify-center">
             <div className="fixed inset-0 bg-black bg-opacity-50"></div>
@@ -668,9 +704,15 @@ const Project = ({ }) => {
               <h1 className="font-bold text-[20px]">Lets...</h1>
               <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
 
-                <Link
-                  className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                  href={loggedIn ? "/upload-video" : "/login"}
+                <div
+                  className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] cursor-pointer"
+                  onClick={() => {
+                    if (loggedIn) {
+                      router.push("/upload-video");
+                    } else {
+                      setShowLoginPopup(true);
+                    }
+                  }}
                 >
                   <div className="flex flex-col px-5 md:px-10">
                     <div className="md:text-[20px] text-[16px] font-bold">
@@ -689,7 +731,7 @@ const Project = ({ }) => {
                       className="md:w-[110px] md:h-[110px]  w-[90px] h-[90px] object-cover rounded-tl-[16px] rounded-br-[9px]"
                     />
                   </div>
-                </Link>
+                </div>
                 <Link
                   className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                   href="/smart-clips"

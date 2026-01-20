@@ -35,7 +35,7 @@ import { useTheme } from "../../context/ThemeContext";
 import BottomSheet from "../common/bottomsheet";
 import TopRightNotification from "../common/topnotification";
 import { getuid } from "process";
-export default function Login({ type, api }) {
+export default function Login({ type, api, onLoginSuccess, className, isPopup }) {
   const router = useRouter();
   const auth = getAuth(app);
   const db = getFirestore(app);
@@ -69,7 +69,11 @@ export default function Login({ type, api }) {
         sendWelcomeEmail(user.displayName, user.email);
       }
 
-      router.push("/workspace/projects");
+      if (onLoginSuccess) {
+        onLoginSuccess();
+      } else {
+        router.push("/workspace/projects");
+      }
     } catch (error) {
       console.error("Error signing up with Google: ", error);
     }
@@ -118,7 +122,7 @@ export default function Login({ type, api }) {
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/sendVerificationCode-email-auth`,
         { email }
         /// setMessage state is not defined that is not catching the error message . 
-        
+
       );
       setIsLoading(false);
       setOtpsent(true);
@@ -128,7 +132,7 @@ export default function Login({ type, api }) {
   };
 
   const handleVerify = async (otp) => {
-    
+
     const code = Number(otp);
     uid = generateRandomUserId();
 
@@ -176,7 +180,11 @@ export default function Login({ type, api }) {
         videomins: 20,
       });
       let name = email.split("@")[0];
-      router.push("/upload-video");
+      if (onLoginSuccess) {
+        onLoginSuccess();
+      } else {
+        router.push("/upload-video");
+      }
       sendWelcomeEmail(name, email);
     }
   };
@@ -226,9 +234,9 @@ export default function Login({ type, api }) {
           </div>
         </div>
       )}
-      <div className="flex justify-center items-center mt-40 p-[18px] md:p-0">
+      <div className={`flex justify-center items-center p-[18px] md:p-0 ${className || "mt-40"}`}>
         <div
-          className="p-4 sm:p-6 border-2 border-tertiary shadow-md dark:shadow-sm shadow-gray-300 dark:bg-[#1D1C20] rounded-[14px] w-full max-w-[453px]"
+          className={`p-4 sm:p-6 border-2 border-tertiary bg-white rounded-[14px] w-full max-w-[378px] sm:shadow-lg sm:max-w-[453px] ${isPopup ? 'fixed bottom-9' : ''}`}
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           {" "}
@@ -239,7 +247,7 @@ export default function Login({ type, api }) {
           ) : (
             <>
               <div
-                className="text-center mt-3 text-[28px] text-gray-700 dark:text-white"
+                className="text-center mt-6 text-[28px] text-gray-700 dark:text-white"
                 style={{ fontFamily: "Anton, sans-serif" }}
               >
                 One Click Away
@@ -258,11 +266,10 @@ export default function Login({ type, api }) {
                 {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
                 <button
                   onClick={handleEmailLogin}
-                  className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white dark:bg-white dark:text-black font-bold px-8 sm:px-12 py-3 duration-300 ${
-                    isLoading
-                      ? "opacity-50 pointer-events-none"
-                      : "hover:opacity-80"
-                  }`}
+                  className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white dark:bg-white dark:text-black font-bold px-8 sm:px-12 py-3 duration-300 ${isLoading
+                    ? "opacity-50 pointer-events-none"
+                    : "hover:opacity-80"
+                    }`}
                   disabled={isLoading}
                 >
                   {isLoading ? "Sending..." : "Send Verification Code"}
@@ -384,9 +391,8 @@ const OTPComponent = ({ onVerify, resendOTP, email }) => {
         </div>
         <button
           onClick={handleVerify}
-          className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${
-            isLoading ? "opacity-50 pointer-events-none" : "hover:opacity-80"
-          }`}
+          className={`border rounded-[43px] flex justify-center items-center gap-2 bg-[#000000] text-white font-bold px-8 sm:px-12 py-3 duration-300 ${isLoading ? "opacity-50 pointer-events-none" : "hover:opacity-80"
+            }`}
           disabled={isLoading}
         >
           {isLoading ? "Verifying..." : "Submit"}
