@@ -141,7 +141,7 @@ const UplooadUi = ({
 
     // --- Define Limits for Free Users ---
     const FREE_USER_MAX_DURATION_SEC = 180; // 3 minutes
-    const FREE_USER_MAX_SIZE_BYTES = 200 * 1000 * 1000; // 200 MB
+    const FREE_USER_MAX_SIZE_BYTES = 500 * 1000 * 1000; // 200 MB
 
     // --- Check if the user is a Free User ---
     // This condition triggers only for logged-in users who are not premium
