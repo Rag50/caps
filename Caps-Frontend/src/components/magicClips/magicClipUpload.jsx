@@ -259,11 +259,35 @@ const MagicClipUpload = ({}) => {
           initResponse.data
         );
 
+        // d. Extract upload URL and rawVideoUrl (gsUrl) from response
         const initPayload = initResponse?.data?.data ?? initResponse?.data;
+        const uploadUrl = initPayload?.uploadUrl;
         const gsUrl = initPayload?.rawVideoUrl;
+        const projectId = initPayload?.projectId;
 
-        console.log("Gs URL:-", gsUrl);
+        if (!uploadUrl) {
+          throw new Error("Upload URL not received from server");
+        }
 
+        if (!gsUrl) {
+          throw new Error("Raw video URL not received from server");
+        }
+
+        console.log("Upload URL:", uploadUrl);
+        console.log("GS URL (rawVideoUrl):", gsUrl);
+        console.log("Project ID:", projectId);
+
+        // e. Upload file to signed URL
+        console.log("Uploading file to signed URL...");
+        await axios.put(uploadUrl, file, {
+          headers: {
+            "Content-Type": "video/*",
+          },
+        });
+
+        console.log("File uploaded successfully to:", gsUrl);
+
+        // f. Send gsUrl to Magic Clips API
         const SendingGsUrl = await axios.post(
           `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/generate-viral-clips`,
           {
@@ -279,14 +303,34 @@ const MagicClipUpload = ({}) => {
 
         console.log("Successfully sent the gsUrl", SendingGsUrl.data);
 
-        console.log("Successfully send the gsUrl.", SendingGsUrl);
-      } else {
-      }
-      const payload = {
-        youtubeUrl: finalVideoUrl, // Passing the local file URL or YouTube URL
-      };
+        finalVideoUrl = gsUrl;
+      } else if (YouTubeLink) {
+        // 3. Handle YouTube Link
+        console.log("Processing YouTube link:", YouTubeLink);
+        
+        let idToken = null;
+        if (user && user.getIdToken) {
+          idToken = await user.getIdToken();
+        }
 
-      console.log("Smart Clips API Payload:", payload);
+        const youtubeResponse = await axios.post(
+          `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/generate-viral-clips`,
+          {
+            videoUrl: YouTubeLink,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+              ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+            },
+          }
+        );
+
+        console.log("YouTube processing response:", youtubeResponse.data);
+        finalVideoUrl = YouTubeLink;
+      }
+
+      console.log("Final video URL:", finalVideoUrl);
 
       // 5. Success - Show MagicClips UI
       router.push("/workspace/projects");
