@@ -14,7 +14,7 @@ export default function TextField({
       value={value}
       onChange={onChange}
       placeholder={placeholder}
-      className={`border bg-tertiary px-5 py-2 rounded-l-full rounded-r-full outline-none ${customStyles}`}
+      className={`border bg-tertiary px-5 py-3 rounded-l-full rounded-r-full outline-none ${customStyles}`}
       {...props}
     />
   );

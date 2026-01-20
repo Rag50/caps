@@ -265,7 +265,7 @@ const MagicClipUpload = ({}) => {
         console.log("Gs URL:-", gsUrl);
 
         const SendingGsUrl = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/generate-viral-clips`,
+          `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/generate-viral-clips`,
           {
             videoUrl: gsUrl,
           },

@@ -364,7 +364,8 @@ const Editor = ({
   // Add state for AI Editor Picker
   const [showAIeditorPicker, setShowAIeditorPicker] = useState(false);
   const [pickerPosition, setPickerPosition] = useState({ top: 0, left: 0 });
-
+  const mobileExportButtonRef = useRef(null);
+  const mobileExportDropdownRef = useRef(null);
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { theme } = useTheme();
@@ -390,7 +391,30 @@ const Editor = ({
       }
     }
   };
+useEffect(() => {
+  function handleClickOutside(event) {
+    if (isexportDropdownOpen) {
+      // Check if click is inside Mobile Button OR Mobile Dropdown
+      const isMobileClick = 
+        (mobileExportButtonRef.current && mobileExportButtonRef.current.contains(event.target)) ||
+        (mobileExportDropdownRef.current && mobileExportDropdownRef.current.contains(event.target));
 
+      // Check if click is inside Desktop Button (which contains the Desktop Dropdown)
+      const isDesktopClick = 
+        buttonRef.current && buttonRef.current.contains(event.target);
+
+      // If click is NOT in any of these, close the dropdown
+      if (!isMobileClick && !isDesktopClick) {
+        setisexportDropdownOpen(false);
+      }
+    }
+  }
+
+  document.addEventListener("mousedown", handleClickOutside);
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, [isexportDropdownOpen]);
   // UseEffect for disable scroll on mobile devices
   useEffect(() => {
     if (isMobile) {
@@ -1202,6 +1226,7 @@ const Editor = ({
   return (
     <div className="relative border-4">
       <div
+      ref={mobileExportButtonRef}
         className="absolute overflow-hidden bg-white right-4 -top-11 md:hidden z-50 rounded-lg py-1.5 px-3"
         style={{ pointerEvents: "auto", userSelect: "none" }}
         //onClick={() => handelExportType(true)}
@@ -1222,7 +1247,9 @@ const Editor = ({
         </div>
       </div>
       {isexportDropdownOpen && (
-        <div className="md:hidden absolute right-0 top-0 max-w-56 w-full bg-white rounded-2xl shadow-xl z-50 p-3.5 mr-4 -mt-1">
+        <div 
+        ref={mobileExportDropdownRef}
+        className="md:hidden absolute right-0 top-0 max-w-56 w-full bg-white rounded-2xl shadow-xl z-50 p-3.5 mr-4 -mt-1">
           <div className="flex flex-col items-center text-center">
             {/* With Watermark */}
             <div
@@ -1409,7 +1436,6 @@ const Editor = ({
                 src={videoIcon}
                 alt="video"
                 className="w-4"
-                style={{ filter: theme === "dark" ? "" : "invert(1)" }}
               />
               Export
               <svg
@@ -1445,6 +1471,7 @@ const Editor = ({
                   </div>
                 </div>
               )}
+            </div>
               {isPopupOpen && (
                 <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-black/50 ">
                   <div className="relative w-[100vw] overflow-visible rounded-2xl sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
@@ -1478,7 +1505,6 @@ const Editor = ({
                   </div>
                 </div>
               )}
-            </div>
             {showAIeditorPicker && (
               <AIeditorPopUp
                 position={pickerPosition}

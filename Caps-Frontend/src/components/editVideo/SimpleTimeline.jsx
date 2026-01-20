@@ -582,7 +582,7 @@ const SimpleTimeline = ({
 
               {/* Progress */}
               <div
-                className="absolute h-1 bg-white rounded-full"
+                className="absolute h-1 sm:bg-black rounded-full"
                 style={{ width: `${progress}%` }}
               />
 

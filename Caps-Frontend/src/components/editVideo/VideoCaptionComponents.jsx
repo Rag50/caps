@@ -356,26 +356,33 @@ const VideoCaptionComponents = ({
         </div>
       </div>
 
-      <div className="w-full">
-        {editMode ? (
-          <input
-            ref={inputRef}
-            type="text"
-            value={editedValue}
-            onChange={handleInputChange}
-            onBlur={handleBlur}
-            onKeyDown={handleKeyDown}
-            className="w-full text-[#F7F7F7] font-semibold py-1 bg-transparent border-b-2 border-blue-500 outline-none"
-            maxLength={25}
-          />
-        ) : (
-          <span
-            className="text-[#F7F7F7] dark:text-white sm:text-black font-semibold cursor-text"
-            onClick={handleEditClick}
-          >
-            {editedValue}
-          </span>
-        )}
+            <div 
+        className="w-full cursor-text"
+        onClick={() => {
+          // Only trigger if not already editing.
+          if (!editMode) handleEditClick(); 
+        }}
+      >
+          {editMode ? (
+            <input
+              ref={inputRef}
+              type="text"
+              value={editedValue}
+              onChange={handleInputChange}
+              onBlur={handleBlur}
+              onKeyDown={handleKeyDown}
+              className="w-full font-semibold py-1 bg-transparent border-b-2 border-blue-500 outline-none"
+              maxLength={25}
+              // Stop click propagation so clicking inside the input doesn't re-trigger the parent click
+              onClick={(e) => e.stopPropagation()} 
+            />
+          ) : (
+            <span
+              className="sm:text-black font-semibold"
+            >
+              {editedValue}
+            </span>
+          )}
       </div>
 
       {showEmojiPicker && (
