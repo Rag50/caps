@@ -145,7 +145,7 @@ export default function Navbar() {
   return (
     <div
       className={`w-full bg-white dark:bg-black ${
-        isEditVideoPage | projects ? "sm:hidden" : "block"
+        isEditVideoPage | projects | pricing | help ? "sm:hidden" : "block"
       }`}
     >
       <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
