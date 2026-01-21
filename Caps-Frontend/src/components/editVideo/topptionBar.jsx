@@ -161,12 +161,12 @@ const TopOptionsBar = ({
 
   return (
     <div className="flex items-center justify-between gap-3">
-      <div className="flex w-full justify-center items-center gap-1 bg-[#F0F0F0] dark:bg-[#1D1C20] rounded-[6px] ">
+      <div className="flex w-full justify-center items-center gap-1 bg-[#F0F0F0] p-1 cursor-pointer dark:bg-[#1D1C20] rounded-[6px] ">
         {addOptions?.map((item, index) => (
           <div
             key={index}
             onClick={() => handleOptionClick(item)}
-            className={`w-full h-10 flex justify-center items-center rounded-[6px] font-semibold ${
+            className={`w-full h-9 flex justify-center items-center rounded-[6px] font-semibold ${
               item === videoOptionSession
                 ? "bg-white shadow py-1.5 px-4 font-semibold text-[#007BFF] dark:text-white dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                 : "font-normal text-[#757575] py-1.5 px-4"

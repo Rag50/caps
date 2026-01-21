@@ -701,7 +701,7 @@ const Project = ({ }) => {
             {/* {renderSearchBar()} */}
             {/* {rendermagicLink()} */}
             <div className="p-4 mt-[10px]  w-full space-y-4">
-              <h1 className="font-bold text-[20px]">Lets...</h1>
+              <h1 className="font-bold text-[20px]">Lets start...</h1>
               <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
 
                 <div
