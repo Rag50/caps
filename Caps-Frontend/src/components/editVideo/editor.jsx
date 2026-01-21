@@ -391,30 +391,30 @@ const Editor = ({
       }
     }
   };
-useEffect(() => {
-  function handleClickOutside(event) {
-    if (isexportDropdownOpen) {
-      // Check if click is inside Mobile Button OR Mobile Dropdown
-      const isMobileClick = 
-        (mobileExportButtonRef.current && mobileExportButtonRef.current.contains(event.target)) ||
-        (mobileExportDropdownRef.current && mobileExportDropdownRef.current.contains(event.target));
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (isexportDropdownOpen) {
+        // Check if click is inside Mobile Button OR Mobile Dropdown
+        const isMobileClick =
+          (mobileExportButtonRef.current && mobileExportButtonRef.current.contains(event.target)) ||
+          (mobileExportDropdownRef.current && mobileExportDropdownRef.current.contains(event.target));
 
-      // Check if click is inside Desktop Button (which contains the Desktop Dropdown)
-      const isDesktopClick = 
-        buttonRef.current && buttonRef.current.contains(event.target);
+        // Check if click is inside Desktop Button (which contains the Desktop Dropdown)
+        const isDesktopClick =
+          buttonRef.current && buttonRef.current.contains(event.target);
 
-      // If click is NOT in any of these, close the dropdown
-      if (!isMobileClick && !isDesktopClick) {
-        setisexportDropdownOpen(false);
+        // If click is NOT in any of these, close the dropdown
+        if (!isMobileClick && !isDesktopClick) {
+          setisexportDropdownOpen(false);
+        }
       }
     }
-  }
 
-  document.addEventListener("mousedown", handleClickOutside);
-  return () => {
-    document.removeEventListener("mousedown", handleClickOutside);
-  };
-}, [isexportDropdownOpen]);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isexportDropdownOpen]);
   // UseEffect for disable scroll on mobile devices
   useEffect(() => {
     if (isMobile) {
@@ -540,9 +540,117 @@ useEffect(() => {
     }
   }, [currentTime, duration]);
 
-  useEffect(() => {
-    // console.log("Fetch Subtitles called .");
+  const [wordsPerFrame, setWordsPerFrame] = useState("one-word");
 
+  // Helper to re-group captions based on One Word vs Multiword preference
+  const generateCaptions = (baseCaptions, mode) => {
+    if (!baseCaptions || !Array.isArray(baseCaptions)) return [];
+
+    // Helper to safely format time
+    const formatIsoTime = (seconds) => {
+      const safeSeconds = !isNaN(Number(seconds)) ? Math.max(0, Number(seconds)) : 0;
+      return new Date(safeSeconds * 1000).toISOString().substr(11, 12);
+    };
+
+    // Flattening existing captions to get a stream of words
+    const flatWords = [];
+    baseCaptions.forEach(cap => {
+      // Prefer using inner words if available
+      if (cap.words && cap.words.length > 0) {
+        flatWords.push(...cap.words.map(w => ({
+          text: w.text || w.word,
+          start: Number(w.start ?? w.startSeconds ?? w.startTime ?? 0),
+          end: Number(w.end ?? w.endSeconds ?? w.endTime ?? 0),
+          startTime: Number(w.start ?? w.startSeconds ?? w.startTime ?? 0),
+          endTime: Number(w.end ?? w.endSeconds ?? w.endTime ?? 0)
+        })));
+      } else {
+        // If perfectly single word, just use the caption itself
+        const start = Number(cap.startSeconds ?? cap.startTime ?? 0);
+        const end = Number(cap.endSeconds ?? cap.endTime ?? 0);
+
+        if (!cap.text.trim().includes(' ')) {
+          flatWords.push({
+            text: cap.text,
+            start: start,
+            end: end,
+            startTime: start,
+            endTime: end
+          });
+        } else {
+          // It's multi-word but no inner data. We must interpolate timing.
+          const words = cap.text.trim().split(/\s+/);
+          const duration = end - start;
+          const timePerWord = duration / words.length;
+          words.forEach((w, i) => {
+            const wStart = start + (i * timePerWord);
+            const wEnd = start + ((i + 1) * timePerWord);
+            flatWords.push({
+              text: w,
+              start: wStart,
+              end: wEnd,
+              startTime: wStart,
+              endTime: wEnd
+            });
+          });
+        }
+      }
+    });
+
+    // Sort words by start time just in case
+    flatWords.sort((a, b) => a.start - b.start);
+
+    if (mode === 'one-word') {
+      // Return the flat list directly as segments
+      return flatWords.map((w, i) => ({
+        id: i + 1,
+        text: w.text,
+        startSeconds: w.start,
+        endSeconds: w.end,
+        startTime: formatIsoTime(w.start),
+        endTime: formatIsoTime(w.end),
+        words: [w]
+      }));
+    } else {
+      // Multiword: Group ~3-4 words 
+      const grouped = [];
+      let currentGroup = [];
+      const WORDS_PER_GROUP = 3;
+
+      flatWords.forEach((w, i) => {
+        currentGroup.push(w);
+        // Close group if full or end of list
+        if (currentGroup.length >= WORDS_PER_GROUP || i === flatWords.length - 1) {
+          const groupStart = currentGroup[0].start;
+          const groupEnd = currentGroup[currentGroup.length - 1].end;
+          const groupText = currentGroup.map(gw => gw.text).join(' ');
+
+          grouped.push({
+            id: grouped.length + 1,
+            text: groupText,
+            startSeconds: groupStart,
+            endSeconds: groupEnd,
+            startTime: formatIsoTime(groupStart),
+            endTime: formatIsoTime(groupEnd),
+            words: [...currentGroup]
+          });
+          currentGroup = [];
+        }
+      });
+      return grouped;
+    }
+  };
+
+  const handleWordsPerFrameChange = (newMode) => {
+    setWordsPerFrame(newMode);
+    // Use current captions as source to preserve any text edits if possible, 
+    // or re-process from a base if edits make it hard. 
+    // For now, re-processing current captions is the best client-side guess.
+    const newCaptions = generateCaptions(captions, newMode);
+    setCaptions(newCaptions);
+  };
+
+  useEffect(() => {
     const fetchSubtitles = async () => {
       if (!srt) {
         console.error("No SRT URL provided");
@@ -580,8 +688,18 @@ useEffect(() => {
         const parsedSubtitles = parser.fromSrt(data);
         // console.log("Parsed subtitles:", parsedSubtitles);
 
-        const normalized = normalizeCaptionsArray(parsedSubtitles);
+        let normalized = normalizeCaptionsArray(parsedSubtitles);
         // console.log("Normalized subtitles:", normalized);
+
+        // Initial grouping based on preference
+        // If the incoming SRT is already segmented, normalized just reflects that.
+        // We might want to respect isOneword prop initially
+        // But `wordsPerFrame` state init is naive.
+        // Let's set initial `wordsPerFrame` based on `isOneword` prop if we haven't touched it?
+        // Actually, just let the user toggle. 
+        // We will just setCaptions(normalized) here as before.
+        // BUT if we want the toggle to work effectively 'from start', maybe we should store normalized.
+
         setCaptions(normalized);
       } catch (error) {
         console.error("Error fetching or parsing SRT file:", error);
@@ -1226,7 +1344,7 @@ useEffect(() => {
   return (
     <div className="relative border-4">
       <div
-      ref={mobileExportButtonRef}
+        ref={mobileExportButtonRef}
         className="absolute overflow-hidden bg-white right-4 -top-11 md:hidden z-50 rounded-lg py-1.5 px-3"
         style={{ pointerEvents: "auto", userSelect: "none" }}
         //onClick={() => handelExportType(true)}
@@ -1247,9 +1365,9 @@ useEffect(() => {
         </div>
       </div>
       {isexportDropdownOpen && (
-        <div 
-        ref={mobileExportDropdownRef}
-        className="md:hidden absolute right-0 top-0 max-w-56 w-full bg-white rounded-2xl shadow-xl z-50 p-3.5 mr-4 -mt-1">
+        <div
+          ref={mobileExportDropdownRef}
+          className="md:hidden absolute right-0 top-0 max-w-56 w-full bg-white rounded-2xl shadow-xl z-50 p-3.5 mr-4 -mt-1">
           <div className="flex flex-col items-center text-center">
             {/* With Watermark */}
             <div
@@ -1472,39 +1590,39 @@ useEffect(() => {
                 </div>
               )}
             </div>
-              {isPopupOpen && (
-                <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-black/50 ">
-                  <div className="relative w-[100vw] overflow-visible rounded-2xl sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
-                    <div className="flex justify-between gap-8 w-full">
-                      <div className="hidden text-black dark:text-white sm:block">
-                        <h1
-                          className="text-2xl font-black"
-                          style={{ fontFamily: "Gilroy, sans-serif" }}
-                        >
-                          Say goodbye to watermarks - <br /> upgrade now.
-                        </h1>
-                        <p
-                          className="mt-8 font-thin text-md"
-                          style={{ fontFamily: "Gilroy, sans-serif" }}
-                        >
-                          Export high-quality videos without any branding.
-                        </p>
-                        <Image
-                          src="https://cdn.capsai.co/pay.png"
-                          alt="AI"
-                          width={500}
-                          height={900}
-                          className="mt-12"
-                        />
-                      </div>
-                      <Plan
-                        plandata={planData}
-                        onClose={() => setIsPopupOpen(false)}
+            {isPopupOpen && (
+              <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-black/50 ">
+                <div className="relative w-[100vw] overflow-visible rounded-2xl sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
+                  <div className="flex justify-between gap-8 w-full">
+                    <div className="hidden text-black dark:text-white sm:block">
+                      <h1
+                        className="text-2xl font-black"
+                        style={{ fontFamily: "Gilroy, sans-serif" }}
+                      >
+                        Say goodbye to watermarks - <br /> upgrade now.
+                      </h1>
+                      <p
+                        className="mt-8 font-thin text-md"
+                        style={{ fontFamily: "Gilroy, sans-serif" }}
+                      >
+                        Export high-quality videos without any branding.
+                      </p>
+                      <Image
+                        src="https://cdn.capsai.co/pay.png"
+                        alt="AI"
+                        width={500}
+                        height={900}
+                        className="mt-12"
                       />
                     </div>
+                    <Plan
+                      plandata={planData}
+                      onClose={() => setIsPopupOpen(false)}
+                    />
                   </div>
                 </div>
-              )}
+              </div>
+            )}
             {showAIeditorPicker && (
               <AIeditorPopUp
                 position={pickerPosition}
@@ -1576,7 +1694,7 @@ useEffect(() => {
             </div>
           ) : null}
           {/* caption edit section*/}
-          <div className="hidden md:flex flex-col md:w-[600px] w-full h-[calc(100vh-80px)] border-r border-border px-4 pt-4 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-xl ">
+          <div className="hidden md:flex flex-col md:w-[600px] w-full h-[calc(100vh-40px)] border-r border-border px-4 pt-4 bg-[#FFFFFF] mt-[10px] dark:bg-black rounded-xl ">
             <TopOptionsBar
               addOptions={addOptions}
               videoOptionSession={videoOptionSession}
@@ -1612,6 +1730,8 @@ useEffect(() => {
                   fontSize={Fontsize}
                   setFontSize={setFontsize}
                   captionVersion={captionVersion}
+                  wordsPerFrame={wordsPerFrame}
+                  setWordsPerFrame={handleWordsPerFrameChange}
                 />
               </>
             )}
@@ -1658,6 +1778,8 @@ useEffect(() => {
                     fontSize={Fontsize}
                     setFontSize={setFontsize}
                     captionVersion={captionVersion}
+                    wordsPerFrame={wordsPerFrame}
+                    setWordsPerFrame={handleWordsPerFrameChange}
                   />
                 </>
               )}
@@ -1738,23 +1860,17 @@ useEffect(() => {
                   )}
 
                   {activeMobileTab === "captions" && (
-                    <div className="flex flex-col gap-2 p-4">
-                      {captions.map((caption, idx) => (
-                        <VideoCaptionComponents
-                          key={idx}
-                          indexValue={idx}
-                          setCurrentCaption={setCurrentCaption}
-                          current={currentCaption}
-                          item={caption}
-                          updateCaptionValue={(val) =>
-                            handleEdit(idx, val, "text")
-                          }
-                          updateCaptionSound={updateCaptionSound}
-                          currentTime={currentTime}
-                          captions={captions}
-                        />
-                      ))}
-                    </div>
+                    <CaptionContent
+                      captions={captions}
+                      handleEdit={handleEdit}
+                      currentTime={currentTime}
+                      setCurrentCaption={setCurrentCaption}
+                      currentCaption={currentCaption}
+                      updateCaptionSound={updateCaptionSound}
+                      wordsPerFrame={wordsPerFrame}
+                      setWordsPerFrame={handleWordsPerFrameChange}
+                      playerRef={playerRef}
+                    />
                   )}
                 </div>
               )}
@@ -1852,7 +1968,7 @@ useEffect(() => {
           <div className="md:w-[900px] w-[93%] mx-auto flex flex-col md:mb-[10px] mb-0 sm:-mt-[3.5rem] md:gap-3 gap-0 h-screen overflow-hidden md:h-auto md:overflow-visible">
             {/* used h-93vh so the video output not hide under the bottom bar */}
             <div className="flex md:min-h-[700px] h-[93vh] md:h-auto items-center justify-center overflow-hidden">
-              <div className="flex-1 flex flex-col items-center justify-start md:h-[600px] h-full md:gap-4">
+              <div className="flex-1 flex flex-col items-center justify-start md:h-[560px] h-full md:gap-4 rounded-b-xl">
                 <div className="items-center justify-center hidden md:flex">
                   <div className="border rounded-[10px] p-1 gap-2 dark:border-[#262729] flex items-center justify-center cursor-pointer mt-6">
                     {["9:16", "1:1", "16:9"].map((resolution) => (
