@@ -103,35 +103,6 @@ const Project = ({ }) => {
     return null;
   };
 
-  // Fetch magic-clip data from Firestore
-  const fetchMagicData = async () => {
-    if (!user?.uid) return null;
-
-    try {
-      const q = query(
-        collection(db, "magi-clips"),
-        where("uid", "==", user.uid),
-      );
-
-      const querySnap = await getDocs(q);
-
-      if (querySnap.empty) {
-        console.log("No magic-clips document found for this user");
-        return null;
-      }
-
-      const docData = querySnap.docs[0].data();
-      setMagicData(docData);
-
-      console.log("Magic-clips data:", docData);
-      return docData;
-
-    } catch (err) {
-      console.log("Error fetching magic clips:", err);
-      return null;
-    }
-  };
-
   function gsToStorageUrl(gsUrl) {
     if (!gsUrl.startsWith("gs://")) return gsUrl;
 
@@ -167,40 +138,23 @@ const Project = ({ }) => {
 
         const project = snap.data();
         if (project.type == "magiclip") {
-          const q = query(
-            collection(db, "magi-clips"),
-            where("projectid", "==", videoId)
-          );
-
-          try {
-            console.log("My Search ID is:", videoId);
-            const querySnapshot = await getDocs(q);
-              console.log("QuerySnapdata-",querySnapshot);
-
-            if (!querySnapshot.empty) {
-              let clipsArray = [];
-
-              // Log the documents found
-          querySnapshot.forEach((doc) => {
-      const data = doc.data();
+          
       
-      // Check if clips array exists
-      if (data.clips && Array.isArray(data.clips)) {
-        console.log("Full Clips Array:", data.clips);
+          // Check if clips array exists
+          try {
 
-        // 2. Extract ONLY the videoUrl from each clip object
-        const videoUrls = data.clips.map((clip) => clip.videoUrl);
-        
-        console.log("Downloadable URLs:", videoUrls);
-      }
-    });
+          if (project.clips && Array.isArray(project.clips)) {
+            console.log("Full Clips Array:", project.clips);
 
-              console.log("Extracted Clips Array:", clipsArray);
+            // 2. Extract ONLY the videoUrl from each clip object
+            const videoUrls = project.clips.map((clip) => clip.videoUrl);
+            
+            console.log("Downloadable URLs:", videoUrls);
 
               // Convert URLs
               const clipsWithUrls = await Promise.all(
-                clipsArray.map(async (clip) => {
-                  const rawVideoUrl = clip.videoUrl;
+                videoUrls.map(async (clip) => {
+                  const rawVideoUrl = clip;
                   if (rawVideoUrl) {
                     try {
                       const videoDownloadUrl = await convertGcsToSignedUrl(rawVideoUrl);
@@ -229,9 +183,11 @@ const Project = ({ }) => {
               clearInterval(progressInterval);
               setIsLoadingEditVideo(false);
 
-              // router.push("/smart-clips-edit-video");
+              router.push("/smart-clips-edit-video");
 
-            } else {
+            } 
+            
+            else {
               console.log("No magic clips found.");
               clearInterval(progressInterval);
               setIsLoadingEditVideo(false);
@@ -342,7 +298,7 @@ const Project = ({ }) => {
           },
         });
 
-        if (!response.ok) {
+        if (!response.ok) { 
           throw new Error(`Failed to delete project: ${response.status}`);
         }
 
@@ -372,9 +328,6 @@ const Project = ({ }) => {
 
         // Fetch user data first
         const currentUserData = await fetchUserData();
-        // Fetch magic clips data
-        const magic = await fetchMagicData();
-        console.log("Fetched magic data:", magic);
 
         // Fetch projects from new API
         const response = await fetch(`${API_BASE_URL}/api/projects?limit=50`, {
