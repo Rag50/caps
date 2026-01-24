@@ -24,48 +24,52 @@ const MagicEditVideo = () => {
   const [progress, setProgress] = useState(0);
   const videoRef = useRef(null);
 
+  useEffect(() => {
+    console.log("MagicEditVideo received videoData:", videoData);
+  }, [videoData]);
+
   // Fallback mock clips if no clips in videoData (for testing/dev)
   const clips =
     videoData?.clips?.length > 0
       ? videoData.clips
       : [
-          {
-            id: 1,
-            name: "Clip 01",
-            url: "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-            thumbnail: "https://addplaybutton.com/logo.png",
-          },
-          {
-            id: 2,
-            name: "Clip 02",
-            url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-            thumbnail: "",
-          },
-          {
-            id: 3,
-            name: "Clip 03",
-            url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-            thumbnail: "",
-          },
-          {
-            id: 4,
-            name: "Clip 04",
-            url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-            thumbnail: "",
-          },
-          {
-            id: 3,
-            name: "Clip 03",
-            url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-            thumbnail: "",
-          },
-          {
-            id: 4,
-            name: "Clip 04",
-            url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-            thumbnail: "",
-          },
-        ];
+        {
+          id: 1,
+          name: "Clip 01",
+          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+          thumbnail: "https://addplaybutton.com/logo.png",
+        },
+        {
+          id: 2,
+          name: "Clip 02",
+          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+          thumbnail: "",
+        },
+        {
+          id: 3,
+          name: "Clip 03",
+          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+          thumbnail: "",
+        },
+        {
+          id: 4,
+          name: "Clip 04",
+          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+          thumbnail: "",
+        },
+        {
+          id: 3,
+          name: "Clip 03",
+          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+          thumbnail: "",
+        },
+        {
+          id: 4,
+          name: "Clip 04",
+          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+          thumbnail: "",
+        },
+      ];
 
   const currentClip = clips[currentClipIndex];
 
@@ -237,11 +241,10 @@ const MagicEditVideo = () => {
                 setCurrentClipIndex(index);
                 setIsPlaying(false);
               }}
-              className={`relative min-w-[80px] h-[78px] rounded-2xl overflow-hidden cursor-pointer border-2 transition-all ${
-                index === currentClipIndex
+              className={`relative min-w-[80px] h-[78px] rounded-2xl overflow-hidden cursor-pointer border-2 transition-all ${index === currentClipIndex
                   ? "border-white scale-105"
                   : "border-transparent opacity-60 hover:opacity-100"
-              }`}
+                }`}
             >
               <div className="w-full h-full bg-gray-800 flex items-center justify-center">
                 {/* <Play size={16} /> */}

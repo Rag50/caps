@@ -244,7 +244,7 @@ const MagicClipUpload = ({}) => {
 
         // c. Call INIT endpoint
         const initResponse = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init`,
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init-magiclip`,
           initFormData,
           {
             headers: {
@@ -292,6 +292,7 @@ const MagicClipUpload = ({}) => {
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/generate-viral-clips`,
           {
             videoUrl: gsUrl,
+            projectId: projectId,
           },
           {
             headers: {

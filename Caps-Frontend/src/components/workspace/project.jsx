@@ -1,13 +1,27 @@
 "use client";
-import React, { useCallback, useEffect, useState, useRef, useContext } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useState,
+  useRef,
+  useContext,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 import { useTheme } from "../../context/ThemeContext";
 import { getAuth } from "firebase/auth";
-import { getFirestore, doc, getDoc, getDocs, collection, query, where } from "firebase/firestore";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  getDocs,
+  collection,
+  query,
+  where,
+} from "firebase/firestore";
 import { useRouter } from "next/navigation";
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from "@/context/AppContext";
 import { app } from "../../utils/firebaseConfig";
 import serachIcon from "./icons/search-icon.svg";
 import filterIcons from "./icons/filter-icons.svg";
@@ -46,7 +60,11 @@ const Project = ({ }) => {
   const [userData, setUserData] = useState(null);
   const [magicData, setMagicData] = useState(null);
   const user = auth.currentUser;
-  const { loggedIn, setVideoData: setGlobalVideoData, renderingProjectId } = useAppContext();
+  const {
+    loggedIn,
+    setVideoData: setGlobalVideoData,
+    renderingProjectId,
+  } = useAppContext();
   const pathname = usePathname();
   const router = useRouter();
   const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);
@@ -71,7 +89,7 @@ const Project = ({ }) => {
     if (!user?.uid) return null;
 
     try {
-      const userDocRef = doc(db, 'users', user.uid);
+      const userDocRef = doc(db, "users", user.uid);
       const userDocSnap = await getDoc(userDocRef);
 
       if (userDocSnap.exists()) {
@@ -92,7 +110,7 @@ const Project = ({ }) => {
     try {
       const q = query(
         collection(db, "magi-clips"),
-        where("uid", "==", user.uid)
+        where("uid", "==", user.uid),
       );
 
       const querySnap = await getDocs(q);
@@ -117,85 +135,154 @@ const Project = ({ }) => {
   function gsToStorageUrl(gsUrl) {
     if (!gsUrl.startsWith("gs://")) return gsUrl;
 
-    return gsUrl.replace(
-      "gs://",
-      "https://storage.googleapis.com/"
-    );
+    return gsUrl.replace("gs://", "https://storage.googleapis.com/");
   }
 
+  const handleEditvideo = useCallback(
+    async (videoId) => {
+      try {
+        setIsLoadingEditVideo(true);
+        setLoadingProgress(0);
 
-  const handleEditvideo = useCallback(async (videoId) => {
-    try {
-      setIsLoadingEditVideo(true);
-      setLoadingProgress(0);
+        const progressInterval = setInterval(() => {
+          setLoadingProgress((prev) =>
+            prev >= 90 ? 90 : prev + Math.random() * 10,
+          );
+        }, 300);
 
-      const progressInterval = setInterval(() => {
-        setLoadingProgress((prev) => (prev >= 90 ? 90 : prev + Math.random() * 10));
-      }, 300);
+        const token = await getAuthToken();
+        if (!token) {
+          clearInterval(progressInterval);
+          setIsLoadingEditVideo(false);
+          return;
+        }
 
-      const token = await getAuthToken();
-      if (!token) {
-        clearInterval(progressInterval);
+        /* 1️⃣ READ PROJECT FROM FIRESTORE */
+        const projectRef = doc(db, "projects", videoId);
+        const snap = await getDoc(projectRef);
+
+        if (!snap.exists()) {
+          throw new Error("Project not found");
+        }
+
+        const project = snap.data();
+        if (project.type == "magiclip") {
+          const q = query(
+            collection(db, "magi-clips"),
+            where("projectid", "==", videoId)
+          );
+
+          try {
+            console.log("My Search ID is:", videoId);
+            const querySnapshot = await getDocs(q);
+              console.log("QuerySnapdata-",querySnapshot);
+
+            if (!querySnapshot.empty) {
+              let clipsArray = [];
+
+              // Log the documents found
+          querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      
+      // Check if clips array exists
+      if (data.clips && Array.isArray(data.clips)) {
+        console.log("Full Clips Array:", data.clips);
+
+        // 2. Extract ONLY the videoUrl from each clip object
+        const videoUrls = data.clips.map((clip) => clip.videoUrl);
+        
+        console.log("Downloadable URLs:", videoUrls);
+      }
+    });
+
+              console.log("Extracted Clips Array:", clipsArray);
+
+              // Convert URLs
+              const clipsWithUrls = await Promise.all(
+                clipsArray.map(async (clip) => {
+                  const rawVideoUrl = clip.videoUrl;
+                  if (rawVideoUrl) {
+                    try {
+                      const videoDownloadUrl = await convertGcsToSignedUrl(rawVideoUrl);
+                      console.log("Generated Signed URL:", videoDownloadUrl);
+                      return { ...clip, videoDownloadUrl };
+                    } catch (err) {
+                      console.error("Error signing URL:", err);
+                      return clip;
+                    }
+                  }
+                  return clip;
+                })
+              );
+
+              console.log("Final Clips with Signed URLs:", clipsWithUrls);
+
+              // Prepare data for the editor
+              const magicClipData = {
+                clips: clipsWithUrls,
+                projectId: videoId,
+                type: "magiclip"
+              };
+
+              setGlobalVideoData(magicClipData);
+
+              clearInterval(progressInterval);
+              setIsLoadingEditVideo(false);
+
+              // router.push("/smart-clips-edit-video");
+
+            } else {
+              console.log("No magic clips found.");
+              clearInterval(progressInterval);
+              setIsLoadingEditVideo(false);
+            }
+          } catch (error) {
+            console.error("Error fetching magic clips:", error);
+            clearInterval(progressInterval);
+            setIsLoadingEditVideo(false);
+          }
+        } else {
+          const { rawVideoUrl, srtUrl, language, wordCount, key } = project;
+
+          if (!rawVideoUrl || !srtUrl) {
+            throw new Error("Missing video or srt");
+          }
+
+          /* 2️⃣ BUILD download-video URLs (ONE URL PER CALL) */
+          const videoDownloadUrl = await convertGcsToSignedUrl(rawVideoUrl);
+
+          clearInterval(progressInterval);
+          setLoadingProgress(100);
+
+          /* 4️⃣ BUILD videoDataToSet — EXACT SAME SHAPE */
+          const videoDataToSet = {
+            inputFile: videoDownloadUrl, // ✅ SAME ROLE
+            inputFileExport: videoDownloadUrl, // ✅ SAME ROLE
+            textPosition: "Bottom center",
+            transcription: null, // ⛔ already done
+            raw: null,
+            srt: srtUrl, // ✅ REAL SRT
+            projectId: videoId,
+            lang: language ?? "en",
+            key: key ?? null,
+            isOneword: wordCount === 1 ? "true" : "false",
+          };
+
+          setVideoData(videoDataToSet);
+          setGlobalVideoData(videoDataToSet);
+
+          setTimeout(() => {
+            setIsLoadingEditVideo(false);
+            router.push("/edit-video");
+          }, 500);
+        }
+      } catch (error) {
+        console.error("❌ handleEditVideo failed:", error);
         setIsLoadingEditVideo(false);
-        return;
       }
-
-      /* 1️⃣ READ PROJECT FROM FIRESTORE */
-      const projectRef = doc(db, "projects", videoId);
-      const snap = await getDoc(projectRef);
-
-      if (!snap.exists()) {
-        throw new Error("Project not found");
-      }
-
-      const project = snap.data();
-
-      const {
-        rawVideoUrl,
-        srtUrl,
-        language,
-        wordCount,
-        key,
-      } = project;
-
-      if (!rawVideoUrl || !srtUrl) {
-        throw new Error("Missing video or srt");
-      }
-
-      /* 2️⃣ BUILD download-video URLs (ONE URL PER CALL) */
-      const videoDownloadUrl = await convertGcsToSignedUrl(rawVideoUrl);
-
-      clearInterval(progressInterval);
-      setLoadingProgress(100);
-
-      /* 4️⃣ BUILD videoDataToSet — EXACT SAME SHAPE */
-      const videoDataToSet = {
-        inputFile: videoDownloadUrl,          // ✅ SAME ROLE
-        inputFileExport: videoDownloadUrl,    // ✅ SAME ROLE
-        textPosition: "Bottom center",
-        transcription: null,                  // ⛔ already done
-        raw: null,
-        srt: srtUrl,                         // ✅ REAL SRT
-        projectId: videoId,
-        lang: language ?? "en",
-        key: key ?? null,
-        isOneword: wordCount === 1 ? "true" : "false",
-      };
-
-      setVideoData(videoDataToSet);
-      setGlobalVideoData(videoDataToSet);
-
-      setTimeout(() => {
-        setIsLoadingEditVideo(false);
-        router.push("/edit-video");
-      }, 500);
-
-    } catch (error) {
-      console.error("❌ handleEditVideo failed:", error);
-      setIsLoadingEditVideo(false);
-    }
-  }, [router, setGlobalVideoData, user]);
-
+    },
+    [router, setGlobalVideoData, user],
+  );
 
   const updateVideoName = async (videoId, newName) => {
     try {
@@ -207,15 +294,15 @@ const Project = ({ }) => {
 
       // Update project name via API
       const response = await fetch(`${API_BASE_URL}/projects/${videoId}`, {
-        method: 'PATCH',
+        method: "PATCH",
         headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json',
-          'accept': 'application/json'
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+          accept: "application/json",
         },
         body: JSON.stringify({
-          title: newName
-        })
+          title: newName,
+        }),
       });
 
       if (!response.ok) {
@@ -223,12 +310,10 @@ const Project = ({ }) => {
       }
 
       // Update local state
-      setVideos(prevVideos =>
-        prevVideos.map(video =>
-          video.id === videoId
-            ? { ...video, name: newName }
-            : video
-        )
+      setVideos((prevVideos) =>
+        prevVideos.map((video) =>
+          video.id === videoId ? { ...video, name: newName } : video,
+        ),
       );
 
       return true;
@@ -250,11 +335,11 @@ const Project = ({ }) => {
 
         // Delete project via API
         const response = await fetch(`${API_BASE_URL}/api/project/${videoId}`, {
-          method: 'DELETE',
+          method: "DELETE",
           headers: {
-            'Authorization': `Bearer ${token}`,
-            'accept': 'application/json'
-          }
+            Authorization: `Bearer ${token}`,
+            accept: "application/json",
+          },
         });
 
         if (!response.ok) {
@@ -263,13 +348,13 @@ const Project = ({ }) => {
 
         // Update local state
         setVideos((prevVideos) =>
-          prevVideos.filter((video) => video.id !== videoId)
+          prevVideos.filter((video) => video.id !== videoId),
         );
       } catch (error) {
         console.error("Error deleting video: ", error);
       }
     },
-    [user]
+    [user],
   );
 
   useEffect(() => {
@@ -293,11 +378,11 @@ const Project = ({ }) => {
 
         // Fetch projects from new API
         const response = await fetch(`${API_BASE_URL}/api/projects?limit=50`, {
-          method: 'GET',
+          method: "GET",
           headers: {
-            'Authorization': `Bearer ${token}`,
-            'accept': 'application/json'
-          }
+            Authorization: `Bearer ${token}`,
+            accept: "application/json",
+          },
         });
 
         if (!response.ok) {
@@ -318,12 +403,12 @@ const Project = ({ }) => {
               if (!project.createdAt || isNaN(d.getTime())) {
                 return {
                   seconds: Math.floor(Date.now() / 1000),
-                  nanoseconds: 0
+                  nanoseconds: 0,
                 };
               }
               return {
                 seconds: Math.floor(d.getTime() / 1000),
-                nanoseconds: 0
+                nanoseconds: 0,
               };
             })(),
             duration: project.duration,
@@ -333,22 +418,23 @@ const Project = ({ }) => {
             fps: project.fps,
             outputVideoUrl: project.outputVideoUrl,
             thumbnailUrl: project.thumbnailUrl,
-
           }));
 
           // Sort by creation date (newest first)
           const sortedVideosList = videosList.sort(
-            (a, b) => b.createdAt.seconds - a.createdAt.seconds
+            (a, b) => b.createdAt.seconds - a.createdAt.seconds,
           );
 
           // Filter based on user type
           const now = Date.now() / 1000; // Current time in seconds
-          const isPremium = currentUserData?.usertype === 'premium' || currentUserData?.usertype === 'paid';
+          const isPremium =
+            currentUserData?.usertype === "premium" ||
+            currentUserData?.usertype === "paid";
           // console.log("User type:", currentUserData?.usertype, "isPremium:", isPremium);
           const hourLimit = isPremium ? 48 : 24;
           const timeLimit = hourLimit * 60 * 60; // Convert to seconds
 
-          const filteredVideos = sortedVideosList.filter(video => {
+          const filteredVideos = sortedVideosList.filter((video) => {
             const createdAtSeconds = video.createdAt.seconds;
             const timeDiff = now - createdAtSeconds;
             return timeDiff <= timeLimit;
@@ -374,7 +460,9 @@ const Project = ({ }) => {
   // Polling for processing videos
   useEffect(() => {
     // Check if there are any processing videos
-    const hasProcessingVideos = videos.some(video => video.status === 'processing');
+    const hasProcessingVideos = videos.some(
+      (video) => video.status === "processing",
+    );
 
     if (!hasProcessingVideos) {
       return; // No need to poll if no videos are processing
@@ -388,11 +476,11 @@ const Project = ({ }) => {
         if (!token) return;
 
         const response = await fetch(`${API_BASE_URL}/api/projects?limit=50`, {
-          method: 'GET',
+          method: "GET",
           headers: {
-            'Authorization': `Bearer ${token}`,
-            'accept': 'application/json'
-          }
+            Authorization: `Bearer ${token}`,
+            accept: "application/json",
+          },
         });
 
         if (!response.ok) return;
@@ -406,7 +494,7 @@ const Project = ({ }) => {
             name: project.title || project.originalFilename || "Untitled",
             createdAt: {
               seconds: Math.floor(new Date(project.createdAt).getTime() / 1000),
-              nanoseconds: 0
+              nanoseconds: 0,
             },
             duration: project.duration,
             status: project.status,
@@ -418,16 +506,17 @@ const Project = ({ }) => {
           }));
 
           const sortedVideosList = videosList.sort(
-            (a, b) => b.createdAt.seconds - a.createdAt.seconds
+            (a, b) => b.createdAt.seconds - a.createdAt.seconds,
           );
 
           // Filter based on user type (same logic as initial fetch)
           const now = Date.now() / 1000;
-          const isPremium = userData?.usertype === 'premium' || userData?.usertype === 'paid';
+          const isPremium =
+            userData?.usertype === "premium" || userData?.usertype === "paid";
           const hourLimit = isPremium ? 48 : 24;
           const timeLimit = hourLimit * 60 * 60;
 
-          const filteredVideos = sortedVideosList.filter(video => {
+          const filteredVideos = sortedVideosList.filter((video) => {
             const createdAtSeconds = video.createdAt.seconds;
             const timeDiff = now - createdAtSeconds;
             return timeDiff <= timeLimit;
@@ -437,13 +526,19 @@ const Project = ({ }) => {
 
           // Check if renderingProjectId exists and if that project just became "rendered"
           if (renderingProjectId) {
-            const renderingProject = filteredVideos.find(v => v.id === renderingProjectId);
-            const prevRenderingProject = prevVideosRef.current.find(v => v.id === renderingProjectId);
+            const renderingProject = filteredVideos.find(
+              (v) => v.id === renderingProjectId,
+            );
+            const prevRenderingProject = prevVideosRef.current.find(
+              (v) => v.id === renderingProjectId,
+            );
 
             // If project status changed from "processing" to "rendered"
-            if (renderingProject &&
+            if (
+              renderingProject &&
               renderingProject.status === "rendered" &&
-              prevRenderingProject?.status === "processing") {
+              prevRenderingProject?.status === "processing"
+            ) {
               // The status change will trigger auto-download in ProjectContainer
               console.log("Project rendered, auto-download will trigger");
             }
@@ -484,7 +579,10 @@ const Project = ({ }) => {
   // Add useEffect for click outside handler for generate popup
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (generatePopupRef.current && !generatePopupRef.current.contains(event.target)) {
+      if (
+        generatePopupRef.current &&
+        !generatePopupRef.current.contains(event.target)
+      ) {
         setShowGeneratePopup(false);
       }
     };
@@ -588,7 +686,10 @@ const Project = ({ }) => {
       <div>
         <h2 className="mb-2 text-xl font-semibold text-left">Latest Edits</h2>
 
-        <div className="max-h-[600px] overflow-y-auto overflow-x-visible pr-2 scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent" style={{ overflowClipMargin: '200px' }}>
+        <div
+          className="max-h-[600px] overflow-y-auto overflow-x-visible pr-2 scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent"
+          style={{ overflowClipMargin: "200px" }}
+        >
           <div className="grid grid-cols-2 gap-7 md:grid-cols-5 md:gap-12 h-full bg-[#F7F7F7] dark:bg-black">
             {showSkeleton ? (
               renderSkeletons(5)
@@ -621,7 +722,7 @@ const Project = ({ }) => {
       <ProjectContainer
         key={video.id}
         videoUrl={video.videoUrl}
-        thumbnailUrl={video.thumbnailUrl || '/thumbnail.webp'}
+        thumbnailUrl={video.thumbnailUrl || "/thumbnail.webp"}
         createdAt={formatDate(video.createdAt)}
         projectid={video.id}
         hadleEditvideo={handleEditvideo}
@@ -686,7 +787,9 @@ const Project = ({ }) => {
             />
           </div>
         )}
-        {showLoginPopup && <LoginPopup onClose={() => setShowLoginPopup(false)} />}
+        {showLoginPopup && (
+          <LoginPopup onClose={() => setShowLoginPopup(false)} />
+        )}
         {showGeneratePopup && (
           <div className="fixed inset-0 z-50 flex items-center justify-center">
             <div className="fixed inset-0 bg-black bg-opacity-50"></div>
@@ -703,7 +806,6 @@ const Project = ({ }) => {
             <div className="p-4 mt-[10px]  w-full space-y-4">
               <h1 className="font-bold text-[20px]">Lets start...</h1>
               <div className="flex flex-col md:flex-row justify-between items-center my-[10px] md:my-[20px] gap-10">
-
                 <div
                   className="flex items-center justify-between border bg-white w-full h-[120px] rounded-[10px] overflow-hidden dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] cursor-pointer"
                   onClick={() => {
@@ -758,10 +860,8 @@ const Project = ({ }) => {
               {!hideBar && renderVideoGrid()}
             </div>
           </div>
-
         </div>
       </div>
-
     </>
   );
 };
@@ -770,7 +870,7 @@ export default Project;
 
 function formatDate(timestamp) {
   const date = new Date(
-    timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000
+    timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000,
   );
   const day = date.getDate().toString().padStart(2, "0");
   const month = (date.getMonth() + 1).toString().padStart(2, "0");

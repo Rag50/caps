@@ -808,6 +808,7 @@ const Editor = ({
 
           // Normalize words array if present. Backend expects objects with word/start/end/probability
           let words = [];
+          /* 
           if (Array.isArray(caption.words) && caption.words.length > 0) {
             words = caption.words.map((w) => ({
               word: (w.word ?? w.text ?? "").toString(),
@@ -818,7 +819,8 @@ const Editor = ({
                   ? w.probability
                   : w.confidence ?? 1,
             }));
-          }
+          } 
+          */
 
           return {
             id,
