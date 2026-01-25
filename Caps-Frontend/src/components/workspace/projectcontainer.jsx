@@ -79,7 +79,7 @@ const ProjectContainer = ({
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         }
       );
-      const signedUrl = downloadVideoResponse.data.signed_url;
+      const signedUrl = gcsUrl;
       return signedUrl;
     } catch (downloaderror) {
       console.error("Error downloading video:", downloaderror);
@@ -88,23 +88,27 @@ const ProjectContainer = ({
   };
 
   const handledownloadVideo = async (outputVideoUrl) => {
-    // "outputVideoUrl": "gs://subtitlegen-output/rendered-1763667079532.mp4",
-    // extract the filename from the gcs url
-    const filename = outputVideoUrl.split("/").pop();
-    const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${filename}`;
+    console.log("Downloading video from URL:", outputVideoUrl);
+    // if (!outputVideoUrl) {
+    //   toast.error("No video available for download.");
+    //   return;
+    // }
+    // // "outputVideoUrl": "gs://subtitlegen-output/rendered-1763667079532.mp4",
+    // // extract the filename from the gcs url
+    // const filename = outputVideoUrl.split("/").pop();
+    // const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${filename}`;
 
     // Show downloading toast
     const downloadingToast = toast.loading("Downloading video...");
 
     try {
-      const signedUrl = await getsignedUrl(gcsUrl);
+      // const signedUrl = await getsignedUrl(gcsUrl);
 
       // Use axios instead of fetch to handle the download
       const response = await axios({
-        url: signedUrl,
+        url: outputVideoUrl,
         method: "GET",
         responseType: "blob",
-        withCredentials: false, // Disable sending credentials to avoid CORS preflight
       });
 
       // Create blob from response
