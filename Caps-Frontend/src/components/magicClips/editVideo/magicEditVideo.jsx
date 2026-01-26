@@ -22,6 +22,8 @@ const MagicEditVideo = () => {
   const [viewMode, setViewMode] = useState("preview"); // 'preview' or 'edit'
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [progressTime, setProgressTime] = useState(0);
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -29,56 +31,32 @@ const MagicEditVideo = () => {
   }, [videoData]);
 
   // Fallback mock clips if no clips in videoData (for testing/dev)
-  const clips =
-    videoData?.clips?.length > 0
-      ? videoData.clips
-      : [
-        {
-          id: 1,
-          name: "Clip 01",
-          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-          thumbnail: "https://addplaybutton.com/logo.png",
-        },
-        {
-          id: 2,
-          name: "Clip 02",
-          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-          thumbnail: "",
-        },
-        {
-          id: 3,
-          name: "Clip 03",
-          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-          thumbnail: "",
-        },
-        {
-          id: 4,
-          name: "Clip 04",
-          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-          thumbnail: "",
-        },
-        {
-          id: 3,
-          name: "Clip 03",
-          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-          thumbnail: "",
-        },
-        {
-          id: 4,
-          name: "Clip 04",
-          url: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-          thumbnail: "",
-        },
-      ];
+  const clips = videoData?.clips?.length > 0 ? videoData.clips : [];
 
   const currentClip = clips[currentClipIndex];
 
   // Handle video progress
   const handleTimeUpdate = () => {
     if (videoRef.current) {
-      const progressPercent =
-        (videoRef.current.currentTime / videoRef.current.duration) * 100;
-      setProgress(progressPercent);
+      const current = videoRef.current.currentTime;
+      const vidDuration = videoRef.current.duration;
+
+      setProgressTime(current);
+
+      if (!isNaN(vidDuration) && vidDuration !== Infinity) {
+        setDuration(vidDuration);
+        const progressPercent = (current / vidDuration) * 100;
+        setProgress(progressPercent);
+      }
+    }
+  };
+
+  const handleLoadedMetadata = () => {
+    if (videoRef.current) {
+      const vidDuration = videoRef.current.duration;
+      if (!isNaN(vidDuration) && vidDuration !== Infinity) {
+        setDuration(vidDuration);
+      }
     }
   };
 
@@ -180,28 +158,22 @@ const MagicEditVideo = () => {
             src={currentClip.url}
             className="w-full h-full object-contain"
             onTimeUpdate={handleTimeUpdate}
+            onLoadedMetadata={handleLoadedMetadata}
             onClick={togglePlay}
           />
-
-          {/* Play/Pause Overlay */}
-          {!isPlaying && (
-            <div
-              className="absolute inset-0 flex items-center justify-center bg-black/20 cursor-pointer"
-              onClick={togglePlay}
-            >
-              <div className="bg-white/20 p-4 rounded-full backdrop-blur-sm">
-                <Play size={32} fill="white" className="ml-1" />
-              </div>
-            </div>
-          )}
-
+          {/* Timer's and subtitle button */}
           <div className="absolute -bottom-6 w-full px-4 flex items-center justify-center">
-            {/* Timers - Centered by parent flex */}
-            <div className="text-lg font-mono font-bold drop-shadow-md text-white">
+            {/* Play/Pause Overlay */}
+            <div className="flex items-center justify-center gap-1 text-lg font-mono font-bold drop-shadow-md text-white">
               {videoRef.current
                 ? videoRef.current.currentTime.toFixed(1)
                 : "0.0"}{" "}
-              <span className="mx-1 text-2xl">▶</span>{" "}
+              <span
+                onClick={togglePlay}
+                className="mx-1 text-2xl cursor-pointer select-none"
+              >
+                {isPlaying ? <Pause /> : <Play />}
+              </span>{" "}
               {videoRef.current ? videoRef.current.duration.toFixed(1) : "0.0"}
             </div>
 
@@ -242,12 +214,33 @@ const MagicEditVideo = () => {
                 setIsPlaying(false);
               }}
               className={`relative min-w-[80px] h-[78px] rounded-2xl overflow-hidden cursor-pointer border-2 transition-all ${index === currentClipIndex
-                  ? "border-white scale-105"
-                  : "border-transparent opacity-60 hover:opacity-100"
+                ? "border-white scale-105"
+                : "border-transparent opacity-60 hover:opacity-100"
                 }`}
             >
-              <div className="w-full h-full bg-gray-800 flex items-center justify-center">
-                {/* <Play size={16} /> */}
+              <div className="w-full h-full bg-gray-800 flex items-center justify-center overflow-hidden">
+                {clip.thumbnail ? (
+                  <Image
+                    src={clip.thumbnail}
+                    alt="Thumbnail"
+                    width={80}
+                    height={78}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <video
+                    src={clip.url}
+                    className="w-full h-full object-cover"
+                    muted
+                    playsInline
+                    onLoadedMetadata={(e) => {
+                      e.target.currentTime = 0;
+                    }}
+                  />
+                )}
+                <p className="absolute text-[14px] bg-black p-0.5 px-2 rounded-full top-0 right-0 tracking-wider">
+                  Clips {index}
+                </p>
               </div>
             </div>
           ))}

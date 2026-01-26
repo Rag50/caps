@@ -138,28 +138,24 @@ const Project = ({ }) => {
 
         const project = snap.data();
         if (project.type == "magiclip") {
-          
-      
+
+
           // Check if clips array exists
           try {
 
-          if (project.clips && Array.isArray(project.clips)) {
-            console.log("Full Clips Array:", project.clips);
+            if (project.clips && Array.isArray(project.clips)) {
+              console.log("Full Clips Array:", project.clips);
 
-            // 2. Extract ONLY the videoUrl from each clip object
-            const videoUrls = project.clips.map((clip) => clip.videoUrl);
-            
-            console.log("Downloadable URLs:", videoUrls);
-
-              // Convert URLs
+              // 2. Map over clips to generate signed URLs while preserving clip data
               const clipsWithUrls = await Promise.all(
-                videoUrls.map(async (clip) => {
-                  const rawVideoUrl = clip;
+                project.clips.map(async (clip) => {
+                  const rawVideoUrl = clip.videoUrl;
                   if (rawVideoUrl) {
                     try {
                       const videoDownloadUrl = await convertGcsToSignedUrl(rawVideoUrl);
                       console.log("Generated Signed URL:", videoDownloadUrl);
-                      return { ...clip, videoDownloadUrl };
+                      // Add both 'url' (for player) and 'videoDownloadUrl' (for consistency)
+                      return { ...clip, url: videoDownloadUrl, videoDownloadUrl };
                     } catch (err) {
                       console.error("Error signing URL:", err);
                       return clip;
@@ -185,8 +181,8 @@ const Project = ({ }) => {
 
               router.push("/smart-clips-edit-video");
 
-            } 
-            
+            }
+
             else {
               console.log("No magic clips found.");
               clearInterval(progressInterval);
@@ -298,7 +294,7 @@ const Project = ({ }) => {
           },
         });
 
-        if (!response.ok) { 
+        if (!response.ok) {
           throw new Error(`Failed to delete project: ${response.status}`);
         }
 
@@ -791,7 +787,7 @@ const Project = ({ }) => {
                   className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                   href="/smart-clips"
                 > */}
-                <div
+                  <div
                   className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] cursor-pointer"
                   onClick={() => setShowcommingsoonPopup(true)}
                 >
@@ -812,7 +808,8 @@ const Project = ({ }) => {
                       className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
                     />
                   </div>
-                </div>
+                  </div>
+                {/* </Link> */}
               </div>
               {!hideBar && renderVideoGrid()}
             </div>
