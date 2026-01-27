@@ -69,27 +69,23 @@ const CaptionContent = ({
             <h3 className="text-white font-semibold mb-4 text-[18px]">
               Words Per Frame
             </h3>
-            <div className="flex bg-[#262729] sm:bg-[#F0F0F0] p-1 py-2 px-2 rounded-lg sm:rounded-md">
-              <button
-                onClick={() => setWordsPerFrame("one-word")}
-                className={`flex-1 sm:py-2.5 -m-[1px] text-[16px] font-medium rounded-md transition-all tracking-wider ${
-                  wordsPerFrame === "one-word"
-                    ? "bg-black sm:bg-white text-blue-500 sm:text-[#757575] ring-2 ring-blue-600 font-semibold shadow-sm"
-                    : "text-gray-400 font-semibold"
-                }`}
-              >
-                One Word
-              </button>
-              <button
-                onClick={() => setWordsPerFrame("multiword")}
-                className={`flex-1 py-1.5 text-[16px] font-medium rounded-md transition-all tracking-wider ${
-                  wordsPerFrame === "multiword"
-                    ? "bg-black sm:bg-white text-blue-500 sm:text-[#757575] ring-2 ring-blue-600 font-semibold shadow-sm"
-                    : "text-gray-400 font-semibold"
-                }`}
-              >
-                Multiword
-              </button>
+            <div className="flex bg-[#262729] sm:bg-[#F0F0F0] p-1 py-1.5 px-2 rounded-lg sm:rounded-md">
+              {[1, 2, 3, 4].map((num) => (
+                <button
+                  key={num}
+                  onClick={() => setWordsPerFrame(num)}
+                  className={`
+        flex-1 py-1.5 text-sm font-bold rounded-lg transition-all duration-200
+        ${
+          wordsPerFrame === num
+            ? "bg-black border sm:bg-white border-[#007AFF] text-[#007AFF] shadow-sm"
+            : "text-[#6C6C6E] border border-transparent"
+        }
+      `}
+                >
+                  {num.toString().padStart(2, "0")}
+                </button>
+              ))}
             </div>
           </div>
 

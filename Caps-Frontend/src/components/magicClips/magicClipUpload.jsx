@@ -2,19 +2,14 @@
 
 import Image from "next/image";
 import React, { useState } from "react";
-import { IoClose } from "react-icons/io5";
-import { Close, YouTube } from "@mui/icons-material";
 import Inflag from "../../assets/Ind.png";
 import Usflag from "../../assets/Usflag.png";
-import Link from "next/link";
-import LottieAnimation from "../common/LottieAnimation";
 import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import { IoIosArrowDown } from "react-icons/io";
 import videoIcon from "../../assets/video/video-icon-black.png"; ///video/video-icon-black.png
 import hinglish from "../../assets/icon/hinglish.png";
 import ToastError, { showToastError } from "../ui/ToastError";
-import toast from "react-hot-toast";
 import MagicClips from "../workspace/magicClips";
 import AppSideBar from "../appsidebar";
 import AppNavBar from "../appnavbar";
@@ -25,9 +20,7 @@ import { useRouter } from "next/navigation";
 
 const MagicClipUpload = ({}) => {
   const router = useRouter();
-  const [video, setVideo] = useState(null);
   const [showVideo, setShowVideo] = useState(false);
-  const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
   const [file, setFile] = useState(null);
   const [videoPreview, setVideoPreview] = useState(null);
   const [isLimitExceeded, setIsLimitExceeded] = useState(false);
@@ -44,14 +37,11 @@ const MagicClipUpload = ({}) => {
   const [uploading, setUploading] = useState(false);
   const [isFetching, setIsFetching] = useState(false);
   const [error, setError] = useState("");
-  const [showUploadError, setShowUploadError] = useState(false);
   const [showMagicClips, setShowMagicClips] = useState(false);
-  const [showProgressDialog, setShowProgressDialog] = useState(false);
 
   const handleUpload = async (file) => {
     if (!file) return;
     setShowVideo(true);
-    setShowConfirmationDialog(true);
   };
 
   const handleFileChange = (e) => {
@@ -69,7 +59,7 @@ const MagicClipUpload = ({}) => {
     setFile(null);
     e.target.value = null;
     showToastError(
-      "Video length exceeded. Please upload a video less than 3 minutes."
+      "Video length exceeded. Please upload a video less than 3 minutes.",
     );
   };
 
@@ -117,7 +107,6 @@ const MagicClipUpload = ({}) => {
 
   const closeModal = () => {
     setShowVideo(false);
-    setShowConfirmationDialog(false);
     setVideoPreview(null);
     setFile(null);
     setIsLimitExceeded(false);
@@ -186,7 +175,6 @@ const MagicClipUpload = ({}) => {
     } else {
       setError("Thumbnail not found. Try another video.");
     }
-    // console.log("thumbnail url is : " , thumbnailUrl);
 
     setIsFetching(false);
   };
@@ -196,10 +184,6 @@ const MagicClipUpload = ({}) => {
   const confirmUpload = async (e) => {
     e.preventDefault();
 
-    console.log(" confirmUpload called");
-    console.log("Current state - YouTubeLink:", YouTubeLink);
-    console.log("Current state - File:", file);
-
     // 1. Validate Input
     if (!YouTubeLink && !file) {
       console.log("No YouTube link or local file provided.");
@@ -208,18 +192,12 @@ const MagicClipUpload = ({}) => {
     }
 
     setUploading(true);
-    // Enable the loading UI (Progress Dialog)
-    setShowProgressDialog(true);
-    // Show confirmation dialog state as well if needed by the UI logic
-    setShowConfirmationDialog(false);
 
     try {
       let finalVideoUrl = "";
 
       // 2. Handle Local File Upload
       if (file && !YouTubeLink) {
-        console.log("Processing local file upload...");
-
         // a. Prepare FormData for INIT
         const initFormData = new FormData();
         initFormData.append("originalFilename", file.name);
@@ -230,11 +208,6 @@ const MagicClipUpload = ({}) => {
           initFormData.append("useerdata", JSON.stringify(userData));
           initFormData.append("uid", user?.uid || "");
         }
-
-        console.log(
-          "Sending /api/process-video-init request with FormData:",
-          initFormData
-        );
 
         // b. Get Firebase Token
         let idToken = null;
@@ -251,12 +224,7 @@ const MagicClipUpload = ({}) => {
               "Content-Type": "multipart/form-data",
               ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
             },
-          }
-        );
-
-        console.log(
-          "Received /api/process-video-init response:",
-          initResponse.data
+          },
         );
 
         // d. Extract upload URL and rawVideoUrl (gsUrl) from response
@@ -273,19 +241,11 @@ const MagicClipUpload = ({}) => {
           throw new Error("Raw video URL not received from server");
         }
 
-        console.log("Upload URL:", uploadUrl);
-        console.log("GS URL (rawVideoUrl):", gsUrl);
-        console.log("Project ID:", projectId);
-
-        // e. Upload file to signed URL
-        console.log("Uploading file to signed URL...");
         await axios.put(uploadUrl, file, {
           headers: {
             "Content-Type": "video/*",
           },
         });
-
-        console.log("File uploaded successfully to:", gsUrl);
 
         // f. Send gsUrl to Magic Clips API
         const SendingGsUrl = await axios.post(
@@ -299,16 +259,11 @@ const MagicClipUpload = ({}) => {
               "Content-Type": "application/json",
               ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
             },
-          }
+          },
         );
-
-        console.log("Successfully sent the gsUrl", SendingGsUrl.data);
 
         finalVideoUrl = gsUrl;
       } else if (YouTubeLink) {
-        // 3. Handle YouTube Link
-        console.log("Processing YouTube link:", YouTubeLink);
-        
         let idToken = null;
         if (user && user.getIdToken) {
           idToken = await user.getIdToken();
@@ -324,22 +279,17 @@ const MagicClipUpload = ({}) => {
               "Content-Type": "application/json",
               ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
             },
-          }
+          },
         );
 
-        console.log("YouTube processing response:", youtubeResponse.data);
         finalVideoUrl = YouTubeLink;
       }
 
-      console.log("Final video URL:", finalVideoUrl);
-
       // 5. Success - Show MagicClips UI
       router.push("/workspace/projects");
-      setShowProgressDialog(false);
     } catch (err) {
       console.error("Error in upload/processing:", err);
       // setUploadError(err.message); // If you have error state
-      setShowProgressDialog(false);
       setUploading(false);
     }
   };
@@ -526,7 +476,7 @@ const MagicClipUpload = ({}) => {
                       <Image
                         src={
                           language.find(
-                            (lang) => lang.value === selectedLanguage
+                            (lang) => lang.value === selectedLanguage,
                           ).img
                         }
                         className="w-6 h-6"
@@ -618,112 +568,6 @@ const MagicClipUpload = ({}) => {
                 >
                   Generate AI Shorts
                 </div>
-                {/* {showConfirmationDialog && (
-              <>
-                <div className="overlay-container">
-                  <div className="overlay"></div>
-                  <div className="confirmation-dialog  gap-1 px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]  items-end">
-                    <div
-                      className="bg-[#F4F4F4] p-1 rounded-[6px] absolute top-2 right-2 cursor-pointer "
-                      onClick={() => reloadPage()}
-                    >
-                      {" "}
-                      <Close className="" />
-                    </div>
-                    <form
-                      onSubmit={confirmUpload}
-                      className="flex flex-col gap-1 px-1 py-2 mt-2 rounded-xl"
-                    >
-                      <div className="w-full mb-[10px]">
-                        <h1 className="text-[#5A5961] dark:text-[#9898A8]">
-                          Select Language
-                        </h1>
-                      </div>
-
-                      <div className="flex flex-col h-[300px]">
-                        <RadioPositionEnd onRadioChange={handleRadioChange} />
-                      </div>
-
-                      <div className="w-full mt-2 ">
-                        <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
-                          Subtitle Length
-                        </h1>
-                      </div>
-                      <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-full  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
-                        {optionSubtitle.map((item, index) => (
-                          <div
-                            key={index}
-                            onClick={() => handleOptionSubtitleLength(item)}
-                            className={`rounded-full justify-evenly py-2 items-start ${
-                              item === styleoption
-                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-8 rounded-full font-bold text-stone-900 dark:text-white"
-                                : "font-medium  px-8 text-[#5A5961] dark:text-[#9898A8]"
-                            }`}
-                          >
-                            {item}
-                          </div>
-                        ))}
-                      </div>
-                      <hr class="border-t border-[#E6E6E6] " />
-                      <div className="mt-2">
-                        <Button
-                          name={"Proceed"}
-                          onClick={confirmUpload}
-                          wfull={true}
-                          buttonColor={
-                            theme === "dark"
-                              ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                              : "bg-black"
-                          }
-                        />
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              </>
-            )} */}
-
-                {!showUploadError && (showProgressDialog || uploading) && (
-                  <>
-                    <div className="overlay-container">
-                      <div className="overlay"></div>
-                      <div className="absolute flex items-center justify-center w-full h-full loader-dialog top-20">
-                        <div className="flex flex-col items-center ">
-                          <div className="absolute inset-0 dark:bg-[#1D1C20] flex items-center justify-center">
-                            <LottieAnimation />
-                          </div>
-                          {/* Simple loading text since complex progress state isn't fully migrated */}
-                          <div className="relative z-10 flex flex-col items-center">
-                            <p
-                              className="relative"
-                              style={{
-                                fontFamily: "Gilroy",
-                                fontSize: "32px",
-                                fontWeight: 600,
-                                lineHeight: "58.08px",
-                                textAlign: "center",
-                              }}
-                            >
-                              Processing...
-                            </p>
-                            <p
-                              className="relative"
-                              style={{
-                                fontFamily: "Gilroy",
-                                fontSize: "14px",
-                                fontWeight: 500,
-                                lineHeight: "58.08px",
-                                textAlign: "center",
-                              }}
-                            >
-                              Please wait while we generate your clips.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </>
-                )}
               </div>
             </div>
           )}

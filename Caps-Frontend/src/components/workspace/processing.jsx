@@ -4,14 +4,14 @@ const Processing = ({
   isLoading = true 
 }) => {
   const [progress, setProgress] = useState(0);
-  const [eta, setEta] = useState("45s");
+  const [eta, setEta] = useState("1min 20s");
 
   useEffect(() => {
     if (!isLoading) return;
 
-    // Total duration: 45 seconds (45000ms) but stop at 90%
-    const totalDuration = 45000;
-    const maxProgress = 90; // Stop at 90%
+    // Total duration: 1 min 20 seconds (80000ms)
+    const totalDuration = 80000; // 80 seconds
+    const maxProgress = 99; // Stop at 90%
     const startTime = Date.now();
 
     const interval = setInterval(() => {
@@ -29,10 +29,10 @@ const Processing = ({
       if (remainingSec > 0 && newProgress < maxProgress) {
         setEta(`${remainingSec}s`);
       } else {
-        setEta(""); // Clear ETA when we reach 90%
+        setEta(""); // Clear ETA when we reach 99%
       }
 
-      // Stop updating when we reach 90%
+      // Stop updating when we reach 99%
       if (newProgress >= maxProgress) {
         clearInterval(interval);
       }

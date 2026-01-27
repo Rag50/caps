@@ -540,11 +540,15 @@ const Editor = ({
     }
   }, [currentTime, duration]);
 
-  const [wordsPerFrame, setWordsPerFrame] = useState("one-word");
+// Default to 1 word per frame (integer)
+  const [wordsPerFrame, setWordsPerFrame] = useState(1);
 
-  // Helper to re-group captions based on One Word vs Multiword preference
-  const generateCaptions = (baseCaptions, mode) => {
+  // Helper to re-group captions based on dynamic word count (1, 2, 3, or 4)
+  const generateCaptions = (baseCaptions, count) => {
     if (!baseCaptions || !Array.isArray(baseCaptions)) return [];
+
+    // Ensure count is a valid number, default to 1 if something goes wrong
+    const limit = typeof count === "number" && count > 0 ? count : 1;
 
     // Helper to safely format time
     const formatIsoTime = (seconds) => {
@@ -552,101 +556,95 @@ const Editor = ({
       return new Date(safeSeconds * 1000).toISOString().substr(11, 12);
     };
 
-    // Flattening existing captions to get a stream of words
+    // 1. flattening Turn existing captions into a single stream of word objects
     const flatWords = [];
-    baseCaptions.forEach(cap => {
+    baseCaptions.forEach((cap) => {
       // Prefer using inner words if available
       if (cap.words && cap.words.length > 0) {
-        flatWords.push(...cap.words.map(w => ({
-          text: w.text || w.word,
-          start: Number(w.start ?? w.startSeconds ?? w.startTime ?? 0),
-          end: Number(w.end ?? w.endSeconds ?? w.endTime ?? 0),
-          startTime: Number(w.start ?? w.startSeconds ?? w.startTime ?? 0),
-          endTime: Number(w.end ?? w.endSeconds ?? w.endTime ?? 0)
-        })));
+        flatWords.push(
+          ...cap.words.map((w) => ({
+            text: w.text || w.word,
+            start: Number(w.start ?? w.startSeconds ?? w.startTime ?? 0),
+            end: Number(w.end ?? w.endSeconds ?? w.endTime ?? 0),
+            startTime: Number(w.start ?? w.startSeconds ?? w.startTime ?? 0),
+            endTime: Number(w.end ?? w.endSeconds ?? w.endTime ?? 0),
+          }))
+        );
       } else {
-        // If perfectly single word, just use the caption itself
+        // If no inner word data, we parse the text string
         const start = Number(cap.startSeconds ?? cap.startTime ?? 0);
         const end = Number(cap.endSeconds ?? cap.endTime ?? 0);
 
-        if (!cap.text.trim().includes(' ')) {
+        if (!cap.text.trim().includes(" ")) {
+          // It's already a single word
           flatWords.push({
             text: cap.text,
             start: start,
             end: end,
             startTime: start,
-            endTime: end
+            endTime: end,
           });
         } else {
-          // It's multi-word but no inner data. We must interpolate timing.
+          // It's a sentence string with no inner word timings. Interpolate.
           const words = cap.text.trim().split(/\s+/);
           const duration = end - start;
           const timePerWord = duration / words.length;
+          
           words.forEach((w, i) => {
-            const wStart = start + (i * timePerWord);
-            const wEnd = start + ((i + 1) * timePerWord);
+            const wStart = start + i * timePerWord;
+            const wEnd = start + (i + 1) * timePerWord;
             flatWords.push({
               text: w,
               start: wStart,
               end: wEnd,
               startTime: wStart,
-              endTime: wEnd
+              endTime: wEnd,
             });
           });
         }
       }
     });
 
-    // Sort words by start time just in case
+    // Sort words by start time to ensure correct order
     flatWords.sort((a, b) => a.start - b.start);
 
-    if (mode === 'one-word') {
-      // Return the flat list directly as segments
-      return flatWords.map((w, i) => ({
-        id: i + 1,
-        text: w.text,
-        startSeconds: w.start,
-        endSeconds: w.end,
-        startTime: formatIsoTime(w.start),
-        endTime: formatIsoTime(w.end),
-        words: [w]
-      }));
-    } else {
-      // Multiword: Group ~3-4 words 
-      const grouped = [];
-      let currentGroup = [];
-      const WORDS_PER_GROUP = 3;
+    // 2. group Create new captions based on the 'limit' (1, 2, 3, or 4)
+    const grouped = [];
+    let currentGroup = [];
 
-      flatWords.forEach((w, i) => {
-        currentGroup.push(w);
-        // Close group if full or end of list
-        if (currentGroup.length >= WORDS_PER_GROUP || i === flatWords.length - 1) {
-          const groupStart = currentGroup[0].start;
-          const groupEnd = currentGroup[currentGroup.length - 1].end;
-          const groupText = currentGroup.map(gw => gw.text).join(' ');
+    flatWords.forEach((w, i) => {
+      currentGroup.push(w);
 
-          grouped.push({
-            id: grouped.length + 1,
-            text: groupText,
-            startSeconds: groupStart,
-            endSeconds: groupEnd,
-            startTime: formatIsoTime(groupStart),
-            endTime: formatIsoTime(groupEnd),
-            words: [...currentGroup]
-          });
-          currentGroup = [];
-        }
-      });
-      return grouped;
-    }
+      // Check if group is full OR if we are at the very last word
+      if (currentGroup.length >= limit || i === flatWords.length - 1) {
+        const groupStart = currentGroup[0].start;
+        const groupEnd = currentGroup[currentGroup.length - 1].end;
+        const groupText = currentGroup.map((gw) => gw.text).join(" ");
+
+        grouped.push({
+          id: grouped.length + 1,
+          text: groupText,
+          startSeconds: groupStart,
+          endSeconds: groupEnd,
+          startTime: formatIsoTime(groupStart),
+          endTime: formatIsoTime(groupEnd),
+          words: [...currentGroup], // Store inner words for future re-grouping
+        });
+        
+        // Reset for next group
+        currentGroup = [];
+      }
+    });
+
+    return grouped;
   };
 
-  const handleWordsPerFrameChange = (newMode) => {
-    setWordsPerFrame(newMode);
-    // Use current captions as source to preserve any text edits if possible, 
-    // or re-process from a base if edits make it hard. 
-    // For now, re-processing current captions is the best client-side guess.
-    const newCaptions = generateCaptions(captions, newMode);
+  const handleWordsPerFrameChange = (newCount) => {
+    // newCount will now be 1, 2, 3, or 4
+    setWordsPerFrame(newCount);
+    
+    // Re-process captions using the new count
+    const newCaptions = generateCaptions(captions, newCount);
     setCaptions(newCaptions);
   };
 
