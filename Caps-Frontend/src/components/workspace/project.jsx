@@ -139,7 +139,6 @@ const Project = ({ }) => {
         const project = snap.data();
         if (project.type == "magiclip") {
 
-
           // Check if clips array exists
           try {
 
@@ -310,9 +309,7 @@ const Project = ({ }) => {
   );
 
   useEffect(() => {
-    // console.log("useEffect called ......")
     const fetchVideos = async () => {
-      // console.log("Fetching videos for user:", user ? user.uid : "No user");
       try {
         const token = await getAuthToken();
 
@@ -339,7 +336,6 @@ const Project = ({ }) => {
         }
 
         const data = await response.json();
-        // console.log("data is : " , data);
 
         if (data.success && data.projects) {
           // Transform API response to match existing video structure
@@ -367,6 +363,7 @@ const Project = ({ }) => {
             fps: project.fps,
             outputVideoUrl: project.outputVideoUrl,
             thumbnailUrl: project.thumbnailUrl,
+            type: project.type,
           }));
 
           // Sort by creation date (newest first)
@@ -405,12 +402,11 @@ const Project = ({ }) => {
 
     return () => clearTimeout(timer);
   }, [user]);
-
   // Polling for processing videos
   useEffect(() => {
     // Check if there are any processing videos
     const hasProcessingVideos = videos.some(
-      (video) => video.status === "processing",
+      (video) => video.status === "processing" || video.status === "uploading"
     );
 
     if (!hasProcessingVideos) {
@@ -452,6 +448,7 @@ const Project = ({ }) => {
             fps: project.fps,
             outputVideoUrl: project.outputVideoUrl,
             thumbnailUrl: project.thumbnailUrl,
+            type: project.type,
           }));
 
           const sortedVideosList = videosList.sort(
@@ -676,12 +673,13 @@ const Project = ({ }) => {
         projectid={video.id}
         hadleEditvideo={handleEditvideo}
         deleteVideo={() => deleteVideo(video.id)}
-        videoindex={index}
+        videoindex={videoList.length - index}
         status={video.status}
         downloadVideo={() => downloadVideo(video.id)}
         updateVideoName={updateVideoName}
         outputVideoUrl={video.outputVideoUrl}
         videoName={video.name || "video"}
+        projectType={video.type}
       />
     ));
 

@@ -25,23 +25,21 @@ const ProjectContainer = ({
   status,
   videoindex,
   updateVideoName,
+  projectType,
 }) => {
-  // console.log("thumbnail url is : ", thumbnailUrl);
   const [isOpen, setIsOpen] = useState(false);
   const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
   const [showGeneratePopup, setShowGeneratePopup] = useState(false);
-  const { theme } = useTheme();
   const [Rename, setRename] = useState(false);
   const [newName, setNewName] = useState(videoName);
   const { renderingProjectId, setRenderingProjectId } = useAppContext();
-  // console.log("date", createdAt);
   const auth = getAuth(app);
-  // console.log("outPutvideo url received as prop is : ", outputVideoUrl);
 
   const dropdownRef = useRef(null);
   const dropdownContentRef = useRef(null);
-  // console.log("date", createdAt);const dropdownRef = useRef(null);
-  // console.log("date", createdAt);
+
+  // Helper to format the number (e.g., 1 becomes "01")
+  const formattedNumber = videoindex.toString().padStart(2, "0");
 
   const toggleDropdown = () => {
     if (!isOpen && dropdownRef.current) {
@@ -77,7 +75,7 @@ const ProjectContainer = ({
             video_url: gcsUrl, // Using the properly formatted GCS URL
           },
           headers: token ? { Authorization: `Bearer ${token}` } : {},
-        }
+        },
       );
       const signedUrl = gcsUrl;
       return signedUrl;
@@ -120,7 +118,7 @@ const ProjectContainer = ({
       link.href = url;
       link.setAttribute(
         "download",
-        `capsAI-video-${videoName || "untitled"}.mp4`
+        `capsAI-video-${videoName || "untitled"}.mp4`,
       );
 
       // Append to document, click, and cleanup
@@ -223,7 +221,20 @@ const ProjectContainer = ({
       )}
 
       <div className="relative group w-full sm:w-[188px] h-[136px]">
-        {/* {console.log("thumbnail url is : ", thumbnailUrl)} */}
+        <div className="absolute top-1 right-1 z-10 bg-white/90 px-2 py-1 rounded-full text-black text-xs font-bold">
+          <span className="flex gap-1">
+            {projectType === "magiclip" ? "Smart Clips" : "Subtitle"}
+            {projectType === "magiclip" && <span>{formattedNumber}</span>}
+          </span>
+        </div>
+        {status === "uploading" && (
+          <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/60">
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <p className="text-white text-sm font-medium">Processing…</p>
+            </div>
+          </div>
+        )}
         {thumbnailUrl ? (
           <Image
             src={thumbnailUrl}
@@ -329,7 +340,7 @@ const ProjectContainer = ({
                     </button>
                   </div>
                 </div>,
-                document.body
+                document.body,
               )}
           </div>
         </div>
