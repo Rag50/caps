@@ -88,7 +88,7 @@ const MagicClipUpload = ({}) => {
       console.log(`Video duration: ${duration} seconds`);
       console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
 
-      const nonLoggedInLimit = 180; // 3 minutes in seconds
+      const nonLoggedInLimit = 7200; // 120 minutes in seconds
 
       if (loggedIn) {
         const allowedDuration = userData.videomins * 60;
