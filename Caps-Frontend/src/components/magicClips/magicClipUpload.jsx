@@ -30,7 +30,7 @@ const MagicClipUpload = ({}) => {
   const [videoWidth, setVideoWidth] = useState(0);
   const [videoHeight, setVideoHeight] = useState(0);
   const [showLanguage, setShowLanguage] = useState(false);
-  const [selectedLanguage, setselectedLanguage] = useState("Hinglish");
+  const [selectedLanguage, setselectedLanguage] = useState("he");
   const [selectedDuration, setSelectedDuration] = useState("Auto");
   const [YouTubeLink, setYouTubeLink] = useState("");
   const [thumbnailUrl, setThumbnailUrl] = useState("");
@@ -576,15 +576,15 @@ const MagicClipUpload = ({}) => {
 
 export default MagicClipUpload;
 export const language = [
-  { value: "Hinglish", label: "Hinglish", img: hinglish },
-  { value: "English", label: "English", img: Usflag },
-  { value: "Hindi", label: "Hindi", img: Inflag },
-  { value: "Bengali", label: "🐅 Bengali" },
-  { value: "Telugu", label: "🛕 Telugu" },
-  { value: "Marathi", label: "🚩 Marathi" },
-  { value: "Tamil", label: "🌴 Tamil" },
-  { value: "Urdu", label: "🕌 Urdu" },
-  { value: "Gujarati", label: "🦁 Gujarati" },
-  { value: "Kannada", label: "🐘 Kannada" },
-  { value: "Punjabi", label: "🌻 Punjabi" },
+  { value: "he", label: "Hinglish", img: hinglish },
+  { value: "en", label: "English", img: Usflag },
+  { value: "hi", label: "Hindi", img: Inflag },
+  { value: "bn", label: "🐅 Bengali" },
+  { value: "te", label: "🛕 Telugu" },
+  { value: "mr", label: "🚩 Marathi" },
+  { value: "ta", label: "🌴 Tamil" },
+  { value: "ur", label: "🕌 Urdu" },
+  { value: "gu", label: "🦁 Gujarati" },
+  { value: "kn", label: "🐘 Kannada" },
+  { value: "pa", label: "🌻 Punjabi" },
 ];
