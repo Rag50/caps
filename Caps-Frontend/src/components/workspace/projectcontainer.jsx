@@ -228,11 +228,11 @@ const ProjectContainer = ({
           </span>
         </div>
         {status === "uploading" && (
-          <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/60">
-            <div className="flex flex-col items-center gap-2">
-              <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              <p className="text-white text-sm font-medium">Processing…</p>
-            </div>
+          <div
+            className="absolute inset-0 z-10 bg-black bg-opacity-50 flex items-end justify-center rounded-lg cursor-pointer"
+            onClick={() => setShowGeneratePopup(true)}
+          >
+            <Processing isLoading={true} duration={600000}/>
           </div>
         )}
         {thumbnailUrl ? (
