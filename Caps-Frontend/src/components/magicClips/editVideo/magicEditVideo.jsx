@@ -3,26 +3,86 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
-import { ArrowLeft, Download, Play, Pause, MoreVertical } from "lucide-react";
+import { ArrowLeft, Download, Play, Pause, MoreVertical, X } from "lucide-react";
 import Image from "next/image";
 import Editor from "../../editVideo/editor";
-import AppSideBar from "@/components/appsidebar";
-import {user} from "@/context/AppContext";
 import AppNavBar from "@/components/appnavbar";
+import axios from "axios";
+import Loader from "@/components/upload-video/popups/Loader";
+import srtParser2 from "srt-parser-2";
+import toast from "react-hot-toast";
+import PricingPlan from "../../pricing/PricingPlan";
+import planData from "../../../data/planData";
+import useUserData from "@/hooks/useUserData";
+
+// Helper to convert SRT time (HH:MM:SS,ms) to seconds (float)
+const parseSrtTimeToSeconds = (time) => {
+  if (!time || typeof time !== "string") return 0;
+  try {
+    const parts = time.split(":");
+    if (parts.length !== 3) return 0;
+    const [hh, mm, ssMs] = parts;
+    const [ss, ms] = (ssMs || "0,0").split(",");
+    const hours = parseInt(hh || 0, 10);
+    const minutes = parseInt(mm || 0, 10);
+    const seconds = parseInt(ss || 0, 10);
+    const millis = parseInt(ms || 0, 10);
+    return hours * 3600 + minutes * 60 + seconds + millis / 1000;
+  } catch (e) {
+    console.error("Error parsing SRT time:", time, e);
+    return 0;
+  }
+};
+
+const downloadVideo = async (signedUrl) => {
+  try {
+    const response = await axios({
+      url: signedUrl,
+      method: "GET",
+      responseType: "blob",
+      withCredentials: false,
+    });
+
+    const blob = new Blob([response.data], { type: "video/mp4" });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", `capsAI-clip-${Date.now()}.mp4`);
+    document.body.appendChild(link);
+    link.click();
+    link.parentNode.removeChild(link);
+    window.URL.revokeObjectURL(url);
+    toast.success("Download started!");
+  } catch (error) {
+    console.error("Error downloading video:", error);
+    toast.error("Failed to download video.");
+  }
+};
 
 const MagicEditVideo = () => {
   const router = useRouter();
-  const { videoData } = useAppContext();
+  const { videoData, user, setRenderingProjectId } = useAppContext();
+  const { userData } = useUserData(user?.uid);
+  const isPremium = userData?.usertype === "premium";
   const [currentClipIndex, setCurrentClipIndex] = useState(0);
   const [viewMode, setViewMode] = useState("preview"); // 'preview' or 'edit'
   const [isPlaying, setIsPlaying] = useState(false);
 
-  // --- timeline state's ---
+  // UI States for Export
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [isExportDropdownOpen, setIsExportDropdownOpen] = useState(false);
+  const exportButtonRef = useRef(null);
+
+  // timeline state's
   const [progress, setProgress] = useState(0);
   const [progressTime, setProgressTime] = useState(0); // For timer display
   const [duration, setDuration] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isTouching, setIsTouching] = useState(false);
+
+  // State for subtitle generation
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [progressCount, setProgressCount] = useState(0);
 
   const videoRef = useRef(null);
   const progressBarRef = useRef(null);
@@ -30,6 +90,25 @@ const MagicEditVideo = () => {
   useEffect(() => {
     console.log("MagicEditVideo received videoData:", videoData);
   }, [videoData]);
+
+  // Constants for progress simulation
+  useEffect(() => {
+    let interval;
+    if (isProcessing) {
+      setProgressCount(1);
+      interval = setInterval(() => {
+        setProgressCount((prev) => {
+          if (prev >= 90) {
+            return prev;
+          }
+          return prev + 1;
+        });
+      }, 500); // Slower increment to match potential 30-60s wait
+    } else {
+      setProgressCount(0);
+    }
+    return () => clearInterval(interval);
+  }, [isProcessing]);
 
   const clips = videoData?.clips?.length > 0 ? videoData.clips : [];
   const currentClip = clips[currentClipIndex];
@@ -167,6 +246,230 @@ const MagicEditVideo = () => {
     return timeInSeconds.toFixed(1);
   };
 
+  // Direct Export Logic
+  const handleDirectExport = async () => {
+    if (!currentClip?.url) return;
+
+    // No Subtitles - Just download the raw video
+    if (!currentClip.srt) {
+      toast("Downloading raw video clip...", { icon: '⬇️' });
+      await downloadVideo(currentClip.url);
+      return;
+    }
+
+    // Has Subtitles - Process and Burn
+    if (!user) {
+      toast.error("Please login to export");
+      return;
+    }
+
+    try {
+      const toastId = toast.loading("Starting export process...");
+
+      // Parse Subtitles
+      const parser = new srtParser2();
+      const parsedSubtitles = parser.fromSrt(currentClip.srt);
+
+      // Convert to backend format
+      const captionsToSend = parsedSubtitles.map((caption, idx) => {
+        const start = parseSrtTimeToSeconds(caption.startTime);
+        const end = parseSrtTimeToSeconds(caption.endTime);
+        return {
+          id: idx + 1,
+          startTime: start,
+          endTime: end,
+          text: caption.text,
+          words: [] // Simplified for magic clips default export
+        };
+      });
+
+      // Prepare Payload with Default "Ice" Style
+      const token = await user.getIdToken();
+      const formData = new FormData();
+      const urlWithoutParams = currentClip.url.split("?")[0];
+      const filename = urlWithoutParams.split("/").pop();
+
+      formData.append("gcsPath", filename);
+      formData.append("subtitles", JSON.stringify(captionsToSend));
+      formData.append("stylePreset", "ice");
+      formData.append("projectId", currentClip.projectId || videoData.projectId);
+
+      // Default "Ice" Style Object (Hardcoded for simplicity/reliability in preview export)
+      const defaultIceStyle = {
+        position: "80%", // integer 80
+        primaryColor: "#00FFFF",
+        backgroundColor: "transparent",
+        fontFamily: "Anton",
+        fontSize: 100,
+        textShadow: "2px 2px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60), 0px 4px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.40), 2px 2px 40px rgba(0,0,0,0.60), -2px -2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60)",
+      };
+      formData.append("style", JSON.stringify(defaultIceStyle));
+
+      // Call API
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
+
+      toast.success("Export started! Check 'Projects' for progress.", { id: toastId });
+
+      // Update context & redirect
+      if (setRenderingProjectId) {
+        setRenderingProjectId(currentClip.projectId || videoData.projectId);
+      }
+      router.push("/workspace/projects");
+
+    } catch (error) {
+      console.error("Export failed:", error);
+      toast.error("Export failed. Please try again.");
+    }
+  };
+
+  // Subtitle Generation Logic
+  const generateSubtitleForClip = async () => {
+    if (!currentClip?.url) return;
+
+    try {
+      setIsProcessing(true);
+
+      // Fetch the video blob from the URL
+      const response = await fetch(currentClip.url);
+      const blob = await response.blob();
+      const file = new File([blob], "clip.mp4", { type: "video/mp4" });
+
+      // Get ID Token
+      let idToken = null;
+      if (user && user.getIdToken) {
+        idToken = await user.getIdToken();
+      }
+
+      // Fetch Language from API if missing in videoData
+      let language = videoData?.lang || videoData?.language;
+      if (!language || language === "en") {
+        try {
+          const projectsResponse = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/projects?limit=50`, {
+            method: "GET",
+            headers: {
+              ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+              accept: "application/json",
+            },
+          });
+
+          if (projectsResponse.ok) {
+            const projectsData = await projectsResponse.json();
+            const projects = projectsData.projects || [];
+
+            // Logic: Search for a clip with matching videoUrl or rawVideoUrl
+            const matchedProject = projects.find(p =>
+              p.clips?.some(c => c.videoUrl === currentClip.url || c.videoUrl === currentClip.videoUrl)
+            );
+
+            language = matchedProject.language;
+          }
+        } catch (err) {
+          console.error("Error fetching projects for language:", err);
+        }
+      }
+
+      language = language
+
+      // Prepare Form Data for Init
+      const initFormData = new FormData();
+      initFormData.append("originalFilename", file.name);
+      initFormData.append("language", language);
+      initFormData.append("WordLimit", "true"); // Default to One Word
+      initFormData.append("WordLayout", "Clean layout");
+      initFormData.append("word_count", "1");
+
+      if (user?.uid) {
+        initFormData.append("uid", user.uid);
+      }
+
+      // Thumbnail
+      try {
+        // Need to import extractThumbnailFromFile
+        const { extractThumbnailFromFile } = await import("../../../utils/videoThumbnail");
+        const thumbnailData = await extractThumbnailFromFile(file, 1);
+        initFormData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
+      } catch (e) {
+        console.warn("Thumbnail generation failed, proceeding without it", e);
+      }
+
+      // Call process-video-init
+      const initResponse = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init`,
+        initFormData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+          },
+        }
+      );
+
+      const initPayload = initResponse?.data?.data ?? initResponse?.data;
+      const uploadUrl = initPayload?.uploadUrl;
+      const newProjectId = initPayload?.projectId;
+
+      if (!uploadUrl || !newProjectId) throw new Error("Init failed");
+
+      // Upload Video
+      await axios.put(uploadUrl, file, {
+        headers: { "Content-Type": "video/*" },
+      });
+
+      // Transcribe
+      const transcribeFormData = new FormData();
+      transcribeFormData.append("projectId", newProjectId);
+
+      const transcribeResponse = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-transcribe`,
+        transcribeFormData,
+        {
+          headers: {
+            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+          },
+        }
+      );
+
+      const payload = transcribeResponse?.data?.data ?? transcribeResponse?.data;
+
+      // Update Global Video Data & Current Clip
+      const updatedClip = {
+        ...currentClip,
+        srt: payload?.srt,
+        transcription: payload?.transcription,
+        raw: payload?.rawData ?? payload?.raw,
+        projectId: payload?.projectId ?? newProjectId
+      };
+
+      // Helper to update context
+      const updatedClips = [...(videoData.clips || [])];
+      updatedClips[currentClipIndex] = updatedClip;
+
+      const updatedVideoData = {
+        ...videoData,
+        clips: updatedClips,
+      };
+
+      setIsProcessing(false);
+      videoData.clips[currentClipIndex] = updatedClip;
+
+      enterEditMode();
+
+    } catch (error) {
+      console.error("Subtitle generation failed:", error);
+      setIsProcessing(false);
+      alert("Failed to generate subtitles. Please try again.");
+    }
+  };
+
   if (!videoData && !clips.length) {
     return (
       <div className="text-white bg-black h-screen flex items-center justify-center">
@@ -190,7 +493,7 @@ const MagicEditVideo = () => {
 
     return (
       <div className="h-screen w-full bg-black sm:bg-white flex flex-col">
-        <div className="flex items-center justify-between p-4 bg-black sm:bg-white z-50  w-full top-0">
+        <div className="flex items-center justify-between p-4 sm:bg-white z-50">
           <button
             onClick={handleBack}
             className="flex items-center gap-2 bg-[#FFFFFF1A] sm:bg-gray-200 px-4 py-2 rounded-full"
@@ -198,7 +501,7 @@ const MagicEditVideo = () => {
             <ArrowLeft size={16} /> Back
           </button>
         </div>
-        <div className="mt-16 sm:mt-0 sm:-translate-y-0.5 h-full">
+        <div className="-mt-3 sm:mt-0 sm:-translate-y-0.5 h-full">
           <Editor
             inputVideo={editorData.inputFile}
             videourl={editorData.inputFileExport}
@@ -212,26 +515,58 @@ const MagicEditVideo = () => {
   // Video preview mode
   return (
     <>
-      <div className="flex h-screen w-full bg-black sm:bg-gray-200 overflow-hidden">
-        <div className="hidden md:block flex-shrink-0 relative z-50">
-          <AppSideBar />
-        </div>
-        <div className="bg-black sm:bg-gray-200 h-screen overflow-hidden w-full flex flex-col relative ">
+      {isProcessing && <Loader isCounting={true} count={progressCount} />}
+      <div className="flex h-screen w-full bg-black sm:bg-gray-200 overflow-hidden sm:overflow-y-auto">
+      
+        <div className="bg-black sm:bg-gray-200 h-screen overflow-hidden sm:overflow-y-auto w-full flex flex-col relative ">
           {/* Navbar */}
           <div className="hidden sm:block">
-          <AppNavBar/>
+            <AppNavBar />
           </div>
-          {/* Top Bar */}
+          {/* Top Bar (Mobile) */}
           <div className="flex justify-between items-center p-4 z-50 absolute top-0 w-full sm:hidden">
             <button
               onClick={handleBack}
-              className="flex items-center gap-2 bg-[#FFFFFF33]/20 px-4 py-3 rounded-full text-[16px] hover:bg-[#FFFFFF33] transition"
+              className="flex items-center gap-2 text-white bg-[#FFFFFF33]/20 px-4 py-3 rounded-full text-[16px] hover:bg-[#FFFFFF33] transition"
             >
               <ArrowLeft size={18} /> back
             </button>
-            <button className="flex items-center gap-2 bg-white text-black px-4 py-2 rounded-lg text-[16px] font-bold hover:bg-gray-200 transition">
-              <Download size={16} /> Export
-            </button>
+            <div className="relative" ref={exportButtonRef}>
+              <button
+                onClick={() => {
+                  if (isPremium) handleDirectExport();
+                  else setIsExportDropdownOpen(!isExportDropdownOpen);
+                }}
+                className="flex items-center gap-2 bg-white text-black px-4 py-2 rounded-lg text-[16px] font-bold hover:bg-gray-200 transition"
+              >
+                <Download size={16} /> Export
+              </button>
+              {/* Dropdown Mobile */}
+              {isExportDropdownOpen && (
+                <div className="absolute right-0 top-12 mb-2 w-[208px] bg-white border text-[14px] items-center rounded-lg shadow-lg z-50 p-2">
+                  <div className="flex flex-col gap-[10px] text-center">
+                    <div
+                      className="border border-[#007BFF] px-[10px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer hover:bg-blue-50"
+                      onClick={() => {
+                        handleDirectExport();
+                        setIsExportDropdownOpen(false);
+                      }}
+                    >
+                      With watermark
+                    </div>
+                    <div
+                      className="bg-[#2CC46D] px-[10px] py-[10px] text-white rounded-[6px] cursor-pointer hover:bg-[#25A55F]"
+                      onClick={() => {
+                        setIsPopupOpen(true);
+                        setIsExportDropdownOpen(false);
+                      }}
+                    >
+                      Remove Watermark
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Main Video Area */}
@@ -261,8 +596,9 @@ const MagicEditVideo = () => {
                 </div>
 
                 <button
-                  onClick={enterEditMode}
-                  className="absolute bottom-0 right-4 flex items-center gap-2 bg-[#FFFFFF33]/10 backdrop-blur-md border border-white/20 px-[0.6rem] py-2 rounded-lg text-[14px] hover:bg-[#FFFFFF55] transition text-white"
+                  onClick={generateSubtitleForClip}
+                  disabled={isProcessing}
+                  className="absolute bottom-0 right-4 flex items-center gap-2 bg-[#FFFFFF33]/10 backdrop-blur-md border border-white/20 px-[0.6rem] py-2 rounded-lg text-[14px] hover:bg-[#FFFFFF55] transition text-white disabled:opacity-50"
                 >
                   Add subtitle
                 </button>
@@ -271,71 +607,189 @@ const MagicEditVideo = () => {
           </div>
 
           {/* Desktop view */}
-          <div className="hidden sm:flex flex-1 flex-col bg-[#F7F7F7] p-8 w-full h-full text-black">
-            {/* Back Button */}
-            <div className="mb-6 -translate-y-4">
+          <div className="hidden sm:flex flex-1 flex-col bg-[#F7F7F7] w-full h-screen relative font-sans">
+
+            {/* Header */}
+            <div className="flex justify-between items-center p-10 -mt-6 w-full z-10">
               <button
                 onClick={handleBack}
-                className="flex items-center gap-2 bg-white px-4 py-1.5 rounded-lg text-sm font-medium shadow-sm border border-gray-200 hover:bg-gray-50 transition text-gray-700"
+                className="flex items-center gap-2 bg-white px-4 py-2 rounded-full text-sm font-medium shadow-sm border border-gray-200 hover:bg-gray-50 transition text-gray-700"
               >
-                <ArrowLeft size={16} /> back
+                <ArrowLeft size={16} /> Back
               </button>
+
+              {/* Export Button Desktop */}
+              <div className="relative" ref={exportButtonRef}>
+                <button
+                  onClick={() => {
+                    if (isPremium) handleDirectExport();
+                    else setIsExportDropdownOpen(!isExportDropdownOpen);
+                  }}
+                  className="flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-gray-800 transition shadow-lg"
+                >
+                  <Download size={16} /> Export
+                </button>
+                {/* Dropdown Desktop */}
+                {isExportDropdownOpen && (
+                  <div className="absolute right-0 top-14 mb-2 w-[220px] bg-white border border-gray-100 text-[14px] items-center rounded-xl shadow-xl p-2 transform origin-top-right transition-all">
+                    <div className="flex flex-col gap-1 text-center">
+                      <div
+                        className="px-4 py-3 text-blue-600 rounded-lg cursor-pointer hover:bg-blue-100 bg-gray-100 font-medium transition-colors"
+                        onClick={() => {
+                          handleDirectExport();
+                          setIsExportDropdownOpen(false);
+                        }}
+                      >
+                        With watermark
+                      </div>
+                      <div
+                        className="bg-green-400 px-4 py-3 text-white rounded-lg cursor-pointer hover:bg-green-600 font-bold shadow-md transition-colors"
+                        onClick={() => {
+                          setIsPopupOpen(true);
+                          setIsExportDropdownOpen(false);
+                        }}
+                      >
+                        Remove Watermark
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
-            {/* Clips Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-6 -translate-y-4">
-              {clips.map((clip, index) => (
-                <div
-                  key={clip.id || index}
-                  className="flex flex-col gap-3 group cursor-pointer"
-                >
-                  {/* Thumbnail Container */}
+            {/* Video / Controls */}
+            <div className="flex-1 flex flex-col items-center justify-start w-full max-w-5xl mx-auto gap-4 overflow-y-auto pb-4 -mt-14">
+
+              {/* Video Player */}
+              <div className="relative h-[55vh] aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl bg-black">
+                <video
+                  ref={videoRef}
+                  src={currentClip.url}
+                  className="w-full h-full object-cover"
+                  onTimeUpdate={handleTimeUpdate}
+                  onLoadedMetadata={handleLoadedMetadata}
+                  onClick={togglePlay}
+                />
+              </div>
+
+              {/* Clips Strip */}
+              <div className="flex items-center gap-3 p-2 w-full justify-center">
+                {clips.map((clip, index) => (
                   <div
+                    key={clip.id || index}
                     onClick={() => {
-                      // Optional: Switch to mobile/player view or handle selection
                       setCurrentClipIndex(index);
+                      setIsPlaying(false);
+                      setProgress(0);
+                      setProgressTime(0);
                     }}
-                    className="relative aspect-[9/16] w-full rounded-xl overflow-hidden bg-gray-200 shadow-sm border border-transparent group-hover:border-gray-300 transition-all"
+                    className={`relative group cursor-pointer flex flex-col items-center gap-2 transition-all duration-300 ${index === currentClipIndex ? "scale-105" : "opacity-70 hover:opacity-100"
+                      }`}
                   >
-                        <p className="absolute text-[11px] text-gray-200 bg-[#ffffff]/20 px-2 rounded-full top-1 right-1 tracking-wider">
-                      Clip {index}
-                    </p>
-                    {clip.thumbnail ? (
-                      <Image
-                        src={clip.thumbnail}
-                        alt="Thumbnail"
-                        fill
-                        className="object-cover"
-                      />
-                    ) : (
-                      <video
-                        src={clip.url}
-                        className="w-full h-full object-cover"
-                        muted
-                        playsInline
-                        onClick={enterEditMode}
-                      />
-                    )}
+                    <div className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${index === currentClipIndex ? "border-black shadow-lg" : "border-transparent"}`}>
+                      {clip.thumbnail ? (
+                        <Image
+                          src={clip.thumbnail}
+                          alt={`Clip ${index + 1}`}
+                          width={56}
+                          height={56}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <video
+                          src={clip.url}
+                          className="w-full h-full object-cover"
+                          muted
+                          playsInline
+                        />
+                      )}
+                    </div>
+                    <span className={`text-[10px] font-bold ${index === currentClipIndex ? "text-black" : "text-gray-400"}`}>
+                      Clip {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Control Card */}
+              <div className="bg-white w-full max-w-3xl rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col gap-4">
+                {/* Progress Bar */}
+                <div className="w-full relative h-2 bg-gray-100 rounded-full cursor-pointer group"
+                  ref={progressBarRef}
+                  onMouseDown={handleMouseDown}
+                >
+                  <div className="absolute left-0 top-0 h-full bg-black rounded-full" style={{ width: `${progress}%` }}></div>
+                  <div className="absolute w-4 h-4 bg-black rounded-full top-1/2 -translate-y-1/2 shadow-md transform scale-0 group-hover:scale-100 transition-transform" style={{ left: `${progress}%` }}></div>
+                </div>
+
+                {/* Controls Row */}
+                <div className="flex items-center justify-between w-full">
+
+                  {/* Add Subtitles */}
+                  <button
+                    onClick={generateSubtitleForClip}
+                    disabled={isProcessing}
+                    className="bg-black text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-gray-800 transition disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+                  >
+                    Add Subtiles
+                  </button>
+
+                  {/* Timer & Play */}
+                  <div className="flex items-center -translate-x-10 gap-2 text-sm font-medium text-gray-500">
+                    <span className="font-semibold">{formatTime(progressTime)}</span>
+                    <button onClick={togglePlay} className="text-black hover:scale-110 transition-transform">
+                      {isPlaying ? (
+                        <Pause fill="currentColor" size={20} />
+                      ) : (
+                        <Play fill="currentColor" size={20} />
+                      )}
+                    </button>
+                    <span className="font-semibold">{formatTime(duration)}</span>
                   </div>
 
-                  {/* Info Row */}
-                  <div className="flex justify-between items-start px-1">
-                    <div className="flex flex-col gap-1">
-                      <h3 className="font-semibold text-[15px] text-[#1A1A1A] line-clamp-1 leading-tight">
-                        {clip.reason}
-                      </h3>
-                      <span className="text-[13px] text-gray-400 font-medium">
-                        07.08.2024
-                      </span>
-                    </div>
-                    <button className="text-gray-400 hover:text-gray-600">
-                      <MoreVertical size={18} />
-                    </button>
-                  </div>
+                  {/* Right: Icon */}
+                  <button className="p-2 hover:bg-gray-100 rounded-full transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gray-600"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                  </button>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
+
+          {/* Popup for Pricing */}
+          {isPopupOpen && (
+            <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-black/50 ">
+              <div className="relative w-[100vw] overflow-visible rounded-2xl sm:w-[65%] sm:p-8 bg-white dark:bg-black dark:border-2 dark:border-gray-700">
+                <div className="flex justify-between gap-8 w-full">
+                  <div className="hidden text-black dark:text-white sm:block">
+                    <h1
+                      className="text-2xl font-black"
+                      style={{ fontFamily: "Gilroy, sans-serif" }}
+                    >
+                      Say goodbye to watermarks - <br /> upgrade now.
+                    </h1>
+                    <p
+                      className="mt-8 font-thin text-md"
+                      style={{ fontFamily: "Gilroy, sans-serif" }}
+                    >
+                      Export high-quality videos without any branding.
+                    </p>
+                    <Image
+                      src="https://cdn.capsai.co/pay.png"
+                      alt="AI"
+                      width={500}
+                      height={900}
+                      className="mt-12"
+                    />
+                  </div>
+                  <PricingPlan
+                    plandata={planData}
+                    onClose={() => setIsPopupOpen(false)}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Bottom Controls */}
           <div className="bg-transparent flex flex-col gap-3 w-full max-w-md mx-auto relative sm:hidden">
@@ -377,11 +831,10 @@ const MagicEditVideo = () => {
                     setProgress(0);
                     setProgressTime(0);
                   }}
-                  className={`relative min-w-[70px] h-[68px] rounded-xl overflow-hidden cursor-pointer border-2 transition-all ${
-                    index === currentClipIndex
-                      ? "border-white scale-105"
-                      : "border-transparent opacity-60 hover:opacity-100"
-                  }`}
+                  className={`relative min-w-[70px] h-[68px] rounded-xl overflow-hidden cursor-pointer border-2 transition-all ${index === currentClipIndex
+                    ? "border-white scale-105"
+                    : "border-transparent opacity-60 hover:opacity-100"
+                    }`}
                 >
                   <div className="w-full h-full bg-gray-800 flex items-center justify-center overflow-hidden">
                     {clip.thumbnail ? (
