@@ -7,6 +7,7 @@ import { MdErrorOutline } from "react-icons/md";
 import loader from "../../assets/loader.gif";
 import loaderDark from "../../assets/loader-dark.gif";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAppContext } from '@/context/AppContext';
 import { useContext } from "react";
 import toast from "react-hot-toast";
@@ -62,11 +63,11 @@ const UplooadUi = ({
   const [languageError, setLanguageError] = useState(""); // new for error handling
   const [isDragOver, setIsDragOver] = useState(false);
   const [showDemoPopup, setShowDemoPopup] = useState(false);
+  const router = useRouter(); // Initialize router
 
   const handleFileClick = () => {
     if (!loggedIn) {
-      window.location.href = "/login"; // Adjust the URL based on your routing setup
-      // toast.error('You must be logged in to upload a video.');
+      router.push("/login");
       return;
     }
   };
@@ -213,10 +214,10 @@ const UplooadUi = ({
     toast.custom(<ErrorToast />);
   };
 
- useEffect(() => {
+  useEffect(() => {
     setisOneword(true); // Force "One Word" to be true automatically
   }, [setisOneword]);
-  
+
   const hadleTextPosition = (item) => {
     setTextPosition(item);
   };

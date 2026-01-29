@@ -51,7 +51,6 @@ const Project = ({ }) => {
   const { theme } = useTheme();
   const [showSkeleton, setShowSkeleton] = useState(true);
   const [showGeneratePopup, setShowGeneratePopup] = useState(false);
-  const [showLoginPopup, setShowLoginPopup] = useState(false);
   const [isLoadingEditVideo, setIsLoadingEditVideo] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [projectStatus, setProjectStatus] = useState(null);
@@ -734,9 +733,7 @@ const Project = ({ }) => {
             />
           </div>
         )}
-        {showLoginPopup && (
-          <LoginPopup onClose={() => setShowLoginPopup(false)} />
-        )}
+       
         {showGeneratePopup && (
           <div className="fixed inset-0 z-50 flex items-center justify-center">
             <div className="fixed inset-0 bg-black bg-opacity-50"></div>
@@ -759,7 +756,7 @@ const Project = ({ }) => {
                     if (loggedIn) {
                       router.push("/upload-video");
                     } else {
-                      setShowLoginPopup(true);
+                      router.push("/login");
                     }
                   }}
                 >

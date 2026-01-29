@@ -115,7 +115,7 @@ const PricingPlan = ({ plandata, onClose }) => {
 
   const handleDodoPayment = async () => {
     if (!loggedIn) {
-      window.location.href = "/login";
+      router.push('/login');
       return;
     }
 
@@ -229,7 +229,7 @@ const PricingPlan = ({ plandata, onClose }) => {
 
   const handleClick = async (e) => {
     if (!loggedIn) {
-      window.location.href = "/login";
+      router.push('/login');
       return;
     }
     await handleCashfreePayment();
