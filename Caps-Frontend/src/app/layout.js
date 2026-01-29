@@ -10,7 +10,7 @@ import { ThemeProvider } from '../context/ThemeContext'; // Your main theme prov
 const inter = Inter({ subsets: ["latin"] });
 
 // This is now a clean Server Component
-export default function RootLayout({ children }) {
+export default function RootLayout({ children, loginModal }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -22,8 +22,8 @@ export default function RootLayout({ children }) {
         />
 
         <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;700&family=Luckiest+Guy&family=Rubik+Glitch&family=Zilla+Slab+Highlight&family=Montserrat:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:wght@400;700&family=Luckiest+Guy&family=Rubik+Glitch&family=Zilla+Slab+Highlight&family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -54,15 +54,16 @@ export default function RootLayout({ children }) {
         />
 
       </head>
-      
+
       <body
         className={`${inter.className} min-h-screen ${bangers.variable} ${blackHanSans.variable} ${voyage.variable} ${futura.variable} ${schibstedGrotesk.variable} ${bangersGoogle.variable} ${shojumaru.variable}`}
       >
         <ThemeProvider>
-            {/* Wrap the application with your new client-side provider component */}
-            <Providers>
-              {children}
-            </Providers>
+          {/* Wrap the application with your new client-side provider component */}
+          <Providers>
+            {children}
+            {loginModal}
+          </Providers>
         </ThemeProvider>
       </body>
     </html>
