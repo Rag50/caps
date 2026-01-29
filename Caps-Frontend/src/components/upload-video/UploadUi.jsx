@@ -410,7 +410,10 @@ const UplooadUi = ({
               </div>
             )}
             <button
-              onClick={onProceedClick}
+              onClick={() => {
+                handleFileClick();
+                if (loggedIn) onProceedClick();
+              }}
               className={`
                 w-full 
                 py-3 
