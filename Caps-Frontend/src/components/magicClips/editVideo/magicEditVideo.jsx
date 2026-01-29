@@ -84,8 +84,11 @@ const MagicEditVideo = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [progressCount, setProgressCount] = useState(0);
 
-  const videoRef = useRef(null);
-  const progressBarRef = useRef(null);
+  // State for mobile/desktop refs
+  const mobileVideoRef = useRef(null);
+  const desktopVideoRef = useRef(null);
+  const mobileProgressBarRef = useRef(null);
+  const desktopProgressBarRef = useRef(null);
 
   useEffect(() => {
     console.log("MagicEditVideo received videoData:", videoData);
@@ -113,11 +116,31 @@ const MagicEditVideo = () => {
   const clips = videoData?.clips?.length > 0 ? videoData.clips : [];
   const currentClip = clips[currentClipIndex];
 
+  // Helper to get active refs based on screen size
+  const getActiveRefs = () => {
+    // Check if we are on mobile (sm breakpoint is usually 640px)
+    const isMobile = window.innerWidth < 640;
+    return {
+      video: isMobile ? mobileVideoRef.current : desktopVideoRef.current,
+      progressBar: isMobile ? mobileProgressBarRef.current : desktopProgressBarRef.current
+    };
+  };
+
   // Drag logic
   const updateProgress = useCallback(
     (clientX) => {
-      if (progressBarRef.current && videoRef.current && duration > 0) {
-        const rect = progressBarRef.current.getBoundingClientRect();
+      // Determine which progress bar was interacted with based on event target would be ideal,
+      let activeProgressBar = mobileProgressBarRef.current;
+      let activeVideo = mobileVideoRef.current;
+
+      // If desktop view is visible (window width >= 640px), use desktop refs
+      if (typeof window !== 'undefined' && window.innerWidth >= 640) {
+        activeProgressBar = desktopProgressBarRef.current;
+        activeVideo = desktopVideoRef.current;
+      }
+
+      if (activeProgressBar && activeVideo && duration > 0) {
+        const rect = activeProgressBar.getBoundingClientRect();
         const offsetX = clientX - rect.left;
 
         // Calculate percentage (0 to 1)
@@ -127,7 +150,7 @@ const MagicEditVideo = () => {
         const newTime = newProgressRatio * duration;
 
         // Apply to video immediately
-        videoRef.current.currentTime = newTime;
+        activeVideo.currentTime = newTime;
 
         // Update UI state
         setProgress(newProgressRatio * 100);
@@ -195,11 +218,14 @@ const MagicEditVideo = () => {
   }, [isDragging, isTouching, handleMouseMove, handleTouchMove]);
 
   // Video events
-  const handleTimeUpdate = () => {
+  const handleTimeUpdate = (e) => {
+    // Use e.target to get the specific video element triggering the update
+    const videoElement = e.target;
+
     // Only update state from video playback if user is NOT dragging
-    if (videoRef.current && !isDragging && !isTouching) {
-      const current = videoRef.current.currentTime;
-      const vidDuration = videoRef.current.duration;
+    if (videoElement && !isDragging && !isTouching) {
+      const current = videoElement.currentTime;
+      const vidDuration = videoElement.duration;
 
       setProgressTime(current);
 
@@ -211,9 +237,10 @@ const MagicEditVideo = () => {
     }
   };
 
-  const handleLoadedMetadata = () => {
-    if (videoRef.current) {
-      const vidDuration = videoRef.current.duration;
+  const handleLoadedMetadata = (e) => {
+    const videoElement = e.target;
+    if (videoElement) {
+      const vidDuration = videoElement.duration;
       if (!isNaN(vidDuration) && vidDuration !== Infinity) {
         setDuration(vidDuration);
       }
@@ -221,11 +248,16 @@ const MagicEditVideo = () => {
   };
 
   const togglePlay = () => {
-    if (videoRef.current) {
+    let activeVideo = mobileVideoRef.current;
+    if (typeof window !== 'undefined' && window.innerWidth >= 640) {
+      activeVideo = desktopVideoRef.current;
+    }
+
+    if (activeVideo) {
       if (isPlaying) {
-        videoRef.current.pause();
+        activeVideo.pause();
       } else {
-        videoRef.current.play();
+        activeVideo.play();
       }
       setIsPlaying(!isPlaying);
     }
@@ -517,7 +549,6 @@ const MagicEditVideo = () => {
     <>
       {isProcessing && <Loader isCounting={true} count={progressCount} />}
       <div className="flex h-screen w-full bg-black sm:bg-gray-200 overflow-hidden sm:overflow-y-auto">
-      
         <div className="bg-black sm:bg-gray-200 h-screen overflow-hidden sm:overflow-y-auto w-full flex flex-col relative ">
           {/* Navbar */}
           <div className="hidden sm:block">
@@ -573,12 +604,13 @@ const MagicEditVideo = () => {
           <div className="flex-1 flex items-center justify-center sm:hidden">
             <div className="fixed h-full w-full max-h-[calc(100vh-90px)] bg-black overflow-hidden">
               <video
-                ref={videoRef}
+                ref={mobileVideoRef}
                 src={currentClip.url}
                 className="absolute inset-0 w-full h-full object-cover p-4"
                 onTimeUpdate={handleTimeUpdate}
                 onLoadedMetadata={handleLoadedMetadata}
                 onClick={togglePlay}
+                playsInline
               />
 
               {/* Timer Overlay */}
@@ -663,12 +695,13 @@ const MagicEditVideo = () => {
               {/* Video Player */}
               <div className="relative h-[55vh] aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl bg-black">
                 <video
-                  ref={videoRef}
+                  ref={desktopVideoRef}
                   src={currentClip.url}
                   className="w-full h-full object-cover"
                   onTimeUpdate={handleTimeUpdate}
                   onLoadedMetadata={handleLoadedMetadata}
                   onClick={togglePlay}
+                  playsInline
                 />
               </div>
 
@@ -715,7 +748,7 @@ const MagicEditVideo = () => {
               <div className="bg-white w-full max-w-3xl rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col gap-4">
                 {/* Progress Bar */}
                 <div className="w-full relative h-2 bg-gray-100 rounded-full cursor-pointer group"
-                  ref={progressBarRef}
+                  ref={desktopProgressBarRef}
                   onMouseDown={handleMouseDown}
                 >
                   <div className="absolute left-0 top-0 h-full bg-black rounded-full" style={{ width: `${progress}%` }}></div>
@@ -796,7 +829,7 @@ const MagicEditVideo = () => {
             {/* Progress bar */}
             <div className="w-[90%] mx-auto relative group translate-y-5">
               <div
-                ref={progressBarRef}
+                ref={mobileProgressBarRef}
                 onMouseDown={handleMouseDown}
                 onTouchStart={handleTouchStart}
                 className="relative h-6 cursor-pointer flex items-center group touch-none"
