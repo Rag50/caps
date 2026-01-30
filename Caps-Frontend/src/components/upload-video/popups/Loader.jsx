@@ -1,5 +1,8 @@
+"use client"
+
 import React from "react";
 import LottieAnimation from "../../common/LottieAnimation";
+import { createPortal } from 'react-dom';
 
 // Three textual states we cycle through during loading
 const STATES = [
@@ -40,8 +43,7 @@ const Loader = ({ isCounting, count }) => {
     ? `${Math.min(99, Math.max(1, Math.round(numericCount)))}%`
     : `${cappedStatePercent}%`;
 
-  return (
-    <>
+  return createPortal(
       <div className="flex items-center justify-center">
         <div className="fixed inset-0 bg-black/50 z-[999]" />
         {/* Single centered card with Lottie animation and 3 textual states inside the circle */}
@@ -71,8 +73,8 @@ const Loader = ({ isCounting, count }) => {
             </div>
           </div>
         </div>
-      </div>
-    </>
+      </div>,
+    document.body
   );
 };
 
