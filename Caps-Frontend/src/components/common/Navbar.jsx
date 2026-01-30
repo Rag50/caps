@@ -148,9 +148,9 @@ export default function Navbar() {
         isEditVideoPage | projects | pricing | help ? "sm:hidden" : "block"
       }`}
     >
-      <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px]">
+      <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px] border border-b border-gray-100">
         <>
-          <Link href="/" className="hidden md:flex">
+          <Link href="/" className="hidden md:flex cursor-pointer">
             <Image
               width={140}
               height={140}
@@ -213,11 +213,11 @@ export default function Navbar() {
               <>
                 <div className="flex gap-5 justify-center items-center">
                   <div
-                    className={`flex items-center gap-2 border p-2 ${
+                    className={`flex items-center gap-2 border p-1 ${
                       isHomePage
                         ? "text-white bg-black"
                         : "bg-white border-stone-300"
-                    } border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full cursor-pointer`}
+                    } border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full`}
                     onClick={() => router.push("/workspace/projects")}
                   >
                     <div className="flex items-center">
