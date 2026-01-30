@@ -1,759 +1,320 @@
-"use client";
-
-import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { IoIosArrowDown } from "react-icons/io";
-import { Unstable_Popup as BasePopup } from "@mui/base/Unstable_Popup";
-import Skeleton from "@mui/material/Skeleton";
-import Lottie from "lottie-react";
-import axios from "axios";
-import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  getFirestore,
-  deleteDoc,
-} from "firebase/firestore";
-import { getAuth, signOut } from "firebase/auth";
-import { signOut as nextAuthSignOut } from "next-auth/react";
-import { useTheme } from "next-themes";
-import toast from "react-hot-toast";
-import Button from "../common/Button";
-import CustomToast from "../editVideo/common/toast";
-import SuccessToast from "../editVideo/common/donetoast";
-import Project from "./Projects";
-import useUserData from "@/hooks/useUserData";
-import { useIsMobile } from "@/hooks/useMediaQuery";
+import React, { useEffect, useRef, useState } from "react";
+import { Download, MoreVertical, Pen, Trash2 } from "lucide-react";
+import { getAuth } from "firebase/auth";
 import { app } from "../../utils/firebaseConfig";
-import animationData from "../../assets/exportanimation.json";
-import { useRouter } from "next/navigation";
-import { useVideoContext } from "../../context/videoContext";
-import videoIcon from "../../assets/video/video-icon-black.png";
-import videoIconDark from "../../components/upload-video/video-icon-dark.svg";
-import serachIcon from "./search-icon.svg";
-import filterIcons from "./filter-icons.svg";
-import logoDark from "../../assets/logo-dark.svg";
-import logo from "../../assets/logo.svg";
-import arrow from "../../assets/icon/logoutArrow.png";
-import iIcon from "../../assets/icon/iIcon.png";
-import timeIcon from "../../assets/Vector.png";
+import axios from "axios";
+import { toast } from "react-hot-toast";
+import { useTheme } from "next-themes";
+import Processing from "./processing";
+import GeneratePopup from "./generatePopup";
+import { useAppContext } from "@/context/AppContext";
 
-const db = getFirestore(app);
-const auth = getAuth(app);
+import { createPortal } from "react-dom";
 
-const menuItems = [
-  {
-    icon: "https://cdn.capsai.co/folderIcon.png",
-    label: "My Videos",
-    href: "/projects",
-  },
-  {
-    icon: "https://cdn.capsai.co/fuelMinIcon.png",
-    label: "Fuel Mins",
-    href: "/pricing",
-  },
-  {
-    icon: "https://cdn.capsai.co/helpIcon.png",
-    label: "Help",
-    href: "/feedback",
-  },
-];
+const ProjectContainer = ({
+  projectid,
+  videoUrl,
+  thumbnailUrl,
+  createdAt,
+  videoName,
+  deleteVideo,
+  hadleEditvideo,
+  downloadVideo,
+  outputVideoUrl,
+  status,
+  videoindex,
+  updateVideoName,
+  projectType,
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
+  const [showGeneratePopup, setShowGeneratePopup] = useState(false);
+  const [Rename, setRename] = useState(false);
+  const [newName, setNewName] = useState(videoName);
+  const { renderingProjectId, setRenderingProjectId } = useAppContext();
+  const auth = getAuth(app);
 
-export default function ProjectContainer() {
-  const { theme } = useTheme();
-  const [videos, setVideos] = useState([]);
-  const [showSkeleton, setShowSkeleton] = useState(true);
-  const [isDragging, setIsDragging] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [anchor, setAnchor] = useState(null);
-  // const [VideoData, setVideoData] = useState(null);
-  const isMobile = useIsMobile();
-  const user = auth.currentUser;
-  const { userData, loading, error } = useUserData(user?.uid);
-  const router = useRouter();
-  const { setVideoData } = useVideoContext();
+  const dropdownRef = useRef(null);
+  const dropdownContentRef = useRef(null);
 
-  useEffect(() => {
-    const fetchVideos = async () => {
-      try {
-        if (user) {
-          const userRef = doc(db, "users", user.uid);
-          const videosCollectionRef = collection(userRef, "videos");
-          const videosSnapshot = await getDocs(videosCollectionRef);
-          const videosList = videosSnapshot.docs.map((doc) => ({
-            id: doc.id,
-            ...doc.data(),
-          }));
-          const sortedVideosList = videosList.sort(
-            (a, b) => b.createdAt.toDate() - a.createdAt.toDate()
-          );
-          setVideos(sortedVideosList);
-        }
-      } catch (error) {
-        console.error("Error fetching videos: ", error);
-      } finally {
-        setShowSkeleton(false);
-      }
-    };
+  // Helper to format the number (e.g., 1 becomes "01")
+  const formattedNumber = videoindex.toString().padStart(2, "0");
 
-    const timer = setTimeout(() => {
-      fetchVideos();
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, [user]);
-
-  const handleDragEnter = useCallback((e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(true);
-  }, []);
-
-  const handleDragLeave = useCallback((e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(false);
-  }, []);
-
-  const handleDragOver = useCallback((e) => {
-    e.preventDefault();
-    e.stopPropagation();
-  }, []);
-
-  const handleDrop = useCallback((e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(false);
-    const files = e.dataTransfer.files;
-    console.log("Dropped files:", files);
-  }, []);
-
-  const handleClickLogoutBtn = useCallback((event) => {
-    setOpen((prev) => !prev);
-    setAnchor(event.currentTarget);
-  }, []);
-  const handleMouseLeave = useCallback(() => {
-    setOpen(false); // Close the dropdown menu
-    setAnchor(null); // Reset the anchor element
-  }, []);
-  
-  const handleLogout = useCallback(async () => {
-    try {
-      // Sign out from both Firebase and NextAuth simultaneously
-      await Promise.all([
-        signOut(auth),
-        nextAuthSignOut({ redirect: false })
-      ]);
-      
-      // Clear any session storage
-      sessionStorage.removeItem("redirected");
-      
-      // Force redirect to home page
-      window.location.href = "/";
-    } catch (error) {
-      console.error("Logout error:", error);
-      // Fallback: still redirect even if there's an error
-      window.location.href = "/";
+  const toggleDropdown = () => {
+    if (!isOpen && dropdownRef.current) {
+      const rect = dropdownRef.current.getBoundingClientRect();
+      setDropdownPosition({
+        top: rect.bottom + window.scrollY + 4,
+        left: rect.right - 170 + window.scrollX, // Align right edge, width is 170px
+      });
     }
-  }, []);
-
-  const hadleEditvideo = useCallback(async (videoId) => {
-    router.push("/edit-video");
-    try {
-      const user = auth.currentUser;
-     
-      if (user && videoId) {
-        console.log(
-          `Fetching video data for user: ${user.uid}, video ID: ${videoId}`
-        );
-        const videoDocRef = doc(db, "users", user.uid, "videos", videoId);
-
-        // Fetch the document
-        const docSnap = await getDoc(videoDocRef);
-        if (docSnap.exists()) {
-          const data = docSnap.data();
-          // console.log("Fetched video data:", data); // Debugging log
-
-          setVideoData({
-            inputFile: data.videoUrl,
-            transcription: data.transcriptions,
-            raw: data.transcriptions,
-            srt: data.srt,
-            lang: data.lang,
-            key: data.key,
-            isOneword: "true",
-          });
-
-         
-        } else {
-          console.log("No such document!");
-          // setError("No such document!");
-          setVideoData(null);
-        }
+    setIsOpen(!isOpen);
+  };
+  const handleRenameSubmit = async () => {
+    if (newName.trim()) {
+      const success = await updateVideoName(projectid, newName.trim());
+      if (success) {
+        setRename(false);
+        setNewName("");
+      } else {
+        console.log(success);
       }
-    } catch (error) {
-      console.error("Error fetching video:", error);
-      // setError("Error fetching video.");
-    }
-  });
-
-  const deleteVideo = useCallback(
-    async (videoId) => {
-      try {
-        if (user) {
-          const userRef = doc(db, "users", user.uid);
-          const videoDocRef = doc(userRef, "videos", videoId);
-          await deleteDoc(videoDocRef);
-          setVideos((prevVideos) =>
-            prevVideos.filter((video) => video.id !== videoId)
-          );
-        }
-      } catch (error) {
-        console.error("Error deleting video: ", error);
-      }
-    },
-    [user]
-  );
-
-  const downloadVideo = useCallback(
-    async (videoId) => {
-      console.log(videoId);
-      try {
-        const userRef = doc(db, "users", user.uid);
-        const videoDocRef = doc(userRef, "videos", videoId);
-        const videoDoc = await getDoc(videoDocRef);
-
-        if (videoDoc.exists()) {
-          // setVideoData(videoDoc.data());
-          console.log("Video not found", videoDoc.data());
-          const loadingToastId = toast.custom(<CustomToast />, {
-            duration: Infinity,
-          });
-          try {
-            // console.log("Captions:", captions);
-            // console.log("Transcriptions:", transcriptions);
-
-            const captionsToSend = videoDoc.data().transcriptions;
-            const font = videoDoc.data().fontadded;
-            const srtUrl = videoDoc.data().srt;
-            let inputVideo = videoDoc.data().videoUrl;
-            const uid = user?.uid;
-            const save = "false";
-            const isOneword = "false";
-            const response = await axios.post(
-              //`${process.env.NEXT_PUBLIC_CAPS_TEST_SERVER_API}change-style`,
-              `${process.env.NEXT_PUBLIC_CAPS_LIVE_SERVER_API}change-style-remotion`,
-              {
-                inputVideo,
-                Fontsize,
-                srtUrl,
-                font,
-                color: selectedfontcolor,
-                xPosition,
-                yPosition,
-                userData,
-                uid,
-                save,
-                keyS3,
-                transcriptions: captionsToSend,
-                isOneword,
-              }
-            );
-
-            let vid = response.data.videoUrl;
-
-            console.log(" setShowWelcome(true)", showWelcome);
-            let playvid = vid.replace(
-              "http://localhost:3000",
-              "https://capsaicoop.shop"
-            );
-            inputVideo = playvid;
-            await downloadMp4FileFromUrl(inputVideo);
-            toast.dismiss(loadingToastId);
-            toast.custom(<SuccessToast />);
-
-            // if (userdata.videomins <= 1) {
-            //   sendCreditsRefuleemail(userData.name, userData.email);
-            // }
-          } catch (error) {
-            console.error("Error customizing subtitles: ", error);
-            // setShowWelcome(false);
-            // const loadingToastId = toast.custom(<CustomToast />, {
-            //   id: loadingToastId,
-            // });
-            // alert("Failed to customize subtitles");
-          } finally {
-            // setShowWelcome(false);
-            toast.dismiss(loadingToastId);
-          }
-        } else {
-          console.log("Video not found");
-        }
-      } catch (err) {
-        console.error("Error fetching video data: ", err);
-        console.log("Failed to fetch video data");
-      }
-    },
-    [user]
-  );
-  const downloadMp4FileFromUrl = async (url) => {
-    try {
-      const response = await fetch(url);
-      const mp4Data = await response.arrayBuffer();
-      const file = new Blob([mp4Data], { type: "video/mp4" });
-
-      const element = document.createElement("a");
-      element.href = URL.createObjectURL(file);
-      element.download = "video-" + Date.now() + ".mp4";
-
-      document.body.appendChild(element);
-      element.click();
-      document.body.removeChild(element);
-    } catch (error) {
-      console.error("Error downloading the MP4 file:", error);
-      setShowWelcome(false);
     }
   };
 
-  const renderSidebar = () => (
-    <div className="hidden md:block">
-      <div className="flex flex-col gap-7 h-[100vh] bg-white dark:bg-[#29292B] dark:border-[#29292B] justify-between p-5 pl-7 sm:pl-15">
-        <div className="">
-          <div className="flex items-center justify-between text-black">
-            <Link href="/" className="">
-              <Image
-                width={120}
-                height={60}
-                src={theme === "dark" ? logoDark : logo}
-                alt="Logo"
-              />
-            </Link>
-          </div>
-          <div className="flex flex-col mt-[64px]">
-            <ul className="">
-              {menuItems.map((item, index) => (
-                <li key={index}>
-                  <Link
-                    href={item.href}
-                    className="flex items-center p-4 hover:text-black hover:font-bold rounded-[8px] gap-4 text-gray-700 hover:bg-[#F5F5F5] dark:text-gray-200 dark:hover:bg-gray-800"
-                  >
-                    {item.icon && (
-                      <Image
-                        src={item.icon}
-                        alt="Item Icon"
-                        width={24} // Replace with your desired width
-                        height={24} // Replace with your desired height
-                      />
-                    )}
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+  const getsignedUrl = async (gcsUrl) => {
+    const token = await auth.currentUser?.getIdToken?.();
+    // console.log("token is : ", token);
+
+    try {
+      const downloadVideoResponse = await axios.get(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/download-video`,
+        {
+          params: {
+            video_url: gcsUrl, // Using the properly formatted GCS URL
+          },
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        },
+      );
+      const signedUrl = gcsUrl;
+      return signedUrl;
+    } catch (downloaderror) {
+      console.error("Error downloading video:", downloaderror);
+      throw downloaderror;
+    }
+  };
+
+  const handledownloadVideo = (outputVideoUrl) => {
+    if (!outputVideoUrl) {
+      toast.error("No video available for download.");
+      return;
+    }
+    // For public S3 links, this will let the browser handle the download natively and show its own progress UI.
+    // For best results, set Content-Disposition: attachment on the S3 object metadata.
+    const link = document.createElement("a");
+    link.href = outputVideoUrl;
+    link.setAttribute("download", `capsAI-video-${videoName || "untitled"}.mp4`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    toast.success("Video download started");
+  };
+
+  // 🔽 Auto-download logic when project is rendered
+  useEffect(() => {
+    // Only run if this project matches the renderingProjectId
+    if (!renderingProjectId || renderingProjectId !== projectid) {
+      return;
+    }
+
+    // Check if this project is already rendered
+    if (status === "rendered" && outputVideoUrl) {
+      // Trigger auto-download immediately
+      toast.success("Video is ready! Downloading now...");
+      handledownloadVideo(outputVideoUrl);
+
+      // Clear renderingProjectId to prevent re-triggering
+      setRenderingProjectId(null);
+    }
+  }, [renderingProjectId, projectid, status, outputVideoUrl]);
+
+  // 🔽 Close dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target) &&
+        (!dropdownContentRef.current ||
+          !dropdownContentRef.current.contains(event.target))
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+  return (
+    <div className="w-full   sm:w-[188px] bg-[#F7F7F7] dark:bg-black overflow-visible">
+      {showGeneratePopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="fixed inset-0 bg-black bg-opacity-50"
+            onClick={() => setShowGeneratePopup(false)}
+          ></div>
+          <div className="relative z-50">
+            <GeneratePopup onClose={() => setShowGeneratePopup(false)} />
           </div>
         </div>
-        {renderUserInfo()}
-      </div>
-    </div>
-  );
+      )}
+      {Rename && (
+        <div className="flex absolute inset-0 z-50 justify-center items-center w-full h-full">
+          <div className="fixed inset-0 z-40 w-full h-full bg-black bg-opacity-50"></div>
+          <div className="w-[346px]  rounded-[14px] bg-white dark:bg-[#1D1C20] shadow-md p-5 z-50 py-5">
+            <div className="flex flex-col gap-5 items-center">
+              <div
+                className="text-[24px] font-normal"
+                style={{ fontFamily: "Anton, sans-serif" }}
+              >
+                Rename Video
+              </div>
+              <input
+                className="w-full border rounded-md p-2 bg-[#f0f0f0]"
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+              />
+              <div className="flex gap-4 justify-between w-full">
+                <button
+                  className="px-4 py-2 w-full bg-white rounded-full border border-black"
+                  onClick={() => setRename(!Rename)}
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleRenameSubmit}
+                  className="px-4 py-2 w-full text-white bg-black rounded-full border border-black"
+                >
+                  Rename
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
-  const renderUserInfo = () => (
-    <div
-      className="w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
-      style={{
-        background:
-          "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
-      }}
-    >
-      <div className="flex flex-col items-start justify-center h-full gap-4">
-        {userData && (
-          <div
-            className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
-              userData.usertype === "free"
-                ? "text-[#3FB81B] bg-[#E8FFE7]"
-                : "bg-[#FFFFFF] text-[#A043E4]"
-            }`}
-          >
-            {userData.usertype === "free" ? "Free" : "Premium"}
+      <div className="relative group w-full sm:w-[188px] h-[136px]">
+        <div className="absolute top-1 right-1 z-10 bg-white/90 px-2 py-1 rounded-full text-black text-xs font-bold">
+          <span className="flex gap-1">
+            {projectType === "magiclip" ? "Smart Clips" : "Subtitle"}
+            {projectType === "magiclip" && <span>{formattedNumber}</span>}
+          </span>
+        </div>
+        {status === "uploading" && (
+          <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/60">
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <p className="text-white text-sm font-medium">Processing…</p>
+            </div>
           </div>
         )}
-        <div className="w-full">
-          <div>
-            <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
-              {userData?.videomins ?? 5}
-            </span>
-            <span className="text-stone-600 dark:text-[#EDEDED]">
-              mins remaining
-            </span>
-          </div>
-          {renderProgressBar()}
-        </div>
-        {renderUserTypeInfo()}
-      </div>
-    </div>
-  );
-
-  const renderProgressBar = () => (
-    <div className="w-full bg-[#C9E3CB] rounded-full h-2 mt-2">
-      <div
-        className={`h-2 rounded-full ${
-          userData?.usertype === "free"
-            ? userData?.videomins <= 2
-              ? "bg-red-500"
-              : "bg-[#2E7D32]"
-            : getBackgroundColor(userData?.videomins)
-        }`}
-        style={{
-          width: `${
-            userData?.usertype === "free"
-              ? getBackgroundColor(userData?.videomins)
-              : getDynamicWidth(userData?.videomins)
-          }%`,
-        }}
-      />
-    </div>
-  );
-
-  const renderUserTypeInfo = () =>
-    userData?.usertype === "free" ? (
-      <div className="bg-[#FFFFFF] p-3 flex gap-2 item-center justify-center w-full rounded-lg dark:bg-black">
-        <Image src={iIcon} className="w-[20px] h-[20px] mt-2" alt="Info Icon" />
-        <span className="text-[#007BFF] flex gap-1 font-semibold text-[14px]">
-          Never run out of mins switch to Premium
-        </span>
-      </div>
-    ) : (
-      <div className="bg-[#FFFFFF] p-3 item-center dark:bg-black justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
-        <Image
-          src={timeIcon}
-          className="w-[20px] h-[20px] mt-1"
-          alt="Time Icon"
-        />
-        {/* <span className="text-[#9898A8] mt-1">valid till</span>{" "}
-        <span className="text-[#007BFF]  mt-1">{userData?.validity ?? 10}</span> */}
-        <span className="text-[#9898A8] mt-1">Increse Limit</span>
-      </div>
-    );
-
-  const renderHeader = () => (
-    <div className="hidden w-full md:block">
-      <div className="flex flex-row justify-between w-full py-4 bg-white px-11 item-center">
-        <h1 className="text-[20px] font-[#000000] text-center item-center p-1">
-          Hello {userData ? userData.name : "User"}👋🏼,
-        </h1>
-        <div
-          onMouseEnter={handleClickLogoutBtn}
-          onMouseLeave={handleMouseLeave}
-        >
-          <div className="flex items-center border rounded-[24px] p-[6px]">
-            {userData ? (
-              <div className="px-1">
-                <Image
-                  width={25}
-                  height={25}
-                  src={userData.image}
-                  alt="User"
-                  className="object-cover rounded-full"
-                />
-              </div>
-            ) : (
-              <div className="px-2 py-1 font-semibold text-white rounded-full">
-                <h1>C</h1>
-              </div>
-            )}
-            <IoIosArrowDown
-              className="text-stone-600"
-              onClick={handleClickLogoutBtn}
-            />
-          </div>
-          <BasePopup
-            id={open ? "simple-popup" : undefined}
-            open={open}
-            anchor={anchor}
-            placement="bottom-start"
-          >
-            <div className="items-center shadow-lg rounded-[12px] bg-white dark:bg-[#29292B] p-5 w-60">
-              {/* <div className="border-b border-b-[#F4F4F4] py-1">
-              {userData?.usertype === "premium" && (
-                <div className="bg-[#F4F4F4] p-2 mt-1 rounded-full w-full">
-                  <span className="text-[#9898A8]">valid till</span>{" "}
-                  <span className="text-[#007BFF]">
-                    {userData ? userData.validity : 10}
-                  </span>
-                </div>
-              )}
-            </div> */}
-              <Link
-                href="/"
-                className="flex justify-center gap-3 p-3 border rounded-full item-center border-stone-300 text-stone-700 dark:text-stone-400"
-                onClick={handleLogout}
-              >
-                <p>Logout</p>
-                <Image src={arrow} alt="logout" className="w-4 h-4 mt-[5px]" />
-              </Link>
-            </div>
-          </BasePopup>
-        </div>
-      </div>
-    </div>
-  );
-
-  const renderDragDropArea = () => (
-    <div
-      className={`hidden md:block bg-white rounded-3xl border-2 border-dotted border-gray-300 w-full items-center mb-8 ${
-        isDragging ? "bg-blue-50 border-blue" : ""}`}
-      onDragEnter={handleDragEnter}
-      onDragLeave={handleDragLeave}
-      onDragOver={handleDragOver}
-      onDrop={handleDrop}
-    >
-      <div className="flex flex-col items-center py-4 text-center">
-        <div className="flex mt-4 font-semibold leading-6 text-gray-800 dark:text-white">
-          <label htmlFor="video-upload">
-            <div className="flex items-center justify-center">
-              <Image
-                src={theme === "dark" ? videoIconDark : videoIcon}
-                className="w-8 h-8"
-                alt="video"
-              />
-            </div>
-            <p className="mt-1 text-[16px]">
-              Drag and drop video or{" "}
-              <span className="text-[#0A7BFF]">browse</span>
-            </p>
-          </label>
-        </div>
-        <p className="text-[14px] mt-1 text-gray-600 dark:text-[#9898A8]">
-          9:16 & MP4,MOV formats accepted
-        </p>
-      </div>
-    </div>
-  );
-
-  const renderSearchBar = () => (
-    <div className="flex justify-between items-center min-w-[280px] w-full">
-      <div className="flex items-center justify-between w-full gap-2 sm:justify-between">
-        <div className="flex w-full gap-2">
-          <input
-            className="w-full h-[44px] bg-[#FFFFFF] dark:bg-[#29292B] border-2 border-[#D4D4D4] text-gray-700 py-2 px-6 rounded-lg focus:border-[#D4D4D4] focus:outline-none"
-            placeholder="Search by name"
-            style={
-              theme === "dark"
-                ? {
-                    border: "1px solid",
-                    borderImageSource:
-                      "linear-gradient(180deg, #343236 0%, #38343F 100%)",
-                  }
-                : { border: "1px solid #D4D4D4" }
-            }
+        {thumbnailUrl ? (
+          <Image
+            src={thumbnailUrl}
+            alt={videoName || `Video ${videoindex + 1}`}
+            width={188}
+            height={136}
+            className="h-full w-full object-cover rounded-lg group-hover:opacity-80"
           />
+        ) : (
+          <video className="h-full w-full object-cover rounded-lg group-hover:opacity-80">
+            <source src={videoUrl} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        )}
+        {status === "processing" && (
           <div
-            className="rounded-lg bg-white justify-center items-center dark:bg-[#29292B] p-[6px]"
-            style={
-              theme === "dark"
-                ? { boxShadow: "-13px 8px 18px 0px #FFFFFF29 inset" }
-                : {}
-            }
+            className="absolute inset-0 z-10 bg-black bg-opacity-50 mb-4 flex items-end justify-center rounded-lg cursor-pointer"
+            onClick={() => setShowGeneratePopup(true)}
           >
+            <Processing isLoading={true} />
+          </div>
+        )}
+        <div className="flex absolute inset-0 justify-center items-center opacity-0 group-hover:opacity-100">
+          <button
+            className="p-4 bg-white rounded-full"
+            onClick={(e) => {
+              e.stopPropagation();
+              hadleEditvideo(projectid);
+            }}
+          >
+            {" "}
             <Image
-              className="w-10 h-full p-1 md:w-8"
-              src={serachIcon}
-              alt="search"
-              style={theme === "dark" ? { filter: "invert(1)" } : {}}
+              alt="edit icon"
+              src={"https://cdn.capsai.co/icons/editIcon.png"}
+              width={24}
+              height={24}
             />
+          </button>
+        </div>
+      </div>
+
+      <div className={`flex mt-[8px] flex-col relative`}>
+        <div className="flex flex-row justify-between items-center">
+          <div className="text-gray-800 dark:text-white text-[14px]">
+            {videoName && videoName.length > 15
+              ? `${videoName.slice(0, 15)}...`
+              : videoName}
           </div>
-          <div
-            className="rounded-lg bg-white dark:bg-[#29292B] p-[6px]"
-            style={
-              theme === "dark"
-                ? { boxShadow: "-13px  8px 18px 0px #FFFFFF29 inset" }
-                : {}
-            }
-          >
-            <Image
-              className="w-10 h-full p-1 md:w-8"
-              src={filterIcons}
-              alt="filter"
-              style={theme === "dark" ? { filter: "invert(1)" } : {}}
-            />
+          <div className="inline-block relative text-left" ref={dropdownRef}>
+            <button
+              onClick={toggleDropdown}
+              className="rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none p-1"
+            >
+              <MoreVertical className="w-5 h-5 text-gray-800 dark:text-white" />
+            </button>
+
+            {isOpen &&
+              typeof document !== "undefined" &&
+              createPortal(
+                <div
+                  ref={dropdownContentRef}
+                  style={{
+                    position: "absolute",
+                    top: `${dropdownPosition.top}px`,
+                    left: `${dropdownPosition.left}px`,
+                    zIndex: 9999,
+                  }}
+                  className="w-[170px] rounded-[16px] shadow-lg bg-white dark:bg-[#1D1C20] ring-1 ring-black ring-opacity-5"
+                >
+                  <div className="p-[10px] flex flex-col gap-[6px]">
+                    <button
+                      onClick={() => hadleEditvideo(projectid)}
+                      className="flex items-center gap-3 p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
+                    >
+                      <span>
+                        <Pen
+                          className={`size-[18px] text-black dark:text-white`}
+                        />
+                      </span>
+                      Edit
+                    </button>
+                    <div className="border-t border-gray-200" />
+                    <button
+                      onClick={() => handledownloadVideo(outputVideoUrl)}
+                      className="flex items-center gap-3 p-2 w-full text-sm text-gray-700 dark:text-[#9898A8] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
+                    >
+                      <span>
+                        <Download
+                          className={`size-[18px] text-black dark:text-white`}
+                        />
+                      </span>
+                      Download
+                    </button>
+                    <div className="border-t border-gray-200" />
+                    <button
+                      onClick={deleteVideo}
+                      className="flex items-center gap-3 p-2 w-full text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-[#FFFFFF14] rounded"
+                    >
+                      <span>
+                        <Trash2 className={`size-[18px] ${"text-red-500"}`} />
+                      </span>
+                      Delete
+                    </button>
+                  </div>
+                </div>,
+                document.body,
+              )}
           </div>
         </div>
-        <Link className="hidden ml-20 w-fit h-fit md:flex" href="/upload-video">
-          <div
-            className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
-            style={
-              theme === "dark"
-                ? {
-                    background: "#FFFFFF08",
-                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                    border: "1px solid #373739",
-                  }
-                : {
-                    background: "#1F1F1F",
-                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                  }
-            }
-          >
-            <div>
-              <Lottie
-                options={{
-                  loop: true,
-                  autoplay: true,
-                  animationData: animationData,
-                  rendererSettings: {
-                    preserveAspectRatio: "xMidYMid slice",
-                  },
-                }}
-                height={24}
-                width={24}
-              />
-            </div>
-            <h1 className="ml-2 text-white">Upload New video</h1>
-          </div>
-        </Link>
+        <div className="text-gray-600 dark:text-[#9898A8] text-sm text-[12px]">
+          {createdAt}
+        </div>
       </div>
     </div>
   );
+};
 
-  const renderVideoGrid = () => (
-    <div className="w-full space-y-8">
-      <div>
-        <h2 className="mb-4 text-xl font-semibold text-left">Latest Edits</h2>
-        <div className="grid h-full grid-cols-2 gap-4 md:grid-cols-5 md:gap-12">
-          {showSkeleton ? renderSkeletons(5) : renderVideos(videos)}
-        </div>
-      </div>
-    </div>
-  );
-  const renderSkeletons = (count) =>
-    [...Array(count)].map((_, index) => (
-      <div key={index} className="w-[165px] h-[169px]">
-        <Skeleton
-          className="w-full h-full rounded-lg"
-          style={{
-            background:
-              theme === "dark"
-                ? "linear-gradient(270.3deg, #2C2D31 0.07%, rgba(44, 45, 49, 0.1) 118.55%)"
-                : "linear-gradient(270.3deg, #ECEDF1 0.07%, rgba(236, 237, 241, 0.1) 118.55%)",
-          }}
-        />
-      </div>
-    ));
-
-  const renderVideos = (videoList) =>
-    videoList.map((video, index) => (
-      <Project
-        key={video.id}
-        videoUrl={video.videoUrl}
-        thumbnailUrl={video.thumbnailUrl}
-        createdAt={formatDate(video.createdAt)}
-        projectid={video.id}
-        hadleEditvideo={() => hadleEditvideo(video.id)}
-        deleteVideo={() => deleteVideo(video.id)}
-        videoindex={index}
-        downloadVideo={() => downloadVideo(video.id)}
-      />
-    ));
-  const renderMobileUploadButton = () => (
-    <>
-      <div className="fixed bottom-0 left-0 w-full h-20 md:hidden">
-        <div
-          style={{
-            opacity: "32%",
-            content: '""',
-            position: "absolute",
-            top: "-10px",
-            left: "-10px",
-            right: "-10px",
-            bottom: "-10px",
-            background:
-              "linear-gradient(90deg, rgba(255, 205, 131, 0.65) 24.07%, rgba(0, 255, 209, 0.66) 46.29%, #A9A4FF 96.44%)",
-            borderRadius: "12px",
-            filter: "blur(4px)",
-          }}
-        />
-      </div>
-      <div className="fixed bottom-0 left-0 right-0 flex items-center justify-around py-4 bg-white md:hidden dark:bg-black h-17">
-        <Link className="w-fit h-fit" href="/upload-video">
-          <div
-            className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
-            style={
-              theme === "dark"
-                ? {
-                    background: "#FFFFFF08",
-                    boxShadow: "-2px 2px 20px 0px #FFFFFFEB inset",
-                    border: "1px solid #373739",
-                  }
-                : {
-                    background: "#1F1F1F",
-                    boxShadow: "inset 4px 6px 8px rgba(255, 255, 255, 0.16)",
-                  }
-            }
-          >
-            <div>
-              <Lottie
-                options={{
-                  loop: true,
-                  autoplay: true,
-                  animationData: animationData,
-                  rendererSettings: {
-                    preserveAspectRatio: "xMidYMid slice",
-                  },
-                }}
-                height={24}
-                width={24}
-              />
-            </div>
-            <h1 className="ml-2 text-white">Upload New video</h1>
-          </div>
-        </Link>
-      </div>
-    </>
-  );
-
-  return (
-    <div className="flex flex-row md:items-start md:justify-start justify-center md:bg-[#F7F7F7]">
-      {renderSidebar()}
-      <div className="bg-[#F0F0F0] p-[1px] h-[100vh]" />
-      <div className="flex flex-col items-center w-full h-full p-2 md:items-start md:justify-start md:p-0">
-        {renderHeader()}
-        <div className="hidden md:flex bg-[#F0F0F0] p-[1px] w-full" />
-        <div className="flex flex-col md:items-start w-full items-start min-h-full md:pt-11 mt-[16px] md:mt-0 md:px-11">
-          {/* {renderDragDropArea()} */}
-          {renderSearchBar()}
-          <div className="mt-[20px]">
-            {/* <h1 className="font-semibold pt-[20px]">Latest Edits</h1> */}
-            {renderVideoGrid()}
-          </div>
-        </div>
-        {renderMobileUploadButton()}
-        {/* <div className="h-[230px]"></div> */}
-      </div>
-    </div>
-  );
-}
-
-function formatDate(timestamp) {
-  const date = new Date(
-    timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000
-  );
-  const day = date.getDate().toString().padStart(2, "0");
-  const month = (date.getMonth() + 1).toString().padStart(2, "0");
-  const year = date.getFullYear().toString().slice(-2);
-  return `${day}/${month}/${year}`;
-}
-
-function getBackgroundColor(videomins) {
-  const width = getDynamicWidth(videomins);
-  if (width < 30) return "bg-red-500";
-  return "bg-[#2E7D32]";
-}
-
-function getDynamicWidth(videomins) {
-  const maxMins = 10;
-  if (videomins === undefined || videomins <= 0) return 0;
-  const cappedMins = Math.min(videomins, maxMins);
-  return (cappedMins / maxMins) * 100;
-}
+export default ProjectContainer;
