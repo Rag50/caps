@@ -85,55 +85,20 @@ const ProjectContainer = ({
     }
   };
 
-  const handledownloadVideo = async (outputVideoUrl) => {
-    console.log("Downloading video from URL:", outputVideoUrl);
-    // if (!outputVideoUrl) {
-    //   toast.error("No video available for download.");
-    //   return;
-    // }
-    // // "outputVideoUrl": "gs://subtitlegen-output/rendered-1763667079532.mp4",
-    // // extract the filename from the gcs url
-    // const filename = outputVideoUrl.split("/").pop();
-    // const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${filename}`;
-
-    // Show downloading toast
-    const downloadingToast = toast.loading("Downloading video...");
-
-    try {
-      // const signedUrl = await getsignedUrl(gcsUrl);
-
-      // Use axios instead of fetch to handle the download
-      const response = await axios({
-        url: outputVideoUrl,
-        method: "GET",
-        responseType: "blob",
-      });
-
-      // Create blob from response
-      const blob = new Blob([response.data], { type: "video/mp4" });
-
-      // Create download link
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute(
-        "download",
-        `capsAI-video-${videoName || "untitled"}.mp4`,
-      );
-
-      // Append to document, click, and cleanup
-      document.body.appendChild(link);
-      link.click();
-      link.parentNode.removeChild(link);
-      window.URL.revokeObjectURL(url);
-
-      toast.success("Video downloaded successfully!", { id: downloadingToast });
-    } catch (error) {
-      console.error("Error downloading video:", error);
-      toast.error("Failed to download video. Please try again.", {
-        id: downloadingToast,
-      });
+  const handledownloadVideo = (outputVideoUrl) => {
+    if (!outputVideoUrl) {
+      toast.error("No video available for download.");
+      return;
     }
+    // For public S3 links, this will let the browser handle the download natively and show its own progress UI.
+    // For best results, set Content-Disposition: attachment on the S3 object metadata.
+    const link = document.createElement("a");
+    link.href = outputVideoUrl;
+    link.setAttribute("download", `capsAI-video-${videoName || "untitled"}.mp4`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    toast.success("Video download started");
   };
 
   // 🔽 Auto-download logic when project is rendered
