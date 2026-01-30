@@ -32,6 +32,8 @@ const AppSideBar = () => {
 
   const isOnboarding = pathname.includes("/onboarding");
   const isMagicEditVideo = pathname.includes("magicEditVideo");
+    const hideBar =
+  HIDE_NAVBAR_ROUTES.includes(pathname) && !isMagicEditVideo;
   const menuItems = useMemo(() => {
     const baseItems = [
       {

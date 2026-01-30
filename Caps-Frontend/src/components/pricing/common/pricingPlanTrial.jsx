@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { useAppContext } from '@/context/AppContext';
+import { useRouter } from "next/navigation";
 const PricingPlanTrialBussiness = ({
   plan,
   price,
@@ -20,14 +21,14 @@ const PricingPlanTrialBussiness = ({
     { value: 999 },
     { value: 1299 },
   ];
+  const router = useRouter(); 
   const {loggedIn } =
     useAppContext();
-
   const handleClick = () => {
     if (loggedIn) {
-      window.location.href = "/upload-video";
+      router.push('/upload-video');
     } else {
-      window.location.href = "/login";
+      router.push('/login');
     }
   };
   return (

@@ -7,6 +7,7 @@ import { MdErrorOutline } from "react-icons/md";
 import loader from "../../assets/loader.gif";
 import loaderDark from "../../assets/loader-dark.gif";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAppContext } from '@/context/AppContext';
 import { useContext } from "react";
 import toast from "react-hot-toast";
@@ -55,7 +56,6 @@ const UplooadUi = ({
   const [isCounting, setIsCounting] = useState(true);
   const [usertype, setUsertype] = useState("free");
   const { loggedIn } = useAppContext();
-  const [styleoption, setstyleoption] = useState(optionSubtitle[0]);
   const [isLimitExceeded, setIsLimitExceeded] = useState(false);
   const [showFreeDurationPopup, setShowFreeDurationPopup] = useState(false);
   const [showFreeSizePopup, setShowFreeSizePopup] = useState(false);
@@ -63,11 +63,11 @@ const UplooadUi = ({
   const [languageError, setLanguageError] = useState(""); // new for error handling
   const [isDragOver, setIsDragOver] = useState(false);
   const [showDemoPopup, setShowDemoPopup] = useState(false);
+  const router = useRouter(); // Initialize router
 
   const handleFileClick = () => {
     if (!loggedIn) {
-      window.location.href = "/login"; // Adjust the URL based on your routing setup
-      // toast.error('You must be logged in to upload a video.');
+      router.push("/login");
       return;
     }
   };
@@ -214,14 +214,10 @@ const UplooadUi = ({
     toast.custom(<ErrorToast />);
   };
 
-  const handleOptionSubtitleLength = (item) => {
-    setstyleoption(item);
-    if (item == "One Word") {
-      setisOneword(true);
-    } else {
-      setisOneword(false);
-    }
-  };
+  useEffect(() => {
+    setisOneword(true); // Force "One Word" to be true automatically
+  }, [setisOneword]);
+
   const hadleTextPosition = (item) => {
     setTextPosition(item);
   };
@@ -249,7 +245,7 @@ const UplooadUi = ({
       {showFreeSizePopup && (<SizeLimit />)}
 
 
-      <div className="py-3  sm:py-15 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]  pb-[420px] md:py-15">
+      <div className="py-3 mt-36 sm:mt-0 sm:translate-y-12 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]">
         {showVideo ? (
           <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0 ">
             <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729] w-full rounded-[10px]">
@@ -367,7 +363,7 @@ const UplooadUi = ({
               </div>
 
               {showLanguage && (
-                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white dark:bg-[#262729] top-16 shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] dark:border-[#262729] h-[240px] scrollbar-hidden overflow-y-auto z-50">
+                <div className="absolute w-full flex flex-col p-2 gap-2 bg-white dark:bg-[#262729] top-[4.2rem] shadow-lg rounded-[10px] left-0 border border-[#F7F7F7] dark:border-[#262729] h-[210px] scrollbar-hidden overflow-y-auto z-50">
                   {language.map((lang) => (
                     <div
                       key={lang.id}
@@ -413,33 +409,11 @@ const UplooadUi = ({
                 <span>{languageError}</span>
               </div>
             )}
-
-
-            <div className="flex justify-between items-center mt-4 mb-1 w-full">
-              <h1 className="font-bold dark:text-[#6C6C6D]">Subtitle length</h1>
-              <button
-                onClick={() => setShowDemoPopup(true)}
-                className="text-blue-500 hover:text-blue-700 text-base font-semibold"
-              >
-                See Demo
-              </button>
-            </div>
-            <div className=" flex py-1 bg-[#F0F0F0] dark:bg-[#262729]  rounded-[10px]  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
-              {optionSubtitle.map((item, index) => (
-                <div
-                  key={index}
-                  onClick={() => handleOptionSubtitleLength(item)}
-                  className={`rounded-[10px] justify-evenly py-2 items-start w-full text-center ${item === styleoption
-                    ? "bg-white text-blue-700 dark:text-white font-bold dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                    : "font-medium "
-                    }`}
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
             <button
-              onClick={onProceedClick}
+              onClick={() => {
+                handleFileClick();
+                if (loggedIn) onProceedClick();
+              }}
               className={`
                 w-full 
                 py-3 
@@ -695,6 +669,4 @@ export const language = [
   { id: "kannada", value: "kn", label: "🐘 Kannada" },
   { id: "punjabi", value: "pa", label: "🌻 Punjabi" },
 ];
-
-const optionSubtitle = ["One Word", "Multiword"];
 const optionSubtitlePosition = ["Shuffled text", "Clean layout"];
