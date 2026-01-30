@@ -17,7 +17,7 @@ const UploadVideoContainer = () => {
 
   return (
     <div className="dark:bg-black">
-      <div className="min-h-3 sm:min-h-12">
+      <div className="min-h-3 sm:min-h-12 sm:translate-y-6 translate-y-12">
         {showWelcome && (
           <div className="flex items-center justify-center px-3">
             <div className="text-stone-900 dark:bg-[#29292B] dark:text-white font-bold py-3 px-4 rounded-lg shadow-xl">

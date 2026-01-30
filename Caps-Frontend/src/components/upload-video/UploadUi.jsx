@@ -245,9 +245,9 @@ const UplooadUi = ({
       {showFreeSizePopup && (<SizeLimit />)}
 
 
-      <div className="py-3 mt-36 sm:mt-0 sm:translate-y-12 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]">
+      <div className="py-3 mt-36 sm:mt-0 -translate-y-12 sm:translate-y-14 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]">
         {showVideo ? (
-          <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] px-0 ">
+          <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] sm:translate-y-12 px-0">
             <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729] w-full rounded-[10px]">
               {uploadSource === "youtube" ? (
                 <div className="w-full">
@@ -450,10 +450,10 @@ const UplooadUi = ({
               </p>
             </div>
 
-            <div className="mt-6 w-full px-3 pb-[220px] md:pb-0 flex flex-col items-center gap-6">
+            <div className="mt-4 w-full px-3 pb-[220px] md:pb-0 flex flex-col items-center gap-4">
               {/* URL Input Card */}
               <div className="w-full max-w-[640px]">
-                <div className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-white dark:bg-[#1C1D1F] border border-gray-200 dark:border-[#2F2F33] shadow-sm">
+                <div className="flex items-center gap-3 px-4 rounded-2xl bg-white dark:bg-[#1C1D1F] border border-gray-200 dark:border-[#2F2F33] shadow-sm">
                   <div className="w-14 h-14 flex items-center justify-center rounded-full">
                     <Image
                       src="/ytinsta.svg"
