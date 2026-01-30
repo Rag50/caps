@@ -27,8 +27,6 @@ const AppSideBar = () => {
   const user = auth.currentUser;
   const { userData } = useUserData(user?.uid);
   const [selectedItem, setSelectedItem] = useState(null);
-  const hideBar =
-  HIDE_NAVBAR_ROUTES.includes(pathname)
 
   const isOnboarding = pathname.includes("/onboarding");
   const isMagicEditVideo = pathname.includes("magicEditVideo");
