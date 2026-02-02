@@ -245,7 +245,7 @@ const UplooadUi = ({
       {showFreeSizePopup && (<SizeLimit />)}
 
 
-      <div className="py-3 mt-36 sm:mt-0 -translate-y-12 sm:translate-y-14 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]">
+      <div className="py-3 mt-[4.8rem] sm:mt-0 -translate-y-12 sm:translate-y-4 flex flex-col gap-6 items-center w-full justify-center sm:w-[500px]">
         {showVideo ? (
           <div className="flex flex-col gap-3 items-start w-[350px] md:w-[400px] sm:translate-y-12 px-0">
             <div className="relative flex items-center justify-center bg-[#F0F0F0] dark:bg-[#262729] w-full rounded-[10px]">
