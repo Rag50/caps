@@ -36,15 +36,22 @@ export default function YtShorts() {
     }
   }, [videoData])
 
-  // Initialize Turnstile
+  // Initialize Turnstile (prevent duplicate rendering)
   useEffect(() => {
     if (typeof window !== "undefined" && window.turnstile) {
-      window.turnstile.render("#turnstile-container", {
-        sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAB-X1xMCZq4zqXFr",
-        theme: "light",
-        callback: onTurnstileSuccess,
-        "error-callback": onTurnstileError,
-      })
+      const container = document.getElementById("turnstile-container")
+      if (container) {
+        // Remove any existing children to prevent duplicate widgets
+        while (container.firstChild) {
+          container.removeChild(container.firstChild)
+        }
+        window.turnstile.render("#turnstile-container", {
+          sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAB-X1xMCZq4zqXFr",
+          theme: "light",
+          callback: onTurnstileSuccess,
+          "error-callback": onTurnstileError,
+        })
+      }
     }
   }, [])
 
