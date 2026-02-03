@@ -142,7 +142,7 @@ export default function YtShorts() {
 
     try {
       const downloadResponse = await fetch(
-        `http://98.92.27.78:8000/download?url=${encodeURIComponent(url)}&quality=${selectedQuality}&turnstile_token=${encodeURIComponent(turnstileToken)}`
+        `https://capsaiop.shop/download?url=${encodeURIComponent(url)}&quality=${selectedQuality}&turnstile_token=${encodeURIComponent(turnstileToken)}`
       )
 
       const contentType = downloadResponse.headers.get("content-type") || ""
