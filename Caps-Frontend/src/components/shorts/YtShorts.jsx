@@ -36,15 +36,22 @@ export default function YtShorts() {
     }
   }, [videoData])
 
-  // Initialize Turnstile
+  // Initialize Turnstile (prevent duplicate rendering)
   useEffect(() => {
     if (typeof window !== "undefined" && window.turnstile) {
-      window.turnstile.render("#turnstile-container", {
-        sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAB-X1xMCZq4zqXFr",
-        theme: "light",
-        callback: onTurnstileSuccess,
-        "error-callback": onTurnstileError,
-      })
+      const container = document.getElementById("turnstile-container")
+      if (container) {
+        // Remove any existing children to prevent duplicate widgets
+        while (container.firstChild) {
+          container.removeChild(container.firstChild)
+        }
+        window.turnstile.render("#turnstile-container", {
+          sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAB-X1xMCZq4zqXFr",
+          theme: "light",
+          callback: onTurnstileSuccess,
+          "error-callback": onTurnstileError,
+        })
+      }
     }
   }, [])
 
@@ -135,7 +142,7 @@ export default function YtShorts() {
 
     try {
       const downloadResponse = await fetch(
-        `https://capsaiop.shop/download?url=${encodeURIComponent(url)}&quality=${selectedQuality}&turnstile_token=${encodeURIComponent(turnstileToken)}`
+        `http://98.92.27.78:8000/download?url=${encodeURIComponent(url)}&quality=${selectedQuality}&turnstile_token=${encodeURIComponent(turnstileToken)}`
       )
 
       const contentType = downloadResponse.headers.get("content-type") || ""
