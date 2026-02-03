@@ -46,6 +46,7 @@ export default function Navbar() {
   const help = pathname.includes("/help");
   const blog = pathname.includes("/blog");
   const smartclipsedit = pathname.includes("/smart-clips-edit-video");
+  const autosubtitlegenerator = pathname.includes("/auto-subtitle-generator");
 
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
@@ -374,7 +375,7 @@ export default function Navbar() {
             projects |
             uploadvideo |
             smartclips |
-            blog
+            blog | autosubtitlegenerator
               ? "bg-white dark:bg-black border-b border-gray-300"
               : "bg-gradient-to-b from-black to-transparent"
           }`}
