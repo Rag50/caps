@@ -70,7 +70,7 @@ export default async function LanguageFeature() {
           <div className="flex-1 w-full flex justify-center md:justify-end">
             <div className="relative w-full max-w-[500px] aspect-square">
               <Image
-                src="/seo-image.avif"
+                src="/seo-image1.avif"
                 alt="AI Subtitle Generator Preview"
                 fill
                 className="object-contain"
