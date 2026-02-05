@@ -18,12 +18,62 @@ const FAQSection2 = dynamic(() => import("@/components/home/FAQSection2"), {
 export const metadata = {
   title: "Auto Subtitle Generator | Indian Language Video Subtitles",
   description:
-    "Generate automatic subtitles for your videos in multiple Indian languages. Fast, accurate and AI-powered subtitle generation tool.",
+    "Generate automatic subtitles for videos in Indian languages. Fast, accurate AI caption tool for YouTube, Instagram Reels & Shorts.",
+  keywords: [
+    "auto subtitle generator",
+    "AI subtitles",
+    "video caption generator",
+    "Indian language subtitles",
+    "Hindi subtitles generator",
+    "Tamil subtitles",
+    "Telugu captions",
+    "Hinglish subtitles",
+    "add subtitles to video",
+    "YouTube subtitle generator",
+    "Instagram Reels captions",
+    "automatic video transcription",
+    "CapsAI",
+    "online subtitle editor"
+  ],
+  authors: [{ name: "CapsAI" }],
+  metadataBase: new URL("https://www.capsai.com"),
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "Auto Subtitle Generator | Indian Language Video Subtitles",
     description:
-      "Generate automatic subtitles for your videos in multiple Indian languages",
+      "Generate automatic subtitles for videos in Indian languages. Fast, accurate AI caption tool for YouTube, Instagram Reels & Shorts.",
     type: "website",
+    url: "/",
+    siteName: "CapsAI",
+    locale: "en_US",
+    images: [
+      {
+        url: "/seo-image1.avif",
+        width: 1200,
+        height: 630,
+        alt: "CapsAI Auto Subtitle Generator",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Auto Subtitle Generator | Indian Language Video Subtitles",
+    description:
+      "Generate automatic subtitles for videos in Indian languages. Fast, accurate AI caption tool.",
+    images: ["/seo-image1.avif"],
   },
 };
 
