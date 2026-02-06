@@ -237,7 +237,7 @@ export default function Login({ type, api, onLoginSuccess, className, isPopup })
       )}
       <div className={`flex justify-center items-center p-[18px] md:p-0 ${className || "mt-40"}`}>
         <div
-          className={`p-4 sm:p-6 border-2 border-tertiary bg-white rounded-[14px] w-full max-w-[370px] sm:shadow-lg sm:max-w-[453px] ${isPopup ? 'fixed bottom-9' : ''}`}
+          className={`p-4 sm:p-6 border-2 border-tertiary bg-white rounded-[14px] w-full max-w-[370px] sm:shadow-lg sm:max-w-[453px] ${isPopup ? 'fixed top-[40%] md:top-[20%]' : ''}`}
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           {" "}
