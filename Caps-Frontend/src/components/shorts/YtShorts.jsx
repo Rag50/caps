@@ -28,6 +28,8 @@ export default function YtShorts() {
   const [turnstileToken, setTurnstileToken] = useState(null)
   const [turnstileIssuedAt, setTurnstileIssuedAt] = useState(null)
   const turnstileRef = useRef(null)
+  const turnstileWidgetIdRef = useRef(null)
+  const downloadFrameRef = useRef(null)
 
   // Cleanup blob URLs
   useEffect(() => {
@@ -36,23 +38,61 @@ export default function YtShorts() {
     }
   }, [videoData])
 
-  // Initialize Turnstile (prevent duplicate rendering)
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.turnstile) {
-      const container = document.getElementById("turnstile-container")
-      if (container) {
-        // Remove any existing children to prevent duplicate widgets
-        while (container.firstChild) {
-          container.removeChild(container.firstChild)
-        }
-        window.turnstile.render("#turnstile-container", {
-          sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAB-X1xMCZq4zqXFr",
-          theme: "light",
-          callback: onTurnstileSuccess,
-          "error-callback": onTurnstileError,
-        })
-      }
+  const renderTurnstile = () => {
+    if (typeof window === "undefined" || !window.turnstile) return
+    const container = document.getElementById("turnstile-container")
+    if (!container) return
+
+    while (container.firstChild) container.removeChild(container.firstChild)
+
+    try {
+      const widgetId = window.turnstile.render(container, {
+        sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAB-X1xMCZq4zqXFr",
+        theme: "light",
+        callback: onTurnstileSuccess,
+        "error-callback": onTurnstileError,
+      })
+      turnstileWidgetIdRef.current = widgetId
+    } catch (e) {
+      console.error("Turnstile render failed", e)
     }
+  }
+
+  const refreshTurnstile = () => {
+    setTurnstileToken(null)
+    setTurnstileIssuedAt(null)
+    if (typeof window === "undefined" || !window.turnstile) return
+
+    try {
+      if (turnstileWidgetIdRef.current !== null && turnstileWidgetIdRef.current !== undefined) {
+        window.turnstile.reset(turnstileWidgetIdRef.current)
+        return
+      }
+    } catch (e) {
+      console.error("Turnstile reset failed", e)
+    }
+
+    renderTurnstile()
+  }
+
+  // Initialize Turnstile (script may load after mount)
+  useEffect(() => {
+    let cancelled = false
+
+    const tryInit = () => {
+      if (cancelled) return
+      if (typeof window !== "undefined" && window.turnstile) {
+        renderTurnstile()
+        return
+      }
+      setTimeout(tryInit, 250)
+    }
+
+    tryInit()
+    return () => {
+      cancelled = true
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const onTurnstileSuccess = (token) => {
@@ -109,6 +149,30 @@ export default function YtShorts() {
     return pattern.test(value)
   }
 
+  const API_BASE = process.env.NEXT_PUBLIC_SHORTS_API_BASE || "https://capsaiop.shop"
+
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+  const pollJobUntilReady = async (jobId, { timeoutMs = 120000, intervalMs = 800 } = {}) => {
+    const startedAt = Date.now()
+    // eslint-disable-next-line no-constant-condition
+    while (true) {
+      if (Date.now() - startedAt > timeoutMs) {
+        return { state: "error", error_code: "TIMEOUT", message: "Timed out preparing the download" }
+      }
+
+      const res = await fetch(`${API_BASE}/download/status/${jobId}`, { cache: "no-store" })
+      const data = await res.json().catch(() => null)
+      const job = data?.job
+      const state = job?.state
+
+      if (state === "ready") return { state: "ready" }
+      if (state === "error") return { state: "error", error_code: job?.error_code, message: job?.message }
+
+      await sleep(intervalMs)
+    }
+  }
+
   // 🔥 UPDATED DOWNLOAD LOGIC WITH AUTO TURNSTILE REFRESHING
   const handleDownload = async () => {
     setError("")
@@ -120,9 +184,7 @@ export default function YtShorts() {
 
     if (turnstileIssuedAt && Date.now() - turnstileIssuedAt > TURNSTILE_TTL) {
       setError("Verification expired. Please verify again.")
-      if (window.turnstile) window.turnstile.reset()
-      setTurnstileToken(null)
-      setTurnstileIssuedAt(null)
+      refreshTurnstile()
       setIsFetching(false)
       return
     }
@@ -141,58 +203,60 @@ export default function YtShorts() {
     }
 
     try {
-      const downloadResponse = await fetch(
-        `https://capsaiop.shop/download?url=${encodeURIComponent(url)}&quality=${selectedQuality}&turnstile_token=${encodeURIComponent(turnstileToken)}`
-      )
+      // 1) Tell backend to start preparing the file (this is the slow part)
+      const startRes = await fetch(`${API_BASE}/download/start`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          url,
+          quality: selectedQuality,
+          turnstile_token: turnstileToken,
+        }),
+      })
 
-      const contentType = downloadResponse.headers.get("content-type") || ""
-
-      // 🟢 Server returned JSON (error)
-      if (contentType.includes("application/json")) {
-        const err = await downloadResponse.json()
-
-        switch (err.error_code) {
-          case "TURNSTILE_FAILED":
-            setError("Verification expired. Please complete captcha again.")
-            if (window.turnstile) window.turnstile.reset()
-            setTurnstileToken(null)
-            setTurnstileIssuedAt(null)
-            break
-
-          case "DOWNLOAD_FAILED":
-            setError("We couldn't download this video. Try a different link.")
-            break
-
-          case "FINAL_FAILURE":
-            setError("Failed after multiple attempts. Try again.")
-            break
-
-          default:
-            setError(err.message || "Unexpected server error.")
-        }
-
-        throw new Error("Backend error")
+      const startData = await startRes.json().catch(() => null)
+      if (!startRes.ok || !startData) {
+        setError("Failed to start download. Please try again.")
+        refreshTurnstile()
+        return
       }
 
-      // 🟢 Handle MP4 video blob
-      if (!downloadResponse.ok) {
-        throw new Error("Server returned non-OK response")
+      if (startData.status === "error") {
+        setError(startData.message || "Verification failed")
+        refreshTurnstile()
+        return
       }
 
-      const videoBlob = await downloadResponse.blob()
-
-      if (videoBlob.size < 1000) {
-        setError("Downloaded file is empty or invalid.")
-        throw new Error("Invalid blob")
+      const jobId = startData.job_id
+      if (!jobId) {
+        setError("Failed to start download (missing job id)")
+        refreshTurnstile()
+        return
       }
 
-      // Direct download
-      const localUrl = URL.createObjectURL(videoBlob)
-      const a = document.createElement("a")
-      a.href = localUrl
-      a.download = "youtube-shorts.mp4"
-      a.click()
-      URL.revokeObjectURL(localUrl)
+      // 2) Poll until backend has the file ready
+      const result = await pollJobUntilReady(jobId)
+      if (result.state !== "ready") {
+        setError(result.message || "Failed to prepare download")
+        refreshTurnstile()
+        return
+      }
+
+      // 3) Trigger browser-native download without leaving the page
+      const fileUrl = `${API_BASE}/download/file/${jobId}`
+      if (downloadFrameRef.current) {
+        downloadFrameRef.current.src = fileUrl
+      } else {
+        const a = document.createElement("a")
+        a.href = fileUrl
+        a.rel = "noreferrer"
+        a.click()
+      }
+
+      // Download has started (browser takes over)
+      setIsFetching(false)
 
       // Show promo
       setShowPromo(true)
@@ -200,20 +264,15 @@ export default function YtShorts() {
         promoRef.current?.scrollIntoView({ behavior: "smooth" })
       }, 200)
 
-      // Reset captcha after success
-      if (window.turnstile) window.turnstile.reset()
-      setTurnstileToken(null)
-      setTurnstileIssuedAt(null)
+      // Reset verification for the next download cycle
+      refreshTurnstile()
       setUrl("")
 
     } catch (err) {
       console.error("Download error:", err)
 
-      if (window.turnstile) window.turnstile.reset()
-      setTurnstileToken(null)
-      setTurnstileIssuedAt(null)
-
       if (!error) setError("Something went wrong. Please try again.")
+      refreshTurnstile()
     } finally {
       setIsFetching(false)
     }
@@ -232,9 +291,7 @@ export default function YtShorts() {
     setShowQualityDropdown(false)
     setShowMobileQualityDropdown(false)
 
-    if (window.turnstile) window.turnstile.reset()
-    setTurnstileToken(null)
-    setTurnstileIssuedAt(null)
+    refreshTurnstile()
   }
 
   const handleDownloadVideo = () => {
@@ -334,6 +391,13 @@ export default function YtShorts() {
                   <div className="flex justify-center my-4" ref={turnstileRef}>
                     <div id="turnstile-container"></div>
                   </div>
+
+                  {/* Hidden iframe to trigger browser-native downloads without navigation */}
+                  <iframe
+                    ref={downloadFrameRef}
+                    title="download"
+                    style={{ display: "none" }}
+                  />
                 </>
               ) : (
                 <>
