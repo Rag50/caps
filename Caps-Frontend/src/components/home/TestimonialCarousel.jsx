@@ -48,7 +48,7 @@ const testimonials = [
 export default function TestimonialCarousel() {
 
   return (
-    <div className="relative flex flex-col items-center justify-center w-full py-8 pl-4 font-sans bg-gray-50 md:py-9">
+    <div className="relative flex flex-col items-center justify-center w-full py-8 pl-4 font-sans bg-white md:py-9">
       <div className="relative w-[95%] max-w-[1400px] mx-auto">
         <div className="relative overflow-hidden">
           <div
@@ -57,7 +57,7 @@ export default function TestimonialCarousel() {
             {testimonials.map((item, index) => (
               <div
                 key={`${item.id}-${index}`}
-                className="flex-shrink-0 w-[85vw] md:w-[320px] bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 flex flex-col justify-between relative select-none"
+                className="flex-shrink-0 w-[85vw] md:w-[320px] bg-gray-100 rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 flex flex-col justify-between relative"
               >
                 {/* Content Section */}
                 <div>

@@ -36,9 +36,9 @@ export const metadata = {
     "online subtitle editor"
   ],
   authors: [{ name: "CapsAI" }],
-  metadataBase: new URL("https://www.capsai.com"),
+  metadataBase: new URL("https://capsai.co"),
   alternates: {
-    canonical: "/",
+    canonical: "https://capsai.co/auto-subtitle-generator",
   },
   robots: {
     index: true,

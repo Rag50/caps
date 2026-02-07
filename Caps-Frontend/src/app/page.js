@@ -21,7 +21,39 @@ import HomePageClient from './HomePageClient';
 export const metadata = {
   title: "Capsai – AI Subtitle Generator",
   description: "Generate accurate AI-powered subtitles in 30+ languages. Export SRT/VTT, add auto-captions to Instagram Reels & YouTube. Watermark-free on paid plans.",
-  keywords: ["AI subtitle generator", "download SRT", "multilingual captions", "no watermark subtitles", "Instagram Reels captions", "auto captions YouTube"],
+  keywords: [
+    "auto subtitle generator",
+    "AI subtitle generator",
+    "video caption tool",
+    "multilingual subtitles",
+    "Hindi subtitles",
+    "Hinglish captions",
+    "SEO-friendly captions",
+    "SRT VTT export",
+    "burned-in captions",
+    "subtitle animations",
+    "brand kit captions",
+    "subtitle translation",
+    "speech recognition subtitles",
+    "batch subtitles",
+    "mobile captions editor",
+    "content repurposing",
+    "educational subtitles",
+    "enterprise transcripts",
+    "YouTube subtitles",
+    "TikTok captions",
+    "Instagram Reels subtitles",
+    "accessibility captions",
+    "engagement subtitles",
+    "podcast transcripts",
+    "translated captions",
+    "dynamic captions tool",
+    "subtitle editor",
+    "free subtitle generator",
+    "99.9% accurate subtitles",
+    "VEED alternative",
+    "Kapwing alternative"
+  ],
   robots: { index: true, follow: true },
   alternates: {
     canonical: "https://capsai.co",
@@ -60,7 +92,7 @@ export const metadata = {
 export default function Home() {
   return (
     <>
-       <div className="dark:bg-black">
+      <div className="dark:bg-black">
 
         {/* 🔥 FIXED LCP HERO WRAPPER */}
         <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 rounded-2xl h-[393px] md:h-[781px] ">
@@ -105,7 +137,7 @@ export default function Home() {
             <Card />
           </div>
 
-          <h2 
+          <h2
             className="text-center text-[44px] md:text-6xl px-2 md:px-0 mt-6 md:mt-[120px] leading-[1.2] md:leading-[1] tracking-[-0.02em] md:tracking-[0]"
             style={{ fontFamily: "Anton, sans-serif" }}
           >
