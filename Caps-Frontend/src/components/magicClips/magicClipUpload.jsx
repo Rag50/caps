@@ -17,6 +17,7 @@ import { SidebarProvider } from "../../context/SidebarContext";
 import axios from "axios";
 import { useAppContext } from "@/context/AppContext";
 import { useRouter } from "next/navigation";
+import { extractThumbnailFromFile } from "../../utils/videoThumbnail";
 
 const MagicClipUpload = ({}) => {
   const router = useRouter();
@@ -182,117 +183,141 @@ const MagicClipUpload = ({}) => {
   const { user } = useAppContext();
 
   const confirmUpload = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    // 1. Validate Input
-    if (!YouTubeLink && !file) {
-      console.log("No YouTube link or local file provided.");
-      setError("Please provide a YouTube link or upload a video.");
-      return;
-    }
+  if (!YouTubeLink && !file) {
+    setError("Please provide a YouTube link or upload a video.");
+    return;
+  }
 
-    setUploading(true);
+  setUploading(true);
 
-    try {
-      let finalVideoUrl = "";
+  try {
+    let finalVideoUrl = "";
+    let idToken = user && user.getIdToken ? await user.getIdToken() : null;
+    const wordCount = 3;
 
-      // 2. Handle Local File Upload
-      if (file && !YouTubeLink) {
-        // a. Prepare FormData for INIT
-        const initFormData = new FormData();
-        initFormData.append("originalFilename", file.name);
-        initFormData.append("language", selectedLanguage || "en");
+    //
+    // 1. LOCAL FILE → INIT → upload to GCS → get gs:// url
+    //
+    if (file && !YouTubeLink) {
+      const initFormData = new FormData();
+      initFormData.append("originalFilename", file.name);
+      initFormData.append("language", selectedLanguage || "en");
+      initFormData.append("word_count", String(wordCount));
+      initFormData.append("uid", user?.uid || "");
 
-        // Optional: Include user data if available (mirroring UploadSimple)
-        if (userData) {
-          initFormData.append("useerdata", JSON.stringify(userData));
-          initFormData.append("uid", user?.uid || "");
-        }
-
-        // b. Get Firebase Token
-        let idToken = null;
-        if (user && user.getIdToken) {
-          idToken = await user.getIdToken();
-        }
-
-        // c. Call INIT endpoint
-        const initResponse = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init-magiclip`,
-          initFormData,
-          {
-            headers: {
-              "Content-Type": "multipart/form-data",
-              ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
-            },
-          },
-        );
-
-        // d. Extract upload URL and rawVideoUrl (gsUrl) from response
-        const initPayload = initResponse?.data?.data ?? initResponse?.data;
-        const uploadUrl = initPayload?.uploadUrl;
-        const gsUrl = initPayload?.rawVideoUrl;
-        const projectId = initPayload?.projectId;
-
-        if (!uploadUrl) {
-          throw new Error("Upload URL not received from server");
-        }
-
-        if (!gsUrl) {
-          throw new Error("Raw video URL not received from server");
-        }
-
-        await axios.put(uploadUrl, file, {
-          headers: {
-            "Content-Type": "video/*",
-          },
-        });
-
-        // f. Send gsUrl to Magic Clips API
-        const SendingGsUrl = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/generate-viral-clips`,
-          {
-            videoUrl: gsUrl,
-            projectId: projectId,
-          },
-          {
-            headers: {
-              "Content-Type": "application/json",
-              ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
-            },
-          },
-        );
-
-        finalVideoUrl = gsUrl;
-      } else if (YouTubeLink) {
-        let idToken = null;
-        if (user && user.getIdToken) {
-          idToken = await user.getIdToken();
-        }
-
-        const youtubeResponse = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/generate-viral-clips`,
-          {
-            videoUrl: YouTubeLink,
-          },
-          {
-            headers: {
-              "Content-Type": "application/json",
-              ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
-            },
-          },
-        );
-
-        finalVideoUrl = YouTubeLink;
+      // thumbnail (best-effort)
+      try {
+        const thumbnailData = await extractThumbnailFromFile(file, 1);
+        initFormData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
+      } catch (thumbnailError) {
+        console.error("[MagicClipUpload] Failed to extract thumbnail:", thumbnailError);
       }
 
-      // 5. Success - Show MagicClips UI
-      router.push("/workspace/projects");
-    } catch (err) {
-      console.error("Error in upload/processing:", err);
-      // setUploadError(err.message); // If you have error state
-      setUploading(false);
+      const initResponse = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init-magiclip`,
+        initFormData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+          },
+        }
+      );
+
+      const payload = initResponse?.data?.data ?? initResponse?.data;
+      const uploadUrl = payload.uploadUrl;
+      const gsUrl = payload.rawVideoUrl;     // <—— FINAL gs:// URL
+      const projectId = payload.projectId;   // <—— Use this
+
+      // Upload the file
+      await axios.put(uploadUrl, file, {
+        headers: { "Content-Type": "video/*" },
+      });
+
+      finalVideoUrl = gsUrl;
+
+      //
+      // 2. Trigger worker
+      //
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/process-viral-clips-worker`,
+        {
+          project_id: projectId,
+          uid: user?.uid,
+          video_url: finalVideoUrl,
+        }
+      );
+
     }
-  };
+    //
+    // 2. YOUTUBE URL ONLY
+    //
+    else if (YouTubeLink) {
+      const initFormData = new FormData();
+      initFormData.append("videourl", YouTubeLink);
+      initFormData.append("language", selectedLanguage || "en");
+      initFormData.append("word_count", String(wordCount));
+      initFormData.append("uid", user?.uid || "");
+
+      // For YouTube URLs, still provide a stable filename for backend bookkeeping
+      const videoId = getYouTubeID(YouTubeLink);
+      initFormData.append(
+        "originalFilename",
+        videoId ? `youtube_${videoId}.mp4` : "youtube_video.mp4"
+      );
+
+      // thumbnail from YouTube preview URL (best-effort)
+      try {
+        if (thumbnailUrl) {
+          const thumbResp = await fetch(thumbnailUrl);
+          if (thumbResp.ok) {
+            const thumbBlob = await thumbResp.blob();
+            initFormData.append("thumbnail", thumbBlob, "thumbnail.jpg");
+          }
+        }
+      } catch (thumbnailError) {
+        console.error("[MagicClipUpload] Failed to fetch YouTube thumbnail:", thumbnailError);
+      }
+
+      const initResponse = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init-magiclip`,
+        initFormData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+          },
+        }
+      );
+
+      const payload = initResponse?.data?.data ?? initResponse?.data;
+      const projectId = payload.projectId;
+      finalVideoUrl = YouTubeLink;
+
+      // Trigger worker
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/process-viral-clips-worker`,
+        {
+          project_id: projectId,
+          uid: user?.uid,
+          video_url: finalVideoUrl,
+        }
+      );
+    }
+
+    setUploading(false);
+    router.push("/workspace/projects");
+
+  } catch (err) {
+    console.error("Upload/Processing Error:", err);
+    setError("Failed to process video. Please try again.");
+    showToastError("Failed to process video. Please try again.");
+    setUploading(false);
+  }
+};
+
 
   if (showMagicClips) {
     return (
