@@ -36,6 +36,7 @@ const MagicClipUpload = ({}) => {
   const [YouTubeLink, setYouTubeLink] = useState("");
   const [thumbnailUrl, setThumbnailUrl] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [isFetching, setIsFetching] = useState(false);
   const [error, setError] = useState("");
   const [showMagicClips, setShowMagicClips] = useState(false);
@@ -234,21 +235,41 @@ const MagicClipUpload = ({}) => {
       // Upload the file
       await axios.put(uploadUrl, file, {
         headers: { "Content-Type": "video/*" },
+        onUploadProgress: (progressEvent) => {
+          const percentCompleted = Math.round(
+            (progressEvent.loaded * 100) / progressEvent.total
+          );
+          setUploadProgress(percentCompleted);
+        },
       });
+
+      // Ensure progress shows 100%
+      setUploadProgress(100);
 
       finalVideoUrl = gsUrl;
 
       //
-      // 2. Trigger worker
+      // 2. Trigger worker (fire and forget - don't wait for response)
       //
-      await axios.post(
+      axios.post(
         `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/process-viral-clips-worker`,
         {
           project_id: projectId,
           uid: user?.uid,
           video_url: finalVideoUrl,
         }
-      );
+      ).catch((err) => {
+        console.error("Worker trigger error:", err);
+      });
+
+      // Navigate to workspace immediately without waiting
+      router.push("/workspace/projects");
+      
+      // Reset state after navigation starts
+      setTimeout(() => {
+        setUploading(false);
+        setUploadProgress(0);
+      }, 100);
 
     }
     //
@@ -296,19 +317,22 @@ const MagicClipUpload = ({}) => {
       const projectId = payload.projectId;
       finalVideoUrl = YouTubeLink;
 
-      // Trigger worker
-      await axios.post(
+      // Trigger worker (fire and forget - don't wait for response)
+      axios.post(
         `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/process-viral-clips-worker`,
         {
           project_id: projectId,
           uid: user?.uid,
           video_url: finalVideoUrl,
         }
-      );
-    }
+      ).catch((err) => {
+        console.error("Worker trigger error:", err);
+      });
 
-    setUploading(false);
-    router.push("/workspace/projects");
+      // Navigate to workspace immediately for YouTube videos
+      setUploading(false);
+      router.push("/workspace/projects");
+    }
 
   } catch (err) {
     console.error("Upload/Processing Error:", err);
@@ -335,6 +359,29 @@ const MagicClipUpload = ({}) => {
 
   return (
     <div className="flex flex-col items-center pt-6 dark:bg-black">
+      {/* Upload Progress Overlay */}
+      {uploading && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white dark:bg-black">
+          <div className="flex flex-col items-center gap-4 p-8">
+            <div className="w-16 h-16 border-4 border-gray-200 border-t-black dark:border-gray-700 dark:border-t-white rounded-full animate-spin"></div>
+            <div className="flex flex-col items-center gap-2">
+              <p className="text-lg font-semibold text-black dark:text-white">
+                Uploading video...
+              </p>
+              <div className="w-64 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-black dark:bg-white transition-all duration-300"
+                  style={{ width: `${uploadProgress}%` }}
+                />
+              </div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {uploadProgress}% complete
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+      
       {showMagicClips ? (
         <MagicClips />
       ) : (

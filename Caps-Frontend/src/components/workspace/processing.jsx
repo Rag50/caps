@@ -55,7 +55,7 @@ const Processing = ({
   }, [isLoading, duration]); // Add duration to dependencies
 
   return (
-    <div className="relative w-[140px] h-[44px] bg-white rounded-lg overflow-hidden shadow-sm select-none -translate-y-10">
+    <div className="relative w-[140px] h-[44px] bg-white rounded-lg overflow-hidden shadow-sm select-none">
       <div 
         className="absolute top-0 left-0 h-full bg-[#007BFF] opacity-[0.15] transition-all duration-300 ease-out"
         style={{ width: `${Math.min(Math.max(progress, 0), 100)}%` }}

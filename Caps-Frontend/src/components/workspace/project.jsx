@@ -19,6 +19,7 @@ import {
   collection,
   query,
   where,
+  onSnapshot,
 } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
@@ -401,104 +402,83 @@ const Project = ({ }) => {
 
     return () => clearTimeout(timer);
   }, [user]);
-  // Polling for processing videos
+  // Subscribe to processing videos for real-time updates
   useEffect(() => {
-    // Check if there are any processing videos
-    const hasProcessingVideos = videos.some(
-      (video) => video.status === "processing" || video.status === "uploading"
-    );
+    // Define processing statuses for both subtitle and magiclips
+    const processingStatuses = [
+      "processing", 
+      "uploading",
+      // Magiclips statuses
+      "downloading",
+      "extracting_audio",
+      "uploading_audio",
+      "transcribing",
+      "finding_clips"
+    ];
+    
+    // Get videos that are currently processing
+    const processingVideos = videos.filter((video) => {
+      // Check if status is in processing statuses or starts with "processing_clip_"
+      return processingStatuses.includes(video.status) || 
+             (video.status && video.status.startsWith("processing_clip_"));
+    });
 
-    if (!hasProcessingVideos) {
-      return; // No need to poll if no videos are processing
+    if (processingVideos.length === 0) {
+      return; // No processing videos to subscribe to
     }
 
-    // Poll every 5 seconds
-    const pollInterval = setInterval(async () => {
-      try {
-        const token = await getAuthToken();
+    // Set up Firestore listeners for each processing video
+    const unsubscribers = processingVideos.map((video) => {
+      const projectRef = doc(db, "projects", video.id);
+      
+      return onSnapshot(projectRef, (snapshot) => {
+        if (snapshot.exists()) {
+          const updatedProject = snapshot.data();
+          
+          // Update the video in the state
+          setVideos((prevVideos) => {
+            const updatedVideos = prevVideos.map((v) => {
+              if (v.id === video.id) {
+                return {
+                  ...v,
+                  status: updatedProject.status,
+                  outputVideoUrl: updatedProject.outputVideoUrl,
+                  thumbnailUrl: updatedProject.thumbnailUrl,
+                  clips: updatedProject.clips || v.clips,
+                };
+              }
+              return v;
+            });
 
-        if (!token) return;
-
-        const response = await fetch(`${API_BASE_URL}/api/projects?limit=50`, {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            accept: "application/json",
-          },
-        });
-
-        if (!response.ok) return;
-
-        const data = await response.json();
-
-        if (data.success && data.projects) {
-          const videosList = data.projects.map((project) => ({
-            id: project.id,
-            videoUrl: project.rawVideoUrl,
-            name: project.title || project.originalFilename || "Untitled",
-            createdAt: {
-              seconds: Math.floor(new Date(project.createdAt).getTime() / 1000),
-              nanoseconds: 0,
-            },
-            duration: project.duration,
-            status: project.status,
-            width: project.width,
-            height: project.height,
-            fps: project.fps,
-            outputVideoUrl: project.outputVideoUrl,
-            thumbnailUrl: project.thumbnailUrl,
-            type: project.type,
-          }));
-
-          const sortedVideosList = videosList.sort(
-            (a, b) => b.createdAt.seconds - a.createdAt.seconds,
-          );
-
-          // Filter based on user type (same logic as initial fetch)
-          const now = Date.now() / 1000;
-          const isPremium =
-            userData?.usertype === "premium" || userData?.usertype === "paid";
-          const hourLimit = isPremium ? 48 : 24;
-          const timeLimit = hourLimit * 60 * 60;
-
-          const filteredVideos = sortedVideosList.filter((video) => {
-            const createdAtSeconds = video.createdAt.seconds;
-            const timeDiff = now - createdAtSeconds;
-            return timeDiff <= timeLimit;
-          });
-
-          setVideos(filteredVideos);
-
-          // Check if renderingProjectId exists and if that project just became "rendered"
-          if (renderingProjectId) {
-            const renderingProject = filteredVideos.find(
-              (v) => v.id === renderingProjectId,
-            );
-            const prevRenderingProject = prevVideosRef.current.find(
-              (v) => v.id === renderingProjectId,
-            );
-
-            // If project status changed from "processing" to "rendered"
-            if (
-              renderingProject &&
-              renderingProject.status === "rendered" &&
-              prevRenderingProject?.status === "processing"
-            ) {
-              // The status change will trigger auto-download in ProjectContainer
-              console.log("Project rendered, auto-download will trigger");
+            // Check if renderingProjectId exists and if that project just became "rendered"
+            if (renderingProjectId === video.id) {
+              const prevVideo = prevVideosRef.current.find((v) => v.id === video.id);
+              
+              // If project status changed from "processing" to "rendered"
+              if (
+                updatedProject.status === "rendered" &&
+                prevVideo?.status === "processing"
+              ) {
+                console.log("Project rendered, auto-download will trigger");
+              }
             }
-          }
 
-          // Update ref for next comparison
-          prevVideosRef.current = filteredVideos;
+            // Update ref for next comparison
+            prevVideosRef.current = updatedVideos;
+            
+            return updatedVideos;
+          });
         }
-      } catch (error) {
-        console.error("Error polling videos: ", error);
-      }
-    }, 15000); // Poll every 10 seconds
+      }, (error) => {
+        console.error(`Error listening to project ${video.id}:`, error);
+      });
+    });
 
-    return () => clearInterval(pollInterval);
-  }, [videos, user, userData]);
+    // Cleanup all listeners when effect re-runs or component unmounts
+    return () => {
+      unsubscribers.forEach((unsubscribe) => unsubscribe());
+    };
+  }, [videos.map(v => `${v.id}-${v.status}`).join(','), user, userData, renderingProjectId]);
 
   // Add useRef for popup container
   const popupRef = useRef(null);
