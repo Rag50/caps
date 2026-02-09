@@ -261,7 +261,8 @@ export default function YtShorts() {
       // Show promo
       setShowPromo(true)
       setTimeout(() => {
-        promoRef.current?.scrollIntoView({ behavior: "smooth" })
+        promoRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
+        setTimeout(() => window.scrollBy({ top: 400, behavior: "smooth" }), 300)
       }, 200)
 
       // Reset verification for the next download cycle
@@ -307,7 +308,8 @@ export default function YtShorts() {
 
     setShowPromo(true)
     setTimeout(() => {
-      promoRef.current?.scrollIntoView({ behavior: "smooth" })
+      promoRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
+      setTimeout(() => window.scrollBy({ top: 100, behavior: "smooth" }), 300)
     }, 200)
   }
 
@@ -316,6 +318,14 @@ export default function YtShorts() {
     setVideoData(null)
     setError("")
     setShowPromo(false)
+  }
+
+  const testScroll = () => {
+    setShowPromo(true)
+    setTimeout(() => {
+      promoRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
+      setTimeout(() => window.scrollBy({ top: 400, behavior: "smooth" }), 300)
+    }, 200)
   }
 
   return (
@@ -391,6 +401,7 @@ export default function YtShorts() {
                   <div className="flex justify-center my-4" ref={turnstileRef}>
                     <div id="turnstile-container"></div>
                   </div>
+
 
                   {/* Hidden iframe to trigger browser-native downloads without navigation */}
                   <iframe
