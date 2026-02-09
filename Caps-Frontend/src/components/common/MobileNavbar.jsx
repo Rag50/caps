@@ -44,7 +44,7 @@ const MobileNavbar = ({
       href: "/feedback",
     },
   ];
-    const isProjectPage = pathname === "/workspace/projects";
+  const isProjectPage = pathname === "/workspace/projects";
 
   const handleNavigate = (path) => {
     setIsOpen(false);
@@ -55,7 +55,7 @@ const MobileNavbar = ({
     <div
       className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
-                flex flex-col gap-3 h-[100vh] w-[68%] z-[100] bg-white duration-300 p-2 sm:pl-15`}
+                flex flex-col gap-3 h-[100vh] w-[68%] z-[100] bg-white duration-300 p-2 sm:pl-15 overflow-y-auto`}
     >
       <div className="flex items-center justify-between text-black">
         <Link href="/" className="px-5 mt-6">
@@ -159,9 +159,9 @@ const MobileNavbar = ({
               <div
                 className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
                   userData.usertype === "free"
-                    ? "text-[#3FB81B] bg-white"
-                    : "bg-[#FFFFFF] text-[#A043E4] dark:bg-gray-900"
-                }`}
+                  ? "text-[#3FB81B] bg-white"
+                  : "bg-[#FFFFFF] text-[#A043E4] dark:bg-gray-900"
+                  }`}
               >
                 {userData.usertype === "free" ? "Free" : "Premium"}
               </div>
@@ -180,9 +180,9 @@ const MobileNavbar = ({
                 <div
                   className={`h-2 rounded-full ${
                     getDynamicWidth(userData?.videomins) < 30
-                      ? "bg-red-500"
-                      : "bg-[#2E7D32]"
-                  }`}
+                    ? "bg-red-500"
+                    : "bg-[#2E7D32]"
+                    }`}
                   style={{
                     width: `${getDynamicWidth(userData?.videomins)}%`,
                   }}
@@ -216,7 +216,7 @@ const MobileNavbar = ({
           </div>
         </div>
       ) : (
-          <div className="px-8 absolute bottom-[40%]">
+        <div className="px-8 mt-auto mb-[130%]">
           <Button
             name={"Get Started"}
             buttonColor={
