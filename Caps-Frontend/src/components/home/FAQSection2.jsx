@@ -111,28 +111,8 @@ export default function FAQSection2() {
         }
     ];
 
-    // AUTOMATICALLY GENERATE SEO SCHEMA (JSON-LD)
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": faqData.map((faq) => ({
-            "@type": "Question",
-            "name": faq.question,
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": faq.answer,
-            },
-        })),
-    };
-
     return (
         <section className="w-full max-w-[1370px] mx-auto px-8 md:px-8 mb-20">
-            {/* Inject SEO Schema directly into the head/body */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-
             {/* Header */}
             <div className="flex items-center gap-2 justify-center mb-10">
                 <span className="text-2xl">📌</span>
