@@ -132,10 +132,10 @@ export default function Footer() {
               <div className="flex flex-row w-full gap-10">
                 <div className="text-[14px] flex flex-col items-end justify-end">
                   <Link
-                    href={"/blog"}
+                    href={"/auto-subtitle-generator-99.9%-accuracy"}
                     className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
-                    Blogs
+                    Auto-Subtitle-Generator
                   </Link>
 
                   <Link
@@ -159,10 +159,10 @@ export default function Footer() {
                 </div>
                 <div className="text-[14px] flex flex-col items-end">
                   <Link
-                    href={"/"}
+                    href={"/blog"}
                     className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
-                    About Us
+                    Blogs
                   </Link>
                   <Link
                     href={"/"}
