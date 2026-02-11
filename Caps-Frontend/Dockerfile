@@ -1,19 +1,20 @@
-# syntax=docker/dockerfile:1.5
-
 FROM node:20-slim AS base
 
-# Dependencies
+# ------------------------------
+# 1. Dependencies Stage
+# ------------------------------
 FROM base AS deps
 WORKDIR /app
 
-# Install PNPM once
 RUN npm install -g pnpm
 
-# Cache node_modules
+# Install dependencies (cached)
 COPY package.json pnpm-lock.yaml* ./
-RUN --mount=type=cache,target=/root/.pnpm-store pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile
 
-# Builder
+# ------------------------------
+# 2. Build Stage
+# ------------------------------
 FROM base AS builder
 WORKDIR /app
 
@@ -24,22 +25,20 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN pnpm build
 
-# Runner
+# ------------------------------
+# 3. Runtime Stage
+# ------------------------------
 FROM node:20-slim AS runner
 WORKDIR /app
+
 ENV NODE_ENV=production
 
-# User
-RUN addgroup --system --gid 1001 nodejs \
- && adduser --system --uid 1001 nextjs
+RUN addgroup --system nodejs && adduser --system nextjs
 
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
 USER nextjs
-
 EXPOSE 3000
-ENV PORT=3000
-
 CMD ["node", "server.js"]
