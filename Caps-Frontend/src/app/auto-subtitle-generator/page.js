@@ -16,7 +16,7 @@ const FAQSection2 = dynamic(() => import("@/components/home/FAQSection2"), {
 });
 
 export const metadata = {
-  title: "Auto Subtitle Generator | Indian Language Video Subtitles",
+  title: "Auto Subtitle Generator Online | 99.9% Accurate",
   description:
     "Generate automatic subtitles for videos in Indian languages. Fast, accurate AI caption tool for YouTube, Instagram Reels & Shorts.",
   keywords: [
