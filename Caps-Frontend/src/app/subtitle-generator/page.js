@@ -13,7 +13,7 @@ const Footer = dynamic(() => import("@/components/home/Footer"), {
 });
 
 export const metadata = {
-    title: "Auto Subtitle Generator-99.9% Accuracy",
+    title: "Auto Subtitle Generator | 99.9% Accuracy",
     description:
         "Auto Subtitle Generator - 99.9% accurate AI captions. Generate subtitles in English, Hindi & Hinglish. Export SRT/VTT/TXT or burn captions.",
     keywords: [
