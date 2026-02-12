@@ -364,14 +364,26 @@ export default function VideoSubtitleGeneratorPage() {
                     Create subtitles in seconds using AI, brand-kit styling, and support for more than 30+ languages. Start free and reach wider audiences.
                 </p>
 
-                <div className="w-full max-w-4xl relative aspect-video overflow-hidden">
-                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <div className="w-full h-[40vh] sm:h-full max-w-4xl relative aspect-video overflow-hidden hidden sm:block">
+                    <div className="absolute inset-0 flex h-[40vh] sm:h-full flex-col items-center justify-center">
                         <Link href="/upload-video" className="relative w-full h-full">
                             <Image
                                 src="/assets/ai-subtitle-image/hero/autosubtitlegenerator.avif"
                                 alt="Video Subtitle Generator Interface"
                                 fill
                                 className="object-contain"
+                            />
+                        </Link>
+                    </div>
+                </div>
+                <div className="w-full h-[40vh] max-w-6xl relative overflow-hidden mx-auto rounded-2xl sm:hidden block">
+                    <div className="absolute inset-0 flex flex-col h-[40vh] items-center justify-center">
+                        <Link href="/upload-video" className="relative w-full h-full">
+                            <Image
+                                src="/assets/ai-subtitle-image/hero/AutoSubtitleGenerator-m.avif"
+                                alt="Video Subtitle Generator Interface"
+                                fill
+                                className="object-contain hover:scale-105 transition-transform duration-500"
                             />
                         </Link>
                     </div>
@@ -604,14 +616,14 @@ export default function VideoSubtitleGeneratorPage() {
 
                         {/* Right Content - Image */}
                         <div className="w-full md:w-1/2 relative">
-                            <div className="relative w-full aspect-[4/3] md:aspect-square  rounded-3xl overflow-hidden">
+                            <div className="relative w-full h-[40vh] sm:h-full aspect-video md:aspect-square rounded-3xl overflow-hidden">
                                 {/* Placeholder for the image */}
                                 <div className="absolute inset-0 flex items-center justify-center text-gray-400">
                                     <Image
                                         src="/assets/ai-subtitle-image/AIOnlineSubtitleEditor.avif"
                                         alt="Auto Subtitles Generator"
                                         fill
-                                        className=" object-center"
+                                        className=" object-contain"
                                     />
                                 </div>
                             </div>
