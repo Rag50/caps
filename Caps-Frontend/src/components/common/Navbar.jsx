@@ -47,6 +47,9 @@ export default function Navbar() {
   const blog = pathname.includes("/blog");
   const smartclipsedit = pathname.includes("/smart-clips-edit-video");
   const autosubtitlegenerator = pathname.includes("/auto-subtitle-generator");
+  const videosubtitlegenerator = pathname.includes("/video-subtitle-generator");
+  const subtitle = pathname.includes("/subtitle");
+  const subtitlegenerator = pathname.includes("/subtitle-generator");
 
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
@@ -147,7 +150,7 @@ export default function Navbar() {
     <div
       className={`w-full bg-white dark:bg-black ${
         isEditVideoPage | projects | pricing | help ? "sm:hidden" : "block"
-      }`}
+        }`}
     >
       <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px] border border-b border-gray-100">
         <>
@@ -218,7 +221,7 @@ export default function Navbar() {
                       isHomePage
                         ? "text-white bg-black"
                         : "bg-white border-stone-300"
-                    } border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full`}
+                      } border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full`}
                     onClick={() => router.push("/workspace/projects")}
                   >
                     <div className="flex items-center">
@@ -248,7 +251,7 @@ export default function Navbar() {
                               userData.usertype === "free"
                                 ? "text-[#3FB81B] bg-[#E8FFE7]"
                                 : "text-[#FFFFFF] bg-[#D100D5]"
-                            }`}
+                              }`}
                           >
                             {userData.usertype === "free" ? "Free" : "Premium"}
                           </div>
@@ -363,22 +366,21 @@ export default function Navbar() {
           </div>
         </>
         <div
-          className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden  w-full px-5 py-[11px] ${
-            isHomePage |
-            pricing |
-            login |
-            youtubeshortdownloader |
-            youtubethumbnaildownloader |
-            instagramreelsdownloader |
-            feedback |
-            help |
-            projects |
-            uploadvideo |
-            smartclips |
-            blog | autosubtitlegenerator
+          className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden  w-full px-5 py-[11px] ${isHomePage |
+              pricing |
+              login |
+              youtubeshortdownloader |
+              youtubethumbnaildownloader |
+              instagramreelsdownloader |
+              feedback |
+              help |
+              projects |
+              uploadvideo |
+              smartclips |
+              blog | autosubtitlegenerator | videosubtitlegenerator | subtitlegenerator | subtitle
               ? "bg-white dark:bg-black border-b border-gray-300"
               : "bg-gradient-to-b from-black to-transparent"
-          }`}
+            }`}
         >
           {open && (
             <div
