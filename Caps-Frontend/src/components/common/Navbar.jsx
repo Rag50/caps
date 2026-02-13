@@ -50,6 +50,7 @@ export default function Navbar() {
   const videosubtitlegenerator = pathname.includes("/video-subtitle-generator");
   const subtitle = pathname.includes("/subtitle");
   const subtitlegenerator = pathname.includes("/subtitle-generator");
+  const longshortvideo = pathname.includes("/long-video-to-short-video");
 
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
@@ -148,8 +149,7 @@ export default function Navbar() {
   }
   return (
     <div
-      className={`w-full bg-white dark:bg-black ${
-        isEditVideoPage | projects | pricing | help ? "sm:hidden" : "block"
+      className={`w-full bg-white dark:bg-black ${isEditVideoPage | projects | pricing | help ? "sm:hidden" : "block"
         }`}
     >
       <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px] border border-b border-gray-100">
@@ -217,8 +217,7 @@ export default function Navbar() {
               <>
                 <div className="flex gap-5 justify-center items-center">
                   <div
-                    className={`flex items-center gap-2 border p-1 ${
-                      isHomePage
+                    className={`flex items-center gap-2 border p-1 ${isHomePage
                         ? "text-white bg-black"
                         : "bg-white border-stone-300"
                       } border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full`}
@@ -247,8 +246,7 @@ export default function Navbar() {
                       ) : (
                         userData && (
                           <div
-                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
-                              userData.usertype === "free"
+                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
                                 ? "text-[#3FB81B] bg-[#E8FFE7]"
                                 : "text-[#FFFFFF] bg-[#D100D5]"
                               }`}
@@ -367,19 +365,19 @@ export default function Navbar() {
         </>
         <div
           className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden  w-full px-5 py-[11px] ${isHomePage |
-              pricing |
-              login |
-              youtubeshortdownloader |
-              youtubethumbnaildownloader |
-              instagramreelsdownloader |
-              feedback |
-              help |
-              projects |
-              uploadvideo |
-              smartclips |
-              blog | autosubtitlegenerator | videosubtitlegenerator | subtitlegenerator | subtitle
-              ? "bg-white dark:bg-black border-b border-gray-300"
-              : "bg-gradient-to-b from-black to-transparent"
+            pricing |
+            login |
+            youtubeshortdownloader |
+            youtubethumbnaildownloader |
+            instagramreelsdownloader |
+            feedback |
+            help |
+            projects |
+            uploadvideo |
+            smartclips |
+            blog | autosubtitlegenerator | videosubtitlegenerator | subtitlegenerator | subtitle | longshortvideo
+            ? "bg-white dark:bg-black border-b border-gray-300"
+            : "bg-gradient-to-b from-black to-transparent"
             }`}
         >
           {open && (
