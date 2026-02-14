@@ -120,6 +120,12 @@ export default function Footer() {
           >
             AI Clips Cutter
           </Link>
+          <Link
+            href={"/auto-caption-generator"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            AI Caption Generator
+          </Link>
         </div>
 
         <div className="flex justify-center items-center gap-5 mb-5 text-[12px] text-[#B3B3B3] font-light">
@@ -255,6 +261,12 @@ export default function Footer() {
                     className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     AI Long Video to Short Video
+                  </Link>
+                  <Link
+                    href={"/auto-caption-generator"}
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+                  >
+                    AI Caption Generator
                   </Link>
                 </div>
               </div>
