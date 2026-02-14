@@ -11,7 +11,7 @@ const FAQlongshortviral = dynamic(() => import("@/components/home/FAQlongshortvi
 const Footer = dynamic(() => import("@/components/home/Footer"), {
     ssr: false,
 });
-const Testimonaillongshortviral = dynamic(() => import("@/components/home/FAQlongshortviral"), {
+const Testimonaillongshortviral = dynamic(() => import("@/components/home/Testimonial-long-short-viral"), {
     ssr: false,
 });
 
