@@ -53,6 +53,7 @@ export default function Navbar() {
   const longshortvideo = pathname.includes("/long-video-to-short-video");
   const longintoviralshort = pathname.includes("/long-video-into-viral-short");
   const clipscutter = pathname.includes("/clips-cutter");
+  const autocaption = pathname.includes("/auto-caption-generator");
 
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
@@ -154,7 +155,7 @@ export default function Navbar() {
       className={`w-full bg-white dark:bg-black ${isEditVideoPage | projects | pricing | help ? "sm:hidden" : "block"
         }`}
     >
-      <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px] border border-b border-gray-100">
+      <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-4 md:mb-[0px] mb-[60px] border border-b border-gray-100">
         <>
           <Link href="/" className="hidden md:flex cursor-pointer">
             <Image
@@ -384,7 +385,8 @@ export default function Navbar() {
             subtitle |
             longshortvideo | 
             longintoviralshort |
-            clipscutter
+            clipscutter |
+            autocaption
             ? "bg-white dark:bg-black border-b border-gray-300"
             : "bg-gradient-to-b from-black to-transparent"
             }`}
