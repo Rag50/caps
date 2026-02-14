@@ -108,6 +108,18 @@ export default function Footer() {
           >
             AI Long Video to Short Video
           </Link>
+          <Link
+            href={"/long-video-into-viral-short"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            Long Videos into Viral Shorts
+          </Link>
+          <Link
+            href={"/clips-cutter"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            AI Clips Cutter
+          </Link>
         </div>
 
         <div className="flex justify-center items-center gap-5 mb-5 text-[12px] text-[#B3B3B3] font-light">
@@ -164,6 +176,12 @@ export default function Footer() {
               <div className="flex flex-row w-full gap-10 mt-4">
                 <div className="text-[14px] flex flex-col items-end justify-end">
                   <Link
+                    href={"/clips-cutter"}
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+                  >
+                    AI Clips Cutter
+                  </Link>
+                  <Link
                     href={"/video-subtitle-generator"}
                     className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
@@ -192,6 +210,12 @@ export default function Footer() {
                     className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     Subtitles in any language
+                  </Link>
+                  <Link
+                    href={"/long-video-into-viral-short"}
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+                  >
+                    Long Videos into Viral Shorts
                   </Link>
                 </div>
                 <div className="text-[14px] flex flex-col items-end">
