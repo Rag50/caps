@@ -2,7 +2,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 
-const CTAfooter = dynamic(() => import("@/components/home/CTAfooter"), {
+const CTAFooterSmart = dynamic(() => import("@/components/home/CTAFooterSmart"), {
     ssr: false,
 });
 const FAQlongshort = dynamic(() => import("@/components/home/FAQlongshort"), {
@@ -305,30 +305,34 @@ export default function Page() {
 
                 {/* Description Section */}
                 <div className="max-w-3xl mx-auto">
-                    <p className="text-sm md:text-base text-muted-foreground leading-relaxed text-justify md:text-center text-gray-500">
+                    <p className="text-sm md:text-base text-muted-foreground text-justify md:text-center text-gray-500">
                         Transforming long-form content into engaging short clips is now easy with our AI-powered converter. Your long videos become share-ready Shorts for TikTok, Instagram, and YouTube in seconds, without the endless manual editing . Modern viewers love bite-sized videos – 90% of Gen Z and Millennials regularly watch short-form clips on social platforms – so it pays to repurpose your content. Our tool analyzes your footage, detects the best moments, and auto-generates viral-ready short videos, boosting engagement and saving you hours of work. Stop wasting time scrubbing through hours of video. Our AI analyzes the entire timeline to automatically identify highlights and edit clips for you.
                     </p>
                 </div>
 
                 {/* Input/Button Section Placeholder */}
-                <Link href="/workspace" className="w-full max-w-2xl mx-auto mt-8 md:mt-12 hidden sm:block">
-                    <div className="relative w-full overflow-hidden">
-                        <img
-                            src="/assets/long-video-to-short-image/hero/AILongVideotoShortVideoConverter.avif"
-                            alt="Input and Button Placeholder"
-                            className="w-full h-auto"
-                        />
-                    </div>
-                </Link>
-                <Link href="/workspace" className="w-full max-w-2xl mx-auto mt-8 md:mt-12 sm:hidden">
-                    <div className="relative w-full overflow-hidden">
-                        <img
-                            src="/assets/long-video-to-short-image/hero/AILongVideotoShortVideoConverterm.avif"
-                            alt="Input and Button Placeholder"
-                            className="w-full h-[6vh]"
-                        />
-                    </div>
-                </Link>
+                <div className="translate-y-6">
+                    <Link href="/smart-clips" className="w-full max-w-2xl mx-auto hidden sm:block">
+                        <div className="relative w-full overflow-hidden">
+                            <img
+                                src="/assets/long-video-to-short-image/hero/AILongVideotoShortVideoConverter.avif"
+                                alt="Input and Button Placeholder"
+                                className="w-full h-auto"
+                            />
+                        </div>
+                    </Link>
+                </div>
+                <div className="py-4">
+                    <Link href="/smart-clips" className="w-full max-w-2xl mx-auto sm:hidden">
+                        <div className="relative w-full overflow-hidden">
+                            <img
+                                src="/assets/long-video-to-short-image/hero/AILongVideotoShortVideoConverterm.avif"
+                                alt="Input and Button Placeholder"
+                                className="w-full h-[6vh]"
+                            />
+                        </div>
+                    </Link>
+                </div>
             </div>
 
             {/* Why short form matter */}
@@ -580,7 +584,7 @@ export default function Page() {
             {/* Ready to Get Started Section */}
             <div className="w-full px-4 sm:px-6 lg:px-8 py-2 mb-20">
                 <div className="relative mt-20">
-                    <CTAfooter />
+                    <CTAFooterSmart />
                 </div>
             </div>
             {/* Footer */}
