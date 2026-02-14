@@ -51,6 +51,8 @@ export default function Navbar() {
   const subtitle = pathname.includes("/subtitle");
   const subtitlegenerator = pathname.includes("/subtitle-generator");
   const longshortvideo = pathname.includes("/long-video-to-short-video");
+  const longintoviralshort = pathname.includes("/long-video-into-viral-short");
+  const clipscutter = pathname.includes("/clips-cutter");
 
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
@@ -375,7 +377,14 @@ export default function Navbar() {
             projects |
             uploadvideo |
             smartclips |
-            blog | autosubtitlegenerator | videosubtitlegenerator | subtitlegenerator | subtitle | longshortvideo
+            blog |
+            autosubtitlegenerator |
+            videosubtitlegenerator |
+            subtitlegenerator |
+            subtitle |
+            longshortvideo | 
+            longintoviralshort |
+            clipscutter
             ? "bg-white dark:bg-black border-b border-gray-300"
             : "bg-gradient-to-b from-black to-transparent"
             }`}
