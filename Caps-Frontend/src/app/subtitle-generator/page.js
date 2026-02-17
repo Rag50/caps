@@ -13,7 +13,7 @@ const Footer = dynamic(() => import("@/components/home/Footer"), {
 });
 
 export const metadata = {
-    title: "Auto Subtitle Generator 99.9% Accuracy | CapsAI",
+    title: "Auto Subtitle Generator | 99.9% Accuracy",
     description:
         "Auto Subtitle Generator - 99.9% accurate AI captions. Generate subtitles in English, Hindi & Hinglish. Export SRT/VTT/TXT or burn captions.",
     // keywords: [
@@ -38,7 +38,7 @@ export const metadata = {
     authors: [{ name: "CapsAI" }],
     metadataBase: new URL("https://capsai.co"),
     alternates: {
-        canonical: "https://capsai.co/auto-subtitle-generator-99.9%-accuracy",
+        canonical: "https://capsai.co/subtitle-generator",
     },
     robots: {
         index: true,

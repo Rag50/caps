@@ -336,8 +336,9 @@ const MagicClipUpload = ({}) => {
 
   } catch (err) {
     console.error("Upload/Processing Error:", err);
-    setError("Failed to process video. Please try again.");
-    showToastError("Failed to process video. Please try again.");
+    router.push("/login");
+    // setError("Failed to process video. Please try again.");
+    // showToastError("Failed to process video. Please try again.");
     setUploading(false);
   }
 };
@@ -536,7 +537,7 @@ const MagicClipUpload = ({}) => {
                   </div>
                 </div>
 
-                <h1 className="font-bold">Choose Language</h1>
+                {/* <h1 className="font-bold">Choose Language</h1>
 
                 <div
                   className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] dark:text-black p-2 rounded-[10px] w-full cursor-pointer"
@@ -617,7 +618,7 @@ const MagicClipUpload = ({}) => {
                       ))}
                     </div>
                   )}
-                </div>
+                </div> */}
                 <h1 className="font-bold">Max clip length</h1>
                 <div className="w-full flex justify-between p-2 bg-[#F0F0F0] rounded-[10px] z-0">
                   {["Auto", "15s", "30s", "45s", "60s"].map((duration) => (

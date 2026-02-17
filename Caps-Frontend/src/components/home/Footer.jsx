@@ -10,7 +10,7 @@ export default function Footer() {
   return (
     <>
       {/* mobile footer */}
-      <div className="md:hidden flex flex-col justify-center items-center gap-8 bg-[#1D1C20] text-white py-20">
+      <div className="md:hidden flex flex-col justify-center items-center gap-8 bg-[#1D1C20] text-white pt-14 pb-8">
         <div className="flex justify-center">
           <Image width={140} height={140} src={logoDark} alt="Image" />
         </div>
@@ -77,6 +77,56 @@ export default function Footer() {
             Contact Us
           </a>
         </div>
+        <div className="flex items-center flex-col">
+          <Link
+            href={"/video-subtitle-generator"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            AI Video Subtitle-Generator
+          </Link>
+          <Link
+            href={"/subtitle"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            Auto-Subtitle-Generator
+          </Link>
+          <Link
+            href={"/auto-subtitle-generator"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            Subtitles in any language
+          </Link>
+          <Link
+            href={"/subtitle-generator"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            Free Auto Subtitle Generator
+          </Link>
+          <Link
+            href={"/long-video-to-short-video"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            AI Long Video to Short Video
+          </Link>
+          <Link
+            href={"/long-video-into-viral-short"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            Long Videos into Viral Shorts
+          </Link>
+          <Link
+            href={"/clips-cutter"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            AI Clips Cutter
+          </Link>
+          <Link
+            href={"/auto-caption-generator"}
+            className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+          >
+            AI Caption Generator
+          </Link>
+        </div>
 
         <div className="flex justify-center items-center gap-5 mb-5 text-[12px] text-[#B3B3B3] font-light">
           Made with love in 🇮🇳 - ©Copyright 2024 Capsai.co
@@ -129,15 +179,26 @@ export default function Footer() {
                   <FaLinkedin />
                 </IconButton>
               </div>
-              <div className="flex flex-row w-full gap-10">
+              <div className="flex flex-row w-full gap-10 mt-4">
                 <div className="text-[14px] flex flex-col items-end justify-end">
                   <Link
-                    href={"/auto-subtitle-generator-99.9%-accuracy"}
+                    href={"/clips-cutter"}
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+                  >
+                    AI Clips Cutter
+                  </Link>
+                  <Link
+                    href={"/video-subtitle-generator"}
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+                  >
+                    AI Video Subtitle-Generator
+                  </Link>
+                  <Link
+                    href={"/auto-subtitle-generator"}
                     className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     Auto-Subtitle-Generator
                   </Link>
-
                   <Link
                     href={"/instagram-video-downloader"}
                     className="hover:text- duration-300 py-2.5 whitespace-nowrap"
@@ -151,10 +212,16 @@ export default function Footer() {
                     Youtube short downloader
                   </Link>
                   <Link
-                    href={"/auto-subtitle-generator"}
+                    href={"/subtitle"}
                     className="hover:text- duration-300 py-2.5 whitespace-nowrap"
                   >
                     Subtitles in any language
+                  </Link>
+                  <Link
+                    href={"/long-video-into-viral-short"}
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+                  >
+                    Long Videos into Viral Shorts
                   </Link>
                 </div>
                 <div className="text-[14px] flex flex-col items-end">
@@ -183,11 +250,29 @@ export default function Footer() {
                   >
                     Terms & Conditions
                   </Link>
+                  <Link
+                    href={"/subtitle-generator"}
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+                  >
+                    Free Auto Subtitle Generator
+                  </Link>
+                  <Link
+                    href={"/long-video-to-short-video"}
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+                  >
+                    AI Long Video to Short Video
+                  </Link>
+                  <Link
+                    href={"/auto-caption-generator"}
+                    className="hover:text- duration-300 py-2.5 whitespace-nowrap"
+                  >
+                    AI Caption Generator
+                  </Link>
                 </div>
               </div>
             </div>
           </div>{" "}
-          <div className="mb-10">
+          <div>
             {" "}
             <hr class="border-t border-[#545454]  " />
             <div className="flex justify-center items-center gap-5 m-5 text-[12px] text-[#B3B3B3] font-light">
@@ -195,7 +280,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div> 
+      </div>
     </>
   );
 }

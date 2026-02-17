@@ -47,6 +47,13 @@ export default function Navbar() {
   const blog = pathname.includes("/blog");
   const smartclipsedit = pathname.includes("/smart-clips-edit-video");
   const autosubtitlegenerator = pathname.includes("/auto-subtitle-generator");
+  const videosubtitlegenerator = pathname.includes("/video-subtitle-generator");
+  const subtitle = pathname.includes("/subtitle");
+  const subtitlegenerator = pathname.includes("/subtitle-generator");
+  const longshortvideo = pathname.includes("/long-video-to-short-video");
+  const longintoviralshort = pathname.includes("/long-video-into-viral-short");
+  const clipscutter = pathname.includes("/clips-cutter");
+  const autocaption = pathname.includes("/auto-caption-generator");
 
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
@@ -145,11 +152,10 @@ export default function Navbar() {
   }
   return (
     <div
-      className={`w-full bg-white dark:bg-black ${
-        isEditVideoPage | projects | pricing | help ? "sm:hidden" : "block"
-      }`}
+      className={`w-full bg-white dark:bg-black ${isEditVideoPage | projects | pricing | help ? "sm:hidden" : "block"
+        }`}
     >
-      <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-8 md:mb-[0px] mb-[60px] border border-b border-gray-100">
+      <div className="relative  flex justify-between items-center md:py-3 md:px-7 md:pt-4 md:mb-[0px] mb-[60px] border border-b border-gray-100">
         <>
           <Link href="/" className="hidden md:flex cursor-pointer">
             <Image
@@ -214,11 +220,10 @@ export default function Navbar() {
               <>
                 <div className="flex gap-5 justify-center items-center">
                   <div
-                    className={`flex items-center gap-2 border p-1 ${
-                      isHomePage
+                    className={`flex items-center gap-2 border p-1 ${isHomePage
                         ? "text-white bg-black"
                         : "bg-white border-stone-300"
-                    } border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full`}
+                      } border-stone-300 dark:bg-[#29292B] dark:border-[#29292B] p-1 rounded-full`}
                     onClick={() => router.push("/workspace/projects")}
                   >
                     <div className="flex items-center">
@@ -244,11 +249,10 @@ export default function Navbar() {
                       ) : (
                         userData && (
                           <div
-                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${
-                              userData.usertype === "free"
+                            className={`font-semibold px-2 py-1 text-[14px] rounded-full ${userData.usertype === "free"
                                 ? "text-[#3FB81B] bg-[#E8FFE7]"
                                 : "text-[#FFFFFF] bg-[#D100D5]"
-                            }`}
+                              }`}
                           >
                             {userData.usertype === "free" ? "Free" : "Premium"}
                           </div>
@@ -363,8 +367,7 @@ export default function Navbar() {
           </div>
         </>
         <div
-          className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden  w-full px-5 py-[11px] ${
-            isHomePage |
+          className={`fixed top-0 left-0  z-50 flex justify-between items-center md:hidden  w-full px-5 py-[11px] ${isHomePage |
             pricing |
             login |
             youtubeshortdownloader |
@@ -375,10 +378,18 @@ export default function Navbar() {
             projects |
             uploadvideo |
             smartclips |
-            blog | autosubtitlegenerator
-              ? "bg-white dark:bg-black border-b border-gray-300"
-              : "bg-gradient-to-b from-black to-transparent"
-          }`}
+            blog |
+            autosubtitlegenerator |
+            videosubtitlegenerator |
+            subtitlegenerator |
+            subtitle |
+            longshortvideo | 
+            longintoviralshort |
+            clipscutter |
+            autocaption
+            ? "bg-white dark:bg-black border-b border-gray-300"
+            : "bg-gradient-to-b from-black to-transparent"
+            }`}
         >
           {open && (
             <div

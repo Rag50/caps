@@ -227,7 +227,7 @@ const ProjectContainer = ({
             onClick={() => setShowGeneratePopup(false)}
           ></div>
           <div className="relative z-50">
-            <GeneratePopup onClose={() => setShowGeneratePopup(false)} />
+            <GeneratePopup onClose={() => setShowGeneratePopup(false)} projectType={projectType} />
           </div>
         </div>
       )}
@@ -278,7 +278,7 @@ const ProjectContainer = ({
             className="absolute inset-0 z-10 bg-black bg-opacity-50 flex items-end justify-center rounded-lg cursor-pointer"
             onClick={() => setShowGeneratePopup(true)}
           >
-            <Processing isLoading={true} duration={600000}/>
+            <Processing isLoading={true} duration={600000} />
           </div>
         )}
         {thumbnailUrl ? (
