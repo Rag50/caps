@@ -19,22 +19,22 @@ export const metadata = {
   title: "Auto Subtitle Generator Online | 99.9% Accurate",
   description:
     "Generate automatic subtitles for videos in Indian languages. Fast, accurate AI caption tool for YouTube, Instagram Reels & Shorts.",
-  keywords: [
-    "auto subtitle generator",
-    "AI subtitles",
-    "video caption generator",
-    "Indian language subtitles",
-    "Hindi subtitles generator",
-    "Tamil subtitles",
-    "Telugu captions",
-    "Hinglish subtitles",
-    "add subtitles to video",
-    "YouTube subtitle generator",
-    "Instagram Reels captions",
-    "automatic video transcription",
-    "CapsAI",
-    "online subtitle editor"
-  ],
+  // keywords: [
+  //   "auto subtitle generator",
+  //   "AI subtitles",
+  //   "video caption generator",
+  //   "Indian language subtitles",
+  //   "Hindi subtitles generator",
+  //   "Tamil subtitles",
+  //   "Telugu captions",
+  //   "Hinglish subtitles",
+  //   "add subtitles to video",
+  //   "YouTube subtitle generator",
+  //   "Instagram Reels captions",
+  //   "automatic video transcription",
+  //   "CapsAI",
+  //   "online subtitle editor"
+  // ],
   authors: [{ name: "CapsAI" }],
   metadataBase: new URL("https://capsai.co"),
   alternates: {

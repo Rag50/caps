@@ -18,18 +18,18 @@ const TestimonialSubtitle = dynamic(() => import("@/components/home/Testimonial-
 export const metadata = {
     title: "Free Auto Subtitle Generator - 99.9% Accuracy",
     description: "Generate 99% accurate subtitles in seconds. Free auto subtitle generator with custom styles, translations, and export options (SRT, VTT, burned-in).",
-    keywords: [
-        "auto subtitle generator",
-        "AI subtitle generator",
-        "auto caption generator",
-        "video caption generator",
-        "SRT VTT export",
-        "burn-in captions",
-        "Hindi subtitles",
-        "Hinglish captions",
-        "transcript for SEO",
-        "subtitle editor online"
-    ],
+    // keywords: [
+    //     "auto subtitle generator",
+    //     "AI subtitle generator",
+    //     "auto caption generator",
+    //     "video caption generator",
+    //     "SRT VTT export",
+    //     "burn-in captions",
+    //     "Hindi subtitles",
+    //     "Hinglish captions",
+    //     "transcript for SEO",
+    //     "subtitle editor online"
+    // ],
 
     authors: [{ name: "CapsAI" }],
     metadataBase: new URL("https://capsai.co"),
