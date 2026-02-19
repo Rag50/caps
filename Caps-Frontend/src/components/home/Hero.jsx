@@ -1,10 +1,6 @@
-"use client";
 import Link from "next/link";
-import { useAppContext } from '@/context/AppContext';
 
 export default function  Hero() {
-  const { loggedIn } = useAppContext();
-
   return (
     <div className="">
       <div className="py-2 sm:py-6">
@@ -29,7 +25,7 @@ export default function  Hero() {
         <div className="p-1 rounded-[1000px] border border-white/60 inline-block mb-6 mt-4">
         <Link
           className="order-1 md:order-2 w-fit h-fit"
-          href= "/workspace/projects" 
+          href="/upload-video"
         >
           <div
             className="ml-15 font-black bg-white gap-2 flex justify-center items-center text-black px-[49px] md:px-[75px] py-[15px] md:py-6 text-[14px] md:text-lg rounded-[1000px]"

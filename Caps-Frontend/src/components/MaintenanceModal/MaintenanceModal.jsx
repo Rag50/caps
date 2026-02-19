@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Modal, Text, Button } from "@nextui-org/react";
 import { WrenchIcon } from "@heroicons/react/24/outline";
+import styles from "./MaintenanceModal.module.css";
 
 const MaintenanceModal = ({ isOpen, onClose }) => {
   const [isVisible, setIsVisible] = useState(isOpen);
@@ -20,7 +21,7 @@ const MaintenanceModal = ({ isOpen, onClose }) => {
       open={isVisible}
       onClose={handleClose}
       width="min(90vw, 450px)"
-      className="maintenance-modal"
+      className={styles.modal}
       closeButton={false}
       preventClose={false}
     >

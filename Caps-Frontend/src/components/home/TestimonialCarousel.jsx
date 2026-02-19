@@ -1,8 +1,8 @@
-"use client";
-import React, { useRef, useEffect, useState } from "react";
+import React from "react";
 import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
 import Image from "next/image";
 import { Star } from "lucide-react";
+import styles from "./TestimonialCarousel.module.css";
 
 const testimonials = [
   {
@@ -81,6 +81,8 @@ export default function TestimonialCarousel() {
                         fill
                         className="object-cover"
                         sizes="40px"
+                        loading="lazy"
+                        quality={70}
                       />
                     </div>
 
@@ -109,46 +111,32 @@ export default function TestimonialCarousel() {
       </div>
 
       {/* Floating Emojis */}
-      <div className="absolute top-[8%] right-[5%] md:top-[15%] md:right-[15%] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none">
-        <img
+      <div className={`absolute top-[8%] right-[5%] md:top-[15%] md:right-[15%] ${styles.floatEmoji} w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none`}>
+        <Image
           src="https://cdn.capsai.co/heart.png"
           alt="Heart Emoji"
+          width={130}
+          height={130}
+          sizes="(max-width: 768px) 70px, 130px"
+          quality={70}
+          loading="lazy"
           className="object-contain w-full h-full"
         />
       </div>
 
-      <div className="absolute bottom-[10%] left-[15%] md:bottom-[15%] md:left-[15%] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none">
-        <img
+      <div className={`absolute bottom-[10%] left-[15%] md:bottom-[15%] md:left-[15%] ${styles.floatEmoji} w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none`}>
+        <Image
           src="https://cdn.capsai.co/thumb.png"
           alt="Thumbs Up Emoji"
+          width={130}
+          height={130}
+          sizes="(max-width: 768px) 70px, 130px"
+          quality={70}
+          loading="lazy"
           className="object-contain w-full h-full"
         />
       </div>
 
-      {/* Styles */}
-      <style jsx global>{`
-        .float-emoji {
-          animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-25px);
-          }
-        }
-
-        /* Hide Scrollbar */
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}</style>
     </div>
   );
 }

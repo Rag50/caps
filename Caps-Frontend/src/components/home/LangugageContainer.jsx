@@ -73,7 +73,7 @@ const LanguageRow = ({ languages, direction }) => {
 
 const LangugageContainer = () => {
   return (
-    <div className="relative bg-[linear-gradient(0deg,_#9FFF74_-19.4%,_#00BCA4_97.1%)] rounded-[24px] w-[348px] h-[340px] md:w-[630px] md:h-[600px] flex flex-col overflow-hidden">
+    <div className="relative bg-[linear-gradient(0deg,_#9FFF74_-19.4%,_#00BCA4_97.1%)] rounded-[24px] w-[90vw] max-w-[348px] h-[340px] md:w-[630px] md:h-[600px] flex flex-col overflow-hidden">
         
         {/* Header */}
         <div className="flex items-center justify-center mb-4 md:mb-8 mt-[30px] md:mt-[61px] px-4">

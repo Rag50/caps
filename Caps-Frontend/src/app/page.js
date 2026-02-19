@@ -1,20 +1,14 @@
-import dynamic from "next/dynamic";
 import Image from "next/image";
-import Script from 'next/script';
 
 // Import components that will be rendered on the server
 import Hero from "../components/home/Hero";
 import ImageList from "../components/home/ImageList";
-
-// Dynamically import non-critical components to improve initial page load
-const TestimonialCarousel = dynamic(() => import("../components/home/TestimonialCarousel"), { ssr: false });
-const FAQSection = dynamic(() => import("../components/home/FAQSection"), { ssr: false });
-const CTAfooter = dynamic(() => import("@/components/home/CTAfooter"), { ssr: false });
-const Footer = dynamic(() => import("../components/home/Footer"), { ssr: false });
-const Card = dynamic(() => import("../components/home/Card"), { ssr: false });
-
-// Import the new Client Component that contains all hooks and interactive logic
-import HomePageClient from './HomePageClient';
+import Card from "../components/home/Card";
+import FAQSection from "../components/home/FAQSection";
+import CTAfooter from "@/components/home/CTAfooter";
+import Footer from "../components/home/Footer";
+import TestimonialCarousel from "../components/home/TestimonialCarousel";
+import PublicNavbar from "../components/common/PublicNavbar";
 
 // ✅ SEO BEST PRACTICE: All metadata is defined and exported here.
 // This is read by Next.js on the server and placed in the <head>.
@@ -92,32 +86,11 @@ export const metadata = {
 export default function Home() {
   return (
     <>
-      <div className="dark:bg-black">
+      <div className="dark:bg-black overflow-x-hidden">
+        <PublicNavbar />
 
         {/* 🔥 FIXED LCP HERO WRAPPER */}
-        <div className="relative mt-[75px] sm:mt-0 mx-3 md:mx-5 rounded-2xl h-[393px] md:h-[781px] ">
-
-          {/* Mobile Background LCP Image */}
-          <Image
-            src="https://cdn.capsai.co/bgmobile1.webp"
-            alt="Capsai background"
-            fill
-            priority
-            className="object-cover rounded-3xl sm:hidden"
-            sizes="(max-width: 640px) 100vw, 0px"
-            quality={90}
-          />
-
-          {/* Desktop Background LCP Image */}
-          <Image
-            src="https://cdn.capsai.co/bg1.webp"
-            alt="Capsai background desktop"
-            fill
-            priority
-            className="object-cover rounded-xl hidden sm:block"
-            sizes="(min-width: 640px) 100vw, 0px"
-            quality={90}
-          />
+        <div className="relative mt-2 sm:mt-0 mx-3 md:mx-5 rounded-2xl h-[393px] md:h-[781px] bg-[linear-gradient(135deg,#3b36a8_0%,#6b2dbd_35%,#7a3a7a_65%,#a96a4a_100%)] before:absolute before:inset-0 before:rounded-2xl before:bg-[radial-gradient(900px_circle_at_18%_18%,#8f2bff_0%,transparent_60%)] before:content-['']">
 
           {/* CONTENT OVERLAY */}
           <div className="relative w-full h-full">
@@ -156,8 +129,6 @@ export default function Home() {
         <footer>
           <Footer />
         </footer>
-
-        <HomePageClient />
       </div>
     </>
   );

@@ -36,9 +36,12 @@ const baseConfig = {
     ];
   },
   images: {
-    unoptimized: true,
-    domains: ['lh3.googleusercontent.com','storage.googleapis.com', 'cdn.capsai.co', 'cdn.sanity.io','capsaistore.blob.core.windows.net','assetssitecaps.s3.ap-south-1.amazonaws.com', 'api.dicebear.com', 'via.placeholder.com'],
+    unoptimized: false,
+    domains: ['lh3.googleusercontent.com','storage.googleapis.com', 'cdn.capsai.co', 'cdn.sanity.io','capsaistore.blob.core.windows.net','assetssitecaps.s3.ap-south-1.amazonaws.com', 'api.dicebear.com', 'via.placeholder.com', 'images.unsplash.com'],
     formats: ['image/avif', 'image/webp'],
+    deviceSizes: [360, 640, 768, 1024, 1280, 1536, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    minimumCacheTTL: 60,
   },
   webpack(config, { isServer }) {
     if (!isServer) {

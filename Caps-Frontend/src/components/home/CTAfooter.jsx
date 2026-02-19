@@ -19,7 +19,7 @@ const CTAfooter = ({}) => {
         </div>
         <div className="p-1 rounded-[1000px] border border-white/60 inline-block mb-44 md:mb-36 mt-4 md:mt-7">
           <Link
-            href={"/"}
+            href="/upload-video"
             className="ml-15 font-black bg-white gap-2 flex justify-center items-center text-black px-[50px] md:px-[80px] py-[15px] md:py-6 text-[14px] md:text-lg rounded-[1000px]"
           >
             Start Creating Now

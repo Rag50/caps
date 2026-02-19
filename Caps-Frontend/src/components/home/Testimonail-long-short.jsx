@@ -190,7 +190,7 @@ export default function Testimonaillongshort() {
 
             {/* Floating Emojis */}
             <div className="absolute top-[8%] right-[5%] md:top-[15%] md:right-[15%] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none">
-                <img
+                <img loading="lazy" decoding="async"
                     src="https://cdn.capsai.co/heart.png"
                     alt="Heart Emoji"
                     className="object-contain w-full h-full"
@@ -198,7 +198,7 @@ export default function Testimonaillongshort() {
             </div>
 
             <div className="absolute bottom-[10%] left-[15%] md:bottom-[15%] md:left-[15%] float-emoji w-[70px] md:w-[130px] h-[70px] md:h-[130px] pointer-events-none">
-                <img
+                <img loading="lazy" decoding="async"
                     src="https://cdn.capsai.co/thumb.png"
                     alt="Thumbs Up Emoji"
                     className="object-contain w-full h-full"

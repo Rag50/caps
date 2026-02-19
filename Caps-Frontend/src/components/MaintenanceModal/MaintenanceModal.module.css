@@ -1,0 +1,25 @@
+.modal {
+  backdrop-filter: blur(10px);
+}
+
+.modal :global(.nextui-modal-content) {
+  background: rgb(255, 255, 255);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dark .modal :global(.nextui-modal-content) {
+  background: rgb(24, 24, 24);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 640px) {
+  .modal :global(.nextui-modal-content) {
+    margin: 16px;
+    width: calc(100vw - 32px);
+    max-width: calc(100vw - 32px);
+  }
+}
