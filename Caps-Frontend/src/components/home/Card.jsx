@@ -1,18 +1,14 @@
-"use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useAppContext } from '@/context/AppContext';
 import LangugageContainer from "./LangugageContainer"
 
 export default function Card() {
-  const { loggedIn } = useAppContext();
-
   return (
     <div className="items-center justify-center space-y-10">
       {/* 🔹 Two Cards (Emoji + Language) */}
       <div className="flex flex-col items-center justify-center gap-8 mx-5 md:gap-16 lg:flex-row md:mx-0">
         {/* Card 1: Emoji */}
-          <div className="rounded-[24px] bg-gradient-to-tr from-[#FFE3C2] to-[#FAB1FA] w-[348px] h-[340px] md:w-[630px] md:h-[600px] flex flex-col pt-0 px-6">
+          <div className="rounded-[24px] bg-gradient-to-tr from-[#FFE3C2] to-[#FAB1FA] w-[90vw] max-w-[348px] h-[340px] md:w-[630px] md:h-[600px] flex flex-col pt-0 px-6">
             {/* Image centered horizontally, no top margin */}
             <div className="flex justify-center mt-0 mb-4">
               <Image
@@ -21,6 +17,9 @@ export default function Card() {
                 width={386}
                 height={433}
                 className="w-[272px] h-[200px] md:w-[386px] md:h-[283px]"
+                loading="lazy"
+                sizes="(max-width: 640px) 272px, (max-width: 1024px) 386px, 386px"
+                quality={70}
               />
             </div>
 
@@ -59,7 +58,7 @@ export default function Card() {
             Adding subtitles can significantly boost average viewer watch time by keeping audiences engaged – even without sound.
           </p>
           <Link
-            href={loggedIn ? "/workspace/projects" : "/onboarding/projects"}
+            href="/upload-video"
             className="inline-block bg-[#124D7A] text-white text-md font-semibold px-9 py-3 md:py-6 rounded-[1000px]"
           >
             Start Creating Now
@@ -67,25 +66,29 @@ export default function Card() {
         </div>
 
         {/* Right Image */}
-        <div className="flex justify-center w-full lg:w-[48%] lg:mt-24 md:ml-0 ml-16">
+        <div className="flex justify-center w-full lg:w-[48%] lg:mt-24 md:ml-0 ml-0">
           <Image
-            loading="lazy"
             src="https://cdn.capsai.co/girl.png"
             alt="Girl"
             width={467}
             height={482}
             className="z-10 object-contain w-[280px] md:w-[467px] md:h-[482px]"
+            loading="lazy"
+            sizes="(max-width: 640px) 280px, (max-width: 1024px) 467px, 467px"
+            quality={70}
           />
         </div>
 
         {/* eye image */}
         <Image
-            loading="lazy"
             src="https://cdn.capsai.co/eye.png"
             alt="Eye"
             width={234}
             height={84}
             className="absolute object-contain z-0 -left-[10px] md:left-[600px] bottom-[100px]  md:bottom-[169px] w-[160px] h-[76px] md:w-[334px] md:h-[124px]"
+            loading="lazy"
+            sizes="(max-width: 640px) 160px, (max-width: 1024px) 334px, 334px"
+            quality={70}
           />
       </div>
     </div>

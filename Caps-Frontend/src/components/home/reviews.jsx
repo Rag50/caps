@@ -113,7 +113,7 @@ export default function Review() {
                 {review.review}
               </p>
               <div className="flex items-center mt-2">
-                <img
+                <img loading="lazy" decoding="async"
                   src={review.image}
                   alt={`${review.name}'s profile`}
                   className="w-6 h-6 md:w-10 md:h-10 rounded-full mr-3 object-cover"

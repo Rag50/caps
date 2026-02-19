@@ -96,7 +96,7 @@ const Card1 = ({}) => {
       }}
     >
       <div className="flex w-full gap-5 item-center">
-        <img
+        <img loading="lazy" decoding="async"
           src={
             "https://cdn.capsai.co/1%20(2).png"
           }
@@ -115,7 +115,7 @@ const Card1 = ({}) => {
         </div>
       </div>
       <div className="md:w-[335px]  w-[185px] mt-2 md:mt-0">
-        <img
+        <img loading="lazy" decoding="async"
           src={
             "https://cdn.capsai.co/Group%201686554467.png"
           }
@@ -137,14 +137,14 @@ const Card2 = ({ bgimage, numberimage, title }) => {
       }}
     >
       <div className="md:w-[265px] md:h-[255px] w-[153px] h-[142px]">
-        <img
+        <img loading="lazy" decoding="async"
           src={bgimage}
           alt="video subtitl generation step 2"
           className="object-cover"
         />
       </div>
       <div className="flex w-full gap-5 item-center">
-        <img
+        <img loading="lazy" decoding="async"
           src={
             "https://cdn.capsai.co/2%20(1).png"
           }
@@ -174,7 +174,7 @@ const Card3 = ({ bgimage, numberimage, title, height, width }) => {
       }}
     >
       <div className="flex w-full gap-5 item-center">
-        <img
+        <img loading="lazy" decoding="async"
           src={
             "https://cdn.capsai.co/3 (1).png"
           }
@@ -192,7 +192,7 @@ const Card3 = ({ bgimage, numberimage, title, height, width }) => {
         </div>
       </div>
       <div className="md:w-[300px]  w-[185px] md:ml-4">
-        <img
+        <img loading="lazy" decoding="async"
           src={
             "https://cdn.capsai.co/Frame%201686554468%20(1)%201.png"
           }
