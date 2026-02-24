@@ -1,3 +1,5 @@
+"use client";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 // function LazyVideo({ src }) {
@@ -57,9 +59,7 @@ export default function ImageList() {
             width={1920}
             height={1080}
             className="w-full h-auto max-h-[90vh] md:h-[500px] object-contain rounded-2xl"
-            priority
-            quality={70}
-            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 70vw, 80vw"
+            quality={90}
           />
         </div>
       </div>

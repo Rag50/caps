@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 const initialQuestions = [
   {
     id: "1",
@@ -69,7 +73,16 @@ const jsonLd = {
 };
 
 export default function FAQSection() {
-  const questionsToRender = [...initialQuestions, ...additionalQuestions];
+  const [openIndex, setOpenIndex] = useState("1");
+  const [showAll, setShowAll] = useState(false);
+
+  const toggle = (id) => {
+    setOpenIndex(openIndex === id ? null : id);
+  };
+
+  const questionsToRender = showAll
+    ? [...initialQuestions, ...additionalQuestions]
+    : initialQuestions;
 
   return (
     <div className="flex flex-col items-center md:items-start justify-between gap-10 px-6 py-20 bg-white dark:bg-black w-[98%] mx-auto lg:flex-row">
@@ -96,24 +109,35 @@ export default function FAQSection() {
                   dark:shadow-[inset_0_0_0.5px_rgba(255,255,255,0.3),_0_0_20px_rgba(255,255,255,0.1),_0_4px_30px_rgba(0,0,0,0.1)]"
       >
 
-        {questionsToRender.map((item, index) => (
-          <details
-            key={item.id}
-            className="border-b last:border-none border-white/10"
-            open={index === 0}
-          >
-            <summary
-              className="flex items-center justify-between w-full py-5 text-xl font-thin text-left text-black md:pl-4 dark:text-white cursor-pointer list-none"
+        {questionsToRender.map((item) => (
+          <div key={item.id} className="border-b last:border-none border-white/10">
+            <button
+              className="flex items-center justify-between w-full py-5 text-xl font-thin text-left text-black md:pl-4 dark:text-white"
               style={{ fontFamily: "Anton, sans-serif" }}
+              onClick={() => toggle(item.id)}
             >
               {item.question}
-              <span className="text-3xl">+</span>
-            </summary>
-            <p className="pb-4 pr-2 text-sm leading-relaxed text-gray-700 md:pl-4 dark:text-white/80 md:text-base">
-              {item.answer}
-            </p>
-          </details>
+              <span className="text-3xl">
+                {openIndex === item.id ? "−" : "+"}
+              </span>
+            </button>
+            {openIndex === item.id && (
+              <p className="pb-4 pr-2 text-sm leading-relaxed text-gray-700 md:pl-4 dark:text-white/80 md:text-base">
+                {item.answer}
+              </p>
+            )}
+          </div>
         ))}
+
+        {/* Toggle View All / Hide */}
+        <div className="flex justify-center pt-4">
+          <button
+            onClick={() => setShowAll(!showAll)}
+            className="px-6 py-3 font-medium text-black transition bg-white rounded-full shadow hover:shadow-md"
+          >
+            {showAll ? "Hide questions" : "View all questions"}
+          </button>
+        </div>
 
         {/* Fade at Bottom */}
         <div className="absolute bottom-0 left-0 w-full h-24 pointer-events-none bg-gradient-to-t from-white/10 via-transparent to-transparent rounded-b-3xl" />

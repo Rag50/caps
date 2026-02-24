@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import { FaFacebook, FaLinkedin, RiInstagramFill } from "../common/Icons";
 import logoDark from "../../assets/logo-dark.svg";
@@ -25,27 +26,36 @@ export default function Footer() {
         </h1>
 
         <div className="flex items-center justify-center gap-5">
-          <SocialLink href="https://www.instagram.com/caps_ai_/">
+          <IconButton
+            onClick={() =>
+              window.open("https://www.instagram.com/caps_ai_/", "_blank")
+            }
+          >
             <FaFacebook />
-          </SocialLink>
-          <SocialLink href="https://www.instagram.com/caps_ai_/">
+          </IconButton>
+          <IconButton
+            onClick={() =>
+              window.open("https://www.instagram.com/caps_ai_/", "_blank")
+            }
+          >
             <RiInstagramFill />
-          </SocialLink>
-          <SocialLink href="https://www.linkedin.com/company/capsai-co/">
+          </IconButton>
+          <IconButton
+            onClick={() =>
+              window.open(
+                "https://www.linkedin.com/company/capsai-co/",
+                "_blank"
+              )
+            }
+          >
             <FaLinkedin />
-          </SocialLink>
+          </IconButton>
         </div>
 
         <div className="items-center justify-center md:hidden">
           <h3 className="text-center md:hidden ">Powered by</h3>
-          <Image
+          <img
             src="https://cdn.capsai.co/images/Poweredbyimages.png"
-            alt="Powered by"
-            width={300}
-            height={38}
-            sizes="300px"
-            quality={70}
-            loading="lazy"
             className="w-[300px] h-full m-auto mt-2"
           />
         </div>
@@ -135,7 +145,7 @@ export default function Footer() {
               </h1>
               <div className="mt-5 ">
                 <h3 className="mb-2">Powered by</h3>
-                <img loading="lazy" decoding="async"
+                <img
                   src="https://cdn.capsai.co/images/Poweredbyimages.png"
                   className="w-1/2 h-2/3"
                   alt="Powered by capsai"
@@ -144,15 +154,30 @@ export default function Footer() {
             </div>
             <div className="flex flex-col">
               <div className="flex items-center justify-end gap-6">
-                <SocialLink href="https://www.instagram.com/caps_ai_/">
+                <IconButton
+                  onClick={() =>
+                    window.open("https://www.instagram.com/caps_ai_/", "_blank")
+                  }
+                >
                   <FaFacebook />
-                </SocialLink>
-                <SocialLink href="https://www.instagram.com/caps_ai_/">
+                </IconButton>
+                <IconButton
+                  onClick={() =>
+                    window.open("https://www.instagram.com/caps_ai_/", "_blank")
+                  }
+                >
                   <RiInstagramFill />
-                </SocialLink>
-                <SocialLink href="https://www.linkedin.com/company/capsai-co/">
+                </IconButton>
+                <IconButton
+                  onClick={() =>
+                    window.open(
+                      "https://www.linkedin.com/company/capsai-co/",
+                      "_blank"
+                    )
+                  }
+                >
                   <FaLinkedin />
-                </SocialLink>
+                </IconButton>
               </div>
               <div className="flex flex-row w-full gap-10 mt-4">
                 <div className="text-[14px] flex flex-col items-end justify-end">
@@ -249,7 +274,7 @@ export default function Footer() {
           </div>{" "}
           <div>
             {" "}
-            <hr className="border-t border-[#545454]" />
+            <hr class="border-t border-[#545454]  " />
             <div className="flex justify-center items-center gap-5 m-5 text-[12px] text-[#B3B3B3] font-light">
               Made with love in 🇮🇳 - ©Copyright 2025 Capsai.co
             </div>
@@ -260,16 +285,14 @@ export default function Footer() {
   );
 }
 
-function SocialLink({ children, href }) {
+function IconButton({ children, onClick }) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
+    <button
+      onClick={onClick}
       className="text-white bg-[#000000] px-4 py-4 hover:bg-gray-800 duration-300 rounded-full text-3xl"
     >
       {children}
-    </a>
+    </button>
   );
 }
 
