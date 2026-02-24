@@ -10,6 +10,8 @@ import Header from './Header';
 import POP from './POP';
 import HTDS from './HTDS';
 import FAQ from './FAQ';
+import Whyuse from './Whyuse';
+import Downloader from './Downloader';
 
 
 const Reels = () => {
@@ -666,6 +668,8 @@ class InstagramDownloaderCore {
       </div>
       
       <HTDS/>
+      <Whyuse/>
+      <Downloader/>
       <FAQ/>
       <Footer/>
     </div>
