@@ -13,7 +13,7 @@ import srtParser2 from "srt-parser-2";
 import toast from "react-hot-toast";
 import PricingPlan from "../../pricing/PricingPlan";
 import planData from "../../../data/planData";
-import useUserData from "@/hooks/useUserData";
+import { AnimatePresence, motion } from "framer-motion";
 
 // Helper to convert SRT time (HH:MM:SS,ms) to seconds (float)
 const parseSrtTimeToSeconds = (time) => {
@@ -62,8 +62,6 @@ const downloadVideo = async (signedUrl) => {
 const MagicEditVideo = () => {
   const router = useRouter();
   const { videoData, user, setRenderingProjectId } = useAppContext();
-  const { userData } = useUserData(user?.uid);
-  const isPremium = userData?.usertype === "premium";
   const [currentClipIndex, setCurrentClipIndex] = useState(0);
   const [viewMode, setViewMode] = useState("preview"); // 'preview' or 'edit'
   const [isPlaying, setIsPlaying] = useState(false);
@@ -71,6 +69,7 @@ const MagicEditVideo = () => {
   // UI States for Export
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isExportDropdownOpen, setIsExportDropdownOpen] = useState(false);
+  const [isReviewPopupOpen, setIsReviewPopupOpen] = useState(false);
   const exportButtonRef = useRef(null);
 
   // timeline state's
@@ -278,13 +277,27 @@ const MagicEditVideo = () => {
     return timeInSeconds.toFixed(1);
   };
 
+  const openReviewPopup = () => {
+    setIsExportDropdownOpen(false);
+    setIsReviewPopupOpen(true);
+  };
+
+  const handleReviewRedirect = () => {
+    window.location.href = "http://localhost:3000/workspace/help";
+  };
+
+  const handleExportAndOpenReview = () => {
+    openReviewPopup();
+    void handleDirectExport({ redirectToProjects: false });
+  };
+
   // Direct Export Logic
-  const handleDirectExport = async () => {
+  const handleDirectExport = async ({ redirectToProjects = true } = {}) => {
     if (!currentClip?.url) return;
 
     // No Subtitles - Just download the raw video
     if (!currentClip.srt) {
-      toast("Downloading raw video clip...", { icon: '⬇️' });
+      toast("Downloading clip...", { icon: '⬇️' });
       await downloadVideo(currentClip.url);
       return;
     }
@@ -355,7 +368,9 @@ const MagicEditVideo = () => {
       if (setRenderingProjectId) {
         setRenderingProjectId(currentClip.projectId || videoData.projectId);
       }
-      router.push("/workspace/projects");
+      if (redirectToProjects) {
+        router.push("/workspace/projects");
+      }
 
     } catch (error) {
       console.error("Export failed:", error);
@@ -564,10 +579,7 @@ const MagicEditVideo = () => {
             </button>
             <div className="relative" ref={exportButtonRef}>
               <button
-                onClick={() => {
-                  if (isPremium) handleDirectExport();
-                  else setIsExportDropdownOpen(!isExportDropdownOpen);
-                }}
+                onClick={handleExportAndOpenReview}
                 className="flex items-center gap-2 bg-white text-black px-4 py-2 rounded-lg text-[16px] font-bold hover:bg-gray-200 transition"
               >
                 <Download size={16} /> Export
@@ -653,10 +665,7 @@ const MagicEditVideo = () => {
               {/* Export Button Desktop */}
               <div className="relative" ref={exportButtonRef}>
                 <button
-                  onClick={() => {
-                    if (isPremium) handleDirectExport();
-                    else setIsExportDropdownOpen(!isExportDropdownOpen);
-                  }}
+                  onClick={handleExportAndOpenReview}
                   className="flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-gray-800 transition shadow-lg"
                 >
                   <Download size={16} /> Export
@@ -823,6 +832,54 @@ const MagicEditVideo = () => {
               </div>
             </div>
           )}
+
+          <AnimatePresence>
+            {isReviewPopupOpen && (
+              <motion.div
+                className="fixed inset-0 z-[120] flex items-center justify-center bg-black/25 p-4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+                <motion.div
+                  className="relative w-full max-w-[460px] rounded-3xl bg-white p-6 shadow-2xl"
+                  initial={{ y: 72, opacity: 0, scale: 0.98 }}
+                  animate={{ y: 0, opacity: 1, scale: 1 }}
+                  exit={{ y: 72, opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <button
+                    onClick={() => setIsReviewPopupOpen(false)}
+                    className="absolute right-4 top-4 rounded-full border border-gray-200 p-1.5 text-gray-500 transition hover:bg-gray-100 hover:text-gray-700"
+                    aria-label="Close review popup"
+                  >
+                    <X size={20} />
+                  </button>
+                  <div className="mb-5 flex items-center gap-4 pr-10">
+                    <div className="relative h-16 w-16 shrink-0">
+                      <Image
+                        src="https://cdn.capsai.co/Review.svg"
+                        alt="Rate us"
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                    <p className="text-2xl font-semibold leading-tight text-[#333333]">
+                      Share your experience
+                      <br />& rate us now!
+                    </p>
+                  </div>
+                  <button
+                    onClick={handleReviewRedirect}
+                    className="w-full rounded-xl bg-black py-3 text-lg font-semibold text-white transition hover:bg-[#222222]"
+                  >
+                    Write a review
+                  </button>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Bottom Controls */}
           <div className="bg-transparent flex flex-col gap-3 w-full max-w-md mx-auto relative sm:hidden">
