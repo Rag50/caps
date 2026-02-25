@@ -283,7 +283,7 @@ const MagicEditVideo = () => {
   };
 
   const handleReviewRedirect = () => {
-    window.location.href = "http://localhost:3000/workspace/help";
+    router.push("/workspace/help");
   };
 
   const handleExportAndOpenReview = () => {
