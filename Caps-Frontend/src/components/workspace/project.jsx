@@ -420,7 +420,7 @@ const Project = ({ }) => {
     const processingVideos = videos.filter((video) => {
       // Check if status is in processing statuses or starts with "processing_clip_"
       return processingStatuses.includes(video.status) || 
-             (video.status && video.status.startsWith("processing_clip_"));
+             (video.status && video.status.startsWith("processing_clips_"));
     });
 
     if (processingVideos.length === 0) {
