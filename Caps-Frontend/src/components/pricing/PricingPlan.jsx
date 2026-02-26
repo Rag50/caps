@@ -22,7 +22,7 @@ import { Check, X } from "lucide-react";
 
 const PricingPlan = ({ plandata, onClose }) => {
   const { theme } = useTheme();
-  const inrPrices = [29, 49, 99, 199, 299, 499, 999];
+  const inrPrices = [49, 99, 299, 599, 1299];
   const [selectedCountry, setSelectedCountry] = useState("INR");
   const [selectedIndex, setSelectedIndex] = useState(2); // Default to Rs 99 (index 2)
   const [selectedPrice, setSelectedPrice] = useState(99);
