@@ -70,7 +70,22 @@ const MagicEditVideo = () => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isExportDropdownOpen, setIsExportDropdownOpen] = useState(false);
   const [isReviewPopupOpen, setIsReviewPopupOpen] = useState(false);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const [loadedThumbnails, setLoadedThumbnails] = useState({});
   const exportButtonRef = useRef(null);
+
+  const LoadingSpinner = ({
+    size = "h-12 w-12",
+    blur = "backdrop-blur-sm",
+    bg = "bg-black/50",
+  }) => (
+    <div className={`absolute inset-0 z-10 flex items-center justify-center ${bg} ${blur}`}>
+      <div className={`relative ${size}`}>
+        <div className="absolute inset-0 rounded-full border-[3px] border-white/20" />
+        <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-white animate-spin" />
+      </div>
+    </div>
+  );
 
   // timeline state's
   const [progress, setProgress] = useState(0);
@@ -91,6 +106,13 @@ const MagicEditVideo = () => {
 
   useEffect(() => {
     console.log("MagicEditVideo received videoData:", videoData);
+
+    // Simulate initial data fetching/mounting time to ensure skeleton shows even if context is technically populated but clips haven't fully rendered
+    const timer = setTimeout(() => {
+      setIsInitialLoading(false);
+    }, 1500); // 1.5 seconds loading state
+
+    return () => clearTimeout(timer);
   }, [videoData]);
 
   // Constants for progress simulation
@@ -373,9 +395,93 @@ const MagicEditVideo = () => {
       }
 
     } catch (error) {
-      console.error("Export failed:", error);
       toast.error("Export failed. Please try again.");
     }
+  };
+
+  const handleExportAllAndOpenReview = async () => {
+
+    setIsExportDropdownOpen(false);
+
+    if (!clips || clips.length === 0) {
+      toast.error("No clips to export.");
+      return;
+    }
+
+    toast("Starting export for all clips...", { icon: '⏳' });
+    const originalClipIndex = currentClipIndex;
+
+    // Loop through all clips and trigger export for each
+    for (let i = 0; i < clips.length; i++) {
+      const clip = clips[i];
+      if (!clip?.url) continue;
+
+      if (!clip.srt) {
+        toast(`Downloading clip ${i + 1}...`, { icon: '⬇️' });
+        await downloadVideo(clip.url);
+        continue;
+      }
+
+      if (!user) {
+        toast.error("Please login to export subtitles");
+        return;
+      }
+
+      try {
+        const parser = new srtParser2();
+        const parsedSubtitles = parser.fromSrt(clip.srt);
+
+        const captionsToSend = parsedSubtitles.map((caption, idx) => {
+          const start = parseSrtTimeToSeconds(caption.startTime);
+          const end = parseSrtTimeToSeconds(caption.endTime);
+          return {
+            id: idx + 1,
+            startTime: start,
+            endTime: end,
+            text: caption.text,
+            words: []
+          };
+        });
+
+        const token = await user.getIdToken();
+        const formData = new FormData();
+        const urlWithoutParams = clip.url.split("?")[0];
+        const filename = urlWithoutParams.split("/").pop();
+
+        formData.append("gcsPath", filename);
+        formData.append("subtitles", JSON.stringify(captionsToSend));
+        formData.append("stylePreset", "ice");
+        formData.append("projectId", clip.projectId || videoData.projectId);
+
+        const defaultIceStyle = {
+          position: "80%",
+          primaryColor: "#00FFFF",
+          backgroundColor: "transparent",
+          fontFamily: "Anton",
+          fontSize: 100,
+          textShadow: "2px 2px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60), 0px 4px 40px rgba(0,0,0,0.60), 2px 2px 40px rgba(0,0,0,0.40), 2px 2px 40px rgba(0,0,0,0.60), -2px -2px 40px rgba(0,0,0,0.60), 2px 2px 20px rgba(0,0,0,0.60)",
+        };
+        formData.append("style", JSON.stringify(defaultIceStyle));
+
+        await axios.post(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/change-style-remotion`,
+          formData,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
+
+        toast.success(`Clip ${i + 1} export started!`);
+      } catch (error) {
+        console.error(`Export failed for clip ${i + 1}:`, error);
+        toast.error(`Export failed for clip ${i + 1}.`);
+      }
+    }
+
+    openReviewPopup();
   };
 
   // Subtitle Generation Logic
@@ -517,10 +623,54 @@ const MagicEditVideo = () => {
     }
   };
 
-  if (!videoData && !clips.length) {
+  if (isInitialLoading || (!videoData && !clips.length)) {
     return (
-      <div className="text-white bg-black h-screen flex items-center justify-center">
-        Loading...
+      <div className="flex h-screen w-full bg-black sm:bg-[#F7F7F7] overflow-hidden flex-col items-center">
+        {/* Navbar Placeholder for Desktop */}
+        <div className="hidden sm:block w-full h-[64px] bg-white border-b border-gray-200 animate-pulse"></div>
+
+        {/* Mobile Navbar Placeholder */}
+        <div className="sm:hidden w-full h-[64px] flex justify-between items-center px-4 animate-pulse">
+          <div className="w-20 h-8 bg-gray-800 rounded-full"></div>
+          <div className="w-24 h-8 bg-gray-800 rounded-lg"></div>
+        </div>
+
+        {/* Desktop Header Placeholder */}
+        <div className="hidden sm:flex justify-between items-center w-full max-w-5xl px-10 py-6 animate-pulse mt-4">
+          <div className="w-24 h-10 bg-gray-200 rounded-full"></div>
+          <div className="w-28 h-10 bg-gray-200 rounded-xl"></div>
+        </div>
+
+        {/* Video Player Skeleton */}
+        <div className="flex-1 flex flex-col items-center justify-center w-full max-w-5xl mx-auto gap-4 sm:-mt-6">
+          <div className="relative w-full sm:w-auto sm:h-[55vh] aspect-[9/16] bg-gray-800 sm:bg-gray-200 rounded-2xl overflow-hidden animate-pulse shadow-2xl">
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent sm:from-gray-300"></div>
+          </div>
+
+          {/* Thumbnails Skeleton */}
+          <div className="mt-6 flex gap-3 px-4 w-full sm:justify-center overflow-x-auto">
+            {[1, 2, 3, 4].map((item) => (
+              <div key={item} className="flex flex-col items-center gap-2 animate-pulse">
+                <div className="w-[70px] h-[68px] sm:w-14 sm:h-14 bg-gray-800 sm:bg-gray-200 rounded-xl"></div>
+                <div className="hidden sm:block w-10 h-2 bg-gray-200 rounded-full"></div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Controls Skeleton */}
+          <div className="hidden sm:flex w-full max-w-3xl h-24 bg-white rounded-2xl shadow-sm border border-gray-100 mt-4 p-4 animate-pulse flex-col justify-between">
+            <div className="w-full h-2 bg-gray-100 rounded-full"></div>
+            <div className="flex justify-between items-center">
+              <div className="w-32 h-10 bg-gray-100 rounded-lg"></div>
+              <div className="flex items-center gap-4">
+                <div className="w-8 h-4 bg-gray-100 rounded"></div>
+                <div className="w-8 h-8 bg-gray-100 rounded-full"></div>
+                <div className="w-8 h-4 bg-gray-100 rounded"></div>
+              </div>
+              <div className="w-10 h-10 bg-gray-100 rounded-full"></div>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
@@ -543,7 +693,7 @@ const MagicEditVideo = () => {
         <div className="flex items-center justify-between p-4 sm:bg-white z-50">
           <button
             onClick={handleBack}
-            className="flex items-center gap-2 bg-[#FFFFFF1A] sm:bg-gray-200 px-4 py-2 rounded-full"
+            className="flex items-center gap-2 bg-black/40 text-white sm:text-black sm:bg-gray-200 px-4 py-2 rounded-full"
           >
             <ArrowLeft size={16} /> Back
           </button>
@@ -573,14 +723,16 @@ const MagicEditVideo = () => {
           <div className="flex justify-between items-center p-4 z-50 absolute top-0 w-full sm:hidden">
             <button
               onClick={handleBack}
-              className="flex items-center gap-2 text-white bg-[#FFFFFF33]/20 px-4 py-3 rounded-full text-[16px] hover:bg-[#FFFFFF33] transition"
+              className="flex items-center gap-2 bg-black/40 mix-blend-difference text-white px-4 py-2 rounded-lg text-[16px] font-bold transition"
             >
               <ArrowLeft size={18} /> back
             </button>
             <div className="relative" ref={exportButtonRef}>
               <button
-                onClick={handleExportAndOpenReview}
-                className="flex items-center gap-2 bg-white text-black px-4 py-2 rounded-lg text-[16px] font-bold hover:bg-gray-200 transition"
+                onClick={() => {
+                  setIsExportDropdownOpen(prev => !prev);
+                }}
+                className="flex items-center gap-2 bg-black/40 mix-blend-difference text-white px-4 py-2 rounded-lg text-[16px] font-bold transition"
               >
                 <Download size={16} /> Export
               </button>
@@ -591,20 +743,18 @@ const MagicEditVideo = () => {
                     <div
                       className="border border-[#007BFF] px-[10px] py-[10px] text-[#007BFF] rounded-[6px] cursor-pointer hover:bg-blue-50"
                       onClick={() => {
-                        handleDirectExport();
-                        setIsExportDropdownOpen(false);
+                        handleExportAndOpenReview();
                       }}
                     >
-                      With watermark
+                      Single Export
                     </div>
                     <div
                       className="bg-[#2CC46D] px-[10px] py-[10px] text-white rounded-[6px] cursor-pointer hover:bg-[#25A55F]"
                       onClick={() => {
-                        setIsPopupOpen(true);
-                        setIsExportDropdownOpen(false);
+                        handleExportAllAndOpenReview();
                       }}
                     >
-                      Remove Watermark
+                      Export all clips
                     </div>
                   </div>
                 </div>
@@ -621,9 +771,12 @@ const MagicEditVideo = () => {
                 className="absolute inset-0 w-full h-full object-cover p-4"
                 onTimeUpdate={handleTimeUpdate}
                 onLoadedMetadata={handleLoadedMetadata}
+                onCanPlay={() => setLoadedThumbnails((prev) => ({ ...prev, [currentClipIndex]: true }))}
                 onClick={togglePlay}
                 playsInline
               />
+
+              {!loadedThumbnails[currentClipIndex] && <LoadingSpinner />}
 
               {/* Timer Overlay */}
               <div className="absolute bottom-5 z-50 w-full px-4 flex items-center justify-center">
@@ -665,7 +818,9 @@ const MagicEditVideo = () => {
               {/* Export Button Desktop */}
               <div className="relative" ref={exportButtonRef}>
                 <button
-                  onClick={handleExportAndOpenReview}
+                  onClick={() => {
+                    setIsExportDropdownOpen(true);
+                  }}
                   className="flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-gray-800 transition shadow-lg"
                 >
                   <Download size={16} /> Export
@@ -677,20 +832,18 @@ const MagicEditVideo = () => {
                       <div
                         className="px-4 py-3 text-blue-600 rounded-lg cursor-pointer hover:bg-blue-100 bg-gray-100 font-medium transition-colors"
                         onClick={() => {
-                          handleDirectExport();
-                          setIsExportDropdownOpen(false);
+                          handleExportAndOpenReview();
                         }}
                       >
-                        With watermark
+                        Single Export
                       </div>
                       <div
                         className="bg-green-400 px-4 py-3 text-white rounded-lg cursor-pointer hover:bg-green-600 font-bold shadow-md transition-colors"
                         onClick={() => {
-                          setIsPopupOpen(true);
-                          setIsExportDropdownOpen(false);
+                          handleExportAllAndOpenReview();
                         }}
                       >
-                        Remove Watermark
+                        Export all clips
                       </div>
                     </div>
                   </div>
@@ -709,9 +862,13 @@ const MagicEditVideo = () => {
                   className="w-full h-full object-cover"
                   onTimeUpdate={handleTimeUpdate}
                   onLoadedMetadata={handleLoadedMetadata}
+                  onCanPlay={() => setLoadedThumbnails((prev) => ({ ...prev, [currentClipIndex]: true }))}
                   onClick={togglePlay}
                   playsInline
                 />
+                {!loadedThumbnails[currentClipIndex] && (
+                  <LoadingSpinner size="h-12 w-12" blur="backdrop-blur-md" />
+                )}
               </div>
 
               {/* Clips Strip */}
@@ -728,7 +885,7 @@ const MagicEditVideo = () => {
                     className={`relative group cursor-pointer flex flex-col items-center gap-2 transition-all duration-300 ${index === currentClipIndex ? "scale-105" : "opacity-70 hover:opacity-100"
                       }`}
                   >
-                    <div className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${index === currentClipIndex ? "border-black shadow-lg" : "border-transparent"}`}>
+                    <div className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all relative ${index === currentClipIndex ? "border-black shadow-lg" : "border-transparent"}`}>
                       {clip.thumbnail ? (
                         <Image
                           src={clip.thumbnail}
@@ -738,12 +895,18 @@ const MagicEditVideo = () => {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <video
-                          src={clip.url}
-                          className="w-full h-full object-cover"
-                          muted
-                          playsInline
-                        />
+                        <>
+                          <video
+                            src={clip.url}
+                            className={`w-full h-full object-cover transition-opacity duration-300 ${loadedThumbnails[index] ? 'opacity-100' : 'opacity-0'}`}
+                            muted
+                            playsInline
+                            onCanPlay={() => setLoadedThumbnails((prev) => ({ ...prev, [index]: true }))}
+                          />
+                          {!loadedThumbnails[index] && (
+                            <LoadingSpinner size="h-5 w-5" blur="" bg="bg-gray-900" color="border-white" />
+                          )}
+                        </>
                       )}
                     </div>
                     <span className={`text-[10px] font-bold ${index === currentClipIndex ? "text-black" : "text-gray-400"}`}>
@@ -936,12 +1099,18 @@ const MagicEditVideo = () => {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <video
-                        src={clip.url}
-                        className="w-full h-full object-cover"
-                        muted
-                        playsInline
-                      />
+                      <>
+                        <video
+                          src={clip.url}
+                          className={`w-full h-full object-cover transition-opacity duration-300 ${loadedThumbnails[index] ? 'opacity-100' : 'opacity-0'}`}
+                          muted
+                          playsInline
+                          onCanPlay={() => setLoadedThumbnails((prev) => ({ ...prev, [index]: true }))}
+                        />
+                        {!loadedThumbnails[index] && (
+                          <LoadingSpinner size="h-5 w-5" blur="" bg="bg-gray-900" color="border-white" />
+                        )}
+                      </>
                     )}
                     <p className="absolute text-[10px] bg-black/60 text-white sm:text-gray-600 p-0.5 px-1.5 rounded-full top-0.5 right-0.5 tracking-wider">
                       Clips {index}
