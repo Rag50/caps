@@ -18,6 +18,11 @@ import axios from "axios";
 import { useAppContext } from "@/context/AppContext";
 import { useRouter } from "next/navigation";
 import { extractThumbnailFromFile } from "../../utils/videoThumbnail";
+import { getFirestore } from "firebase/firestore";
+import { app } from "../../utils/firebaseConfig";
+import SmartClipPremiumPopup from "./SmartClipPremiumPopup";
+
+const db = getFirestore(app);
 
 const MagicClipUpload = ({}) => {
   const router = useRouter();
@@ -37,9 +42,8 @@ const MagicClipUpload = ({}) => {
   const [thumbnailUrl, setThumbnailUrl] = useState("");
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [isFetching, setIsFetching] = useState(false);
-  const [error, setError] = useState("");
   const [showMagicClips, setShowMagicClips] = useState(false);
+  const [showSmartClipPremiumPopup, setShowSmartClipPremiumPopup] = useState(false);
 
   const handleUpload = async (file) => {
     if (!file) return;
@@ -76,9 +80,6 @@ const MagicClipUpload = ({}) => {
     videoElement.onloadedmetadata = () => {
       const { duration, videoWidth, videoHeight } = videoElement;
       URL.revokeObjectURL(url); // Free memory
-
-      console.log(`Video duration: ${duration} seconds`);
-      console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
 
       const nonLoggedInLimit = 7200; // 120 minutes in seconds
 
@@ -143,11 +144,11 @@ const MagicClipUpload = ({}) => {
   };
 
   const handleGetVideo = async (url) => {
-    setError("");
+    // setError("");
 
     if (!url.trim() || !validateYouTubeUrl(url)) {
       setError("Please enter a valid YouTube Video or Shorts URL.");
-      setIsFetching(false);
+      // setIsFetching(false);
       return;
     }
 
@@ -178,170 +179,233 @@ const MagicClipUpload = ({}) => {
       setError("Thumbnail not found. Try another video.");
     }
 
-    setIsFetching(false);
+    // setIsFetching(false);
   };
 
   const { user } = useAppContext();
 
   const confirmUpload = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (!YouTubeLink && !file) {
-    setError("Please provide a YouTube link or upload a video.");
-    return;
-  }
-
-  setUploading(true);
-
-  try {
-    let finalVideoUrl = "";
-    let idToken = user && user.getIdToken ? await user.getIdToken() : null;
-    const wordCount = 3;
-
-    //
-    // 1. LOCAL FILE → INIT → upload to GCS → get gs:// url
-    //
-    if (file && !YouTubeLink) {
-      const initFormData = new FormData();
-      initFormData.append("originalFilename", file.name);
-      initFormData.append("language", selectedLanguage || "en");
-      initFormData.append("word_count", String(wordCount));
-      initFormData.append("uid", user?.uid || "");
-
-      // thumbnail (best-effort)
-      try {
-        const thumbnailData = await extractThumbnailFromFile(file, 1);
-        initFormData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
-      } catch (thumbnailError) {
-        console.error("[MagicClipUpload] Failed to extract thumbnail:", thumbnailError);
-      }
-
-      const initResponse = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init-magiclip`,
-        initFormData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
-          },
-        }
-      );
-
-      const payload = initResponse?.data?.data ?? initResponse?.data;
-      const uploadUrl = payload.uploadUrl;
-      const gsUrl = payload.rawVideoUrl;     // <—— FINAL gs:// URL
-      const projectId = payload.projectId;   // <—— Use this
-
-      // Upload the file
-      await axios.put(uploadUrl, file, {
-        headers: { "Content-Type": "video/*" },
-        onUploadProgress: (progressEvent) => {
-          const percentCompleted = Math.round(
-            (progressEvent.loaded * 100) / progressEvent.total
-          );
-          setUploadProgress(percentCompleted);
-        },
-      });
-
-      // Ensure progress shows 100%
-      setUploadProgress(100);
-
-      finalVideoUrl = gsUrl;
-
-      //
-      // 2. Trigger worker (fire and forget - don't wait for response)
-      //
-      axios.post(
-        `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/process-viral-clips-worker`,
-        {
-          project_id: projectId,
-          uid: user?.uid,
-          video_url: finalVideoUrl,
-        }
-      ).catch((err) => {
-        console.error("Worker trigger error:", err);
-      });
-
-      // Navigate to workspace immediately without waiting
-      router.push("/workspace/projects");
-      
-      // Reset state after navigation starts
-      setTimeout(() => {
-        setUploading(false);
-        setUploadProgress(0);
-      }, 100);
-
+    if (!YouTubeLink && !file) {
+      setError("Please provide a YouTube link or upload a video.");
+      return;
     }
-    //
-    // 2. YOUTUBE URL ONLY
-    //
-    else if (YouTubeLink) {
-      const initFormData = new FormData();
-      initFormData.append("videourl", YouTubeLink);
-      initFormData.append("language", selectedLanguage || "en");
-      initFormData.append("word_count", String(wordCount));
-      initFormData.append("uid", user?.uid || "");
 
-      // For YouTube URLs, still provide a stable filename for backend bookkeeping
-      const videoId = getYouTubeID(YouTubeLink);
-      initFormData.append(
-        "originalFilename",
-        videoId ? `youtube_${videoId}.mp4` : "youtube_video.mp4"
-      );
+    setUploading(true);
 
-      // thumbnail from YouTube preview URL (best-effort)
-      try {
-        if (thumbnailUrl) {
-          const thumbResp = await fetch(thumbnailUrl);
-          if (thumbResp.ok) {
-            const thumbBlob = await thumbResp.blob();
-            initFormData.append("thumbnail", thumbBlob, "thumbnail.jpg");
+    // Get auth token from Firebase user
+    const getAuthToken = async () => {
+      if (user) {
+        try {
+          return await user.getIdToken();
+        } catch (error) {
+          console.error("Error getting auth token:", error);
+          return null;
+        }
+      }
+      return null;
+    };
+
+    try {
+      // 1. Check MagicClip limits
+      if (user && userData?.usertype !== "premium") {
+        try {
+          const token = await getAuthToken();
+
+          if (!token) {
+            console.error("No authentication token available");
+            setShowSkeleton(false);
+            return;
           }
+          // Fetch projects from new API
+          const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/projects?limit=50&type=magiclip`, {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              accept: "application/json",
+            },
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            if (data.success && data.projects && data.projects.length > 0) {
+              // The API usually returns projects sorted (newest first). 
+              // We'll also filter by magiclip just in case the backend doesn't support the type query param yet.
+              const magicClips = data.projects.filter(p => p.type === "magiclip");
+
+              if (magicClips.length > 0) {
+                // Sort by creation date (newest first) to be absolutely sure
+                magicClips.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+                const latestClip = magicClips[0];
+                const createdAtDate = new Date(latestClip.createdAt);
+                const hoursSinceCreation = (new Date() - createdAtDate) / (1000 * 60 * 60);
+
+                if (hoursSinceCreation < 24) {
+                  setUploading(false);
+                  setShowSmartClipPremiumPopup(true);
+                  return;
+                }
+              }
+            }
+          } else {
+            console.error("Failed to fetch projects for limit check:", response.statusText);
+          }
+        } catch (err) {
+          console.error("Error checking magic clip limits:", err);
+          // Fallback: allow upload if check fails? Or block? We allow for better UX
         }
-      } catch (thumbnailError) {
-        console.error("[MagicClipUpload] Failed to fetch YouTube thumbnail:", thumbnailError);
       }
 
-      const initResponse = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init-magiclip`,
-        initFormData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+      let finalVideoUrl = "";
+      let idToken = user && user.getIdToken ? await user.getIdToken() : null;
+      const wordCount = 3;
+
+      //
+      // 1. LOCAL FILE → INIT → upload to GCS → get gs:// url
+      //
+      if (file && !YouTubeLink) {
+        const initFormData = new FormData();
+        initFormData.append("originalFilename", file.name);
+        initFormData.append("language", selectedLanguage || "en");
+        initFormData.append("word_count", String(wordCount));
+        initFormData.append("uid", user?.uid || "");
+
+        // thumbnail (best-effort)
+        try {
+          const thumbnailData = await extractThumbnailFromFile(file, 1);
+          initFormData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
+        } catch (thumbnailError) {
+          console.error("[MagicClipUpload] Failed to extract thumbnail:", thumbnailError);
+        }
+
+        const initResponse = await axios.post(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init-magiclip`,
+          initFormData,
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+              ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+            },
+          }
+        );
+
+        const payload = initResponse?.data?.data ?? initResponse?.data;
+        const uploadUrl = payload.uploadUrl;
+        const gsUrl = payload.rawVideoUrl;     // <—— FINAL gs:// URL
+        const projectId = payload.projectId;   // <—— Use this
+
+        // Upload the file
+        await axios.put(uploadUrl, file, {
+          headers: { "Content-Type": "video/*" },
+          onUploadProgress: (progressEvent) => {
+            const percentCompleted = Math.round(
+              (progressEvent.loaded * 100) / progressEvent.total
+            );
+            setUploadProgress(percentCompleted);
           },
+        });
+
+        // Ensure progress shows 100%
+        setUploadProgress(100);
+
+        finalVideoUrl = gsUrl;
+
+        //
+        // 2. Trigger worker (fire and forget - don't wait for response)
+        //
+        axios.post(
+          `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/process-viral-clips-worker`,
+          {
+            project_id: projectId,
+            uid: user?.uid,
+            video_url: finalVideoUrl,
+          }
+        ).catch((err) => {
+          console.error("Worker trigger error:", err);
+        });
+
+        // Navigate to workspace immediately without waiting
+        router.push("/workspace/projects");
+
+        // Reset state after navigation starts
+        setTimeout(() => {
+          setUploading(false);
+          setUploadProgress(0);
+        }, 100);
+
+      }
+      //
+      // 2. YOUTUBE URL ONLY
+      //
+      else if (YouTubeLink) {
+        const initFormData = new FormData();
+        initFormData.append("videourl", YouTubeLink);
+        initFormData.append("language", selectedLanguage || "en");
+        initFormData.append("word_count", String(wordCount));
+        initFormData.append("uid", user?.uid || "");
+
+        // For YouTube URLs, still provide a stable filename for backend bookkeeping
+        const videoId = getYouTubeID(YouTubeLink);
+        initFormData.append(
+          "originalFilename",
+          videoId ? `youtube_${videoId}.mp4` : "youtube_video.mp4"
+        );
+
+        // thumbnail from YouTube preview URL (best-effort)
+        try {
+          if (thumbnailUrl) {
+            const thumbResp = await fetch(thumbnailUrl);
+            if (thumbResp.ok) {
+              const thumbBlob = await thumbResp.blob();
+              initFormData.append("thumbnail", thumbBlob, "thumbnail.jpg");
+            }
+          }
+        } catch (thumbnailError) {
+          console.error("[MagicClipUpload] Failed to fetch YouTube thumbnail:", thumbnailError);
         }
-      );
 
-      const payload = initResponse?.data?.data ?? initResponse?.data;
-      const projectId = payload.projectId;
-      finalVideoUrl = YouTubeLink;
+        const initResponse = await axios.post(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init-magiclip`,
+          initFormData,
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+              ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+            },
+          }
+        );
 
-      // Trigger worker (fire and forget - don't wait for response)
-      axios.post(
-        `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/process-viral-clips-worker`,
-        {
-          project_id: projectId,
-          uid: user?.uid,
-          video_url: finalVideoUrl,
-        }
-      ).catch((err) => {
-        console.error("Worker trigger error:", err);
-      });
+        const payload = initResponse?.data?.data ?? initResponse?.data;
+        const projectId = payload.projectId;
+        finalVideoUrl = YouTubeLink;
 
-      // Navigate to workspace immediately for YouTube videos
+        // Trigger worker (fire and forget - don't wait for response)
+        axios.post(
+          `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/process-viral-clips-worker`,
+          {
+            project_id: projectId,
+            uid: user?.uid,
+            video_url: finalVideoUrl,
+          }
+        ).catch((err) => {
+          console.error("Worker trigger error:", err);
+        });
+
+        // Navigate to workspace immediately for YouTube videos
+        setUploading(false);
+        router.push("/workspace/projects");
+      }
+
+    } catch (err) {
+      console.error("Upload/Processing Error:", err);
+      router.push("/login");
+      // setError("Failed to process video. Please try again.");
+      // showToastError("Failed to process video. Please try again.");
       setUploading(false);
-      router.push("/workspace/projects");
     }
-
-  } catch (err) {
-    console.error("Upload/Processing Error:", err);
-    router.push("/login");
-    // setError("Failed to process video. Please try again.");
-    // showToastError("Failed to process video. Please try again.");
-    setUploading(false);
-  }
-};
+  };
 
 
   if (showMagicClips) {
@@ -382,7 +446,13 @@ const MagicClipUpload = ({}) => {
           </div>
         </div>
       )}
-      
+
+      {showSmartClipPremiumPopup && (
+        <div className="fixed inset-0 z-[400] flex items-center justify-center bg-black/50 backdrop-blur-sm transition-all">
+          <SmartClipPremiumPopup onClose={() => setShowSmartClipPremiumPopup(false)} />
+        </div>
+      )}
+
       {showMagicClips ? (
         <MagicClips />
       ) : (
@@ -627,9 +697,9 @@ const MagicClipUpload = ({}) => {
                       onClick={() => setSelectedDuration(duration)}
                       className={`cursor-pointer  px-4 py-2 rounded-[8px] ${
                         selectedDuration === duration
-                          ? "bg-white  border-2 border-[#007BFF] text-[#007BFF] font-semibold"
-                          : "text-black opacity-50 hover:bg-white/50"
-                      }`}
+                        ? "bg-white  border-2 border-[#007BFF] text-[#007BFF] font-semibold"
+                        : "text-black opacity-50 hover:bg-white/50"
+                        }`}
                     >
                       {duration}
                     </div>
