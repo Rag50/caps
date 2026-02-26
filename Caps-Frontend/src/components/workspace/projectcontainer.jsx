@@ -54,7 +54,7 @@ const ProjectContainer = ({
       "transcribing",
       "finding_clips"
     ];
-    return processingStatuses.includes(status) || (status && status.startsWith("processing_clip_"));
+    return processingStatuses.includes(status) || (status && status.startsWith("processing_clips_"));
   };
 
   // Helper to get human-readable status text
@@ -80,11 +80,11 @@ const ProjectContainer = ({
         return "Failed";
       default:
         // Handle processing_clip_N statuses
-        if (status && status.startsWith("processing_clip_")) {
-          const clipNumber = status.replace("processing_clip_", "");
+        if (status && status.startsWith("processing_clips_")) {
+          const clipNumber = status.replace("processing_clips_", "");
           return `Processing clip ${clipNumber}...`;
         }
-        return "Processing...";
+        // return "Processing...";
     }
   };
 
@@ -273,14 +273,6 @@ const ProjectContainer = ({
             {projectType === "magiclip" && <span>{formattedNumber}</span>}
           </span>
         </div>
-        {status === "uploading" && (
-          <div
-            className="absolute inset-0 z-10 bg-black bg-opacity-50 flex items-end justify-center rounded-lg cursor-pointer"
-            onClick={() => setShowGeneratePopup(true)}
-          >
-            <Processing isLoading={true} duration={600000} />
-          </div>
-        )}
         {thumbnailUrl ? (
           <Image
             src={thumbnailUrl}
@@ -301,7 +293,7 @@ const ProjectContainer = ({
             onClick={() => setShowGeneratePopup(true)}
           >
             {projectType === "magiclip" ? (
-              <div className="flex flex-col items-center gap-1 bg-white dark:bg-gray-800 px-4 py-3 rounded-lg shadow-lg">
+              <div className="flex flex-col items-center gap-1 bg-white dark:bg-gray-800 px-4 py-2 rounded-lg shadow-lg">
                 <div className="text-gray-800 dark:text-white text-sm font-medium">
                   {getStatusText()}
                 </div>
