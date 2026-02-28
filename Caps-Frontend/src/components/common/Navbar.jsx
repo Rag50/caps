@@ -167,7 +167,7 @@ export default function Navbar() {
           </Link>
           <div className="hidden md:flex md:gap-10 md:items-center">
             <Link
-              href="/pricing"
+              href="/workspace/pricing"
               className="dark:font-black dark:text-[#B3B3B3]"
             >
               Pricing
