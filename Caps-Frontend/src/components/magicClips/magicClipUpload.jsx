@@ -43,7 +43,9 @@ const MagicClipUpload = ({}) => {
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [showMagicClips, setShowMagicClips] = useState(false);
-  const [showSmartClipPremiumPopup, setShowSmartClipPremiumPopup] = useState(false);
+
+  // we can use this later for free users
+  // const [showSmartClipPremiumPopup, setShowSmartClipPremiumPopup] = useState(false);
 
   const handleUpload = async (file) => {
     if (!file) return;
@@ -210,52 +212,53 @@ const MagicClipUpload = ({}) => {
     try {
       // 1. Check MagicClip limits
       if (user && userData?.usertype !== "premium") {
-        try {
-          const token = await getAuthToken();
+        // we can use this later for free users
+        // try {
+        //   const token = await getAuthToken();
 
-          if (!token) {
-            console.error("No authentication token available");
-            setShowSkeleton(false);
-            return;
-          }
-          // Fetch projects from new API
-          const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/projects?limit=50&type=magiclip`, {
-            method: "GET",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              accept: "application/json",
-            },
-          });
+        //   if (!token) {
+        //     console.error("No authentication token available");
+        //     setShowSkeleton(false);
+        //     return;
+        //   }
+        //   // Fetch projects from new API
+        //   const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/projects?limit=50&type=magiclip`, {
+        //     method: "GET",
+        //     headers: {
+        //       Authorization: `Bearer ${token}`,
+        //       accept: "application/json",
+        //     },
+        //   });
 
-          if (response.ok) {
-            const data = await response.json();
-            if (data.success && data.projects && data.projects.length > 0) {
-              // The API usually returns projects sorted (newest first). 
-              // We'll also filter by magiclip just in case the backend doesn't support the type query param yet.
-              const magicClips = data.projects.filter(p => p.type === "magiclip");
+        //   if (response.ok) {
+        //     const data = await response.json();
+        //     if (data.success && data.projects && data.projects.length > 0) {
+        //       // The API usually returns projects sorted (newest first). 
+        //       // We'll also filter by magiclip just in case the backend doesn't support the type query param yet.
+        //       const magicClips = data.projects.filter(p => p.type === "magiclip");
 
-              if (magicClips.length > 0) {
-                // Sort by creation date (newest first) to be absolutely sure
-                magicClips.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        //       if (magicClips.length > 0) {
+        //         // Sort by creation date (newest first) to be absolutely sure
+        //         magicClips.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-                const latestClip = magicClips[0];
-                const createdAtDate = new Date(latestClip.createdAt);
-                const hoursSinceCreation = (new Date() - createdAtDate) / (1000 * 60 * 60);
+        //         const latestClip = magicClips[0];
+        //         const createdAtDate = new Date(latestClip.createdAt);
+        //         const hoursSinceCreation = (new Date() - createdAtDate) / (1000 * 60 * 60);
 
-                if (hoursSinceCreation < 24) {
-                  setUploading(false);
-                  setShowSmartClipPremiumPopup(true);
-                  return;
-                }
-              }
-            }
-          } else {
-            console.error("Failed to fetch projects for limit check:", response.statusText);
-          }
-        } catch (err) {
-          console.error("Error checking magic clip limits:", err);
-          // Fallback: allow upload if check fails? Or block? We allow for better UX
-        }
+        //         if (hoursSinceCreation < 24) {
+        //           setUploading(false);
+        //           // setShowSmartClipPremiumPopup(true);
+        //           return;
+        //         }
+        //       }
+        //     }
+        //   } else {
+        //     console.error("Failed to fetch projects for limit check:", response.statusText);
+        //   }
+        // } catch (err) {
+        //   console.error("Error checking magic clip limits:", err);
+        //   // Fallback: allow upload if check fails? Or block? We allow for better UX
+        // }
       }
 
       let finalVideoUrl = "";
@@ -446,12 +449,12 @@ const MagicClipUpload = ({}) => {
           </div>
         </div>
       )}
-
-      {showSmartClipPremiumPopup && (
+{/* // we can use this later for free users */}
+      {/* {showSmartClipPremiumPopup && (
         <div className="fixed inset-0 z-[400] flex items-center justify-center bg-black/50 backdrop-blur-sm transition-all">
           <SmartClipPremiumPopup onClose={() => setShowSmartClipPremiumPopup(false)} />
         </div>
-      )}
+      )} */}
 
       {showMagicClips ? (
         <MagicClips />
