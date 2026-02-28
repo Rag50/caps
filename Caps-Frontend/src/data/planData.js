@@ -128,6 +128,11 @@ const planData = [
         type: "Available",
       },
       {
+        feature: "03-day storage",
+        typeImage: available,
+        type: "Available",
+      },
+      {
         feature: "AI emoji sync",
         typeImage: available,
         type: "Available",
@@ -167,6 +172,11 @@ const planData = [
       },
       {
         feature: "Up to 1440p Export",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "03-day storage",
         typeImage: available,
         type: "Available",
       },
@@ -310,6 +320,11 @@ const planData = [
         type: "Available",
       },
       {
+        feature: "03-day storage",
+        typeImage: available,
+        type: "Available",
+      },
+      {
         feature: "AI emoji sync",
         typeImage: available,
         type: "Available",
@@ -349,6 +364,11 @@ const planData = [
       },
       {
         feature: "Up to 4k Export",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "03-day storage",
         typeImage: available,
         type: "Available",
       },
@@ -441,6 +461,11 @@ const planData = [
       },
       {
         feature: "Up to 4k Export",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "03-day storage",
         typeImage: available,
         type: "Available",
       },
