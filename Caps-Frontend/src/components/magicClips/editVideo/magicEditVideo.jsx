@@ -74,6 +74,15 @@ const MagicEditVideo = () => {
   const [loadedThumbnails, setLoadedThumbnails] = useState({});
   const exportButtonRef = useRef(null);
 
+  useEffect(() => {
+    // Check for navigation type
+    const [navigation] = performance.getEntriesByType('navigation');
+
+    if (navigation && navigation.type === 'reload') {
+      router.push('/workspace/projects');
+    }
+  }, [router]);
+
   const LoadingSpinner = ({
     size = "h-12 w-12",
     blur = "backdrop-blur-sm",
