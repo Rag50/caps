@@ -179,6 +179,7 @@ export default function Login({ type, api, onLoginSuccess, className, isPopup })
         image: "https://api.dicebear.com/9.x/pixel-art/png",
         usertype: "free",
         videomins: 20,
+        magicmins: 60,
       });
       let name = email.split("@")[0];
       if (onLoginSuccess) {
