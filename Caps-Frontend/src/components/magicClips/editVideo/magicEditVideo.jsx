@@ -75,13 +75,13 @@ const MagicEditVideo = () => {
   const exportButtonRef = useRef(null);
 
   useEffect(() => {
-    // Check for navigation type
-    const [navigation] = performance.getEntriesByType('navigation');
-
-    if (navigation && navigation.type === 'reload') {
+    // If videoData has no clips, it means the context was lost (e.g. hard page reload).
+    // Do NOT redirect if navigating here via router.push — videoData will be populated.
+    if (!videoData?.clips?.length) {
       router.push('/workspace/projects');
     }
-  }, [router]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const LoadingSpinner = ({
     size = "h-12 w-12",
