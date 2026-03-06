@@ -215,6 +215,21 @@ const MagicClipUpload = ({}) => {
     }
   };
 
+  const getBestYouTubeThumbnail = (videoId, thumbnails) => {
+    const apiThumbnailUrl =
+      thumbnails?.maxres?.url ||
+      thumbnails?.standard?.url ||
+      thumbnails?.high?.url ||
+      thumbnails?.medium?.url ||
+      thumbnails?.default?.url;
+
+    if (apiThumbnailUrl) return apiThumbnailUrl;
+
+    if (!videoId) return "";
+
+    return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+  };
+
   const handleGetVideo = async (url) => {
     setError("");
     setIsFetchingVideo(true);
@@ -223,7 +238,7 @@ const MagicClipUpload = ({}) => {
       setError("Please enter a valid YouTube Video or Shorts URL.");
       showToastError("Please enter a valid YouTube Video or Shorts URL.");
       setIsFetchingVideo(false);
-      return;
+      return false;
     }
 
     const videoId = getYouTubeID(url);
@@ -231,7 +246,7 @@ const MagicClipUpload = ({}) => {
       setError("Invalid YouTube URL. Please check and try again.");
       showToastError("Invalid YouTube URL. Please check and try again.");
       setIsFetchingVideo(false);
-      return;
+      return false;
     }
 
     // Fetch video info from YouTube Data API v3
@@ -240,7 +255,7 @@ const MagicClipUpload = ({}) => {
     if (!videoInfo) {
       // Error already shown in fetchYouTubeVideoInfo
       setIsFetchingVideo(false);
-      return;
+      return false;
     }
 
     const { duration, title, thumbnails } = videoInfo;
@@ -265,29 +280,25 @@ const MagicClipUpload = ({}) => {
           showToastError(`Insufficient magic credits! Video: ${durationInMinutes} mins, Available: ${userMagicMins} mins`);
           setShowSmartClipPremiumPopup(true);
           setIsFetchingVideo(false);
-          return;
+          return false;
         }
       }
     }
 
-    // Set thumbnail from YouTube API response
-    if (thumbnails) {
-      const thumbnailUrl = 
-        thumbnails.maxres?.url || 
-        thumbnails.standard?.url || 
-        thumbnails.high?.url || 
-        thumbnails.medium?.url || 
-        thumbnails.default?.url;
-      
-      if (thumbnailUrl) {
-        setThumbnailUrl(thumbnailUrl);
-      } else {
-        setError("Thumbnail not found. Try another video.");
-        showToastError("Thumbnail not found. Try another video.");
-      }
+    // Credits are valid: fetch and set thumbnail immediately
+    const resolvedThumbnailUrl = getBestYouTubeThumbnail(videoId, thumbnails);
+
+    if (resolvedThumbnailUrl) {
+      setThumbnailUrl(resolvedThumbnailUrl);
+      setShowVideo(true);
+      setIsFetchingVideo(false);
+      return true;
     }
-    
+
+    setError("Thumbnail not found. Try another video.");
+    showToastError("Thumbnail not found. Try another video.");
     setIsFetchingVideo(false);
+    return false;
   };
 
   const confirmUpload = async (e) => {
@@ -618,10 +629,6 @@ const MagicClipUpload = ({}) => {
                     onClick={async () => {
                       if (!isFetchingVideo && YouTubeLink && YouTubeLink.trim()) {
                         await handleGetVideo(YouTubeLink);
-                        // Only show video if no errors occurred
-                        if (thumbnailUrl || videoDuration > 0) {
-                          setShowVideo(true);
-                        }
                       }
                     }}
                     disabled={isFetchingVideo || !YouTubeLink.trim()}
