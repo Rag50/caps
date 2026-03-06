@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import Button from "./Button";
-import { useRouter } from "next/navigation";
+import { useRouter,usePathname } from "next/navigation";
 import { RxCross1 } from "./Icons";
 import logoDark from "../../assets/logo-dark.svg";
 import logo from "../../assets/logo.svg";
@@ -14,6 +14,7 @@ import arrow from "../../assets/icon/logoutArrow.png";
 // ThemeToggle disabled due to inconsistent styling in dark mode
 // TODO: Fix dark mode styling and re-enable
 import ThemeToggle from "../ui/ThemeToggle";
+
 const MobileNavbar = ({
   open,
   setOpen,
@@ -23,6 +24,8 @@ const MobileNavbar = ({
   router,
 }) => {
   const { systemTheme, theme, setTheme } = useTheme();
+  const routerr = useRouter();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const menuItems = [
     {
@@ -41,6 +44,7 @@ const MobileNavbar = ({
       href: "/feedback",
     },
   ];
+  const isProjectPage = pathname === "/workspace/projects";
 
   const handleNavigate = (path) => {
     setIsOpen(false);
@@ -51,7 +55,7 @@ const MobileNavbar = ({
     <div
       className={`md:hidden fixed top-0 left-0 
                 ${open ? " visible" : " -translate-x-[50rem] invisible"} 
-                flex flex-col gap-3 h-[100vh] w-[68%] z-[100] bg-white duration-300 p-2 sm:pl-15`}
+                flex flex-col gap-3 h-[100vh] w-[68%] z-[100] bg-white duration-300 p-2 sm:pl-15 overflow-y-auto`}
     >
       <div className="flex items-center justify-between text-black">
         <Link href="/" className="px-5 mt-6">
@@ -155,9 +159,9 @@ const MobileNavbar = ({
               <div
                 className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
                   userData.usertype === "free"
-                    ? "text-[#3FB81B] bg-white"
-                    : "bg-[#FFFFFF] text-[#A043E4] dark:bg-gray-900"
-                }`}
+                  ? "text-[#3FB81B] bg-white"
+                  : "bg-[#FFFFFF] text-[#A043E4] dark:bg-gray-900"
+                  }`}
               >
                 {userData.usertype === "free" ? "Free" : "Premium"}
               </div>
@@ -176,9 +180,9 @@ const MobileNavbar = ({
                 <div
                   className={`h-2 rounded-full ${
                     getDynamicWidth(userData?.videomins) < 30
-                      ? "bg-red-500"
-                      : "bg-[#2E7D32]"
-                  }`}
+                    ? "bg-red-500"
+                    : "bg-[#2E7D32]"
+                    }`}
                   style={{
                     width: `${getDynamicWidth(userData?.videomins)}%`,
                   }}
@@ -212,7 +216,7 @@ const MobileNavbar = ({
           </div>
         </div>
       ) : (
-        <div className="px-8 absolute bottom-[40%]">
+        <div className="px-8 mt-auto mb-[130%]">
           <Button
             name={"Get Started"}
             buttonColor={
@@ -220,7 +224,13 @@ const MobileNavbar = ({
                 ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
                 : "bg-black"
             }
-            onClick={() => router.push("/login")}
+            onClick={() => {
+              if (isProjectPage) {
+                routerr.push("/login");
+              } else {
+                routerr.push("/workspace/projects");
+              }
+            }}
           />
         </div>
       )}

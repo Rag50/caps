@@ -35,6 +35,7 @@ import { useTheme } from "../../context/ThemeContext";
 import BottomSheet from "../common/bottomsheet";
 import TopRightNotification from "../common/topnotification";
 import { getuid } from "process";
+import { X } from "lucide-react";
 export default function Login({ type, api, onLoginSuccess, className, isPopup }) {
   const router = useRouter();
   const auth = getAuth(app);
@@ -178,6 +179,7 @@ export default function Login({ type, api, onLoginSuccess, className, isPopup })
         image: "https://api.dicebear.com/9.x/pixel-art/png",
         usertype: "free",
         videomins: 20,
+        magicmins: 60,
       });
       let name = email.split("@")[0];
       if (onLoginSuccess) {
@@ -236,7 +238,7 @@ export default function Login({ type, api, onLoginSuccess, className, isPopup })
       )}
       <div className={`flex justify-center items-center p-[18px] md:p-0 ${className || "mt-40"}`}>
         <div
-          className={`p-4 sm:p-6 border-2 border-tertiary bg-white rounded-[14px] w-full max-w-[378px] sm:shadow-lg sm:max-w-[453px] ${isPopup ? 'fixed bottom-9' : ''}`}
+          className={`p-4 sm:p-6 border-2 border-tertiary bg-white rounded-[14px] w-full max-w-[370px] sm:shadow-lg sm:max-w-[453px] ${isPopup ? 'fixed top-[40%] md:top-[20%]' : ''}`}
           style={{ fontFamily: "Anton, sans-serif" }}
         >
           {" "}
@@ -247,10 +249,18 @@ export default function Login({ type, api, onLoginSuccess, className, isPopup })
           ) : (
             <>
               <div
-                className="text-center mt-6 text-[28px] text-gray-700 dark:text-white"
+                className="relative flex justify-center items-center mt-6 text-[28px] text-gray-700 dark:text-white"
                 style={{ fontFamily: "Anton, sans-serif" }}
               >
-                One Click Away
+                <span>One Click Away</span>
+                <div className="absolute right-0 -top-8">
+                  <button
+                    onClick={() => router.back()}
+                    className="text-black z-50 border border-dashed"
+                  >
+                    <X size={26} />
+                  </button>
+                </div>
               </div>
               <div className="text-center mt-4 md:text-[18px] text-[16px] text-gray-700 dark:text-white">
                 Explore without limits – It’s free and easy!

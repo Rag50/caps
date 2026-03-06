@@ -27,8 +27,11 @@ const AppSideBar = () => {
   const user = auth.currentUser;
   const { userData } = useUserData(user?.uid);
   const [selectedItem, setSelectedItem] = useState(null);
-  const hideBar = HIDE_NAVBAR_ROUTES.includes(pathname);
+
   const isOnboarding = pathname.includes("/onboarding");
+  const isMagicEditVideo = pathname.includes("magicEditVideo");
+  const hideBar = 
+  HIDE_NAVBAR_ROUTES.includes(pathname) && !isMagicEditVideo;
   const menuItems = useMemo(() => {
     const baseItems = [
       {
@@ -89,7 +92,7 @@ const AppSideBar = () => {
         className={`w-[252px] h-[191px] mt-[50px] px-3 py-5 rounded-lg flex flex-col gap-0 justify-between
       ${theme === "dark" ? "bg-[#27272A]" : "bg-custom-light-gradient"}`}
       >
-        {hideBar ? (
+        {hideBar || !userData ? (
           <div className="flex flex-col items-center justify-between h-full space-y-3 text-center">
             <div className="flex flex-col space-y-1">
               <h1
@@ -152,18 +155,22 @@ const AppSideBar = () => {
                 {userData.usertype === "free" ? "Free" : "Premium"}
               </div>
             )}
-            <div className="w-full">
-              <div>
-                <span className="mr-2 font-semibold text-stone-800 dark:text-white">
-                  {formatMins(userData?.videomins)}
-                </span>
-                <span className="text-stone-600 dark:text-white">
-                  mins remaining
-                </span>
-              </div>
-              {renderProgressBar()}
-            </div>
-            {renderUserTypeInfo()}
+            {userData && (
+              <>
+                <div className="w-full">
+                  <div>
+                    <span className="mr-2 font-semibold text-stone-800 dark:text-white">
+                      {formatMins(userData?.videomins)}
+                    </span>
+                    <span className="text-stone-600 dark:text-white">
+                      mins remaining
+                    </span>
+                  </div>
+                  {renderProgressBar()}
+                </div>
+                {renderUserTypeInfo()}
+              </>
+            )}
           </div>
         )}
       </div>

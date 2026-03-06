@@ -25,23 +25,68 @@ const ProjectContainer = ({
   status,
   videoindex,
   updateVideoName,
+  projectType,
 }) => {
-  // console.log("thumbnail url is : ", thumbnailUrl);
   const [isOpen, setIsOpen] = useState(false);
   const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
   const [showGeneratePopup, setShowGeneratePopup] = useState(false);
-  const { theme } = useTheme();
   const [Rename, setRename] = useState(false);
   const [newName, setNewName] = useState(videoName);
   const { renderingProjectId, setRenderingProjectId } = useAppContext();
-  // console.log("date", createdAt);
   const auth = getAuth(app);
-  // console.log("outPutvideo url received as prop is : ", outputVideoUrl);
+  const [etaSeconds, setEtaSeconds] = useState(600); // Start with 10 minutes (600 seconds)
+  const timerStartedRef = useRef(false);
 
   const dropdownRef = useRef(null);
   const dropdownContentRef = useRef(null);
-  // console.log("date", createdAt);const dropdownRef = useRef(null);
-  // console.log("date", createdAt);
+
+  // Helper to format the number (e.g., 1 becomes "01")
+  const formattedNumber = videoindex.toString().padStart(2, "0");
+
+  // Helper to check if video is in processing state
+  const isProcessing = () => {
+    const processingStatuses = [
+      "uploading",
+      "processing",
+      "downloading",
+      "extracting_audio",
+      "uploading_audio",
+      "transcribing",
+      "finding_clips"
+    ];
+    return processingStatuses.includes(status) || (status && status.startsWith("processing_clips_"));
+  };
+
+  // Helper to get human-readable status text
+  const getStatusText = () => {
+    switch (status) {
+      case "uploading":
+        return "Uploading...";
+      case "processing":
+        return "Processing...";
+      case "downloading":
+        return "Downloading video...";
+      case "extracting_audio":
+        return "Extracting audio...";
+      case "uploading_audio":
+        return "Uploading audio...";
+      case "transcribing":
+        return "Transcribing...";
+      case "finding_clips":
+        return "Finding clips...";
+      case "completed":
+        return "Completed";
+      case "failed":
+        return "Failed";
+      default:
+        // Handle processing_clip_N statuses
+        if (status && status.startsWith("processing_clips_")) {
+          const clipNumber = status.replace("processing_clips_", "");
+          return `Processing clip ${clipNumber}...`;
+        }
+        // return "Processing...";
+    }
+  };
 
   const toggleDropdown = () => {
     if (!isOpen && dropdownRef.current) {
@@ -77,9 +122,9 @@ const ProjectContainer = ({
             video_url: gcsUrl, // Using the properly formatted GCS URL
           },
           headers: token ? { Authorization: `Bearer ${token}` } : {},
-        }
+        },
       );
-      const signedUrl = downloadVideoResponse.data.signed_url;
+      const signedUrl = gcsUrl;
       return signedUrl;
     } catch (downloaderror) {
       console.error("Error downloading video:", downloaderror);
@@ -87,51 +132,20 @@ const ProjectContainer = ({
     }
   };
 
-  const handledownloadVideo = async (outputVideoUrl) => {
-    // "outputVideoUrl": "gs://subtitlegen-output/rendered-1763667079532.mp4",
-    // extract the filename from the gcs url
-    const filename = outputVideoUrl.split("/").pop();
-    const gcsUrl = `https://storage.googleapis.com/subtitlegen-output/${filename}`;
-
-    // Show downloading toast
-    const downloadingToast = toast.loading("Downloading video...");
-
-    try {
-      const signedUrl = await getsignedUrl(gcsUrl);
-
-      // Use axios instead of fetch to handle the download
-      const response = await axios({
-        url: signedUrl,
-        method: "GET",
-        responseType: "blob",
-        withCredentials: false, // Disable sending credentials to avoid CORS preflight
-      });
-
-      // Create blob from response
-      const blob = new Blob([response.data], { type: "video/mp4" });
-
-      // Create download link
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute(
-        "download",
-        `capsAI-video-${videoName || "untitled"}.mp4`
-      );
-
-      // Append to document, click, and cleanup
-      document.body.appendChild(link);
-      link.click();
-      link.parentNode.removeChild(link);
-      window.URL.revokeObjectURL(url);
-
-      toast.success("Video downloaded successfully!", { id: downloadingToast });
-    } catch (error) {
-      console.error("Error downloading video:", error);
-      toast.error("Failed to download video. Please try again.", {
-        id: downloadingToast,
-      });
+  const handledownloadVideo = (outputVideoUrl) => {
+    if (!outputVideoUrl) {
+      toast.error("No video available for download.");
+      return;
     }
+    // For public S3 links, this will let the browser handle the download natively and show its own progress UI.
+    // For best results, set Content-Disposition: attachment on the S3 object metadata.
+    const link = document.createElement("a");
+    link.href = outputVideoUrl;
+    link.setAttribute("download", `capsAI-video-${videoName || "untitled"}.mp4`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    toast.success("Video download started");
   };
 
   // 🔽 Auto-download logic when project is rendered
@@ -151,6 +165,40 @@ const ProjectContainer = ({
       setRenderingProjectId(null);
     }
   }, [renderingProjectId, projectid, status, outputVideoUrl]);
+
+  // 🔽 ETA countdown timer for magiclips
+  useEffect(() => {
+    // Start timer when processing begins for magiclips
+    if (projectType === "magiclip" && isProcessing() && !timerStartedRef.current) {
+      timerStartedRef.current = true;
+      setEtaSeconds(300); // Reset to 5 minutes when processing starts
+    }
+
+    // Countdown timer - only run if processing and time remaining
+    if (projectType === "magiclip" && isProcessing() && etaSeconds > 0) {
+      const timer = setInterval(() => {
+        setEtaSeconds((prev) => Math.max(0, prev - 1));
+      }, 1000);
+
+      return () => clearInterval(timer);
+    }
+
+    // Stop and reset timer when status becomes completed or failed
+    if (status === "completed" || status === "failed" || !isProcessing()) {
+      timerStartedRef.current = false;
+      setEtaSeconds(300); // Reset for next time
+    }
+  }, [projectType, status, etaSeconds, isProcessing]);
+
+  // Format seconds to "Xm Ys" or "Ys"
+  const formatEta = (seconds) => {
+    if (seconds >= 60) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${m}m ${s}s`;
+    }
+    return `${seconds}s`;
+  };
 
   // 🔽 Close dropdown on click outside
   useEffect(() => {
@@ -179,7 +227,7 @@ const ProjectContainer = ({
             onClick={() => setShowGeneratePopup(false)}
           ></div>
           <div className="relative z-50">
-            <GeneratePopup onClose={() => setShowGeneratePopup(false)} />
+            <GeneratePopup onClose={() => setShowGeneratePopup(false)} projectType={projectType} />
           </div>
         </div>
       )}
@@ -219,7 +267,12 @@ const ProjectContainer = ({
       )}
 
       <div className="relative group w-full sm:w-[188px] h-[136px]">
-        {/* {console.log("thumbnail url is : ", thumbnailUrl)} */}
+        <div className="absolute top-1 right-1 z-10 bg-white/90 px-2 py-1 rounded-full text-black text-xs font-bold">
+          <span className="flex gap-1">
+            {projectType === "magiclip" ? "Smart Clips" : "Subtitle"}
+            {projectType === "magiclip" && <span>{formattedNumber}</span>}
+          </span>
+        </div>
         {thumbnailUrl ? (
           <Image
             src={thumbnailUrl}
@@ -234,12 +287,28 @@ const ProjectContainer = ({
             Your browser does not support the video tag.
           </video>
         )}
-        {status === "processing" && (
+        {isProcessing() && (
           <div
-            className="absolute inset-0 z-10 bg-black bg-opacity-50 mb-4 flex items-end justify-center rounded-lg cursor-pointer"
+            className="absolute inset-0 z-10 bg-black bg-opacity-50 flex items-center justify-center rounded-lg cursor-pointer"
             onClick={() => setShowGeneratePopup(true)}
           >
-            <Processing isLoading={true} />
+            {projectType === "magiclip" ? (
+              <div className="flex flex-col items-center gap-1 bg-white dark:bg-gray-800 px-4 py-2 rounded-lg shadow-lg">
+                <div className="text-gray-800 dark:text-white text-sm font-medium">
+                  {getStatusText()}
+                </div>
+                <div className="text-gray-600 dark:text-gray-300 text-xs">
+                  ETA {etaSeconds > 0 ? formatEta(etaSeconds) : "Completing..."}
+                </div>
+              </div>
+            ) : (
+              <Processing isLoading={true} duration={status === "uploading" ? 600000 : undefined} />
+            )}
+          </div>
+        )}
+        {status === "failed" && (
+          <div className="absolute inset-0 z-10 bg-red-600 bg-opacity-70 flex items-center justify-center rounded-lg">
+            <div className="text-white text-sm font-medium">Failed</div>
           </div>
         )}
         <div className="flex absolute inset-0 justify-center items-center opacity-0 group-hover:opacity-100">
@@ -325,7 +394,7 @@ const ProjectContainer = ({
                     </button>
                   </div>
                 </div>,
-                document.body
+                document.body,
               )}
           </div>
         </div>

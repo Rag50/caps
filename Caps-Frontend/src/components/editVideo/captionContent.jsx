@@ -4,6 +4,7 @@ import VideoCaptionComponents from "./VideoCaptionComponents";
 import SidebarControls from "./SidebarControls";
 import Image from "next/image";
 import { useCurrentPlayerFrame } from "../../hooks/useCurrentPlayerFrame";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 
 const CaptionContent = ({
   videoOptionSession,
@@ -23,10 +24,13 @@ const CaptionContent = ({
   fontSize,
   setFontSize,
   captionVersion = 0,
+  wordsPerFrame,
+  setWordsPerFrame,
 }) => {
   const frame = useCurrentPlayerFrame(playerRef);
   const fps = 30;
   const currentTime = frame / fps;
+  const isMobile = useIsMobile();
 
   // console.log("CaptionContent props:", {
   //   videoOptionSession,
@@ -43,13 +47,15 @@ const CaptionContent = ({
   return (
     <div className="max-h-full mt-2 overflow-y-auto rounded-t-xl scrollbar-hidden">
       {/* SidebarControls moved to video preview area for mobile */}
-      <SidebarControls
-        yPosition={yPosition}
-        setYPosition={setYPosition}
-        fontSize={fontSize}
-        setFontSize={setFontSize}
-        handleClickd={handleClickd}
-      />
+      {!isMobile && (
+        <SidebarControls
+          yPosition={yPosition}
+          setYPosition={setYPosition}
+          fontSize={fontSize}
+          setFontSize={setFontSize}
+          handleClickd={handleClickd}
+        />
+      )}
       {videoOptionSession === "Style" ? (
         <VideoStyleComponent
           handleFontClick={handleFontClick}
@@ -58,11 +64,39 @@ const CaptionContent = ({
           selectedStyle={selectedStyle}
         />
       ) : (
-        <div className="overflow-y-auto px-2 py-2">
+        <div className="overflow-y-auto px-2">
+          <div className="mb-6 px-0">
+            <h3 className="text-white font-semibold mb-4 text-[18px]">
+              Words Per Frame
+            </h3>
+            <div className="flex bg-[#262729] sm:bg-[#F0F0F0] p-1 py-1.5 px-2 rounded-lg sm:rounded-md">
+              {[1, 2, 3, 4].map((num) => (
+                <button
+                  key={num}
+                  onClick={() => setWordsPerFrame(num)}
+                  className={`
+        flex-1 py-1.5 text-sm font-bold rounded-lg transition-all duration-200
+        ${
+          wordsPerFrame === num
+            ? "bg-black border sm:bg-white border-[#007AFF] text-[#007AFF] shadow-sm"
+            : "text-[#6C6C6E] border border-transparent"
+        }
+      `}
+                >
+                  {num.toString().padStart(2, "0")}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {captions && captions.length > 0 ? (
             captions.map((caption, index) => {
               // Include captionVersion in key to force remount on emoji toggle
-              const captionText = (caption.text || caption.value || '').toString();
+              const captionText = (
+                caption.text ||
+                caption.value ||
+                ""
+              ).toString();
               const keyString = `${captionVersion}-${index}-${captionText.substring(0, 50)}`;
               return (
                 <VideoCaptionComponents

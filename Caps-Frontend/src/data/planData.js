@@ -102,10 +102,10 @@ const planData = [
     validity: 30,
     features: [
       {
-        feature: "40 Minute Uploads",
+        feature: "20 Minute Uploads",
         typeImage: available,
         type: "Available",
-        mins: 40,
+        mins: 20,
       },
       {
         feature: "No watermark",
@@ -118,22 +118,22 @@ const planData = [
         type: "Available",
       },
       {
-        feature: "Add Ai emojis",
+        feature: "Ai emojis + premium fonts",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Access to premium fonts",
+        feature: "Up to 1080p Export",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "1080p / 4K Import & Export",
+        feature: "03-day storage",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Unlimited video import size",
+        feature: "AI emoji sync",
         typeImage: available,
         type: "Available",
       },
@@ -150,10 +150,10 @@ const planData = [
     validity: 45,
     features: [
       {
-        feature: "70 Minute Uploads",
+        feature: "60 Minute Uploads",
         typeImage: available,
         type: "Available",
-        mins: 70,
+        mins: 60,
       },
       {
         feature: "No watermark",
@@ -166,22 +166,22 @@ const planData = [
         type: "Available",
       },
       {
-        feature: "Add Ai emojis",
+        feature: "Ai emojis + premium fonts",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Access to premium fonts",
+        feature: "Up to 1440p Export",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "1080p / 4K Import & Export",
+        feature: "03-day storage",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Unlimited video import size",
+        feature: "AI emoji sync",
         typeImage: available,
         type: "Available",
       },
@@ -294,10 +294,10 @@ const planData = [
     validity: 60,
     features: [
       {
-        feature: "240 Minute Uploads",
+        feature: "180 Minute Uploads",
         typeImage: available,
         type: "Available",
-        mins: 240,
+        mins: 180,
       },
       {
         feature: "No watermark",
@@ -310,22 +310,22 @@ const planData = [
         type: "Available",
       },
       {
-        feature: "Add Ai emojis",
+        feature: "Ai emojis + premium fonts",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Access to premium fonts",
+        feature: "Up to 4k Export",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "1080p / 4K Import & Export",
+        feature: "03-day storage",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Unlimited video import size",
+        feature: "AI emoji sync",
         typeImage: available,
         type: "Available",
       },
@@ -336,16 +336,16 @@ const planData = [
   },
   {
     plan: "Pay As You Go",
-    price: 499,
+    price: 599,
     usdprize: 14.99,
     delay: 120,
     validity: 90,
     features: [
       {
-        feature: "400 Minute Uploads",
+        feature: "450 Minute Uploads",
         typeImage: available,
         type: "Available",
-        mins: 400,
+        mins: 450,
       },
       {
         feature: "No watermark",
@@ -358,22 +358,22 @@ const planData = [
         type: "Available",
       },
       {
-        feature: "Add Ai emojis",
+        feature: "Ai emojis + premium fonts",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Access to premium fonts",
+        feature: "Up to 4k Export",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "1080p / 4K Import & Export",
+        feature: "03-day storage",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Unlimited video import size",
+        feature: "AI emoji sync",
         typeImage: available,
         type: "Available",
       },
@@ -442,7 +442,7 @@ const planData = [
         feature: "1000 Minute Uploads",
         typeImage: available,
         type: "Available",
-        mins: 900,
+        mins: 1000,
       },
       {
         feature: "No watermark",
@@ -450,22 +450,27 @@ const planData = [
         type: "Available",
       },
       {
-        feature: "AI auto Subtitle Generation",
+        feature: "Subtitle Animation",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Add Emojis",
+        feature: "Ai emojis + premium fonts",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "1080p / 4K Import & Export",
+        feature: "Up to 4k Export",
         typeImage: available,
         type: "Available",
       },
       {
-        feature: "Unlimited video import size",
+        feature: "03-day storage",
+        typeImage: available,
+        type: "Available",
+      },
+      {
+        feature: "AI emoji sync",
         typeImage: available,
         type: "Available",
       },

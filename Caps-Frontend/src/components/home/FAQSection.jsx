@@ -20,7 +20,6 @@ const initialQuestions = [
     answer: "In typical use, Capsai achieves over 95% word‑level accuracy in clear, noise‑free recordings. For challenging audio (background noise, multiple speakers), accuracy remains above 90%, and you can instantly edit transcripts in our built‑in editor to correct any discrepancies.",
   },
   {
-    
     id: "4",
     question: "4. Can I customize the subtitle appearance?",
     answer: `Yes. In our online editor you can adjust:
@@ -59,6 +58,20 @@ const additionalQuestions = [
   },
 ];
 
+// AUTOMATICALLY GENERATE SEO SCHEMA (JSON-LD)
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HOMEPAGE",
+  "mainEntity": additionalQuestions.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer,
+    },
+  })),
+};
+
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState("1");
   const [showAll, setShowAll] = useState(false);
@@ -73,6 +86,11 @@ export default function FAQSection() {
 
   return (
     <div className="flex flex-col items-center md:items-start justify-between gap-10 px-6 py-20 bg-white dark:bg-black w-[98%] mx-auto lg:flex-row">
+      {/* Inject SEO Schema directly into the head/body */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Left Heading */}
       <div className="lg:w-1/2">
         <h1

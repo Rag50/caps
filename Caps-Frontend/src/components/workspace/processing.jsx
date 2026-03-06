@@ -1,59 +1,67 @@
 import React, { useState, useEffect } from 'react';
 
 const Processing = ({ 
-  isLoading = true 
+  isLoading = true,
+  duration = 80000 // Default: 80 seconds
 }) => {
   const [progress, setProgress] = useState(0);
-  const [eta, setEta] = useState("45s");
+
+  // Helper function to format seconds into "1m 20s" or "50s"
+  const formatTime = (seconds) => {
+    if (seconds >= 60) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${m}m ${s}s`;
+    }
+    return `${seconds}s`;
+  };
+
+  // Initialize ETA based on the passed duration
+  const [eta, setEta] = useState(() => formatTime(Math.ceil(duration / 1000)));
 
   useEffect(() => {
     if (!isLoading) return;
 
-    // Total duration: 45 seconds (45000ms) but stop at 90%
-    const totalDuration = 45000;
-    const maxProgress = 90; // Stop at 90%
+    // Use the 'duration' prop instead of a hardcoded value
+    const maxProgress = 99; 
     const startTime = Date.now();
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
-      const calculatedProgress = (elapsed / totalDuration) * 100;
+      
+      // Calculate progress based on the dynamic duration
+      const calculatedProgress = (elapsed / duration) * 100;
       const newProgress = Math.min(calculatedProgress, maxProgress);
       
       setProgress(Math.floor(newProgress));
 
-      // Calculate remaining time based on reaching 90%
-      const timeToNinety = (totalDuration * maxProgress) / 100;
-      const remainingMs = timeToNinety - elapsed;
+      // Calculate remaining time
+      const timeToTarget = (duration * maxProgress) / 100;
+      const remainingMs = timeToTarget - elapsed;
       const remainingSec = Math.max(Math.ceil(remainingMs / 1000), 0);
       
       if (remainingSec > 0 && newProgress < maxProgress) {
-        setEta(`${remainingSec}s`);
+        setEta(formatTime(remainingSec));
       } else {
-        setEta(""); // Clear ETA when we reach 90%
+        setEta(""); 
       }
 
-      // Stop updating when we reach 90%
       if (newProgress >= maxProgress) {
         clearInterval(interval);
       }
-    }, 100); // Update every 100ms for smooth animation
+    }, 100); 
 
     return () => clearInterval(interval);
-  }, [isLoading]);
+  }, [isLoading, duration]); // Add duration to dependencies
 
   return (
     <div className="relative w-[140px] h-[44px] bg-white rounded-lg overflow-hidden shadow-sm select-none">
-      {/* 1. Animated Progress Background Layer */}
       <div 
         className="absolute top-0 left-0 h-full bg-[#007BFF] opacity-[0.15] transition-all duration-300 ease-out"
         style={{ width: `${Math.min(Math.max(progress, 0), 100)}%` }}
       />
 
-      {/* 2. Content Layer (Icon + Text) */}
       <div className="relative z-10 flex items-center justify-center h-full w-full px-3 gap-2">
-        
-        {/* Clock Icon (Extracted from your SVG) */}
-        {/* ViewBox adjusted to crop exactly around the icon coordinates (x:15, y:13, w:19, h:19) */}
         <svg 
           width="19" 
           height="19" 

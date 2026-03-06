@@ -1,0 +1,21 @@
+steps:
+  # 1. Pull last image for caching (ignore error on first run)
+  - name: 'gcr.io/cloud-builders/docker'
+    entrypoint: 'bash'
+    args:
+      - -c
+      - |
+          docker pull $_LOCATION-docker.pkg.dev/$PROJECT_ID/$REPO/$IMAGE:latest || true
+
+  # 2. Build using cache
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      [
+        "build",
+        "-t", "$_LOCATION-docker.pkg.dev/$PROJECT_ID/$REPO/$IMAGE:latest",
+        "--cache-from", "$_LOCATION-docker.pkg.dev/$PROJECT_ID/$REPO/$IMAGE:latest",
+        "."
+      ]
+
+images:
+  - "$_LOCATION-docker.pkg.dev/$PROJECT_ID/$REPO/$IMAGE:latest"

@@ -92,7 +92,7 @@ export default function HomePageClient() {
       <div
         className={`fixed z-10 flex md:hidden ${appbarcolor ? "bg-white" : "bg-[#29292B]"} dark:bg-[#29292B] bottom-0 left-0 right-0 h-17 justify-around items-center py-4 transition-transform duration-300 ${showAppBar ? "translate-y-0" : "translate-y-full"}`}
       >
-        <Link className="w-fit h-fit" href="/upload-video">
+        <Link className="w-fit h-fit" href="/workspace/projects">
           <div
             className="flex w-[313px] h-[51px] justify-center items-center py-4 px-12 rounded-full"
             style={

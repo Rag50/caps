@@ -2,19 +2,14 @@
 
 import Image from "next/image";
 import React, { useState } from "react";
-import { IoClose } from "react-icons/io5";
-import { Close, YouTube } from "@mui/icons-material";
 import Inflag from "../../assets/Ind.png";
 import Usflag from "../../assets/Usflag.png";
-import Link from "next/link";
-import LottieAnimation from "../common/LottieAnimation";
 import Lottie from "lottie-react";
 import animationData from "../../assets/exportanimation.json";
 import { IoIosArrowDown } from "react-icons/io";
 import videoIcon from "../../assets/video/video-icon-black.png"; ///video/video-icon-black.png
 import hinglish from "../../assets/icon/hinglish.png";
 import ToastError, { showToastError } from "../ui/ToastError";
-import toast from "react-hot-toast";
 import MagicClips from "../workspace/magicClips";
 import AppSideBar from "../appsidebar";
 import AppNavBar from "../appnavbar";
@@ -22,12 +17,16 @@ import { SidebarProvider } from "../../context/SidebarContext";
 import axios from "axios";
 import { useAppContext } from "@/context/AppContext";
 import { useRouter } from "next/navigation";
+import { extractThumbnailFromFile } from "../../utils/videoThumbnail";
+import { getFirestore } from "firebase/firestore";
+import { app } from "../../utils/firebaseConfig";
+import SmartClipPremiumPopup from "./SmartClipPremiumPopup";
+
+const db = getFirestore(app);
 
 const MagicClipUpload = ({}) => {
   const router = useRouter();
-  const [video, setVideo] = useState(null);
   const [showVideo, setShowVideo] = useState(false);
-  const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
   const [file, setFile] = useState(null);
   const [videoPreview, setVideoPreview] = useState(null);
   const [isLimitExceeded, setIsLimitExceeded] = useState(false);
@@ -37,21 +36,20 @@ const MagicClipUpload = ({}) => {
   const [videoWidth, setVideoWidth] = useState(0);
   const [videoHeight, setVideoHeight] = useState(0);
   const [showLanguage, setShowLanguage] = useState(false);
-  const [selectedLanguage, setselectedLanguage] = useState("Hinglish");
+  const [selectedLanguage, setselectedLanguage] = useState("he");
   const [selectedDuration, setSelectedDuration] = useState("Auto");
   const [YouTubeLink, setYouTubeLink] = useState("");
   const [thumbnailUrl, setThumbnailUrl] = useState("");
   const [uploading, setUploading] = useState(false);
-  const [isFetching, setIsFetching] = useState(false);
-  const [error, setError] = useState("");
-  const [showUploadError, setShowUploadError] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [showMagicClips, setShowMagicClips] = useState(false);
-  const [showProgressDialog, setShowProgressDialog] = useState(false);
+
+  // we can use this later for free users
+  // const [showSmartClipPremiumPopup, setShowSmartClipPremiumPopup] = useState(false);
 
   const handleUpload = async (file) => {
     if (!file) return;
     setShowVideo(true);
-    setShowConfirmationDialog(true);
   };
 
   const handleFileChange = (e) => {
@@ -69,7 +67,7 @@ const MagicClipUpload = ({}) => {
     setFile(null);
     e.target.value = null;
     showToastError(
-      "Video length exceeded. Please upload a video less than 3 minutes."
+      "Video length exceeded. Please upload a video less than 3 minutes.",
     );
   };
 
@@ -85,10 +83,7 @@ const MagicClipUpload = ({}) => {
       const { duration, videoWidth, videoHeight } = videoElement;
       URL.revokeObjectURL(url); // Free memory
 
-      console.log(`Video duration: ${duration} seconds`);
-      console.log(`Video resolution: ${videoWidth}x${videoHeight}`);
-
-      const nonLoggedInLimit = 180; // 3 minutes in seconds
+      const nonLoggedInLimit = 7200; // 120 minutes in seconds
 
       if (loggedIn) {
         const allowedDuration = userData.videomins * 60;
@@ -117,7 +112,6 @@ const MagicClipUpload = ({}) => {
 
   const closeModal = () => {
     setShowVideo(false);
-    setShowConfirmationDialog(false);
     setVideoPreview(null);
     setFile(null);
     setIsLimitExceeded(false);
@@ -152,11 +146,11 @@ const MagicClipUpload = ({}) => {
   };
 
   const handleGetVideo = async (url) => {
-    setError("");
+    // setError("");
 
     if (!url.trim() || !validateYouTubeUrl(url)) {
       setError("Please enter a valid YouTube Video or Shorts URL.");
-      setIsFetching(false);
+      // setIsFetching(false);
       return;
     }
 
@@ -186,9 +180,8 @@ const MagicClipUpload = ({}) => {
     } else {
       setError("Thumbnail not found. Try another video.");
     }
-    // console.log("thumbnail url is : " , thumbnailUrl);
 
-    setIsFetching(false);
+    // setIsFetching(false);
   };
 
   const { user } = useAppContext();
@@ -196,55 +189,102 @@ const MagicClipUpload = ({}) => {
   const confirmUpload = async (e) => {
     e.preventDefault();
 
-    console.log(" confirmUpload called");
-    console.log("Current state - YouTubeLink:", YouTubeLink);
-    console.log("Current state - File:", file);
-
-    // 1. Validate Input
     if (!YouTubeLink && !file) {
-      console.log("No YouTube link or local file provided.");
       setError("Please provide a YouTube link or upload a video.");
       return;
     }
 
     setUploading(true);
-    // Enable the loading UI (Progress Dialog)
-    setShowProgressDialog(true);
-    // Show confirmation dialog state as well if needed by the UI logic
-    setShowConfirmationDialog(false);
+
+    // Get auth token from Firebase user
+    const getAuthToken = async () => {
+      if (user) {
+        try {
+          return await user.getIdToken();
+        } catch (error) {
+          console.error("Error getting auth token:", error);
+          return null;
+        }
+      }
+      return null;
+    };
 
     try {
+      // 1. Check MagicClip limits
+      if (user && userData?.usertype !== "premium") {
+        // we can use this later for free users
+        // try {
+        //   const token = await getAuthToken();
+
+        //   if (!token) {
+        //     console.error("No authentication token available");
+        //     setShowSkeleton(false);
+        //     return;
+        //   }
+        //   // Fetch projects from new API
+        //   const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/projects?limit=50&type=magiclip`, {
+        //     method: "GET",
+        //     headers: {
+        //       Authorization: `Bearer ${token}`,
+        //       accept: "application/json",
+        //     },
+        //   });
+
+        //   if (response.ok) {
+        //     const data = await response.json();
+        //     if (data.success && data.projects && data.projects.length > 0) {
+        //       // The API usually returns projects sorted (newest first). 
+        //       // We'll also filter by magiclip just in case the backend doesn't support the type query param yet.
+        //       const magicClips = data.projects.filter(p => p.type === "magiclip");
+
+        //       if (magicClips.length > 0) {
+        //         // Sort by creation date (newest first) to be absolutely sure
+        //         magicClips.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        //         const latestClip = magicClips[0];
+        //         const createdAtDate = new Date(latestClip.createdAt);
+        //         const hoursSinceCreation = (new Date() - createdAtDate) / (1000 * 60 * 60);
+
+        //         if (hoursSinceCreation < 24) {
+        //           setUploading(false);
+        //           // setShowSmartClipPremiumPopup(true);
+        //           return;
+        //         }
+        //       }
+        //     }
+        //   } else {
+        //     console.error("Failed to fetch projects for limit check:", response.statusText);
+        //   }
+        // } catch (err) {
+        //   console.error("Error checking magic clip limits:", err);
+        //   // Fallback: allow upload if check fails? Or block? We allow for better UX
+        // }
+      }
+
       let finalVideoUrl = "";
+      let idToken = user && user.getIdToken ? await user.getIdToken() : null;
+      const wordCount = 3;
 
-      // 2. Handle Local File Upload
+      //
+      // 1. LOCAL FILE → INIT → upload to GCS → get gs:// url
+      //
       if (file && !YouTubeLink) {
-        console.log("Processing local file upload...");
-
-        // a. Prepare FormData for INIT
         const initFormData = new FormData();
         initFormData.append("originalFilename", file.name);
         initFormData.append("language", selectedLanguage || "en");
+        initFormData.append("word_count", String(wordCount));
+        initFormData.append("uid", user?.uid || "");
 
-        // Optional: Include user data if available (mirroring UploadSimple)
-        if (userData) {
-          initFormData.append("useerdata", JSON.stringify(userData));
-          initFormData.append("uid", user?.uid || "");
+        // thumbnail (best-effort)
+        try {
+          const thumbnailData = await extractThumbnailFromFile(file, 1);
+          initFormData.append("thumbnail", thumbnailData.blob, "thumbnail.jpg");
+        } catch (thumbnailError) {
+          console.error("[MagicClipUpload] Failed to extract thumbnail:", thumbnailError);
         }
 
-        console.log(
-          "Sending /api/process-video-init request with FormData:",
-          initFormData
-        );
-
-        // b. Get Firebase Token
-        let idToken = null;
-        if (user && user.getIdToken) {
-          idToken = await user.getIdToken();
-        }
-
-        // c. Call INIT endpoint
         const initResponse = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init`,
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init-magiclip`,
           initFormData,
           {
             headers: {
@@ -254,50 +294,122 @@ const MagicClipUpload = ({}) => {
           }
         );
 
-        console.log(
-          "Received /api/process-video-init response:",
-          initResponse.data
+        const payload = initResponse?.data?.data ?? initResponse?.data;
+        const uploadUrl = payload.uploadUrl;
+        const gsUrl = payload.rawVideoUrl;     // <—— FINAL gs:// URL
+        const projectId = payload.projectId;   // <—— Use this
+
+        // Upload the file
+        await axios.put(uploadUrl, file, {
+          headers: { "Content-Type": "video/*" },
+          onUploadProgress: (progressEvent) => {
+            const percentCompleted = Math.round(
+              (progressEvent.loaded * 100) / progressEvent.total
+            );
+            setUploadProgress(percentCompleted);
+          },
+        });
+
+        // Ensure progress shows 100%
+        setUploadProgress(100);
+
+        finalVideoUrl = gsUrl;
+
+        //
+        // 2. Trigger worker (fire and forget - don't wait for response)
+        //
+        axios.post(
+          `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/process-viral-clips-worker`,
+          {
+            project_id: projectId,
+            uid: user?.uid,
+            video_url: finalVideoUrl,
+          }
+        ).catch((err) => {
+          console.error("Worker trigger error:", err);
+        });
+
+        // Navigate to workspace immediately without waiting
+        router.push("/workspace/projects");
+
+        // Reset state after navigation starts
+        setTimeout(() => {
+          setUploading(false);
+          setUploadProgress(0);
+        }, 100);
+
+      }
+      //
+      // 2. YOUTUBE URL ONLY
+      //
+      else if (YouTubeLink) {
+        const initFormData = new FormData();
+        initFormData.append("videourl", YouTubeLink);
+        initFormData.append("language", selectedLanguage || "en");
+        initFormData.append("word_count", String(wordCount));
+        initFormData.append("uid", user?.uid || "");
+
+        // For YouTube URLs, still provide a stable filename for backend bookkeeping
+        const videoId = getYouTubeID(YouTubeLink);
+        initFormData.append(
+          "originalFilename",
+          videoId ? `youtube_${videoId}.mp4` : "youtube_video.mp4"
         );
 
-        const initPayload = initResponse?.data?.data ?? initResponse?.data;
-        const gsUrl = initPayload?.rawVideoUrl;
+        // thumbnail from YouTube preview URL (best-effort)
+        try {
+          if (thumbnailUrl) {
+            const thumbResp = await fetch(thumbnailUrl);
+            if (thumbResp.ok) {
+              const thumbBlob = await thumbResp.blob();
+              initFormData.append("thumbnail", thumbBlob, "thumbnail.jpg");
+            }
+          }
+        } catch (thumbnailError) {
+          console.error("[MagicClipUpload] Failed to fetch YouTube thumbnail:", thumbnailError);
+        }
 
-        console.log("Gs URL:-", gsUrl);
-
-        const SendingGsUrl = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/generate-viral-clips`,
-          {
-            videoUrl: gsUrl,
-          },
+        const initResponse = await axios.post(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/process-video-init-magiclip`,
+          initFormData,
           {
             headers: {
-              "Content-Type": "application/json",
+              "Content-Type": "multipart/form-data",
               ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
             },
           }
         );
 
-        console.log("Successfully sent the gsUrl", SendingGsUrl.data);
+        const payload = initResponse?.data?.data ?? initResponse?.data;
+        const projectId = payload.projectId;
+        finalVideoUrl = YouTubeLink;
 
-        console.log("Successfully send the gsUrl.", SendingGsUrl);
-      } else {
+        // Trigger worker (fire and forget - don't wait for response)
+        axios.post(
+          `${process.env.NEXT_PUBLIC_API_MAGIC_URL}/api/process-viral-clips-worker`,
+          {
+            project_id: projectId,
+            uid: user?.uid,
+            video_url: finalVideoUrl,
+          }
+        ).catch((err) => {
+          console.error("Worker trigger error:", err);
+        });
+
+        // Navigate to workspace immediately for YouTube videos
+        setUploading(false);
+        router.push("/workspace/projects");
       }
-      const payload = {
-        youtubeUrl: finalVideoUrl, // Passing the local file URL or YouTube URL
-      };
 
-      console.log("Smart Clips API Payload:", payload);
-
-      // 5. Success - Show MagicClips UI
-      router.push("/workspace/projects");
-      setShowProgressDialog(false);
     } catch (err) {
-      console.error("Error in upload/processing:", err);
-      // setUploadError(err.message); // If you have error state
-      setShowProgressDialog(false);
+      console.error("Upload/Processing Error:", err);
+      router.push("/login");
+      // setError("Failed to process video. Please try again.");
+      // showToastError("Failed to process video. Please try again.");
       setUploading(false);
     }
   };
+
 
   if (showMagicClips) {
     return (
@@ -315,6 +427,35 @@ const MagicClipUpload = ({}) => {
 
   return (
     <div className="flex flex-col items-center pt-6 dark:bg-black">
+      {/* Upload Progress Overlay */}
+      {uploading && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white dark:bg-black">
+          <div className="flex flex-col items-center gap-4 p-8">
+            <div className="w-16 h-16 border-4 border-gray-200 border-t-black dark:border-gray-700 dark:border-t-white rounded-full animate-spin"></div>
+            <div className="flex flex-col items-center gap-2">
+              <p className="text-lg font-semibold text-black dark:text-white">
+                Uploading video...
+              </p>
+              <div className="w-64 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-black dark:bg-white transition-all duration-300"
+                  style={{ width: `${uploadProgress}%` }}
+                />
+              </div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {uploadProgress}% complete
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+{/* // we can use this later for free users */}
+      {/* {showSmartClipPremiumPopup && (
+        <div className="fixed inset-0 z-[400] flex items-center justify-center bg-black/50 backdrop-blur-sm transition-all">
+          <SmartClipPremiumPopup onClose={() => setShowSmartClipPremiumPopup(false)} />
+        </div>
+      )} */}
+
       {showMagicClips ? (
         <MagicClips />
       ) : (
@@ -469,7 +610,7 @@ const MagicClipUpload = ({}) => {
                   </div>
                 </div>
 
-                <h1 className="font-bold">Choose Language</h1>
+                {/* <h1 className="font-bold">Choose Language</h1>
 
                 <div
                   className="relative flex justify-between items-center bg-[#F0F0F0] border-[#F7F7F7] dark:text-black p-2 rounded-[10px] w-full cursor-pointer"
@@ -481,7 +622,7 @@ const MagicClipUpload = ({}) => {
                       <Image
                         src={
                           language.find(
-                            (lang) => lang.value === selectedLanguage
+                            (lang) => lang.value === selectedLanguage,
                           ).img
                         }
                         className="w-6 h-6"
@@ -550,7 +691,7 @@ const MagicClipUpload = ({}) => {
                       ))}
                     </div>
                   )}
-                </div>
+                </div> */}
                 <h1 className="font-bold">Max clip length</h1>
                 <div className="w-full flex justify-between p-2 bg-[#F0F0F0] rounded-[10px] z-0">
                   {["Auto", "15s", "30s", "45s", "60s"].map((duration) => (
@@ -559,9 +700,9 @@ const MagicClipUpload = ({}) => {
                       onClick={() => setSelectedDuration(duration)}
                       className={`cursor-pointer  px-4 py-2 rounded-[8px] ${
                         selectedDuration === duration
-                          ? "bg-white  border-2 border-[#007BFF] text-[#007BFF] font-semibold"
-                          : "text-black opacity-50 hover:bg-white/50"
-                      }`}
+                        ? "bg-white  border-2 border-[#007BFF] text-[#007BFF] font-semibold"
+                        : "text-black opacity-50 hover:bg-white/50"
+                        }`}
                     >
                       {duration}
                     </div>
@@ -573,112 +714,6 @@ const MagicClipUpload = ({}) => {
                 >
                   Generate AI Shorts
                 </div>
-                {/* {showConfirmationDialog && (
-              <>
-                <div className="overlay-container">
-                  <div className="overlay"></div>
-                  <div className="confirmation-dialog  gap-1 px-6 py-2 absolute bg-white dark:!bg-[#1D1C20]  items-end">
-                    <div
-                      className="bg-[#F4F4F4] p-1 rounded-[6px] absolute top-2 right-2 cursor-pointer "
-                      onClick={() => reloadPage()}
-                    >
-                      {" "}
-                      <Close className="" />
-                    </div>
-                    <form
-                      onSubmit={confirmUpload}
-                      className="flex flex-col gap-1 px-1 py-2 mt-2 rounded-xl"
-                    >
-                      <div className="w-full mb-[10px]">
-                        <h1 className="text-[#5A5961] dark:text-[#9898A8]">
-                          Select Language
-                        </h1>
-                      </div>
-
-                      <div className="flex flex-col h-[300px]">
-                        <RadioPositionEnd onRadioChange={handleRadioChange} />
-                      </div>
-
-                      <div className="w-full mt-2 ">
-                        <h1 className="text-[#5A5961] dark:text-[#9898A8] mb-1">
-                          Subtitle Length
-                        </h1>
-                      </div>
-                      <div className=" flex py-1 bg-[#F0F0F0] dark:bg-black  rounded-full  justify-between px-2 mb-2 w-full item-center md:text-[16px] text-[16px]">
-                        {optionSubtitle.map((item, index) => (
-                          <div
-                            key={index}
-                            onClick={() => handleOptionSubtitleLength(item)}
-                            className={`rounded-full justify-evenly py-2 items-start ${
-                              item === styleoption
-                                ? "bg-white dark:bg-[#FFFFFF12] dark:border-[#373739] shadow dark:shadow-[inset_-13px_8px_18px_0px_#FFFFFF29] px-8 rounded-full font-bold text-stone-900 dark:text-white"
-                                : "font-medium  px-8 text-[#5A5961] dark:text-[#9898A8]"
-                            }`}
-                          >
-                            {item}
-                          </div>
-                        ))}
-                      </div>
-                      <hr class="border-t border-[#E6E6E6] " />
-                      <div className="mt-2">
-                        <Button
-                          name={"Proceed"}
-                          onClick={confirmUpload}
-                          wfull={true}
-                          buttonColor={
-                            theme === "dark"
-                              ? "bg-[#FFFFFF08] shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                              : "bg-black"
-                          }
-                        />
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              </>
-            )} */}
-
-                {!showUploadError && (showProgressDialog || uploading) && (
-                  <>
-                    <div className="overlay-container">
-                      <div className="overlay"></div>
-                      <div className="absolute flex items-center justify-center w-full h-full loader-dialog top-20">
-                        <div className="flex flex-col items-center ">
-                          <div className="absolute inset-0 dark:bg-[#1D1C20] flex items-center justify-center">
-                            <LottieAnimation />
-                          </div>
-                          {/* Simple loading text since complex progress state isn't fully migrated */}
-                          <div className="relative z-10 flex flex-col items-center">
-                            <p
-                              className="relative"
-                              style={{
-                                fontFamily: "Gilroy",
-                                fontSize: "32px",
-                                fontWeight: 600,
-                                lineHeight: "58.08px",
-                                textAlign: "center",
-                              }}
-                            >
-                              Processing...
-                            </p>
-                            <p
-                              className="relative"
-                              style={{
-                                fontFamily: "Gilroy",
-                                fontSize: "14px",
-                                fontWeight: 500,
-                                lineHeight: "58.08px",
-                                textAlign: "center",
-                              }}
-                            >
-                              Please wait while we generate your clips.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </>
-                )}
               </div>
             </div>
           )}
@@ -690,15 +725,15 @@ const MagicClipUpload = ({}) => {
 
 export default MagicClipUpload;
 export const language = [
-  { value: "Hinglish", label: "Hinglish", img: hinglish },
-  { value: "English", label: "English", img: Usflag },
-  { value: "Hindi", label: "Hindi", img: Inflag },
-  { value: "Bengali", label: "🐅 Bengali" },
-  { value: "Telugu", label: "🛕 Telugu" },
-  { value: "Marathi", label: "🚩 Marathi" },
-  { value: "Tamil", label: "🌴 Tamil" },
-  { value: "Urdu", label: "🕌 Urdu" },
-  { value: "Gujarati", label: "🦁 Gujarati" },
-  { value: "Kannada", label: "🐘 Kannada" },
-  { value: "Punjabi", label: "🌻 Punjabi" },
+  { value: "he", label: "Hinglish", img: hinglish },
+  { value: "en", label: "English", img: Usflag },
+  { value: "hi", label: "Hindi", img: Inflag },
+  { value: "bn", label: "🐅 Bengali" },
+  { value: "te", label: "🛕 Telugu" },
+  { value: "mr", label: "🚩 Marathi" },
+  { value: "ta", label: "🌴 Tamil" },
+  { value: "ur", label: "🕌 Urdu" },
+  { value: "gu", label: "🦁 Gujarati" },
+  { value: "kn", label: "🐘 Kannada" },
+  { value: "pa", label: "🌻 Punjabi" },
 ];

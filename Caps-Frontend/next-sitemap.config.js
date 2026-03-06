@@ -1,5 +1,5 @@
-// next-sitemap.config.js
-const client = require('./src/sanity.js');
+// Access the 'default' export from the module
+const client = require('./src/sanity.js').default;
 
 /** Sanity blog query */
 const QUERY = `
