@@ -89,7 +89,7 @@ const AppSideBar = () => {
 
     return (
       <div
-        className={`w-[252px] h-[191px] mt-[50px] px-3 py-5 rounded-lg flex flex-col gap-0 justify-between
+        className={`w-[252px] mt-[50px] px-3 py-5 rounded-lg flex flex-col gap-0 justify-between
       ${theme === "dark" ? "bg-[#27272A]" : "bg-custom-light-gradient"}`}
       >
         {hideBar || !userData ? (
@@ -168,6 +168,17 @@ const AppSideBar = () => {
                   </div>
                   {renderProgressBar()}
                 </div>
+                <div className="w-full">
+                  <div>
+                    <span className="mr-2 font-semibold text-stone-800 dark:text-white">
+                      {formatMins(userData?.magicmins)}
+                    </span>
+                    <span className="text-stone-600 dark:text-white">
+                      magic mins remaining
+                    </span>
+                  </div>
+                  {renderMagicProgressBar()}
+                </div>
                 {renderUserTypeInfo()}
               </>
             )}
@@ -183,6 +194,20 @@ const AppSideBar = () => {
 
     return (
       <div className="w-full bg-[#C9E3CB] rounded-full h-2 mt-2">
+        <div
+          className={`h-2 rounded-full ${progressColor}`}
+          style={{ width: `${progressWidth}%` }}
+        />
+      </div>
+    );
+  };
+
+  const renderMagicProgressBar = () => {
+    const progressWidth = getMagicMinsDynamicWidth(userData?.magicmins);
+    const progressColor = progressWidth < 17 ? "bg-red-500" : "bg-[#9333EA]";
+
+    return (
+      <div className="w-full bg-[#E3D4F4] rounded-full h-2 mt-2">
         <div
           className={`h-2 rounded-full ${progressColor}`}
           style={{ width: `${progressWidth}%` }}
@@ -270,4 +295,11 @@ function getDynamicWidth(videomins) {
   if (!videomins || videomins <= 0) return 0;
   const cappedMins = Math.min(videomins, MAX_VIDEO_MINS);
   return (cappedMins / MAX_VIDEO_MINS) * 100;
+}
+
+function getMagicMinsDynamicWidth(magicmins) {
+  const MAX_MAGIC_MINS = 60;
+  if (!magicmins || magicmins <= 0) return 0;
+  const cappedMins = Math.min(magicmins, MAX_MAGIC_MINS);
+  return (cappedMins / MAX_MAGIC_MINS) * 100;
 }

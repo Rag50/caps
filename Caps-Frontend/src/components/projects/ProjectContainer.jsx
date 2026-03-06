@@ -361,7 +361,7 @@ export default function ProjectContainer() {
 
   const renderUserInfo = () => (
     <div
-      className="w-[252px] h-[191px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
+      className="w-[252px] mt-[50px] p-5 rounded-lg flex flex-col gap-0"
       style={{
         background:
           "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
@@ -390,6 +390,17 @@ export default function ProjectContainer() {
           </div>
           {renderProgressBar()}
         </div>
+        <div className="w-full">
+          <div>
+            <span className="font-semibold mr-2 text-stone-800 dark:text-[#EDEDED]">
+              {userData?.magicmins ?? 0}
+            </span>
+            <span className="text-stone-600 dark:text-[#EDEDED]">
+              magic mins remaining
+            </span>
+          </div>
+          {renderMagicProgressBar()}
+        </div>
         {renderUserTypeInfo()}
       </div>
     </div>
@@ -411,6 +422,21 @@ export default function ProjectContainer() {
               ? getBackgroundColor(userData?.videomins)
               : getDynamicWidth(userData?.videomins)
           }%`,
+        }}
+      />
+    </div>
+  );
+
+  const renderMagicProgressBar = () => (
+    <div className="w-full bg-[#E3D4F4] rounded-full h-2 mt-2">
+      <div
+        className={`h-2 rounded-full ${
+          userData?.magicmins <= 10
+            ? "bg-red-500"
+            : "bg-[#9333EA]"
+        }`}
+        style={{
+          width: `${getMagicMinsDynamicWidth(userData?.magicmins)}%`,
         }}
       />
     </div>
@@ -756,4 +782,11 @@ function getDynamicWidth(videomins) {
   if (videomins === undefined || videomins <= 0) return 0;
   const cappedMins = Math.min(videomins, maxMins);
   return (cappedMins / maxMins) * 100;
+}
+
+function getMagicMinsDynamicWidth(magicmins) {
+  const maxMagicMins = 60;
+  if (magicmins === undefined || magicmins <= 0) return 0;
+  const cappedMins = Math.min(magicmins, maxMagicMins);
+  return (cappedMins / maxMagicMins) * 100;
 }

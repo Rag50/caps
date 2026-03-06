@@ -71,6 +71,16 @@ const SidebarMenu = ({
               style={{ width: `${progressBarWidth}%` }}
             />
           </div>
+          <div className="text-stone-800 dark:text-[#EDEDED] mt-3">
+            <span className="mr-2 font-semibold">{userData?.magicmins ?? 0}</span>
+            <span className="text-stone-600 dark:text-[#EDEDED]">magic mins remaining</span>
+          </div>
+          <div className="w-[200px] bg-[#E3D4F4] rounded-full h-2 mt-2">
+            <div
+              className={`h-2 rounded-full ${(userData?.magicmins ?? 0) <= 10 ? 'bg-red-500' : 'bg-[#9333EA]'}`}
+              style={{ width: `${Math.min(((userData?.magicmins ?? 0) / 60) * 100, 100)}%` }}
+            />
+          </div>
           <div className="border border-stone-300 dark:border-[#FFFFFF14] mt-3 rounded-full p-2 flex items-center justify-between w-[208px]">
             <div className="flex items-center">
               {userData ? (

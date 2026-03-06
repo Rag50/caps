@@ -21,6 +21,7 @@ import { extractThumbnailFromFile } from "../../utils/videoThumbnail";
 import { getFirestore } from "firebase/firestore";
 import { app } from "../../utils/firebaseConfig";
 import SmartClipPremiumPopup from "./SmartClipPremiumPopup";
+import useUserData from "@/hooks/useUserData";
 
 const db = getFirestore(app);
 
@@ -32,7 +33,6 @@ const MagicClipUpload = ({}) => {
   const [isLimitExceeded, setIsLimitExceeded] = useState(false);
   const [getPremium, setgetPremium] = useState(false);
   const [loggedIn, setLoggedIn] = useState(false);
-  const [userData, setUserData] = useState(null);
   const [videoWidth, setVideoWidth] = useState(0);
   const [videoHeight, setVideoHeight] = useState(0);
   const [showLanguage, setShowLanguage] = useState(false);
@@ -43,9 +43,14 @@ const MagicClipUpload = ({}) => {
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [showMagicClips, setShowMagicClips] = useState(false);
+  const [showSmartClipPremiumPopup, setShowSmartClipPremiumPopup] = useState(false);
+  const [videoDuration, setVideoDuration] = useState(0);
+  const [error, setError] = useState("");
+  const [isFetchingVideo, setIsFetchingVideo] = useState(false);
+  const [videoTitle, setVideoTitle] = useState("");
 
-  // we can use this later for free users
-  // const [showSmartClipPremiumPopup, setShowSmartClipPremiumPopup] = useState(false);
+  const { user } = useAppContext();
+  const { userData } = useUserData(user?.uid);
 
   const handleUpload = async (file) => {
     if (!file) return;
@@ -83,22 +88,28 @@ const MagicClipUpload = ({}) => {
       const { duration, videoWidth, videoHeight } = videoElement;
       URL.revokeObjectURL(url); // Free memory
 
+      setVideoDuration(duration);
       const nonLoggedInLimit = 7200; // 120 minutes in seconds
 
-      if (loggedIn) {
-        const allowedDuration = userData.videomins * 60;
+      if (loggedIn && userData) {
+        const durationInMinutes = Math.ceil(duration / 60);
+        const userMagicMins = userData.magicmins || 0;
 
-        if (duration <= allowedDuration) {
-          if (duration <= nonLoggedInLimit) {
-            handleFileChange(event);
-            setIsLimitExceeded(false);
-          } else {
-            handleLimitExceeded(event);
-          }
+        // Check against magic credits
+        if (durationInMinutes > userMagicMins) {
+          showToastError(
+            `This video requires ${durationInMinutes} magic mins, but you only have ${userMagicMins} mins remaining.`
+          );
+          setShowSmartClipPremiumPopup(true);
+          event.target.value = "";
+          return;
+        }
+
+        if (duration <= nonLoggedInLimit) {
+          handleFileChange(event);
+          setIsLimitExceeded(false);
         } else {
-          userData.usertype === "premium"
-            ? setIsLimitExceeded(true)
-            : setgetPremium(true);
+          handleLimitExceeded(event);
         }
       } else {
         if (duration <= nonLoggedInLimit) {
@@ -119,6 +130,10 @@ const MagicClipUpload = ({}) => {
     setYouTubeLink("");
     setVideoWidth(0);
     setVideoHeight(0);
+    setVideoDuration(0);
+    setVideoTitle("");
+    setThumbnailUrl("");
+    setError("");
   };
 
   const validateYouTubeUrl = (url) => {
@@ -145,53 +160,156 @@ const MagicClipUpload = ({}) => {
     }
   };
 
+  // Parse ISO 8601 duration format (e.g., PT1H2M10S, PT15M33S, PT45S)
+  const parseISO8601Duration = (duration) => {
+    if (!duration) return 0;
+    
+    // Match hours, minutes, and seconds
+    const hoursMatch = duration.match(/(\d+)H/);
+    const minutesMatch = duration.match(/(\d+)M/);
+    const secondsMatch = duration.match(/(\d+)S/);
+    
+    const hours = hoursMatch ? parseInt(hoursMatch[1]) : 0;
+    const minutes = minutesMatch ? parseInt(minutesMatch[1]) : 0;
+    const seconds = secondsMatch ? parseInt(secondsMatch[1]) : 0;
+    
+    return hours * 3600 + minutes * 60 + seconds;
+  };
+
+  // Fetch YouTube video info securely via backend API
+  const fetchYouTubeVideoInfo = async (videoId) => {
+    try {
+      // Call our secure backend API instead of YouTube directly
+      const response = await fetch(
+        `/api/youtube-info?videoId=${videoId}`
+      );
+      
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        const errorMessage = errorData.error || 'Failed to fetch video information';
+        
+        if (response.status === 403) {
+          showToastError("YouTube API quota exceeded. Please try again later.");
+        } else if (response.status === 400) {
+          showToastError("Invalid YouTube video ID.");
+        } else if (response.status === 404) {
+          showToastError("Video not found or is private/unavailable.");
+        } else {
+          showToastError(errorMessage);
+        }
+        return null;
+      }
+
+      const data = await response.json();
+      
+      if (!data.success || !data.videoInfo) {
+        showToastError("Failed to fetch video information.");
+        return null;
+      }
+
+      return data.videoInfo;
+    } catch (error) {
+      console.error("Error fetching YouTube video info:", error);
+      showToastError("Failed to fetch video information. Please check your internet connection.");
+      return null;
+    }
+  };
+
   const handleGetVideo = async (url) => {
-    // setError("");
+    setError("");
+    setIsFetchingVideo(true);
 
     if (!url.trim() || !validateYouTubeUrl(url)) {
       setError("Please enter a valid YouTube Video or Shorts URL.");
-      // setIsFetching(false);
+      showToastError("Please enter a valid YouTube Video or Shorts URL.");
+      setIsFetchingVideo(false);
       return;
     }
 
     const videoId = getYouTubeID(url);
     if (!videoId) {
       setError("Invalid YouTube URL. Please check and try again.");
-      setIsFetching(false);
+      showToastError("Invalid YouTube URL. Please check and try again.");
+      setIsFetchingVideo(false);
       return;
     }
 
-    const qualities = ["maxresdefault", "hqdefault", "sddefault", "mqdefault"];
-    let foundThumbnail = null;
+    // Fetch video info from YouTube Data API v3
+    const videoInfo = await fetchYouTubeVideoInfo(videoId);
+    
+    if (!videoInfo) {
+      // Error already shown in fetchYouTubeVideoInfo
+      setIsFetchingVideo(false);
+      return;
+    }
 
-    for (const quality of qualities) {
-      const testUrl = `https://img.youtube.com/vi/${videoId}/${quality}.jpg`;
-      try {
-        const response = await fetch(testUrl, { method: "HEAD" });
-        if (response.ok) {
-          foundThumbnail = testUrl;
-          break;
+    const { duration, title, thumbnails } = videoInfo;
+    
+    // Store video title
+    if (title) {
+      setVideoTitle(title);
+    }
+    
+    if (duration) {
+      setVideoDuration(duration);
+      const durationInMinutes = Math.ceil(duration / 60);
+      
+      console.log(`Video: "${title}" - Duration: ${durationInMinutes} minutes`);
+      
+      // Check against user's magic credits
+      if (userData) {
+        const userMagicMins = userData.magicmins || 0;
+        
+        if (durationInMinutes > userMagicMins) {
+          setError(`This video requires ${durationInMinutes} magic mins, but you only have ${userMagicMins} mins remaining.`);
+          showToastError(`Insufficient magic credits! Video: ${durationInMinutes} mins, Available: ${userMagicMins} mins`);
+          setShowSmartClipPremiumPopup(true);
+          setIsFetchingVideo(false);
+          return;
         }
-      } catch (_) {}
+      }
     }
 
-    if (foundThumbnail) {
-      setThumbnailUrl(foundThumbnail);
-    } else {
-      setError("Thumbnail not found. Try another video.");
+    // Set thumbnail from YouTube API response
+    if (thumbnails) {
+      const thumbnailUrl = 
+        thumbnails.maxres?.url || 
+        thumbnails.standard?.url || 
+        thumbnails.high?.url || 
+        thumbnails.medium?.url || 
+        thumbnails.default?.url;
+      
+      if (thumbnailUrl) {
+        setThumbnailUrl(thumbnailUrl);
+      } else {
+        setError("Thumbnail not found. Try another video.");
+        showToastError("Thumbnail not found. Try another video.");
+      }
     }
-
-    // setIsFetching(false);
+    
+    setIsFetchingVideo(false);
   };
-
-  const { user } = useAppContext();
 
   const confirmUpload = async (e) => {
     e.preventDefault();
 
     if (!YouTubeLink && !file) {
       setError("Please provide a YouTube link or upload a video.");
+      showToastError("Please provide a YouTube link or upload a video.");
       return;
+    }
+
+    // Additional check for YouTube videos before upload
+    if (YouTubeLink && videoDuration > 0 && userData) {
+      const durationInMinutes = Math.ceil(videoDuration / 60);
+      const userMagicMins = userData.magicmins || 0;
+      
+      if (durationInMinutes > userMagicMins) {
+        setError(`Insufficient magic credits. Video requires ${durationInMinutes} mins but you have ${userMagicMins} mins.`);
+        showToastError(`Insufficient magic credits! You need ${durationInMinutes - userMagicMins} more mins.`);
+        setShowSmartClipPremiumPopup(true);
+        return;
+      }
     }
 
     setUploading(true);
@@ -449,12 +567,11 @@ const MagicClipUpload = ({}) => {
           </div>
         </div>
       )}
-{/* // we can use this later for free users */}
-      {/* {showSmartClipPremiumPopup && (
+      {showSmartClipPremiumPopup && (
         <div className="fixed inset-0 z-[400] flex items-center justify-center bg-black/50 backdrop-blur-sm transition-all">
           <SmartClipPremiumPopup onClose={() => setShowSmartClipPremiumPopup(false)} />
         </div>
-      )} */}
+      )}
 
       {showMagicClips ? (
         <MagicClips />
@@ -492,17 +609,32 @@ const MagicClipUpload = ({}) => {
                       }}
                     />
                   </div>
-                  <div
-                    className="px-3 py-2 font-bold text-white bg-black rounded-md cursor-pointer"
-                    onClick={() => {
-                      handleGetVideo(YouTubeLink);
-                      if (YouTubeLink !== undefined && YouTubeLink !== "") {
-                        setShowVideo(true);
+                  <button
+                    className={`px-3 py-2 font-bold text-white rounded-md transition-all ${
+                      isFetchingVideo 
+                        ? 'bg-gray-400 cursor-not-allowed' 
+                        : 'bg-black hover:bg-gray-800 cursor-pointer'
+                    }`}
+                    onClick={async () => {
+                      if (!isFetchingVideo && YouTubeLink && YouTubeLink.trim()) {
+                        await handleGetVideo(YouTubeLink);
+                        // Only show video if no errors occurred
+                        if (thumbnailUrl || videoDuration > 0) {
+                          setShowVideo(true);
+                        }
                       }
                     }}
+                    disabled={isFetchingVideo || !YouTubeLink.trim()}
                   >
-                    Get Clips
-                  </div>
+                    {isFetchingVideo ? (
+                      <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                        <span>Loading...</span>
+                      </div>
+                    ) : (
+                      'Get Clips'
+                    )}
+                  </button>
                 </div>
               </div>
               <div className="w-full mt-12 ">
@@ -573,7 +705,7 @@ const MagicClipUpload = ({}) => {
                 </div>
 
                 {/* video preview implemented over here */}
-                <div className="w-full flex flex-col gap-2 h-[200px] max-h-[200px] max-w-[320px] md:max-w-[480px] text-center  mx-auto items-center">
+                <div className="w-full flex flex-col gap-2 max-w-[320px] md:max-w-[480px] text-center  mx-auto items-center">
                   <div className="w-full mx-auto max-h-[300px] max-w-[480px] border-2 bg-slate-500 aspect-[16/9] rounded-xl overflow-hidden relative">
                     {videoPreview ? (
                       <video
@@ -584,7 +716,7 @@ const MagicClipUpload = ({}) => {
                     ) : (
                       <img
                         src={thumbnailUrl}
-                        controls
+                        alt="Video thumbnail"
                         className="w-full h-full object-contain"
                       />
                     )}
@@ -608,6 +740,27 @@ const MagicClipUpload = ({}) => {
                       </svg>
                     </button>
                   </div>
+                  
+                  {/* Show video info if available */}
+                  {(videoTitle || videoDuration > 0) && YouTubeLink && (
+                    <div className="w-full text-left bg-gray-50 dark:bg-gray-800 rounded-lg p-3 mt-2">
+                      {videoTitle && (
+                        <p className="text-sm font-semibold text-gray-800 dark:text-white truncate mb-1">
+                          {videoTitle}
+                        </p>
+                      )}
+                      {videoDuration > 0 && (
+                        <div className="flex items-center gap-4 text-xs text-gray-600 dark:text-gray-400">
+                          <span>Duration: {Math.floor(videoDuration / 60)}:{String(videoDuration % 60).padStart(2, '0')} min</span>
+                          {userData && (
+                            <span className="text-blue-600 dark:text-blue-400">
+                              Magic mins required: {Math.ceil(videoDuration / 60)}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* <h1 className="font-bold">Choose Language</h1>

@@ -35,7 +35,6 @@ import Loader from "../upload-video/popups/Loader";
 const auth = getAuth(app);
 const db = getFirestore(app);
 import { usePathname } from "next/navigation";
-import ComingSoonPopup from "./commingsoonPopup";
 import axios from "axios";
 import { convertGcsToSignedUrl } from "@/utils/gcsUrlConverter";
 import LoginPopup from "./LoginPopup";
@@ -67,7 +66,6 @@ const Project = ({ }) => {
   } = useAppContext();
   const pathname = usePathname();
   const router = useRouter();
-  const [showcommingsoonPopup, setShowcommingsoonPopup] = useState(false);
   const hideBar = HIDE_NAVBAR_ROUTES.includes(pathname);
   const prevVideosRef = useRef([]);
 
@@ -481,25 +479,7 @@ const Project = ({ }) => {
   }, [videos.map(v => `${v.id}-${v.status}`).join(','), user, userData, renderingProjectId]);
 
   // Add useRef for popup container
-  const popupRef = useRef(null);
   const generatePopupRef = useRef(null);
-
-  // Add useEffect for click outside handler for coming soon popup
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (popupRef.current && !popupRef.current.contains(event.target)) {
-        setShowcommingsoonPopup(false);
-      }
-    };
-
-    if (showcommingsoonPopup) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [showcommingsoonPopup]);
 
   // Add useEffect for click outside handler for generate popup
   useEffect(() => {
@@ -705,14 +685,6 @@ const Project = ({ }) => {
         {isLoadingEditVideo && (
           <Loader isCounting={true} count={loadingProgress} />
         )}
-        {showcommingsoonPopup && (
-          <div ref={popupRef}>
-            <ComingSoonPopup
-              showcommingsoonPopup={showcommingsoonPopup}
-              setShowcommingsoonPopup={setShowcommingsoonPopup}
-            />
-          </div>
-        )}
        
         {showGeneratePopup && (
           <div className="fixed inset-0 z-50 flex items-center justify-center">
@@ -760,7 +732,7 @@ const Project = ({ }) => {
                 </div>
                 <div
                   className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] cursor-pointer"
-                  onClick={() => setShowcommingsoonPopup(true)}
+                  onClick={() => router.push('/smart-clips')}
                 >
                   <div className="flex flex-col px-5 md:px-10">
                     <div className="md:text-[20px] text-[16px] font-bold">
