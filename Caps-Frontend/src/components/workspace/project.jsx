@@ -758,13 +758,9 @@ const Project = ({ }) => {
                     />
                   </div>
                 </div>
-                <Link
-                  className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB]"
-                  href="/smart-clips"
-                >
-                  <div
+                <div
                   className="flex border  items-center justify-between relative bg-white w-full h-[120px] rounded-[10px] dark:bg-[#FFFFFF08] dark:shadow-[inset_-2px_2px_20px_0px_#FFFFFFEB] cursor-pointer"
-                  // onClick={() => setShowcommingsoonPopup(true)}
+                  onClick={() => setShowcommingsoonPopup(true)}
                 >
                   <div className="flex flex-col px-5 md:px-10">
                     <div className="md:text-[20px] text-[16px] font-bold">
@@ -783,8 +779,7 @@ const Project = ({ }) => {
                       className="md:w-[110px] md:h-[110px] w-[90px] h-[90px] object-cover"
                     />
                   </div>
-                  </div>
-                </Link>
+                </div>
               </div>
               {!hideBar && renderVideoGrid()}
             </div>
