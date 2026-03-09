@@ -10,6 +10,7 @@ import { useTheme } from "../context/ThemeContext";
 import logoDark from "../assets/logo-dark.svg";
 import logo from "../assets/logo.svg";
 import timeIcon from "../assets/Vector.png";
+import UsageTracker from "./UsageTracker";
 
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -78,19 +79,11 @@ const AppSideBar = () => {
   const handleMenuItemClick = (index) => setSelectedItem(index);
 
   const renderUserInfo = () => {
-    const formatMins = (mins) => {
-      if (mins === null || mins === undefined) return "..";
-      const num = Number(mins);
-      if (Number.isNaN(num)) return "..";
-      return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(
-        num
-      );
-    };
-
     return (
-      <div
-        className={`w-[252px] mt-[50px] px-3 py-5 rounded-lg flex flex-col gap-0 justify-between
-      ${theme === "dark" ? "bg-[#27272A]" : "bg-custom-light-gradient"}`}
+      <div 
+        className={`w-[252px] mt-[50px] px-3 py-5 rounded-lg ${
+          theme === "dark" ? "bg-[#27272A]" : "bg-custom-light-gradient"
+        }`}
       >
         {hideBar || !userData ? (
           <div className="flex flex-col items-center justify-between h-full space-y-3 text-center">
@@ -143,102 +136,11 @@ const AppSideBar = () => {
             `}</style>
           </div>
         ) : (
-          <div className="flex flex-col items-start justify-center h-full gap-4">
-            {userData && (
-              <div
-                className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full dark:bg-black ${
-                  userData.usertype === "free"
-                    ? "text-[#3FB81B] bg-[#E8FFE7]"
-                    : "bg-[#FFFFFF] text-[#A043E4]"
-                }`}
-              >
-                {userData.usertype === "free" ? "Free" : "Premium"}
-              </div>
-            )}
-            {userData && (
-              <>
-                <div className="w-full">
-                  <div>
-                    <span className="mr-2 font-semibold text-stone-800 dark:text-white">
-                      {formatMins(userData?.videomins)}
-                    </span>
-                    <span className="text-stone-600 dark:text-white">
-                      mins remaining
-                    </span>
-                  </div>
-                  {renderProgressBar()}
-                </div>
-                <div className="w-full">
-                  <div>
-                    <span className="mr-2 font-semibold text-stone-800 dark:text-white">
-                      {formatMins(userData?.magicmins)}
-                    </span>
-                    <span className="text-stone-600 dark:text-white">
-                      magic mins remaining
-                    </span>
-                  </div>
-                  {renderMagicProgressBar()}
-                </div>
-                {renderUserTypeInfo()}
-              </>
-            )}
-          </div>
+          <UsageTracker userData={userData} theme={theme} />
         )}
       </div>
     );
   };
-
-  const renderProgressBar = () => {
-    const progressWidth = getDynamicWidth(userData?.videomins);
-    const progressColor = progressWidth < 30 ? "bg-red-500" : "bg-[#2E7D32]";
-
-    return (
-      <div className="w-full bg-[#C9E3CB] rounded-full h-2 mt-2">
-        <div
-          className={`h-2 rounded-full ${progressColor}`}
-          style={{ width: `${progressWidth}%` }}
-        />
-      </div>
-    );
-  };
-
-  const renderMagicProgressBar = () => {
-    const progressWidth = getMagicMinsDynamicWidth(userData?.magicmins);
-    const progressColor = progressWidth < 17 ? "bg-red-500" : "bg-[#9333EA]";
-
-    return (
-      <div className="w-full bg-[#E3D4F4] rounded-full h-2 mt-2">
-        <div
-          className={`h-2 rounded-full ${progressColor}`}
-          style={{ width: `${progressWidth}%` }}
-        />
-      </div>
-    );
-  };
-
-  const renderUserTypeInfo = () =>
-    userData?.usertype === "free" ? (
-      <div className="bg-[#FFFFFF] p-6 flex gap-2 items-center justify-center w-full rounded-lg dark:bg-black overflow-hidden">
-        <Image
-          src={timeIcon}
-          className="w-[20px] h-[20px] mt-2 flex-shrink-0"
-          alt="Info Icon"
-        />
-        <span className="text-[#007BFF] dark:text-white  font-semibold text-[14px] break-words text-center">
-          Never run out of mins, switch to{" "}
-        <Link href="/workspace/pricing" className="font-bold underline text-[#007BFF]">Premium</Link>
-        </span>
-      </div>
-    ) : (
-      <div className="bg-[#FFFFFF] dark:bg-black p-3 flex items-center justify-center gap-2 text-[14px] font-bold w-full rounded-lg">
-        <Link
-          className="text-[#007BFF] underline text-[14px] font-semibold"
-          href="/workspace/pricing"
-        >
-          Increase Minutes
-        </Link>
-      </div>
-    );
 
   return (
     <div className="hidden md:block  dark:border-r-2 dark:border-r-[#262729] dark:bg-[#262729]">
@@ -289,17 +191,3 @@ const AppSideBar = () => {
 };
 
 export default AppSideBar;
-
-// Helper Functions
-function getDynamicWidth(videomins) {
-  if (!videomins || videomins <= 0) return 0;
-  const cappedMins = Math.min(videomins, MAX_VIDEO_MINS);
-  return (cappedMins / MAX_VIDEO_MINS) * 100;
-}
-
-function getMagicMinsDynamicWidth(magicmins) {
-  const MAX_MAGIC_MINS = 60;
-  if (!magicmins || magicmins <= 0) return 0;
-  const cappedMins = Math.min(magicmins, MAX_MAGIC_MINS);
-  return (cappedMins / MAX_MAGIC_MINS) * 100;
-}

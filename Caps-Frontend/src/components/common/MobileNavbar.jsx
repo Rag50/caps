@@ -11,6 +11,7 @@ import { useTheme } from "../../context/ThemeContext";
 import iIcon from "../../assets/icon/iIcon.png";
 import timeIcon from "../../assets/Vector.png";
 import arrow from "../../assets/icon/logoutArrow.png";
+import UsageTracker from "../UsageTracker";
 // ThemeToggle disabled due to inconsistent styling in dark mode
 // TODO: Fix dark mode styling and re-enable
 import ThemeToggle from "../ui/ThemeToggle";
@@ -148,72 +149,13 @@ const MobileNavbar = ({
 
       {loggedIn ? (
         <div
-          className="w-[240px] h-44 p-4 mx-auto mt-auto mb-1 rounded-lg flex flex-col gap-0"
+          className="w-[240px] p-4 mx-auto mt-auto mb-1 rounded-lg flex flex-col gap-0"
           style={{
             background:
               "linear-gradient(128.03deg, #FFF5FF 1.68%, #E8F4FF 40.87%, #FFE7E9 98.48%)",
           }}
         >
-          <div className="flex flex-col items-start justify-center h-full gap-2">
-            {userData && (
-              <div
-                className={`font-bold font-anton px-2 py-1 text-[14px] rounded-full ${
-                  userData.usertype === "free"
-                  ? "text-[#3FB81B] bg-white"
-                  : "bg-[#FFFFFF] text-[#A043E4] dark:bg-gray-900"
-                  }`}
-              >
-                {userData.usertype === "free" ? "Free" : "Premium"}
-              </div>
-            )}
-
-            <div className="w-full">
-              <div>
-                <span className="font-semibold mr-2 text-[#3B3B3B]">
-                  {userData?.videomins ?? 5}
-                </span>
-                <span className="text-[#3B3B3B]">mins remaining</span>
-              </div>
-
-              {/* Progress Bar */}
-              <div className="w-full bg-[#C9E3CB] rounded-full h-2 mt-2">
-                <div
-                  className={`h-2 rounded-full ${
-                    getDynamicWidth(userData?.videomins) < 30
-                    ? "bg-red-500"
-                    : "bg-[#2E7D32]"
-                    }`}
-                  style={{
-                    width: `${getDynamicWidth(userData?.videomins)}%`,
-                  }}
-                />
-              </div>
-            </div>
-
-            {userData?.usertype === "free" ? (
-              <div className="bg-[#FFFFFF] flex gap-2 py-3 mt-2 px-3 item-center justify-center w-full rounded-lg">
-                <Image
-                  src={iIcon}
-                  className="w-[20px] h-[20px] mt-2"
-                  alt="Info Icon"
-                />
-                <span className="text-[#007BFF] flex gap-1 font-semibold text-sm">
-                  Never run out of mins switch to Premium
-                </span>
-              </div>
-            ) : (
-              <div className="bg-[#FFFFFF] dark:bg-gray-900 p-3 mt-4 item-center justify-center flex gap-2 text-[14px] text-center font-bold   w-full rounded-lg">
-                <Image
-                  src={timeIcon}
-                  className="w-[20px] h-[20px] mt-1"
-                  alt="Time Icon"
-                />
-                <span className="underline text-[#007BFF]">
-                  Increase Minutes
-                </span>
-              </div>
-            )}
-          </div>
+          <UsageTracker userData={userData} theme={theme} variant="mobile" />
         </div>
       ) : (
         <div className="px-8 mt-auto mb-[130%]">
@@ -251,18 +193,3 @@ const MobileNavbar = ({
 };
 
 export default MobileNavbar;
-function getBackgroundColor(videomins) {
-  const width = getDynamicWidth(videomins);
-  if (width < 30) return "bg-red-500";
-  return "bg-[#00BE13]";
-}
-function getDynamicWidth(videomins) {
-  const maxMins = 10; // Set the max minutes
-  if (videomins === undefined || videomins <= 0) return 0;
-
-  // Cap the videomins at the maxMins
-  const cappedMins = Math.min(videomins, maxMins);
-
-  // Calculate the width percentage based on the capped videomins
-  return (cappedMins / maxMins) * 100;
-}
